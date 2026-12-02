@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "project": "Aamchi-Mumbai-Game",
+  "github_baseline": "623f067c6d2578984469bb97e1cf806774df352d",
+  "engines": {
+    "unreal_windows": "5.8.4",
+    "godot": "4.7.2",
+    "blender": "5.3"
+  },
+  "workflow": {
+    "repository": "https://github.com/SutharLabs/GameDevWorkflow",
+    "commit": "f403af230ea70496d904ba488293eeb4322e0bd0",
+    "branch": "codex/portable-shared-workflows",
+    "scope": "Local development workflow and scaffolding"
+  },
+  "asset_packs": [
+    {
+      "id": "urban-street-cc0",
+      "version": "0.1.0",
+      "repository": "https://github.com/SutharLabs/GameDevAssets",
+      "commit": "03ffd6a48fff483c497d0934f2c0a932e56e6192",
+      "branch": "codex/reusable-asset-library",
+      "local_archive": "builds/local/dependencies/urban-street-cc0-v0.1.0.zip",
+      "archive_bytes": 912650,
+      "archive_sha256": "138bd8a65c235147e37d4cc4817da3e95b23bda7387573a32e5830758f60961b",
+      "files": [
+        {
+          "member": "runtime/rollershutter_door.glb",
+          "project_path": "prototype/world/props/rollershutter_door.glb",
+          "sha256": "3df6cbcf9eda0005744783f92e6861cc4769ea8832d88395a1d209ef0f42c111"
+        },
+        {
+          "member": "runtime/rooftop_condenser_pair.glb",
+          "project_path": "prototype/world/props/rooftop_condenser_pair.glb",
+          "sha256": "cbc60e0c297a26000741c380fee3eb0bd3ee8e803af0ebc54d51c5bb5f810ea4"
+        },
+        {
+          "member": "runtime/rooftop_water_tank.glb",
+          "project_path": "prototype/world/props/rooftop_water_tank.glb",
+          "sha256": "e6ba2b188bfa33828dab05f6d9d14b77be945bcb980466de4e816f86fe595fe6"
+        }
+      ]
+    }
+  ],
+  "game_owned_inputs": {
+    "manifest": "builds/local/dependencies/windows-inputs.sha256",
+    "manifest_sha256": "fb5c516a2cf4392a36f132abb3e10af2d3b99c89ba861fb2d98b91e795ebcbf1",
+    "files": 3701
+  }
+}

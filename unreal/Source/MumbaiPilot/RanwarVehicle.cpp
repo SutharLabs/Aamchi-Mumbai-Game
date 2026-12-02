@@ -568,19 +568,6 @@ ARanwarVehicle::ARanwarVehicle()
         Visual->SetCanEverAffectNavigation(false);
     }
 
-    VisualFork = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("VisualFork"));
-    VisualFork->SetupAttachment(VehicleMesh);
-    VisualFrontWheel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("VisualFrontWheel"));
-    VisualFrontWheel->SetupAttachment(VisualFork);
-    VisualRearWheel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("VisualRearWheel"));
-    VisualRearWheel->SetupAttachment(VehicleMesh);
-    for (UStaticMeshComponent* Visual : {VisualFork.Get(), VisualFrontWheel.Get(), VisualRearWheel.Get()})
-    {
-        Visual->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        Visual->SetGenerateOverlapEvents(false);
-        Visual->SetCanEverAffectNavigation(false);
-    }
-
     StandInBody = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("StandInBody"));
     StandInBody->SetupAttachment(VehicleMesh);
     StandInBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);

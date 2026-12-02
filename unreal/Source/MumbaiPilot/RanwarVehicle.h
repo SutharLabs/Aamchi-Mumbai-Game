@@ -104,53 +104,6 @@ public:
     FVector CargoLoadPivot = FVector::ZeroVector;
 };
 
-namespace RanwarDriverPose
-{
-    bool FitAmbient(UPoseableMeshComponent& Rider, USkeletalMesh& Mesh, ERanwarVehicleKind Kind);
-}
-
-UCLASS()
-class MUMBAIPILOT_API URanwarVehicleVisualProfile : public UDataAsset
-{
-    GENERATED_BODY()
-
-public:
-    bool HasValidGeometry() const;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    TObjectPtr<UStaticMesh> Body;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    TObjectPtr<UStaticMesh> Fork;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    TObjectPtr<UStaticMesh> FrontWheel;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    TObjectPtr<UStaticMesh> RearWheel;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    FVector ForkPivot = FVector::ZeroVector;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    FVector SteeringAxis = FVector::UpVector;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    FVector FrontWheelPivot = FVector::ZeroVector;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    FVector RearWheelPivot = FVector::ZeroVector;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    FVector DriverHip = FVector::ZeroVector;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    double FrontWheelRadius = 0.0;
-
-    UPROPERTY(EditAnywhere, Category = "Visual")
-    double RearWheelRadius = 0.0;
-};
-
 UCLASS()
 class MUMBAIPILOT_API ARanwarVehicle : public APawn
 {
