@@ -8,6 +8,7 @@ const RanwarLaneFinish := preload("res://world/ranwar_lane_finish.gd")
 const RanwarSurfaceMaterials := preload("res://world/ranwar_surface_materials.gd")
 const RanwarStreetDetail := preload("res://world/ranwar_street_detail.gd")
 const RanwarVisualChunks := preload("res://world/ranwar_visual_chunks.gd")
+const RanwarV1Area := preload("res://world/ranwar_v1_area.gd")
 const StPetersApproach := preload("res://world/st_peters_approach.gd")
 const StPetersShelter := preload("res://world/st_peters_shelter.gd")
 const RanwarStopDressing := preload("res://world/ranwar_stop_dressing.gd")
@@ -17,14 +18,18 @@ const HillRoadFrontage := preload("res://world/ranwar_hill_road_frontage.gd")
 const BackgroundFacade := preload("res://world/ranwar_background_facade.gd")
 const RoofProps := preload("res://world/ranwar_roof_props.gd")
 const HillRoadGround := preload("res://world/ranwar_hill_road_ground.gd")
+const HillRoadMedian := preload("res://world/ranwar_hill_road_median.gd")
 const MeenaHillRoad := preload("res://world/meena_hill_road.gd")
 const BandraFacilities := preload("res://world/bandra_facilities.gd")
 const BandraLandmarks := preload("res://world/bandra_landmarks.gd")
 const RanwarDistrictEdges := preload("res://world/ranwar_district_edges.gd")
+const RanwarParking := preload("res://world/ranwar_parking.gd")
 const PAAN_SHOP := preload("res://world/props/indian_street_shop.glb")
 # From OSM way 511064344, with a simplified forecourt along Hill Road.
 const ST_PETERS_FRONT := Vector3(27.5, 0.0, -362.6)
 const ST_PETERS_LOT := Rect2(22.6, -375.3, 31.0, 25.4)
+const V1_EXTENT := Rect2(-205.87, -681.16, 588.35, 861.58)
+const DEFAULT_TO_V1 := true
 # The existing generated building at the opposite end of the shelter alley.
 const STOP_FRONTAGE_POSITION := Vector3(33.91, 0.0, -329.31)
 const HILL_ROAD_SHUTTER_LOT := Vector3(-13.35, 0.0, -414.37)
@@ -46,6 +51,13 @@ const SCOOTER_START := Vector3(-8.7, 0.55, 1.5)
 const SIDEWALK_WIDTH := 2.3
 const SIDEWALK_HEIGHT := 0.12
 const ROAD_WIDTHS: Array[float] = [14.0, 10.0, 8.0, 8.0]
+const V1_ROAD_WIDTHS: Array[float] = [6.5, 7.0, 6.0, 6.0]
+const V1_HILL_LAYOUT_PATH := "res://world/areas/ranwar_v1/hill-road.json"
+const V1_VAIDYA_LAYOUT_PATH := RanwarV1Area.VAIDYA_LAYOUT_PATH
+const V1_CARRIAGEWAY_LABELS := ["", "StPetersRoadCarriageway", "WarodaEastCarriageway", "WarodaWestCarriageway"]
+const SIDEWALK_END_GAP := 9.0
+const V1_HILL_STOP_BEFORE := 29.0
+const V1_HILL_STOP_AFTER := 4.0
 const RanwarLaneGraph := preload("res://world/ranwar_lane_graph.gd")
 # Directions relative to ROAD_SOURCE, based on the bundled OSM snapshot tags.
 const AMBIENT_DIRECTIONS: Array[int] = [
@@ -59,15 +71,28 @@ const ROAD_SOURCE: Array = [
 	[Vector2(72.8284513,19.0541089), Vector2(72.8275960,19.0541387), Vector2(72.8273395,19.0541344), Vector2(72.8269875,19.0541631), Vector2(72.8266270,19.0542347), Vector2(72.8264071,19.0543412), Vector2(72.8260753,19.0546043), Vector2(72.8260536,19.0546940)]
 ]
 const GULLY_SOURCE: Array[Vector2] = [Vector2(72.8275960,19.0541387), Vector2(72.8276071,19.0542799), Vector2(72.8276677,19.0544493), Vector2(72.8277695,19.0546053), Vector2(72.8278068,19.0547279)]
+# OSM Nagrana Lane way 31217220 in the reviewed Ranwar v1 game frame, Waroda to Hill Road.
+const V1_GULLY_XZ: Array[Vector2] = [
+	Vector2(79.92, -154.18), Vector2(64.43, -157.14), Vector2(61.30, -159.73),
+	Vector2(46.43, -165.62), Vector2(36.50, -172.16), Vector2(30.39, -178.24),
+	Vector2(17.28, -183.70),
+]
 
 var lane_graph: RanwarLaneGraph
 var district_edges := RanwarDistrictEdges.new()
 var spawn_at_arrival := false
+var build_v1_foundation := false
+var hill_median_luminaires := PackedVector3Array()
+var force_legacy_area := false
 var _roads: Array[PackedVector3Array] = []
 var _gully := PackedVector3Array()
+var hill_road_layout: Dictionary = {}
+var vaidya_layout: Dictionary = {}
+var v1_parking_layout: Dictionary = {}
 var _lots: Array[Vector3] = []
 var _materials: Dictionary = {}
-var _visual_chunks := RanwarVisualChunks.new()
+var _visual_chunks: RanwarVisualChunks
+var _v1_area: RanwarV1Area
 var _meena_lot := Rect2()
 var _arrival_position := PLAYER_START
 var _arrival_yaw := 0.0
@@ -76,8 +101,11 @@ var mapped_buildings := RanwarMappedBuildings.new()
 
 
 func _ready() -> void:
+	_select_area()
+	var v1_foundation := build_v1_foundation or uses_v1_area()
 	_build_materials()
-	_box("GroundSurface", Vector3(90,-0.50,-245), Vector3(420,1,700), "ground", false)
+	if not v1_foundation:
+		_box("GroundSurface", Vector3(90,-0.50,-245), Vector3(420,1,700), "ground", false)
 	var ground := StaticBody3D.new()
 	ground.name = "Ground"
 	var floor_shape := CollisionShape3D.new()
@@ -89,33 +117,158 @@ func _ready() -> void:
 		for coordinate: Vector2 in path:
 			points.append(_project(coordinate))
 		_roads.append(points)
-	for coordinate: Vector2 in GULLY_SOURCE:
-		_gully.append(_project(coordinate))
-	lane_graph = RanwarLaneGraph.new(_roads, ROAD_WIDTHS, AMBIENT_DIRECTIONS)
-	_build_roads()
-	RanwarStreetDetail.add_to(self, _roads, ROAD_WIDTHS, _materials["asphalt"], _materials["frontage_kit"])
-	_build_gully()
-	_build_recovery_yard()
-	_build_st_peters()
-	_build_meena_hill_road()
-	_build_arrival_stop()
+	if v1_foundation:
+		for point in V1_GULLY_XZ:
+			_gully.append(Vector3(point.x, 0.0, point.y))
+	else:
+		for coordinate in GULLY_SOURCE:
+			_gully.append(_project(coordinate))
+	var widths := road_widths()
+	var route_lines := _roads.duplicate()
+	if v1_foundation:
+		var layout: Variant = JSON.parse_string(FileAccess.get_file_as_string(V1_HILL_LAYOUT_PATH))
+		if layout is Dictionary:
+			hill_road_layout = layout
+		if hill_road_layout.is_empty():
+			push_error("Ranwar v1 requires its mapped Hill Road carriageways.")
+			return
+		if build_v1_foundation or (_v1_area != null and _v1_area.has_vaidya_extension):
+			vaidya_layout = _load_vaidya_layout()
+		route_lines[0] = hill_road_points(hill_road_layout["westbound_loop"])
+	lane_graph = RanwarLaneGraph.new(route_lines, widths, AMBIENT_DIRECTIONS)
+	_build_roads(widths, v1_foundation)
+	if v1_foundation:
+		route_lines[0] = hill_road_points(hill_road_layout["westbound"])
+		route_lines.append(hill_road_points(hill_road_layout["eastbound"]))
+		widths = widths.duplicate()
+		widths.append(float(hill_road_layout["width_m"]))
+	RanwarStreetDetail.add_to(self, route_lines, widths, _materials["asphalt"], _materials["frontage_kit"])
+	if not v1_foundation:
+		_build_gully()
+	_build_footway_bollards(v1_foundation)
+	if not v1_foundation:
+		_build_recovery_yard()
+		_build_st_peters()
+		_build_meena_hill_road()
+	_build_arrival_stop(v1_foundation)
 	_build_waroda_cross()
-	_visual_chunks.name = "BackgroundFrontageVisuals"
-	add_child(_visual_chunks)
+	if not v1_foundation:
+		_visual_chunks = RanwarVisualChunks.new()
+		_visual_chunks.name = "BackgroundFrontageVisuals"
+		add_child(_visual_chunks)
 	mapped_buildings.name = "MappedBuildings"
-	mapped_buildings.configure(_materials["frontage_kit"])
+	mapped_buildings.configure(_materials["frontage_kit"], v1_foundation)
 	add_child(mapped_buildings)
-	RoofProps.add_to(self)
-	_build_frontages()
-	var visual_focus := _arrival_position if spawn_at_arrival else PLAYER_START
-	_visual_chunks.start("--stream-visual-chunks" in OS.get_cmdline_user_args(), visual_focus)
-	_build_vehicle_bays()
-	_build_boundary()
+	var visual_focus := _arrival_position if spawn_at_arrival else recovery_position()
+	if _v1_area != null:
+		add_child(_v1_area)
+		_v1_area.start(visual_focus)
+	elif not build_v1_foundation:
+		RoofProps.add_to(self)
+		_build_frontages()
+		_visual_chunks.start("--stream-visual-chunks" in OS.get_cmdline_user_args(), visual_focus)
+	_build_vehicle_bays(v1_foundation)
+	_build_boundary(V1_EXTENT if v1_foundation else RanwarDistrictEdges.EXTENT)
 	_build_markers()
 
 
+func _select_area() -> void:
+	var args := OS.get_cmdline_user_args()
+	if build_v1_foundation or force_legacy_area or "--area=legacy" in args:
+		return
+	if not DEFAULT_TO_V1 and "--area=v1" not in args:
+		return
+	var candidate := RanwarV1Area.new()
+	var parking_layout := RanwarParking.load_v1_layout()
+	if not parking_layout.is_empty() and candidate.load_tiles():
+		_v1_area = candidate
+		v1_parking_layout = parking_layout
+	else:
+		candidate.free()
+		push_warning("Ranwar v1 assets are unavailable. Using the legacy district.")
+
+
+func _load_vaidya_layout() -> Dictionary:
+	var file := FileAccess.open(V1_VAIDYA_LAYOUT_PATH, FileAccess.READ)
+	if file == null or file.get_length() > 262144:
+		return {}
+	var layout: Variant = JSON.parse_string(file.get_as_text())
+	if not layout is Dictionary or layout.get("schema_version") != 1:
+		return {}
+	var east: Variant = layout.get("east_boundary")
+	if not east is Array or east.size() < 3 or east.size() > 40:
+		return {}
+	var previous_z := V1_EXTENT.position.y
+	for point: Variant in east:
+		if not _valid_layout_point(point) or float(point[0]) < V1_EXTENT.end.x - 0.01 \
+				or float(point[1]) <= previous_z or float(point[1]) >= V1_EXTENT.end.y:
+			return {}
+		previous_z = float(point[1])
+	if not is_equal_approx(float(east[0][0]), V1_EXTENT.end.x) \
+			or not is_equal_approx(float(east[-1][0]), V1_EXTENT.end.x):
+		return {}
+	for key in ["roads", "footways"]:
+		var routes: Variant = layout.get(key, [])
+		if not routes is Array or routes.size() > 64:
+			return {}
+		for route: Variant in routes:
+			if not route is Dictionary or not route.get("points") is Array or route["points"].size() < 2:
+				return {}
+			for point: Variant in route["points"]:
+				if not _valid_layout_point(point):
+					return {}
+	var gates: Variant = layout.get("gates")
+	if not gates is Array or gates.size() > 12:
+		return {}
+	for gate: Variant in gates:
+		if not gate is Dictionary or not gate.get("label") is String \
+				or not _valid_layout_point(gate.get("center")) or not _valid_layout_point(gate.get("outside")) \
+				or float(gate.get("width_m", 0.0)) < 1.0 or float(gate["width_m"]) > 24.0:
+			return {}
+	return layout
+
+
+func _valid_layout_point(point: Variant) -> bool:
+	if not point is Array or point.size() != 2:
+		return false
+	for value: Variant in point:
+		if not (value is float or value is int) or not is_finite(float(value)) or absf(float(value)) > 2000.0:
+			return false
+	return true
+
+
+func map_road_geometry() -> Array[PackedVector3Array]:
+	var roads := _roads.duplicate()
+	for key in ["roads", "footways"]:
+		for route: Dictionary in vaidya_layout.get(key, []):
+			roads.append(hill_road_points(route["points"]))
+	return roads
+
+
+func uses_v1_area() -> bool:
+	return _v1_area != null
+
+
+func recovery_position() -> Vector3:
+	return RanwarParking.anchor(v1_parking_layout, "recovery") if uses_v1_area() else PLAYER_START
+
+
+func road_widths() -> Array[float]:
+	return V1_ROAD_WIDTHS if build_v1_foundation or uses_v1_area() else ROAD_WIDTHS
+
+
+static func hill_road_points(coordinates: Array) -> PackedVector3Array:
+	var points := PackedVector3Array()
+	for point: Array in coordinates:
+		points.append(Vector3(float(point[0]), 0.0, float(point[1])))
+	return points
+
+
+
 func visual_residency_stats() -> Dictionary:
-	return _visual_chunks.stats()
+	if _v1_area != null:
+		return _v1_area.stats()
+	return _visual_chunks.stats() if _visual_chunks != null else {}
 
 
 func arrival_position() -> Vector3:
@@ -127,7 +280,30 @@ func arrival_yaw() -> float:
 
 
 func building_entrances() -> Array[Dictionary]:
-	return mapped_buildings.entrances
+	if _v1_area == null:
+		return mapped_buildings.entrances
+	var entrances := mapped_buildings.entrances.duplicate()
+	for point: Dictionary in _v1_area.access_points:
+		var kind: String = point["kind"]
+		var owner: String = point["owner"]
+		if not kind.ends_with("_door") or not owner.is_valid_int():
+			continue
+		var way := owner.to_int()
+		if RanwarMappedBuildings.OPEN_SHOPS.has(way):
+			continue
+		var threshold := Vector3(float(point["x"]), 0.0, float(point["z"]))
+		var bearing := deg_to_rad(float(point["heading_deg"]))
+		var outward := Vector3(-sin(bearing), 0.0, -cos(bearing))
+		entrances.append({
+			"osm_way": way, "name": "Ranwar building %d" % way, "kind": kind,
+			"threshold": threshold, "outside": threshold + outward, "inside": threshold - outward,
+			"playable": false,
+		})
+	return entrances
+
+
+func area_access_points() -> Array[Dictionary]:
+	return _v1_area.access_points.duplicate(true) if _v1_area != null else []
 
 
 func facility_markers() -> Array[Dictionary]:
@@ -240,30 +416,25 @@ func _strip(label: String, from: Vector3, to: Vector3, width: float, height: flo
 	_box(label, middle, Vector3(width,height,delta.length() + 0.12), material_name, solid, atan2(delta.x,delta.z))
 
 
-func _build_roads() -> void:
+func _build_roads(widths: Array[float], v1_foundation: bool) -> void:
 	for road_index in range(_roads.size()):
 		var points: PackedVector3Array = _roads[road_index]
-		var width: float = ROAD_WIDTHS[road_index]
+		var width := widths[road_index]
+		if v1_foundation:
+			if road_index == 0:
+				_build_v1_hill_road()
+			else:
+				_build_v1_carriageway(points, width, V1_CARRIAGEWAY_LABELS[road_index])
+			continue
 		for index in range(points.size() - 1):
 			var from: Vector3 = points[index]
 			var to: Vector3 = points[index + 1]
 			var length := from.distance_to(to)
 			var along := (to-from).normalized()
-			var across := Vector3(-along.z,0.0,along.x)
 			# Keep a single collision floor under the road to avoid catching on mesh seams.
 			_strip("Road",from,to,width,0.03,0.015,"asphalt",false)
 			if length > 20.0:
-				# End curb runs before the intersection pads and gully mouths.
-				var sidewalk_start := from + along * 9.0
-				var sidewalk_end := to - along * 9.0
-				for side: float in [-1.0,1.0]:
-					var offset := across * side * ((width + SIDEWALK_WIDTH) * 0.5)
-					var midpoint := (sidewalk_start+sidewalk_end) * 0.5 + offset
-					if _distance_to_path(midpoint,_gully) < (length-18.0)*0.5+2.0:
-						continue
-					_strip("Sidewalk",sidewalk_start+offset,sidewalk_end+offset,SIDEWALK_WIDTH,SIDEWALK_HEIGHT,SIDEWALK_HEIGHT,"paving",true)
-					var edge := across * side * (width*0.5+0.12)
-					_strip("Curb",sidewalk_start+edge,sidewalk_end+edge,0.22,0.14,0.14,"curb",true)
+				_build_roadside_walkways(from + along * SIDEWALK_END_GAP, to - along * SIDEWALK_END_GAP, width)
 			if width >= 10.0:
 				var distance := 5.0
 				while distance < length-4.0:
@@ -272,6 +443,55 @@ func _build_roads() -> void:
 		# Junction pads cover small polyline corner gaps without a navigation mesh.
 		for point: Vector3 in points:
 			_box("Junction",point+Vector3(0,-0.004,0),Vector3(width,0.032,width),"asphalt",false)
+
+
+func _build_roadside_walkways(start: Vector3, end: Vector3, width: float, both_sides: bool = true) -> void:
+	var along := (end - start).normalized()
+	var across := Vector3(-along.z, 0.0, along.x)
+	for side: float in [-1.0, 1.0]:
+		if side > 0.0 and not both_sides:
+			continue
+		var offset := across * side * ((width + SIDEWALK_WIDTH) * 0.5)
+		var midpoint := (start + end) * 0.5 + offset
+		if _distance_to_path(midpoint, _gully) < start.distance_to(end) * 0.5 + 2.0:
+			continue
+		_strip("Sidewalk", start + offset, end + offset, SIDEWALK_WIDTH, SIDEWALK_HEIGHT, SIDEWALK_HEIGHT, "paving", true)
+		var edge := across * side * (width * 0.5 + 0.12)
+		_strip("Curb", start + edge, end + edge, 0.22, 0.14, 0.14, "curb", true)
+
+
+func _build_v1_carriageway(points: PackedVector3Array, width: float, label: String) -> void:
+	var path := PackedVector2Array()
+	for point in points:
+		path.append(Vector2(point.x, point.z))
+	# Match the mapped road width through bends. The v1 area supplies clipped sidewalks.
+	var outlines := Geometry2D.offset_polyline(path, width * 0.5, Geometry2D.JOIN_ROUND, Geometry2D.END_ROUND)
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for outline in outlines:
+		for index in Geometry2D.triangulate_polygon(outline):
+			var point := outline[index]
+			surface.set_normal(Vector3.UP)
+			surface.set_uv(point)
+			surface.add_vertex(Vector3(point.x, 0.015, point.y))
+	surface.index()
+	var carriageway := MeshInstance3D.new()
+	carriageway.name = label
+	carriageway.mesh = surface.commit()
+	carriageway.material_override = _materials["asphalt"]
+	add_child(carriageway)
+
+
+func _build_v1_hill_road() -> void:
+	var width := float(hill_road_layout["width_m"])
+	_build_v1_carriageway(hill_road_points(hill_road_layout["westbound"]), width, "HillRoadWestbound")
+	_build_v1_carriageway(hill_road_points(hill_road_layout["eastbound"]), width, "HillRoadEastbound")
+	for connector: Dictionary in hill_road_layout["junction_connectors"]:
+		_build_v1_carriageway(hill_road_points(connector["points"]), float(connector["width_m"]),
+			"HillRoadLink%d" % int(connector["osm_way"]))
+	var layby: Dictionary = hill_road_layout["stop_layby"]
+	_build_v1_carriageway(hill_road_points(layby["points"]), float(layby["width_m"]), "HillRoadBestLayby")
+	hill_median_luminaires = HillRoadMedian.add_to(self, hill_road_layout, _materials["asphalt"])
 
 
 func _build_gully() -> void:
@@ -305,6 +525,9 @@ func _build_gully() -> void:
 	finish_mesh.mesh = finish.commit()
 	finish_mesh.material_override = _materials["frontage_kit"]
 	add_child(finish_mesh)
+
+
+func _build_footway_bollards(v1_foundation: bool) -> void:
 	# Physical filters reinforce the on-foot-only route; clear gap is 1.1 m.
 	for endpoint: int in [0,_gully.size()-1]:
 		var point: Vector3 = _gully[endpoint]
@@ -313,7 +536,8 @@ func _build_gully() -> void:
 		var across := Vector3(-direction.z,0,direction.x)
 		var inset := 7.0 if endpoint == 0 else 10.0
 		for side: float in [-1.0,1.0]:
-			_box("FootwayBollard",point+direction*inset+across*side*0.7+Vector3(0,0.5,0),Vector3(0.3,1.0,0.3),"barrier",true)
+			_box("FootwayBollard",point+direction*inset+across*side*0.7+Vector3(0,0.5,0),
+				Vector3(0.3,1.0,0.3),"barrier",true,atan2(direction.x,direction.z) if v1_foundation else 0.0)
 
 
 func _gully_paving_corner(index: int, across: Vector3) -> Vector3:
@@ -404,7 +628,7 @@ func _build_waroda_cross() -> void:
 		_box(part[0], cross.transform * part[1], part[2], part[3], part[4], cross.rotation.y).reparent(cross)
 
 
-func _build_arrival_stop() -> void:
+func _build_arrival_stop(v1_foundation: bool) -> void:
 	var anchor := _project(BandraFacilities.ARRIVAL)
 	var hill_road := _roads[0]
 	var center := hill_road[0]
@@ -418,7 +642,22 @@ func _build_arrival_stop() -> void:
 			segment = index
 	var church_side := Vector3(-along.z, 0.0, along.x)
 	var curb_edge := ROAD_WIDTHS[0] * 0.5
-	HillRoadGround.add_to(self, hill_road[segment], hill_road[segment + 1], center, curb_edge, _materials)
+	if v1_foundation:
+		# Retain the curb under the bus and the facing storefront's approach.
+		var start := hill_road[segment]
+		var length := start.distance_to(hill_road[segment + 1])
+		var at := start.distance_to(center)
+		var first := maxf(SIDEWALK_END_GAP, at - V1_HILL_STOP_BEFORE)
+		var last := minf(length - SIDEWALK_END_GAP, at + V1_HILL_STOP_AFTER)
+		if last > first:
+			var stop_start := start + along * first
+			var stop_end := start + along * last
+			var offset := church_side * (curb_edge + SIDEWALK_WIDTH * 0.5)
+			_strip("Sidewalk", stop_start + offset, stop_end + offset, SIDEWALK_WIDTH,
+				SIDEWALK_HEIGHT, SIDEWALK_HEIGHT, "paving", true)
+			var curb := church_side * (curb_edge + 0.12)
+			_strip("Curb", stop_start + curb, stop_end + curb, 0.22, 0.14, 0.14, "curb", true)
+	HillRoadGround.add_to(self, hill_road[segment], hill_road[segment + 1], center, curb_edge, _materials, v1_foundation)
 	# Set the curbside structure west of the bend to meet the continuous pavement.
 	var shelter := center + church_side * (curb_edge + SIDEWALK_WIDTH + 1.05) - along * 3.9
 	var shelter_yaw := atan2(-church_side.x, -church_side.z)
@@ -605,13 +844,15 @@ func _add_shop_label(body: Node3D, caption: String, at: Vector3, yaw: float, pix
 	body.add_child(lettering)
 
 
-func _build_vehicle_bays() -> void:
+func _build_vehicle_bays(v1_foundation: bool) -> void:
+	_label("RANWAR / BANDRA WEST",Vector3(9.2,3.2,-32.0))
+	if v1_foundation:
+		return
 	# Paint only: preserve a continuous collision floor and all actor spawn clearances.
 	_paint_vehicle_bay("CarBay",VEHICLE_START,2.8,5.4,"paint")
 	_paint_vehicle_bay("AutoBay",RICKSHAW_START,2.4,4.4,"paint")
 	_paint_vehicle_bay("MotorcycleBay",MOTORCYCLE_START,1.8,3.8,"bay_cyan")
 	_paint_vehicle_bay("ScooterBay",SCOOTER_START,1.7,3.4,"white_paint")
-	_label("RANWAR / BANDRA WEST",Vector3(9.2,3.2,-32.0))
 	# Sparse painted training guide only; no new maneuver obstacles or route changes.
 	for index in range(5):
 		var z := -8.0-float(index)*3.0
@@ -630,8 +871,20 @@ func _paint_vehicle_bay(prefix: String, spawn: Vector3, width: float, length: fl
 	_strip(prefix+"ArrowRight",center+Vector3(0,0,-0.8),center+Vector3(0.35,0,-0.25),0.1,0.01,0.044,marking,false)
 
 
-func _build_boundary() -> void:
-	district_edges.configure(_roads, _project, _materials["asphalt"])
+func _build_boundary(extent: Rect2) -> void:
+	var bandra_outline := PackedVector2Array()
+	if not hill_road_layout.is_empty():
+		var bandra: Variant = RanwarV1Area.read_manifest().get("bandra_junction")
+		if bandra is Dictionary:
+			var outline: Variant = bandra.get("outline_xz")
+			if outline is Array and outline.size() <= RanwarDistrictEdges.MAX_BANDRA_OUTLINE_POINTS:
+				for point: Variant in outline:
+					if not _valid_layout_point(point):
+						bandra_outline.clear()
+						break
+					bandra_outline.append(Vector2(float(point[0]), float(point[1])))
+	district_edges.configure(_roads, _project, _materials["asphalt"], extent, hill_road_layout, vaidya_layout,
+		bandra_outline)
 	add_child(district_edges)
 
 

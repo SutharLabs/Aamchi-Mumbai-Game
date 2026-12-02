@@ -14,6 +14,7 @@ class USkinnedMeshComponent;
 class UAnimSequence;
 class ARanwarRoute;
 class ARanwarVehicle;
+class ARanwarBus;
 
 UCLASS()
 class MUMBAIPILOT_API ARanwarLandmark : public AActor
@@ -76,6 +77,7 @@ private:
     double UpdateLocomotion(float DeltaSeconds);
     void UpdateLandmarkFocus();
     void Interact();
+    void TransferCargo();
     void RecoverAtStop();
 
     UPROPERTY()
@@ -145,10 +147,12 @@ public:
     ARanwarGameMode();
     UClass* GetDefaultPawnClassForController_Implementation(AController* InController) override;
     ARanwarRoute* GetRoute() const { return Route.Get(); }
+    ARanwarBus* GetDoubleDecker() const { return DoubleDecker.Get(); }
 
 protected:
     void BeginPlay() override;
 
 private:
     TWeakObjectPtr<ARanwarRoute> Route;
+    TWeakObjectPtr<ARanwarBus> DoubleDecker;
 };

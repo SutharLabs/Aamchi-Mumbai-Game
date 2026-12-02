@@ -20,9 +20,26 @@ func _run() -> void:
 	await physics_frame
 
 	var mapped := world.mapped_buildings
-	_check(mapped.get_child_count() == 38, "38 selected OSM footprints supply real frontage shapes")
+	var v1_requested := "--area=v1" in OS.get_cmdline_user_args() and "--area=legacy" not in OS.get_cmdline_user_args()
+	_check(not v1_requested or world.uses_v1_area(), "an explicit v1 request loads the new district")
+	if world.uses_v1_area():
+		_check(mapped.get_child_count() == 2, "the two walk-in fixtures remain in the tiled district")
+		var access := world.area_access_points()
+		_check(access.size() == 602, "v1 catalogs the 566 doors and 36 compound gates")
+		var registered := {}
+		for venue: Dictionary in world.building_entrances():
+			var way: int = venue["osm_way"]
+			registered[way] = int(registered.get(way, 0)) + 1
+		_check(registered.size() > 300 and registered.get(360291657) == 1 and registered.get(357472313) == 1,
+			"ordinary entrances supplement the two unique mission venues")
+		_check(_gate_clear(world, access, "192598442", "church_gate"), "St Andrew's internal gate admits the player capsule")
+		_check(_gate_clear(world, access, "st_peters_frontage", "church_gate", 2.75),
+			"St Peter's frontage passage stays clear past the gate")
+		_check(_gate_clear(world, access, "255362235", "playground_gate"), "St Peter's Astro Turf gate admits the player capsule")
+	else:
+		_check(mapped.get_child_count() == 38, "38 selected OSM footprints supply real frontage shapes")
 	_check(_road_and_lane_clear(world, mapped._footprints), "all mapped footprints clear the gameplay sidewalks and Nagrana Lane")
-	var venues := world.building_entrances()
+	var venues := mapped.entrances
 	_check(venues.size() == 2, "two mapped street sites have fully modeled, open ground-floor rooms")
 	var capture := DisplayServer.get_name() != "headless" and "--capture" in OS.get_cmdline_user_args()
 	if capture:
@@ -31,6 +48,27 @@ func _run() -> void:
 		await _test_venue(world, player, venue, capture)
 	print("Ranwar building smoke: %d checks, %d failures." % [_checks, _failures])
 	quit(1 if _failures else 0)
+
+
+func _gate_clear(world: World, access: Array[Dictionary], owner: String, kind: String, inside_distance := 1.25) -> bool:
+	for gate: Dictionary in access:
+		if gate["owner"] != owner or gate["kind"] != kind:
+			continue
+		var heading := deg_to_rad(float(gate["heading_deg"]))
+		var outward := Vector3(-sin(heading), 0.0, -cos(heading))
+		var center := Vector3(float(gate["x"]), Walker.BODY_HEIGHT * 0.5 + 0.06, float(gate["z"]))
+		var capsule := CapsuleShape3D.new()
+		capsule.height = Walker.BODY_HEIGHT
+		capsule.radius = Walker.BODY_RADIUS
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = capsule
+		query.collision_mask = 1
+		query.transform.origin = center + outward * 1.25
+		query.motion = -outward * (1.25 + inside_distance)
+		var space := world.get_world_3d().direct_space_state
+		var motion := space.cast_motion(query)
+		return motion.size() == 2 and motion[0] > 0.99 and space.intersect_shape(query, 1).is_empty()
+	return false
 
 
 func _road_and_lane_clear(world: World, polygons: Array[PackedVector2Array]) -> bool:

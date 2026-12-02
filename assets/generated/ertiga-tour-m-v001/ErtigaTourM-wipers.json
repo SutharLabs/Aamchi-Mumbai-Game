@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "wipers": [
+    {
+      "part": "ErtigaTourMWiperFrontLeft",
+      "pivot_cm": [
+        103.956,
+        -13.7,
+        108.407
+      ],
+      "axis": [
+        0.6875663995742798,
+        0.0,
+        0.7261215448379517
+      ],
+      "sweep_degrees": -77.0,
+      "position": "front",
+      "triangles": 556
+    },
+    {
+      "part": "ErtigaTourMWiperFrontRight",
+      "pivot_cm": [
+        102.354,
+        54.3,
+        108.707
+      ],
+      "axis": [
+        0.6875663995742798,
+        0.0,
+        0.7261215448379517
+      ],
+      "sweep_degrees": -82.0,
+      "position": "front",
+      "triangles": 556
+    }
+  ]
+}

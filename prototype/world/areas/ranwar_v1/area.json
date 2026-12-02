@@ -1,0 +1,8566 @@
+{
+  "schema_version": 1,
+  "asset": "ranwar-v1.glb",
+  "bounds_xz": [
+    -205.87,
+    -681.16,
+    520.0,
+    385.01
+  ],
+  "source_glb_sha256": "33b95a77c3224c7af82a9aea138ebbc44461002e66a15ecea8a04b6a2b2dd2a2",
+  "tiles": [
+    {
+      "x": -3,
+      "z": -6,
+      "center_xz": [
+        -250.0,
+        -550.0
+      ],
+      "sections": [
+        "architecture",
+        "collision"
+      ]
+    },
+    {
+      "x": -3,
+      "z": -5,
+      "center_xz": [
+        -250.0,
+        -450.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": -3,
+      "z": -4,
+      "center_xz": [
+        -250.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": -3,
+      "z": -3,
+      "center_xz": [
+        -250.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": -3,
+      "z": -2,
+      "center_xz": [
+        -250.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": -3,
+      "z": -1,
+      "center_xz": [
+        -250.0,
+        -50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision"
+      ]
+    },
+    {
+      "x": -2,
+      "z": -7,
+      "center_xz": [
+        -150.0,
+        -650.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "near"
+      ]
+    },
+    {
+      "x": -2,
+      "z": -6,
+      "center_xz": [
+        -150.0,
+        -550.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": -2,
+      "z": -5,
+      "center_xz": [
+        -150.0,
+        -450.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -2,
+      "z": -4,
+      "center_xz": [
+        -150.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": -2,
+      "z": -3,
+      "center_xz": [
+        -150.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -2,
+      "z": -2,
+      "center_xz": [
+        -150.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near"
+      ]
+    },
+    {
+      "x": -2,
+      "z": -1,
+      "center_xz": [
+        -150.0,
+        -50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -2,
+      "z": 0,
+      "center_xz": [
+        -150.0,
+        50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -2,
+      "z": 1,
+      "center_xz": [
+        -150.0,
+        150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": -1,
+      "z": -7,
+      "center_xz": [
+        -50.0,
+        -650.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": -6,
+      "center_xz": [
+        -50.0,
+        -550.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": -5,
+      "center_xz": [
+        -50.0,
+        -450.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": -4,
+      "center_xz": [
+        -50.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": -3,
+      "center_xz": [
+        -50.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": -2,
+      "center_xz": [
+        -50.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": -1,
+      "center_xz": [
+        -50.0,
+        -50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": 0,
+      "center_xz": [
+        -50.0,
+        50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": 1,
+      "center_xz": [
+        -50.0,
+        150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": 2,
+      "center_xz": [
+        -50.0,
+        250.0
+      ],
+      "sections": [
+        "collision",
+        "ground",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": -1,
+      "z": 3,
+      "center_xz": [
+        -50.0,
+        350.0
+      ],
+      "sections": [
+        "collision",
+        "ground",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": -7,
+      "center_xz": [
+        50.0,
+        -650.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near"
+      ]
+    },
+    {
+      "x": 0,
+      "z": -6,
+      "center_xz": [
+        50.0,
+        -550.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": -5,
+      "center_xz": [
+        50.0,
+        -450.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": -4,
+      "center_xz": [
+        50.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": -3,
+      "center_xz": [
+        50.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": -2,
+      "center_xz": [
+        50.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": -1,
+      "center_xz": [
+        50.0,
+        -50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": 0,
+      "center_xz": [
+        50.0,
+        50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": 1,
+      "center_xz": [
+        50.0,
+        150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": 2,
+      "center_xz": [
+        50.0,
+        250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 0,
+      "z": 3,
+      "center_xz": [
+        50.0,
+        350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": -7,
+      "center_xz": [
+        150.0,
+        -650.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": -6,
+      "center_xz": [
+        150.0,
+        -550.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": 1,
+      "z": -5,
+      "center_xz": [
+        150.0,
+        -450.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": -4,
+      "center_xz": [
+        150.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": -3,
+      "center_xz": [
+        150.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": -2,
+      "center_xz": [
+        150.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": -1,
+      "center_xz": [
+        150.0,
+        -50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": 0,
+      "center_xz": [
+        150.0,
+        50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": 1,
+      "center_xz": [
+        150.0,
+        150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": 2,
+      "center_xz": [
+        150.0,
+        250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 2,
+      "z": -7,
+      "center_xz": [
+        250.0,
+        -650.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 2,
+      "z": -6,
+      "center_xz": [
+        250.0,
+        -550.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 2,
+      "z": -5,
+      "center_xz": [
+        250.0,
+        -450.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": 2,
+      "z": -4,
+      "center_xz": [
+        250.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": 2,
+      "z": -3,
+      "center_xz": [
+        250.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 2,
+      "z": -2,
+      "center_xz": [
+        250.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 2,
+      "z": -1,
+      "center_xz": [
+        250.0,
+        -50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 2,
+      "z": 0,
+      "center_xz": [
+        250.0,
+        50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 2,
+      "z": 1,
+      "center_xz": [
+        250.0,
+        150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": 2,
+      "z": 2,
+      "center_xz": [
+        250.0,
+        250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 3,
+      "z": -7,
+      "center_xz": [
+        350.0,
+        -650.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": 3,
+      "z": -6,
+      "center_xz": [
+        350.0,
+        -550.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 3,
+      "z": -5,
+      "center_xz": [
+        350.0,
+        -450.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 3,
+      "z": -4,
+      "center_xz": [
+        350.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props"
+      ]
+    },
+    {
+      "x": 3,
+      "z": -3,
+      "center_xz": [
+        350.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 3,
+      "z": -2,
+      "center_xz": [
+        350.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 3,
+      "z": -1,
+      "center_xz": [
+        350.0,
+        -50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 3,
+      "z": 0,
+      "center_xz": [
+        350.0,
+        50.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "far",
+        "ground",
+        "near",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 3,
+      "z": 1,
+      "center_xz": [
+        350.0,
+        150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": 4,
+      "z": -5,
+      "center_xz": [
+        450.0,
+        -450.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 4,
+      "z": -4,
+      "center_xz": [
+        450.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 4,
+      "z": -3,
+      "center_xz": [
+        450.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground",
+        "props",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 4,
+      "z": -2,
+      "center_xz": [
+        450.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": 5,
+      "z": -4,
+      "center_xz": [
+        550.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 5,
+      "z": -3,
+      "center_xz": [
+        550.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": 5,
+      "z": -2,
+      "center_xz": [
+        550.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": 6,
+      "z": -5,
+      "center_xz": [
+        650.0,
+        -450.0
+      ],
+      "sections": [
+        "ground"
+      ]
+    },
+    {
+      "x": 6,
+      "z": -4,
+      "center_xz": [
+        650.0,
+        -350.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 6,
+      "z": -3,
+      "center_xz": [
+        650.0,
+        -250.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 6,
+      "z": -2,
+      "center_xz": [
+        650.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 7,
+      "z": -2,
+      "center_xz": [
+        750.0,
+        -150.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    }
+  ],
+  "access_points": [
+    {
+      "x": 16.7,
+      "z": -106.28,
+      "heading_deg": 83.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "227896982",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -47.83,
+      "z": -127.94,
+      "heading_deg": 174.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "237025767",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -18.01,
+      "z": -136.15,
+      "heading_deg": 264.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "237025767",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -85.36,
+      "z": -134.25,
+      "heading_deg": 168.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "237025768",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -66.91,
+      "z": -155.81,
+      "heading_deg": 357.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "237025768",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -21.66,
+      "z": -484.91,
+      "heading_deg": 259.1,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "255362016",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 95.51,
+      "z": -352.25,
+      "heading_deg": 255.9,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "255362025",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 100.16,
+      "z": -346.0,
+      "heading_deg": 323.6,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "255362025",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -16.25,
+      "z": 13.74,
+      "heading_deg": 258.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255362038",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -32.59,
+      "z": 8.37,
+      "heading_deg": 348.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255362038",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -96.26,
+      "z": 39.41,
+      "heading_deg": 177.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362044",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 2.06,
+      "z": -283.0,
+      "heading_deg": 264.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255362056",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -23.07,
+      "z": 51.21,
+      "heading_deg": 252.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362057",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -49.57,
+      "z": 54.58,
+      "heading_deg": 162.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362057",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -19.62,
+      "z": -194.15,
+      "heading_deg": 171.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362104",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -6.67,
+      "z": -197.97,
+      "heading_deg": 261.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362104",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -14.0,
+      "z": -8.52,
+      "heading_deg": 260.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255362148",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -33.01,
+      "z": -0.84,
+      "heading_deg": 170.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255362148",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -64.82,
+      "z": -73.49,
+      "heading_deg": 355.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362155",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -21.59,
+      "z": -175.93,
+      "heading_deg": 352.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362189",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -74.59,
+      "z": -19.8,
+      "heading_deg": 264.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362224",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -102.97,
+      "z": -11.85,
+      "heading_deg": 264.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362224",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -82.79,
+      "z": 70.53,
+      "heading_deg": 187.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255362227",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -106.87,
+      "z": 74.46,
+      "heading_deg": 235.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255362227",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -32.1,
+      "z": -71.93,
+      "heading_deg": 357.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362228",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -31.25,
+      "z": -20.41,
+      "heading_deg": 174.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362231",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -50.5,
+      "z": -31.04,
+      "heading_deg": 174.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362231",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -39.02,
+      "z": -23.61,
+      "heading_deg": 84.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362231",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 9.99,
+      "z": -38.24,
+      "heading_deg": 83.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363720",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 10.7,
+      "z": 7.05,
+      "heading_deg": 346.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363737",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 6.67,
+      "z": 12.79,
+      "heading_deg": 76.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363737",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -46.46,
+      "z": -196.05,
+      "heading_deg": 172.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363739",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -38.07,
+      "z": -197.2,
+      "heading_deg": 262.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363739",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -59.05,
+      "z": -231.29,
+      "heading_deg": 343.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363740",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 3.24,
+      "z": -14.5,
+      "heading_deg": 72.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363741",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 14.9,
+      "z": -18.93,
+      "heading_deg": 252.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363741",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -16.32,
+      "z": -91.29,
+      "heading_deg": 178.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363743",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 3.55,
+      "z": -485.05,
+      "heading_deg": 99.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363746",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 4.27,
+      "z": -495.41,
+      "heading_deg": 9.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363746",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 219.52,
+      "z": 57.38,
+      "heading_deg": 272.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255363747",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -75.7,
+      "z": -190.49,
+      "heading_deg": 355.6,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255363750",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -40.73,
+      "z": -103.03,
+      "heading_deg": 268.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363751",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 249.55,
+      "z": 58.95,
+      "heading_deg": 3.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363763",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 270.14,
+      "z": 92.46,
+      "heading_deg": 183.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363763",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": 62.66,
+      "z": 92.54,
+      "heading_deg": 268.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363764",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 8.01,
+      "z": -471.64,
+      "heading_deg": 97.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255363765",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -56.74,
+      "z": -170.64,
+      "heading_deg": 345.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363773",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 25.23,
+      "z": -70.28,
+      "heading_deg": 350.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363774",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 12.18,
+      "z": -67.08,
+      "heading_deg": 80.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255363774",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 146.64,
+      "z": 10.84,
+      "heading_deg": 351.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284735",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 159.7,
+      "z": 22.3,
+      "heading_deg": 261.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284735",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 63.72,
+      "z": 65.73,
+      "heading_deg": 174.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356284757",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 61.75,
+      "z": 50.16,
+      "heading_deg": 354.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356284757",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 177.23,
+      "z": -2.93,
+      "heading_deg": 170.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284761",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 171.12,
+      "z": 12.15,
+      "heading_deg": 354.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284804",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 167.94,
+      "z": 21.28,
+      "heading_deg": 84.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284804",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 217.98,
+      "z": -72.61,
+      "heading_deg": 267.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284818",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 195.76,
+      "z": 11.59,
+      "heading_deg": 359.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284830",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 217.0,
+      "z": 12.97,
+      "heading_deg": 272.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284830",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 215.89,
+      "z": -20.59,
+      "heading_deg": 269.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356284870",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 214.41,
+      "z": 43.99,
+      "heading_deg": 272.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356284907",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 175.55,
+      "z": 49.2,
+      "heading_deg": 351.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356284992",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 168.82,
+      "z": 99.44,
+      "heading_deg": 175.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356284992",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": 243.73,
+      "z": 21.11,
+      "heading_deg": 92.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356295168",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 282.84,
+      "z": 40.61,
+      "heading_deg": 182.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356295169",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 218.5,
+      "z": -105.47,
+      "heading_deg": 265.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356295170",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 172.48,
+      "z": -114.05,
+      "heading_deg": 3.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356295170",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": 291.96,
+      "z": -27.95,
+      "heading_deg": 314.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356295171",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 303.62,
+      "z": -56.99,
+      "heading_deg": 151.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356295174",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 285.13,
+      "z": 23.3,
+      "heading_deg": 182.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356295176",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 290.08,
+      "z": -63.28,
+      "heading_deg": 151.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356295181",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 306.85,
+      "z": -15.92,
+      "heading_deg": 312.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356295186",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 312.41,
+      "z": -517.39,
+      "heading_deg": 20.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356414933",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 301.7,
+      "z": -625.13,
+      "heading_deg": 291.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356414956",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 286.64,
+      "z": -619.26,
+      "heading_deg": 111.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356414956",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 276.19,
+      "z": -580.67,
+      "heading_deg": 114.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356414957",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 305.95,
+      "z": -598.21,
+      "heading_deg": 294.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356414957",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 263.26,
+      "z": -608.46,
+      "heading_deg": 114.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356414958",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 270.69,
+      "z": -598.26,
+      "heading_deg": 204.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356414958",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 309.89,
+      "z": -530.12,
+      "heading_deg": 201.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356414976",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 292.77,
+      "z": -572.61,
+      "heading_deg": 21.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356414976",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": 302.87,
+      "z": -132.72,
+      "heading_deg": 65.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425941",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 174.95,
+      "z": -21.0,
+      "heading_deg": 172.6,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425942",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 221.66,
+      "z": -537.71,
+      "heading_deg": 203.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425948",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 195.38,
+      "z": -446.1,
+      "heading_deg": 104.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425949",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 277.66,
+      "z": -47.18,
+      "heading_deg": 313.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425951",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 150.74,
+      "z": -499.83,
+      "heading_deg": 94.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425952",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 324.61,
+      "z": -214.99,
+      "heading_deg": 343.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425957",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 184.75,
+      "z": -166.81,
+      "heading_deg": 259.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425958",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 143.61,
+      "z": -191.17,
+      "heading_deg": 258.6,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425960",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 259.69,
+      "z": -142.34,
+      "heading_deg": 199.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425961",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 199.29,
+      "z": -191.14,
+      "heading_deg": 72.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425963",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 93.35,
+      "z": -213.68,
+      "heading_deg": 77.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425965",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 17.3,
+      "z": -546.94,
+      "heading_deg": 184.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425966",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 26.74,
+      "z": -549.88,
+      "heading_deg": 274.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425966",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 215.98,
+      "z": -179.35,
+      "heading_deg": 312.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425968",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 113.37,
+      "z": -84.9,
+      "heading_deg": 90.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425970",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 139.86,
+      "z": -99.25,
+      "heading_deg": 1.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425970",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": 137.86,
+      "z": -376.59,
+      "heading_deg": 263.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425973",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 33.93,
+      "z": -590.29,
+      "heading_deg": 173.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425976",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 191.13,
+      "z": -405.55,
+      "heading_deg": 107.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425977",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 170.99,
+      "z": -559.71,
+      "heading_deg": 87.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425978",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 237.73,
+      "z": -6.76,
+      "heading_deg": 91.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425979",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 188.31,
+      "z": -521.36,
+      "heading_deg": 355.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425980",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 266.6,
+      "z": -84.68,
+      "heading_deg": 148.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425981",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 36.22,
+      "z": -524.18,
+      "heading_deg": 75.6,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425982",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 151.83,
+      "z": -169.55,
+      "heading_deg": 84.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425983",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 248.29,
+      "z": -315.97,
+      "heading_deg": 200.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425985",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 196.78,
+      "z": -89.99,
+      "heading_deg": 269.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425987",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 239.1,
+      "z": -180.4,
+      "heading_deg": 108.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425988",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 146.66,
+      "z": -208.45,
+      "heading_deg": 261.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425989",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 114.5,
+      "z": -25.63,
+      "heading_deg": 88.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425990",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 225.81,
+      "z": -232.78,
+      "heading_deg": 245.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425992",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 215.45,
+      "z": -230.03,
+      "heading_deg": 155.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425992",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 20.51,
+      "z": -583.11,
+      "heading_deg": 177.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356425993",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 78.99,
+      "z": -100.18,
+      "heading_deg": 86.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425995",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 219.69,
+      "z": -131.05,
+      "heading_deg": 230.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425996",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 99.98,
+      "z": -255.69,
+      "heading_deg": 71.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425997",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 102.62,
+      "z": -245.61,
+      "heading_deg": 161.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356425997",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 92.12,
+      "z": -225.27,
+      "heading_deg": 75.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425998",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 106.6,
+      "z": -231.68,
+      "heading_deg": 345.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356425998",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 35.93,
+      "z": -11.09,
+      "heading_deg": 66.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356426000",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 186.79,
+      "z": -190.83,
+      "heading_deg": 259.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426001",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 77.13,
+      "z": -557.23,
+      "heading_deg": 74.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426003",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 48.28,
+      "z": 16.07,
+      "heading_deg": 349.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426006",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 226.44,
+      "z": -386.14,
+      "heading_deg": 11.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356426007",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 72.84,
+      "z": -498.94,
+      "heading_deg": 165.6,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426009",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 97.4,
+      "z": -510.95,
+      "heading_deg": 166.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426009",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": 154.33,
+      "z": -204.28,
+      "heading_deg": 82.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426010",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 107.79,
+      "z": -277.92,
+      "heading_deg": 62.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356426011",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 126.84,
+      "z": -281.52,
+      "heading_deg": 332.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356426011",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 238.43,
+      "z": -92.76,
+      "heading_deg": 312.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356426012",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 197.41,
+      "z": -225.05,
+      "heading_deg": 247.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426014",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 194.0,
+      "z": -239.94,
+      "heading_deg": 337.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426014",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 147.53,
+      "z": -258.75,
+      "heading_deg": 51.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426015",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 168.56,
+      "z": -247.03,
+      "heading_deg": 227.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426015",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 288.88,
+      "z": -167.96,
+      "heading_deg": 186.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426016",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 138.23,
+      "z": -171.01,
+      "heading_deg": 260.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426017",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 66.32,
+      "z": -589.37,
+      "heading_deg": 111.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356426018",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 140.78,
+      "z": -587.28,
+      "heading_deg": 264.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356446026",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 173.29,
+      "z": -587.6,
+      "heading_deg": 78.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356446033",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 146.65,
+      "z": -527.12,
+      "heading_deg": 91.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356446036",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 139.62,
+      "z": -563.68,
+      "heading_deg": 267.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356446043",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 118.38,
+      "z": -560.74,
+      "heading_deg": 87.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "356446043",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 40.04,
+      "z": -550.76,
+      "heading_deg": 89.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356446044",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 141.44,
+      "z": -546.13,
+      "heading_deg": 270.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356446048",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 143.33,
+      "z": -511.12,
+      "heading_deg": 278.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "356446062",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 24.96,
+      "z": -523.87,
+      "heading_deg": 269.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356446067",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 16.75,
+      "z": -536.11,
+      "heading_deg": 359.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356446067",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 55.48,
+      "z": -573.4,
+      "heading_deg": 357.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356446069",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 47.34,
+      "z": -219.54,
+      "heading_deg": 154.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472044",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 24.65,
+      "z": -233.42,
+      "heading_deg": 64.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472044",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 183.1,
+      "z": -407.94,
+      "heading_deg": 284.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472050",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 12.12,
+      "z": 110.28,
+      "heading_deg": 347.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472059",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 8.62,
+      "z": 116.9,
+      "heading_deg": 77.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472059",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 242.49,
+      "z": -220.46,
+      "heading_deg": 345.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472069",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 232.53,
+      "z": -219.44,
+      "heading_deg": 75.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472069",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 256.98,
+      "z": -70.75,
+      "heading_deg": 314.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472071",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 215.08,
+      "z": -260.15,
+      "heading_deg": 252.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472087",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 192.96,
+      "z": -372.31,
+      "heading_deg": 277.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472090",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 182.1,
+      "z": -372.54,
+      "heading_deg": 10.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472090",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 133.45,
+      "z": -45.61,
+      "heading_deg": 172.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472113",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 101.29,
+      "z": -145.27,
+      "heading_deg": 168.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472120",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 148.27,
+      "z": -361.6,
+      "heading_deg": 83.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472126",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 215.46,
+      "z": -342.81,
+      "heading_deg": 109.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472154",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 233.99,
+      "z": -285.73,
+      "heading_deg": 87.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472155",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 75.89,
+      "z": -231.74,
+      "heading_deg": 242.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472165",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 267.42,
+      "z": -59.31,
+      "heading_deg": 312.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472168",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 68.5,
+      "z": -101.0,
+      "heading_deg": 256.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472169",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 218.15,
+      "z": -215.53,
+      "heading_deg": 254.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472170",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 214.06,
+      "z": -222.54,
+      "heading_deg": 344.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472170",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 312.0,
+      "z": -227.72,
+      "heading_deg": 153.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472177",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -101.02,
+      "z": 106.2,
+      "heading_deg": 86.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472181",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 198.1,
+      "z": -370.94,
+      "heading_deg": 103.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472184",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 303.55,
+      "z": -156.0,
+      "heading_deg": 189.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472185",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 188.45,
+      "z": -398.23,
+      "heading_deg": 284.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472189",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 94.11,
+      "z": -168.18,
+      "heading_deg": 80.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472197",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 73.28,
+      "z": -121.8,
+      "heading_deg": 264.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472206",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 182.58,
+      "z": -413.58,
+      "heading_deg": 275.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472219",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 267.29,
+      "z": -278.52,
+      "heading_deg": 107.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472241",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 239.18,
+      "z": -374.16,
+      "heading_deg": 17.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472248",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 78.68,
+      "z": -195.92,
+      "heading_deg": 257.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472255",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 73.38,
+      "z": -199.19,
+      "heading_deg": 348.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472255",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -99.78,
+      "z": 119.3,
+      "heading_deg": 83.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472272",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 222.46,
+      "z": -403.12,
+      "heading_deg": 202.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472275",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 240.31,
+      "z": -246.64,
+      "heading_deg": 348.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472277",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 237.51,
+      "z": -238.03,
+      "heading_deg": 78.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472277",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 195.99,
+      "z": -345.02,
+      "heading_deg": 270.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472278",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -84.83,
+      "z": 86.88,
+      "heading_deg": 355.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472304",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 225.86,
+      "z": -255.4,
+      "heading_deg": 338.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472309",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 229.2,
+      "z": -248.66,
+      "heading_deg": 248.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472309",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 155.06,
+      "z": -447.85,
+      "heading_deg": 84.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472313",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 27.44,
+      "z": -80.3,
+      "heading_deg": 171.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472330",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 281.87,
+      "z": -280.56,
+      "heading_deg": 111.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472353",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 55.93,
+      "z": -82.75,
+      "heading_deg": 258.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472356",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 173.8,
+      "z": -372.16,
+      "heading_deg": 173.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472367",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 178.67,
+      "z": -373.82,
+      "heading_deg": 263.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472367",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 67.44,
+      "z": -178.6,
+      "heading_deg": 346.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472369",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 74.58,
+      "z": -171.26,
+      "heading_deg": 256.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472369",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 203.46,
+      "z": -0.1,
+      "heading_deg": 178.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472376",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 215.92,
+      "z": -4.92,
+      "heading_deg": 268.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472376",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 263.9,
+      "z": -329.9,
+      "heading_deg": 291.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472384",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 218.03,
+      "z": -412.95,
+      "heading_deg": 201.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472385",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 291.93,
+      "z": -227.32,
+      "heading_deg": 338.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472398",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 146.45,
+      "z": -60.21,
+      "heading_deg": 85.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472406",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 81.24,
+      "z": -251.07,
+      "heading_deg": 241.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472409",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 284.52,
+      "z": -305.69,
+      "heading_deg": 23.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "357472425",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 222.47,
+      "z": -281.24,
+      "heading_deg": 83.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472426",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 25.45,
+      "z": -199.89,
+      "heading_deg": 72.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472441",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 111.56,
+      "z": -557.19,
+      "heading_deg": 260.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "357472468",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 19.9,
+      "z": -134.89,
+      "heading_deg": 83.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "358887812",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -64.48,
+      "z": -288.82,
+      "heading_deg": 9.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291638",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -50.59,
+      "z": -259.05,
+      "heading_deg": 279.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291638",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -84.19,
+      "z": -285.66,
+      "heading_deg": 99.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291638",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 227.28,
+      "z": -353.08,
+      "heading_deg": 97.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "360291651",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 198.64,
+      "z": -611.62,
+      "heading_deg": 74.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291654",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -14.26,
+      "z": -345.45,
+      "heading_deg": 359.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "360291657",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -0.64,
+      "z": -343.04,
+      "heading_deg": 269.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "360291657",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 247.83,
+      "z": 42.47,
+      "heading_deg": 180.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291660",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -14.39,
+      "z": -241.29,
+      "heading_deg": 340.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291662",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -19.3,
+      "z": -227.4,
+      "heading_deg": 160.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291662",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 2.6,
+      "z": -315.52,
+      "heading_deg": 269.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "360291667",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -35.3,
+      "z": -362.93,
+      "heading_deg": 179.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291672",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -35.06,
+      "z": -403.37,
+      "heading_deg": 359.6,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291672",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": 247.14,
+      "z": -117.94,
+      "heading_deg": 60.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360448405",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 99.15,
+      "z": 35.27,
+      "heading_deg": 171.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "360448408",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 110.0,
+      "z": -33.68,
+      "heading_deg": 170.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "360448411",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 99.46,
+      "z": -36.46,
+      "heading_deg": 80.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "360448411",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 237.58,
+      "z": -340.25,
+      "heading_deg": 108.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "360448414",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 205.9,
+      "z": -438.14,
+      "heading_deg": 107.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "360448416",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 99.5,
+      "z": -45.63,
+      "heading_deg": 81.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "360448418",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 177.04,
+      "z": 126.19,
+      "heading_deg": 356.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "360448420",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 103.67,
+      "z": 6.64,
+      "heading_deg": 344.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "360448422",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 79.97,
+      "z": -24.01,
+      "heading_deg": 331.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "360448427",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 79.58,
+      "z": -10.0,
+      "heading_deg": 241.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "360448427",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 42.67,
+      "z": 10.61,
+      "heading_deg": 160.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "360448431",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 101.83,
+      "z": 51.28,
+      "heading_deg": 80.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360448435",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 105.87,
+      "z": -30.41,
+      "heading_deg": 253.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "360448436",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 169.36,
+      "z": 113.87,
+      "heading_deg": 180.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360448438",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 94.25,
+      "z": 52.59,
+      "heading_deg": 260.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360448444",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 287.33,
+      "z": -33.59,
+      "heading_deg": 313.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "431727537",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 275.06,
+      "z": -74.88,
+      "heading_deg": 148.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "437261262",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 124.99,
+      "z": -225.45,
+      "heading_deg": 343.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "437261538",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 272.17,
+      "z": -150.34,
+      "heading_deg": 191.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "440047125",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 316.97,
+      "z": -159.77,
+      "heading_deg": 186.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "440047253",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 314.74,
+      "z": -220.44,
+      "heading_deg": 340.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "541428940",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 274.77,
+      "z": -254.17,
+      "heading_deg": 142.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "541742743",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 229.13,
+      "z": -206.7,
+      "heading_deg": 68.6,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "541742745",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 315.5,
+      "z": 21.94,
+      "heading_deg": 271.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "541760152",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 260.77,
+      "z": -249.99,
+      "heading_deg": 158.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "543770894",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 258.12,
+      "z": -257.89,
+      "heading_deg": 69.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "543770894",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 3.75,
+      "z": 29.72,
+      "heading_deg": 78.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "543967762",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 299.64,
+      "z": 41.19,
+      "heading_deg": 183.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "544807218",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 264.11,
+      "z": 42.25,
+      "heading_deg": 180.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "544807221",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 233.36,
+      "z": 11.63,
+      "heading_deg": 92.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "544807224",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 232.7,
+      "z": -22.81,
+      "heading_deg": 92.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "544807227",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 82.53,
+      "z": -25.47,
+      "heading_deg": 160.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "544807231",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 76.3,
+      "z": -55.98,
+      "heading_deg": 77.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "544807233",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 140.13,
+      "z": 1.29,
+      "heading_deg": 188.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "544807234",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 112.78,
+      "z": -7.75,
+      "heading_deg": 86.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "544807234",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 119.75,
+      "z": 3.01,
+      "heading_deg": 178.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "544807237",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 106.81,
+      "z": 0.6,
+      "heading_deg": 85.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "544807237",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 101.3,
+      "z": -543.31,
+      "heading_deg": 349.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "545339671",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 123.61,
+      "z": -472.7,
+      "heading_deg": 0.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "545339672",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 150.35,
+      "z": -436.16,
+      "heading_deg": 267.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "545339673",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 150.57,
+      "z": -428.53,
+      "heading_deg": 266.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "545339674",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 154.91,
+      "z": -440.61,
+      "heading_deg": 91.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "545339675",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 136.55,
+      "z": -472.11,
+      "heading_deg": 358.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "545339676",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -4.11,
+      "z": -377.65,
+      "heading_deg": 268.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "545621116",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -9.7,
+      "z": -356.0,
+      "heading_deg": 177.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "545621116",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -3.0,
+      "z": -395.13,
+      "heading_deg": 266.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "545621118",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 219.23,
+      "z": -287.02,
+      "heading_deg": 264.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "636625081",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 214.94,
+      "z": -288.47,
+      "heading_deg": 354.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "636625081",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 156.52,
+      "z": -376.01,
+      "heading_deg": 85.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "636625085",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 161.18,
+      "z": -374.65,
+      "heading_deg": 175.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "636625085",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 161.17,
+      "z": -472.73,
+      "heading_deg": 108.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "636625088",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 168.19,
+      "z": -472.46,
+      "heading_deg": 198.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "636625088",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 186.78,
+      "z": -416.32,
+      "heading_deg": 109.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "636625091",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 184.92,
+      "z": -427.28,
+      "heading_deg": 107.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "636625093",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 209.15,
+      "z": -477.08,
+      "heading_deg": 40.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "636625095",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 174.2,
+      "z": -444.41,
+      "heading_deg": 283.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "636625097",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 136.81,
+      "z": -132.67,
+      "heading_deg": 177.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "783730704",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 143.19,
+      "z": -616.56,
+      "heading_deg": 261.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "791877643",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 139.76,
+      "z": -569.47,
+      "heading_deg": 269.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086683",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 124.71,
+      "z": -573.66,
+      "heading_deg": 86.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086683",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 138.65,
+      "z": -577.99,
+      "heading_deg": 267.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086684",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 140.8,
+      "z": -603.63,
+      "heading_deg": 261.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086685",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 111.81,
+      "z": -620.6,
+      "heading_deg": 81.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086686",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 140.74,
+      "z": -555.45,
+      "heading_deg": 269.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086687",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 117.43,
+      "z": -551.68,
+      "heading_deg": 88.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086687",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 140.78,
+      "z": -536.55,
+      "heading_deg": 270.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086688",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 113.35,
+      "z": -542.35,
+      "heading_deg": 87.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086689",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 142.89,
+      "z": -527.6,
+      "heading_deg": 273.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086690",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 158.74,
+      "z": -480.69,
+      "heading_deg": 189.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086691",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 155.64,
+      "z": -482.48,
+      "heading_deg": 101.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086691",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 153.71,
+      "z": -487.23,
+      "heading_deg": 104.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086692",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 147.88,
+      "z": -518.18,
+      "heading_deg": 97.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086693",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 153.44,
+      "z": -513.64,
+      "heading_deg": 187.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086693",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 145.33,
+      "z": -558.39,
+      "heading_deg": 87.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086694",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 161.94,
+      "z": -559.83,
+      "heading_deg": 84.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086695",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 146.37,
+      "z": -569.55,
+      "heading_deg": 87.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "792086696",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 144.93,
+      "z": -582.89,
+      "heading_deg": 88.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086697",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 144.68,
+      "z": -591.85,
+      "heading_deg": 85.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "792086698",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 156.83,
+      "z": -592.85,
+      "heading_deg": 353.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086699",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 145.15,
+      "z": -597.75,
+      "heading_deg": 83.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086700",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 152.63,
+      "z": -596.89,
+      "heading_deg": 263.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086700",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 169.43,
+      "z": -594.23,
+      "heading_deg": 353.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086701",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 167.02,
+      "z": -569.86,
+      "heading_deg": 353.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086702",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 157.62,
+      "z": -568.59,
+      "heading_deg": 84.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086703",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 171.91,
+      "z": -578.0,
+      "heading_deg": 85.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086704",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 197.58,
+      "z": -578.38,
+      "heading_deg": 83.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086705",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 190.6,
+      "z": -580.44,
+      "heading_deg": 353.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086706",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 199.23,
+      "z": -552.07,
+      "heading_deg": 265.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086707",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 194.84,
+      "z": -536.18,
+      "heading_deg": 176.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086708",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 189.31,
+      "z": -547.79,
+      "heading_deg": 87.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086709",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 180.92,
+      "z": -573.07,
+      "heading_deg": 355.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086710",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 190.13,
+      "z": -568.68,
+      "heading_deg": 353.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086711",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 173.33,
+      "z": -536.2,
+      "heading_deg": 176.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086712",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 157.21,
+      "z": -511.62,
+      "heading_deg": 5.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086713",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 149.91,
+      "z": -508.51,
+      "heading_deg": 95.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086713",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 171.17,
+      "z": -486.33,
+      "heading_deg": 103.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086714",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 196.33,
+      "z": -482.23,
+      "heading_deg": 192.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086715",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 201.68,
+      "z": -486.68,
+      "heading_deg": 192.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086716",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 181.55,
+      "z": -471.14,
+      "heading_deg": 193.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086717",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 172.46,
+      "z": -479.88,
+      "heading_deg": 106.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086718",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 189.43,
+      "z": -480.24,
+      "heading_deg": 196.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086719",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 94.29,
+      "z": -201.7,
+      "heading_deg": 80.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086720",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 114.59,
+      "z": -132.44,
+      "heading_deg": 176.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086721",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 104.08,
+      "z": -130.91,
+      "heading_deg": 262.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086722",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 98.82,
+      "z": -124.54,
+      "heading_deg": 172.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086722",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 80.5,
+      "z": -129.34,
+      "heading_deg": 84.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086723",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 85.91,
+      "z": -134.54,
+      "heading_deg": 352.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086723",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 82.93,
+      "z": -152.01,
+      "heading_deg": 84.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086724",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 83.57,
+      "z": -137.08,
+      "heading_deg": 173.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086724",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 90.21,
+      "z": -178.42,
+      "heading_deg": 76.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086725",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 75.69,
+      "z": -150.96,
+      "heading_deg": 265.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086726",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 70.81,
+      "z": -152.34,
+      "heading_deg": 355.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086726",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 75.06,
+      "z": -139.34,
+      "heading_deg": 268.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086727",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 75.01,
+      "z": -133.65,
+      "heading_deg": 264.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086728",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 70.81,
+      "z": -111.52,
+      "heading_deg": 264.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086729",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 76.7,
+      "z": -110.97,
+      "heading_deg": 83.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086730",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 78.2,
+      "z": -119.23,
+      "heading_deg": 84.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086731",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 90.59,
+      "z": -120.31,
+      "heading_deg": 265.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086731",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 60.64,
+      "z": -35.1,
+      "heading_deg": 340.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086732",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 67.25,
+      "z": -26.0,
+      "heading_deg": 249.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086732",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 116.78,
+      "z": -76.75,
+      "heading_deg": 86.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086733",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 130.58,
+      "z": -65.06,
+      "heading_deg": 85.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086734",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 142.22,
+      "z": -79.53,
+      "heading_deg": 355.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086735",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 154.65,
+      "z": -27.15,
+      "heading_deg": 173.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086736",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 251.07,
+      "z": -284.24,
+      "heading_deg": 276.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086737",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 244.07,
+      "z": -260.84,
+      "heading_deg": 160.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086738",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 246.97,
+      "z": -265.96,
+      "heading_deg": 250.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086738",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 255.61,
+      "z": -277.22,
+      "heading_deg": 104.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086739",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 262.07,
+      "z": -287.95,
+      "heading_deg": 114.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086740",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 268.95,
+      "z": -294.6,
+      "heading_deg": 117.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086741",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 287.15,
+      "z": -294.33,
+      "heading_deg": 115.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086742",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 292.32,
+      "z": -236.13,
+      "heading_deg": 155.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086743",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 300.89,
+      "z": -231.88,
+      "heading_deg": 154.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086744",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 207.15,
+      "z": -319.88,
+      "heading_deg": 108.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086745",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 212.03,
+      "z": -308.77,
+      "heading_deg": 100.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086746",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 217.63,
+      "z": -307.45,
+      "heading_deg": 187.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086746",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 222.06,
+      "z": -316.35,
+      "heading_deg": 359.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086747",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 254.64,
+      "z": -297.1,
+      "heading_deg": 111.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086748",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 231.0,
+      "z": -322.08,
+      "heading_deg": 108.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086749",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 249.01,
+      "z": -296.32,
+      "heading_deg": 191.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086750",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 282.97,
+      "z": -293.88,
+      "heading_deg": 297.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086751",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 296.01,
+      "z": -287.81,
+      "heading_deg": 21.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086752",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 200.07,
+      "z": -349.6,
+      "heading_deg": 101.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086753",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 200.31,
+      "z": -361.27,
+      "heading_deg": 99.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "792086754",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 258.45,
+      "z": -348.12,
+      "heading_deg": 194.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "792086755",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 50.94,
+      "z": -56.83,
+      "heading_deg": 238.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "840493790",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 1.46,
+      "z": -601.91,
+      "heading_deg": 94.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "840493791",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 150.86,
+      "z": -419.9,
+      "heading_deg": 267.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464138",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 148.26,
+      "z": -406.29,
+      "heading_deg": 179.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464138",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 153.09,
+      "z": -389.36,
+      "heading_deg": 85.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464139",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 155.44,
+      "z": -404.59,
+      "heading_deg": 86.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464140",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 179.07,
+      "z": -427.19,
+      "heading_deg": 285.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464141",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 165.69,
+      "z": -390.63,
+      "heading_deg": 82.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464142",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 155.96,
+      "z": -419.29,
+      "heading_deg": 90.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464143",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 160.76,
+      "z": -425.56,
+      "heading_deg": 0.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464143",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 176.93,
+      "z": -432.3,
+      "heading_deg": 286.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464144",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 170.52,
+      "z": -453.09,
+      "heading_deg": 297.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464145",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 181.56,
+      "z": -382.77,
+      "heading_deg": 177.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464146",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 195.09,
+      "z": -358.44,
+      "heading_deg": 270.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464147",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 140.01,
+      "z": -342.73,
+      "heading_deg": 68.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464148",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 144.79,
+      "z": -339.46,
+      "heading_deg": 155.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464148",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 143.62,
+      "z": -307.45,
+      "heading_deg": 160.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "913464149",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 154.22,
+      "z": -307.7,
+      "heading_deg": 241.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "913464149",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 154.86,
+      "z": -334.41,
+      "heading_deg": 154.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464151",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 207.56,
+      "z": -448.44,
+      "heading_deg": 22.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464152",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 183.26,
+      "z": -438.25,
+      "heading_deg": 102.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464153",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 197.35,
+      "z": -429.68,
+      "heading_deg": 100.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464154",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 193.39,
+      "z": -401.58,
+      "heading_deg": 107.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464155",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 197.47,
+      "z": -388.36,
+      "heading_deg": 191.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464156",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 194.88,
+      "z": -390.99,
+      "heading_deg": 101.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464156",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 221.7,
+      "z": -397.96,
+      "heading_deg": 12.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464157",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 211.75,
+      "z": -390.64,
+      "heading_deg": 102.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464157",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 196.33,
+      "z": -339.57,
+      "heading_deg": 280.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464158",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 199.58,
+      "z": -330.49,
+      "heading_deg": 278.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464159",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 192.82,
+      "z": -320.31,
+      "heading_deg": 174.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464159",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 182.38,
+      "z": -334.04,
+      "heading_deg": 176.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464160",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 178.8,
+      "z": -327.56,
+      "heading_deg": 176.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464161",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 142.03,
+      "z": -453.13,
+      "heading_deg": 271.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464162",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 174.51,
+      "z": -302.61,
+      "heading_deg": 79.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464163",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 185.94,
+      "z": -302.82,
+      "heading_deg": 250.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464163",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 189.38,
+      "z": -286.89,
+      "heading_deg": 66.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464166",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 227.15,
+      "z": -374.31,
+      "heading_deg": 7.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464167",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 201.87,
+      "z": -354.15,
+      "heading_deg": 97.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464168",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 202.96,
+      "z": -336.51,
+      "heading_deg": 101.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464169",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 210.97,
+      "z": -330.92,
+      "heading_deg": 98.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464170",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 221.1,
+      "z": -298.01,
+      "heading_deg": 81.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464171",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 227.43,
+      "z": -263.4,
+      "heading_deg": 123.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464172",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 225.75,
+      "z": -269.27,
+      "heading_deg": 63.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "913464172",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 237.13,
+      "z": -309.72,
+      "heading_deg": 117.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464173",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 283.5,
+      "z": -328.97,
+      "heading_deg": 303.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464174",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 286.63,
+      "z": -321.5,
+      "heading_deg": 304.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464175",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 280.88,
+      "z": -308.3,
+      "heading_deg": 294.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "913464176",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 137.38,
+      "z": -329.37,
+      "heading_deg": 67.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1013670601",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 144.06,
+      "z": -331.23,
+      "heading_deg": 337.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1013670601",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 163.06,
+      "z": -134.16,
+      "heading_deg": 270.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1019695968",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 117.06,
+      "z": -122.54,
+      "heading_deg": 176.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1019696442",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 108.32,
+      "z": -118.03,
+      "heading_deg": 264.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698305",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 95.06,
+      "z": -115.53,
+      "heading_deg": 83.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698305",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 107.03,
+      "z": -109.04,
+      "heading_deg": 265.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698306",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 112.89,
+      "z": -103.29,
+      "heading_deg": 90.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1019698307",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 124.86,
+      "z": -115.19,
+      "heading_deg": 353.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698308",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 159.5,
+      "z": -121.22,
+      "heading_deg": 178.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698309",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 203.0,
+      "z": -120.43,
+      "heading_deg": 163.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698310",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 206.87,
+      "z": -124.68,
+      "heading_deg": 250.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698310",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 92.87,
+      "z": -47.74,
+      "heading_deg": 168.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1019698311",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 100.48,
+      "z": -71.28,
+      "heading_deg": 320.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698312",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 104.65,
+      "z": -62.27,
+      "heading_deg": 173.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698312",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 111.26,
+      "z": -68.52,
+      "heading_deg": 352.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1019698313",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 104.58,
+      "z": -71.96,
+      "heading_deg": 86.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698314",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 109.78,
+      "z": -76.1,
+      "heading_deg": 354.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698314",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 71.89,
+      "z": -73.83,
+      "heading_deg": 354.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698315",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 68.6,
+      "z": -68.23,
+      "heading_deg": 82.0,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698315",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 66.83,
+      "z": -60.92,
+      "heading_deg": 81.5,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698316",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 70.16,
+      "z": -79.92,
+      "heading_deg": 84.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698317",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 75.18,
+      "z": -77.16,
+      "heading_deg": 174.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1019698317",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 199.35,
+      "z": -381.35,
+      "heading_deg": 103.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1119898193",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 93.5,
+      "z": -134.93,
+      "heading_deg": 174.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1119898195",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 58.06,
+      "z": -43.01,
+      "heading_deg": 72.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1119898198",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 65.64,
+      "z": -37.98,
+      "heading_deg": 162.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1119898198",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 144.92,
+      "z": -350.99,
+      "heading_deg": 88.7,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1119898199",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 263.97,
+      "z": -241.76,
+      "heading_deg": 338.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1222612279",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 278.56,
+      "z": -228.96,
+      "heading_deg": 340.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1222612280",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 218.39,
+      "z": -259.22,
+      "heading_deg": 338.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1222612281",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 7.44,
+      "z": 85.6,
+      "heading_deg": 82.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1222825328",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 3.05,
+      "z": 47.34,
+      "heading_deg": 86.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1222825329",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 7.79,
+      "z": 52.92,
+      "heading_deg": 177.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1222825329",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 147.59,
+      "z": -621.98,
+      "heading_deg": 81.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1225441922",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 169.42,
+      "z": -613.07,
+      "heading_deg": 264.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1225441923",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 170.99,
+      "z": -599.82,
+      "heading_deg": 79.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1225441924",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 168.8,
+      "z": -602.08,
+      "heading_deg": 264.2,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "1225441925",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 34.4,
+      "z": -176.36,
+      "heading_deg": 135.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1227731049",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 69.5,
+      "z": -158.95,
+      "heading_deg": 166.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1227731050",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 75.44,
+      "z": -160.97,
+      "heading_deg": 256.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1227731050",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 298.48,
+      "z": -328.71,
+      "heading_deg": 19.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1236536844",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 289.53,
+      "z": -324.25,
+      "heading_deg": 80.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1236536844",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 111.31,
+      "z": 94.24,
+      "heading_deg": 269.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1253873347",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 112.3,
+      "z": 120.66,
+      "heading_deg": 358.0,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1253873348",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 128.84,
+      "z": 121.28,
+      "heading_deg": 357.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1253873349",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 249.17,
+      "z": -591.61,
+      "heading_deg": 292.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1309612147",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 83.62,
+      "z": -225.18,
+      "heading_deg": 260.7,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "1317387800",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 76.59,
+      "z": -202.41,
+      "heading_deg": 170.3,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1326192536",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 81.34,
+      "z": -209.96,
+      "heading_deg": 260.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1326192536",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 320.01,
+      "z": -22.6,
+      "heading_deg": 142.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1326239083",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 20.03,
+      "z": 4.26,
+      "heading_deg": 165.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1367986695",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 19.17,
+      "z": -2.23,
+      "heading_deg": 77.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1367986695",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 185.07,
+      "z": -55.55,
+      "heading_deg": 267.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1414318015",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 233.37,
+      "z": -143.41,
+      "heading_deg": 290.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1414318017",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 187.81,
+      "z": -249.81,
+      "heading_deg": 95.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1414318018",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 184.83,
+      "z": -252.0,
+      "heading_deg": 167.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1414318018",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 119.36,
+      "z": -298.4,
+      "heading_deg": 66.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1414318019",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 124.01,
+      "z": -293.9,
+      "heading_deg": 156.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1414318019",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 236.56,
+      "z": 64.62,
+      "heading_deg": 1.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1414978142",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 262.47,
+      "z": 102.72,
+      "heading_deg": 181.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1414978143",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 262.25,
+      "z": 95.02,
+      "heading_deg": 1.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1414978143",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": 90.92,
+      "z": 100.05,
+      "heading_deg": 173.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421601969",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 110.62,
+      "z": 64.81,
+      "heading_deg": 175.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421601973",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 87.18,
+      "z": 2.0,
+      "heading_deg": 352.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1421601975",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 99.69,
+      "z": -21.46,
+      "heading_deg": 251.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421601976",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 91.42,
+      "z": -21.23,
+      "heading_deg": 71.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421601976",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 121.97,
+      "z": -236.26,
+      "heading_deg": 162.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889446",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 142.37,
+      "z": -320.84,
+      "heading_deg": 158.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889450",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 136.25,
+      "z": -325.58,
+      "heading_deg": 68.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889450",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 168.48,
+      "z": -327.4,
+      "heading_deg": 158.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1421889451",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 201.62,
+      "z": -313.16,
+      "heading_deg": 292.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889452",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 199.08,
+      "z": -315.54,
+      "heading_deg": 9.6,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889452",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 208.75,
+      "z": -301.92,
+      "heading_deg": 267.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889453",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 206.16,
+      "z": -303.04,
+      "heading_deg": 357.4,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889453",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 187.73,
+      "z": -317.05,
+      "heading_deg": 76.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889454",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 187.03,
+      "z": -299.22,
+      "heading_deg": 81.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889455",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 191.1,
+      "z": -308.25,
+      "heading_deg": 351.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889456",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 222.9,
+      "z": -285.45,
+      "heading_deg": 84.2,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889457",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 224.83,
+      "z": -274.08,
+      "heading_deg": 80.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1421889458",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 225.93,
+      "z": -271.88,
+      "heading_deg": 158.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1421889458",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 205.32,
+      "z": -277.25,
+      "heading_deg": 260.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889459",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 214.16,
+      "z": -274.78,
+      "heading_deg": 260.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889460",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 211.61,
+      "z": -288.78,
+      "heading_deg": 355.5,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889461",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 203.99,
+      "z": -329.81,
+      "heading_deg": 97.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889462",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 146.16,
+      "z": -355.89,
+      "heading_deg": 84.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889463",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 151.24,
+      "z": -369.49,
+      "heading_deg": 81.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889464",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 153.73,
+      "z": -374.11,
+      "heading_deg": 352.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889464",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": 176.22,
+      "z": -369.67,
+      "heading_deg": 352.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1421889466",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 154.14,
+      "z": -396.47,
+      "heading_deg": 85.1,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1421889467",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 155.73,
+      "z": -435.38,
+      "heading_deg": 91.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889468",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 155.96,
+      "z": -431.02,
+      "heading_deg": 91.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889469",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 156.24,
+      "z": -427.25,
+      "heading_deg": 91.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889470",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 140.51,
+      "z": -444.28,
+      "heading_deg": 267.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1421889471",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 147.81,
+      "z": -493.24,
+      "heading_deg": 273.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1422164506",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 145.49,
+      "z": -501.4,
+      "heading_deg": 278.3,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "1422164507",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 144.61,
+      "z": -506.29,
+      "heading_deg": 278.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1422164508",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 142.99,
+      "z": -521.38,
+      "heading_deg": 277.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1422164509",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 144.98,
+      "z": -587.0,
+      "heading_deg": 86.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1422164510",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 144.66,
+      "z": -577.47,
+      "heading_deg": 88.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1422164511",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 140.97,
+      "z": -594.59,
+      "heading_deg": 262.8,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1422164512",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 216.97,
+      "z": -621.48,
+      "heading_deg": 260.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1422164523",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 45.09,
+      "z": 109.73,
+      "heading_deg": 82.3,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1423339100",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 71.76,
+      "z": 34.53,
+      "heading_deg": 353.6,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1423339101",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 70.77,
+      "z": 43.36,
+      "heading_deg": 173.7,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1423339101",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -21.84,
+      "z": -571.86,
+      "heading_deg": 276.2,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1571449437",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -96.11,
+      "z": -111.04,
+      "heading_deg": 265.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "237025766",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -120.47,
+      "z": -100.53,
+      "heading_deg": 175.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "237025766",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -36.65,
+      "z": -524.61,
+      "heading_deg": 266.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362022",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -58.08,
+      "z": -505.23,
+      "heading_deg": 266.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362022",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -99.45,
+      "z": -436.12,
+      "heading_deg": 186.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362027",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -55.86,
+      "z": -446.61,
+      "heading_deg": 186.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362027",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -126.67,
+      "z": -196.75,
+      "heading_deg": 351.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362053",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -137.49,
+      "z": -376.1,
+      "heading_deg": 355.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362065",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -132.75,
+      "z": -468.82,
+      "heading_deg": 182.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362069",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -89.12,
+      "z": -204.71,
+      "heading_deg": 172.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255362071",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -137.8,
+      "z": -577.88,
+      "heading_deg": 359.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362119",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -137.03,
+      "z": -401.93,
+      "heading_deg": 358.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255362144",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -102.59,
+      "z": -191.03,
+      "heading_deg": 353.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362178",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -105.29,
+      "z": -305.36,
+      "heading_deg": 263.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362199",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -142.2,
+      "z": 75.61,
+      "heading_deg": 170.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362217",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -98.05,
+      "z": -70.98,
+      "heading_deg": 355.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255362222",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -122.66,
+      "z": -181.09,
+      "heading_deg": 352.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255363761",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -68.39,
+      "z": -585.47,
+      "heading_deg": 276.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255365484",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -69.46,
+      "z": -553.7,
+      "heading_deg": 263.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "255365492",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -25.85,
+      "z": -601.0,
+      "heading_deg": 275.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255365522",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -25.45,
+      "z": -627.13,
+      "heading_deg": 274.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255365526",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -35.39,
+      "z": -626.73,
+      "heading_deg": 274.9,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "255365526",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -31.17,
+      "z": -550.27,
+      "heading_deg": 264.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "255365606",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -138.06,
+      "z": -590.69,
+      "heading_deg": 185.5,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "356467205",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -121.04,
+      "z": 96.44,
+      "heading_deg": 3.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472447",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -104.7,
+      "z": 103.9,
+      "heading_deg": 273.8,
+      "width": 1.1,
+      "kind": "shop_stair_door",
+      "owner": "357472447",
+      "layer": 2,
+      "entrance": "side"
+    },
+    {
+      "x": -108.76,
+      "z": -262.05,
+      "heading_deg": 255.0,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "358887794",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -93.31,
+      "z": -365.7,
+      "heading_deg": 180.0,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "360291634",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -95.96,
+      "z": -347.81,
+      "heading_deg": 267.8,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "360291634",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -73.55,
+      "z": -623.05,
+      "heading_deg": 275.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291637",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -75.52,
+      "z": -607.42,
+      "heading_deg": 185.1,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291637",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -110.18,
+      "z": -214.2,
+      "heading_deg": 174.2,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291661",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -67.87,
+      "z": -366.28,
+      "heading_deg": 178.7,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291670",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -65.83,
+      "z": -349.42,
+      "heading_deg": 352.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291671",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -81.31,
+      "z": -341.87,
+      "heading_deg": 352.8,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "360291671",
+      "layer": 2,
+      "entrance": "second"
+    },
+    {
+      "x": -133.34,
+      "z": 118.14,
+      "heading_deg": 271.6,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "545708743",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -128.91,
+      "z": -204.72,
+      "heading_deg": 170.9,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1423339103",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -122.22,
+      "z": -217.13,
+      "heading_deg": 262.1,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1423339104",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -121.25,
+      "z": -222.94,
+      "heading_deg": 264.9,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1423339105",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": -120.75,
+      "z": -229.7,
+      "heading_deg": 262.4,
+      "width": 1.0,
+      "kind": "building_door",
+      "owner": "1423339106",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 38.28,
+      "z": -384.46,
+      "heading_deg": 359.5,
+      "width": 5.2,
+      "kind": "landmark_door",
+      "owner": "511064344",
+      "layer": 2,
+      "entrance": "main",
+      "source": "kit"
+    },
+    {
+      "x": -55.83,
+      "z": 126.96,
+      "heading_deg": 353.5,
+      "width": 3.2,
+      "kind": "landmark_door",
+      "owner": "kit_st_andrews_church",
+      "layer": 2,
+      "entrance": "main",
+      "source": "kit"
+    },
+    {
+      "x": 16.98,
+      "z": -412.8,
+      "heading_deg": 185.5,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "kit_st_peters_hall",
+      "layer": 2,
+      "entrance": "main",
+      "source": "L2"
+    },
+    {
+      "x": 12.24,
+      "z": -410.34,
+      "heading_deg": 95.5,
+      "width": 3.6,
+      "kind": "church_gate",
+      "owner": "st_peters_frontage",
+      "layer": 2,
+      "enclosure": "St. Peter's Church",
+      "role": "main",
+      "source": "kit"
+    },
+    {
+      "x": -54.84,
+      "z": 88.85,
+      "heading_deg": 6.1,
+      "width": 4.2,
+      "kind": "church_gate",
+      "owner": "st_andrews_gate_and_wall",
+      "layer": 2,
+      "enclosure": "Saint Andrew's",
+      "role": "main",
+      "source": "kit"
+    },
+    {
+      "x": 307.07,
+      "z": -451.13,
+      "heading_deg": 293.7,
+      "width": 3.8,
+      "kind": "playground_gate",
+      "owner": "vaidya_ground",
+      "layer": 2,
+      "enclosure": "General Arun Kumar Vaidya Playground",
+      "role": "main",
+      "source": "kit",
+      "gate_object": "L2_gate_kit_vaidya_ground_leaves"
+    },
+    {
+      "x": 17.46,
+      "z": -330.07,
+      "heading_deg": 92.3,
+      "width": 5.2,
+      "kind": "school_gate",
+      "owner": "152632013",
+      "layer": 2,
+      "enclosure": "St. Stanislaus High School",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_school_gate_03"
+    },
+    {
+      "x": 139.01,
+      "z": -353.89,
+      "heading_deg": 251.8,
+      "width": 3.7,
+      "kind": "service_gate",
+      "owner": "152632013",
+      "layer": 2,
+      "enclosure": "St. Stanislaus High School",
+      "role": "service",
+      "source": "wall",
+      "gate_object": "L2_gate_service_gate_04"
+    },
+    {
+      "x": -162.73,
+      "z": -426.58,
+      "heading_deg": 180.7,
+      "width": 5.2,
+      "kind": "school_gate",
+      "owner": "237025763",
+      "layer": 2,
+      "enclosure": "St Joseph's Convent (Girls School)",
+      "role": "main",
+      "source": "wall osm",
+      "gate_object": "L2_gate_school_gate_05"
+    },
+    {
+      "x": -12.95,
+      "z": -442.04,
+      "heading_deg": 278.6,
+      "width": 3.7,
+      "kind": "service_gate",
+      "owner": "237025763",
+      "layer": 2,
+      "enclosure": "St Joseph's Convent (Girls School)",
+      "role": "service",
+      "source": "wall",
+      "gate_object": "L2_gate_service_gate_06"
+    },
+    {
+      "x": -148.15,
+      "z": -92.23,
+      "heading_deg": 176.1,
+      "width": 5.2,
+      "kind": "school_gate",
+      "owner": "202919075",
+      "layer": 2,
+      "enclosure": "St Andrew's School",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_school_gate_07"
+    },
+    {
+      "x": 184.09,
+      "z": 119.4,
+      "heading_deg": 89.7,
+      "width": 5.2,
+      "kind": "campus_gate",
+      "owner": "1382543527",
+      "layer": 2,
+      "enclosure": "Mehboob Studio",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_campus_gate_08"
+    },
+    {
+      "x": 271.17,
+      "z": 55.02,
+      "heading_deg": 2.8,
+      "width": 3.7,
+      "kind": "service_gate",
+      "owner": "1382543527",
+      "layer": 2,
+      "enclosure": "Mehboob Studio",
+      "role": "service",
+      "source": "wall",
+      "gate_object": "L2_gate_service_gate_09"
+    },
+    {
+      "x": 324.85,
+      "z": -343.54,
+      "heading_deg": 200.2,
+      "width": 3.7,
+      "kind": "service_gate",
+      "owner": "39903051",
+      "layer": 2,
+      "enclosure": "General Arun Kumar Vaidya Playground",
+      "role": "service",
+      "source": "wall",
+      "gate_object": "L2_gate_service_gate_10"
+    },
+    {
+      "x": -134.74,
+      "z": -91.22,
+      "heading_deg": 176.0,
+      "width": 5.2,
+      "kind": "campus_gate",
+      "owner": "31213763",
+      "layer": 2,
+      "enclosure": "Holy Family Hospital, Mumbai",
+      "role": "main",
+      "source": "wall osm",
+      "gate_object": "L2_gate_campus_gate_11"
+    },
+    {
+      "x": -6.97,
+      "z": -151.55,
+      "heading_deg": 264.8,
+      "width": 3.7,
+      "kind": "service_gate",
+      "owner": "31213763",
+      "layer": 2,
+      "enclosure": "Holy Family Hospital, Mumbai",
+      "role": "service",
+      "source": "wall",
+      "gate_object": "L2_gate_service_gate_12"
+    },
+    {
+      "x": 333.38,
+      "z": -233.55,
+      "heading_deg": 192.9,
+      "width": 5.2,
+      "kind": "school_gate",
+      "owner": "192598440",
+      "layer": 2,
+      "enclosure": "Mumbai Educational Trust",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_school_gate_13"
+    },
+    {
+      "x": -13.45,
+      "z": 82.0,
+      "heading_deg": 270.2,
+      "width": 2.7,
+      "kind": "cemetery_gate",
+      "owner": "192598445",
+      "layer": 2,
+      "enclosure": "St. Andrew's Church Cemetery",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_cemetery_gate_14"
+    },
+    {
+      "x": -55.22,
+      "z": 97.79,
+      "heading_deg": 108.4,
+      "width": 3.7,
+      "kind": "service_gate",
+      "owner": "192598445",
+      "layer": 2,
+      "enclosure": "St. Andrew's Church Cemetery",
+      "role": "service",
+      "source": "wall",
+      "gate_object": "L2_gate_service_gate_15"
+    },
+    {
+      "x": -152.32,
+      "z": -112.07,
+      "heading_deg": 175.3,
+      "width": 4.35,
+      "kind": "playground_gate",
+      "owner": "237025762",
+      "layer": 2,
+      "enclosure": "St Andrews' Turf Park",
+      "role": "main",
+      "source": "wall nested",
+      "gate_object": "L2_gate_playground_gate_16"
+    },
+    {
+      "x": 41.79,
+      "z": -431.77,
+      "heading_deg": 166.9,
+      "width": 4.35,
+      "kind": "playground_gate",
+      "owner": "255362235",
+      "layer": 2,
+      "enclosure": "Astro Turf",
+      "role": "main",
+      "source": "site",
+      "gate_object": "L2_gate_playground_gate_17"
+    },
+    {
+      "x": -176.46,
+      "z": 33.35,
+      "heading_deg": 174.5,
+      "width": 4.35,
+      "kind": "playground_gate",
+      "owner": "255362234",
+      "layer": 2,
+      "enclosure": "Peace Heaven Playground",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_playground_gate_18"
+    },
+    {
+      "x": 25.89,
+      "z": -301.55,
+      "heading_deg": 88.4,
+      "width": 4.35,
+      "kind": "playground_gate",
+      "owner": "553178708",
+      "layer": 2,
+      "enclosure": "Back Ground",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_playground_gate_19"
+    },
+    {
+      "x": 53.68,
+      "z": -396.46,
+      "heading_deg": 83.6,
+      "width": 4.35,
+      "kind": "playground_gate",
+      "owner": "553178709",
+      "layer": 2,
+      "enclosure": "Front Ground",
+      "role": "main",
+      "source": "wall nested",
+      "gate_object": "L2_gate_playground_gate_20"
+    },
+    {
+      "x": 308.38,
+      "z": -624.09,
+      "heading_deg": 111.5,
+      "width": 5.85,
+      "kind": "society_gate",
+      "owner": "356414949",
+      "layer": 2,
+      "enclosure": "construction 356414949",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_society_gate_21"
+    },
+    {
+      "x": 329.24,
+      "z": -374.39,
+      "heading_deg": 21.9,
+      "width": 4.35,
+      "kind": "playground_gate",
+      "owner": "39903050",
+      "layer": 2,
+      "enclosure": "pitch 39903050",
+      "role": "main",
+      "source": "wall nested",
+      "gate_object": "L2_gate_playground_gate_22"
+    },
+    {
+      "x": 30.49,
+      "z": 116.11,
+      "heading_deg": 348.0,
+      "width": 5.85,
+      "kind": "society_gate",
+      "owner": "1412316693",
+      "layer": 2,
+      "enclosure": "construction 1412316693",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_society_gate_23"
+    },
+    {
+      "x": 105.28,
+      "z": -490.99,
+      "heading_deg": 166.8,
+      "width": 4.35,
+      "kind": "playground_gate",
+      "owner": "553215524",
+      "layer": 2,
+      "enclosure": "recreation_ground 553215524",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_playground_gate_24"
+    },
+    {
+      "x": 25.84,
+      "z": -262.82,
+      "heading_deg": 66.3,
+      "width": 4.35,
+      "kind": "playground_gate",
+      "owner": "553178707",
+      "layer": 2,
+      "enclosure": "pitch 553178707",
+      "role": "main",
+      "source": "wall",
+      "gate_object": "L2_gate_playground_gate_25"
+    },
+    {
+      "x": 21.76,
+      "z": -390.59,
+      "heading_deg": 178.2,
+      "width": 2.7,
+      "kind": "cemetery_gate",
+      "owner": "511068768",
+      "layer": 2,
+      "enclosure": "St. Peter's Cemetery",
+      "role": "main",
+      "source": "wall nested",
+      "gate_object": "L2_gate_cemetery_gate_26"
+    },
+    {
+      "x": 23.96,
+      "z": -410.53,
+      "heading_deg": 179.3,
+      "width": 3.7,
+      "kind": "service_gate",
+      "owner": "511074894",
+      "layer": 2,
+      "enclosure": "pitch 511074894",
+      "role": "main",
+      "source": "wall nested",
+      "gate_object": "L2_gate_service_gate_27"
+    },
+    {
+      "x": 150.29,
+      "z": -627.61,
+      "heading_deg": 79.5,
+      "width": 2.0,
+      "kind": "garden_gate",
+      "owner": "1225441926",
+      "layer": 2,
+      "enclosure": "St. Joseph's Chapel",
+      "role": "main",
+      "source": "free-standing",
+      "gate_object": "L2_gate_garden_gate_28"
+    },
+    {
+      "x": 287.47,
+      "z": -504.67,
+      "heading_deg": 290.2,
+      "width": 2.0,
+      "kind": "garden_gate",
+      "owner": "479425377",
+      "layer": 2,
+      "enclosure": "General Arun Kumar Vaidya Garden",
+      "role": "main",
+      "source": "free-standing",
+      "gate_object": "L2_gate_garden_gate_29"
+    },
+    {
+      "x": -55.85,
+      "z": 124.89,
+      "heading_deg": 352.8,
+      "width": 4.2,
+      "kind": "church_gate",
+      "owner": "192598442",
+      "layer": 2,
+      "enclosure": "Saint Andrew's",
+      "role": "internal",
+      "source": "internal",
+      "gate_object": "L2_gate_church_gate_30",
+      "internal": true
+    },
+    {
+      "x": -7.55,
+      "z": -145.27,
+      "heading_deg": 264.5,
+      "width": 5.2,
+      "kind": "campus_gate",
+      "owner": "31213763",
+      "layer": 2,
+      "enclosure": "Holy Family Hospital, Mumbai",
+      "role": "gap",
+      "source": "gap",
+      "gate_object": "L2_gate_campus_gate_31"
+    },
+    {
+      "x": -9.79,
+      "z": -122.23,
+      "heading_deg": 264.2,
+      "width": 5.2,
+      "kind": "campus_gate",
+      "owner": "31213763",
+      "layer": 2,
+      "enclosure": "Holy Family Hospital, Mumbai",
+      "role": "gap",
+      "source": "gap",
+      "gate_object": "L2_gate_campus_gate_32"
+    },
+    {
+      "x": -102.34,
+      "z": -88.88,
+      "heading_deg": 175.0,
+      "width": 5.2,
+      "kind": "campus_gate",
+      "owner": "31213763",
+      "layer": 2,
+      "enclosure": "Holy Family Hospital, Mumbai",
+      "role": "gap",
+      "source": "gap",
+      "gate_object": "L2_gate_campus_gate_33"
+    },
+    {
+      "x": 307.15,
+      "z": -334.2,
+      "heading_deg": 22.5,
+      "width": 3.0,
+      "kind": "school_gate",
+      "owner": "192598440",
+      "layer": 2,
+      "enclosure": "Mumbai Educational Trust",
+      "role": "gap",
+      "source": "gap",
+      "model": "none"
+    },
+    {
+      "x": 273.17,
+      "z": -444.39,
+      "heading_deg": 199.0,
+      "width": 2.84,
+      "kind": "garden_gate",
+      "owner": "479425377",
+      "layer": 2,
+      "enclosure": "General Arun Kumar Vaidya Garden",
+      "role": "shared edge",
+      "source": "gap shared",
+      "model": "none"
+    }
+  ],
+  "playable_outline_xz": [
+    [
+      -205.87,
+      -681.16
+    ],
+    [
+      382.48,
+      -681.16
+    ],
+    [
+      382.48,
+      -369
+    ],
+    [
+      403,
+      -355
+    ],
+    [
+      481,
+      -343
+    ],
+    [
+      520,
+      -259
+    ],
+    [
+      519,
+      -252
+    ],
+    [
+      439,
+      -212
+    ],
+    [
+      415,
+      -206
+    ],
+    [
+      423,
+      -170
+    ],
+    [
+      423,
+      -147
+    ],
+    [
+      414,
+      -140
+    ],
+    [
+      382.48,
+      -137
+    ],
+    [
+      382.48,
+      180.42
+    ],
+    [
+      133.074,
+      180.42
+    ],
+    [
+      152.95,
+      189.399
+    ],
+    [
+      193.961,
+      198.609
+    ],
+    [
+      264.297,
+      216.313
+    ],
+    [
+      269.534,
+      219.37
+    ],
+    [
+      273.801,
+      223.678
+    ],
+    [
+      276.807,
+      228.943
+    ],
+    [
+      278.349,
+      234.807
+    ],
+    [
+      278.419,
+      240.027
+    ],
+    [
+      277.037,
+      245.931
+    ],
+    [
+      274.174,
+      251.276
+    ],
+    [
+      264.642,
+      262.609
+    ],
+    [
+      258.622,
+      265.989
+    ],
+    [
+      253.563,
+      267.279
+    ],
+    [
+      247.5,
+      267.317
+    ],
+    [
+      183.534,
+      251.646
+    ],
+    [
+      139.69,
+      242.884
+    ],
+    [
+      83.081,
+      215.5
+    ],
+    [
+      57.884,
+      215.5
+    ],
+    [
+      56.225,
+      222.575
+    ],
+    [
+      52.403,
+      248.291
+    ],
+    [
+      49.965,
+      286.877
+    ],
+    [
+      50.967,
+      309.299
+    ],
+    [
+      57.671,
+      335.238
+    ],
+    [
+      62.775,
+      341.645
+    ],
+    [
+      65.497,
+      347.57
+    ],
+    [
+      66.551,
+      353.216
+    ],
+    [
+      66.15,
+      359.724
+    ],
+    [
+      63.724,
+      366.604
+    ],
+    [
+      59.954,
+      371.924
+    ],
+    [
+      55.592,
+      375.66
+    ],
+    [
+      42.989,
+      383.615
+    ],
+    [
+      36.62,
+      385.01
+    ],
+    [
+      30.88,
+      384.834
+    ],
+    [
+      24.607,
+      383.054
+    ],
+    [
+      18.403,
+      379.214
+    ],
+    [
+      11.651,
+      370.404
+    ],
+    [
+      11.978,
+      372.753
+    ],
+    [
+      10.702,
+      377.662
+    ],
+    [
+      7.644,
+      381.709
+    ],
+    [
+      3.271,
+      384.278
+    ],
+    [
+      -1.753,
+      384.978
+    ],
+    [
+      -6.662,
+      383.702
+    ],
+    [
+      -10.709,
+      380.644
+    ],
+    [
+      -13.278,
+      376.271
+    ],
+    [
+      -21.926,
+      350.385
+    ],
+    [
+      -24.985,
+      320.367
+    ],
+    [
+      -22.925,
+      278.603
+    ],
+    [
+      -18.925,
+      241.603
+    ],
+    [
+      -17.406,
+      236.763
+    ],
+    [
+      -14.151,
+      232.873
+    ],
+    [
+      -9.655,
+      230.524
+    ],
+    [
+      -4.603,
+      230.075
+    ],
+    [
+      -2.406,
+      230.765
+    ],
+    [
+      3.125,
+      202.042
+    ],
+    [
+      6.27,
+      195.458
+    ],
+    [
+      11.789,
+      189.743
+    ],
+    [
+      12.93,
+      180.42
+    ],
+    [
+      -205.87,
+      180.42
+    ]
+  ],
+  "vaidya_layout_sha256": "56ddb02fe2a5a63deb311807b75a5a52516502b950a0722d575737bffb0dfefa",
+  "bandra_junction": {
+    "outline_xz": [
+      [
+        133.074,
+        180.42
+      ],
+      [
+        152.95,
+        189.399
+      ],
+      [
+        193.961,
+        198.609
+      ],
+      [
+        264.297,
+        216.313
+      ],
+      [
+        269.534,
+        219.37
+      ],
+      [
+        273.801,
+        223.678
+      ],
+      [
+        276.807,
+        228.943
+      ],
+      [
+        278.349,
+        234.807
+      ],
+      [
+        278.419,
+        240.027
+      ],
+      [
+        277.037,
+        245.931
+      ],
+      [
+        274.174,
+        251.276
+      ],
+      [
+        264.642,
+        262.609
+      ],
+      [
+        258.622,
+        265.989
+      ],
+      [
+        253.563,
+        267.279
+      ],
+      [
+        247.5,
+        267.317
+      ],
+      [
+        183.534,
+        251.646
+      ],
+      [
+        139.69,
+        242.884
+      ],
+      [
+        83.081,
+        215.5
+      ],
+      [
+        57.884,
+        215.5
+      ],
+      [
+        56.225,
+        222.575
+      ],
+      [
+        52.403,
+        248.291
+      ],
+      [
+        49.965,
+        286.877
+      ],
+      [
+        50.967,
+        309.299
+      ],
+      [
+        57.671,
+        335.238
+      ],
+      [
+        62.775,
+        341.645
+      ],
+      [
+        65.497,
+        347.57
+      ],
+      [
+        66.551,
+        353.216
+      ],
+      [
+        66.15,
+        359.724
+      ],
+      [
+        63.724,
+        366.604
+      ],
+      [
+        59.954,
+        371.924
+      ],
+      [
+        55.592,
+        375.66
+      ],
+      [
+        42.989,
+        383.615
+      ],
+      [
+        36.62,
+        385.01
+      ],
+      [
+        30.88,
+        384.834
+      ],
+      [
+        24.607,
+        383.054
+      ],
+      [
+        18.403,
+        379.214
+      ],
+      [
+        11.651,
+        370.404
+      ],
+      [
+        11.978,
+        372.753
+      ],
+      [
+        10.702,
+        377.662
+      ],
+      [
+        7.644,
+        381.709
+      ],
+      [
+        3.271,
+        384.278
+      ],
+      [
+        -1.753,
+        384.978
+      ],
+      [
+        -6.662,
+        383.702
+      ],
+      [
+        -10.709,
+        380.644
+      ],
+      [
+        -13.278,
+        376.271
+      ],
+      [
+        -21.926,
+        350.385
+      ],
+      [
+        -24.985,
+        320.367
+      ],
+      [
+        -22.925,
+        278.603
+      ],
+      [
+        -18.925,
+        241.603
+      ],
+      [
+        -17.406,
+        236.763
+      ],
+      [
+        -14.151,
+        232.873
+      ],
+      [
+        -9.655,
+        230.524
+      ],
+      [
+        -4.603,
+        230.075
+      ],
+      [
+        -2.406,
+        230.765
+      ],
+      [
+        3.125,
+        202.042
+      ],
+      [
+        6.27,
+        195.458
+      ],
+      [
+        11.789,
+        189.743
+      ],
+      [
+        12.93,
+        180.42
+      ]
+    ],
+    "roads": [
+      {
+        "name": "Hill Road",
+        "points": [
+          [
+            14.31,
+            145.92
+          ],
+          [
+            35.1452,
+            157.3374
+          ],
+          [
+            46.2042,
+            163.3936
+          ]
+        ],
+        "width_m": 6.5
+      },
+      {
+        "name": "Hill Road",
+        "points": [
+          [
+            2.23,
+            143.64
+          ],
+          [
+            2.65,
+            144.67
+          ],
+          [
+            6.45,
+            149.55
+          ],
+          [
+            33.2637,
+            162.4063
+          ]
+        ],
+        "width_m": 6.5
+      },
+      {
+        "name": "Hill Road",
+        "points": [
+          [
+            46.2042,
+            163.3936
+          ],
+          [
+            80.4244,
+            182.1374
+          ],
+          [
+            83.14247445722873,
+            183.36556325790295
+          ]
+        ],
+        "width_m": 6.5
+      },
+      {
+        "name": "Hill Road",
+        "points": [
+          [
+            33.26,
+            162.41
+          ],
+          [
+            43.71,
+            168.49
+          ],
+          [
+            69.29,
+            182.43
+          ],
+          [
+            82.0,
+            189.4
+          ]
+        ],
+        "width_m": 6.5
+      },
+      {
+        "name": "Hill Road",
+        "points": [
+          [
+            33.2637,
+            162.4063
+          ],
+          [
+            35.1452,
+            157.3374
+          ]
+        ],
+        "width_m": 6.5
+      },
+      {
+        "name": "Hill Road",
+        "points": [
+          [
+            43.71,
+            168.49
+          ],
+          [
+            46.2,
+            163.39
+          ]
+        ],
+        "width_m": 6.5
+      },
+      {
+        "name": "B.J. Road",
+        "points": [
+          [
+            26.99432615446622,
+            209.4
+          ],
+          [
+            32.3883,
+            180.3846
+          ],
+          [
+            32.7657,
+            171.1397
+          ],
+          [
+            33.002,
+            166.8351
+          ],
+          [
+            33.2637,
+            162.4063
+          ]
+        ],
+        "width_m": 5.6
+      },
+      {
+        "name": "B.J. Road",
+        "points": [
+          [
+            43.71,
+            168.49
+          ],
+          [
+            42.29,
+            174.16
+          ],
+          [
+            40.22,
+            182.46
+          ],
+          [
+            37.14,
+            194.74
+          ],
+          [
+            33.8,
+            208.7
+          ]
+        ],
+        "width_m": 5.6
+      },
+      {
+        "name": "Hill Road",
+        "points": [
+          [
+            83.142,
+            183.366
+          ],
+          [
+            101.538,
+            191.678
+          ],
+          [
+            109.654,
+            195.352
+          ],
+          [
+            145.543,
+            211.565
+          ],
+          [
+            168.177,
+            216.641
+          ],
+          [
+            179.669,
+            219.22
+          ],
+          [
+            188.582,
+            221.228
+          ],
+          [
+            231.87,
+            231.936
+          ],
+          [
+            240.042,
+            233.859
+          ],
+          [
+            255.307,
+            237.729
+          ]
+        ],
+        "width_m": 6.5
+      },
+      {
+        "name": "Hill Road",
+        "points": [
+          [
+            82.0,
+            189.4
+          ],
+          [
+            98.804,
+            197.146
+          ],
+          [
+            146.708,
+            220.744
+          ],
+          [
+            154.566,
+            222.281
+          ],
+          [
+            177.886,
+            226.853
+          ],
+          [
+            188.395,
+            228.906
+          ],
+          [
+            215.517,
+            235.207
+          ],
+          [
+            230.372,
+            238.648
+          ],
+          [
+            250.388,
+            244.271
+          ]
+        ],
+        "width_m": 6.5
+      },
+      {
+        "name": "B.J. Road",
+        "points": [
+          [
+            33.8,
+            208.7
+          ],
+          [
+            31.649,
+            217.876
+          ],
+          [
+            27.519,
+            245.659
+          ],
+          [
+            26.307,
+            264.817
+          ],
+          [
+            25.151,
+            283.091
+          ],
+          [
+            24.931,
+            286.667
+          ],
+          [
+            26.108,
+            313.025
+          ],
+          [
+            34.915,
+            347.101
+          ],
+          [
+            41.634,
+            354.947
+          ]
+        ],
+        "width_m": 6.0
+      },
+      {
+        "name": "B.J. Road",
+        "points": [
+          [
+            26.994,
+            209.4
+          ],
+          [
+            20.442,
+            244.646
+          ],
+          [
+            19.73,
+            248.504
+          ],
+          [
+            19.086,
+            262.611
+          ],
+          [
+            18.232,
+            280.995
+          ],
+          [
+            17.109,
+            305.426
+          ],
+          [
+            24.166,
+            340.879
+          ],
+          [
+            34.507,
+            360.122
+          ]
+        ],
+        "width_m": 6.0
+      }
+    ],
+    "landmark": {
+      "name": "I Love Bandra",
+      "position": [
+        37.88,
+        172.2
+      ]
+    },
+    "extension": {
+      "landmarks": [
+        {
+          "name": "Bandstand Promenade",
+          "position": [
+            5.08,
+            339.04
+          ]
+        },
+        {
+          "name": "Galaxy Apartments",
+          "position": [
+            50.6,
+            280.84
+          ]
+        },
+        {
+          "name": "Mehboob Studios",
+          "position": [
+            240.1073,
+            229.8736
+          ]
+        }
+      ],
+      "footway": [
+        [
+          17.11,
+          305.43
+        ],
+        [
+          1.61,
+          321.1
+        ],
+        [
+          5.08,
+          339.04
+        ],
+        [
+          9.35,
+          350.01
+        ]
+      ],
+      "routes": {
+        "bandstand_walk": [
+          [
+            30.1,
+            165.98
+          ],
+          [
+            29.75,
+            174.8
+          ],
+          [
+            28.86,
+            181.18
+          ],
+          [
+            26.25,
+            194.5
+          ],
+          [
+            23.67,
+            200.5
+          ],
+          [
+            22.12,
+            208.12
+          ],
+          [
+            19.5,
+            219.91
+          ],
+          [
+            17.11,
+            240.96
+          ],
+          [
+            16.19,
+            244.02
+          ],
+          [
+            11.51,
+            259.56
+          ],
+          [
+            7.14,
+            282.37
+          ],
+          [
+            4.69,
+            299.82
+          ],
+          [
+            1.61,
+            321.1
+          ],
+          [
+            5.08,
+            339.04
+          ],
+          [
+            9.35,
+            350.01
+          ]
+        ],
+        "bandstand_drive": [
+          [
+            43.71,
+            168.49
+          ],
+          [
+            42.29,
+            174.16
+          ],
+          [
+            40.22,
+            182.46
+          ],
+          [
+            37.14,
+            194.74
+          ],
+          [
+            33.8,
+            208.7
+          ],
+          [
+            31.649,
+            217.876
+          ],
+          [
+            27.519,
+            245.659
+          ],
+          [
+            26.307,
+            264.817
+          ],
+          [
+            25.151,
+            283.091
+          ],
+          [
+            24.931,
+            286.667
+          ],
+          [
+            26.108,
+            313.025
+          ],
+          [
+            34.915,
+            347.101
+          ],
+          [
+            39.38,
+            352.63
+          ]
+        ],
+        "mehboob_walk": [
+          [
+            48.0,
+            159.79
+          ],
+          [
+            70.0,
+            171.84
+          ],
+          [
+            81.5,
+            178.14
+          ],
+          [
+            85.0,
+            179.79
+          ],
+          [
+            102.15,
+            187.54
+          ],
+          [
+            145.65,
+            207.19
+          ],
+          [
+            147.3,
+            207.82
+          ],
+          [
+            185.0,
+            216.3
+          ],
+          [
+            190.0,
+            217.43
+          ],
+          [
+            232.0,
+            227.81
+          ],
+          [
+            235.2,
+            228.58
+          ],
+          [
+            236.5,
+            228.7
+          ],
+          [
+            238.1,
+            229.07
+          ],
+          [
+            241.78,
+            230.05
+          ]
+        ],
+        "mehboob_drive": [
+          [
+            46.204,
+            163.394
+          ],
+          [
+            80.424,
+            182.137
+          ],
+          [
+            83.142,
+            183.366
+          ],
+          [
+            101.538,
+            191.678
+          ],
+          [
+            109.654,
+            195.352
+          ],
+          [
+            145.543,
+            211.565
+          ],
+          [
+            168.177,
+            216.641
+          ],
+          [
+            179.669,
+            219.22
+          ],
+          [
+            188.582,
+            221.228
+          ],
+          [
+            231.87,
+            231.936
+          ],
+          [
+            241.0,
+            234.1
+          ]
+        ]
+      }
+    }
+  },
+  "carmel_gate_anchors_xz": {
+    "13064131461": [
+      -13.570204378193406,
+      2.742620807608407
+    ],
+    "13064131462": [
+      -13.36546134335742,
+      -13.003819780332819
+    ]
+  },
+  "site_insets_xz": {
+    "kit_st_peters_hall_": [
+      0.0,
+      -0.0
+    ],
+    "kit_st_peters_frontage_": [
+      0.0,
+      -0.0
+    ]
+  },
+  "site_access_insets_xz": {
+    "kit_st_peters_hall": [
+      0.0,
+      -0.0
+    ],
+    "st_peters_frontage": [
+      0.0,
+      -0.0
+    ],
+    "1227731049": [
+      1.42,
+      -1.43
+    ]
+  },
+  "site_access_headings_deg": {
+    "1227731049": 135.1
+  },
+  "original_site_access_points": [
+    {
+      "x": 32.98,
+      "z": -174.93,
+      "heading_deg": 79.4,
+      "width": 1.8,
+      "kind": "society_door",
+      "owner": "1227731049",
+      "layer": 2,
+      "entrance": "main"
+    },
+    {
+      "x": 16.98,
+      "z": -412.8,
+      "heading_deg": 185.5,
+      "width": 2.0,
+      "kind": "landmark_door",
+      "owner": "kit_st_peters_hall",
+      "layer": 2,
+      "entrance": "main",
+      "source": "L2"
+    },
+    {
+      "x": 12.24,
+      "z": -410.34,
+      "heading_deg": 95.5,
+      "width": 3.6,
+      "kind": "church_gate",
+      "owner": "st_peters_frontage",
+      "layer": 2,
+      "enclosure": "St. Peter's Church",
+      "role": "main",
+      "source": "kit"
+    }
+  ],
+  "asset_sha256": "29b84500e0f3196b08c40c46d3e86608498b94c7933be62a7918197fe4b2d336",
+  "source_blend_sha256": "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
+}

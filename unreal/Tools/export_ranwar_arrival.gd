@@ -4,6 +4,9 @@ extends "./export_ranwar_vehicles.gd"
 const Bus := preload("res://world/arrival_bus.gd")
 const Civilian := preload("res://character/locomotion_visual.gd")
 const UNREAL_AXES := Basis(Vector3.UP, -PI / 2.0)
+const BUS_FINISHES := "BestBus_Classic"
+const BUS_MOVING_PARTS := ["WheelFrontLeft", "WheelFrontRight", "WheelRearLeft", "WheelRearRight",
+	"DoorFront", "DoorRear", "WiperLeft", "WiperRight"]
 const CIVILIANS := [
 	["AnjaliKurta", Color("8b513c"), false, true, 0.94, 0],
 	["Pedestrian", Color("587e77"), true, false, 1.00, 0],
@@ -18,33 +21,99 @@ const CIVILIANS := [
 
 func _export() -> void:
 	var arguments := OS.get_cmdline_user_args()
-	if arguments.size() != 1 or not arguments[0].is_absolute_path():
-		printerr("Pass one absolute arrival output directory after --.")
+	var split_bus := arguments.size() == 2 and arguments[1] == "--bus-parts"
+	if (arguments.size() != 1 and not split_bus) or not arguments[0].is_absolute_path():
+		printerr("Pass an absolute arrival output directory after --, optionally followed by --bus-parts.")
 		quit(ERR_INVALID_PARAMETER)
 		return
 	var output := arguments[0]
 	var result := DirAccess.make_dir_recursive_absolute(output)
 	if result == OK:
-		result = _write_mesh(_bake_bus(), "BestBus", output)
-	for entry: Array in CIVILIANS:
-		if result != OK:
-			break
-		var mesh := _bake_civilian(entry[0], entry[1], entry[2], entry[3], entry[4], entry[5])
-		result = _write_mesh(mesh, entry[0], output)
+		result = _write_bus(output)
+	if not split_bus:
+		for entry: Array in CIVILIANS:
+			if result != OK:
+				break
+			var mesh := _bake_civilian(entry[0], entry[1], entry[2], entry[3], entry[4], entry[5])
+			result = _write_mesh(mesh, entry[0], output)
 	if result != OK:
 		printerr("Ranwar arrival export failed: ", error_string(result))
 	quit(result)
 
 
-func _bake_bus() -> ArrayMesh:
+func _write_bus(output: String) -> Error:
 	var bus := Bus.new()
 	root.add_child(bus)
 	bus.set_door_open(1.0)
 	var parts: Array[Dictionary] = []
 	_collect_visible_parts(bus, Transform3D(UNREAL_AXES, Vector3.ZERO), parts)
-	# Godot's original coach already has a ground-level origin at its wheels.
-	var mesh := _combine_parts("BestBus", parts, 0.0)
+	var result := _write_mesh(_combine_parts(BUS_FINISHES, parts, 0.0), "BestBus", output)
+	if result == OK:
+		result = _write_bus_parts(bus, parts, output)
 	bus.free()
+	return result
+
+
+func _write_bus_parts(bus: Node3D, complete: Array[Dictionary], output: String) -> Error:
+	var finishes: Dictionary[Material, int] = {}
+	for part: Dictionary in complete:
+		var material: Material = part.material
+		if not finishes.has(material):
+			finishes[material] = finishes.size()
+	var pivots := {}
+	var wiper_sweep := {}
+	bus.set_door_open(0.0)
+	for node_name: String in BUS_MOVING_PARTS:
+		var node := bus.get_node_or_null(node_name) as Node3D
+		if node == null:
+			push_error("Cannot export missing BEST coach assembly: " + node_name)
+			return ERR_INVALID_DATA
+		var name := "BestBus" + node_name
+		var pivot := UNREAL_AXES * node.position
+		pivots[name] = [snappedf(pivot.x * 100.0, 0.01),
+			snappedf(pivot.z * 100.0, 0.01), snappedf(pivot.y * 100.0, 0.01)]
+		if node_name.begins_with("Wiper"):
+			wiper_sweep[name] = [node.get_meta("ue_outer_sweep_degrees"), node.get_meta("ue_inner_sweep_degrees")]
+		var pieces: Array[Dictionary] = []
+		_collect_visible_parts(node, Transform3D(UNREAL_AXES, -pivot), pieces)
+		var result := _write_mesh(_share_bus_finishes(pieces, finishes), name, output)
+		if result != OK:
+			return result
+		node.hide()
+	var body: Array[Dictionary] = []
+	_collect_visible_parts(bus, Transform3D(UNREAL_AXES, Vector3.ZERO), body)
+	var result := _write_mesh(_share_bus_finishes(body, finishes), "BestBusBody", output)
+	if result != OK:
+		return result
+	var center := -Bus.FRONT_STEP.z * 100.0
+	var half_width := Bus.DOOR_HALF_WIDTH * 100.0
+	var placement := {
+		"axes": "Unreal local centimeters: +X forward, -Y curb/left, +Z up",
+		"pivots_cm": pivots,
+		"door_open_yaw_degrees": {"BestBusDoorFront": -90.0, "BestBusDoorRear": 90.0},
+		"wiper_sweep_degrees_from_park": wiper_sweep,
+		"door_opening_x_cm": [snappedf(center - half_width, 0.01), snappedf(center + half_width, 0.01)],
+		"front_wheel_radius_cm": snappedf(Bus.WHEEL_RADIUS * 100.0, 0.01),
+		"rear_wheel_radius_cm": snappedf(Bus.WHEEL_RADIUS * 100.0, 0.01),
+	}
+	var manifest := FileAccess.open(output.path_join("BestBus-pivots.json"), FileAccess.WRITE)
+	if manifest == null:
+		return FileAccess.get_open_error()
+	manifest.store_string(JSON.stringify(placement, "  ") + "\n")
+	return OK
+
+
+func _share_bus_finishes(pieces: Array[Dictionary], finishes: Dictionary[Material, int], finish_namespace := BUS_FINISHES) -> ArrayMesh:
+	var mesh := _combine_parts(finish_namespace, pieces, 0.0)
+	if mesh == null:
+		return null
+	var seen: Dictionary[Material, bool] = {}
+	for part: Dictionary in pieces:
+		var material: Material = part.material
+		if not seen.has(material):
+			var finish := mesh.surface_get_material(seen.size())
+			finish.resource_name = "%s_Finish_%02d" % [finish_namespace, finishes[material]]
+			seen[material] = true
 	return mesh
 
 
@@ -110,7 +179,19 @@ func _bake_civilian(identity: String, shirt: Color, overshirt: bool, kurta_with_
 func _write_mesh(mesh: ArrayMesh, asset_name: String, output: String) -> Error:
 	if mesh == null or mesh.get_surface_count() == 0:
 		return ERR_INVALID_DATA
-	if mesh.get_surface_count() == 1:
+	var is_coach := asset_name.begins_with("BestBus") or asset_name.begins_with("BestDoubleDecker")
+	if is_coach:
+		for surface in mesh.get_surface_count():
+			var finish := mesh.surface_get_material(surface) as StandardMaterial3D
+			if finish == null or not finish.emission_enabled or finish.emission_energy_multiplier >= 1.0:
+				continue
+			# Keep the low coach emission in core glTF instead of an optional extension.
+			# GLTFDocument converts the exported copy to sRGB before writing the factor.
+			var encoded := finish.emission.linear_to_srgb()
+			var strength := finish.emission_energy_multiplier
+			finish.emission = Color(encoded.r * strength, encoded.g * strength, encoded.b * strength).srgb_to_linear()
+			finish.emission_energy_multiplier = 1.0
+	if mesh.get_surface_count() == 1 and not is_coach:
 		var finish := mesh.surface_get_material(0).duplicate() as Material
 		finish.resource_name = asset_name + "_Civilian"
 		mesh.surface_set_material(0, finish)

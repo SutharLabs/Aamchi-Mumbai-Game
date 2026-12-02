@@ -30,9 +30,11 @@ var _footprints: Array[PackedVector2Array] = []
 var _bounds: Array[Rect2] = []
 
 
-func configure(material: Material) -> void:
+func configure(material: Material, shops_only := false) -> void:
 	for site: Array in Footprints.SITES:
 		var way: int = site[0]
+		if shops_only and not OPEN_SHOPS.has(way):
+			continue
 		var polygon := PackedVector2Array(site[3])
 		var setback: Vector2 = Footprints.SETBACKS.get(way, Vector2.ZERO)
 		for index in polygon.size():

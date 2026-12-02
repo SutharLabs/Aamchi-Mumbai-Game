@@ -1,0 +1,154 @@
+{
+  "display_model": "TataAceGold",
+  "axis": "Unreal local centimeters, +X forward, +Y right, +Z up",
+  "nominal_body_size_cm_excluding_mirrors_and_mast": [
+    380.0,
+    150.0,
+    184.5
+  ],
+  "wheelbase_cm": 210.0,
+  "wheel_radius_cm": 29.2,
+  "wheel_pivots_cm": {
+    "WheelFrontLeft": [
+      92.0,
+      -65.0,
+      29.2
+    ],
+    "WheelFrontRight": [
+      92.0,
+      65.0,
+      29.2
+    ],
+    "WheelRearLeft": [
+      -118.0,
+      -66.0,
+      29.2
+    ],
+    "WheelRearRight": [
+      -118.0,
+      66.0,
+      29.2
+    ]
+  },
+  "driver_hip_cm": [
+    92.0,
+    35.0,
+    80.0
+  ],
+  "steering_center_cm": [
+    137.0,
+    35.0,
+    110.0
+  ],
+  "steering_radius_cm": 19.0,
+  "steering_tilt_from_vertical_degrees": 37,
+  "pedal_ankle_center_cm": [
+    161.0,
+    35.0,
+    55.0
+  ],
+  "benchmark_mesh": {
+    "file": "TataAceGold.glb",
+    "triangles": 100763,
+    "materials": 29,
+    "bounds_m": {
+      "min": [
+        -1.9000000953674316,
+        -0.0007551301387138665,
+        -0.9225000143051147
+      ],
+      "max": [
+        1.899999976158142,
+        1.8450000286102295,
+        0.9225000143051147
+      ]
+    }
+  },
+  "components": [
+    {
+      "file": "TataAceGoldBody.glb",
+      "triangles": 88235,
+      "materials": 27,
+      "bounds_m": {
+        "min": [
+          -1.9000000953674316,
+          0.15216490626335144,
+          -0.9225000143051147
+        ],
+        "max": [
+          1.899999976158142,
+          1.8450000286102295,
+          0.9225000143051147
+        ]
+      }
+    },
+    {
+      "file": "TataAceGoldWheelFrontLeft.glb",
+      "triangles": 3132,
+      "materials": 5,
+      "bounds_m": {
+        "min": [
+          -0.292755126953125,
+          -0.292755126953125,
+          -0.07300001382827759
+        ],
+        "max": [
+          0.2927550673484802,
+          0.292755126953125,
+          0.07099997997283936
+        ]
+      }
+    },
+    {
+      "file": "TataAceGoldWheelFrontRight.glb",
+      "triangles": 3132,
+      "materials": 5,
+      "bounds_m": {
+        "min": [
+          -0.292755126953125,
+          -0.292755126953125,
+          -0.07099997997283936
+        ],
+        "max": [
+          0.2927550673484802,
+          0.292755126953125,
+          0.07300001382827759
+        ]
+      }
+    },
+    {
+      "file": "TataAceGoldWheelRearLeft.glb",
+      "triangles": 3132,
+      "materials": 5,
+      "bounds_m": {
+        "min": [
+          -0.292755126953125,
+          -0.292755126953125,
+          -0.07299995422363281
+        ],
+        "max": [
+          0.2927550673484802,
+          0.292755126953125,
+          0.07100003957748413
+        ]
+      }
+    },
+    {
+      "file": "TataAceGoldWheelRearRight.glb",
+      "triangles": 3132,
+      "materials": 5,
+      "bounds_m": {
+        "min": [
+          -0.292755126953125,
+          -0.292755126953125,
+          -0.07100003957748413
+        ],
+        "max": [
+          0.2927550673484802,
+          0.292755126953125,
+          0.07299995422363281
+        ]
+      }
+    }
+  ]
+}

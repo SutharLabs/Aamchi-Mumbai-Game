@@ -10,6 +10,7 @@ class ARanwarCharacter;
 class ARanwarBus;
 class ARanwarParcelContact;
 class ARanwarVehicle;
+class URanwarVehicleVisualProfile;
 class UAudioComponent;
 
 UENUM()
@@ -87,6 +88,7 @@ public:
     bool ResetProgress();
     bool CanAbandonJob() const;
     bool AbandonJob();
+    bool HasCargoRickshawBay() const { return CargoRickshawVisual != nullptr; }
 
 protected:
     void BeginPlay() override;
@@ -142,6 +144,15 @@ private:
 
     UPROPERTY(EditAnywhere, Category = "Ranwar")
     TArray<FVector> YardBays;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    TArray<FTransform> RoadsideParking;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    FTransform CargoRickshawBay = FTransform::Identity;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    TObjectPtr<URanwarVehicleVisualProfile> CargoRickshawVisual;
 
     UPROPERTY(EditAnywhere, Category = "Ranwar")
     TArray<FVector> LoanBays;

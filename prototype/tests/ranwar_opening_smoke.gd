@@ -80,16 +80,22 @@ func _check_parking(game: Node3D) -> void:
 	var current: Array[Vector3] = []
 	for pose: Transform3D in game._parking_poses.values():
 		current.append(pose.origin)
-	_expect(current.size() == 12 and current.all(func(spot: Vector3) -> bool:
-		return spot.distance_to(game.world.arrival_position()) >= 11.0 and spot.distance_to(game.PLAYER_START) >= 11.0),
-		"twelve vehicles park away from both player start points")
+	var use_v1: bool = game.world.uses_v1_area()
+	var expected := (Parking.ROADSIDE_COUNT if use_v1 else Parking.LEGACY_YARD_COUNT) + Parking.BEST_BAY_COUNT
+	var recovery_clearance := 6.0 if use_v1 else 11.0
+	_expect(current.size() == expected and current.all(func(spot: Vector3) -> bool:
+		return spot.distance_to(game.world.arrival_position()) >= 11.0 and spot.distance_to(game.world.recovery_position()) >= recovery_clearance),
+		"parked vehicles stay away from both player start points")
+	if use_v1:
+		_expect(game.world.get_node_or_null("RecoveryYard") == null, "the mapped district omits the old handling-yard slab")
 	var rng := RandomNumberGenerator.new()
 	var curb: Vector3 = game.world.arrival_position()
 	var yaw: float = game.world.arrival_yaw()
+	var layout: Dictionary = game.world.v1_parking_layout
 	rng.seed = 431
-	var first := Parking.plan(curb, yaw, rng)
+	var first := Parking.plan(curb, yaw, rng, layout)
 	rng.seed = 432
-	var second := Parking.plan(curb, yaw, rng)
+	var second := Parking.plan(curb, yaw, rng, layout)
 	_expect(first != second, "two session seeds produce different parking assignments")
 	var clearance := BoxShape3D.new()
 	clearance.size = Vector3(2.4, 1.6, 4.8)
@@ -100,7 +106,7 @@ func _check_parking(game: Node3D) -> void:
 	var space: PhysicsDirectSpaceState3D = game.get_world_3d().direct_space_state
 	for seed in range(19):
 		rng.seed = seed
-		var poses := Parking.plan(curb, yaw, rng)
+		var poses := Parking.plan(curb, yaw, rng, layout)
 		var unique := {}
 		for pose in poses:
 			unique[pose.origin] = true

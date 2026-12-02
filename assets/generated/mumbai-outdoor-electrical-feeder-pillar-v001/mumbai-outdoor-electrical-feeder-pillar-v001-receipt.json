@@ -1,0 +1,79 @@
+{
+  "asset_id": "mumbai-outdoor-electrical-feeder-pillar-v001",
+  "name": "Mumbai outdoor electrical feeder pillar box",
+  "units": "metres",
+  "origin": "Ground center of the rectangular masonry plinth",
+  "axes": {
+    "blender": {
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "glb": {
+      "up": "+Y",
+      "front": "+Z"
+    }
+  },
+  "source": "docs/workflows/evidence/hill-road/greybox-map/layers/carmel_roadside_cabinet.py",
+  "exporter": "tools/modeling/mumbai_roadside_red_cabinet.py",
+  "reference": "User-supplied Street View image of the red twin-door cabinet beside Apostolic Carmel Gate No. 1.",
+  "provenance": "Original mesh, lettering, stripe and notice geometry based on the visual reference.",
+  "textures": [
+    {
+      "file": "weathered_paint.jpg",
+      "license": "CC0 1.0",
+      "source": "https://ambientcg.com/a/PaintedPlaster006"
+    }
+  ],
+  "editable_parts": [
+    "body",
+    "door",
+    "edge",
+    "iron",
+    "letter",
+    "paper",
+    "stone",
+    "stripe"
+  ],
+  "layout_collision_parts": [
+    "body",
+    "stone"
+  ],
+  "glb": {
+    "node": "MumbaiOutdoorElectricalFeederPillar",
+    "bounds_m": {
+      "min": [
+        -0.5400000214576721,
+        0,
+        -0.1809999942779541
+      ],
+      "max": [
+        0.5400000214576721,
+        2.048999786376953,
+        0.2800000011920929
+      ]
+    },
+    "triangles": 896,
+    "material_sections": [
+      "mat_L2_carmel_cabinet_body",
+      "mat_L2_carmel_cabinet_door",
+      "mat_L2_carmel_cabinet_edge",
+      "mat_L2_carmel_cabinet_iron",
+      "mat_L2_carmel_cabinet_letter",
+      "mat_L2_carmel_cabinet_paper",
+      "mat_L2_carmel_cabinet_stone",
+      "mat_L2_carmel_cabinet_stripe"
+    ],
+    "embedded_images": 1
+  },
+  "artifacts": {
+    "mumbai-outdoor-electrical-feeder-pillar-v001.blend": {
+      "sha256": "80f5f6f501f0df10c36e9ce4bef6c282f2518119f2a704fcb2e78e92751063f5",
+      "bytes": 211573
+    },
+    "mumbai-outdoor-electrical-feeder-pillar-v001.glb": {
+      "sha256": "6e6ba1744f8c02ed23182df3d1439183fa431d3cc238f6094af6250318cc3c58",
+      "bytes": 173472
+    }
+  },
+  "cabinet_number": "09051827"
+}

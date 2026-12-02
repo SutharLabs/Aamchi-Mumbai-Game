@@ -1,10 +1,11 @@
-"""Import the four original Ranwar vehicle bodies and their materials."""
+"""Import Ranwar's vehicle bodies, articulated parts, and their materials."""
 
 import hashlib
 import json
 import math
 from pathlib import Path
 import struct
+import sys
 
 import unreal
 
@@ -15,6 +16,12 @@ VINISH_SOURCES = {
     "Motorcycle": "7b36e3aab8a8cc908fad10ae58e3f6e23c5eaeed522a665953c1acfef3245631",
 }
 VINISH_PARTS = ("Body", "Fork", "FrontWheel", "RearWheel")
+DETAILED_VEHICLES = {
+    "Hatchback": ("wagonr-taxi-v001", DESTINATION),
+    "Rickshaw": ("mumbai-bajaj-re-v001", DESTINATION),
+    "TataAceGold": ("tata-ace-gold-v001", "/Game/ModelLibrary/TataAceGold"),
+    "ErtigaTourM": ("ertiga-tour-m-v001", "/Game/ModelLibrary/ErtigaTourM"),
+}
 
 
 def _read_glb(source):
@@ -35,7 +42,9 @@ def _verify_glb(source):
     meshes = scene.get("meshes", [])
     buffers = scene.get("buffers", [])
     if (len(meshes) != 1 or len(meshes[0].get("primitives", [])) < 2 or len(buffers) != 1
-            or "uri" in buffers[0] or scene.get("images") or scene.get("skins") or scene.get("animations")):
+            or "uri" in buffers[0]
+            or any("uri" in image or "bufferView" not in image for image in scene.get("images", []))
+            or scene.get("skins") or scene.get("animations")):
         raise ValueError(f"Expected one self-contained static vehicle body with original finish slots: {source}")
 
 
@@ -157,6 +166,314 @@ def _import_vinish_visuals(source, asset_tools, assets):
         unreal.log(f"Ranwar two-wheeler profile saved: {profile_path}.")
 
 
+def _reimport_detailed_mesh(mesh, source, destination):
+    manager = unreal.InterchangeManager.get_interchange_manager_scripted()
+    source_data = unreal.InterchangeManager.create_source_data(str(source))
+    options = unreal.ImportAssetParameters()
+    options.set_editor_property("is_automated", True)
+    options.set_editor_property("reimport_asset", mesh)
+    imported = manager.import_asset(destination, source_data, options)
+    if not imported or mesh not in imported:
+        raise RuntimeError(f"Could not reimport the detailed vehicle at {mesh.get_path_name()}.")
+    return mesh
+
+
+def _wiper_sources(name, directory, body_bounds):
+    manifest = (directory / f"{name}-wipers.json").resolve(strict=True)
+    if manifest.parent != directory:
+        raise ValueError(f"Wiper manifest for {name} resolves outside its model folder.")
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    entries = data.get("wipers") if isinstance(data, dict) else None
+    if not isinstance(entries, list) or not 1 <= len(entries) <= 3 or data.get("schema") != 1:
+        raise ValueError(f"Invalid wiper manifest for {name}.")
+    known = {f"{name}Wiper{suffix}": position for position, suffixes in (
+        ("front", ("Front", "FrontLeft", "FrontRight")), ("rear", ("Rear",))
+    ) for suffix in suffixes}
+    names = set()
+    result = []
+    for entry in entries:
+        part = entry.get("part") if isinstance(entry, dict) else None
+        if (not isinstance(part, str) or part not in known or part in names
+                or known[part] != entry.get("position")):
+            raise ValueError(f"Invalid or repeated wiper part on {name}.")
+        names.add(part)
+        pivot, axis = entry["pivot_cm"], entry["axis"]
+        turn = entry["sweep_degrees"]
+        if (any(not isinstance(values, list) or len(values) != 3
+                or any(type(v) not in (int, float) or not math.isfinite(v) for v in values)
+                for values in (pivot, axis))
+                or abs(math.hypot(*axis) - 1.0) > 0.02
+                or type(turn) not in (int, float) or not 20.0 <= abs(turn) <= 160.0
+                or any(not body_bounds[i] - 4.0 <= v <= body_bounds[i + 3] + 4.0 for i, v in enumerate(pivot))):
+            raise ValueError(f"Invalid wiper transform or travel for {part}.")
+        source = (directory / f"{part}.glb").resolve(strict=True)
+        if source.parent != directory:
+            raise ValueError(f"Wiper part {part} resolves outside its model folder.")
+        result.append((part, source, pivot, axis, turn))
+    return result
+
+
+def _asset_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _import_mumbai_mesh(name, source, info, digest, destination, finishes, assets, tools, *, distance_lods):
+    from import_ranwar_arrival import _import_mesh, _source_slot_name
+    from import_ranwar_arrival import _verify_mesh as verify_source_mesh
+
+    bounds, source_materials, triangles = info
+    package = f"{destination}/{name}"
+    mesh = assets.load_asset(package) if assets.does_asset_exist(package) else None
+    refresh = not isinstance(mesh, unreal.StaticMesh) or assets.get_metadata_tag(mesh, "SourceSHA256") != digest
+    if refresh:
+        if isinstance(mesh, unreal.StaticMesh):
+            mesh = _reimport_detailed_mesh(mesh, source, destination)
+        else:
+            mesh, _ = _import_mesh(source, destination, tools)
+        nanite = mesh.get_editor_property("nanite_settings")
+        nanite.set_editor_property("enabled", False)
+        mesh.set_editor_property("nanite_settings", nanite)
+        if distance_lods:
+            mesh.set_editor_property("lod_group", "SmallProp")
+        if mesh.get_path_name().split(".", 1)[0] != package and not assets.rename_loaded_asset(mesh, package):
+            raise RuntimeError(f"Could not place the detailed {name} mesh in {package}.")
+    rebound = False
+    for index, slot in enumerate(mesh.get_editor_property("static_materials")):
+        material = finishes[_source_slot_name(slot, source_materials)]
+        if slot.get_editor_property("material_interface") != material:
+            mesh.set_material(index, material)
+            rebound = True
+    verify_source_mesh(mesh, name, bounds, source_materials)
+    near_triangles = mesh.get_num_triangles(0)
+    lod_count = mesh.get_num_lods()
+    # Interchange removes collapsed triangles from procedural curved parts at LOD 0.
+    if near_triangles < triangles * 0.94 or (distance_lods and lod_count < 2):
+        raise RuntimeError(f"{name} kept {near_triangles}/{triangles} DX11 near triangles and {lod_count} LODs.")
+    if refresh or rebound:
+        assets.set_metadata_tag(mesh, "SourceSHA256", digest)
+        if not assets.save_loaded_asset(mesh):
+            raise RuntimeError(f"Could not save the detailed {name} mesh.")
+    unreal.log(f"Mumbai vehicle {name}: {near_triangles}/{triangles} near triangles, {lod_count} LODs.")
+    return mesh
+
+
+def _save_wiper_profile(name, destination, body, parts, assets, tools):
+    kind = unreal.load_class(None, "/Script/MumbaiPilot.RanwarVehicleWiperProfile")
+    if kind is None:
+        raise RuntimeError("The native vehicle wiper profile class is unavailable.")
+    label = f"{name}WiperProfile"
+    package = f"{destination}/{label}"
+    profile = assets.load_asset(package) if assets.does_asset_exist(package) else None
+    if profile is None:
+        factory = unreal.DataAssetFactory()
+        factory.set_editor_property("data_asset_class", kind)
+        profile = tools.create_asset(label, destination, kind, factory)
+    if profile is None or profile.get_class() != kind:
+        raise RuntimeError(f"Could not prepare the wiper profile at {package}.")
+    profile.set_editor_property("body", body)
+    profile.set_editor_property("parts", parts)
+    if not assets.save_loaded_asset(profile):
+        raise RuntimeError(f"Could not save the wiper profile at {package}.")
+    unreal.log(f"Mumbai vehicle {name}: {len(parts)} articulated wipers.")
+    return profile
+
+
+def import_cargo_rickshaw(root):
+    """Import the verified complete model and the articulated gameplay assembly."""
+    from import_ranwar_arrival import _mesh_finishes, _source_mesh_info
+
+    root = root.resolve(strict=True)
+    directory = (root / "assets/generated/mumbai-cargo-rickshaw-v001").resolve()
+    if not directory.is_relative_to(root):
+        raise ValueError("Cargo rickshaw source resolves outside the project.")
+    manifest = directory / "CargoRickshaw-meshes.json"
+    if not manifest.is_file():
+        return None
+    if manifest.resolve().parent != directory or manifest.stat().st_size > 32768:
+        raise ValueError("Invalid cargo rickshaw manifest path or size.")
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    name = "CargoRickshaw"
+    body, fork, front, rear, wiper, tailgate, load = (
+        name + suffix for suffix in ("Body", "Fork", "WheelFL", "RearWheel", "WiperFront", "Tailgate", "Load")
+    )
+    parts = (name, body, fork, front, rear, wiper, tailgate, load)
+    records = data["parts"]
+    if (data["asset"] != name or data["unreal_vehicle_axes"] != "+X forward, +Y right, +Z up"
+            or data["gltf_axes"] != "+X forward, +Y up, +Z right"
+            or len(records) != len(parts)
+            or {entry["file"] for entry in records} != {f"{part}.glb" for part in parts}):
+        raise ValueError("The cargo rickshaw manifest has an invalid model or part set.")
+
+    def number(value, low, high):
+        return type(value) in (int, float) and math.isfinite(value) and low <= value <= high
+
+    def vector(values, low, high):
+        if not isinstance(values, list) or len(values) != 3 or any(not number(value, low, high) for value in values):
+            raise ValueError("A cargo rickshaw assembly vector is outside its expected range.")
+        return unreal.Vector(*values)
+
+    sources = {}
+    for entry in records:
+        path = (directory / entry["file"]).resolve(strict=True)
+        if (path.parent != directory or not 1000 < path.stat().st_size <= 16000000
+                or path.stat().st_size != entry["bytes"] or _asset_digest(path) != entry["sha256"]):
+            raise ValueError(f"Cargo rickshaw source hash or size mismatch for {entry['file']}.")
+        info = _source_mesh_info(path, verify_materials=True, ground_pivot=path.stem == name)
+        if not 0 < info[2] <= 135000 or info[2] != entry["triangles"] or len(info[1]) != entry["materials"]:
+            raise ValueError(f"Cargo rickshaw source geometry mismatch for {path.stem}.")
+        sources[path.stem] = (path, info, entry["sha256"])
+    full, full_info, _ = sources[name]
+    bounds, materials, full_triangles = full_info
+    if (not 315.0 < bounds[3] - bounds[0] < 335.0 or not 144.0 < bounds[4] - bounds[1] < 160.0
+            or not 245.0 < bounds[5] - bounds[2] < 310.0
+            or sum(sources[part][1][2] for part in parts[1:]) != full_triangles
+            or set().union(*(sources[part][1][1] for part in parts[1:])) != set(materials)):
+        raise ValueError("The assembled cargo rickshaw differs from its verified runtime parts.")
+    pivots = data["moving_pivots_unreal_cm"]
+    if set(pivots) != {fork, front, rear, wiper, tailgate, load}:
+        raise ValueError("Cargo rickshaw is missing a moving part pivot.")
+    pivot_vectors = {part: vector(pivots[part], -180.0, 180.0) for part in pivots}
+    driver = vector(data["seat_hip_unreal_cm"], -160.0, 160.0)
+    axis = vector(data["wiper_axis_unreal"], -1.0, 1.0)
+    radius = data["wheel_radius_cm"]
+    sweep = data["wiper_sweep_degrees"]
+    if (not number(radius, 23.0, 26.0) or not number(sweep, -80.0, 80.0) or abs(sweep) < 25.0
+            or abs(math.hypot(*data["wiper_axis_unreal"]) - 1.0) > 0.02):
+        raise ValueError("The cargo rickshaw wheel radius or wiper travel is invalid.")
+
+    assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    destination = "/Game/ModelLibrary/CargoRickshaw"
+    finishes = _mesh_finishes(full, bounds, materials, assets, tools, destination, family=name)
+    for material in finishes.values():
+        if not assets.save_loaded_asset(material):
+            raise RuntimeError(f"Could not save the cargo rickshaw finish {material.get_name()}.")
+    meshes = {part: _import_mumbai_mesh(part, *sources[part], destination, finishes, assets, tools,
+              distance_lods=part not in (wiper, tailgate)) for part in parts}
+
+    native_part = unreal.RanwarWiperPart()
+    native_part.set_editor_property("mesh", meshes[wiper])
+    native_part.set_editor_property("pivot", pivot_vectors[wiper])
+    native_part.set_editor_property("axis", axis)
+    native_part.set_editor_property("sweep_degrees", sweep)
+    wipers = _save_wiper_profile(body, destination, meshes[body], [native_part], assets, tools)
+    asset_class = unreal.load_class(None, "/Script/MumbaiPilot.RanwarVehicleVisualProfile")
+    label = f"{name}VisualProfile"
+    package = f"{destination}/{label}"
+    if asset_class is None:
+        raise RuntimeError("The native cargo rickshaw visual profile class is unavailable.")
+    profile = assets.load_asset(package) if assets.does_asset_exist(package) else None
+    if profile is None:
+        factory = unreal.DataAssetFactory()
+        factory.set_editor_property("data_asset_class", asset_class)
+        profile = tools.create_asset(label, destination, asset_class, factory)
+    if profile is None or profile.get_class() != asset_class:
+        raise RuntimeError(f"Could not prepare the cargo rickshaw profile at {package}.")
+    for key, value in (
+        ("body", meshes[body]), ("fork", meshes[fork]), ("front_wheel", meshes[front]), ("rear_wheel", meshes[rear]),
+        ("fork_pivot", pivot_vectors[fork]), ("front_wheel_pivot", pivot_vectors[front]),
+        ("rear_wheel_pivot", pivot_vectors[rear]), ("driver_hip", driver), ("steering_axis", unreal.Vector(0, 0, 1)),
+        ("front_wheel_radius", radius), ("rear_wheel_radius", radius), ("wiper_profile", wipers),
+        ("cargo_tailgate", meshes[tailgate]), ("cargo_load", meshes[load]),
+        ("cargo_tailgate_pivot", pivot_vectors[tailgate]), ("cargo_load_pivot", pivot_vectors[load]),
+    ):
+        profile.set_editor_property(key, value)
+    if not assets.save_loaded_asset(profile):
+        raise RuntimeError(f"Could not save {package}.")
+    unreal.log(f"Cargo rickshaw loaded {len(parts)} verified mesh GLBs from SHA256 {sources[name][2]}.")
+    return profile
+
+
+def _ensure_fare_meter_finish(assets, tools):
+    name = "M_FareMeterLed"
+    package = f"{DESTINATION}/{name}"
+    material = assets.load_asset(package) if assets.does_asset_exist(package) else None
+    if material is None:
+        material = tools.create_asset(name, DESTINATION, unreal.Material, unreal.MaterialFactoryNew())
+    if not isinstance(material, unreal.Material):
+        raise RuntimeError("Could not create the fare-meter LED material.")
+    if assets.get_metadata_tag(material, "DisplayExposure") == "2":
+        return
+    material.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
+    material.set_editor_property("used_with_instanced_static_meshes", True)
+    editor = unreal.MaterialEditingLibrary
+    editor.delete_all_material_expressions(material)
+    color = editor.create_material_expression(material, unreal.MaterialExpressionConstant3Vector, -420, 0)
+    color.set_editor_property("constant", unreal.LinearColor(0.65, 0.008, 0.003, 1.0))
+    # The meter remains readable under Ranwar's manual physical camera exposure.
+    exposure = editor.create_material_expression(material, unreal.MaterialExpressionEyeAdaptationInverse, -200, 0)
+    light_input = editor.get_material_expression_input_names(exposure)[0]
+    if (not editor.connect_material_expressions(color, "", exposure, light_input)
+            or not editor.connect_material_property(exposure, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)):
+        raise RuntimeError("Could not connect the fare-meter LED material.")
+    editor.recompile_material(material)
+    assets.set_metadata_tag(material, "DisplayExposure", "2")
+    if not assets.save_loaded_asset(material):
+        raise RuntimeError("Could not save the fare-meter LED material.")
+
+
+def import_detailed_vehicles(root, *, library_only=False):
+    from import_ranwar_arrival import _mesh_finishes, _source_mesh_info
+
+    root = root.resolve(strict=True)
+    assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+    tools = unreal.AssetToolsHelpers.get_asset_tools()
+    if not library_only:
+        _ensure_fare_meter_finish(assets, tools)
+    imported = 0
+    for name, (model, destination) in DETAILED_VEHICLES.items():
+        if library_only and destination == DESTINATION:
+            continue
+        directory = (root / "assets" / "generated" / model).resolve()
+        source = (directory / f"{name}.glb").resolve()
+        if not source.is_file():
+            continue
+        if not directory.is_relative_to(root) or source.parent != directory:
+            raise ValueError(f"Vehicle model resolves outside the project: {source}")
+        full_bounds, source_materials, full_triangles = _source_mesh_info(source, verify_materials=True)
+        body = source
+        body_info = (full_bounds, source_materials, full_triangles)
+        wipers = []
+        if (directory / f"{name}-wipers.json").is_file():
+            body = (directory / f"{name}Driving.glb").resolve(strict=True)
+            if body.parent != directory:
+                raise ValueError(f"The wiper-ready {name} resolves outside its model folder.")
+            body_info = _source_mesh_info(body, verify_materials=True)
+            wiper_sources = _wiper_sources(name, directory, body_info[0])
+            for part, part_source, pivot, axis, turn in wiper_sources:
+                info = _source_mesh_info(part_source, verify_materials=True, ground_pivot=False)
+                if max(map(abs, info[0])) > 110.0 or not 0 < info[2] <= 12000:
+                    raise ValueError(f"Wiper part {part} exceeds its local scale or triangle budget.")
+                wipers.append((part, part_source, info, pivot, axis, turn))
+            split_materials = set(body_info[1]).union(*(info[1] for _, _, info, *_ in wipers))
+            if split_materials != set(source_materials):
+                raise ValueError(f"The {name} body and wipers must keep their original finish names.")
+            if sum(info[2] for _, _, info, *_ in wipers) + body_info[2] != full_triangles:
+                raise ValueError(f"The full {name} GLB does not match its body and wiper geometry.")
+
+        finishes = _mesh_finishes(source, full_bounds, source_materials, assets, tools, destination, family=name)
+        for material in finishes.values():
+            if not assets.save_loaded_asset(material):
+                raise RuntimeError(f"Could not save {name} material {material.get_name()}.")
+        body_mesh = _import_mumbai_mesh(name, body, body_info, _asset_digest(body), destination,
+            finishes, assets, tools, distance_lods=True)
+        parts = []
+        for part, part_source, info, pivot, axis, turn in wipers:
+            mesh = _import_mumbai_mesh(part, part_source, info, _asset_digest(part_source), destination,
+                finishes, assets, tools, distance_lods=False)
+            component = unreal.RanwarWiperPart()
+            component.set_editor_property("mesh", mesh)
+            component.set_editor_property("pivot", unreal.Vector(*pivot))
+            component.set_editor_property("axis", unreal.Vector(*axis))
+            component.set_editor_property("sweep_degrees", turn)
+            parts.append(component)
+        if parts or assets.does_asset_exist(f"{destination}/{name}WiperProfile"):
+            _save_wiper_profile(name, destination, body_mesh, parts, assets, tools)
+        imported += 1
+    return imported
+
+
 def import_ranwar_vehicles(source):
     source = Path(source).resolve(strict=True)
     assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
@@ -189,8 +506,11 @@ def import_ranwar_vehicles(source):
         raise RuntimeError("Could not save the Ranwar vehicle meshes and finishes.")
     unreal.log("Saved the four Ranwar vehicle meshes and their original finishes.")
     _import_vinish_visuals(source, asset_tools, assets)
+    project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
+    import_detailed_vehicles(project.parent)
 
 
 if __name__ == "__main__":
     project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
+    sys.path.insert(0, str(project / "Tools"))
     import_ranwar_vehicles(project.parent / "builds" / "local" / "unreal-ranwar" / "vehicles")

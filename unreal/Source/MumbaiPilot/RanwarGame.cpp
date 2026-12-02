@@ -24,6 +24,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Misc/PackageName.h"
 #include "RanwarAudio.h"
+#include "RanwarBus.h"
 #include "RanwarEnvironment.h"
 #include "RanwarMap.h"
 #include "RanwarPlayerController.h"
@@ -59,6 +60,12 @@ namespace
     {
         const ARanwarGameMode* Mode = World ? World->GetAuthGameMode<ARanwarGameMode>() : nullptr;
         return Mode ? Mode->GetRoute() : nullptr;
+    }
+
+    ARanwarBus* FindDoubleDecker(const UWorld* World)
+    {
+        const ARanwarGameMode* Mode = World ? World->GetAuthGameMode<ARanwarGameMode>() : nullptr;
+        return Mode ? Mode->GetDoubleDecker() : nullptr;
     }
 
     template <typename AssetType>
@@ -637,6 +644,7 @@ void ARanwarCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindAction(TEXT("Run"), IE_Pressed, this, &ARanwarCharacter::StartRunning);
     Input->BindAction(TEXT("Run"), IE_Released, this, &ARanwarCharacter::StopRunning);
     Input->BindAction(TEXT("Interact"), IE_Pressed, this, &ARanwarCharacter::Interact);
+    Input->BindAction(TEXT("CargoTransfer"), IE_Pressed, this, &ARanwarCharacter::TransferCargo);
 }
 
 void ARanwarCharacter::UnPossessed()
@@ -693,7 +701,7 @@ void ARanwarCharacter::UpdateLandmarkFocus()
     for (TActorIterator<ARanwarVehicle> Vehicle(World); Vehicle; ++Vehicle)
     {
         const double DistanceSquared = FVector::DistSquared(GetActorLocation(), Vehicle->GetActorLocation());
-        if (DistanceSquared < ClosestVehicleSquared && Vehicle->CanEnter(this))
+        if (DistanceSquared < ClosestVehicleSquared && (Vehicle->CanEnter(this) || Vehicle->CanUseCargoRear(*this)))
         {
             NearbyVehicle = *Vehicle;
             ClosestVehicleSquared = DistanceSquared;
@@ -728,22 +736,55 @@ void ARanwarCharacter::Interact()
     }
     UpdateLandmarkFocus();
     ARanwarRoute* Route = FindRoute(GetWorld());
+    ARanwarBus* DoubleDecker = FindDoubleDecker(GetWorld());
+    if (DoubleDecker && DoubleDecker->IsPassenger(*this) && DoubleDecker->Interact(*this))
+    {
+        return;
+    }
     if (Route && Route->Interact(*this))
     {
         return;
     }
-    if (ARanwarVehicle* Vehicle = NearbyVehicle.Get(); Vehicle && Vehicle->TryEnter(this))
+    if (DoubleDecker && DoubleDecker->Interact(*this))
     {
-        if (Route)
-        {
-            Route->OnVehicleEntry(*Vehicle);
-        }
         return;
+    }
+    if (ARanwarVehicle* Vehicle = NearbyVehicle.Get())
+    {
+        if (Vehicle->CanUseCargoRear(*this))
+        {
+            if (!Vehicle->TryToggleCargoTailgate(*this))
+            {
+                InteractionDetails = NSLOCTEXT("Ranwar", "CargoTailgateClearance", "Keep the space behind the tailgate clear");
+                DetailsUntil = GetWorld()->GetTimeSeconds() + 2.0;
+            }
+            return;
+        }
+        if (Vehicle->TryEnter(this))
+        {
+            if (Route)
+            {
+                Route->OnVehicleEntry(*Vehicle);
+            }
+            return;
+        }
     }
     if (const ARanwarLandmark* Landmark = NearbyLandmark.Get())
     {
         InteractionDetails = Landmark->GetDetails();
         DetailsUntil = GetWorld()->GetTimeSeconds() + LandmarkReadTime;
+    }
+}
+
+void ARanwarCharacter::TransferCargo()
+{
+    if (Health > 0.0f)
+    {
+        UpdateLandmarkFocus();
+        if (ARanwarVehicle* Vehicle = NearbyVehicle.Get())
+        {
+            Vehicle->TryTransferCargo(*this);
+        }
     }
 }
 
@@ -753,6 +794,11 @@ FText ARanwarCharacter::GetInteractionPrompt() const
     {
         return FText::GetEmpty();
     }
+    const ARanwarBus* DoubleDecker = FindDoubleDecker(GetWorld());
+    if (DoubleDecker && DoubleDecker->IsPassenger(*this))
+    {
+        return DoubleDecker->GetPrompt(*this);
+    }
     if (const ARanwarRoute* Route = FindRoute(GetWorld()))
     {
         FText Prompt = Route->GetPrompt(*this);
@@ -761,8 +807,20 @@ FText ARanwarCharacter::GetInteractionPrompt() const
             return Prompt;
         }
     }
+    if (DoubleDecker)
+    {
+        const FText Prompt = DoubleDecker->GetPrompt(*this);
+        if (!Prompt.IsEmpty())
+        {
+            return Prompt;
+        }
+    }
     if (const ARanwarVehicle* Vehicle = NearbyVehicle.Get())
     {
+        if (Vehicle->CanUseCargoRear(*this))
+        {
+            return Vehicle->GetCargoRearPrompt();
+        }
         return FText::Format(NSLOCTEXT("Ranwar", "VehiclePrompt", "Drive {0} (E / B)"), Vehicle->GetVehicleName());
     }
     if (const ARanwarLandmark* Landmark = NearbyLandmark.Get())
@@ -979,20 +1037,64 @@ void ARanwarHUD::DrawHUD()
     }
 
     const float DockLeft = Canvas->ClipX - DockWidth - Margin;
-    const float MapHeight = 126.0f * Scale;
+    const double MapRadius = FMath::Min(92.0 * Scale, static_cast<double>(DockWidth) * 0.47);
+    const float MapHeight = static_cast<float>(MapRadius * 2.0 + 25.0 * Scale);
     float DockTop = Canvas->ClipY - Margin;
     if (bLiveMap)
     {
         DockTop -= MapHeight;
-        DrawRect(Panel, DockLeft, DockTop, DockWidth, MapHeight);
-        Label(TEXT("RANWAR"), Muted, DockLeft + Padding, DockTop + 8.0f * Scale, 0.92f);
-        RanwarMap::Draw(*Traffic, FVector2D(DockLeft, DockTop + 17.0f * Scale),
-            FVector2D(DockWidth, MapHeight - 20.0f * Scale), Pawn->GetActorLocation(), Pawn->GetActorForwardVector(),
-            Waypoint, [this](const FVector2D& Start, const FVector2D& End, const FLinearColor& Color, float Thickness)
+        const FVector2D MapCenter(DockLeft + DockWidth * 0.5f, DockTop + MapRadius + 24.0 * Scale);
+        constexpr int32 RimSides = 48;
+        constexpr double RimStep = UE_TWO_PI / RimSides;
+        FVector2D Rim[RimSides];
+        for (int32 Index = 0; Index < RimSides; ++Index)
+        {
+            const double Angle = Index * RimStep;
+            Rim[Index] = MapCenter + FVector2D(FMath::Cos(Angle), FMath::Sin(Angle)) * MapRadius;
+        }
+        TArray<FCanvasUVTri> Background;
+        Background.Reserve(RimSides);
+        for (int32 Index = 0; Index < RimSides; ++Index)
+        {
+            FCanvasUVTri& Triangle = Background.AddDefaulted_GetRef();
+            Triangle.V0_Pos = MapCenter;
+            Triangle.V1_Pos = Rim[Index];
+            Triangle.V2_Pos = Rim[(Index + 1) % RimSides];
+            Triangle.V0_Color = Triangle.V1_Color = Triangle.V2_Color = Panel;
+        }
+        Canvas->K2_DrawTriangle(nullptr, MoveTemp(Background));
+        for (int32 Index = 0; Index < RimSides; ++Index)
+        {
+            const FVector2D& Start = Rim[Index];
+            const FVector2D& End = Rim[(Index + 1) % RimSides];
+            DrawLine(static_cast<float>(Start.X), static_cast<float>(Start.Y),
+                static_cast<float>(End.X), static_cast<float>(End.Y),
+                FLinearColor(0.32f, 0.43f, 0.52f), Scale);
+        }
+        const float MapHintWidth = 56.0f * Scale;
+        const float MapHintLeft = static_cast<float>(MapCenter.X - MapHintWidth * 0.5f);
+        DrawRect(Panel, MapHintLeft, DockTop, MapHintWidth, 19.0f * Scale);
+        FitLabel(TEXT("M  MAP"), Muted, MapHintLeft + 8.0f * Scale, DockTop + 2.0f * Scale, 42.0f * Scale, 0.86f);
+        const TOptional<FVector> ActiveWaypoint = Route && Route->CanAbandonJob() ? Waypoint : TOptional<FVector>();
+        constexpr float MapLabelScale = 0.93f;
+        RanwarMap::DrawMinimap(*Traffic, MapCenter, MapRadius, Pawn->GetActorLocation(), Pawn->GetActorForwardVector(),
+            ActiveWaypoint, [this, Scale](const FVector2D& Start, const FVector2D& End, const FLinearColor& Color, float Thickness)
             {
                 DrawLine(static_cast<float>(Start.X), static_cast<float>(Start.Y),
-                    static_cast<float>(End.X), static_cast<float>(End.Y), Color, Thickness);
-            }, true);
+                    static_cast<float>(End.X), static_cast<float>(End.Y), Color, Thickness * Scale);
+            }, [&](const TCHAR* Text)
+            {
+                float Width = 0.0f;
+                float Height = 0.0f;
+                GetTextSize(FString(Text), Width, Height, nullptr, Scale * MapLabelScale);
+                return FVector2D(Width, Height);
+            }, [&](const TCHAR* Text, const FVector2D& Position, bool bLandmark)
+            {
+                const float X = static_cast<float>(Position.X);
+                const float Y = static_cast<float>(Position.Y);
+                Label(Text, FLinearColor::Black, X + Scale, Y + Scale, MapLabelScale);
+                Label(Text, bLandmark ? FLinearColor(0.69f, 0.85f, 0.78f) : Ink, X, Y, MapLabelScale);
+            });
         DockTop -= 7.0f * Scale;
     }
 
@@ -1000,13 +1102,41 @@ void ARanwarHUD::DrawHUD()
     FText Notice = Route ? Route->GetNotice() : FText::GetEmpty();
     if (Vehicle)
     {
-        DockTop -= 57.0f * Scale;
-        DrawRect(Panel, DockLeft, DockTop, DockWidth, 57.0f * Scale);
+        const bool bHasMeter = Vehicle->HasFareMeter();
+        const float VehiclePanelHeight = (bHasMeter ? 124.0f : 57.0f) * Scale;
+        DockTop -= VehiclePanelHeight;
+        DrawRect(Panel, DockLeft, DockTop, DockWidth, VehiclePanelHeight);
         Label(FString::Printf(TEXT("%d km/h"), FMath::RoundToInt(Vehicle->GetSpeedKph())), Gold,
             DockLeft + Padding, DockTop + 8.0f * Scale, 1.43f);
         Label(FString::Printf(TEXT("Condition   %d%%"), FMath::RoundToInt(Vehicle->GetCondition())), Ink,
             DockLeft + Padding, DockTop + 34.0f * Scale);
-        Prompt = NSLOCTEXT("Ranwar", "DriveExit", "E / B  Exit     Space / A  Brake");
+        if (bHasMeter)
+        {
+            const FRanwarFareMeter& Meter = Vehicle->GetFareMeter();
+            const bool bAvailable = Meter.GetState() == ERanwarFareMeterState::Available;
+            const bool bHired = Meter.GetState() == ERanwarFareMeterState::Engaged;
+            const TCHAR* Action = bAvailable ? TEXT("Start meter") : bHired ? TEXT("Stop meter") : TEXT("Reset meter");
+            const TCHAR* Status = bHired ? (Meter.GetRateMultiplier() > 1.0 ? TEXT("NIGHT") : TEXT("HIRED")) : TEXT("STOPPED");
+            const FString Fare = bAvailable ? TEXT("Meter  /  FOR HIRE")
+                : FString::Printf(TEXT("INR %lld  /  %s"), static_cast<long long>(Meter.GetFarePaise() / 100), Status);
+            const int32 Wait = FMath::FloorToInt(FMath::Min(Meter.GetWaitingSeconds(), 359999.0));
+            const float TextWidth = DockWidth - 2.0f * Padding;
+            FitLabel(Fare, Gold, DockLeft + Padding, DockTop + 57.0f * Scale, TextWidth, 1.08f);
+            FitLabel(FString::Printf(TEXT("%s km   Wait %d:%02d"), *Meter.GetDistanceText(), Wait / 60, Wait % 60),
+                Ink, DockLeft + Padding, DockTop + 80.0f * Scale, TextWidth, 0.98f);
+            FitLabel(FString::Printf(TEXT("F / D-pad Up   %s"), Action),
+                Muted, DockLeft + Padding, DockTop + 101.0f * Scale, TextWidth, 0.95f);
+        }
+        if (Vehicle->HasWindshieldWipers())
+        {
+            Prompt = NSLOCTEXT("Ranwar", "BusWiperControls", "V / D-pad Down  Wipers    Space / A  Brake    E / B  Leave seat");
+        }
+        else
+        {
+            Prompt = Vehicle->IsBus()
+                ? NSLOCTEXT("Ranwar", "BusDriveExit", "Space / A  Brake     E / B  Leave seat when stopped")
+                : NSLOCTEXT("Ranwar", "DriveExit", "E / B  Exit     Space / A  Brake");
+        }
     }
     else if (Walker)
     {
@@ -1068,6 +1198,17 @@ void ARanwarGameMode::BeginPlay()
         if (!TActorIterator<ARanwarEnvironment>(GetWorld()))
         {
             ARanwarEnvironment::CreateExposure(*GetWorld());
+        }
+        if (UGameplayStatics::GetCurrentLevelName(this, true) == TEXT("RanwarV1")
+            && FPackageName::DoesPackageExist(TEXT("/Game/ModelLibrary/BestDoubleDecker/BestDoubleDeckerBody")))
+        {
+            const TActorIterator<ARanwarBus> StopBus(GetWorld());
+            if (StopBus)
+            {
+                // The forward end of the lay-by keeps the rear boarding path clear of the stop guide.
+                const FVector Berth = StopBus->GetActorTransform().TransformPosition(FVector(1600.0, -25.0, 0.0));
+                DoubleDecker = GetWorld()->SpawnActor<ARanwarDoubleDecker>(Berth, StopBus->GetActorRotation());
+            }
         }
     }
 }

@@ -14,8 +14,10 @@ func _initialize() -> void:
 func _run() -> void:
 	var world := World.new()
 	root.add_child(world)
-	var visuals := world.get_node("BackgroundFrontageVisuals") as VisualChunks
-	var streaming := "--stream-visual-chunks" in OS.get_cmdline_user_args()
+	var arguments := OS.get_cmdline_user_args()
+	var streaming := "--stream-visual-chunks" in arguments
+	_check("--area=v1" not in arguments or "--area=legacy" in arguments or world.uses_v1_area(),
+		"an explicit v1 request loads the new district")
 	var camera := Camera3D.new()
 	root.add_child(camera)
 	camera.position = World.PLAYER_START
@@ -24,17 +26,53 @@ func _run() -> void:
 	await physics_frame
 	var initial := world.visual_residency_stats()
 	_check(initial.total_chunks > 1 and initial.active_meshes > 0, "stock world registers multiple chunk groups and loads nearby scenery")
-	_check(initial.mode == ("streamed" if streaming else "resident"), "selected visual mode is active")
-	if streaming and initial.active_meshes > 0:
-		await _check_streaming(world, visuals, camera)
-	elif not streaming:
-		_check(initial.total_chunks == initial.active_chunks and initial.total_meshes == initial.active_meshes,
-			"resident baseline instantiates every background mesh")
-		camera.position = Vector3(150, 3, -570)
-		await _settle()
-		_check(world.visual_residency_stats() == initial, "camera cuts leave resident baseline counts intact")
+	if world.uses_v1_area():
+		await _check_v1(world, camera)
+	else:
+		_check(initial.mode == ("streamed" if streaming else "resident"), "selected visual mode is active")
+		if streaming and initial.active_meshes > 0:
+			var visuals := world.get_node("BackgroundFrontageVisuals") as VisualChunks
+			await _check_streaming(world, visuals, camera)
+		elif not streaming:
+			_check(initial.total_chunks == initial.active_chunks and initial.total_meshes == initial.active_meshes,
+				"resident baseline instantiates every background mesh")
+			camera.position = Vector3(150, 3, -570)
+			await _settle()
+			_check(world.visual_residency_stats() == initial, "camera cuts leave resident baseline counts intact")
 	print("Visual streaming smoke (%s): %d checks, %d failures. %s" % [initial.mode, _checks, _failures, JSON.stringify(world.visual_residency_stats())])
 	quit(1 if _failures else 0)
+
+
+func _check_v1(world: World, camera: Camera3D) -> void:
+	var initial := world.visual_residency_stats()
+	_check(initial.mode == "v1" and initial.active_meshes < initial.total_meshes and initial.collision_tiles > 1,
+		"v1 uses bounded render detail with separate collision tiles")
+	var area := world.get_node("RanwarV1")
+	var detail := area.find_children("V1_Tile_*_near", "MeshInstance3D", true, false)
+	var bodies := area.find_children("DistrictCollision", "StaticBody3D", true, false)
+	_check(not detail.is_empty() and bodies.size() == initial.collision_tiles, "v1 registered near-detail meshes and all physical tiles")
+	if detail.is_empty() or bodies.is_empty():
+		return
+	var along_hill_road := area.find_child("V1_Tile_0_-3_near", true, false) as MeshInstance3D
+	var along_hill_road_far := area.find_child("V1_Tile_0_-3_far", true, false) as MeshInstance3D
+	camera.global_position = Vector3(3.5, 2.7, -370.0)
+	await _settle()
+	_check(along_hill_road != null and along_hill_road.visible and along_hill_road_far != null and not along_hill_road_far.visible,
+		"Hill Road facades remain detailed when their walls are near and their tile center is farther away")
+	var near := detail[0] as MeshInstance3D
+	var collider := bodies[0] as StaticBody3D
+	var collider_id := collider.get_instance_id()
+	camera.global_position = near.global_position + Vector3.UP * 3.0
+	await _settle()
+	_check(near.visible, "the new district shows near detail at the cell center")
+	camera.global_position += Vector3(500.0, 0.0, 500.0)
+	await _settle()
+	_check(not near.visible and is_instance_id_valid(collider_id) and collider.collision_layer == 1,
+		"a camera cut hides faraway detail and retains collision")
+	camera.global_position = near.global_position + Vector3.UP * 3.0
+	await _settle()
+	_check(near.visible and world.lane_graph.loop_for_road(3).size() > 2,
+		"returning restores tile detail and preserves the ambient route")
 
 
 func _check_streaming(world: World, visuals: VisualChunks, camera: Camera3D) -> void:

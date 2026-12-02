@@ -1,0 +1,51 @@
+{
+  "axes": "Unreal local centimeters: +X forward, -Y curb/left, +Z up",
+  "boarding_platform": "Open rear curb-side entrance",
+  "deck_heights_cm": {
+    "lower": 78,
+    "upper": 277
+  },
+  "pivots_cm": {
+    "BestDoubleDeckerWheelFrontLeft": [
+      224.0,
+      -110.0,
+      46.0
+    ],
+    "BestDoubleDeckerWheelFrontRight": [
+      224.0,
+      110.0,
+      46.0
+    ],
+    "BestDoubleDeckerWheelRearLeft": [
+      -237.0,
+      -110.0,
+      46.0
+    ],
+    "BestDoubleDeckerWheelRearRight": [
+      -237.0,
+      110.0,
+      46.0
+    ],
+    "BestDoubleDeckerWiperLeft": [
+      453.3,
+      -92.9,
+      255.0
+    ],
+    "BestDoubleDeckerWiperRight": [
+      453.3,
+      92.9,
+      255.0
+    ]
+  },
+  "wheel_radius_cm": 46.0,
+  "wiper_sweep_degrees_from_park": {
+    "BestDoubleDeckerWiperLeft": [
+      -26.0,
+      40.0
+    ],
+    "BestDoubleDeckerWiperRight": [
+      26.0,
+      -40.0
+    ]
+  }
+}

@@ -398,6 +398,7 @@ def main():
     building_props, building_decals = building_dressing(data.get("building_sites", []), data["roads"])
     manifest = {
         "schema": 1,
+        "v1_foundation": data.get("v1_foundation", False),
         "asset_frame": "Blender +x forward, +y left, +z up, metres",
         "source_sha256": hashlib.sha256(args.source.read_bytes()).hexdigest(),
         "parts": assets, "collision": collision, "materials": materials,
@@ -409,13 +410,25 @@ def main():
         "markers": [{**marker, "position": exchange_position(marker["position"])} for marker in data["markers"]],
         "doors": [{**door, **{field: exchange_position(door[field]) for field in ("threshold", "inside", "outside")}}
                   for door in data["doors"]],
-        "roads": [{**road, "points": list(map(exchange_position, road["points"]))} for road in data["roads"]],
+        "roads": [{**road, **{field: list(map(exchange_position, road[field]))
+                               for field in ("points", "legacy_points") if field in road}} for road in data["roads"]],
         "footway": list(map(exchange_position, data["footway"])),
         "osm_attribution": data["osm_attribution"],
         "visual_triangles": sum(asset["triangles"] for asset in assets),
         "collision_triangles": collision["triangles"],
         "traversal_checks": "arrival floor and three ray heights at each of the two shop doors passed",
     }
+    for name in ("hill_eastbound", "hill_west_exit"):
+        if name in data:
+            lane = data[name]
+            manifest[name] = {**lane, "points": list(map(exchange_position, lane["points"]))}
+    if manifest["v1_foundation"]:
+        fixtures = data.get("hill_median_luminaires", [])
+        if not fixtures or len(fixtures) % 2:
+            raise ValueError("Hill Road requires complete paired lanterns on its median poles.")
+        manifest["hill_median_luminaires"] = list(map(exchange_position, fixtures))
+        if "vaidya_layout_sha256" in data:
+            manifest["vaidya_layout_sha256"] = data["vaidya_layout_sha256"]
     pending = output / "ranwar-level.tmp"
     pending.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     pending.replace(output / "ranwar-level.json")

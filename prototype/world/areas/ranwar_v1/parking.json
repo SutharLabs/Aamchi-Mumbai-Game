@@ -1,0 +1,11 @@
+{
+  "source": "Unmarked gameplay placements on clear mapped frontages outside the former practice yard. Coordinates are Ranwar game X/Z in metres and the roadside heading is Godot Y rotation in degrees.",
+  "roadside": [
+    [23.0, -273.0, 0.0],
+    [22.0, -313.5, 0.0],
+    [143.0, -396.0, 0.0],
+    [132.5, -351.0, 0.0]
+  ],
+  "job_board": [23.0, -286.0, 0.012],
+  "recovery": [22.5, -280.5, 0.012]
+}

@@ -24,8 +24,11 @@
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/WorldSettings.h"
+#include "GameFramework/PlayerInput.h"
 #include "GameFramework/PlayerStart.h"
 #include "HAL/PlatformTime.h"
+#include "InputKeyEventArgs.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/App.h"
 #include "Misc/AutomationTest.h"
@@ -33,32 +36,54 @@
 #include "Misc/PackageName.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
+#include "MumbaiMapData.h"
 #include "RanwarBus.h"
 #include "RanwarGame.h"
 #include "RanwarEnvironment.h"
+#include "RanwarFareMeterDisplay.h"
 #include "RanwarMap.h"
 #include "RanwarParcelContact.h"
 #include "RanwarRoute.h"
 #include "RanwarStrideAnimation.h"
 #include "RanwarTraffic.h"
 #include "RanwarVehicle.h"
+#include "RanwarVehicleWipers.h"
 #include "UnrealClient.h"
 #include "UObject/Package.h"
 
 namespace
 {
+    const FName RanwarV1Map(TEXT("/Game/Ranwar/RanwarV1"));
+    const FName RanwarLegacyMap(TEXT("/Game/Ranwar/RanwarStreet"));
+
     UWorld* GetRanwarGameWorld()
     {
+        const bool bRequireV1 = FParse::Param(FCommandLine::Get(), TEXT("RanwarV1Smoke"));
         if (GEngine)
         {
             for (const FWorldContext& Context : GEngine->GetWorldContexts())
             {
                 UWorld* World = Context.World();
-                if (Context.WorldType == EWorldType::Game && World && World->HasBegunPlay()
-                    && World->GetOutermost()->GetFName() == FName(TEXT("/Game/Ranwar/RanwarStreet")))
+                if (Context.WorldType == EWorldType::Game && World && World->HasBegunPlay())
                 {
-                    return World;
+                    const FName Map = World->GetOutermost()->GetFName();
+                    if (Map == RanwarV1Map || (!bRequireV1 && Map == RanwarLegacyMap))
+                    {
+                        return World;
+                    }
                 }
+            }
+        }
+        return nullptr;
+    }
+
+    ARanwarBus* FindSingleDeckCoach(UWorld& World)
+    {
+        for (TActorIterator<ARanwarBus> Bus(&World); Bus; ++Bus)
+        {
+            if (!Bus->IsDoubleDecker())
+            {
+                return *Bus;
             }
         }
         return nullptr;
@@ -521,7 +546,7 @@ namespace
             ARanwarVehicle* Vehicle = *It;
             const UBoxComponent* Body = Cast<UBoxComponent>(Vehicle->GetRootComponent());
             const UStaticMesh* Mesh = Vehicle->GetVehicleMesh()->GetStaticMesh();
-            if (!Body || !Mesh || CheckedFamilies.Contains(Mesh->GetFName()))
+            if (!Body || !Mesh || Vehicle->IsCargoRickshaw() || CheckedFamilies.Contains(Mesh->GetFName()))
             {
                 continue;
             }
@@ -750,7 +775,7 @@ namespace
                 {
                     return false;
                 }
-                Test.AddError(TEXT("RanwarStreet did not start with a locally possessed Omkar."));
+                Test.AddError(TEXT("The requested Ranwar map did not start with a locally possessed Omkar."));
                 return true;
             }
 
@@ -891,6 +916,8 @@ namespace
             }
 
             TSet<FName> ArrivalAssets;
+            int32 V1VisualActors = 0;
+            int32 V1CollisionActors = 0;
             for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
             {
                 const UStaticMesh* Asset = It->GetStaticMeshComponent()->GetStaticMesh();
@@ -898,8 +925,25 @@ namespace
                 {
                     ArrivalAssets.Add(Asset->GetFName());
                 }
+                if (Asset && It->ActorHasTag(TEXT("RanwarV1Geometry")) && !It->IsHidden()
+                    && It->GetStaticMeshComponent()->GetCollisionEnabled() == ECollisionEnabled::NoCollision)
+                {
+                    ++V1VisualActors;
+                }
+                if (Asset && It->ActorHasTag(TEXT("RanwarV1Collision")) && It->IsHidden()
+                    && It->GetStaticMeshComponent()->GetCollisionEnabled() != ECollisionEnabled::NoCollision)
+                {
+                    ++V1CollisionActors;
+                }
             }
-            Test.TestTrue(TEXT("The map contains the imported BEST coach"), ArrivalAssets.Contains(TEXT("BestBus")));
+            if (World->GetOutermost()->GetFName() == RanwarV1Map)
+            {
+                Test.TestTrue(TEXT("Ranwar v1 contains its visible tile geometry"), V1VisualActors > 0);
+                Test.TestTrue(TEXT("Ranwar v1 has separate shell and wall collision"), V1CollisionActors > 0);
+            }
+            const FName CoachMesh = FPackageName::DoesPackageExist(TEXT("/Game/Ranwar/Arrival/BestBusBody"))
+                ? FName(TEXT("BestBusBody")) : FName(TEXT("BestBus"));
+            Test.TestTrue(TEXT("The map contains the imported BEST coach"), ArrivalAssets.Contains(CoachMesh));
             if (FPackageName::DoesPackageExist(TEXT("/Game/OmkarAssembled/r005/Omkar/BP_Omkar")))
             {
                 TSet<FName> NativeCast;
@@ -952,8 +996,8 @@ namespace
                 }
             }
 
-            TActorIterator<ARanwarBus> StopBus(World);
-            if (Test.TestTrue(TEXT("St Peter's has an interactive BEST bus"), static_cast<bool>(StopBus)) && Route)
+            ARanwarBus* StopBus = FindSingleDeckCoach(*World);
+            if (Test.TestNotNull(TEXT("St Peter's has an interactive BEST bus"), StopBus) && Route)
             {
                 const FTransform BeforeBus = Walker->GetActorTransform();
                 const FVector Door = StopBus->GetBoardingPoint();
@@ -963,9 +1007,10 @@ namespace
                     Test.TestFalse(TEXT("Boarding offers an interaction prompt"), Route->GetPrompt(*Walker).IsEmpty());
                     if (Test.TestTrue(TEXT("The curb-side interaction boards the bus"), Route->Interact(*Walker)))
                     {
-                        Test.TestTrue(TEXT("Boarding keeps Omkar's controls and activates the passenger camera"),
-                            StopBus->IsPassenger(*Walker) && Player->GetPawn() == Walker && Player->GetViewTarget() == *StopBus
-                                && Walker->GetCharacterMovement()->MovementMode == MOVE_None);
+                        Test.TestTrue(TEXT("Boarding keeps Omkar visible and leaves normal movement and camera active"),
+                            StopBus->IsPassenger(*Walker) && Player->GetPawn() == Walker && Player->GetViewTarget() == Walker
+                                && Walker->GetActorEnableCollision() && !Walker->IsHidden()
+                                && Walker->GetCharacterMovement()->MovementMode == MOVE_Walking);
                         Test.TestTrue(TEXT("The player can use the same interaction to step off"), Route->Interact(*Walker));
                         Test.TestTrue(TEXT("Alighting restores the player camera and collision safely on the curb"),
                             !StopBus->IsPassenger(*Walker) && Player->GetViewTarget() == Walker
@@ -1012,10 +1057,31 @@ namespace
                 }
             }
             const TActorIterator<ARanwarTraffic> Traffic(World);
+            if (Route && Route->HasCargoRickshawBay())
+            {
+                const ARanwarVehicle* Cargo = ParkedMeshes.FindRef(FName(TEXT("CargoRickshawBody")));
+                Test.TestTrue(TEXT("Wanton House has its independently drivable cargo rickshaw"),
+                    Cargo && Cargo->IsCargoRickshaw() && Cargo->HasWindshieldWipers() && !Cargo->HasFareMeter()
+                        && Cargo->IsCargoLoaded() && Cargo->IsCargoTailgateClosed());
+            }
             Test.TestTrue(TEXT("Map contains its native traffic system"), static_cast<bool>(Traffic));
             if (Traffic)
             {
                 Test.TestEqual(TEXT("The pause map shares all four imported road polylines"), Traffic->GetRoads().Num(), 4);
+                if (World->GetOutermost()->GetFName() == RanwarV1Map && Traffic->GetRoads().Num() == 4)
+                {
+                    const FRanwarTrafficRoad& Westbound = Traffic->GetRoads()[0];
+                    const FRanwarTrafficRoad& Eastbound = Traffic->GetHillRoadEastbound();
+                    Test.TestTrue(TEXT("Ranwar v1 has two distinct, mapped 6.5 m Hill Road carriageways"),
+                        Westbound.Points.Num() > 6 && Eastbound.Points.Num() > 6
+                        && !Westbound.Points[0].Equals(Eastbound.Points[0], 200.0)
+                        && FMath::IsNearlyEqual(Westbound.Width, 650.0) && FMath::IsNearlyEqual(Eastbound.Width, 650.0));
+                    Test.TestTrue(TEXT("Hill Road traffic follows opposing one-way carriageways"),
+                        Westbound.Directions == 2 && Eastbound.Directions == 1);
+                    const FRanwarTrafficRoad& WestExit = Traffic->GetHillRoadWestExit();
+                    Test.TestTrue(TEXT("The westbound carriageway reaches beyond the removed early closure"),
+                        WestExit.Points.Num() >= 2 && WestExit.Points[0].X > 0.0 && WestExit.Points.Last().X < -5900.0);
+                }
                 Test.TestTrue(TEXT("The pause map includes the imported Nagrana Lane footway"), Traffic->GetMapFootway().Num() > 1);
                 int32 DrawnSegments = 0;
                 RanwarMap::Draw(**Traffic, FVector2D::ZeroVector, FVector2D(400.0, 250.0),
@@ -1116,6 +1182,3476 @@ namespace
         FAutomationTestBase& Test;
         const double Deadline;
     };
+    struct FWalkaroundPoint
+    {
+        FVector Position;
+        FString Photo;
+        bool bCheckVaidyaSurface = false;
+    };
+
+    struct FWalkaroundLeg
+    {
+        FString Name;
+        TArray<FWalkaroundPoint> Points;
+        double VaidyaRouteLength = 0.0;
+        double BandraExtensionLength = 0.0;
+    };
+
+    constexpr const TCHAR* SurveyRoadNames[] = {
+        TEXT("Hill"), TEXT("StPeters"), TEXT("WarodaEast"), TEXT("WarodaWest"),
+        TEXT("HillEastbound"), TEXT("HillWestExit"), TEXT("Vaidya"), TEXT("Bandra"),
+        TEXT("BandraBJ"), TEXT("Bandstand"), TEXT("Mehboob"),
+        TEXT("DistrictCore"), TEXT("DistrictVaidya"), TEXT("DistrictEastLinks"), TEXT("DistrictBandra"),
+        TEXT("DistrictLocal"), TEXT("DistrictSideStreets")
+    };
+    enum ESurveyRoad
+    {
+        VaidyaSurveyRoad = 6, BandraSurveyRoad, BandraBJSurveyRoad, BandstandSurveyRoad, MehboobSurveyRoad, DistrictCoreSurvey,
+        DistrictVaidyaSurvey, DistrictEastLinksSurvey, DistrictBandraSurvey, DistrictLocalSurvey, DistrictSideStreetsSurvey,
+    };
+
+    bool GetSurveyRoad(FAutomationTestBase& Test, int32& SelectedRoad)
+    {
+        SelectedRoad = INDEX_NONE;
+        FString Name;
+        if (!FParse::Value(FCommandLine::Get(), TEXT("RanwarSurveyRoad="), Name))
+        {
+            return true;
+        }
+        for (int32 Index = 0; Index < UE_ARRAY_COUNT(SurveyRoadNames); ++Index)
+        {
+            if (Name.Equals(SurveyRoadNames[Index], ESearchCase::IgnoreCase))
+            {
+                SelectedRoad = Index;
+                return true;
+            }
+        }
+        Test.AddError(FString::Printf(TEXT("Unknown Ranwar survey road '%s'."), *Name));
+        return false;
+    }
+
+    FVector FromGameMetres(double X, double Z, double Height = 0.0)
+    {
+        return 100.0 * FVector(-Z, X, Height);
+    }
+
+    class FCheckWantonHouseWalk final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckWantonHouseWalk(FAutomationTestBase& InTest)
+            : Test(InTest), Deadline(FPlatformTime::Seconds() + 90.0)
+        {
+        }
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            ARanwarCharacter* Walker = Player && Player->IsLocalController() ? Cast<ARanwarCharacter>(Player->GetPawn()) : nullptr;
+            if (Now >= Deadline)
+            {
+                if (Walker)
+                {
+                    Walker->GetCharacterMovement()->StopMovementImmediately();
+                }
+                Test.AddError(TEXT("Timed out walking from Hill Road into Wanton House."));
+                return true;
+            }
+            if (!Walker)
+            {
+                return false;
+            }
+
+            UCharacterMovementComponent& Movement = *Walker->GetCharacterMovement();
+            if (Waypoint == 0)
+            {
+                if (!Test.TestTrue(TEXT("The Hill Road sidewalk at Wanton House has clear starting ground"),
+                    PlaceWalkerOnClearGround(*World, *Walker, Route[0].Position)))
+                {
+                    return true;
+                }
+                Movement.StopMovementImmediately();
+                LastPosition = Walker->GetActorLocation();
+                LastProgressAt = Now;
+                ++Waypoint;
+                return false;
+            }
+
+            const FVector Position = Walker->GetActorLocation();
+            WalkedDistance += FVector::Dist2D(LastPosition, Position);
+            LastPosition = Position;
+            const FVector Delta = Route[Waypoint].Position - Position;
+            const double Distance = Delta.Size2D();
+            if (Distance <= 12.0 && Movement.IsMovingOnGround())
+            {
+                Movement.StopMovementImmediately();
+                Test.AddInfo(FString::Printf(TEXT("Reached %s on foot at %s."),
+                    Route[Waypoint].Name, *Position.ToCompactString()));
+                if (++Waypoint == UE_ARRAY_COUNT(Route))
+                {
+                    Test.TestTrue(TEXT("Omkar walked at least 10.5 metres from the sidewalk without repositioning"),
+                        WalkedDistance >= 1050.0);
+                    Test.TestTrue(TEXT("Omkar reached the back aisle while standing on the restaurant floor"),
+                        Movement.CurrentFloor.IsWalkableFloor()
+                        && FMath::IsNearlyEqual(Movement.CurrentFloor.HitResult.ImpactPoint.Z, 4.5, 4.0));
+                    Test.AddInfo(FString::Printf(TEXT("Wanton House route measured %.2f m on foot."), WalkedDistance / 100.0));
+                    return true;
+                }
+                BestDistance = TNumericLimits<double>::Max();
+                LastProgressAt = Now;
+                return false;
+            }
+            if (Distance < BestDistance - 4.0)
+            {
+                BestDistance = Distance;
+                LastProgressAt = Now;
+            }
+            if (Now - LastProgressAt > 5.0)
+            {
+                Movement.StopMovementImmediately();
+                Test.AddError(FString::Printf(TEXT("Wanton House walk stalled %.2f m before %s near %s."),
+                    Distance / 100.0, Route[Waypoint].Name, *Position.ToCompactString()));
+                return true;
+            }
+
+            const FVector Direction = Delta.GetSafeNormal2D();
+            Player->SetControlRotation(FRotator(-8.0, Direction.Rotation().Yaw, 0.0));
+            Walker->AddMovementInput(Direction);
+            return false;
+        }
+
+    private:
+        struct FRoutePoint
+        {
+            FVector Position;
+            const TCHAR* Name;
+        };
+
+        // Surveyed from the forecourt wall and storefront frames, then down the dining aisle.
+        const FRoutePoint Route[4] = {
+            {FromGameMetres(-14.540, 16.332), TEXT("Hill Road sidewalk")},
+            {FromGameMetres(-15.589, 16.301), TEXT("inside the forecourt gate")},
+            {FromGameMetres(-17.169, 15.898), TEXT("the storefront threshold")},
+            {FromGameMetres(-25.083, 14.318, 0.045), TEXT("the back of the dining aisle")},
+        };
+        FAutomationTestBase& Test;
+        const double Deadline;
+        FVector LastPosition = FVector::ZeroVector;
+        double WalkedDistance = 0.0;
+        double BestDistance = TNumericLimits<double>::Max();
+        double LastProgressAt = 0.0;
+        int32 Waypoint = 0;
+    };
+
+    TArray<FVector> OpenVaidyaSurveyPath(const TArray<FVector>& Source)
+    {
+        TArray<FVector> Path = Source;
+        if (Path.Num() < 2)
+        {
+            return Path;
+        }
+        // These are the five outside points of the explicit closure gates in vaidya-roads.json.
+        const FVector Outside[] = {FromGameMetres(425.0835, -320.994), FromGameMetres(423.5405, -329.1529),
+            FromGameMetres(282.6844, -533.2065), FromGameMetres(303.9685, -522.3558),
+            FromGameMetres(331.5521, -456.8458)};
+        const auto Trim = [&Outside, &Path](bool bFirst)
+        {
+            const FVector OriginalEnd = bFirst ? Path[0] : Path.Last();
+            bool bClosed = false;
+            for (const FVector& GateEnd : Outside)
+            {
+                if (FVector::DistSquared2D(OriginalEnd, GateEnd) <= FMath::Square(30.0))
+                {
+                    bClosed = true;
+                    break;
+                }
+            }
+            if (!bClosed)
+            {
+                return;
+            }
+            double Remaining = 500.0;
+            while (Remaining > 0.0)
+            {
+                const int32 EndIndex = bFirst ? 0 : Path.Num() - 1;
+                const FVector Approach = Path[bFirst ? 1 : EndIndex - 1] - Path[EndIndex];
+                const double Length = Approach.Size2D();
+                if (Length >= Remaining || Path.Num() == 2)
+                {
+                    Path[EndIndex] += Approach.GetSafeNormal2D() * FMath::Min(Remaining, Length * 0.9);
+                    break;
+                }
+                Remaining -= Length;
+                Path.RemoveAt(EndIndex);
+            }
+        };
+        Trim(true);
+        Trim(false);
+        return Path;
+    }
+
+    bool AppendSurveyPath(FAutomationTestBase& Test, TArray<FWalkaroundLeg>& Legs, const FString& Name,
+        const TArray<FVector>& Path)
+    {
+        if (Path.Num() < 2)
+        {
+            Test.AddError(FString::Printf(TEXT("No surveyed path for %s."), *Name));
+            return false;
+        }
+        FWalkaroundLeg Leg;
+        Leg.Name = Name;
+        for (const FVector& Point : Path)
+        {
+            if (Leg.Points.IsEmpty() || FVector::Dist2D(Leg.Points.Last().Position, Point) > 20.0)
+            {
+                Leg.Points.Add({Point});
+            }
+        }
+        if (Leg.Points.Num() < 2)
+        {
+            Test.AddError(FString::Printf(TEXT("The surveyed path for %s has no usable length."), *Name));
+            return false;
+        }
+        // Start and finish on the open part of each approach, away from its intersection.
+        auto InsetEnd = [](FVector& End, const FVector& Next)
+        {
+            const FVector Delta = Next - End;
+            End += Delta.GetSafeNormal2D() * FMath::Min(125.0, Delta.Size2D() * 0.15);
+        };
+        InsetEnd(Leg.Points[0].Position, Leg.Points[1].Position);
+        InsetEnd(Leg.Points.Last().Position, Leg.Points[Leg.Points.Num() - 2].Position);
+        if (Leg.Points.Num() == 2)
+        {
+            const FVector Middle = (Leg.Points[0].Position + Leg.Points[1].Position) * 0.5;
+            Leg.Points.Insert({Middle}, 1);
+        }
+        Leg.Points[Leg.Points.Num() / 2].Photo =
+            FPaths::MakeValidFileName(FString::Printf(TEXT("%02d-%s"), Legs.Num() + 1, *Name));
+        Legs.Add(MoveTemp(Leg));
+        return true;
+    }
+
+    bool IsInPlayableOutline(const TArray<FVector>& Outline, const FVector& Position)
+    {
+        const FVector2D Point(Position);
+        bool bInside = false;
+        for (int32 Index = 0, Previous = Outline.Num() - 1; Index < Outline.Num(); Previous = Index++)
+        {
+            const FVector2D A(Outline[Previous]);
+            const FVector2D B(Outline[Index]);
+            if (FVector2D::DistSquared(Point, FMath::ClosestPointOnSegment2D(Point, A, B)) <= FMath::Square(35.0))
+            {
+                return true;
+            }
+            if ((A.Y > Point.Y) != (B.Y > Point.Y)
+                && Point.X < A.X + (B.X - A.X) * (Point.Y - A.Y) / (B.Y - A.Y))
+            {
+                bInside = !bInside;
+            }
+        }
+        return bInside;
+    }
+
+    bool BuildVaidyaSurvey(FAutomationTestBase& Test, UWorld& World, const ARanwarTraffic& Traffic, bool bDrive,
+        FWalkaroundLeg& Leg)
+    {
+        const TArray<FVector>& Path = bDrive ? Traffic.GetVaidyaDriveRoute() : Traffic.GetVaidyaWalkRoute();
+        const TArray<FVector>& Outline = Traffic.GetVaidyaBoundary();
+        const auto IsFinite = [](const FVector& Point) { return !Point.ContainsNaN(); };
+        if (!Test.TestTrue(TEXT("Vaidya has registered roads, a survey path and a playable outline"),
+            !Traffic.GetVaidyaRoads().IsEmpty() && Path.Num() >= 3 && Outline.Num() >= 3
+            && Algo::AllOf(Path, IsFinite) && Algo::AllOf(Outline, IsFinite)))
+        {
+            return false;
+        }
+        const FBox2D OldBounds = MumbaiMapData::RanwarBoundsCm;
+        const FBox2D MapBounds = RanwarMap::GetPlayableBounds(Traffic);
+        if (!Test.TestTrue(TEXT("The Vaidya travel leg starts inside the original Ranwar district"),
+            OldBounds.IsInsideOrOn(FVector2D(Path[0]))))
+        {
+            return false;
+        }
+
+        Leg.Name = TEXT("General Arunkumar Vaidya Marg via MET and Lilavati");
+        TArray<int32> ExtensionPoints;
+        for (int32 Index = 0; Index < Path.Num(); ++Index)
+        {
+            const FVector& Point = Path[Index];
+            if (!MapBounds.IsInsideOrOn(FVector2D(Point)) || !IsInPlayableOutline(Outline, Point))
+            {
+                Test.AddError(FString::Printf(TEXT("Vaidya waypoint %d is outside the registered playable map at %s."),
+                    Index, *Point.ToCompactString()));
+                return false;
+            }
+            if (Index > 0)
+            {
+                const double Segment = FVector::Dist2D(Path[Index - 1], Point);
+                if (Segment < 1.0)
+                {
+                    Test.AddError(FString::Printf(TEXT("Vaidya waypoints %d and %d have duplicate positions."), Index - 1, Index));
+                    return false;
+                }
+                Leg.VaidyaRouteLength += Segment;
+            }
+            const bool bExtension = !OldBounds.IsInsideOrOn(FVector2D(Point));
+            Leg.Points.Add({Point, {}, bExtension});
+            if (bExtension && Index > 0 && Index < Path.Num() - 1)
+            {
+                ExtensionPoints.Add(Index);
+            }
+        }
+        if (!Test.TestTrue(TEXT("The Vaidya route goes beyond the original district at several waypoints"),
+            ExtensionPoints.Num() >= 2))
+        {
+            return false;
+        }
+        Leg.Points[ExtensionPoints[ExtensionPoints.Num() / 2]].Photo = TEXT("Vaidya-Marg-MET-Lilavati");
+
+        bool bMET = false;
+        bool bLilavati = false;
+        for (TActorIterator<AStaticMeshActor> It(&World); It; ++It)
+        {
+            const UStaticMeshComponent* Component = It->GetStaticMeshComponent();
+            if (!It->IsHidden() && Component && Component->IsVisible() && Component->GetStaticMesh())
+            {
+                bMET |= It->ActorHasTag(TEXT("RanwarVaidyaMET"));
+                bLilavati |= It->ActorHasTag(TEXT("RanwarVaidyaLilavati"));
+            }
+        }
+        return Test.TestTrue(TEXT("The packaged map contains visible Vaidya MET and Lilavati landmark meshes"), bMET && bLilavati);
+    }
+
+    bool IsOnVaidyaSurface(const UWorld& World, const APawn& Pawn, bool bDrive)
+    {
+        const FVector Position = Pawn.GetActorLocation();
+        if (MumbaiMapData::RanwarBoundsCm.IsInsideOrOn(FVector2D(Position)))
+        {
+            return false;
+        }
+        const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarVaidyaSurveyGround), true, &Pawn);
+        FHitResult Ground;
+        if (!World.LineTraceSingleByObjectType(Ground, Position + FVector(0.0, 0.0, 30.0),
+            Position - FVector(0.0, 0.0, 200.0), FCollisionObjectQueryParams(ECC_WorldStatic), Query))
+        {
+            return false;
+        }
+        const AActor* GroundActor = Ground.GetActor();
+        const double SurfaceHeight = bDrive ? 2.9 : 14.9;
+        return GroundActor && GroundActor->ActorHasTag(TEXT("RanwarV1Collision")) && Ground.ImpactNormal.Z >= 0.7
+            && FMath::IsNearlyEqual(Ground.ImpactPoint.Z, SurfaceHeight, 5.0);
+    }
+
+    bool BuildBandraSurvey(FAutomationTestBase& Test, UWorld& World, const ARanwarTraffic& Traffic, FWalkaroundLeg& Leg)
+    {
+        if (!Test.TestTrue(TEXT("The expanded map registers the Hill and B.J. Road junction"),
+            Traffic.GetBandraJunctionRoads().Num() >= 6 && Traffic.GetBandraIsland().Name == TEXT("I Love Bandra")))
+        {
+            return false;
+        }
+        const auto At = FromGameMetres;
+        const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarBandraOldClosures), true);
+        bool bClear = true;
+        const FVector From[] = {At(3.7, 127.0, 1.0), At(-4.6, 124.0, 1.0)};
+        const FVector To[] = {At(8.1, 142.0, 1.0), At(-1.65, 137.0, 1.0)};
+        for (int32 Index = 0; Index < UE_ARRAY_COUNT(From); ++Index)
+        {
+            FHitResult Hit;
+            if (World.SweepSingleByObjectType(Hit, From[Index], To[Index], (To[Index] - From[Index]).Rotation().Quaternion(),
+                FCollisionObjectQueryParams(ECC_WorldStatic), FCollisionShape::MakeBox(FVector(75.0, 47.0, 37.0)), Query))
+            {
+                Test.AddError(FString::Printf(TEXT("The old Hill Road closure %d still blocks the lane at %s (%s)."),
+                    Index + 1, *Hit.ImpactPoint.ToCompactString(), *GetNameSafe(Hit.GetActor())));
+                bClear = false;
+            }
+        }
+        if (!bClear)
+        {
+            return false;
+        }
+
+        // Sample the earlier and newer pavement together at both carriageway joins.
+        // A 14.5 cm sidewalk cap passed the vehicle sweep but still crossed the road.
+        const FVector SeamStarts[] = {At(9.97, 142.97, 0.0), At(0.22, 138.73, 0.0)};
+        const FVector SeamEnds[] = {At(11.78, 144.66, 0.0), At(1.21, 141.12, 0.0)};
+        constexpr double MaximumRoadSurfaceHeightCm = 10.0;
+        for (int32 Index = 0; Index < UE_ARRAY_COUNT(SeamStarts); ++Index)
+        {
+            const FVector Across = FVector::CrossProduct(FVector::UpVector, SeamEnds[Index] - SeamStarts[Index])
+                .GetSafeNormal() * 85.0;
+            for (int32 Track = -1; Track <= 1; ++Track)
+            {
+                for (int32 Sample = 0; Sample <= 10; ++Sample)
+                {
+                    const FVector Point = FMath::Lerp(SeamStarts[Index], SeamEnds[Index], Sample / 10.0) + Across * Track;
+                    FHitResult Ground;
+                    if (!World.LineTraceSingleByObjectType(Ground, Point + FVector(0, 0, 50), Point - FVector(0, 0, 25),
+                        FCollisionObjectQueryParams(ECC_WorldStatic), Query)
+                        || Ground.ImpactPoint.Z > MaximumRoadSurfaceHeightCm)
+                    {
+                        Test.AddError(FString::Printf(TEXT("Hill Road approach %d must have continuous pavement near %s."),
+                            Index + 1, *Point.ToCompactString()));
+                        return false;
+                    }
+                }
+            }
+        }
+        Leg.Name = TEXT("Hill Road through the former hoardings to I Love Bandra");
+        Leg.Points = {
+            {FromGameMetres(1.5, 115.0)}, {FromGameMetres(4.61, 132.14)},
+            {FromGameMetres(8.28, 140.50), TEXT("Hill-Road-Former-Closure-Clear")},
+            {FromGameMetres(14.31, 145.92)}, {FromGameMetres(35.1452, 157.3374)},
+            {FromGameMetres(46.2042, 163.3936), TEXT("Hill-Road-Bandra-Junction")},
+            {FromGameMetres(61.0, 171.5)}, {FromGameMetres(74.8, 179.0)},
+        };
+        return true;
+    }
+
+    bool BuildBandraExtensionSurvey(FAutomationTestBase& Test, const ARanwarTraffic& Traffic, bool bDrive,
+        bool bBandstand, FWalkaroundLeg& Leg)
+    {
+        const TCHAR* DestinationName = bBandstand ? TEXT("Bandstand Promenade") : TEXT("Mehboob Studios");
+        const FRanwarMapLandmark* Destination = Traffic.GetBandraExtensionLandmarks().FindByPredicate(
+            [DestinationName](const FRanwarMapLandmark& Landmark) { return Landmark.Name == DestinationName; });
+        const TArray<FVector>& Path = bBandstand ? Traffic.GetBandstandSurvey(bDrive) : Traffic.GetMehboobSurvey(bDrive);
+        const FRanwarMapLandmark& Island = Traffic.GetBandraIsland();
+        if (!Test.TestTrue(TEXT("The survey route connects I Love Bandra to the mapped destination"),
+            Destination && Path.Num() >= 3 && Island.Name == TEXT("I Love Bandra")
+            && FVector::DistSquared2D(Path[0], Island.Position) <= FMath::Square(4500.0)
+            && FVector::DistSquared2D(Path.Last(), Destination->Position) <= FMath::Square(5500.0)))
+        {
+            return false;
+        }
+
+        double Length = 0.0;
+        for (int32 Index = 1; Index < Path.Num(); ++Index)
+        {
+            const double Segment = FVector::Dist2D(Path[Index - 1], Path[Index]);
+            if (!FMath::IsFinite(Segment) || Segment < 1.0)
+            {
+                Test.AddError(FString::Printf(TEXT("The route to %s has an invalid waypoint at index %d."), DestinationName, Index));
+                return false;
+            }
+            Length += Segment;
+        }
+        if (!Test.TestTrue(TEXT("The Bandra extension survey covers at least 55 m"), Length >= 5500.0))
+        {
+            return false;
+        }
+
+        Leg.Name = FString::Printf(TEXT("I Love Bandra to %s on %s"), DestinationName,
+            bBandstand ? TEXT("B.J. Road") : TEXT("Hill Road"));
+        Leg.BandraExtensionLength = Length;
+        Leg.Points.Add({Path[0]});
+        const TCHAR* Stem = bBandstand ? TEXT("Bandstand") : TEXT("Mehboob");
+        const TCHAR* Photos[] = {TEXT("Start"), TEXT("Mid"), TEXT("End")};
+        const double PhotoDistances[] = {0.10 * Length, 0.50 * Length, 0.90 * Length};
+        int32 Photo = 0;
+        double Along = 0.0;
+        for (int32 Index = 1; Index < Path.Num(); ++Index)
+        {
+            const FVector& From = Path[Index - 1];
+            const FVector& To = Path[Index];
+            const double Segment = FVector::Dist2D(From, To);
+            FString PhotoAtWaypoint;
+            while (Photo < UE_ARRAY_COUNT(PhotoDistances) && PhotoDistances[Photo] <= Along + Segment)
+            {
+                FString Name = FString::Printf(TEXT("%s-Route-%s"), Stem, Photos[Photo]);
+                if (Along + Segment - PhotoDistances[Photo] <= 1.0)
+                {
+                    PhotoAtWaypoint = MoveTemp(Name);
+                }
+                else
+                {
+                    Leg.Points.Add({FMath::Lerp(From, To, (PhotoDistances[Photo] - Along) / Segment), MoveTemp(Name)});
+                }
+                ++Photo;
+            }
+            Leg.Points.Add({To, MoveTemp(PhotoAtWaypoint)});
+            Along += Segment;
+        }
+        return true;
+    }
+
+    bool BuildStreetSurvey(FAutomationTestBase& Test, UWorld& World, bool bDrive, int32 SelectedRoad,
+        FWalkaroundLeg& Leg)
+    {
+        const TActorIterator<ARanwarTraffic> Traffic(&World);
+        if (SelectedRoad == BandraSurveyRoad)
+        {
+            const ARanwarTraffic* RegisteredTraffic = Traffic ? *Traffic : nullptr;
+            return Test.TestNotNull(TEXT("The Bandra junction has its map actor"), RegisteredTraffic)
+                && BuildBandraSurvey(Test, World, *RegisteredTraffic, Leg);
+        }
+        if (SelectedRoad == BandraBJSurveyRoad)
+        {
+            if (!Traffic)
+            {
+                Test.AddError(TEXT("B.J. Road has no registered map actor."));
+                return false;
+            }
+            const FRanwarTrafficRoad* Inbound = Traffic->GetBandraJunctionRoads().FindByPredicate(
+                [](const FRanwarTrafficRoad& Road) { return Road.Name == TEXT("B.J. Road"); });
+            if (!Inbound || Inbound->Points.Num() < 3)
+            {
+                Test.AddError(TEXT("The B.J. Road approach has no registered route."));
+                return false;
+            }
+            Leg.Name = TEXT("B.J. Road to I Love Bandra");
+            for (int32 Index = 0; Index < Inbound->Points.Num(); ++Index)
+            {
+                Leg.Points.Add({Inbound->Points[Index], Index == 1 ? TEXT("BJ-Road-Bandra-Junction") : TEXT("")});
+            }
+            return true;
+        }
+        if (SelectedRoad == BandstandSurveyRoad || SelectedRoad == MehboobSurveyRoad)
+        {
+            const ARanwarTraffic* RegisteredTraffic = Traffic ? *Traffic : nullptr;
+            return Test.TestNotNull(TEXT("The Bandra extension has its map actor"), RegisteredTraffic)
+                && BuildBandraExtensionSurvey(Test, *RegisteredTraffic, bDrive, SelectedRoad == BandstandSurveyRoad, Leg);
+        }
+        if (SelectedRoad >= DistrictCoreSurvey)
+        {
+            Test.AddError(TEXT("District-wide survey groups use StreetWalk."));
+            return false;
+        }
+        if (SelectedRoad == VaidyaSurveyRoad)
+        {
+            const ARanwarTraffic* RegisteredTraffic = Traffic ? *Traffic : nullptr;
+            return Test.TestNotNull(TEXT("Vaidya has a registered traffic and map actor"), RegisteredTraffic)
+                && BuildVaidyaSurvey(Test, World, *RegisteredTraffic, bDrive, Leg);
+        }
+        // Eastbound Hill Road is a through carriageway, outside the closed Waroda loop.
+        constexpr int32 RoadCount = 4;
+        if (!Traffic || Traffic->GetRoads().Num() != RoadCount)
+        {
+            Test.AddError(TEXT("The street survey needs all four registered Ranwar roads."));
+            return false;
+        }
+        Leg.Name = SelectedRoad == INDEX_NONE ? TEXT("Ranwar perimeter") : SurveyRoadNames[SelectedRoad];
+        const TArray<FRanwarTrafficRoad>& Roads = Traffic->GetRoads();
+        const TCHAR* Photos[] = {TEXT("Hill-Road-westbound"), TEXT("St-Peters-Road"),
+            TEXT("Waroda-Road-east"), TEXT("Waroda-Road-west"), TEXT("Hill-Road-eastbound"), TEXT("Hill-Road-western-exit")};
+        TArray<TArray<FWalkaroundPoint>> Approaches;
+        FVector PreviousEnd = FVector::ZeroVector;
+        FVector FirstStart = FVector::ZeroVector;
+        const int32 Count = SelectedRoad == INDEX_NONE ? RoadCount : 1;
+        const auto LeftOf = [](const FVector& Vector) { return FVector::CrossProduct(Vector, FVector::UpVector); };
+        for (int32 Step = 0; Step < Count; ++Step)
+        {
+            const int32 RoadIndex = SelectedRoad != INDEX_NONE ? SelectedRoad : (bDrive ? RoadCount - 1 - Step : Step);
+            const FRanwarTrafficRoad* RoadSource = nullptr;
+            if (RoadIndex < RoadCount)
+            {
+                RoadSource = &Roads[RoadIndex];
+            }
+            else if (RoadIndex == RoadCount)
+            {
+                RoadSource = &Traffic->GetHillRoadEastbound();
+            }
+            else
+            {
+                RoadSource = &Traffic->GetHillRoadWestExit();
+            }
+            const FRanwarTrafficRoad& Road = *RoadSource;
+            const bool bReverse = bDrive && (Road.Directions & 2) != 0;
+            const auto Point = [&Road, bReverse](int32 Index)
+            {
+                return Road.Points[bReverse ? Road.Points.Num() - 1 - Index : Index];
+            };
+            const int32 Last = Road.Points.Num() - 1;
+            if (Last < 1 || (bDrive && !bReverse && (Road.Directions & 1) == 0))
+            {
+                Test.AddError(FString::Printf(TEXT("Invalid road registration for %s."), SurveyRoadNames[RoadIndex]));
+                return false;
+            }
+            if (Step == 0)
+            {
+                FirstStart = Point(0);
+            }
+            else if (!PreviousEnd.Equals(Point(0), 25.0))
+            {
+                Test.AddError(FString::Printf(TEXT("Adjacent survey roads do not meet at %s."), SurveyRoadNames[RoadIndex]));
+                return false;
+            }
+            PreviousEnd = Point(Last);
+            TArray<FWalkaroundPoint>& Approach = Approaches.AddDefaulted_GetRef();
+            const double Offset = bDrive ? Road.Width * 0.25 : Road.Width * 0.5 - 95.0;
+            for (int32 Index = 0; Index <= Last; ++Index)
+            {
+                const FVector P = Point(Index);
+                const FVector In = Index == 0 ? Point(1) - P : P - Point(Index - 1);
+                const FVector Out = Index == Last ? In : Point(Index + 1) - P;
+                const FVector InDirection = In.GetSafeNormal2D();
+                const FVector OutDirection = Out.GetSafeNormal2D();
+                const FVector Side = (LeftOf(InDirection) + LeftOf(OutDirection)).GetSafeNormal2D();
+                const double Miter = Offset / FMath::Max(0.7, FVector::DotProduct(Side, LeftOf(InDirection)));
+                FVector Position = P + Side * Miter;
+                if (Index == 0 || Index == Last)
+                {
+                    const double Inset = FMath::Min(Road.Width * 0.4, In.Size2D() * 0.25);
+                    Position += InDirection * (Index == 0 ? Inset : -Inset);
+                }
+                Approach.Add({Position, Index > 0 && Index < Last && Index == (Last + 1) / 2 ? Photos[RoadIndex] : nullptr});
+            }
+            if (Last == 1)
+            {
+                Approach.Insert({(Approach[0].Position + Approach[1].Position) * 0.5, Photos[RoadIndex]}, 1);
+            }
+        }
+        const bool bLoop = SelectedRoad == INDEX_NONE;
+        if (bLoop && !PreviousEnd.Equals(FirstStart, 25.0))
+        {
+            Test.AddError(TEXT("The Ranwar perimeter does not close at western Hill Road and Waroda Road."));
+            return false;
+        }
+        for (int32 Index = 0; Index < Approaches.Num(); ++Index)
+        {
+            const TArray<FWalkaroundPoint>& Approach = Approaches[Index];
+            Leg.Points.Append(Approach);
+            if (!bLoop)
+            {
+                break;
+            }
+            const TArray<FWalkaroundPoint>& Next = Approaches[(Index + 1) % Approaches.Num()];
+            const FVector Start = Approach.Last().Position;
+            const FVector End = Next[0].Position;
+            const double Tangent = FVector::Dist2D(Start, End) * 1.2;
+            const FVector In = (Start - Approach[Approach.Num() - 2].Position).GetSafeNormal2D() * Tangent;
+            const FVector Out = (Next[1].Position - End).GetSafeNormal2D() * Tangent;
+            for (int32 Knot = 1; Knot < 8; ++Knot)
+            {
+                const TCHAR* Photo = Knot == 4 && Index == Approaches.Num() - 1 ? TEXT("Western-Hill-Road-Waroda-closure") : nullptr;
+                Leg.Points.Add({FMath::CubicInterp(Start, In, End, Out, Knot / 8.0), Photo});
+            }
+        }
+        if (bLoop)
+        {
+            const FWalkaroundPoint Finish = Leg.Points[0];
+            Leg.Points.Add(Finish);
+        }
+        return true;
+    }
+
+    class FCheckRanwarWalkaround final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckRanwarWalkaround(FAutomationTestBase& InTest, bool bInStreetSurvey = false, int32 InSelectedRoad = INDEX_NONE)
+            : Test(InTest), bStreetSurvey(bInStreetSurvey), SelectedRoad(InSelectedRoad),
+              Deadline(FPlatformTime::Seconds() + (bStreetSurvey ? 660.0 : 90.0))
+        {
+        }
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            ARanwarCharacter* Walker = Player && Player->IsLocalController()
+                ? Cast<ARanwarCharacter>(Player->GetPawn()) : nullptr;
+            if (Now >= Deadline)
+            {
+                Test.AddError(TEXT("The rendered Ranwar walkaround exceeded its time limit."));
+                if (Walker && OriginalSpeed > 0.0f)
+                {
+                    Walker->GetCharacterMovement()->MaxWalkSpeed = OriginalSpeed;
+                }
+                RestoreSurveyClock();
+                return true;
+            }
+            if (!Walker)
+            {
+                return false;
+            }
+            UCharacterMovementComponent& Movement = *Walker->GetCharacterMovement();
+            if (Legs.IsEmpty())
+            {
+                bool bHasRoute = false;
+                if (!bStreetSurvey)
+                {
+                    bHasRoute = BuildRoute(*World);
+                }
+                else if (SelectedRoad >= DistrictCoreSurvey)
+                {
+                    bHasRoute = BuildDistrictRoute(*World);
+                }
+                else
+                {
+                    bHasRoute = BuildStreetSurvey(Test, *World, false, SelectedRoad, Legs.AddDefaulted_GetRef());
+                }
+                if (!bHasRoute)
+                {
+                    return true;
+                }
+                OriginalSpeed = Movement.MaxWalkSpeed;
+                if (SelectedRoad >= DistrictCoreSurvey && FParse::Param(FCommandLine::Get(), TEXT("RanwarFastWalkSurvey")))
+                {
+                    SurveySettings = World->GetWorldSettings();
+                    if (AWorldSettings* Settings = SurveySettings.Get())
+                    {
+                        OriginalDilation = Settings->TimeDilation;
+                        Settings->SetTimeDilation(1.85f);
+                    }
+                }
+            }
+            if (LegIndex == Legs.Num())
+            {
+                Movement.MaxWalkSpeed = OriginalSpeed;
+                Movement.StopMovementImmediately();
+                RestoreSurveyClock();
+                return true;
+            }
+
+            const FWalkaroundLeg& Leg = Legs[LegIndex];
+            const FWalkaroundPoint& Point = Leg.Points[PointIndex];
+            if (PointIndex == 0)
+            {
+                const FVector Along = (Leg.Points[1].Position - Point.Position).GetSafeNormal2D();
+                const FVector Across = FVector::CrossProduct(FVector::UpVector, Along) * 65.0;
+                if (PlaceWalkerOnClearGround(*World, *Walker, Point.Position)
+                    || PlaceWalkerOnClearGround(*World, *Walker, Point.Position + Across)
+                    || PlaceWalkerOnClearGround(*World, *Walker, Point.Position - Across))
+                {
+                    Movement.StopMovementImmediately();
+                    Movement.MaxWalkSpeed = bStreetSurvey ? 360.0f : 260.0f;
+                    WalkedDistance = 0.0;
+                    VaidyaPavementSamples = 0;
+                    LastPosition = Walker->GetActorLocation();
+                    AdvancePoint(Now);
+                }
+                else
+                {
+                    Test.AddError(FString::Printf(TEXT("No clear starting ground for %s."), *Leg.Name));
+                    AdvanceLeg();
+                }
+                return false;
+            }
+
+            const FVector Position = Walker->GetActorLocation();
+            WalkedDistance += FVector::Dist2D(LastPosition, Position);
+            LastPosition = Position;
+            const FVector Delta = Point.Position - Position;
+            const double Distance = Delta.Size2D();
+            if (PanStart >= 0.0 || (Distance <= 65.0 && Movement.IsMovingOnGround()))
+            {
+                Movement.StopMovementImmediately();
+                if (Point.bCheckVaidyaSurface && PanStart < 0.0 && IsOnVaidyaSurface(*World, *Walker, false))
+                {
+                    ++VaidyaPavementSamples;
+                }
+                if (!Point.Photo.IsEmpty() && !CaptureView(*Player, Leg, Point.Photo, Now))
+                {
+                    return false;
+                }
+                if (PointIndex == Leg.Points.Num() - 1)
+                {
+                    if (Leg.VaidyaRouteLength > 0.0)
+                    {
+                        Test.TestTrue(TEXT("Omkar walked the connected Vaidya leg at normal gameplay scale"),
+                            WalkedDistance >= Leg.VaidyaRouteLength * 0.85);
+                        Test.TestTrue(FString::Printf(TEXT("The walk touched Vaidya's raised collision pavement at %d exterior waypoints"),
+                            VaidyaPavementSamples), VaidyaPavementSamples >= 2);
+                    }
+                    if (Leg.BandraExtensionLength > 0.0)
+                    {
+                        Test.TestTrue(TEXT("Omkar walked the Bandra extension at gameplay scale"),
+                            WalkedDistance >= Leg.BandraExtensionLength * 0.85);
+                    }
+                    Test.AddInfo(FString::Printf(TEXT("Walked %.1f m in %s without repositioning between its waypoints."),
+                        WalkedDistance / 100.0, *Leg.Name));
+                    AdvanceLeg();
+                }
+                else
+                {
+                    AdvancePoint(Now);
+                }
+                return false;
+            }
+
+            if (Distance < BestDistance - 20.0)
+            {
+                BestDistance = Distance;
+                LastProgressAt = Now;
+            }
+            const double BlockedSeconds = Now - LastProgressAt;
+            if (BlockedSeconds > 5.0 || Delta.Z > 200.0)
+            {
+                Test.AddError(FString::Printf(TEXT("%s stalled or lost ground at waypoint %d, %.1f m short, near %s."),
+                    *Leg.Name, PointIndex, Distance / 100.0, *Position.ToCompactString()));
+                AdvanceLeg();
+                return false;
+            }
+            FVector Direction = Delta.GetSafeNormal2D();
+            Player->SetControlRotation(FRotator(-12.0, Direction.Rotation().Yaw, 0.0));
+            if (BlockedSeconds > 1.0)
+            {
+                // Try passing on either side without changing capsule or traffic collision.
+                Direction = Direction.RotateAngleAxis(BlockedSeconds < 2.5 ? 52.0 : -52.0, FVector::UpVector);
+            }
+            Walker->AddMovementInput(Direction);
+            return false;
+        }
+
+    private:
+        bool BuildDistrictRoute(UWorld& World)
+        {
+            const TActorIterator<ARanwarTraffic> Traffic(&World);
+            if (!Traffic)
+            {
+                Test.AddError(TEXT("The map needs its registered roads for a district walk."));
+                return false;
+            }
+            const auto Add = [this](const FString& Name, const TArray<FVector>& Points)
+            {
+                return AppendSurveyPath(Test, Legs, Name, Points);
+            };
+            bool bValid = true;
+            if (SelectedRoad == DistrictCoreSurvey)
+            {
+                bValid = BuildRoute(World);
+                const TCHAR* CoreNames[] = {TEXT("Hill Road westbound"), TEXT("St Peter's Road"), TEXT("Waroda Road east"),
+                    TEXT("Waroda Road west")};
+                if (!Test.TestEqual(TEXT("The core walk has all four main road routes"), Traffic->GetRoads().Num(),
+                    static_cast<int32>(UE_ARRAY_COUNT(CoreNames))))
+                {
+                    return false;
+                }
+                for (int32 Index = 0; Index < UE_ARRAY_COUNT(CoreNames); ++Index)
+                {
+                    bValid &= Add(CoreNames[Index], Traffic->GetRoads()[Index].Points);
+                }
+                bValid &= Add(TEXT("Hill Road eastbound"), Traffic->GetHillRoadEastbound().Points);
+                bValid &= Add(TEXT("Hill Road western exit"), Traffic->GetHillRoadWestExit().Points);
+                bValid &= Add(TEXT("Bazar Road approach"), {FromGameMetres(155.67, -477.46),
+                    FromGameMetres(145.62, -510.93), FromGameMetres(143.48, -548.0)});
+            }
+            else if (SelectedRoad == DistrictBandraSurvey)
+            {
+                FWalkaroundLeg Hill;
+                if (!BuildBandraSurvey(Test, World, **Traffic, Hill))
+                {
+                    return false;
+                }
+                Legs.Add(MoveTemp(Hill));
+                for (const FRanwarTrafficRoad& Road : Traffic->GetBandraJunctionRoads())
+                {
+                    bValid &= Add(Road.Name, Road.Points);
+                }
+            }
+            else if (SelectedRoad == DistrictLocalSurvey)
+            {
+                // These rendered paths are outside the traffic graph. Survey the accessible portions in game coordinates.
+                const auto At = [](double X, double Z) { return FromGameMetres(X, Z); };
+                bValid &= Add(TEXT("St Roque Road"), {At(219.83, -118.22), At(224.00, 4.85), At(224.63, 41.89),
+                    At(226.45, 47.06), At(231.16, 51.87), At(238.58, 53.99), At(318.37, 47.92)});
+                bValid &= Add(TEXT("Rebello Road"), {At(342.09, 16.94), At(333.34, 7.11), At(220.28, -118.40)});
+                bValid &= Add(TEXT("Veronica Street"), {At(110.14, -121.63), At(219.11, -118.94)});
+                bValid &= Add(TEXT("Veronica Street"), {At(69.02, -76.10), At(96.47, -72.88), At(101.65, -74.70),
+                    At(104.53, -78.07), At(105.49, -86.70), At(107.13, -101.16), At(108.18, -110.52), At(109.36, -120.95)});
+                bValid &= Add(TEXT("St. Paul Road"), {At(-14.55, 67.52), At(-31.78, 71.87), At(-43.62, 73.62),
+                    At(-55.79, 78.30), At(-95.59, 78.49), At(-106.39, 82.98), At(-125.65, 91.83), At(-133.72, 92.50),
+                    At(-143.99, 91.46), At(-180.21, 78.74)});
+                bValid &= Add(TEXT("Chimbai Road"), {At(-56.08, 78.94), At(-58.58, 84.39), At(-55.90, 88.80),
+                    At(-56.00, 89.70), At(-57.00, 90.30), At(-62.46, 92.84), At(-81.42, 134.16),
+                    At(-106.13, 147.34), At(-115.18, 149.04)});
+                bValid &= Add(TEXT("Manuel Gonsalves Road"), {At(-162.34, -422.14), At(-132.29, -422.27),
+                    At(-55.27, -422.60), At(-44.99, -422.64), At(-4.94, -422.81)});
+                bValid &= Add(TEXT("Manuel Gonsalves Road"), {At(-4.29, -416.70), At(-45.18, -416.45),
+                    At(-55.33, -416.39), At(-132.19, -415.92), At(-168.36, -415.69)});
+                bValid &= Add(TEXT("St. Andrews Road"), {At(-151.27, -87.79), At(-107.74, -84.35), At(-105.68, -84.19),
+                    At(-5.43, -77.56)});
+                bValid &= Add(TEXT("Somnath Lane"), {At(5.12, -183.10), At(-69.18, -195.15), At(-82.05, -196.36),
+                    At(-102.62, -198.28), At(-117.77, -199.22), At(-137.25, -200.65)});
+            }
+            else if (SelectedRoad == DistrictSideStreetsSurvey)
+            {
+                // The additional open street sections have asphalt and capsule clearance in the exported map.
+                const auto At = [](double X, double Z) { return FromGameMetres(X, Z); };
+                bValid &= Add(TEXT("St Roque connection"), {At(223.30, 4.85), At(195.80, 4.75), At(166.44, 4.88),
+                    At(149.15, 4.96), At(106.39, 5.18), At(106.37, 3.74)});
+                bValid &= Add(TEXT("St Roque connection - lower end"), {At(106.34, 0.922), At(106.20, -11.11),
+                    At(108.74, -27.24), At(108.48, -31.03), At(107.31, -31.57)});
+                bValid &= Add(TEXT("Local road 31201838"), {At(-4.49, -578.21), At(29.87, -578.24), At(56.49, -578.27)});
+                bValid &= Add(TEXT("Local road 31214151"), {At(180.93, 119.60), At(120.80, 117.33), At(117.54, 117.32),
+                    At(99.64, 117.31), At(95.57, 119.40), At(93.23, 124.95), At(86.40, 155.42)});
+                bValid &= Add(TEXT("Local road 31938654"), {At(218.37, -198.56), At(226.14, -223.64)});
+                bValid &= Add(TEXT("Local road 437250545"), {At(152.19, -217.36), At(145.54, -179.07)});
+                bValid &= Add(TEXT("Hill Road residential spur"), {At(3.20, -350.36), At(-79.75, -357.11)});
+                bValid &= Add(TEXT("Hill Road residential connection"), {At(3.54, 4.92), At(68.32, 19.36),
+                    At(71.02, 25.82), At(71.02, 29.89), At(72.69, 33.04), At(74.35, 33.30)});
+                bValid &= Add(TEXT("Local road 1236536845"), {At(193.83, -201.92), At(187.12, -166.12)});
+                bValid &= Add(TEXT("Local road 1421601970"), {At(117.54, 117.32), At(116.95, 84.93),
+                    At(110.44, 74.20), At(96.35, 66.58)});
+                bValid &= Add(TEXT("Waroda residential connection"), {At(103.24, -267.54), At(140.89, -254.16),
+                    At(159.56, -282.66)});
+                bValid &= Add(TEXT("Local shared street 1472015931"), {At(249.89, -254.23), At(254.72, -268.97),
+                    At(255.21, -271.41), At(255.21, -273.59), At(252.62, -283.01)});
+            }
+            else
+            {
+                const bool bTrunkGroup = SelectedRoad == DistrictVaidyaSurvey;
+                for (const FRanwarTrafficRoad& Road : Traffic->GetVaidyaRoads())
+                {
+                    const bool bTrunkRoad = Road.Name.StartsWith(TEXT("General")) || Road.Name.StartsWith(TEXT("Vaidya"));
+                    if (bTrunkRoad == bTrunkGroup)
+                    {
+                        bValid &= Add(Road.Name, OpenVaidyaSurveyPath(Road.Points));
+                    }
+                }
+                if (!bTrunkGroup)
+                {
+                    for (const FRanwarTrafficRoad& Path : Traffic->GetVaidyaFootways())
+                    {
+                        bValid &= Add(Path.Name, Path.Points);
+                    }
+                }
+            }
+            return Test.TestTrue(TEXT("The district walk has usable registered routes"), bValid && !Legs.IsEmpty());
+        }
+
+        bool BuildRoute(UWorld& World)
+        {
+            const TActorIterator<ARanwarTraffic> Traffic(&World);
+            if (!Traffic || Traffic->GetMapFootway().Num() < 3 || Traffic->GetRoads().Num() < 3)
+            {
+                Test.AddError(TEXT("Ranwar v1 needs its registered Nagrana footway and road network."));
+                return false;
+            }
+            const TArray<FVector>& Footway = Traffic->GetMapFootway();
+            FWalkaroundLeg& Lane = Legs.AddDefaulted_GetRef();
+            Lane.Name = TEXT("Nagrana Lane from Hill Road to Waroda Road");
+            const FVector HillOut = (Footway.Last() - Footway[Footway.Num() - 2]).GetSafeNormal2D();
+            const FVector WarodaOut = (Footway[0] - Footway[1]).GetSafeNormal2D();
+            Lane.Points.Add({Footway.Last() + HillOut * 200.0});
+            for (int32 Index = Footway.Num() - 1; Index >= 0; --Index)
+            {
+                const TCHAR* Photo = nullptr;
+                if (Index == Footway.Num() - 1)
+                {
+                    Photo = TEXT("01-Nagrana-Hill-Road-mouth");
+                }
+                else if (Index == Footway.Num() / 2)
+                {
+                    Photo = TEXT("02-Nagrana-Lane");
+                }
+                else if (Index == 0)
+                {
+                    Photo = TEXT("03-Nagrana-Waroda-Road-mouth");
+                }
+                Lane.Points.Add({Footway[Index], Photo});
+            }
+            Lane.Points.Add({Footway[0] + WarodaOut * 200.0});
+
+            const TArray<FRanwarTrafficRoad>& Roads = Traffic->GetRoads();
+            return AddJunction(Roads[0], Roads[1], TEXT("Hill Road and St Peter's Road"), TEXT("04-Hill-Road-St-Peters-junction"))
+                && AddJunction(Roads[1], Roads[2], TEXT("St Peter's Road and Waroda Road"), TEXT("05-St-Peters-Waroda-junction"));
+        }
+
+        bool AddJunction(const FRanwarTrafficRoad& Incoming, const FRanwarTrafficRoad& Outgoing,
+            const TCHAR* Name, const TCHAR* Photo)
+        {
+            if (Incoming.Points.Num() < 2 || Outgoing.Points.Num() < 2
+                || !Incoming.Points.Last().Equals(Outgoing.Points[0], 25.0))
+            {
+                Test.AddError(FString::Printf(TEXT("The registered road endpoints do not meet at %s."), Name));
+                return false;
+            }
+            const FVector Corner = Incoming.Points.Last();
+            const FVector Start = Corner + (Incoming.Points[Incoming.Points.Num() - 2] - Corner).GetSafeNormal2D() * 650.0;
+            const FVector End = Corner + (Outgoing.Points[1] - Corner).GetSafeNormal2D() * 650.0;
+            Legs.Add({Name, {{Start}, {Corner, Photo}, {End}}});
+            return true;
+        }
+
+        bool CaptureView(APlayerController& Player, const FWalkaroundLeg& Leg, const FString& Photo, double Now)
+        {
+            if (!Screenshot.IsEmpty())
+            {
+                if (FScreenshotRequest::IsScreenshotRequested() && Now - PanStart < 5.0)
+                {
+                    return false;
+                }
+                Test.TestTrue(FString::Printf(TEXT("Captured %s"), *Photo), FPaths::FileExists(Screenshot));
+                return true;
+            }
+            if (PanStart < 0.0)
+            {
+                PanStart = Now;
+            }
+            const FVector Along = Leg.Points[PointIndex + 1].Position - Leg.Points[PointIndex - 1].Position;
+            const double Alpha = FMath::Clamp((Now - PanStart) / 0.9, 0.0, 1.0);
+            Player.SetControlRotation(FRotator(-11.0, Along.Rotation().Yaw + FMath::Lerp(-32.0, 14.0, Alpha), 0.0));
+            if (Now - PanStart >= 1.1)
+            {
+                Screenshot = FPaths::Combine(FPaths::ScreenShotDir(), Photo + TEXT(".png"));
+                if (!Test.TestFalse(TEXT("The walkaround screenshot path must start empty"), FPaths::FileExists(Screenshot)))
+                {
+                    return true;
+                }
+                FScreenshotRequest::RequestScreenshot(Screenshot, true, false);
+            }
+            return false;
+        }
+
+        void AdvancePoint(double Now)
+        {
+            ++PointIndex;
+            BestDistance = TNumericLimits<double>::Max();
+            LastProgressAt = Now;
+            PanStart = -1.0;
+            Screenshot.Reset();
+        }
+
+        void AdvanceLeg()
+        {
+            ++LegIndex;
+            PointIndex = 0;
+        }
+
+        void RestoreSurveyClock()
+        {
+            if (AWorldSettings* Settings = SurveySettings.Get())
+            {
+                Settings->SetTimeDilation(OriginalDilation);
+            }
+            SurveySettings.Reset();
+        }
+
+        FAutomationTestBase& Test;
+        const bool bStreetSurvey;
+        const int32 SelectedRoad;
+        const double Deadline;
+        TArray<FWalkaroundLeg> Legs;
+        TWeakObjectPtr<AWorldSettings> SurveySettings;
+        float OriginalDilation = 1.0f;
+        FVector LastPosition = FVector::ZeroVector;
+        FString Screenshot;
+        int32 LegIndex = 0;
+        int32 PointIndex = 0;
+        int32 VaidyaPavementSamples = 0;
+        float OriginalSpeed = 0.0f;
+        double WalkedDistance = 0.0;
+        double BestDistance = TNumericLimits<double>::Max();
+        double LastProgressAt = 0.0;
+        double PanStart = -1.0;
+    };
+
+    void DriveInput(APlayerController& Player, float Throttle, float Steer)
+    {
+        const auto Send = [&Player](const FKey& Key, float Value)
+        {
+            FInputAxisProperties Axis;
+            if (Value != 0.0f && Player.PlayerInput && Player.PlayerInput->GetAxisProperties(Key, Axis))
+            {
+                const float Magnitude = FMath::Clamp(FMath::Abs(Value) / FMath::Max(Axis.Sensitivity, 0.01f), 0.0f, 1.0f);
+                Value = FMath::Lerp(Axis.DeadZone, 1.0f, FMath::Pow(Magnitude, 1.0f / FMath::Max(Axis.Exponent, 0.01f)))
+                    * FMath::Sign(Value) * (Axis.bInvert ? -1.0f : 1.0f);
+            }
+            Player.InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0), Key,
+                Value, Player.GetWorld()->GetDeltaSeconds(), 1, 0));
+        };
+        Send(EKeys::Gamepad_LeftY, Throttle);
+        Send(EKeys::Gamepad_LeftX, Steer);
+    }
+
+    class FCheckCargoRickshaw final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckCargoRickshaw(FAutomationTestBase& InTest)
+            : Test(InTest), Deadline(FPlatformTime::Seconds() + 70.0) {}
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            if (Now >= Deadline)
+            {
+                Test.AddError(FString::Printf(TEXT("The cargo rickshaw check timed out at stage %d."),
+                    static_cast<int32>(Stage)));
+                return true;
+            }
+            if (!Player || !Player->GetPawn())
+            {
+                return false;
+            }
+            if (Stage == EStage::Setup)
+            {
+                ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                if (!Walker)
+                {
+                    return false;
+                }
+                const TActorIterator<ARanwarRoute> Route(World);
+                for (TActorIterator<ARanwarVehicle> It(World); It; ++It)
+                {
+                    if (It->IsCargoRickshaw())
+                    {
+                        Cargo = *It;
+                        break;
+                    }
+                }
+                if (!Test.TestTrue(TEXT("Wanton House has a native cargo bay and a parked cargo rickshaw"),
+                    Route && Route->HasCargoRickshawBay() && Cargo.IsValid()))
+                {
+                    return true;
+                }
+                ARanwarVehicle& Vehicle = *Cargo.Get();
+                Origin = Vehicle.GetActorLocation();
+                Test.TestTrue(TEXT("The green cargo rickshaw is beside Wanton House on Hill Road"),
+                    FVector::DistSquared2D(Origin, FVector(-2170.0, -1110.0, 0.0)) <= FMath::Square(12.0));
+                Test.TestTrue(TEXT("The cargo cab has its wiper and no passenger fare meter"),
+                    Vehicle.HasWindshieldWipers() && !Vehicle.HasFareMeter());
+                const UStaticMesh* Body = Vehicle.GetVehicleMesh()->GetStaticMesh();
+                if (!Test.TestTrue(TEXT("The cargo rickshaw uses its full-detail playable body"),
+                    Body && Body->GetFName() == FName(TEXT("CargoRickshawBody"))
+                        && Body->GetNumTriangles(0) > 55000 && Body->GetNumLODs() >= 2))
+                {
+                    return true;
+                }
+                const FTransform Frame = Vehicle.GetVehicleMesh()->GetComponentTransform();
+                if (!Test.TestTrue(TEXT("Omkar can stand behind the parked cargo rickshaw"),
+                    PlaceWalkerOnClearGround(*World, *Walker, Frame.TransformPosition(FVector(-272.0, 12.0, 0.0)))))
+                {
+                    return true;
+                }
+                for (TActorIterator<ARanwarVehicle> It(World); It; ++It)
+                {
+                    if (!It->IsCargoRickshaw() && It->HasFareMeter())
+                    {
+                        Test.TestFalse(TEXT("Passenger fare vehicles have no cargo transfer"), It->TryTransferCargo(*Walker));
+                    }
+                }
+                Camera = World->SpawnActor<ACameraActor>();
+                if (!Test.TestTrue(TEXT("The parked cargo capture camera exists"), Camera.IsValid()))
+                {
+                    return true;
+                }
+                AimCamera(Vehicle, FVector(288.0, 471.0, 234.0), FVector(-10.0, 0.0, 134.0), 61.0f);
+                Player->SetViewTarget(Camera.Get());
+                ReadyAt = Now + 1.1;
+                Stage = EStage::Parked;
+                return false;
+            }
+
+            ARanwarVehicle* Vehicle = Cargo.Get();
+            if (!Test.TestNotNull(TEXT("The spawned cargo rickshaw is still present"), Vehicle))
+            {
+                return true;
+            }
+            switch (Stage)
+            {
+            case EStage::Parked:
+                if (Now < ReadyAt)
+                {
+                    break;
+                }
+                if (Capture(TEXT("Cargo-Rickshaw-Wanton-House")))
+                {
+                    ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                    if (!Test.TestTrue(TEXT("The rear gives an on-foot tailgate prompt"),
+                        Walker && Vehicle->CanUseCargoRear(*Walker) && !Walker->GetInteractionPrompt().IsEmpty()))
+                    {
+                        return true;
+                    }
+                    Test.TestFalse(TEXT("Cargo transfer requires an open tailgate"), Vehicle->TryTransferCargo(*Walker));
+                    Tap(*Player, EKeys::E);
+                    AimCamera(*Vehicle, FVector(-489.0, 230.0, 222.0), FVector(-100.0, 0.0, 118.0), 57.0f);
+                    ReadyAt = Now + 0.70;
+                    Stage = EStage::RearLoaded;
+                }
+                break;
+            case EStage::RearLoaded:
+                if (Now >= ReadyAt && Vehicle->IsCargoTailgateOpen() && Capture(TEXT("Cargo-Rickshaw-Rear-Loaded")))
+                {
+                    ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                    if (!Test.TestNotNull(TEXT("Omkar remains on foot behind the open tailgate"), Walker))
+                    {
+                        return true;
+                    }
+                    Test.TestTrue(TEXT("The open tailgate keeps the initial secured load visible"), Vehicle->IsCargoLoaded());
+                    Test.TestFalse(TEXT("Omkar cannot board with the tailgate down"), Vehicle->CanEnter(Walker));
+                    Tap(*Player, EKeys::F);
+                    Stage = EStage::RearEmpty;
+                }
+                break;
+            case EStage::RearEmpty:
+                if (!Vehicle->IsCargoLoaded() && Capture(TEXT("Cargo-Rickshaw-Rear-Empty")))
+                {
+                    Tap(*Player, EKeys::F);
+                    Stage = EStage::Reload;
+                }
+                break;
+            case EStage::Reload:
+                if (Vehicle->IsCargoLoaded())
+                {
+                    Tap(*Player, EKeys::E);
+                    AimCamera(*Vehicle, FVector(37.0, -42.0, 133.0), FVector(112.0, 12.0, 100.0), 88.0f);
+                    ReadyAt = Now + 0.6;
+                    Stage = EStage::Cabin;
+                }
+                break;
+            case EStage::Cabin:
+                if (Now >= ReadyAt && Vehicle->IsCargoTailgateClosed() && Capture(TEXT("Cargo-Rickshaw-Cabin")))
+                {
+                    ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                    const FTransform Frame = Vehicle->GetVehicleMesh()->GetComponentTransform();
+                    const FVector Curbside = Frame.TransformPosition(FVector(44.0, -146.0, 0.0));
+                    const FVector Roadside = Frame.TransformPosition(FVector(44.0, 147.0, 0.0));
+                    if (!Test.TestTrue(TEXT("Omkar can stand beside the cab once the load is secured"),
+                        Walker && (PlaceWalkerOnClearGround(*World, *Walker, Curbside)
+                            || PlaceWalkerOnClearGround(*World, *Walker, Roadside))))
+                    {
+                        return true;
+                    }
+                    Player->SetViewTarget(Walker);
+                    Camera->Destroy();
+                    ReadyAt = Now + 0.3;
+                    Stage = EStage::CabApproach;
+                }
+                break;
+            case EStage::CabApproach:
+                if (Now >= ReadyAt)
+                {
+                    Tap(*Player, EKeys::E);
+                    ReadyAt = Now + 1.0;
+                    Stage = EStage::Board;
+                }
+                break;
+            case EStage::Board:
+                if (Player->GetPawn() == Vehicle && Vehicle->HasDriver())
+                {
+                    Test.TestTrue(TEXT("The tailgate is shut and the crates are secured before driving"),
+                        Vehicle->IsCargoTailgateClosed() && Vehicle->IsCargoLoaded());
+                    if (const ARanwarCharacter* Driver = Vehicle->GetDriver())
+                    {
+                        Test.TestFalse(TEXT("Occupied cargo cannot transfer"), Vehicle->TryTransferCargo(*Driver));
+                        Test.TestFalse(TEXT("Occupied cargo cannot open its tailgate"), Vehicle->TryToggleCargoTailgate(*Driver));
+                    }
+                    Tap(*Player, EKeys::V);
+                    Stage = EStage::Drive;
+                }
+                else if (Now >= ReadyAt)
+                {
+                    Test.AddError(TEXT("Interact E could not enter the cargo rickshaw at Wanton House."));
+                    return true;
+                }
+                break;
+            case EStage::Drive:
+            {
+                const FVector Position = Vehicle->GetActorLocation();
+                const double Progress = FVector::Dist2D(Position, Origin);
+                DriveInput(*Player, 0.58f, Progress < 220.0 ? 0.12f : 0.0f);
+                const auto* Fork = Cast<UStaticMeshComponent>(Vehicle->GetDefaultSubobjectByName(TEXT("VisualFork")));
+                const auto* FrontWheel = Cast<UStaticMeshComponent>(Vehicle->GetDefaultSubobjectByName(TEXT("VisualFrontWheel")));
+                const auto* RearWheel = Cast<UStaticMeshComponent>(Vehicle->GetDefaultSubobjectByName(TEXT("VisualRearWheel")));
+                bForkSteered |= Fork && Fork->GetStaticMesh() && !Fork->GetRelativeRotation().IsNearlyZero(1.0);
+                bWheelsRolled |= FrontWheel && RearWheel && FrontWheel->GetStaticMesh() && RearWheel->GetStaticMesh()
+                    && !FrontWheel->GetRelativeRotation().IsNearlyZero(1.0) && !RearWheel->GetRelativeRotation().IsNearlyZero(1.0);
+                const auto* Wipers = Vehicle->FindComponentByClass<URanwarVehicleWipersComponent>();
+                bUsedWiper |= Wipers && Wipers->IsRunning();
+                if (Progress >= 560.0 && !bDrivingCaptured)
+                {
+                    bDrivingCaptured = Capture(TEXT("Cargo-Rickshaw-Driving"));
+                }
+                if (Progress >= 1150.0 && bDrivingCaptured)
+                {
+                    Test.AddInfo(FString::Printf(TEXT("Drove the cargo rickshaw %.1f m from its Wanton House bay."),
+                        Progress / 100.0));
+                    Test.TestTrue(TEXT("The vehicle articulates its fork, three wheels and windshield wiper"),
+                        bForkSteered && bWheelsRolled && bUsedWiper);
+                    DriveInput(*Player, 0.0f, 0.0f);
+                    Key(*Player, EKeys::SpaceBar, IE_Pressed);
+                    Stage = EStage::Brake;
+                }
+                break;
+            }
+            case EStage::Brake:
+                if (Vehicle->GetSpeedKph() <= 0.12)
+                {
+                    Key(*Player, EKeys::SpaceBar, IE_Released);
+                    Tap(*Player, EKeys::E);
+                    ReadyAt = Now + 1.0;
+                    Stage = EStage::Exit;
+                }
+                break;
+            case EStage::Exit:
+                if (Cast<ARanwarCharacter>(Player->GetPawn()) && !Vehicle->HasDriver())
+                {
+                    Test.TestTrue(TEXT("The load and tailgate state remain secure after the drive and exit"),
+                        Vehicle->IsCargoLoaded() && Vehicle->IsCargoTailgateClosed());
+                    return true;
+                }
+                if (Now >= ReadyAt)
+                {
+                    Test.AddError(TEXT("Interact E could not exit the stopped cargo rickshaw."));
+                    return true;
+                }
+                break;
+            case EStage::Setup:
+                break;
+            }
+            return false;
+        }
+
+    private:
+        enum class EStage { Setup, Parked, RearLoaded, RearEmpty, Reload, Cabin, CabApproach, Board, Drive, Brake, Exit };
+
+        void AimCamera(const ARanwarVehicle& Vehicle, const FVector& LocalEye, const FVector& LocalAim, float Fov)
+        {
+            const FTransform Frame = Vehicle.GetVehicleMesh()->GetComponentTransform();
+            const FVector Eye = Frame.TransformPosition(LocalEye);
+            const FVector Aim = Frame.TransformPosition(LocalAim);
+            Camera->SetActorLocationAndRotation(Eye, (Aim - Eye).Rotation());
+            Camera->GetCameraComponent()->SetFieldOfView(Fov);
+        }
+
+        static void Key(APlayerController& Player, const FKey& Button, EInputEvent Event)
+        {
+            Player.InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0), Button, Event, 0));
+        }
+
+        static void Tap(APlayerController& Player, const FKey& Button)
+        {
+            Key(Player, Button, IE_Pressed);
+            Key(Player, Button, IE_Released);
+        }
+
+        static bool Capture(const TCHAR* Name)
+        {
+            const FString Path = FPaths::ScreenShotDir() / (FString(Name) + TEXT(".png"));
+            if (FPaths::FileExists(Path))
+            {
+                return true;
+            }
+            if (!FScreenshotRequest::IsScreenshotRequested())
+            {
+                FScreenshotRequest::RequestScreenshot(Path, true, false);
+            }
+            return false;
+        }
+
+        FAutomationTestBase& Test;
+        const double Deadline;
+        TWeakObjectPtr<ARanwarVehicle> Cargo;
+        TWeakObjectPtr<ACameraActor> Camera;
+        FVector Origin = FVector::ZeroVector;
+        EStage Stage = EStage::Setup;
+        double ReadyAt = 0.0;
+        bool bForkSteered = false;
+        bool bWheelsRolled = false;
+        bool bUsedWiper = false;
+        bool bDrivingCaptured = false;
+    };
+
+    class FCheckHillBikeDivider final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckHillBikeDivider(FAutomationTestBase& InTest)
+            : Test(InTest), Deadline(FPlatformTime::Seconds() + 80.0)
+        {
+        }
+
+        bool Update() override
+        {
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            const double Now = FPlatformTime::Seconds();
+            if (Now >= Deadline)
+            {
+                Test.AddError(TEXT("Timed out waiting for Hill Road bike traversal."));
+                return true;
+            }
+            if (!Player || !Player->GetPawn())
+            {
+                return false;
+            }
+            if (Index == UE_ARRAY_COUNT(Runs))
+            {
+                for (const FRun& Run : Runs)
+                {
+                    Test.TestTrue(Run.Name, FPaths::FileExists(PhotoPath(Run.Name)));
+                }
+                return true;
+            }
+
+            const FRun& Run = Runs[Index];
+            const FVector Across = Run.Across.GetSafeNormal2D();
+            ARanwarVehicle* Rider = Vehicle.Get();
+            if (!Rider)
+            {
+                ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                return Walker && !Mount(*World, *Walker, Run, Across, Now);
+            }
+
+            const FVector Position = Rider->GetActorLocation();
+            const double Travel = FVector::DotProduct(Position - Run.Center, Across);
+            Rise = FMath::Max(Rise, Position.Z - StartHeight);
+            if (!bCaptured && Travel >= -35.0)
+            {
+                FScreenshotRequest::RequestScreenshot(PhotoPath(Run.Name), true, false);
+                bCaptured = true;
+            }
+            if (!bCrossed && Travel >= 125.0)
+            {
+                bCrossed = true;
+                Test.TestTrue(TEXT("The bike climbed the low separator"), Rise >= 3.0 && Rise <= 20.0);
+                Test.TestTrue(TEXT("The bike retained full condition"), FMath::IsNearlyEqual(Rider->GetCondition(), 100.0f));
+                Test.AddInfo(FString::Printf(TEXT("Crossed %s under rider input; peak chassis rise %.1f cm."), Run.Name, Rise));
+            }
+            DriveInput(*Player, bCrossed ? 0.0f : 0.10f, 0.0f);
+            if (bCrossed && Rider->GetSpeedKph() < 2.0 && Rider->ExitDriver())
+            {
+                Rider->Destroy();
+                Vehicle.Reset();
+                ++Index;
+            }
+            else if (Now - StartedAt > 15.0)
+            {
+                Test.AddError(FString::Printf(TEXT("%s stalled at %.1f cm relative to the divider, with %.1f cm rise."),
+                    Run.Name, Travel, Rise));
+                return true;
+            }
+            return false;
+        }
+
+    private:
+        struct FRun
+        {
+            const TCHAR* Name;
+            FVector Center;
+            FVector Across;
+            ERanwarVehicleKind Kind;
+        };
+
+        bool Mount(UWorld& World, ARanwarCharacter& Walker, const FRun& Run, const FVector& Across, double Now)
+        {
+            const FVector Entry = Run.Center - Across * 220.0;
+            const FRotator Heading = Across.Rotation();
+            ARanwarVehicle* Rider = World.SpawnActor<ARanwarVehicle>(Entry + FVector(0.0, 0.0, 500.0), Heading);
+            if (!Test.TestNotNull(TEXT("Spawned a stock bike for the crossing"), Rider))
+            {
+                return false;
+            }
+            Rider->SetVehicleKind(Run.Kind);
+            if (Test.TestTrue(TEXT("The bike starts on the carriageway"), Rider->PlaceOnGround(Entry, Heading)))
+            {
+                const FVector Side = Rider->GetActorRightVector() * 108.0;
+                for (const FVector& Stand : {Entry + Side, Entry - Side})
+                {
+                    if (PlaceWalkerOnClearGround(World, Walker, Stand) && Rider->TryEnter(&Walker))
+                    {
+                        Vehicle = Rider;
+                        StartHeight = Rider->GetActorLocation().Z;
+                        Rise = 0.0;
+                        StartedAt = Now;
+                        bCrossed = bCaptured = false;
+                        return true;
+                    }
+                }
+            }
+            Rider->Destroy();
+            Test.AddError(FString::Printf(TEXT("Could not mount the bike near %s."), Run.Name));
+            return false;
+        }
+
+        static FString PhotoPath(const TCHAR* Name)
+        {
+            return FPaths::Combine(FPaths::ScreenShotDir(), FString(Name) + TEXT(".png"));
+        }
+
+        const FRun Runs[3] = {
+            {TEXT("Bike-113-Hill-Road"), {-3300.0, -525.0, 0.0}, {-0.034, 1.0, 0.0}, ERanwarVehicleKind::Motorcycle},
+            {TEXT("Bike-Eastern-Hill-Strip"), {5000.0, 32.6, 0.0}, {-0.084, 1.0, 0.0}, ERanwarVehicleKind::Motorcycle},
+            {TEXT("Scooter-St-Andrews-Bend"), {-12000.0, -144.3, 0.0}, {0.15, 1.0, 0.0}, ERanwarVehicleKind::Scooter},
+        };
+        FAutomationTestBase& Test;
+        const double Deadline;
+        TWeakObjectPtr<ARanwarVehicle> Vehicle;
+        double StartHeight = 0.0;
+        double Rise = 0.0;
+        double StartedAt = 0.0;
+        int32 Index = 0;
+        bool bCrossed = false;
+        bool bCaptured = false;
+    };
+
+    class FCheckHillBusWalk final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckHillBusWalk(FAutomationTestBase& InTest)
+            : Test(InTest), Deadline(FPlatformTime::Seconds() + 100.0)
+        {
+        }
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            ARanwarCharacter* Walker = Player ? Cast<ARanwarCharacter>(Player->GetPawn()) : nullptr;
+            if (Now >= Deadline)
+            {
+                Test.AddError(TEXT("Timed out waiting for the Hill Road bus interior walk."));
+                return true;
+            }
+            if (!Walker)
+            {
+                return false;
+            }
+            ARanwarBus* StopBus = FindSingleDeckCoach(*World);
+            if (!Test.TestNotNull(TEXT("Found the active BEST stop coach"), StopBus))
+            {
+                return true;
+            }
+            ARanwarBus& Bus = *StopBus;
+            UCharacterMovementComponent& Movement = *Walker->GetCharacterMovement();
+            if (StartedAt == 0.0)
+            {
+                if (!Test.TestTrue(TEXT("The curb beside the door has room for the player"),
+                    PlaceWalkerOnClearGround(*World, *Walker, Bus.GetBoardingPoint())))
+                {
+                    return true;
+                }
+                Movement.StopMovementImmediately();
+                Movement.MaxWalkSpeed = 132.0f;
+                StartedAt = Now;
+                return false;
+            }
+            constexpr int32 ExitPoint = 3;
+            if (Point > ExitPoint)
+            {
+                Test.TestTrue(TEXT("The player walked out through the bus doorway"), !Bus.IsPassenger(*Walker));
+                Test.TestTrue(TEXT("Captured the walk inside the BEST coach"), FPaths::FileExists(PhotoPath()));
+                Test.AddInfo(TEXT("Walked through the curbside door, down the aisle to the rear rows, and back out."));
+                return true;
+            }
+            const FTransform CoachFrame = Bus.GetActorTransform();
+            const FVector Local = CoachFrame.InverseTransformPosition(Walker->GetActorLocation());
+            const double DoorX = CoachFrame.InverseTransformPosition(Bus.GetBoardingPoint()).X;
+            const FVector Destination = Point == ExitPoint ? Bus.GetBoardingPoint()
+                : CoachFrame.TransformPosition(FVector(Point == 1 ? -330.0 : DoorX, 0.0, 0.0));
+            const FVector Delta = Destination - Walker->GetActorLocation();
+            if (Point == 2 && !bCaptured && Local.X >= -245.0)
+            {
+                FScreenshotRequest::RequestScreenshot(PhotoPath(), true, false);
+                bCaptured = true;
+            }
+            if (Delta.Size2D() <= 10.0 && Movement.IsMovingOnGround())
+            {
+                Movement.StopMovementImmediately();
+                if (Point < ExitPoint)
+                {
+                    const UPrimitiveComponent* Base = Cast<UPrimitiveComponent>(Walker->GetMovementBaseObject());
+                    Test.TestTrue(TEXT("The visible player character is supported by the coach floor"),
+                        Bus.IsPassenger(*Walker) && Base && Base->GetOwner() == &Bus && Player->GetViewTarget() == Walker
+                            && Walker->GetActorEnableCollision() && !Walker->IsHidden());
+                }
+                ++Point;
+                StartedAt = Now;
+                return false;
+            }
+            if (Now - StartedAt > 12.0)
+            {
+                Test.AddError(FString::Printf(TEXT("The bus walk stalled at target %d near coach-local %s."),
+                    Point + 1, *Local.ToCompactString()));
+                return true;
+            }
+            const FVector Along = Delta.GetSafeNormal2D();
+            Player->SetControlRotation(Along.Rotation());
+            Walker->AddMovementInput(Along);
+            return false;
+        }
+
+    private:
+        static FString PhotoPath()
+        {
+            return FPaths::Combine(FPaths::ScreenShotDir(), TEXT("Hill-Road-BEST-Bus-Interior.png"));
+        }
+
+        FAutomationTestBase& Test;
+        const double Deadline;
+        double StartedAt = 0.0;
+        int32 Point = 0;
+        bool bCaptured = false;
+    };
+
+    class FCheckHillBusDrive final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckHillBusDrive(FAutomationTestBase& InTest)
+            : Test(InTest), Deadline(FPlatformTime::Seconds() + 240.0)
+        {
+        }
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            const bool bTakingPhoto = Stage == EStage::ParkedPhoto || Stage == EStage::DoorPhoto || Stage == EStage::DetailPhoto;
+            const double StageLimit = bTakingPhoto || Stage == EStage::Forward ? 60.0 : 28.0;
+            if (Now >= Deadline || (StageAt > 0.0 && Now - StageAt > StageLimit))
+            {
+                if (Player && Driver.IsValid() && Player->GetPawn() == Driver.Get())
+                {
+                    DriveInput(*Player, 0.0f, 0.0f);
+                }
+                Test.AddError(FString::Printf(TEXT("BEST drive stalled at stage %d, waypoint %d, coach %s."),
+                    static_cast<int32>(Stage), Waypoint, Bus.IsValid() ? *Bus->GetActorLocation().ToCompactString() : TEXT("unavailable")));
+                return true;
+            }
+            if (!Player || !Player->GetPawn())
+            {
+                return false;
+            }
+            if (!Bus.IsValid())
+            {
+                ARanwarCharacter* OnFoot = Cast<ARanwarCharacter>(Player->GetPawn());
+                return OnFoot && !Start(*World, *Player, *OnFoot, Now);
+            }
+            if (!Test.TestTrue(TEXT("The original Omkar pawn remains available"), Walker.IsValid()))
+            {
+                return true;
+            }
+            switch (Stage)
+            {
+            case EStage::ParkedPhoto:
+                if (Now - StageAt >= 0.5 && !bParkedCaptured)
+                {
+                    Capture(TEXT("Hill-Road-BEST-Bus-Parked"));
+                    bParkedCaptured = true;
+                }
+                if (FPaths::FileExists(PhotoPath(TEXT("Hill-Road-BEST-Bus-Parked"))))
+                {
+                    const FTransform Frame = Bus->GetActorTransform();
+                    const double DoorX = Frame.InverseTransformPosition(Bus->GetBoardingPoint()).X;
+                    SetCoachPhotoView(FVector(DoorX + 133.0, -390.0, 192.0), FVector(DoorX, -91.0, 113.0), 60.0f);
+                    AdvanceTo(EStage::DoorPhoto, Now);
+                }
+                break;
+            case EStage::DoorPhoto:
+                if (Now - StageAt >= 0.5 && !bDoorCaptured)
+                {
+                    Capture(TEXT("Hill-Road-BEST-Bus-Boarding-Steps"));
+                    bDoorCaptured = true;
+                }
+                if (FPaths::FileExists(PhotoPath(TEXT("Hill-Road-BEST-Bus-Boarding-Steps"))))
+                {
+                    SetCoachPhotoView(DetailViews[0].Eye, DetailViews[0].Aim, DetailViews[0].FieldOfView);
+                    AdvanceTo(EStage::DetailPhoto, Now);
+                }
+                break;
+            case EStage::DetailPhoto:
+            {
+                const TCHAR* Name = DetailViews[DetailViewIndex].Name;
+                if (Now - StageAt >= 0.5 && !bDetailPhotoRequested)
+                {
+                    Capture(Name);
+                    bDetailPhotoRequested = true;
+                }
+                if (!FPaths::FileExists(PhotoPath(Name)))
+                {
+                    break;
+                }
+                ++DetailViewIndex;
+                if (DetailViewIndex == UE_ARRAY_COUNT(DetailViews))
+                {
+                    Player->SetViewTarget(Walker.Get());
+                    OverviewCamera->Destroy();
+                    AdvanceTo(EStage::Board, Now);
+                }
+                else
+                {
+                    const FCoachDetailView& View = DetailViews[DetailViewIndex];
+                    SetCoachPhotoView(View.Eye, View.Aim, View.FieldOfView);
+                    bDetailPhotoRequested = false;
+                    AdvanceTo(EStage::DetailPhoto, Now);
+                }
+                break;
+            }
+            case EStage::Board:
+                if (WalkTo(*Player, DoorInside()))
+                {
+                    if (!Test.TestTrue(TEXT("Omkar walks up the curbside steps onto the original coach floor"), OnCoachFloor()))
+                    {
+                        return true;
+                    }
+                    AdvanceTo(EStage::Cab, Now);
+                }
+                break;
+            case EStage::Cab:
+                if (WalkTo(*Player, Bus->GetActorTransform().TransformPosition(FVector(365.0, 14.0, 90.0)), 6.0))
+                {
+                    if (!Test.TestTrue(TEXT("The steering position offers the BEST driving prompt"),
+                        Bus->GetPrompt(*Walker.Get()).ToString().Contains(TEXT("Drive"), ESearchCase::IgnoreCase)))
+                    {
+                        return true;
+                    }
+                    TapKey(*Player, EKeys::E);
+                    AdvanceTo(EStage::Possess, Now);
+                }
+                break;
+            case EStage::Possess:
+                if (ARanwarVehicle* Proxy = Cast<ARanwarVehicle>(Player->GetPawn()))
+                {
+                    if (!Test.TestTrue(TEXT("The interaction seats Omkar and switches to the coach driving camera"),
+                        Proxy->HasDriver() && Proxy->GetDriver() == Walker.Get() && Player->GetViewTarget() == Proxy))
+                    {
+                        return true;
+                    }
+                    Driver = Proxy;
+                    StartPosition = Bus->GetActorLocation();
+                    StartYaw = Bus->GetActorRotation().Yaw;
+                    if (Bus->HasWindshieldWipers())
+                    {
+                        if (!StartWiperCheck(*World, *Player, Now))
+                        {
+                            return true;
+                        }
+                    }
+                    else
+                    {
+                        AdvanceTo(EStage::Forward, Now);
+                    }
+                }
+                break;
+            case EStage::WiperSweep:
+            {
+                const double Left = WiperAngle(*WiperLeft.Get());
+                const double Right = WiperAngle(*WiperRight.Get());
+                if (!Test.TestTrue(TEXT("Both wipers move in opposite directions"), FMath::IsNearlyZero(Left + Right, 0.1)))
+                {
+                    return true;
+                }
+                MinWiperAngle = FMath::Min(MinWiperAngle, Left);
+                MaxWiperAngle = FMath::Max(MaxWiperAngle, Left);
+                if (!bWiperPhotoRequested && Left > 30.0)
+                {
+                    Capture(TEXT("Hill-Road-BEST-Wipers-Active"));
+                    bWiperPhotoRequested = true;
+                }
+                if (MinWiperAngle < -20.0 && MaxWiperAngle > 30.0
+                    && FPaths::FileExists(PhotoPath(TEXT("Hill-Road-BEST-Wipers-Active"))))
+                {
+                    TapKey(*Player, EKeys::V);
+                    AdvanceTo(EStage::WiperPark, Now);
+                }
+                break;
+            }
+            case EStage::WiperPark:
+                if (!Bus->IsActorTickEnabled())
+                {
+                    Test.TestTrue(TEXT("Both wipers returned to park after the driver turned them off"),
+                        FMath::IsNearlyZero(WiperAngle(*WiperLeft.Get()), 0.1)
+                        && FMath::IsNearlyZero(WiperAngle(*WiperRight.Get()), 0.1));
+                    Test.AddInfo(FString::Printf(TEXT("BEST wipers swept from %.1f to %.1f degrees and parked."),
+                        MinWiperAngle, MaxWiperAngle));
+                    Player->SetViewTarget(Driver.Get());
+                    OverviewCamera->Destroy();
+                    AdvanceTo(EStage::Forward, Now);
+                }
+                break;
+            case EStage::Forward:
+                return DriveForward(*Player, Now);
+            case EStage::BrakeForward:
+            case EStage::BrakeReverse:
+                if (!CheckDriving(*Player))
+                {
+                    return true;
+                }
+                DriveInput(*Player, 0.0f, 0.0f);
+                if (Driver->GetSpeedKph() < 0.6 && Now - StageAt > 0.2)
+                {
+                    SendKey(*Player, EKeys::SpaceBar, IE_Released);
+                    if (Stage == EStage::BrakeForward)
+                    {
+                        ReverseStart = Bus->GetActorLocation();
+                        ReverseHeading = Bus->GetActorForwardVector().GetSafeNormal2D();
+                        AdvanceTo(EStage::Reverse, Now);
+                    }
+                    else
+                    {
+                        TapKey(*Player, EKeys::E);
+                        AdvanceTo(EStage::ExitCab, Now);
+                    }
+                }
+                break;
+            case EStage::Reverse:
+                if (!CheckDriving(*Player))
+                {
+                    return true;
+                }
+                if (FVector::DotProduct(Bus->GetActorLocation() - ReverseStart, ReverseHeading) <= -70.0)
+                {
+                    Test.AddInfo(TEXT("The original BEST coach reversed under driver input."));
+                    Brake(*Player, EStage::BrakeReverse, Now);
+                }
+                else
+                {
+                    DriveInput(*Player, -0.24f, 0.0f);
+                }
+                break;
+            case EStage::ExitCab:
+                if (Player->GetPawn() == Walker.Get() && OnCoachFloor())
+                {
+                    Test.TestTrue(TEXT("Stopped exit restores the visible walking pawn and camera on the same moved bus"),
+                        Player->GetViewTarget() == Walker.Get() && Walker->GetActorEnableCollision() && !Walker->IsHidden()
+                            && FVector::DistSquared2D(StartPosition, Bus->GetActorLocation()) > FMath::Square(2400.0));
+                    AdvanceTo(EStage::Rear, Now);
+                }
+                break;
+            case EStage::Rear:
+                if (WalkTo(*Player, Bus->GetActorTransform().TransformPosition(FVector(-315.0, 0.0, 90.0))))
+                {
+                    Test.TestTrue(TEXT("Omkar can still walk from the cab to the rear of the moved BEST coach"), OnCoachFloor());
+                    AdvanceTo(EStage::ReturnDoor, Now);
+                }
+                break;
+            case EStage::ReturnDoor:
+                if (!bAisleCaptured && Bus->GetActorTransform().InverseTransformPosition(Walker->GetActorLocation()).X >= -245.0)
+                {
+                    Capture(TEXT("Hill-Road-BEST-Bus-Post-Drive-Aisle"));
+                    bAisleCaptured = true;
+                }
+                if (WalkTo(*Player, DoorInside()))
+                {
+                    AdvanceTo(EStage::Alight, Now);
+                }
+                break;
+            case EStage::Alight:
+                if (WalkTo(*Player, Bus->GetBoardingPoint()) && !FScreenshotRequest::IsScreenshotRequested())
+                {
+                    Test.TestTrue(TEXT("Omkar walks off the stopped coach safely with normal collision and camera"),
+                        !Bus->IsPassenger(*Walker.Get()) && Player->GetViewTarget() == Walker.Get()
+                            && Walker->GetActorEnableCollision() && !Walker->IsHidden());
+                    for (const TCHAR* Photo : {TEXT("Hill-Road-BEST-Bus-Parked"), TEXT("Hill-Road-BEST-Bus-Boarding-Steps"),
+                                              TEXT("Hill-Road-BEST-Bus-Chase"),
+                                              TEXT("Hill-Road-BEST-Bus-Post-Drive-Aisle")})
+                    {
+                        Test.TestTrue(Photo, FPaths::FileExists(PhotoPath(Photo)));
+                    }
+                    for (const FCoachDetailView& View : DetailViews)
+                    {
+                        Test.TestTrue(View.Name, FPaths::FileExists(PhotoPath(View.Name)));
+                    }
+                    Walker->GetCharacterMovement()->MaxWalkSpeed = OriginalWalkSpeed;
+                    return true;
+                }
+                break;
+            }
+            return false;
+        }
+
+    private:
+        enum class EStage : uint8
+        {
+            ParkedPhoto, DoorPhoto, DetailPhoto, Board, Cab, Possess, WiperSweep, WiperPark,
+            Forward, BrakeForward, Reverse, BrakeReverse, ExitCab, Rear, ReturnDoor, Alight,
+        };
+
+        struct FCoachDetailView
+        {
+            const TCHAR* Name;
+            FVector Eye;
+            FVector Aim;
+            float FieldOfView;
+        };
+
+        const FCoachDetailView DetailViews[5] = {
+            {TEXT("Hill-Road-BEST-Driver-Controls"), {352.0, 61.0, 200.0}, {415.0, 55.0, 143.0}, 85.0f},
+            {TEXT("Hill-Road-BEST-Cab-Overview"), {272.0, -32.0, 192.0}, {401.0, 31.0, 148.0}, 88.0f},
+            {TEXT("Hill-Road-BEST-Rear-Square"), {-910.0, 15.0, 202.0}, {-444.0, 0.0, 165.0}, 59.0f},
+            {TEXT("Hill-Road-BEST-Rear-Three-Quarter"), {-929.0, -444.0, 228.0}, {-285.0, -13.0, 160.0}, 67.0f},
+            {TEXT("Hill-Road-BEST-Wipers-Parked"), {760.0, 20.0, 243.0}, {450.0, 0.0, 243.0}, 64.0f},
+        };
+
+        static void SendKey(APlayerController& Player, const FKey& Key, EInputEvent Event)
+        {
+            Player.InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0), Key, Event, 0));
+        }
+
+        static void TapKey(APlayerController& Player, const FKey& Key)
+        {
+            SendKey(Player, Key, IE_Pressed);
+            SendKey(Player, Key, IE_Released);
+        }
+
+        static FString PhotoPath(const TCHAR* Name)
+        {
+            return FPaths::ScreenShotDir() / (FString(Name) + TEXT(".png"));
+        }
+
+        void Capture(const TCHAR* Name)
+        {
+            const FString Path = PhotoPath(Name);
+            if (Test.TestFalse(TEXT("The BEST drive screenshot path must start empty"), FPaths::FileExists(Path)))
+            {
+                FScreenshotRequest::RequestScreenshot(Path, false, false);
+            }
+        }
+
+        void AdvanceTo(EStage Next, double Now)
+        {
+            Stage = Next;
+            StageAt = Now;
+        }
+
+        void SetCoachPhotoView(const FVector& LocalEye, const FVector& LocalAim, float FieldOfView) const
+        {
+            const FTransform Frame = Bus->GetActorTransform();
+            const FVector Eye = Frame.TransformPosition(LocalEye);
+            OverviewCamera->SetActorLocationAndRotation(Eye, (Frame.TransformPosition(LocalAim) - Eye).Rotation());
+            OverviewCamera->GetCameraComponent()->SetFieldOfView(FieldOfView);
+        }
+
+        static double WiperAngle(const UStaticMeshComponent& Wiper)
+        {
+            const FQuat Rotation = Wiper.GetRelativeRotation().Quaternion();
+            return FMath::RadiansToDegrees(2.0 * FMath::Atan2(Rotation.X, Rotation.W));
+        }
+
+        bool StartWiperCheck(UWorld& World, APlayerController& Player, double Now)
+        {
+            WiperLeft = FindObjectFast<UStaticMeshComponent>(Bus.Get(), TEXT("BestBusWiperLeft"));
+            WiperRight = FindObjectFast<UStaticMeshComponent>(Bus.Get(), TEXT("BestBusWiperRight"));
+            OverviewCamera = World.SpawnActor<ACameraActor>();
+            if (!Test.TestTrue(TEXT("The BEST coach has two mounted wiper assemblies and a survey camera"),
+                WiperLeft.IsValid() && WiperRight.IsValid() && OverviewCamera.IsValid()))
+            {
+                return false;
+            }
+            const FCoachDetailView& View = DetailViews[UE_ARRAY_COUNT(DetailViews) - 1];
+            SetCoachPhotoView(View.Eye, View.Aim, View.FieldOfView);
+            Player.SetViewTarget(OverviewCamera.Get());
+            TapKey(Player, EKeys::V);
+            AdvanceTo(EStage::WiperSweep, Now);
+            return true;
+        }
+
+        bool Start(UWorld& World, APlayerController& Player, ARanwarCharacter& OnFoot, double Now)
+        {
+            ARanwarBus* Found = FindSingleDeckCoach(World);
+            if (!Test.TestNotNull(TEXT("There is a native BEST coach at the Hill Road stop"), Found))
+            {
+                return false;
+            }
+            Bus = Found;
+            const bool bSplitWipers = FPackageName::DoesPackageExist(TEXT("/Game/Ranwar/Arrival/BestBusWiperLeft"));
+            if (!Test.TestEqual(TEXT("Both imported windshield wipers are attached to the coach"), Bus->HasWindshieldWipers(), bSplitWipers))
+            {
+                return false;
+            }
+            Walker = &OnFoot;
+            if (!Test.TestTrue(TEXT("The curb beside the BEST door is clear"), PlaceWalkerOnClearGround(World, OnFoot, Bus->GetBoardingPoint())))
+            {
+                return false;
+            }
+            UCharacterMovementComponent* Movement = OnFoot.GetCharacterMovement();
+            Movement->StopMovementImmediately();
+            OriginalWalkSpeed = Movement->MaxWalkSpeed;
+            Movement->MaxWalkSpeed = 132.0f;
+
+            OverviewCamera = World.SpawnActor<ACameraActor>();
+            if (!Test.TestTrue(TEXT("Spawned the parked BEST comparison camera"), OverviewCamera.IsValid()))
+            {
+                return false;
+            }
+            SetCoachPhotoView(FVector(760.0, 515.0, 255.0), FVector(50.0, 0.0, 158.0), 78.0f);
+            Player.SetViewTarget(OverviewCamera.Get());
+            AdvanceTo(EStage::ParkedPhoto, Now);
+            return true;
+        }
+
+        FVector DoorInside() const
+        {
+            const FTransform Frame = Bus->GetActorTransform();
+            return Frame.TransformPosition(FVector(Frame.InverseTransformPosition(Bus->GetBoardingPoint()).X, 0.0, 90.0));
+        }
+
+        bool WalkTo(APlayerController& Player, const FVector& Target, double Radius = 10.0) const
+        {
+            const FVector Delta = Target - Walker->GetActorLocation();
+            UCharacterMovementComponent* Movement = Walker->GetCharacterMovement();
+            if (Delta.Size2D() <= Radius && Movement->IsMovingOnGround())
+            {
+                Movement->StopMovementImmediately();
+                return true;
+            }
+            const FVector Along = Delta.GetSafeNormal2D();
+            Player.SetControlRotation(Along.Rotation());
+            Walker->AddMovementInput(Along);
+            return false;
+        }
+
+        bool OnCoachFloor() const
+        {
+            const UPrimitiveComponent* Base = Cast<UPrimitiveComponent>(Walker->GetMovementBaseObject());
+            return Bus->IsPassenger(*Walker.Get()) && Base && Base->GetOwner() == Bus.Get()
+                && Walker->GetCharacterMovement()->IsMovingOnGround();
+        }
+
+        bool CheckDriving(const APlayerController& Player)
+        {
+            return Test.TestTrue(TEXT("Omkar continues to possess and view the BEST driving pawn"),
+                Driver.IsValid() && Player.GetPawn() == Driver.Get() && Player.GetViewTarget() == Driver.Get()
+                    && Driver->HasDriver() && Driver->GetDriver() == Walker.Get());
+        }
+
+        void Brake(APlayerController& Player, EStage Next, double Now)
+        {
+            DriveInput(Player, 0.0f, 0.0f);
+            SendKey(Player, EKeys::SpaceBar, IE_Pressed);
+            AdvanceTo(Next, Now);
+        }
+
+        bool DriveForward(APlayerController& Player, double Now)
+        {
+            if (!CheckDriving(Player))
+            {
+                return true;
+            }
+            const FVector Position = Bus->GetActorLocation();
+            const double Displacement = FVector::Dist2D(Position, StartPosition);
+            if (!bChaseCaptured && Displacement >= 850.0 && Driver->GetSpeedKph() > 2.0)
+            {
+                Capture(TEXT("Hill-Road-BEST-Bus-Chase"));
+                bChaseCaptured = true;
+            }
+            if (FVector::Dist2D(Position, MergeRoute[Waypoint]) <= 115.0)
+            {
+                ++Waypoint;
+            }
+            if (Waypoint == UE_ARRAY_COUNT(MergeRoute))
+            {
+                Test.TestTrue(TEXT("The original BEST actor moved more than 29 m and turned into the westbound Hill Road lane"),
+                    Displacement >= 2900.0 && PeakSteerDegrees >= 4.0);
+                Test.TestTrue(TEXT("The bus was visibly moving in the chase view"), bChaseCaptured);
+                Test.AddInfo(FString::Printf(TEXT("BEST drove %.1f m; peak heading change %.1f degrees."),
+                    Displacement * 0.01, PeakSteerDegrees));
+                Brake(Player, EStage::BrakeForward, Now);
+                return false;
+            }
+            const double Yaw = Bus->GetActorRotation().Yaw;
+            PeakSteerDegrees = FMath::Max(PeakSteerDegrees, FMath::Abs(FMath::FindDeltaAngleDegrees(StartYaw, Yaw)));
+            const double Error = FMath::FindDeltaAngleDegrees(Yaw, (MergeRoute[Waypoint] - Position).Rotation().Yaw);
+            const float Steer = static_cast<float>(FMath::Clamp(Error / 30.0, -1.0, 1.0));
+            const float Throttle = static_cast<float>(FMath::GetMappedRangeValueClamped(
+                FVector2D(6.0, 33.0), FVector2D(0.34, 0.21), FMath::Abs(Error)));
+            DriveInput(Player, Throttle, Steer);
+            return false;
+        }
+
+        // Game X/Z (16.7,-331), (14.4,-322), and (15.4,-306) in Unreal centimetres.
+        const FVector MergeRoute[3] = {{33100.0, 1670.0, 0.0}, {32200.0, 1440.0, 0.0}, {30600.0, 1540.0, 0.0}};
+        FAutomationTestBase& Test;
+        const double Deadline;
+        TWeakObjectPtr<ARanwarBus> Bus;
+        TWeakObjectPtr<ARanwarCharacter> Walker;
+        TWeakObjectPtr<ARanwarVehicle> Driver;
+        TWeakObjectPtr<ACameraActor> OverviewCamera;
+        TWeakObjectPtr<UStaticMeshComponent> WiperLeft;
+        TWeakObjectPtr<UStaticMeshComponent> WiperRight;
+        double MinWiperAngle = 0.0;
+        double MaxWiperAngle = 0.0;
+        FVector StartPosition = FVector::ZeroVector;
+        FVector ReverseStart = FVector::ZeroVector;
+        FVector ReverseHeading = FVector::ZeroVector;
+        EStage Stage = EStage::ParkedPhoto;
+        double StageAt = 0.0;
+        double StartYaw = 0.0;
+        double PeakSteerDegrees = 0.0;
+        float OriginalWalkSpeed = 0.0f;
+        int32 Waypoint = 0;
+        bool bParkedCaptured = false;
+        bool bDoorCaptured = false;
+        int32 DetailViewIndex = 0;
+        bool bDetailPhotoRequested = false;
+        bool bWiperPhotoRequested = false;
+        bool bChaseCaptured = false;
+        bool bAisleCaptured = false;
+    };
+
+    class FCheckBestDoubleDecker final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckBestDoubleDecker(FAutomationTestBase& InTest, bool bRearPanelSurvey = false)
+            : Test(InTest), bInspectRear(bRearPanelSurvey), StageAt(FPlatformTime::Seconds()) {}
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            if (Now - StageAt > (Stage == EStage::Forward ? 60.0 : 16.0))
+            {
+                if (Player)
+                {
+                    DriveInput(*Player, 0.0f, 0.0f);
+                }
+                const FString Local = Bus.IsValid() && Walker.IsValid()
+                    ? Bus->GetActorTransform().InverseTransformPosition(Walker->GetActorLocation()).ToCompactString() : TEXT("unavailable");
+                FHitResult Hit;
+                if (World && Walker.IsValid() && Stage == EStage::Walk)
+                {
+                    const UCapsuleComponent& Capsule = *Walker->GetCapsuleComponent();
+                    const FVector Start = Walker->GetActorLocation();
+                    World->SweepSingleByChannel(Hit, Start, Start + WalkDirection * 58.0, FQuat::Identity,
+                        Capsule.GetCollisionObjectType(), FCollisionShape::MakeCapsule(Capsule.GetScaledCapsuleRadius(),
+                            Capsule.GetScaledCapsuleHalfHeight()),
+                        FCollisionQueryParams(SCENE_QUERY_STAT(BestDoubleDeckerWalk), true, Walker.Get()),
+                        FCollisionResponseParams(Capsule.GetCollisionResponseToChannels()));
+                }
+                if (World && Driver.IsValid() && Bus.IsValid() && Stage == EStage::Forward)
+                {
+                    const UBoxComponent* Chassis = Cast<UBoxComponent>(Driver->GetRootComponent());
+                    if (Chassis)
+                    {
+                        FCollisionQueryParams Query(SCENE_QUERY_STAT(BestDoubleDeckerForward), true, Driver.Get());
+                        Query.AddIgnoredActor(Bus.Get());
+                        const FVector Start = Driver->GetActorLocation();
+                        World->SweepSingleByChannel(Hit, Start, Start + Driver->GetActorForwardVector() * 130.0,
+                            Driver->GetActorQuat(), Chassis->GetCollisionObjectType(),
+                            FCollisionShape::MakeBox(Chassis->GetScaledBoxExtent()), Query,
+                            FCollisionResponseParams(Chassis->GetCollisionResponseToChannels()));
+                        Test.AddInfo(FString::Printf(TEXT("Double-decker world position %s, yaw %.2f, speed %.2f km/h."),
+                            *Bus->GetActorLocation().ToCompactString(), Bus->GetActorRotation().Yaw, Driver->GetSpeedKph()));
+                    }
+                }
+                Test.AddError(FString::Printf(TEXT("BEST double-decker stalled at stage %d, waypoint %d, coach-local %s, blocker %s / %s."),
+                    static_cast<int32>(Stage), Point, *Local, *GetNameSafe(Hit.GetActor()), *GetNameSafe(Hit.GetComponent())));
+                return true;
+            }
+            if (!Player)
+            {
+                return false;
+            }
+            if (!Bus.IsValid())
+            {
+                const ARanwarGameMode* Mode = World->GetAuthGameMode<ARanwarGameMode>();
+                Bus = Mode ? Mode->GetDoubleDecker() : nullptr;
+                Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                if (!Test.TestTrue(TEXT("The walking player is ready"), Walker.IsValid())
+                    || !Test.TestTrue(TEXT("The classic double-decker is available in the main level"),
+                    Bus.IsValid() && Bus->IsDoubleDecker() && Bus->HasWindshieldWipers())
+                    || !Test.TestEqual(TEXT("The visual hull leaves the authored boarding opening clear"),
+                        Bus->GetStaticMeshComponent()->GetCollisionEnabled(), ECollisionEnabled::NoCollision)
+                    || !Test.TestTrue(TEXT("The open rear platform has curb access"),
+                        PlaceWalkerOnClearGround(*World, *Walker.Get(), Bus->GetBoardingPoint())))
+                {
+                    return true;
+                }
+                Camera = World->SpawnActor<ACameraActor>();
+                if (!Test.TestTrue(TEXT("The double-decker survey camera is ready"), Camera.IsValid()))
+                {
+                    return true;
+                }
+                Walker->GetCharacterMovement()->StopMovementImmediately();
+                Advance(EStage::FrontPhoto, Now);
+            }
+
+            const FTransform Frame = Bus->GetActorTransform();
+            switch (Stage)
+            {
+            case EStage::FrontPhoto:
+                if (Photo(*Player, TEXT("BEST-Double-Decker-Front"), {790.0, 715.0, 365.0}, {72.0, 0.0, 235.0}, 70.0f))
+                {
+                    Advance(EStage::RearPhoto, Now);
+                }
+                break;
+            case EStage::RearPhoto:
+                if (Photo(*Player, TEXT("BEST-Double-Decker-Rear-Platform"), {-830.0, -331.0, 342.0}, {-130.0, 0.0, 233.0}, 74.0f))
+                {
+                    Player->SetViewTarget(Walker.Get());
+                    Advance(EStage::Walk, Now);
+                }
+                break;
+            case EStage::Walk:
+            {
+                static const FVector Waypoints[] = {
+                    {-360.0, -34.0, 78.0}, {-375.0, 62.0, 78.0}, {-270.0, 62.0, 158.0},
+                    {-65.0, 62.0, 277.0}, {-65.0, 0.0, 277.0}, {226.0, 0.0, 277.0},
+                    {-65.0, 0.0, 277.0}, {-65.0, 62.0, 277.0}, {-375.0, 62.0, 78.0},
+                    {-375.0, -24.0, 78.0}, {285.0, -24.0, 78.0},
+                };
+                const bool bDriverPoint = Point == UE_ARRAY_COUNT(Waypoints);
+                const FVector Target = bDriverPoint ? Bus->GetDriverStandingPoint() : Frame.TransformPosition(Waypoints[Point]);
+                if (!WalkTo(*Player, Target))
+                {
+                    break;
+                }
+                const double Feet = Frame.InverseTransformPosition(Walker->GetActorLocation()).Z
+                    - Walker->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+                const double Surface = bDriverPoint ? Frame.InverseTransformPosition(Target).Z : Waypoints[Point].Z;
+                const UPrimitiveComponent* Base = Cast<UPrimitiveComponent>(Walker->GetMovementBaseObject());
+                if (!Test.TestTrue(TEXT("The player walks on the coach at the expected deck or stair height"),
+                    Base && Base->GetOwner() == Bus.Get() && Bus->IsPassenger(*Walker.Get()) && FMath::Abs(Feet - Surface) < 30.0))
+                {
+                    Test.AddError(FString::Printf(TEXT("Walk waypoint %d reached at foot height %.1f cm, expected %.1f cm."), Point, Feet, Surface));
+                    return true;
+                }
+                if (bDriverPoint)
+                {
+                    Advance(bInspectRear ? EStage::LowerRearPhoto : EStage::CabPhoto, Now);
+                    break;
+                }
+                ++Point;
+                if (Point == 3)
+                {
+                    Advance(EStage::StairPhoto, Now);
+                }
+                else if (Point == 6)
+                {
+                    Advance(EStage::UpperPhoto, Now);
+                }
+                else if (Point == 10)
+                {
+                    Advance(EStage::LowerPhoto, Now);
+                }
+                else
+                {
+                    StageAt = Now;
+                }
+                break;
+            }
+            case EStage::StairPhoto:
+                if (Photo(*Player, TEXT("BEST-Double-Decker-Stairs"), {-419.0, 57.0, 210.0}, {-162.0, 61.0, 245.0}, 78.0f))
+                {
+                    Player->SetViewTarget(Walker.Get());
+                    Advance(EStage::Walk, Now);
+                }
+                break;
+            case EStage::UpperPhoto:
+                if (Photo(*Player, TEXT("BEST-Double-Decker-Upper-Deck"), {-87.0, 0.0, 415.0}, {380.0, 0.0, 379.0}, 91.0f))
+                {
+                    Test.AddInfo(TEXT("Walked from the curb to the front of the upper deck via the rear staircase."));
+                    if (!bInspectRear)
+                    {
+                        Player->SetViewTarget(Walker.Get());
+                    }
+                    Advance(bInspectRear ? EStage::UpperRearPhoto : EStage::Walk, Now);
+                }
+                break;
+            case EStage::UpperRearPhoto:
+                if (Photo(*Player, TEXT("BEST-Double-Decker-Upper-Rear-Inside"), {-257.0, -23.0, 375.0}, {-450.0, 0.0, 372.0}, 90.0f))
+                {
+                    Player->SetViewTarget(Walker.Get());
+                    Advance(EStage::Walk, Now);
+                }
+                break;
+            case EStage::LowerPhoto:
+                if (Photo(*Player, TEXT("BEST-Double-Decker-Lower-Deck"), {-325.0, -24.0, 217.0}, {280.0, -12.0, 160.0}, 83.0f))
+                {
+                    Player->SetViewTarget(Walker.Get());
+                    Advance(EStage::Walk, Now);
+                }
+                break;
+            case EStage::LowerRearPhoto:
+                if (Photo(*Player, TEXT("BEST-Double-Decker-Lower-Rear-Inside"), {-232.0, -25.0, 177.0}, {-450.0, 0.0, 165.0}, 84.0f))
+                {
+                    Player->SetViewTarget(Walker.Get());
+                    Camera->Destroy();
+                    Test.AddInfo(TEXT("Captured the rear panels from inside both decks after boarding and climbing the stairs."));
+                    return true;
+                }
+                break;
+            case EStage::CabPhoto:
+                if (Photo(*Player, TEXT("BEST-Double-Decker-Driver-Cab"), {302.0, 24.0, 217.0}, {398.0, 61.0, 139.0}, 78.0f))
+                {
+                    Player->SetViewTarget(Walker.Get());
+                    SendKey(*Player, EKeys::E, IE_Pressed);
+                    SendKey(*Player, EKeys::E, IE_Released);
+                    Advance(EStage::Possess, Now);
+                }
+                break;
+            case EStage::Possess:
+                if (ARanwarVehicle* Seat = Cast<ARanwarVehicle>(Player->GetPawn()); Seat && Seat->GetDriver() == Walker.Get())
+                {
+                    Driver = Seat;
+                    StartFrame = Frame;
+                    Advance(EStage::Forward, Now);
+                }
+                break;
+            case EStage::Forward:
+            {
+                const FVector WorldTarget(30600.0, 1680.0, Frame.GetLocation().Z);
+                if (!bMergeStarted)
+                {
+                    // Wait in the berth until there is time to enter the westbound lane at coach speed.
+                    const FVector LaneStart(32300.0, 1580.0, Frame.GetLocation().Z);
+                    const FVector LaneDirection = (WorldTarget - LaneStart).GetSafeNormal2D();
+                    TActorIterator<ARanwarTrafficCar> Car(World);
+                    for (; Car; ++Car)
+                    {
+                        const FVector Offset = Car->GetActorLocation() - LaneStart;
+                        const double Along = FVector::DotProduct(Offset, LaneDirection);
+                        if (Along < 2300.0 && Along > -2600.0
+                            && (Offset - LaneDirection * Along).Size2D() < 240.0)
+                        {
+                            break;
+                        }
+                    }
+                    bMergeStarted = !Car;
+                    if (!bMergeStarted)
+                    {
+                        break;
+                    }
+                    StageAt = Now;
+                }
+                const FVector Delta = WorldTarget - Frame.GetLocation();
+                const double Travel = FVector::Dist2D(Frame.GetLocation(), StartFrame.GetLocation());
+                if (Travel > 650.0 && !bPhotoRequested)
+                {
+                    FScreenshotRequest::RequestScreenshot(PhotoPath(TEXT("BEST-Double-Decker-Driving")), false, false);
+                    bPhotoRequested = true;
+                }
+                if (Delta.Size2D() < 145.0 || Travel >= 1900.0)
+                {
+                    Test.TestTrue(TEXT("The boarded double-decker drove at least fifteen metres on Hill Road"), Travel >= 1500.0);
+                    Test.TestTrue(TEXT("Captured the double-decker under player control"),
+                        FPaths::FileExists(PhotoPath(TEXT("BEST-Double-Decker-Driving"))));
+                    Test.AddInfo(FString::Printf(TEXT("The double-decker drove %.1f m on Hill Road."), Travel * 0.01));
+                    DriveInput(*Player, 0.0f, 0.0f);
+                    SendKey(*Player, EKeys::SpaceBar, IE_Pressed);
+                    Advance(EStage::Stop, Now);
+                    break;
+                }
+                const double Error = FMath::FindDeltaAngleDegrees(Frame.Rotator().Yaw, Delta.Rotation().Yaw);
+                DriveInput(*Player, 0.30f, static_cast<float>(FMath::Clamp(Error / 30.0, -1.0, 1.0)));
+                break;
+            }
+            case EStage::Stop:
+                if (Driver.IsValid() && Driver->GetSpeedKph() < 0.6)
+                {
+                    SendKey(*Player, EKeys::SpaceBar, IE_Released);
+                    SendKey(*Player, EKeys::E, IE_Pressed);
+                    SendKey(*Player, EKeys::E, IE_Released);
+                    Advance(EStage::Exit, Now);
+                }
+                break;
+            case EStage::Exit:
+                if (Player->GetPawn() == Walker.Get())
+                {
+                    Test.TestTrue(TEXT("Leaving the driver seat returns the player to the moved double-decker"),
+                        Bus->IsPassenger(*Walker.Get()));
+                    Camera->Destroy();
+                    return true;
+                }
+                break;
+            }
+            return false;
+        }
+
+    private:
+        enum class EStage : uint8
+        {
+            FrontPhoto, RearPhoto, Walk, StairPhoto, UpperPhoto, UpperRearPhoto, LowerPhoto, LowerRearPhoto,
+            CabPhoto, Possess, Forward, Stop, Exit,
+        };
+
+        static void SendKey(APlayerController& Player, const FKey& Key, EInputEvent Event)
+        {
+            Player.InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0), Key, Event, 0));
+        }
+
+        static FString PhotoPath(const TCHAR* Name)
+        {
+            return FPaths::ScreenShotDir() / (FString(Name) + TEXT(".png"));
+        }
+
+        bool Photo(APlayerController& Player, const TCHAR* Name, const FVector& Eye, const FVector& Aim, float Fov)
+        {
+            if (bPhotoRequested)
+            {
+                return FPaths::FileExists(PhotoPath(Name));
+            }
+            const FTransform Frame = Bus->GetActorTransform();
+            const FVector WorldEye = Frame.TransformPosition(Eye);
+            Camera->SetActorLocationAndRotation(WorldEye, (Frame.TransformPosition(Aim) - WorldEye).Rotation());
+            Camera->GetCameraComponent()->SetFieldOfView(Fov);
+            Player.SetViewTarget(Camera.Get());
+            FScreenshotRequest::RequestScreenshot(PhotoPath(Name), false, false);
+            bPhotoRequested = true;
+            return false;
+        }
+
+        bool WalkTo(APlayerController& Player, const FVector& Target)
+        {
+            const FVector Delta = Target - Walker->GetActorLocation();
+            UCharacterMovementComponent& Move = *Walker->GetCharacterMovement();
+            const double Distance = Delta.Size2D();
+            if (Distance < 3.0 && Move.IsMovingOnGround())
+            {
+                Move.StopMovementImmediately();
+                return true;
+            }
+            WalkDirection = Delta.GetSafeNormal2D();
+            Player.SetControlRotation(WalkDirection.Rotation());
+            Walker->AddMovementInput(WalkDirection, static_cast<float>(FMath::GetMappedRangeValueClamped(
+                FVector2D(3.0, 25.0), FVector2D(0.23, 1.0), Distance)));
+            return false;
+        }
+
+        void Advance(EStage Next, double Now)
+        {
+            Stage = Next;
+            StageAt = Now;
+            bPhotoRequested = false;
+        }
+
+        FAutomationTestBase& Test;
+        const bool bInspectRear;
+        bool bMergeStarted = false;
+        TWeakObjectPtr<ARanwarBus> Bus;
+        TWeakObjectPtr<ARanwarCharacter> Walker;
+        TWeakObjectPtr<ARanwarVehicle> Driver;
+        TWeakObjectPtr<ACameraActor> Camera;
+        FTransform StartFrame;
+        FVector WalkDirection = FVector::ZeroVector;
+        double StageAt;
+        EStage Stage = EStage::FrontPhoto;
+        int32 Point = 0;
+        bool bPhotoRequested = false;
+    };
+
+    class FCheckMumbaiVehicleModels final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckMumbaiVehicleModels(FAutomationTestBase& InTest)
+            : Test(InTest), Deadline(FPlatformTime::Seconds() + 150.0) {}
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            if (Now >= Deadline)
+            {
+                Test.AddError(TEXT("Timed out capturing the Mumbai vehicle models."));
+                return true;
+            }
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            if (!Player || !Player->GetPawn())
+            {
+                return false;
+            }
+            if (!Camera.IsValid())
+            {
+                Camera = World->SpawnActor<ACameraActor>();
+                Vehicle = World->SpawnActor<AStaticMeshActor>();
+                if (!Test.TestTrue(TEXT("The vehicle detail survey is ready"), Camera.IsValid() && Vehicle.IsValid()))
+                {
+                    return true;
+                }
+                UStaticMeshComponent* Body = Vehicle->GetStaticMeshComponent();
+                Body->SetMobility(EComponentMobility::Movable);
+                Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+                Wipers = NewObject<URanwarVehicleWipersComponent>(Vehicle.Get());
+                Wipers->RegisterComponent();
+                FVector Stand(30260.0, 1540.0, 0.0);
+                FHitResult Road;
+                if (World->LineTraceSingleByObjectType(Road, Stand + FVector(0.0, 0.0, 120.0),
+                    Stand - FVector(0.0, 0.0, 100.0), FCollisionObjectQueryParams(ECC_WorldStatic),
+                    FCollisionQueryParams(SCENE_QUERY_STAT(MumbaiVehicleSurveyGround), true)))
+                {
+                    Stand.Z = Road.ImpactPoint.Z + 0.3;
+                }
+                Vehicle->SetActorLocationAndRotation(Stand, FRotator(0.0, 177.0, 0.0));
+                Player->SetViewTarget(Camera.Get());
+            }
+            if (Now < ReadyAt || FScreenshotRequest::IsScreenshotRequested())
+            {
+                return false;
+            }
+            if (ModelIndex == UE_ARRAY_COUNT(Models))
+            {
+                Player->SetViewTarget(Player->GetPawn());
+                Camera->Destroy();
+                Vehicle->Destroy();
+                return true;
+            }
+
+            const FVehicleViews& Model = Models[ModelIndex];
+            const FVehicleView& View = Model.Angles[AngleIndex];
+            const FString Path = FPaths::ScreenShotDir() / (FString(View.Name) + TEXT(".png"));
+            if (bRequested)
+            {
+                if (FPaths::FileExists(Path))
+                {
+                    bRequested = false;
+                    bPositioned = false;
+                    if (++AngleIndex == Model.Angles.Num())
+                    {
+                        Wipers->SetRunning(false);
+                        Wipers->TickComponent(1.5f, LEVELTICK_All, nullptr);
+                        for (const USceneComponent* Blade : Vehicle->GetStaticMeshComponent()->GetAttachChildren())
+                        {
+                            Test.TestTrue(TEXT("The blade returns to its parked pose"), Blade->GetRelativeRotation().IsNearlyZero());
+                        }
+                        ++ModelIndex;
+                        AngleIndex = 0;
+                    }
+                }
+                return false;
+            }
+            if (bPositioned)
+            {
+                FScreenshotRequest::RequestScreenshot(Path, false, false);
+                bRequested = true;
+                return false;
+            }
+            if (AngleIndex == 0)
+            {
+                UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, Model.Asset);
+                if (!Test.TestNotNull(Model.Label, Mesh) || !Test.TestTrue(TEXT("Vehicle keeps detailed near geometry and distance LODs"),
+                    Mesh->GetNumTriangles(0) > 8000 && Mesh->GetNumLODs() >= 2))
+                {
+                    return true;
+                }
+                UStaticMeshComponent* Body = Vehicle->GetStaticMeshComponent();
+                Body->SetStaticMesh(Mesh);
+                Vehicle->SetActorEnableCollision(false);
+                Wipers->Configure(*Body);
+                const auto& Blades = Body->GetAttachChildren();
+                if (!Test.TestTrue(TEXT("The ground-pivoted model has the matching articulated wiper count"),
+                    Wipers->HasWipers() && Blades.Num() == Model.Blades))
+                {
+                    return true;
+                }
+                Pivots.Reset();
+                for (const USceneComponent* Blade : Blades)
+                {
+                    Pivots.Add(Blade->GetRelativeLocation());
+                }
+                Test.AddInfo(FString::Printf(TEXT("%s uses %d near triangles and %d LODs."), Model.Label,
+                    Mesh->GetNumTriangles(0), Mesh->GetNumLODs()));
+            }
+            if (View.bSweep)
+            {
+                Wipers->SetRunning(true);
+                Wipers->SetComponentTickEnabled(false);
+                // Sample the actual animation at its turnaround, then keep it still for capture.
+                Wipers->TickComponent(0.725f, LEVELTICK_All, nullptr);
+                const auto& Blades = Vehicle->GetStaticMeshComponent()->GetAttachChildren();
+                for (int32 Index = 0; Index < Blades.Num(); ++Index)
+                {
+                    const USceneComponent* Blade = Blades[Index];
+                    Test.TestTrue(TEXT("The blade sweeps around its fixed hinge"),
+                        !Blade->GetRelativeRotation().IsNearlyZero() && Blade->GetRelativeLocation().Equals(Pivots[Index], 0.1));
+                }
+            }
+            const FTransform Frame = Vehicle->GetActorTransform();
+            const FVector Eye = Frame.TransformPosition(View.Eye);
+            Camera->SetActorLocationAndRotation(Eye, (Frame.TransformPosition(View.Aim) - Eye).Rotation());
+            Camera->GetCameraComponent()->SetFieldOfView(View.Fov);
+            bPositioned = true;
+            ReadyAt = Now + 0.4;
+            return false;
+        }
+
+    private:
+        struct FVehicleView
+        {
+            const TCHAR* Name;
+            FVector Eye;
+            FVector Aim;
+            float Fov;
+            bool bSweep = false;
+        };
+
+        struct FVehicleViews
+        {
+            const TCHAR* Asset;
+            const TCHAR* Label;
+            int32 Blades;
+            TArray<FVehicleView> Angles;
+        };
+
+        const FVehicleViews Models[4] = {
+            {TEXT("/Game/Ranwar/Vehicles/Hatchback.Hatchback"), TEXT("WagonR Mumbai taxi"), 2, {
+                {TEXT("Mumbai-WagonR-Taxi"), {332.0, -353.0, 178.0}, {25.0, 0.0, 81.0}, 62.0f},
+                {TEXT("Mumbai-WagonR-Taxi-Side"), {0.0, -460.0, 125.0}, {0.0, 0.0, 89.0}, 64.0f},
+                {TEXT("Mumbai-WagonR-Taxi-Rear"), {-355.0, 335.0, 168.0}, {-22.0, 0.0, 86.0}, 60.0f},
+                {TEXT("Mumbai-WagonR-Taxi-Pillars"), {14.0, -290.0, 157.0}, {12.0, 0.0, 134.0}, 52.0f},
+                {TEXT("Mumbai-WagonR-Taxi-Cab"), {-4.0, -35.0, 129.0}, {58.0, 24.0, 105.0}, 92.0f},
+                {TEXT("Mumbai-WagonR-Taxi-Fare-Meter"), {18.0, -19.0, 128.0}, {63.3, -13.0, 112.5}, 39.0f},
+                {TEXT("Mumbai-WagonR-Taxi-Wipers-Parked"), {254.0, -18.0, 165.0}, {80.0, 0.0, 137.0}, 57.0f},
+                {TEXT("Mumbai-WagonR-Taxi-Wipers-Sweeping"), {254.0, -18.0, 165.0}, {80.0, 0.0, 137.0}, 57.0f, true},
+            }},
+            {TEXT("/Game/Ranwar/Vehicles/Rickshaw.Rickshaw"), TEXT("Bajaj RE rickshaw"), 1, {
+                {TEXT("Mumbai-Bajaj-RE"), {255.0, -289.0, 151.0}, {14.0, 0.0, 80.0}, 61.0f},
+                {TEXT("Mumbai-Bajaj-RE-Side"), {0.0, -350.0, 122.0}, {6.0, 0.0, 82.0}, 64.0f},
+                {TEXT("Mumbai-Bajaj-RE-Passenger-Guard"), {-62.0, 262.0, 121.0}, {-49.0, 30.0, 85.0}, 56.0f},
+                {TEXT("Mumbai-Bajaj-RE-Rear"), {-279.0, 285.0, 151.0}, {-20.0, 0.0, 88.0}, 62.0f},
+                {TEXT("Mumbai-Bajaj-RE-Cabin"), {-14.0, -113.0, 128.0}, {30.0, 0.0, 91.0}, 83.0f},
+                {TEXT("Mumbai-Bajaj-RE-Passenger-View"), {-76.0, -8.0, 130.0}, {38.0, 0.0, 105.0}, 102.0f},
+                {TEXT("Mumbai-Bajaj-RE-Fare-Meter"), {25.0, -26.0, 127.0}, {78.5, -35.5, 107.5}, 41.0f},
+                {TEXT("Mumbai-Bajaj-RE-Wipers-Parked"), {240.0, -12.0, 152.0}, {103.0, 0.0, 118.0}, 56.0f},
+                {TEXT("Mumbai-Bajaj-RE-Wipers-Sweeping"), {240.0, -12.0, 152.0}, {103.0, 0.0, 118.0}, 56.0f, true},
+            }},
+            {TEXT("/Game/ModelLibrary/TataAceGold/TataAceGold.TataAceGold"), TEXT("Tata Ace Gold"), 2, {
+                {TEXT("Mumbai-Tata-Ace-Gold"), {363.0, -360.0, 183.0}, {25.0, 0.0, 89.0}, 62.0f},
+                {TEXT("Mumbai-Tata-Ace-Gold-Side"), {0.0, -470.0, 126.0}, {6.0, 0.0, 91.0}, 64.0f},
+                {TEXT("Mumbai-Tata-Ace-Gold-Rear"), {-370.0, 358.0, 194.0}, {-20.0, 0.0, 88.0}, 62.0f},
+                {TEXT("Mumbai-Tata-Ace-Gold-Cab"), {94.0, -42.0, 139.0}, {151.0, 35.0, 102.0}, 86.0f},
+                {TEXT("Mumbai-Tata-Ace-Gold-Wipers-Parked"), {328.0, -14.0, 162.0}, {170.0, 0.0, 138.0}, 57.0f},
+                {TEXT("Mumbai-Tata-Ace-Gold-Wipers-Sweeping"), {328.0, -14.0, 162.0}, {170.0, 0.0, 138.0}, 57.0f, true},
+            }},
+            {TEXT("/Game/ModelLibrary/ErtigaTourM/ErtigaTourM.ErtigaTourM"), TEXT("Ertiga Tour M"), 2, {
+                {TEXT("Mumbai-Ertiga-Tour-M"), {366.0, -372.0, 176.0}, {20.0, 0.0, 82.0}, 63.0f},
+                {TEXT("Mumbai-Ertiga-Tour-M-Side"), {0.0, -520.0, 124.0}, {6.0, 0.0, 88.0}, 63.0f},
+                {TEXT("Mumbai-Ertiga-Tour-M-Rear"), {-398.0, 373.0, 171.0}, {-22.0, 0.0, 86.0}, 61.0f},
+                {TEXT("Mumbai-Ertiga-Tour-M-Pillars"), {20.0, -300.0, 156.0}, {18.0, 0.0, 135.0}, 54.0f},
+                {TEXT("Mumbai-Ertiga-Tour-M-Cabin"), {-48.0, -17.0, 128.0}, {75.0, 24.0, 91.0}, 85.0f},
+                {TEXT("Mumbai-Ertiga-Tour-M-Wipers-Parked"), {278.0, -17.0, 153.0}, {88.0, 0.0, 129.0}, 56.0f},
+                {TEXT("Mumbai-Ertiga-Tour-M-Wipers-Sweeping"), {278.0, -17.0, 153.0}, {88.0, 0.0, 129.0}, 56.0f, true},
+            }},
+        };
+
+        FAutomationTestBase& Test;
+        const double Deadline;
+        TWeakObjectPtr<ACameraActor> Camera;
+        TWeakObjectPtr<AStaticMeshActor> Vehicle;
+        TWeakObjectPtr<URanwarVehicleWipersComponent> Wipers;
+        TArray<FVector> Pivots;
+        double ReadyAt = 0.0;
+        int32 ModelIndex = 0;
+        int32 AngleIndex = 0;
+        bool bPositioned = false;
+        bool bRequested = false;
+    };
+
+    class FCheckRanwarStreetDrive final : public IAutomationLatentCommand
+    {
+    public:
+        FCheckRanwarStreetDrive(FAutomationTestBase& InTest, int32 InRoad)
+            : Test(InTest), Road(InRoad), Deadline(FPlatformTime::Seconds() + 600.0)
+        {
+        }
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            if (Now >= Deadline)
+            {
+                if (Player)
+                {
+                    DriveInput(*Player, 0.0f, 0.0f);
+                }
+                Test.AddError(TEXT("The Ranwar street drive exceeded ten minutes."));
+                return true;
+            }
+            if (!Player || !Player->IsLocalController())
+            {
+                return false;
+            }
+
+            ARanwarVehicle* Car = Vehicle.Get();
+            if (!Car)
+            {
+                ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                return Walker && !Start(*World, *Player, *Walker, Now);
+            }
+            if (!Test.TestTrue(TEXT("The same local player drives the survey hatchback"), Player->GetPawn() == Car && Car->HasDriver()))
+            {
+                return true;
+            }
+            if (bCheckWiperInput && !bWiperInputChecked)
+            {
+                if (WiperCheckAt == 0.0)
+                {
+                    for (const EInputEvent Event : {IE_Pressed, IE_Released})
+                    {
+                        Player->InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0), EKeys::V, Event, 0));
+                    }
+                    WiperCheckAt = Now + 0.4;
+                }
+                else if (Now >= WiperCheckAt)
+                {
+                    const auto* Wipers = Car->FindComponentByClass<URanwarVehicleWipersComponent>();
+                    if (Test.TestTrue(TEXT("The driver's V action starts the taxi wipers"), Wipers && Wipers->IsRunning()))
+                    {
+                        Test.AddInfo(TEXT("The driver's V input started both taxi wipers."));
+                    }
+                    bWiperInputChecked = true;
+                }
+            }
+            const FVector Position = Car->GetActorLocation();
+            DistanceDriven += FVector::Dist2D(PreviousPosition, Position);
+            PreviousPosition = Position;
+
+            if (Waypoint < Route.Points.Num())
+            {
+                const FWalkaroundPoint& Point = Route.Points[Waypoint];
+                const FVector From = Route.Points[Waypoint - 1].Position;
+                const FVector Along = (Point.Position - From).GetSafeNormal2D();
+                const double PastWaypoint = FVector::DotProduct(Position - Point.Position, Along);
+                const double SideError = FVector::Dist2D(Position, Point.Position + Along * PastWaypoint);
+                if (FVector::Dist2D(Position, Point.Position) <= 150.0 || (PastWaypoint >= 0.0 && SideError <= 230.0))
+                {
+                    if (Point.bCheckVaidyaSurface && IsOnVaidyaSurface(*World, *Car, true))
+                    {
+                        ++VaidyaAsphaltSamples;
+                    }
+                    if (!Point.Photo.IsEmpty())
+                    {
+                        Capture(Point.Photo);
+                    }
+                    ++Waypoint;
+                    ProgressPosition = Position;
+                    ProgressTime = Now;
+                }
+            }
+            if (Waypoint == Route.Points.Num() || FinishAt > 0.0)
+            {
+                DriveInput(*Player, 0.0f, 0.0f);
+                if (FinishAt == 0.0)
+                {
+                    FinishAt = Now;
+                    if (Route.VaidyaRouteLength > 0.0)
+                    {
+                        Test.TestTrue(TEXT("The hatchback drove the connected Vaidya leg at normal gameplay scale"),
+                            DistanceDriven >= Route.VaidyaRouteLength * 0.85);
+                        Test.TestTrue(FString::Printf(TEXT("The hatchback touched Vaidya's asphalt collision at %d exterior waypoints"),
+                            VaidyaAsphaltSamples), VaidyaAsphaltSamples >= 2);
+                    }
+                    if (Route.BandraExtensionLength > 0.0)
+                    {
+                        Test.TestTrue(TEXT("The hatchback drove the Bandra extension at gameplay scale"),
+                            DistanceDriven >= Route.BandraExtensionLength * 0.85);
+                    }
+                    Test.AddInfo(FString::Printf(TEXT("Drove %.1f m through %s in one continuous leg."), DistanceDriven * 0.01, *Route.Name));
+                }
+                if (Now - FinishAt < 2.0)
+                {
+                    return false;
+                }
+                for (const FString& Photo : Photos)
+                {
+                    Test.TestTrue(FString::Printf(TEXT("Captured %s"), *FPaths::GetCleanFilename(Photo)), FPaths::FileExists(Photo));
+                }
+                if (Car->ExitDriver())
+                {
+                    Car->Destroy();
+                }
+                return true;
+            }
+
+            if (FVector::DistSquared2D(Position, ProgressPosition) >= FMath::Square(90.0))
+            {
+                ProgressPosition = Position;
+                ProgressTime = Now;
+            }
+            if (Now - ProgressTime > 10.0)
+            {
+                Test.AddError(FString::Printf(TEXT("%s drive stalled after %.1f m at waypoint %d/%d near %s (%.1f%% vehicle condition)."),
+                    *Route.Name, DistanceDriven * 0.01, Waypoint, Route.Points.Num() - 1,
+                    *Position.ToCompactString(), Car->GetCondition()));
+                Capture(TEXT("Drive-stall"));
+                FinishAt = Now;
+                DriveInput(*Player, 0.0f, 0.0f);
+                return false;
+            }
+
+            const FVector Aim = LookAhead(Position, FMath::Clamp(Car->GetVelocity().Size2D() * 0.7, 210.0, 330.0));
+            const double Error = FMath::FindDeltaAngleDegrees(Car->GetActorRotation().Yaw, (Aim - Position).Rotation().Yaw);
+            const float Steer = static_cast<float>(FMath::Clamp(Error / 35.0, -1.0, 1.0));
+            // At full condition 0.22 caps the hatchback at 4.84 m/s, below the game's damage threshold.
+            const float Throttle = static_cast<float>(FMath::GetMappedRangeValueClamped(
+                FVector2D(7.0, 42.0), FVector2D(0.22, 0.095), FMath::Abs(Error)));
+            DriveInput(*Player, Throttle, Steer);
+            return false;
+        }
+
+    private:
+        bool Start(UWorld& World, APlayerController& Player, ARanwarCharacter& Walker, double Now)
+        {
+            if (!BuildStreetSurvey(Test, World, true, Road, Route))
+            {
+                return false;
+            }
+            const FVector StartPoint = Route.Points[0].Position;
+            const FVector Along = (Route.Points[1].Position - StartPoint).GetSafeNormal2D();
+            ARanwarVehicle* Car = World.SpawnActor<ARanwarVehicle>(StartPoint + FVector(0.0, 0.0, 500.0), Along.Rotation());
+            if (!Test.TestNotNull(TEXT("A stock Ranwar hatchback spawns for the survey"), Car))
+            {
+                return false;
+            }
+            const UBoxComponent* Chassis = CastChecked<UBoxComponent>(Car->GetRootComponent());
+            const double Side = Chassis->GetScaledBoxExtent().Y + Walker.GetCapsuleComponent()->GetScaledCapsuleRadius() + 45.0;
+            for (const double Offset : {0.0, 200.0, -200.0})
+            {
+                const FVector Entry = StartPoint + Along * Offset;
+                if (!Car->PlaceOnGround(Entry, Along.Rotation()))
+                {
+                    continue;
+                }
+                const FVector Across = Car->GetActorRightVector() * Side;
+                for (const FVector& Stand : {Entry + Across, Entry - Across})
+                {
+                    if (PlaceWalkerOnClearGround(World, Walker, Stand) && Car->TryEnter(&Walker))
+                    {
+                        Vehicle = Car;
+                        PreviousPosition = ProgressPosition = Car->GetActorLocation();
+                        ProgressTime = Now;
+                        Test.AddInfo(FString::Printf(TEXT("Driving %s in the road's left-hand lane from %s."), *Route.Name,
+                            *PreviousPosition.ToCompactString()));
+                        return Test.TestTrue(TEXT("Omkar possesses the stock hatchback"), Player.GetPawn() == Car);
+                    }
+                }
+            }
+            Car->Destroy();
+            Test.AddError(FString::Printf(TEXT("No clear hatchback entry for %s at %s."), *Route.Name, *StartPoint.ToCompactString()));
+            return false;
+        }
+
+        FVector LookAhead(const FVector& Position, double Distance) const
+        {
+            const FVector Previous = Route.Points[Waypoint - 1].Position;
+            const FVector Next = Route.Points[Waypoint].Position;
+            Distance += FMath::Clamp(FVector::DotProduct(Position - Previous, (Next - Previous).GetSafeNormal2D()),
+                0.0, FVector::Dist2D(Previous, Next));
+            for (int32 Index = Waypoint; Index < Route.Points.Num(); ++Index)
+            {
+                const FVector A = Route.Points[Index - 1].Position;
+                const FVector B = Route.Points[Index].Position;
+                const double Length = FVector::Dist2D(A, B);
+                if (Distance <= Length && Length > UE_SMALL_NUMBER)
+                {
+                    return FMath::Lerp(A, B, Distance / Length);
+                }
+                Distance -= Length;
+            }
+            return Route.Points.Last().Position;
+        }
+
+        void Capture(const FString& Name)
+        {
+            const FString Output = FPaths::Combine(FPaths::ScreenShotDir(), FString(TEXT("Drive-")) + Name + TEXT(".png"));
+            if (Test.TestFalse(TEXT("The drive screenshot path must start empty"), FPaths::FileExists(Output)))
+            {
+                FScreenshotRequest::RequestScreenshot(Output, true, false);
+                Photos.Add(Output);
+            }
+        }
+
+        FAutomationTestBase& Test;
+        const int32 Road;
+        const double Deadline;
+        FWalkaroundLeg Route;
+        TWeakObjectPtr<ARanwarVehicle> Vehicle;
+        TArray<FString> Photos;
+        FVector PreviousPosition = FVector::ZeroVector;
+        FVector ProgressPosition = FVector::ZeroVector;
+        int32 Waypoint = 1;
+        int32 VaidyaAsphaltSamples = 0;
+        double ProgressTime = 0.0;
+        double FinishAt = 0.0;
+        double DistanceDriven = 0.0;
+        double WiperCheckAt = 0.0;
+        const bool bCheckWiperInput = FParse::Param(FCommandLine::Get(), TEXT("RanwarCheckDriverWipers"));
+        bool bWiperInputChecked = false;
+    };
+
+    class FCheckRanwarFareMeterDrive final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckRanwarFareMeterDrive(FAutomationTestBase& InTest)
+            : Test(InTest), bExtendedDrive(FParse::Param(FCommandLine::Get(), TEXT("RanwarFareLongDrive"))),
+              Deadline(FPlatformTime::Seconds() + (bExtendedDrive ? 600.0 : 240.0))
+        {
+        }
+
+        bool Update() override
+        {
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            const double Now = FPlatformTime::Seconds();
+            if (Now >= Deadline)
+            {
+                Test.AddError(FString::Printf(TEXT("Fare meter drive timed out on vehicle %d, stage %d."),
+                    VehicleIndex, static_cast<int32>(Stage)));
+                if (World && Player)
+                {
+                    Cleanup(*World, *Player);
+                }
+                return true;
+            }
+            if (!Player || !Player->IsLocalController() || !Player->GetPawn())
+            {
+                return false;
+            }
+
+            if (Stage == EStage::Mount)
+            {
+                ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                if (!Walker)
+                {
+                    return false;
+                }
+                if (!Mount(*World, *Walker, Now))
+                {
+                    Cleanup(*World, *Player);
+                    return true;
+                }
+                return false;
+            }
+
+            ARanwarVehicle* Car = Vehicle.Get();
+            if (!Test.TestTrue(TEXT("The local player remains in the metered vehicle"),
+                Car && Player->GetPawn() == Car && Car->HasDriver()))
+            {
+                Cleanup(*World, *Player);
+                return true;
+            }
+            if (RunStage(*World, *Player, *Car, Now))
+            {
+                Cleanup(*World, *Player);
+                return true;
+            }
+            return false;
+        }
+
+    private:
+        enum class EStage : uint8 { Mount, Start, Drive, Brake, RestartLeg, Wait, Stop, Street, Cabin, Reset, Night, Finish };
+
+        static constexpr double ExtendedLegMetres = 88.0;
+        static constexpr double ExtendedTripMetres = 1660.0;
+        static constexpr double ExtendedDistanceModeMetres = 1600.0;
+
+        struct FVehicleRun
+        {
+            ERanwarVehicleKind Kind;
+            const TCHAR* Label;
+            int32 DayPaise;
+            int32 NightPaise;
+            int32 PaisePerKilometre;
+            FVector CameraEye;
+            FVector CameraTarget;
+        };
+
+        static void Input(APlayerController& Player, const FKey& Key, EInputEvent Event)
+        {
+            Player.InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0), Key, Event, 0));
+        }
+
+        static void TapMeter(APlayerController& Player)
+        {
+            Input(Player, EKeys::F, IE_Pressed);
+            Input(Player, EKeys::F, IE_Released);
+        }
+
+        bool Mount(UWorld& World, ARanwarCharacter& Walker, double Now)
+        {
+            constexpr int32 HillWestExit = 5;
+            if (VehicleIndex == 0)
+            {
+                ARanwarEnvironment* Environment = Cast<ARanwarEnvironment>(
+                    UGameplayStatics::GetActorOfClass(&World, ARanwarEnvironment::StaticClass()));
+                if (!Test.TestNotNull(TEXT("Ranwar's clock is present for the meter"), Environment)
+                    || !BuildStreetSurvey(Test, World, true, HillWestExit, Route))
+                {
+                    return false;
+                }
+                if (bExtendedDrive)
+                {
+                    // The first two points approach the Waroda junction on the ambient traffic circuit.
+                    // Repeat the section west of that junction so each leg has the same clear start.
+                    constexpr int32 FirstWestExitPoint = 2;
+                    if (!Test.TestTrue(TEXT("Hill Road has a separate west-exit segment"), Route.Points.Num() > FirstWestExitPoint + 1))
+                    {
+                        return false;
+                    }
+                    Route.Points.RemoveAt(0, FirstWestExitPoint);
+                    FVector& WestStart = Route.Points[0].Position;
+                    WestStart += (Route.Points[1].Position - WestStart).GetSafeNormal2D() * 1000.0;
+                    UE_LOG(LogTemp, Display, TEXT("Long fare drive starts west of the Waroda junction at %s."),
+                        *WestStart.ToCompactString());
+                }
+                Clock = Environment;
+                ClockBefore = Environment->GetTimeMinutes();
+                DilationBefore = UGameplayStatics::GetGlobalTimeDilation(&World);
+            }
+            Clock->SetTimeMinutes(720.0);
+            const FVehicleRun& Run = Runs[VehicleIndex];
+            const FVector Start = Route.Points[0].Position;
+            const FVector Along = (Route.Points[1].Position - Start).GetSafeNormal2D();
+            const FRotator Heading = Along.Rotation();
+            ARanwarVehicle* Car = World.SpawnActor<ARanwarVehicle>(Start + FVector(0.0, 0.0, 500.0), Heading);
+            if (!Test.TestNotNull(TEXT("A stock fare-meter vehicle spawns"), Car))
+            {
+                return false;
+            }
+            Vehicle = Car;
+            Car->SetVehicleKind(Run.Kind);
+            if (!Test.TestTrue(TEXT("The production dashboard meter is installed"), Car->HasFareMeter()))
+            {
+                return false;
+            }
+            const UBoxComponent* Chassis = CastChecked<UBoxComponent>(Car->GetRootComponent());
+            const double Side = Chassis->GetScaledBoxExtent().Y + Walker.GetCapsuleComponent()->GetScaledCapsuleRadius() + 45.0;
+            for (const double Offset : {0.0, 200.0, -200.0})
+            {
+                const FVector Entry = Start + Along * Offset;
+                if (!Car->PlaceOnGround(Entry, Heading))
+                {
+                    continue;
+                }
+                const FVector Across = Car->GetActorRightVector() * Side;
+                for (const FVector& Stand : {Entry + Across, Entry - Across})
+                {
+                    if (PlaceWalkerOnClearGround(World, Walker, Stand) && Car->TryEnter(&Walker))
+                    {
+                        GroundEntry = Entry;
+                        EntryHeading = Heading;
+                        Waypoint = 1;
+                        LastPosition = Car->GetActorLocation();
+                        ProgressPosition = LastPosition;
+                        ObservedMetres = 0.0;
+                        LegStartMetres = 0.0;
+                        CompletedLegs = 0;
+                        ProgressAt = Now;
+                        Stage = EStage::Start;
+                        StageAt = Now;
+                        return true;
+                    }
+                }
+            }
+            Test.AddError(FString::Printf(TEXT("No clear %s entry at the western Hill Road route."), Run.Label));
+            return false;
+        }
+
+        bool RunStage(UWorld& World, APlayerController& Player, ARanwarVehicle& Car, double Now)
+        {
+            const FVehicleRun& Run = Runs[VehicleIndex];
+            const FRanwarFareMeter& Meter = Car.GetFareMeter();
+            const auto* Display = Car.FindComponentByClass<URanwarFareMeterDisplayComponent>();
+            switch (Stage)
+            {
+            case EStage::Mount:
+                break;
+            case EStage::Start:
+                if (Now - StageAt < 0.3)
+                {
+                    break;
+                }
+                if (!bKeySent)
+                {
+                    Test.TestTrue(TEXT("The meter begins available"), Meter.GetState() == ERanwarFareMeterState::Available);
+                    TapMeter(Player);
+                    bKeySent = true;
+                }
+                else if (Meter.GetState() == ERanwarFareMeterState::Engaged)
+                {
+                    Test.TestEqual(TEXT("F starts the correct daytime minimum"), Meter.GetFarePaise(), Run.DayPaise);
+                    Test.TestTrue(TEXT("The dashboard lights up with the active hire fare"), Display && Display->HasDisplay()
+                        && Display->GetLitSegmentCount() > 4
+                        && Display->GetDisplayedFare() == FString::Printf(TEXT("%d.00"), Run.DayPaise / 100));
+                    if (bExtendedDrive)
+                    {
+                        UGameplayStatics::SetGlobalTimeDilation(&World, 3.0f);
+                    }
+                    ProgressAt = Now;
+                    SetStage(EStage::Drive, Now);
+                }
+                else if (Now - StageAt > 3.0)
+                {
+                    Test.AddError(TEXT("The meter's F binding did not engage the trip."));
+                    return true;
+                }
+                break;
+            case EStage::Drive:
+                SamplePosition(Car);
+                if (HasCompletedDrive(Meter)
+                    || (bExtendedDrive && ObservedMetres - LegStartMetres >= ExtendedLegMetres))
+                {
+                    DriveInput(Player, 0.0f, 0.0f);
+                    Input(Player, EKeys::SpaceBar, IE_Pressed);
+                    SetStage(EStage::Brake, Now);
+                }
+                else if (!DriveRoute(Player, Car, Now))
+                {
+                    return true;
+                }
+                break;
+            case EStage::Brake:
+                SamplePosition(Car);
+                if (Now - StageAt > (bExtendedDrive ? 0.15 : 0.4) && Car.GetSpeedKph() < 0.05)
+                {
+                    ++CompletedLegs;
+                    if (!Test.TestTrue(TEXT("The live odometer measures the Hill Road drive"),
+                        FMath::IsNearlyEqual(Meter.GetDistanceMetres(), ObservedMetres, 3.0)))
+                    {
+                        return true;
+                    }
+                    if (!HasCompletedDrive(Meter))
+                    {
+                        SetStage(EStage::RestartLeg, Now);
+                        break;
+                    }
+                    WaitStarted = Meter.GetWaitingSeconds();
+                    ParkedMetres = Meter.GetDistanceMetres();
+                    ParkedDistanceModeMetres = Meter.GetDistanceInDistanceModeMetres();
+                    FareBeforeWaiting = Meter.GetFarePaise();
+                    if (bExtendedDrive)
+                    {
+                        const int32 DistanceOnlyFare = FareAt(Run, ParkedDistanceModeMetres, 0.0);
+                        Test.TestTrue(TEXT("Distance alone earns a fare step beyond the 1.5 km minimum"),
+                            DistanceOnlyFare > Run.DayPaise);
+                        Test.TestEqual(TEXT("The parked meter applies the distance tariff plus earlier low-speed time"),
+                            FareBeforeWaiting, FareAt(Run, ParkedDistanceModeMetres, WaitStarted));
+                        CheckDistanceDisplay(Meter, Display);
+                        Test.AddInfo(FString::Printf(TEXT("%s completed %d Hill Road driving legs, physically covering %.1f m. "
+                            "Distance mode recorded %.1f m for a distance-only fare of INR %d. "
+                            "The meter read INR %d before the separate wait, including %.1f s of earlier low-speed time."),
+                            Run.Label, CompletedLegs, ParkedMetres, ParkedDistanceModeMetres, DistanceOnlyFare / 100,
+                            FareBeforeWaiting / 100, WaitStarted));
+                    }
+                    UGameplayStatics::SetGlobalTimeDilation(&World, IsLongRickshawWait() ? 20.0f : 4.0f);
+                    SetStage(EStage::Wait, Now);
+                }
+                break;
+            case EStage::RestartLeg:
+            {
+                const double DistanceBeforeReposition = Meter.GetDistanceMetres();
+                if (Car.PlaceOnGround(GroundEntry, EntryHeading))
+                {
+                    Test.TestEqual(TEXT("Repositioning the stationary vehicle does not add odometer distance"),
+                        Meter.GetDistanceMetres(), DistanceBeforeReposition);
+                    UE_LOG(LogTemp, Display, TEXT("%s fare drive: %d Hill Road legs, %.1f m driven."),
+                        Run.Label, CompletedLegs, ObservedMetres);
+                    LegStartMetres = ObservedMetres;
+                    LastPosition = Car.GetActorLocation();
+                    ProgressPosition = LastPosition;
+                    ProgressAt = Now;
+                    Waypoint = 1;
+                    Input(Player, EKeys::SpaceBar, IE_Released);
+                    SetStage(EStage::Drive, Now);
+                }
+                else if (Now - StageAt > 12.0)
+                {
+                    Test.AddError(TEXT("The Hill Road start stayed blocked between fare-meter driving legs."));
+                    return true;
+                }
+                break;
+            }
+            case EStage::Wait:
+                if (Meter.GetWaitingSeconds() - WaitStarted >= (IsLongRickshawWait() ? 960.0 : 60.0))
+                {
+                    UGameplayStatics::SetGlobalTimeDilation(&World, DilationBefore);
+                    Test.TestTrue(TEXT("The meter accumulates a whole waiting minute while stationary"),
+                        FMath::IsNearlyEqual(Meter.GetDistanceMetres(), ParkedMetres, 0.02));
+                    if (bExtendedDrive)
+                    {
+                        ExpectedStoppedFare = FareAt(Run, ParkedDistanceModeMetres, Meter.GetWaitingSeconds());
+                        Test.TestTrue(TEXT("A stationary minute adds fare without adding distance-mode metres"),
+                            Meter.GetFarePaise() > FareBeforeWaiting
+                            && FMath::IsNearlyEqual(Meter.GetDistanceInDistanceModeMetres(), ParkedDistanceModeMetres, 0.02));
+                        CheckDistanceDisplay(Meter, Display);
+                        Test.AddInfo(FString::Printf(TEXT("%s waited %.1f s without moving. The fare rose from INR %d to INR %d."),
+                            Run.Label, Meter.GetWaitingSeconds() - WaitStarted, FareBeforeWaiting / 100, Meter.GetFarePaise() / 100));
+                    }
+                    else
+                    {
+                        // Over 100 m driven plus 16 minutes waiting crosses the 1.7 km fare step.
+                        ExpectedStoppedFare = IsLongRickshawWait() ? 3100 : Run.DayPaise;
+                    }
+                    Test.TestEqual(TEXT("The travelled distance and waiting produce the expected fare"),
+                        Meter.GetFarePaise(), ExpectedStoppedFare);
+                    TapMeter(Player);
+                    SetStage(EStage::Stop, Now);
+                }
+                break;
+            case EStage::Stop:
+                if (Meter.GetState() != ERanwarFareMeterState::Stopped)
+                {
+                    if (Now - StageAt > 3.0)
+                    {
+                        Test.AddError(TEXT("The meter's F binding did not stop the trip."));
+                        return true;
+                    }
+                    break;
+                }
+                if (!bKeySent)
+                {
+                    StoppedElapsed = Meter.GetElapsedSeconds();
+                    StoppedWaiting = Meter.GetWaitingSeconds();
+                    StoppedMetres = Meter.GetDistanceMetres();
+                    bKeySent = true;
+                    StageAt = Now;
+                    break;
+                }
+                if (Now - StageAt >= 1.5)
+                {
+                    Test.TestTrue(TEXT("Stop freezes the fare, physical distance, elapsed time and waiting time"),
+                        Meter.GetFarePaise() == ExpectedStoppedFare && Meter.GetElapsedSeconds() == StoppedElapsed
+                        && Meter.GetWaitingSeconds() == StoppedWaiting && Meter.GetDistanceMetres() == StoppedMetres);
+                    if (bExtendedDrive)
+                    {
+                        CheckDistanceDisplay(Meter, Display);
+                    }
+                    Test.AddInfo(FString::Printf(TEXT("%s drove %.1f m on western Hill Road, waited %.1f seconds and stopped at INR %d."),
+                        Run.Label, StoppedMetres, StoppedWaiting, Meter.GetFarePaise() / 100));
+                    SetStage(EStage::Street, Now);
+                }
+                break;
+            case EStage::Street:
+                if (TakePhoto(Run, TEXT("Street"), Now))
+                {
+                    ACameraActor* CabCamera = World.SpawnActor<ACameraActor>();
+                    if (!Test.TestNotNull(TEXT("A meter close-up camera spawns"), CabCamera))
+                    {
+                        return true;
+                    }
+                    Camera = CabCamera;
+                    const FTransform Frame = Car.GetVehicleMesh()->GetComponentTransform();
+                    const FVector Eye = Frame.TransformPosition(Run.CameraEye);
+                    const FVector Target = Frame.TransformPosition(Run.CameraTarget);
+                    CabCamera->SetActorLocationAndRotation(Eye, (Target - Eye).Rotation());
+                    CabCamera->GetCameraComponent()->SetFieldOfView(38.0f);
+                    Player.SetViewTarget(CabCamera);
+                    SetStage(EStage::Cabin, Now);
+                }
+                break;
+            case EStage::Cabin:
+                if (TakePhoto(Run, TEXT("Cabin"), Now))
+                {
+                    Player.SetViewTarget(&Car);
+                    Camera->Destroy();
+                    Camera.Reset();
+                    TapMeter(Player);
+                    SetStage(EStage::Reset, Now);
+                }
+                break;
+            case EStage::Reset:
+                if (Meter.GetState() == ERanwarFareMeterState::Available)
+                {
+                    Test.TestTrue(TEXT("Reset clears the trip and restores the available dashboard"),
+                        Meter.GetFarePaise() == 0 && Meter.GetDistanceMetres() == 0.0 && Meter.GetWaitingSeconds() == 0.0
+                        && Display && Display->GetDisplayedFare() == TEXT("----"));
+                    Clock->SetTimeMinutes(120.0);
+                    TapMeter(Player);
+                    SetStage(EStage::Night, Now);
+                }
+                else if (Now - StageAt > 3.0)
+                {
+                    Test.AddError(TEXT("The meter's F binding did not reset the trip."));
+                    return true;
+                }
+                break;
+            case EStage::Night:
+                if (Meter.GetState() == ERanwarFareMeterState::Engaged)
+                {
+                    Test.TestEqual(TEXT("A 02:00 hire uses the correct midnight minimum"), Meter.GetFarePaise(), Run.NightPaise);
+                    Test.TestEqual(TEXT("The midnight tariff is 25 percent higher"), Meter.GetRateMultiplier(), 1.25);
+                    TapMeter(Player);
+                    SetStage(EStage::Finish, Now);
+                }
+                else if (Now - StageAt > 3.0)
+                {
+                    Test.AddError(TEXT("The meter did not start after resetting in the same cab."));
+                    return true;
+                }
+                break;
+            case EStage::Finish:
+                if (Meter.GetState() == ERanwarFareMeterState::Stopped)
+                {
+                    Input(Player, EKeys::SpaceBar, IE_Released);
+                    if (!Test.TestTrue(TEXT("The player can leave the parked metered vehicle"), Car.ExitDriver()))
+                    {
+                        return true;
+                    }
+                    Car.Destroy();
+                    Vehicle.Reset();
+                    ++VehicleIndex;
+                    if (VehicleIndex == UE_ARRAY_COUNT(Runs))
+                    {
+                        return true;
+                    }
+                    SetStage(EStage::Mount, Now);
+                }
+                break;
+            }
+            return false;
+        }
+
+        void SamplePosition(const ARanwarVehicle& Car)
+        {
+            const FVector Position = Car.GetActorLocation();
+            ObservedMetres += FVector::Dist2D(LastPosition, Position) * 0.01;
+            LastPosition = Position;
+        }
+
+        bool IsLongRickshawWait() const
+        {
+            return bLongWait && !bExtendedDrive && Runs[VehicleIndex].Kind == ERanwarVehicleKind::Rickshaw;
+        }
+
+        bool HasCompletedDrive(const FRanwarFareMeter& Meter) const
+        {
+            return bExtendedDrive ? ObservedMetres >= ExtendedTripMetres
+                && Meter.GetDistanceInDistanceModeMetres() >= ExtendedDistanceModeMetres : ObservedMetres >= 105.0;
+        }
+
+        static int32 FareAt(const FVehicleRun& Run, double DistanceModeMetres, double WaitingSeconds)
+        {
+            const double EquivalentMetres = DistanceModeMetres + WaitingSeconds * (100.0 / 60.0);
+            const int32 Steps = FMath::Max(15, FMath::FloorToInt32((EquivalentMetres + 1.e-6) / 100.0));
+            return FMath::RoundToInt32(Steps * Run.PaisePerKilometre / 1000.0) * 100;
+        }
+
+        void CheckDistanceDisplay(const FRanwarFareMeter& Meter, const URanwarFareMeterDisplayComponent* Display)
+        {
+            Test.TestTrue(TEXT("The cabin odometer shows the same distance as the HUD"),
+                Display && Display->GetDisplayedDistance() == Meter.GetDistanceText());
+        }
+
+        bool DriveRoute(APlayerController& Player, const ARanwarVehicle& Car, double Now)
+        {
+            const FVector Position = Car.GetActorLocation();
+            const FVector Current = Route.Points[Waypoint].Position;
+            const FVector Along = (Current - Route.Points[Waypoint - 1].Position).GetSafeNormal2D();
+            const double AlongError = FVector::DotProduct(Position - Current, Along);
+            if (FVector::Dist2D(Position, Current) <= 150.0
+                || (AlongError >= 0.0 && FVector::Dist2D(Position, Current + Along * AlongError) <= 230.0))
+            {
+                ++Waypoint;
+            }
+            if (FVector::DistSquared2D(Position, ProgressPosition) >= FMath::Square(90.0))
+            {
+                ProgressPosition = Position;
+                ProgressAt = Now;
+            }
+            if (Waypoint == Route.Points.Num() || Now - ProgressAt > 12.0)
+            {
+                FHitResult Obstruction;
+                if (const UBoxComponent* Chassis = Cast<UBoxComponent>(Car.GetRootComponent()))
+                {
+                    const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarFareDriveObstruction), true, &Car);
+                    const FCollisionResponseParams Responses(Chassis->GetCollisionResponseToChannels());
+                    Car.GetWorld()->SweepSingleByChannel(Obstruction, Position, Position + Car.GetActorForwardVector() * 300.0,
+                        Car.GetActorQuat(), Chassis->GetCollisionObjectType(),
+                        FCollisionShape::MakeBox(Chassis->GetScaledBoxExtent() - FVector(1.0)), Query, Responses);
+                }
+                Test.AddError(FString::Printf(TEXT("%s did not complete fare-meter leg %d after %.1f m total near %s. "
+                    "Waypoint %d/%d, speed %.1f km/h, ahead %s/%s."),
+                    Runs[VehicleIndex].Label, CompletedLegs + 1, ObservedMetres, *Position.ToCompactString(),
+                    Waypoint, Route.Points.Num(), Car.GetSpeedKph(), *GetNameSafe(Obstruction.GetActor()),
+                    *GetNameSafe(Obstruction.GetComponent())));
+                return false;
+            }
+
+            const FVector From = Route.Points[Waypoint - 1].Position;
+            const FVector To = Route.Points[Waypoint].Position;
+            double LookAhead = FMath::Clamp(Car.GetVelocity().Size2D() * 0.7, 210.0, 330.0)
+                + FMath::Clamp(FVector::DotProduct(Position - From, (To - From).GetSafeNormal2D()),
+                    0.0, FVector::Dist2D(From, To));
+            FVector Aim = Route.Points.Last().Position;
+            for (int32 Index = Waypoint; Index < Route.Points.Num(); ++Index)
+            {
+                const FVector A = Route.Points[Index - 1].Position;
+                const FVector B = Route.Points[Index].Position;
+                const double Length = FVector::Dist2D(A, B);
+                if (LookAhead <= Length && Length > UE_SMALL_NUMBER)
+                {
+                    Aim = FMath::Lerp(A, B, LookAhead / Length);
+                    break;
+                }
+                LookAhead -= Length;
+            }
+            const double Error = FMath::FindDeltaAngleDegrees(Car.GetActorRotation().Yaw, (Aim - Position).Rotation().Yaw);
+            const float Steering = static_cast<float>(FMath::Clamp(Error / 35.0, -1.0, 1.0));
+            const FVector2D ThrottleRange = !bExtendedDrive ? FVector2D(0.22, 0.095)
+                : Runs[VehicleIndex].Kind == ERanwarVehicleKind::Rickshaw ? FVector2D(0.50, 0.18) : FVector2D(0.30, 0.12);
+            const float Throttle = static_cast<float>(FMath::GetMappedRangeValueClamped(
+                FVector2D(7.0, 42.0), ThrottleRange, FMath::Abs(Error)));
+            DriveInput(Player, Throttle, Steering);
+            return true;
+        }
+
+        bool TakePhoto(const FVehicleRun& Run, const TCHAR* View, double Now)
+        {
+            if (Now - StageAt < 0.4)
+            {
+                return false;
+            }
+            const FString Path = FPaths::ScreenShotDir() / FString::Printf(TEXT("Fare-Meter-%s-%s.png"), Run.Label, View);
+            if (!bKeySent && !FScreenshotRequest::IsScreenshotRequested())
+            {
+                Test.TestFalse(TEXT("The meter screenshot path starts empty"), FPaths::FileExists(Path));
+                FScreenshotRequest::RequestScreenshot(Path, true, false);
+                bKeySent = true;
+                return false;
+            }
+            return bKeySent && FPaths::FileExists(Path) && !FScreenshotRequest::IsScreenshotRequested();
+        }
+
+        void SetStage(EStage Next, double Now)
+        {
+            Stage = Next;
+            StageAt = Now;
+            bKeySent = false;
+        }
+
+        void Cleanup(UWorld& World, APlayerController& Player)
+        {
+            DriveInput(Player, 0.0f, 0.0f);
+            Input(Player, EKeys::SpaceBar, IE_Released);
+            UGameplayStatics::SetGlobalTimeDilation(&World, DilationBefore);
+            if (ARanwarEnvironment* Environment = Clock.Get())
+            {
+                Environment->SetTimeMinutes(ClockBefore);
+            }
+            if (ACameraActor* CabCamera = Camera.Get())
+            {
+                Player.SetViewTarget(Player.GetPawn());
+                CabCamera->Destroy();
+            }
+            if (ARanwarVehicle* Car = Vehicle.Get())
+            {
+                Car->ExitDriver();
+                Car->Destroy();
+            }
+        }
+
+        const FVehicleRun Runs[2] = {
+            {ERanwarVehicleKind::Hatchback, TEXT("Taxi"), 3300, 4100, 2190, {18.0, -19.0, 128.0}, {63.3, -13.0, 112.5}},
+            {ERanwarVehicleKind::Rickshaw, TEXT("Rickshaw"), 2700, 3400, 1822, {25.0, -26.0, 127.0}, {78.5, -35.5, 107.5}},
+        };
+        FAutomationTestBase& Test;
+        const bool bExtendedDrive;
+        const double Deadline;
+        FWalkaroundLeg Route;
+        TWeakObjectPtr<ARanwarVehicle> Vehicle;
+        TWeakObjectPtr<ARanwarEnvironment> Clock;
+        TWeakObjectPtr<ACameraActor> Camera;
+        EStage Stage = EStage::Mount;
+        FVector LastPosition = FVector::ZeroVector;
+        FVector ProgressPosition = FVector::ZeroVector;
+        FVector GroundEntry = FVector::ZeroVector;
+        FRotator EntryHeading = FRotator::ZeroRotator;
+        double ClockBefore = 720.0;
+        float DilationBefore = 1.0f;
+        double StageAt = 0.0;
+        double ProgressAt = 0.0;
+        double ObservedMetres = 0.0;
+        double LegStartMetres = 0.0;
+        double WaitStarted = 0.0;
+        double ParkedMetres = 0.0;
+        double ParkedDistanceModeMetres = 0.0;
+        double StoppedMetres = 0.0;
+        double StoppedWaiting = 0.0;
+        double StoppedElapsed = 0.0;
+        int32 VehicleIndex = 0;
+        int32 Waypoint = 1;
+        int32 CompletedLegs = 0;
+        int32 FareBeforeWaiting = 0;
+        int32 ExpectedStoppedFare = 0;
+        const bool bLongWait = FParse::Param(FCommandLine::Get(), TEXT("RanwarFareLongWait"));
+        bool bKeySent = false;
+    };
+
     bool IsFreshSmokeProfile()
     {
         FString UserDir;
@@ -1125,6 +4661,326 @@ namespace
             && !UGameplayStatics::DoesSaveGameExist(TEXT("RanwarProgress0"), 0)
             && !UGameplayStatics::DoesSaveGameExist(TEXT("RanwarProgress1"), 0);
     }
+
+    bool IsRenderedRanwarSurvey(FAutomationTestBase& Test)
+    {
+        if (IsFreshSmokeProfile() && FApp::CanEverRender() && FApp::IsUnattended()
+            && FParse::Param(FCommandLine::Get(), TEXT("RanwarV1Smoke")))
+        {
+            return true;
+        }
+        Test.AddError(TEXT("Use a rendered launch with -unattended, -RanwarV1Smoke and a fresh absolute -UserDir."));
+        return false;
+    }
+
+    enum class ERanwarSiteSet : uint8
+    {
+        District,
+        VaidyaFrontages,
+        VillageFrontages,
+        BandraJunction,
+        BandraExtension,
+        ArrivalFrontage,
+        WantonHouse,
+    };
+
+    class FCheckRanwarSiteViews final : public IAutomationLatentCommand
+    {
+    public:
+        FCheckRanwarSiteViews(FAutomationTestBase& InTest, ERanwarSiteSet InSiteSet)
+            : Test(InTest), SiteSet(InSiteSet), Deadline(FPlatformTime::Seconds() + 60.0)
+        {
+        }
+
+        ~FCheckRanwarSiteViews() override
+        {
+            if (AHUD* HUD = HiddenHUD.Get())
+            {
+                HUD->bShowHUD = true;
+            }
+        }
+
+        bool Update() override
+        {
+            const double Now = FPlatformTime::Seconds();
+            if (Now >= Deadline)
+            {
+                Test.AddError(TEXT("Timed out waiting for the Ranwar site screenshots."));
+                return true;
+            }
+
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            if (!Player || !Player->GetPawn())
+            {
+                return false;
+            }
+
+            if (!Camera.IsValid())
+            {
+                Camera = World->SpawnActor<ACameraActor>();
+                if (!Test.TestTrue(TEXT("Spawned site survey camera"), Camera.IsValid()))
+                {
+                    return true;
+                }
+                if (SiteSet != ERanwarSiteSet::District && SiteSet != ERanwarSiteSet::ArrivalFrontage)
+                {
+                    UCameraComponent* ViewportCamera = Camera->GetCameraComponent();
+                    ViewportCamera->SetConstraintAspectRatio(false);
+                    ViewportCamera->SetAspectRatioAxisConstraint(EAspectRatioAxisConstraint::AspectRatio_MaintainXFOV);
+                }
+                if (SiteSet == ERanwarSiteSet::WantonHouse)
+                {
+                    if (AHUD* HUD = Player->GetHUD(); HUD && HUD->bShowHUD)
+                    {
+                        HiddenHUD = HUD;
+                        HUD->bShowHUD = false;
+                    }
+                }
+                Player->SetViewTarget(Camera.Get());
+            }
+
+            if (Now < ReadyAt || FScreenshotRequest::IsScreenshotRequested())
+            {
+                return false;
+            }
+
+            const TConstArrayView<FSiteView> ActiveViews = GetViews();
+            if (Index == ActiveViews.Num())
+            {
+                for (const FSiteView& View : ActiveViews)
+                {
+                    Test.TestTrue(FString::Printf(TEXT("Captured %s"), View.Name), FPaths::FileExists(PathFor(View)));
+                }
+                Player->SetViewTarget(Player->GetPawn());
+                Camera->Destroy();
+                return true;
+            }
+
+            const FSiteView& View = ActiveViews[Index];
+            if (!bPositioned)
+            {
+                const FVector Eye = ToUnreal(View.Eye);
+                Camera->SetActorLocationAndRotation(Eye, (ToUnreal(View.Aim) - Eye).Rotation());
+                Camera->GetCameraComponent()->SetFieldOfView(View.Fov);
+                if (SiteSet != ERanwarSiteSet::District)
+                {
+                    Test.AddInfo(FString::Printf(TEXT("%s camera game metres eye %s, aim %s, horizontal FOV %.1f degrees."),
+                        View.Name, *View.Eye.ToCompactString(), *View.Aim.ToCompactString(), View.Fov));
+                }
+                if (View.Reference)
+                {
+                    Test.AddInfo(FString::Printf(TEXT("%s reference: %s."), View.Name, View.Reference));
+                }
+                ReadyAt = Now + 1.5;
+            }
+            else
+            {
+                FScreenshotRequest::RequestScreenshot(PathFor(View), false, false);
+                ++Index;
+            }
+            bPositioned = !bPositioned;
+            return false;
+        }
+
+    private:
+        struct FSiteView
+        {
+            const TCHAR* Name;
+            FVector Eye;
+            FVector Aim;
+            float Fov;
+            const TCHAR* Reference = nullptr;
+        };
+
+        TConstArrayView<FSiteView> GetViews() const
+        {
+            switch (SiteSet)
+            {
+            case ERanwarSiteSet::VaidyaFrontages: return MakeArrayView(VaidyaFrontageViews);
+            case ERanwarSiteSet::VillageFrontages: return MakeArrayView(VillageFrontageViews);
+            case ERanwarSiteSet::BandraJunction: return MakeArrayView(BandraJunctionViews);
+            case ERanwarSiteSet::BandraExtension: return MakeArrayView(BandraExtensionViews);
+            case ERanwarSiteSet::ArrivalFrontage: return MakeArrayView(ArrivalFrontageViews);
+            case ERanwarSiteSet::WantonHouse: return MakeArrayView(WantonHouseViews);
+            default: return MakeArrayView(Views);
+            }
+        }
+
+        static FVector ToUnreal(const FVector& GameMetres)
+        {
+            return 100.0 * FVector(-GameMetres.Z, GameMetres.X, GameMetres.Y);
+        }
+
+        static FSiteView StreetView(const TCHAR* Name, const FVector& Eye, double Heading, double Pitch,
+            float HorizontalFov, const TCHAR* Reference)
+        {
+            // Convert true compass bearings to the game's rotated coordinate frame.
+            const double Yaw = FMath::DegreesToRadians(Heading - 83.453);
+            const double Rise = FMath::Tan(FMath::DegreesToRadians(Pitch));
+            const FVector Aim = Eye + 30.0 * FVector(FMath::Sin(Yaw), Rise, -FMath::Cos(Yaw));
+            // Maps URLs and the 16:9 survey viewport both express FOV along the horizontal axis.
+            return {Name, Eye, Aim, HorizontalFov, Reference};
+        }
+
+        static FString PathFor(const FSiteView& View)
+        {
+            return FPaths::ScreenShotDir() / (FString(View.Name) + TEXT(".png"));
+        }
+
+        const FSiteView ArrivalFrontageViews[2] = {
+            {TEXT("Hill-Road-BEST-Bus-Lay-By"), {10.5, 2.10, -328.4}, {18.1, 1.65, -338.2}, 77.0f},
+            {TEXT("St-Peters-Arrival-Frontage"), {12.0, 1.8, -350.9}, {17.8, 0.95, -352.4}, 64.0f},
+        };
+        const FSiteView WantonHouseViews[16] = {
+            {TEXT("Wanton-House-Hill-Road"), {-2.956, 1.85, 29.509}, {-17.7, 3.55, 17.7}, 82.0f,
+                TEXT("98 Hill Road across from Sham's Palace, November 2024 panorama GWXy5z3yKzC4Vs7WUVFUZA")},
+            {TEXT("Hill-Road-Wanton-Block"), {3.00, 1.89, 41.10}, {-20.4, 5.20, 31.50}, 76.0f,
+                TEXT("February 2026 approach showing Sham's Palace, the BEST stop, and the adjacent Ferns Mansion")},
+            {TEXT("Hill-Road-BEST-Stop-and-Shops"), {-8.40, 1.84, 40.0}, {-17.2, 1.74, 28.30}, 74.0f,
+                TEXT("February 2026 street photos showing the shop entrances behind the BEST stop")},
+            {TEXT("Ferns-Mansion-and-Driveway"), {0.92, 1.82, 55.70}, {-21.0, 4.24, 45.20}, 59.0f,
+                TEXT("February 2026 Ferns Mansion close-up with Nostalgia, a tiled gable and the spiral stair")},
+            {TEXT("Wanton-House-Awning"), {-5.0, 2.16, 17.5}, {-16.02, 2.28, 15.87}, 47.0f,
+                TEXT("February 2026 close view of the awning and the right Sham's Palace plaque pier")},
+            {TEXT("Wanton-House-Gates-and-Carmel"), {-3.5, 1.85, 15.0}, {-17.1, 2.90, 6.00}, 76.0f,
+                TEXT("February 2026 view from Wanton House past the wrought-iron gate and pavilion to Apostolic Carmel")},
+            {TEXT("Apostolic-Carmel-Gate-1"), {-7.316, 1.74, 9.263}, {-15.322, 1.67, 5.323}, 79.0f,
+                TEXT("February 2026 close view of the separate private service drive at Gate No. 1")},
+            {TEXT("Apostolic-Carmel-Gate-1-Front"), {-6.25, 1.75, 0.10}, {-14.47, 1.76, 2.45}, 46.0f,
+                TEXT("Front reference of Apostolic Carmel Gate No. 1 showing its paired leaves and piers")},
+            {TEXT("Apostolic-Carmel-Gate-1-Forecourt"), {-3.70, 1.77, 0.50}, {-14.30, 1.78, 0.20}, 67.0f,
+                TEXT("Wide February 2026 front reference showing the right-wing setback and red roadside cabinet")},
+            {TEXT("Shams-Palace-Wrought-Iron-Gates"), {-9.169, 1.74, 11.008}, {-15.434, 1.56, 9.751}, 54.0f,
+                TEXT("Paired iron leaves beside the restaurant with the left leaf folded against the side wall")},
+            {TEXT("Shams-Carmel-Divider-Overhead"), {-17.3373, 55.0, 7.2718}, {-17.5070, 0.0, 7.2608}, 28.0f,
+                TEXT("Plan view checking the right-angle plot divider and both approaches off Hill Road")},
+            {TEXT("Hill-Road-Compound-Walls-Overhead"), {-16.50, 82.0, 29.00}, {-16.70, 0.0, 28.987}, 55.0f,
+                TEXT("Wider plan view checking frontage joins from Carmel to Ferns Mansion against the Hill Road curb")},
+            {TEXT("Wanton-House-Sign"), {-11.7, 1.34, 15.05}, {-16.30, 2.78, 15.05}, 68.0f,
+                TEXT("October 2025 and January 2026 low-angle photographs of the illuminated sign")},
+            {TEXT("Wanton-House-Restaurant-Interior"), {-17.597, 1.61, 15.793}, {-25.205, 1.58, 14.213}, 67.0f,
+                TEXT("September 2024 dining room photo along the aisle from the entrance")},
+            {TEXT("Wanton-House-Decor-Shelves"), {-18.316, 1.60, 16.078}, {-20.784, 1.88, 13.066}, 76.5f,
+                TEXT("August 2026 seating photo showing the recessed display shelves")},
+            {TEXT("Hill-Road-Green-Cargo-Rickshaw"), {-5.85, 1.82, 17.6}, {-12.9, 1.58, 21.2}, 77.0f,
+                TEXT("Green caged cargo rickshaw outside Sham's Palace in the supplied February 2026 reference")},
+        };
+        const FSiteView Views[29] = {
+            {TEXT("St-Peters-Church-and-Hall"), {-8.97, 2.5, -421.77}, {40.97, 6.0, -419.29}, 107.0f},
+            {TEXT("Astro-Turf-and-Hall-Wing"), {65.56, 2.2, -455.09}, {25.6, 2.7, -441.8}, 93.0f},
+            {TEXT("Waroda-Wayside-Cross"), {76.75, 2.1, -133.7}, {84.59, 1.8, -127.58}, 90.0f},
+            {TEXT("St-Andrews-Gate"), {-55.88, 2.5, 76.8}, {-54.79, 4.25, 126.79}, 101.0f},
+            {TEXT("St-Stanislaus-High-School"), {75.0, 2.5, -390.0}, {91.5, 6.5, -347.0}, 94.0f},
+            {TEXT("Waroda-Turquoise-Half-Shutter"), {79.90, 1.65, -154.92}, {83.13, 0.85, -154.32}, 88.0f},
+            {TEXT("Waroda-East-Balcony"), {148.07, 1.8, -369.87}, {138.57, 3.44, -373.30}, 65.0f},
+            {TEXT("St-Peters-Campus-Overview"), {-17.0, 55.0, -465.0}, {61.0, 0.0, -452.0}, 96.0f},
+            {TEXT("Hill-Road-Dual-Carriageways"), {1.0, 13.0, -244.0}, {6.0, 0.0, -302.0}, 87.0f},
+            {TEXT("Hill-Road-Divider-and-Lamps"), {-1.2, 2.3, -60.0}, {4.4, 2.4, -97.5}, 83.0f},
+            {TEXT("Hill-Road-Eastbound-BEST-Pavement"), {6.95, 2.95, -306.3}, {6.65, 1.3, -330.0}, 88.0f},
+            {TEXT("Classic-Corner-and-Carmel-Frontage"), {15.0, 2.2, -45.0}, {-24.0, 6.0, -38.0}, 95.0f},
+            {TEXT("Carmel-and-Classic-Corner-Overview"), {24.0, 23.0, -24.0}, {-29.0, 2.0, -28.0}, 94.0f},
+            {TEXT("Vaidya-Marg-Lilavati-Frontage"), {381.3, 2.2, -294.0}, {413.0, 13.0, -303.2}, 101.0f},
+            {TEXT("Vaidya-Marg-Along-Street"), {381.3, 2.2, -294.0}, {397.3, 3.4, -251.0}, 102.0f},
+            {TEXT("Vaidya-Marg-MET-Frontage"), {381.3, 2.2, -294.0}, {371.0, 17.0, -274.0}, 101.0f},
+            {TEXT("Vaidya-Marg-Playable-Street"), {390.0, 2.5, -273.0}, {401.0, 5.0, -221.0}, 94.0f},
+            {TEXT("Vaidya-Marg-District-Overview"), {352.0, 80.0, -335.0}, {456.0, 8.0, -241.0}, 91.0f},
+            {TEXT("Chapel-Road-Ranwar-Connection"), {184.0, 2.4, -424.0}, {196.0, 2.5, -379.0}, 86.0f},
+            {TEXT("Hill-113-Shams-Palace-and-Divider"), {-1.1, 1.85, 9.5}, {-7.7, 3.8, 34.0}, 103.0f},
+            {TEXT("Hill-113-Divider-Profile"), {-0.65, 0.95, 27.0}, {-5.2, 0.20, 48.0}, 68.0f},
+            {TEXT("Chapel-27-Stone-Cross"), {189.0, 1.8, -379.0}, {192.43, 0.95, -380.67}, 72.0f},
+            {TEXT("Chapel-17-Sheltered-Cross"), {187.15, 1.70, -414.69}, {184.18, 1.05, -413.78}, 58.0f},
+            {TEXT("Hill-Old-Street-and-Bhalla-House"), {-2.96, 2.15, 29.52}, {9.5, 3.6, 26.0}, 103.0f},
+            {TEXT("Chapel-26-House-Front"), {200.35, 1.82, -329.64}, {203.98, 2.52, -329.80}, 111.0f},
+            {TEXT("Waroda-Junction-Storefront"), {152.82, 2.20, -472.08}, {141.0, 3.1, -468.5}, 98.0f},
+            {TEXT("Hill-115-Anzar-Villa"), {-5.75, 2.17, 115.1}, {9.0, 8.5, 114.6}, 101.0f},
+            {TEXT("Hill-115-St-Andrews-Bend"), {-0.35, 1.80, 103.0}, {-1.75, 1.2, 118.0}, 89.0f},
+            ArrivalFrontageViews[0],
+        };
+        const FSiteView VaidyaFrontageViews[11] = {
+            // February 2026 panorama positions and bearings projected into the game frame at a 2.50 m eye height.
+            {TEXT("Vaidya-01-MET-Atrium"), {379.396, 2.50, -309.479}, {357.981, 20.526, -288.469}, 88.0f},
+            {TEXT("Vaidya-02-MET-Solid-Wing"), {385.507, 2.50, -269.877}, {357.050, 20.526, -260.381}, 90.0f},
+            {TEXT("Vaidya-03-Lilavati-Podium"), {385.507, 2.50, -269.877}, {415.452, 7.252, -271.684}, 88.0f},
+            {TEXT("Vaidya-04-Lilavati-Tower"), {379.396, 2.50, -309.479}, {404.399, 14.016, -292.900}, 88.0f},
+            {TEXT("Vaidya-05-K-C-Marg-Kinara"), {399.281, 2.50, -316.771}, {387.341, 5.125, -344.292}, 80.0f},
+            {TEXT("Vaidya-06-K-C-Marg-Phalshruti"), {417.797, 2.50, -324.633}, {405.857, 7.252, -352.154}, 80.0f},
+            {TEXT("Vaidya-07-Chapel-Road-Marian-Terrace"), {353.340, 2.50, -216.981}, {349.400, 6.716, -187.241}, 80.0f},
+            {TEXT("Vaidya-08-Chapel-Road-Rukhsana-Manor"), {362.949, 2.50, -215.571}, {371.994, 9.426, -244.175}, 80.0f},
+            {TEXT("Vaidya-09-Chapel-Avenue"), {382.181, 2.50, -210.430}, {372.144, 11.102, -182.159}, 80.0f},
+            {TEXT("Vaidya-10-Parijat-B"), {358.058, 2.50, -356.314}, {385.783, 7.790, -367.772}, 80.0f},
+            {TEXT("Vaidya-11-Kamal-Pushpa-B"), {340.322, 2.50, -392.844}, {368.047, 8.877, -404.302}, 80.0f},
+        };
+        const FSiteView VillageFrontageViews[9] = {
+            {TEXT("Village-01-Veronicas-Cafe"), {60.70, 1.94, -71.12}, {68.96, 2.94, -70.78}, 94.0f,
+                TEXT("Former St Jude's Bakery, OSM node 11301585072 and building way 1019698315")},
+            {TEXT("Village-02-Waroda-to-Veronica-Street"), {65.40, 1.70, -74.20}, {93.90, 2.10, -73.17}, 94.0f,
+                TEXT("Waroda junction at the start of Veronica Street, OSM way 431750135")},
+            {TEXT("Village-03-Veronica-Street-to-Waroda"), {92.20, 1.68, -73.40}, {67.20, 1.80, -76.30}, 92.0f,
+                TEXT("Return view along Veronica Street, OSM way 431750135")},
+            {TEXT("Village-04-Ranwar-Square-East"), {124.00, 1.72, -148.70}, {132.90, 2.00, -150.20}, 95.0f,
+                TEXT("Ranwar Village Square node 9404702300 looking toward building way 783730704")},
+            {TEXT("Village-05-Ranwar-Square-West"), {126.80, 1.72, -147.26}, {115.50, 2.10, -140.50}, 94.0f,
+                TEXT("Ranwar Village Square node 9404702300 looking toward gabled way 792086721")},
+            {TEXT("Village-06-Mary-Lodge"), {215.50, 1.70, -398.30}, {217.40, 2.10, -401.00}, 105.0f,
+                TEXT("Off Chapel Road, OSM node 11276749958 and building way 357472275")},
+            {TEXT("Village-07-Chapel-26-House"), {200.35, 1.82, -329.64}, {203.98, 2.52, -329.80}, 111.0f,
+                TEXT("Chapel Road frontage, OSM building way 1421889462")},
+            {TEXT("Village-08-Chapel-27-Stone-Cross"), {189.00, 1.80, -379.00}, {192.43, 0.95, -380.67}, 72.0f,
+                TEXT("Chapel Road wayside cross, OSM node 13067345291")},
+            {TEXT("Village-09-Chapel-Painted-Wall"), {316.90, 1.90, -225.75}, {317.24, 2.48, -219.54}, 101.0f,
+                TEXT("Chapel Road mural frontage at Cecilia Villa, OSM building way 541428940")},
+        };
+        // At 16:9, the Street View vertical 87 and 75 degree settings correspond to 118.69 and 107.51 horizontal.
+        const FSiteView BandraJunctionViews[8] = {
+            {TEXT("Bandra-Junction-Hill-Road-Approach"), {36.3912, 1.8, 156.1459}, {46.8612, 2.85, 184.2559}, 118.69f,
+                TEXT("115 Hill Road, February 2026, WFU3eQVogwNR_oXE0LI0Vg, heading 243")},
+            {TEXT("Bandra-Junction-BJ-Road-Approach"), {29.3090, 1.8, 193.4500}, {40.3190, 1.8, 165.5500}, 118.69f,
+                TEXT("B.J. Road, November 2024, O4SEVwC5sDxeOr7X7IHsnQ, heading 105")},
+            {TEXT("Bandra-Hipped-Roof-House"), {75.4439, 1.9, 174.3746}, {105.3864, 1.9, 176.2304}, 107.51f,
+                TEXT("Hill Road hipped-roof house, February 2026, d4nvYuNV9eQCKu5F_JkQGg, heading 177")},
+            {TEXT("Bandra-Junction-Cemetery-Wall"), {36.3912, 1.8, 156.1459}, {23.9112, 1.8, 183.4159}, 77.0f,
+                TEXT("115 Hill Road, St Andrew's cemetery wall, February 2026, heading 288")},
+            {TEXT("Bandra-Junction-Mehboob-Approach"), {36.3912, 1.8, 156.1459}, {60.1812, 1.8, 174.4159}, 75.0f,
+                TEXT("115 Hill Road toward Mehboob Studio, February 2026, heading 211")},
+            {TEXT("I-Love-Bandra-Island"), {36.9, 1.8, 165.6}, {37.88, 1.2, 172.2}, 63.0f,
+                TEXT("I Love Bandra lettering and open heart")},
+            {TEXT("Bandra-Junction-Overview"), {21.0, 26.0, 153.5}, {42.0, 0.5, 171.0}, 84.0f},
+            {TEXT("Hill-Road-Open-Westbound"), {0.7, 2.05, 116.0}, {6.0, 1.5, 137.0}, 80.0f},
+        };
+        const FSiteView BandraExtensionViews[11] = {
+            StreetView(TEXT("Bandstand-Approach-Start"), {29.31, 1.8, 193.45}, 105.0, 0.0, 87.0f,
+                TEXT("B.J. Road at I Love Bandra, November 2024, O4SEVwC5sDxeOr7X7IHsnQ")),
+            StreetView(TEXT("Bandstand-Approach-Mid"), {18.13, 1.8, 265.77}, 260.0, 0.0, 74.0f,
+                TEXT("B.J. Road alongside Galaxy Apartments, November 2024, ICbdt3sjB4SrVUM5Rj_AdQ")),
+            StreetView(TEXT("Bandstand-Galaxy-Frontage"), {18.13, 1.8, 265.77}, 222.0, 0.0, 85.0f,
+                TEXT("Galaxy Apartments frontage, November 2024, ICbdt3sjB4SrVUM5Rj_AdQ")),
+            StreetView(TEXT("Bandstand-Promenade"), {22.96, 1.8, 340.61}, 285.0, 0.0, 82.0f,
+                TEXT("Promenade stone wall, November 2024, ueylf3llBGOLU4bHvNfqbw")),
+            StreetView(TEXT("Bandstand-Bend"), {22.96, 1.8, 340.61}, 190.0, 0.0, 72.0f,
+                TEXT("B.J. Road promenade bend, November 2024, ueylf3llBGOLU4bHvNfqbw")),
+            StreetView(TEXT("Mehboob-Approach-Start"), {36.3912, 1.8, 156.1459}, 211.0, 0.0, 75.0f,
+                TEXT("115 Hill Road toward Mehboob Studios, February 2026, WFU3eQVogwNR_oXE0LI0Vg")),
+            StreetView(TEXT("Mehboob-Approach-Damian-House"), {103.11, 1.8, 196.69}, 201.0, 0.0, 73.0f,
+                TEXT("Damian House, February 2026, CK03xrOW2_1kMCJGyHXOxw")),
+            StreetView(TEXT("Mehboob-Approach-Mid"), {147.05, 1.8, 217.59}, 187.0, 0.0, 70.0f,
+                TEXT("6 Hill Road, February 2026, xq3UweqSQblMO-P5ebafOQ")),
+            StreetView(TEXT("Mehboob-Approach-Ocean-View"), {174.27, 1.8, 225.73}, 188.0, 0.0, 74.0f,
+                TEXT("16 Hill Road, February 2026, u4PdoptRe23CuMAyNwQ4Gw")),
+            StreetView(TEXT("Mehboob-Studios-Gate"), {236.29, 1.8, 235.90}, 95.0, 0.0, 64.0f,
+                TEXT("Mehboob Studios gate, February 2026, B0DuZV_lqnNuZlRbnGJlQw")),
+            StreetView(TEXT("Mehboob-Studios-Reverse"), {246.47, 1.8, 238.32}, 55.0, 0.0, 72.0f,
+                TEXT("Mehboob Studios reverse approach, February 2026, E-wDga2ESqv3SJp4s5fjAg")),
+        };
+        FAutomationTestBase& Test;
+        const ERanwarSiteSet SiteSet;
+        const double Deadline;
+        TWeakObjectPtr<ACameraActor> Camera;
+        TWeakObjectPtr<AHUD> HiddenHUD;
+        int32 Index = 0;
+        double ReadyAt = 0.0;
+        bool bPositioned = false;
+    };
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarPlayableSmoke, "AamchiMumbai.Ranwar.Playable",
@@ -1138,6 +4994,211 @@ bool FRanwarPlayableSmoke::RunTest(const FString&)
         return false;
     }
     ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarPlayable(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarWalkaround, "AamchiMumbai.Ranwar.Walkaround",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarWalkaround::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarWalkaround(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarWantonHouseWalk, "AamchiMumbai.Ranwar.WantonHouseWalk",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarWantonHouseWalk::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckWantonHouseWalk(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarStreetWalk, "AamchiMumbai.Ranwar.StreetWalk",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarStreetWalk::RunTest(const FString&)
+{
+    int32 Road;
+    if (!IsRenderedRanwarSurvey(*this) || !GetSurveyRoad(*this, Road))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarWalkaround(*this, true, Road));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarStreetDrive, "AamchiMumbai.Ranwar.StreetDrive",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarStreetDrive::RunTest(const FString&)
+{
+    int32 Road;
+    if (!IsRenderedRanwarSurvey(*this) || !GetSurveyRoad(*this, Road))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarStreetDrive(*this, Road));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarCargoRickshaw, "AamchiMumbai.Ranwar.CargoRickshaw",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarCargoRickshaw::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckCargoRickshaw(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarFareMeterDrive, "AamchiMumbai.Ranwar.FareMeterDrive",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarFareMeterDrive::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarFareMeterDrive(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarSiteViews, "AamchiMumbai.Ranwar.SiteViews",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarSiteViews::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ERanwarSiteSet SiteSet = ERanwarSiteSet::District;
+    FString SiteSetArgument;
+    if (FParse::Value(FCommandLine::Get(), TEXT("RanwarSiteSet="), SiteSetArgument))
+    {
+        if (SiteSetArgument.Equals(TEXT("VaidyaFrontages"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::VaidyaFrontages;
+        }
+        else if (SiteSetArgument.Equals(TEXT("VillageFrontages"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::VillageFrontages;
+        }
+        else if (SiteSetArgument.Equals(TEXT("BandraJunction"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::BandraJunction;
+        }
+        else if (SiteSetArgument.Equals(TEXT("BandraExtension"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::BandraExtension;
+        }
+        else if (SiteSetArgument.Equals(TEXT("ArrivalFrontage"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::ArrivalFrontage;
+        }
+        else if (SiteSetArgument.Equals(TEXT("WantonHouse"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::WantonHouse;
+        }
+        else
+        {
+            AddError(TEXT("Choose VaidyaFrontages, VillageFrontages, BandraJunction, BandraExtension, ArrivalFrontage or WantonHouse for -RanwarSiteSet, or omit it for the district survey."));
+            return false;
+        }
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarSiteViews(*this, SiteSet));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarHillBikeDivider, "AamchiMumbai.Ranwar.HillBikeDivider",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarHillBikeDivider::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckHillBikeDivider(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarHillBusWalk, "AamchiMumbai.Ranwar.HillBusWalk",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarHillBusWalk::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckHillBusWalk(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarHillBusDrive, "AamchiMumbai.Ranwar.HillBusDrive",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarHillBusDrive::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckHillBusDrive(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarBestDoubleDecker, "AamchiMumbai.Ranwar.BestDoubleDecker",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarBestDoubleDecker::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckBestDoubleDecker(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarBestDoubleDeckerRearPanels, "AamchiMumbai.Ranwar.RearPanelsDoubleDecker",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarBestDoubleDeckerRearPanels::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckBestDoubleDecker(*this, true));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarMumbaiVehicleModels, "AamchiMumbai.Ranwar.MumbaiVehicleModels",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarMumbaiVehicleModels::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckMumbaiVehicleModels(*this));
     return true;
 }
 

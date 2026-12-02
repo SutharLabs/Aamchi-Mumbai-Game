@@ -100,19 +100,20 @@ func _ready() -> void:
 	add_child(world)
 	player.name = "Walker"
 	player.avatar_options = avatar_options
-	player.position = world.arrival_position() if _first_arrival else PLAYER_START
+	player.position = world.arrival_position() if _first_arrival else world.recovery_position()
 	if _first_arrival:
 		_yaw = world.arrival_yaw()
 		player.rotation.y = _yaw
 	add_child(player)
-	_mira = _add_pedestrian("Mira", "The open practice yard is just west of Hill Road.", 1.0, 0.08, Color("a4654d"))
+	var mira_tip := "Hill Road runs past Apostolic Carmel School." if world.uses_v1_area() else "The practice yard is just west of Hill Road."
+	_mira = _add_pedestrian("Mira", mira_tip, 1.0, 0.08, Color("a4654d"))
 	_add_pedestrian("Rafiq", "Nagrana Lane is easier on foot. Take Waroda Road if you're driving.", -1.0, 0.25, Color("50617b"), true)
 	var parking: Array[Transform3D] = [Transform3D(Basis.IDENTITY, CAR_START), Transform3D(Basis.IDENTITY, RICKSHAW_START),
 		Transform3D(Basis.IDENTITY, World.MOTORCYCLE_START), Transform3D(Basis.IDENTITY, World.SCOOTER_START)]
-	if career != null:
+	if career != null or world.uses_v1_area():
 		var bay_rng := RandomNumberGenerator.new()
 		bay_rng.randomize()
-		parking = Parking.plan(world.arrival_position(), world.arrival_yaw(), bay_rng)
+		parking = Parking.plan(world.arrival_position(), world.arrival_yaw(), bay_rng, world.v1_parking_layout)
 	_add_practice_vehicle(car, "PracticeCar", parking[0])
 	_add_practice_vehicle(rickshaw, "PracticeRickshaw", parking[1])
 	_add_practice_vehicle(motorcycle, "PracticeMotorcycle", parking[2])
@@ -133,7 +134,8 @@ func _ready() -> void:
 		delivery = DeliveryRoute.new()
 		delivery.name = "RanwarParcelRun"
 		add_child(delivery)
-		delivery.setup(delivery_progress, world._gully, player.visual.skeleton)
+		var board := Parking.anchor(world.v1_parking_layout, "job_board") if world.uses_v1_area() else DeliveryRoute.BOARD
+		delivery.setup(delivery_progress, world._gully, player.visual.skeleton, world.uses_v1_area(), board)
 		career.parcel_completed = delivery.flow.state == Delivery.COMPLETED
 		ledger = LedgerRoute.new()
 		ledger.name = "HillRoadLedger"
@@ -151,7 +153,7 @@ func _ready() -> void:
 	for facility: Dictionary in world.facility_markers():
 		if facility["playable"]:
 			local_facilities.append(facility["position"])
-	hud.set_map_geometry(world._roads, world._gully, local_facilities)
+	hud.set_map_geometry(world.map_road_geometry(), world._gully, local_facilities)
 	hud.interact_pressed.connect(_request_interact)
 	hud.jump_pressed.connect(player.request_jump)
 	hud.reset_pressed.connect(_request_reset)
@@ -207,10 +209,11 @@ func _populate_streets(parking: Array[Transform3D]) -> void:
 	var church_side := Vector3(west.z, 0.0, -west.x)
 	_loan_bike = Fleet.create(&"commuter")
 	var stops: Array[Vehicle] = [_loan_bike, Fleet.create(&"sedan"), Fleet.create(&"electric_scooter")]
+	var first_stop := parking.size() - Parking.BEST_BAY_COUNT
 	for index in stops.size():
-		_add_practice_vehicle(stops[index], "StopVehicle%d" % index, parking[Parking.FIRST_YARD_COUNT + index], index == 0)
+		_add_practice_vehicle(stops[index], "StopVehicle%d" % index, parking[first_stop + index], index == 0)
 	var yard_kinds: Array[StringName] = [&"classic", &"roadster", &"scrambler", &"mpv", &"suv"]
-	for index in yard_kinds.size():
+	for index in mini(yard_kinds.size(), first_stop - 4):
 		_add_practice_vehicle(Fleet.create(yard_kinds[index]), "YardVehicle%d" % index, parking[4 + index], false)
 	var names := ["Anjali", "Sameer", "Farah", "Nitin", "Leena", "Iqbal"]
 	var colours := [Color("8b513c"), Color("587e77"), Color("6c536f"), Color("a5744f"), Color("809262"), Color("62788d")]
@@ -428,7 +431,7 @@ func _resolve_recovery(delta: float) -> bool:
 		_reset_run(&"detained" if career != null and career.wanted > 0 else &"")
 		return true
 	var controlled_body: CharacterBody3D = active_vehicle if driving else player
-	var safe := world.district_edges.recovery_pose(controlled_body, Transform3D(Basis.IDENTITY, PLAYER_START))
+	var safe := world.district_edges.recovery_pose(controlled_body, Transform3D(Basis.IDENTITY, world.recovery_position()))
 	if safe.origin.is_finite():
 		if driving:
 			active_vehicle.recover_to(safe)
@@ -598,7 +601,7 @@ func _try_interact() -> void:
 			target.begin_conversation(player.global_position, dialogue.speak("anjali-bike"))
 		else:
 			var id := "%s-directions" % target.display_name.to_lower()
-			if target == _mira:
+			if target == _mira and not world.uses_v1_area():
 				id = "mira-yard"
 			elif target.display_name == "Rafiq":
 				id = "rafiq-lane"
@@ -752,7 +755,7 @@ func _reset_run(reason: StringName = &"") -> void:
 		vehicle.reset_to(_parking_poses[vehicle])
 	for pedestrian in pedestrians:
 		pedestrian.reset_to_path()
-	player.global_position = PLAYER_START
+	player.global_position = world.recovery_position()
 	player.rotation = Vector3.ZERO
 	player.set_on_foot(true)
 	_yaw = 0.0
@@ -804,5 +807,10 @@ func _update_camera(delta: float) -> void:
 			if not shoulder_hit.is_empty():
 				var limit := maxf(0.18, shoulder.distance_to(shoulder_hit.position) - 0.20)
 				desired = target.lerp(desired, limit / horizontal.length())
+	if world.uses_v1_area():
+		# Use more depth precision outdoors and leave room for the actor when walls compress the camera.
+		var near_plane := clampf(desired.distance_to(focus) * 0.35, 0.05, 0.25)
+		if not is_equal_approx(camera.near, near_plane):
+			camera.near = near_plane
 	camera.global_position = desired
 	camera.look_at(focus)

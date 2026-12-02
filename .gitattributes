@@ -7,10 +7,8 @@ tools/mocap/*.py text eol=lf
 /unreal/Tools/*.sh text eol=lf
 prototype/character/motion/phase1_motions.tres text eol=lf
 prototype/character/motion/cmu_run.tres text eol=lf
-
 # Preserve the exact upstream font license, including its original whitespace.
 prototype/startup/art/NotoSansDevanagari-OFL.txt -text -whitespace
-
 # These files were recorded with CRLF in the map and deployment manifests.
 assets/maps/reference/bandra-ranwar-modern-osm-2026-11-20/candidate-layout.json text eol=crlf
 assets/maps/reference/bandra-ranwar-modern-osm-2026-11-20/manifest.json text eol=crlf
@@ -19,3 +17,4 @@ assets/maps/reference/bandra-ranwar-modern-osm-2026-11-20/roads-modern.geojson t
 assets/maps/reference/bandra-ranwar-modern-osm-2026-11-20/source-query.overpassql text eol=crlf
 jobs/night-queue.json text eol=crlf
 jobs/specs/*.json text eol=crlf
+prototype/world/areas/ranwar_v1/ranwar-v1.glb filter=lfs diff=lfs merge=lfs -text

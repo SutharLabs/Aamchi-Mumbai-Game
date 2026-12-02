@@ -1,5 +1,5 @@
 extends SceneTree
-## Export the original, unoccupied Godot vehicle bodies for Unreal's static meshes.
+## Export complete parked vehicle geometry and separate wiper assemblies for Unreal.
 
 const Fleet := preload("res://vehicle/ranwar_fleet.gd")
 const VEHICLES := {
@@ -39,7 +39,8 @@ func _export_vehicle(asset_name: String, kind: StringName, output: String) -> Er
 	# -Z nose to glTF +X, and its +X right side to glTF +Z.
 	var axis_conversion := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3.ZERO)
 	var parts: Array[Dictionary] = []
-	_collect_visible_parts(vehicle, axis_conversion, parts)
+	var wipers: Array[Dictionary] = []
+	_collect_visible_parts(vehicle, axis_conversion, parts, wipers)
 	if parts.is_empty():
 		vehicle.free()
 		return ERR_INVALID_DATA
@@ -49,8 +50,28 @@ func _export_vehicle(asset_name: String, kind: StringName, output: String) -> Er
 		var positions: PackedVector3Array = part.arrays[Mesh.ARRAY_VERTEX]
 		for position: Vector3 in positions:
 			ground_y = minf(ground_y, (transform * position).y)
-	var mesh := _combine_parts(asset_name, parts, ground_y)
+	var finishes: Dictionary[Material, StandardMaterial3D] = {}
+	for part: Dictionary in parts:
+		var material := part.material as StandardMaterial3D
+		if material == null:
+			vehicle.free()
+			printerr("Ranwar vehicle mesh part has no original standard material.")
+			return ERR_INVALID_DATA
+		if not finishes.has(material):
+			var finish := material.duplicate() as StandardMaterial3D
+			finish.resource_name = "%s_Finish_%02d" % [asset_name, finishes.size()]
+			finishes[material] = finish
+	var ground := Vector3(0, ground_y, 0)
+	var result := _write_glb(asset_name, parts, ground, finishes, output)
+	if result == OK and not wipers.is_empty():
+		result = _export_wipers(asset_name, parts, wipers, ground, finishes, output)
 	vehicle.free()
+	return result
+
+
+func _write_glb(asset_name: String, parts: Array[Dictionary], origin: Vector3,
+		finishes: Dictionary[Material, StandardMaterial3D], output: String) -> Error:
+	var mesh := _combine_parts(asset_name, parts, origin, finishes)
 	if mesh == null or mesh.get_surface_count() == 0:
 		return ERR_INVALID_DATA
 	var visual := MeshInstance3D.new()
@@ -68,10 +89,62 @@ func _export_vehicle(asset_name: String, kind: StringName, output: String) -> Er
 	return result
 
 
-func _collect_visible_parts(node: Node3D, parent: Transform3D, parts: Array[Dictionary]) -> void:
-	if not node.visible:
+func _export_wipers(asset_name: String, parts: Array[Dictionary], wipers: Array[Dictionary], ground: Vector3,
+		finishes: Dictionary[Material, StandardMaterial3D], output: String) -> Error:
+	var body: Array[Dictionary] = []
+	var moving: Dictionary[int, Array] = {}
+	for part: Dictionary in parts:
+		var wiper_index: int = part.wiper
+		if wiper_index < 0:
+			body.append(part)
+		else:
+			if not moving.has(wiper_index):
+				var blades: Array[Dictionary] = []
+				moving[wiper_index] = blades
+			moving[wiper_index].append(part)
+	var result := _write_glb(asset_name + "Driving", body, ground, finishes, output)
+	if result != OK:
+		return result
+	var metadata: Array[Dictionary] = []
+	for index in wipers.size():
+		var wiper := wipers[index]
+		if not moving.has(index):
+			return ERR_INVALID_DATA
+		var pivot: Vector3 = wiper.pivot
+		var axis: Vector3 = wiper.axis
+		var name: String = wiper.name
+		var blades: Array[Dictionary] = moving[index]
+		result = _write_glb(name, blades, pivot, finishes, output)
+		if result != OK:
+			return result
+		metadata.append({
+			"part": name,
+			"pivot_cm": [100 * pivot.x, 100 * pivot.z, 100 * (pivot.y - ground.y)],
+			"axis": [axis.x, axis.z, axis.y],
+			"sweep_degrees": wiper.sweep,
+			"position": "front",
+		})
+	var file := FileAccess.open(output.path_join(asset_name + "-wipers.json"), FileAccess.WRITE)
+	if file == null:
+		return FileAccess.get_open_error()
+	file.store_string(JSON.stringify({"schema": 1, "wipers": metadata}, "\t") + "\n")
+	return file.get_error()
+
+
+func _collect_visible_parts(node: Node3D, parent: Transform3D, parts: Array[Dictionary],
+		wipers: Array[Dictionary], wiper_index: int = -1) -> void:
+	# The Windows meter renders the readout at runtime.
+	if not node.visible or node.has_meta(&"fare_preview"):
 		return
 	var transform := parent * node.transform
+	if node.has_meta(&"wiper_axis"):
+		wiper_index = wipers.size()
+		wipers.append({
+			"name": String(node.name),
+			"pivot": transform.origin,
+			"axis": (transform.basis * Vector3(node.get_meta(&"wiper_axis"))).normalized(),
+			"sweep": node.get_meta(&"wiper_sweep_degrees"),
+		})
 	var visual := node as MeshInstance3D
 	if visual != null and visual.mesh != null:
 		for surface_index in visual.mesh.get_surface_count():
@@ -79,13 +152,15 @@ func _collect_visible_parts(node: Node3D, parent: Transform3D, parts: Array[Dict
 				"arrays": visual.mesh.surface_get_arrays(surface_index),
 				"material": visual.get_active_material(surface_index),
 				"transform": transform,
+				"wiper": wiper_index,
 			})
 	for child: Node in node.get_children():
 		if child is Node3D:
-			_collect_visible_parts(child, transform, parts)
+			_collect_visible_parts(child, transform, parts, wipers, wiper_index)
 
 
-func _combine_parts(asset_name: String, parts: Array[Dictionary], ground_y: float) -> ArrayMesh:
+func _combine_parts(asset_name: String, parts: Array[Dictionary], origin: Vector3,
+		finishes: Dictionary[Material, StandardMaterial3D]) -> ArrayMesh:
 	var surfaces: Dictionary[Material, SurfaceTool] = {}
 	var offsets: Dictionary[Material, int] = {}
 	for part: Dictionary in parts:
@@ -99,9 +174,7 @@ func _combine_parts(asset_name: String, parts: Array[Dictionary], ground_y: floa
 		if not surfaces.has(material):
 			var surface := SurfaceTool.new()
 			surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-			var finish := material.duplicate() as StandardMaterial3D
-			finish.resource_name = "%s_Finish_%02d" % [asset_name, surfaces.size()]
-			surface.set_material(finish)
+			surface.set_material(finishes[material])
 			surfaces[material] = surface
 			offsets[material] = 0
 		var surface: SurfaceTool = surfaces[material]
@@ -110,8 +183,7 @@ func _combine_parts(asset_name: String, parts: Array[Dictionary], ground_y: floa
 		var normal_basis := transform.basis.inverse().transposed()
 		var uvs: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV] if arrays[Mesh.ARRAY_TEX_UV] != null else PackedVector2Array()
 		for vertex_index in vertices.size():
-			var vertex := transform * vertices[vertex_index]
-			vertex.y -= ground_y
+			var vertex := transform * vertices[vertex_index] - origin
 			surface.set_normal((normal_basis * normals[vertex_index]).normalized())
 			surface.set_uv(uvs[vertex_index] if vertex_index < uvs.size() else Vector2.ZERO)
 			surface.add_vertex(vertex)

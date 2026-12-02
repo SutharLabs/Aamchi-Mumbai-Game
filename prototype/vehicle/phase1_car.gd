@@ -2,6 +2,8 @@ extends "res://vehicle/phase1_vehicle.gd"
 ## Original compact Indian-market car variants. Forward is local -Z.
 
 const BodyMesh := preload("res://vehicle/vehicle_body_mesh.gd")
+const TaxiDetail := preload("res://vehicle/wagonr_taxi_detail.gd")
+const TaxiCabin := preload("res://vehicle/wagonr_taxi_cabin.gd")
 const AXLE := 1.215
 const WHEEL_WIDTH := 0.19
 const FRONT_SEAT_OFFSET := 0.35
@@ -11,7 +13,7 @@ const CHASSIS_CENTER := Vector3(0.0, -0.04, 0.0)
 enum BodyStyle { HATCH, SEDAN, SUV, MPV }
 enum DamageZone { FRONT, REAR, LEFT, RIGHT }
 const BODY_STYLES := {
-	BodyStyle.HATCH: {"label": "Car", "paint": Color("233741"), "roof": Color("cc9b3e"), "mass": 1100.0},
+	BodyStyle.HATCH: {"label": "Car", "paint": Color("202220"), "roof": Color("e1ac32"), "mass": 1100.0},
 	BodyStyle.SEDAN: {"label": "Compact Sedan", "paint": Color("7b8a91"), "roof": Color("7b8a91"), "mass": 1150.0},
 	BodyStyle.SUV: {"label": "Compact SUV", "paint": Color("8c5142"), "roof": Color("232b32"), "mass": 1350.0},
 	BodyStyle.MPV: {"label": "Family MPV", "paint": Color("c3b395"), "roof": Color("c3b395"), "mass": 1320.0},
@@ -30,6 +32,7 @@ var _front_lenses: MeshInstance3D
 var _scrapes: MeshInstance3D
 var _chassis: CollisionShape3D
 var _body_style: BodyStyle
+var _has_taxi_body := false
 
 
 func _init(patrol: bool = false, body_style: BodyStyle = BodyStyle.HATCH) -> void:
@@ -63,9 +66,17 @@ func _build_bodywork(patrol: bool) -> void:
 	satin.roughness = 0.42
 	var tire := _material(Color("171b1f"))
 	var black := _material(Color("161b1d"))
-	for z: float in [-1.84, -1.79, -1.68, -1.55, -1.51, -1.44, -1.36, -1.215, -1.07,
+	_has_taxi_body = _body_style == BodyStyle.HATCH and not patrol
+	var taxi: TaxiDetail = null
+	if _has_taxi_body:
+		taxi = TaxiDetail.new(self, paint, roof, glass)
+		wheel_radius = TaxiDetail.TYRE_RADIUS
+	var stations := PackedFloat32Array([-1.84, -1.79, -1.68, -1.55, -1.51, -1.44, -1.36, -1.215, -1.07,
 			-0.99, -0.92, -0.88, -0.68, 0.1, 0.68, 0.88, 0.92, 0.99, 1.07, 1.215,
-			1.36, 1.44, 1.51, 1.55, 1.68, 1.79, 1.84]:
+			1.36, 1.44, 1.51, 1.55, 1.68, 1.79, 1.84])
+	if _has_taxi_body:
+		stations = PackedFloat32Array(TaxiDetail.BODY_STATIONS)
+	for z: float in stations:
 		var end_taper := smoothstep(1.47, 1.86, absf(z))
 		var width := lerpf(0.818, 0.635, end_taper)
 		var rocker := lerpf(-0.32, -0.21, end_taper)
@@ -76,23 +87,51 @@ func _build_bodywork(patrol: bool) -> void:
 			rocker = lerpf(rocker, 0.184, arch)
 		var shoulder := 0.36 + 0.073 * smoothstep(-1.53, -0.85, z)
 		shoulder -= end_taper * (0.19 if z < 0.0 else 0.10)
-		_shell_rings.append(_body_ring(z, width, rocker, shoulder))
-	_shell = BodyMesh.loft(self, "WheelArchedBody", _shell_rings, paint)
+		if _has_taxi_body:
+			_shell_rings.append(TaxiDetail.shell_ring(z, wheel_offset))
+		else:
+			_shell_rings.append(_body_ring(z, width, rocker, shoulder))
+	if _has_taxi_body:
+		_shell = BodyMesh.part(self, "WheelArchedBody", TaxiDetail.shell_mesh(_shell_rings), paint)
+	else:
+		_shell = BodyMesh.loft(self, "WheelArchedBody", _shell_rings, paint)
 	_stock_meshes[_shell] = _shell.mesh
-	_build_cabin(roof, glass, trim)
-	_build_cabin_interior()
-	_build_fascias(trim, satin)
+	if _has_taxi_body:
+		taxi.make_greenhouse()
+		TaxiCabin.new(self, STEERING_POSE).build()
+		var fascia_start := get_child_count()
+		var lenses := taxi.build_fascias(_track_panel, _shell.mesh.get_faces())
+		_front_lenses = lenses[0]
+		_brake_material = taxi.get_brake_material()
+		for index in lenses.size():
+			_lamp_damage_offsets[lenses[index]] = 0 if index % 2 == 0 else 2
+		_track_trim(fascia_start)
+	else:
+		_build_cabin(roof, glass, trim)
+		_build_cabin_interior()
+		_build_fascias(trim, satin)
 	if _body_style == BodyStyle.SUV:
 		_build_suv_cladding(trim, satin)
 	if patrol:
 		_build_patrol_details(trim)
 	for side: float in [-1.0, 1.0]:
 		var first_trim := get_child_count()
-		_build_door_details(side, paint, trim, satin)
+		if _has_taxi_body:
+			taxi.build_door_hardware(side)
+		else:
+			_build_door_details(side, paint, trim, satin)
 		_track_trim(first_trim)
 		for axle: float in [-AXLE, AXLE]:
-			var wheel := _add_wheel_at(Vector3(side * 0.769, -0.18, axle), tire, satin, axle < 0.0, wheel_radius, WHEEL_WIDTH)
-			BodyMesh.dress_wheel(wheel, wheel_radius, WHEEL_WIDTH, tire, satin, black, 6)
+			var front := axle < 0.0
+			if _has_taxi_body:
+				var track := TaxiDetail.FRONT_TRACK if front else TaxiDetail.REAR_TRACK
+				var wheel := _add_wheel_at(Vector3(side * track, TaxiDetail.TYRE_CENTRE_HEIGHT, axle),
+					tire, satin, front, wheel_radius, TaxiDetail.TYRE_WIDTH)
+				taxi.build_wheelhouse(side, axle)
+				taxi.dress_wheel(wheel, side, front, tire)
+			else:
+				var wheel := _add_wheel_at(Vector3(side * 0.769, -0.18, axle), tire, satin, front, wheel_radius, WHEEL_WIDTH)
+				BodyMesh.dress_wheel(wheel, wheel_radius, WHEEL_WIDTH, tire, satin, black, 6)
 	var scrape_material := _material(Color("9da7ad"))
 	scrape_material.metallic = 0.30
 	scrape_material.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -460,7 +499,7 @@ func _rebuild_damaged_panels() -> void:
 			for vertex in ring.size():
 				middle.append(ring[vertex].lerp(next[vertex], float(step) / intervals))
 			shaped_rings.append(_crumple_polygon(middle))
-	_shell.mesh = BodyMesh.loft_mesh(shaped_rings)
+	_shell.mesh = TaxiDetail.shell_mesh(shaped_rings) if _has_taxi_body else BodyMesh.loft_mesh(shaped_rings)
 	for panel: MeshInstance3D in _face_panels:
 		var shaped_faces: Array[PackedVector3Array] = []
 		var faces: Array = _face_panels[panel]

@@ -10,6 +10,7 @@ const HANDOFF_VOICE := "ranwar-parcel-handoff"
 const BOARD := Vector3(-9.0, 0.0, 5.0)
 const ON_FOOT_RANGE := 1.8
 const CONTACT_OFFSET := 0.90
+const V1_WARODA_CONTACT_OFFSET := 0.65
 const MARKER_COLOR := Color("f4a261")
 const SAVE_ERROR := "Job progress could not be saved. Try again."
 const INCOMPATIBLE_SAVE := "Job save belongs to another version or profile."
@@ -19,6 +20,7 @@ var _progress: Progress
 var _save_incompatible := false
 var _pickup := Vector3.ZERO
 var _dropoff := Vector3.ZERO
+var _board_position := BOARD
 var _marker: MeshInstance3D
 var _ravi: Pedestrian
 var _kavita: Pedestrian
@@ -28,14 +30,17 @@ var _kavita_parcel: BoneAttachment3D
 var _received_in_session := false
 
 
-func setup(progress: Progress, footway: PackedVector3Array, carrier: Skeleton3D) -> void:
+func setup(progress: Progress, footway: PackedVector3Array, carrier: Skeleton3D,
+		use_v1_lane: bool = false, board_position: Vector3 = BOARD) -> void:
 	_progress = progress
+	_board_position = board_position
 	_pickup = footway[-1].move_toward(footway[-2], 13.0)
 	_dropoff = footway[0].move_toward(footway[1], 10.0)
 	var hill_inward := (footway[-2] - footway[-1]).normalized()
 	var waroda_inward := (footway[1] - footway[0]).normalized()
 	_ravi = _add_contact("Ravi", _pickup, Vector3.UP.cross(hill_inward), Color("786859"), false)
-	_kavita = _add_contact("Kavita", _dropoff, Vector3.UP.cross(-waroda_inward), Color("567c75"), true)
+	var waroda_offset := V1_WARODA_CONTACT_OFFSET if use_v1_lane else CONTACT_OFFSET
+	_kavita = _add_contact("Kavita", _dropoff, Vector3.UP.cross(-waroda_inward), Color("567c75"), true, waroda_offset)
 	_ravi_parcel = _attach_parcel(_ravi.visual.skeleton)
 	_carried_parcel = _attach_parcel(carrier)
 	_kavita_parcel = _attach_parcel(_kavita.visual.skeleton)
@@ -55,7 +60,7 @@ func target() -> Vector3:
 		Delivery.PICKUP: return _pickup
 		Delivery.DROPOFF: return _dropoff
 		Delivery.COMPLETED: return Vector3.INF
-		_: return BOARD
+		_: return _board_position
 
 
 func can_abandon() -> bool:
@@ -103,7 +108,7 @@ func objective(position: Vector3) -> String:
 		_:
 			if distance > 22.0:
 				return ""
-			instruction = "Job board by the vehicle bays"
+			instruction = "Hill Road job board"
 	return "%s  ·  %d m" % [instruction, roundi(distance)]
 
 
@@ -206,7 +211,8 @@ func _refresh_marker() -> void:
 		_marker.position = destination + Vector3.UP * height
 
 
-func _add_contact(display_name: String, anchor: Vector3, sidewalk_side: Vector3, shirt: Color, wears_kurta: bool) -> Pedestrian:
+func _add_contact(display_name: String, anchor: Vector3, sidewalk_side: Vector3, shirt: Color, wears_kurta: bool,
+		standing_offset: float = CONTACT_OFFSET) -> Pedestrian:
 	var contact := Pedestrian.new()
 	contact.name = display_name
 	contact.display_name = display_name
@@ -215,7 +221,7 @@ func _add_contact(display_name: String, anchor: Vector3, sidewalk_side: Vector3,
 	contact.visual.wears_kurta_with_dupatta = wears_kurta
 	contact.visual.kurta_hair_style = 1
 	contact.visual.face_variant = display_name
-	contact.path_start = anchor + sidewalk_side * CONTACT_OFFSET + Vector3.UP * 0.06
+	contact.path_start = anchor + sidewalk_side * standing_offset + Vector3.UP * 0.06
 	contact.path_end = contact.path_start
 	add_child(contact)
 	var toward_lane := anchor - contact.position
@@ -242,7 +248,9 @@ func _refresh_parcels() -> void:
 func _add_job_board() -> void:
 	var board := Node3D.new()
 	board.name = "DeliveryNoticeBoard"
-	board.position = BOARD + Vector3(-0.95, 0, 0)
+	board.position = _board_position
+	if _board_position == BOARD:
+		board.position.x -= 0.95
 	board.rotation.y = PI * 0.5
 	add_child(board)
 	var frame := Color("3e544d")

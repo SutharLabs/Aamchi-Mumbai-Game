@@ -354,3 +354,4 @@ func _box_style(fill: Color, outline: Color, padding: int, width := 1) -> StyleB
 	for edge: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 		box.set_content_margin(edge, padding)
 	return box
+

@@ -199,7 +199,7 @@ func _run() -> void:
 	await _settle()
 	var map_view := app.menu.find_child("RanwarMap", true, false) as RanwarMap
 	var world: Node3D = app.gameplay.world
-	_expect(map_view != null and paused and map_view._roads.size() == world._roads.size()
+	_expect(map_view != null and paused and map_view._roads.size() == world.map_road_geometry().size()
 		and map_view._footway.size() == world._gully.size(), "pause map shows the projected road and footway")
 	_expect(map_view != null and map_view._position.is_equal_approx(map_view._north_up(app.gameplay.player.global_position)),
 		"map shows the walking actor's paused position")
@@ -381,7 +381,7 @@ func _check_gamepad_gameplay() -> void:
 	await _joy_game(JOY_BUTTON_A)
 	_expect(not game.driving, "gamepad Interact exits after stopping")
 	await _joy_game(JOY_BUTTON_Y)
-	_expect(game.player.position.distance_to(World.PLAYER_START) < 0.2, "gamepad reset returns Omkar to the practice yard")
+	_expect(game.player.position.distance_to(game.world.recovery_position()) < 0.2, "gamepad reset returns Omkar to the recovery point")
 	_joy_menu(JOY_BUTTON_START)
 	await _settle()
 	_expect(paused and app.menu.visible, "gamepad Start opens Pause")

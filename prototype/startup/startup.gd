@@ -150,7 +150,7 @@ func _pause_game() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Input.emulate_mouse_from_touch = true
 	var landmarks := {"places": gameplay.world.landmark_markers(), "sea_link": gameplay.world.sea_link_route()}
-	menu.show_pause(gameplay.player.display_name, gameplay.world._roads, gameplay.world._gully,
+	menu.show_pause(gameplay.player.display_name, gameplay.world.map_road_geometry(), gameplay.world._gully,
 		gameplay._actor_position(), gameplay.story_target(), gameplay.can_abandon_delivery(), gameplay.session_status(),
 		gameplay.world.facility_markers(), landmarks)
 

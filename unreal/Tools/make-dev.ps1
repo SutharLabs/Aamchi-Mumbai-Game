@@ -196,7 +196,7 @@ function Invoke-StagedSmokeTest {
     $info.WorkingDirectory = $UserDir
     $info.UseShellExecute = $false
     $info.CreateNoWindow = $true
-    $info.Arguments = '-unattended -NullRHI -nosound -NoSplash -RanwarLedgerSmoke -UserDir="' + $UserDir + '" -abslog="' + $Log + '" ' +
+    $info.Arguments = '-unattended -NullRHI -nosound -NoSplash -RanwarV1Smoke -RanwarLedgerSmoke -UserDir="' + $UserDir + '" -abslog="' + $Log + '" ' +
         '-ExecCmds="Automation RunTests AamchiMumbai.Ranwar.Playable" -TestExit="Automation Test Queue Empty"'
     $process = [Diagnostics.Process]::Start($info)
     try {
@@ -267,6 +267,8 @@ $unrealProject = Join-Path $root 'unreal'
 $content = Join-Path $unrealProject 'Content'
 $ranwar = Join-Path $content 'Ranwar'
 $exchange = Join-Path $local 'unreal-ranwar'
+$v1Exchange = Join-Path $local 'unreal-ranwar-v1'
+$v1Tiles = Join-Path $root 'prototype\world\areas\ranwar_v1\ranwar-v1.glb'
 $launchExe = 'AamchiMumbaiUnreal.exe'
 $vehicleNames = @('Hatchback', 'Rickshaw', 'Motorcycle', 'Scooter')
 $arrivalNames = @('BestBus', 'AnjaliKurta', 'Pedestrian', 'Farah', 'Nitin', 'Leena', 'Iqbal', 'Ravi', 'Kavita')
@@ -305,10 +307,20 @@ if ($ReleaseVersion -and $null -ne $changes) {
 $assetRoot = if ([IO.Directory]::Exists($ranwarBackup)) { $ranwarBackup } else { $ranwar }
 $missingAssets = @($generatedAssets | Where-Object { -not (Test-NonemptyFile (Join-Path $assetRoot $_)) })
 $needsImport = $RefreshMap -or $missingAssets.Count -gt 0
+$needsV1Import = $needsImport -or -not (Test-NonemptyFile (Join-Path $assetRoot 'RanwarV1.umap'))
 if ($needsImport) {
     foreach ($exchangeFile in $exchangeFiles) {
         if (-not (Test-NonemptyFile (Join-Path $exchange $exchangeFile))) {
             throw "Missing $exchangeFile in $exchange. Build or collect the Ranwar exchange documented in unreal/ContentSource/RANWAR_STREET.md."
+        }
+    }
+}
+if ($needsV1Import) {
+    $v1Manifest = Join-Path $v1Exchange 'ranwar-level.json'
+    foreach ($inputFile in @($v1Manifest, $v1Tiles)) {
+        Assert-PlainPath $inputFile
+        if (-not (Test-NonemptyFile $inputFile)) {
+            throw "Missing Ranwar v1 input $inputFile. See unreal/ContentSource/RANWAR_STREET.md."
         }
     }
 }
@@ -354,11 +366,12 @@ foreach ($family in $vehicleNames) {
         if (-not (Test-NonemptyFile $sample)) { throw "Missing recorded vehicle audio at $sample" }
     }
 }
-$incremental = -not ($ReleaseVersion -or $FullCook -or $needsImport)
+$incremental = -not ($ReleaseVersion -or $FullCook -or $needsV1Import)
 if ($Plan) {
     Write-Host "Configuration: $configuration"
     Write-Host "Source revision: $commit"
     Write-Host "Regenerate Ranwar: $needsImport"
+    Write-Host "Regenerate Ranwar v1: $needsV1Import"
     Write-Host "Incremental cook: $incremental"
     Write-Host "Packaged gameplay test: $($SmokeTest.IsPresent)"
     Write-Host "Launch path: $(Join-Path $output "Windows\$launchExe")"
@@ -393,6 +406,7 @@ try {
             Write-Host "Restored the previous development build to $developmentOutput"
         }
     }
+
     $developmentWindows = Join-Path $developmentOutput 'Windows'
     Assert-PlainPath $developmentWindows
     if ([IO.Directory]::Exists($previous) -and -not [IO.Directory]::Exists($developmentWindows)) {
@@ -445,10 +459,30 @@ try {
         }
     }
 
+    if ($needsV1Import) {
+        if (-not $needsImport) {
+            $editorLog = Join-Path $logs 'editor-build.log'
+            Invoke-UnrealTool $builder @('AamchiMumbaiUnrealEditor', 'Win64', 'Development', "-Project=$project",
+                '-WaitMutex', "-Log=$editorLog")
+        }
+        $v1Importer = Join-Path $PSScriptRoot 'create_ranwar_v1_level.py'
+        $v1ImportLog = Join-Path $logs 'ranwar-v1-import.log'
+        Invoke-UnrealTool $editor @($project, '-run=pythonscript', "-script=$v1Importer",
+            '-unattended', '-nosound', '-NoP4', '-NullRHI', '-stdout', '-FullStdOutLogOutput',
+            '-NoAssetRegistryCacheRead', "-abslog=$v1ImportLog")
+        if (-not (Test-NonemptyFile $v1ImportLog) -or
+            -not (Select-String -LiteralPath $v1ImportLog -Pattern 'Saved /Game/Ranwar/RanwarV1 with' -SimpleMatch -Quiet)) {
+            throw "The v1 importer did not finish saving the playable map. See $v1ImportLog"
+        }
+    }
+
     foreach ($relativeAsset in $generatedAssets) {
         if (-not (Test-NonemptyFile (Join-Path $ranwar $relativeAsset))) {
             throw "Ranwar is missing $relativeAsset. Run again with -RefreshMap after generating the latest exchange."
         }
+    }
+    if (-not (Test-NonemptyFile (Join-Path $ranwar 'RanwarV1.umap'))) {
+        throw 'RanwarV1.umap is missing from the verified map set.'
     }
 
     [IO.Directory]::CreateDirectory($incoming) | Out-Null
@@ -467,12 +501,14 @@ try {
     }
     Write-Host "Building, cooking, and staging a Win64 $configuration package. Incremental cook: $incremental"
     $uatArguments = @('BuildCookRun', "-project=$project", '-platform=Win64',
-        "-clientconfig=$configuration", '-build', '-cook', '-map=/Game/Ranwar/RanwarStreet',
+        "-clientconfig=$configuration", '-build', '-cook', '-map=/Game/Ranwar/RanwarV1+/Game/Ranwar/RanwarStreet',
         '-stage', '-pak', '-package', '-prereqs', '-nodebuginfo', "-stagingdirectory=$incoming",
         '-unattended', '-nop4', '-utf8output')
+    # Versioned packages let the legacy iterative cooker handle C++ serialization changes safely.
+    if (-not $ReleaseVersion) { $uatArguments += '-VersionCookedContent' }
     if ($incremental) { $uatArguments += '-iterativecooking' }
-    if ($needsImport) {
-        # The refresh replaces the same directory; discover the new asset names from disk.
+    if ($needsV1Import -or $FullCook) {
+        # A regenerated map can reuse this asset directory under a fresh full cook.
         $uatArguments += '-AdditionalCookerOptions=-NoAssetRegistryCacheRead'
     }
     Invoke-UnrealTool $runUat $uatArguments
@@ -504,6 +540,8 @@ try {
     $mapNotices = Join-Path $root 'assets\maps\reference\bandra-ranwar-modern-osm-2026-11-20'
     Copy-Item -LiteralPath (Join-Path $mapNotices 'ATTRIBUTION.md') -Destination (Join-Path $notices 'OpenStreetMap.md')
     Copy-Item -LiteralPath (Join-Path $mapNotices 'ODbL-1.0.txt') -Destination $notices
+    $v1MapNotices = Join-Path $root 'assets\maps\reference\bandra-ranwar-wide-osm-2026-07-15'
+    Copy-Item -LiteralPath (Join-Path $v1MapNotices 'ATTRIBUTION.md') -Destination (Join-Path $notices 'OpenStreetMap-RanwarV1.md')
 
     [ordered]@{
         build = $configuration
@@ -513,6 +551,9 @@ try {
         unreal_engine = $versionText
         incremental_cook = $incremental
         generated_map_refreshed = $needsImport
+        generated_v1_map_refreshed = $needsV1Import
+        default_map = '/Game/Ranwar/RanwarV1'
+        ranwar_v1_map_sha256 = Get-Sha256FileDigest (Join-Path $ranwar 'RanwarV1.umap')
         gameplay_smoke = if ($SmokeTest) { 'passed' } else { 'not run' }
         created_utc = [DateTimeOffset]::UtcNow.ToString('o')
         launcher_sha256 = Get-Sha256FileDigest $stagedLauncher

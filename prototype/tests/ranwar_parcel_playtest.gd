@@ -7,6 +7,7 @@ const Progress := preload("res://mission/mission_progress.gd")
 const Career := preload("res://mission/ranwar_career.gd")
 const Game := preload("res://phase1.gd")
 const RanwarMap := preload("res://startup/ranwar_map.gd")
+const IMPACT_TEST_ORIGIN := Vector3(-42.0, 30.0, -18.0)
 
 var _app: Node
 var _game: Node3D
@@ -149,7 +150,7 @@ func _run() -> void:
 		fixture.store_string(newer_save)
 		fixture.close()
 	await _play()
-	await _place_player(Route.BOARD)
+	await _place_player(_game.delivery._board_position)
 	var objective := _game.hud.find_child("JobObjective", true, false) as Label
 	_expect(objective != null and objective.text == Route.INCOMPATIBLE_SAVE and not _game.delivery.target().is_finite(),
 		"unsupported save shows specific help and hides the job marker")
@@ -175,8 +176,9 @@ func _check_career() -> void:
 	_expect(_game.career.lead_seen and _game.story_target().is_equal_approx(_game.ledger.target())
 		and _game.story_target().is_finite(), "talking to Mira logs the lead and points to Asha")
 
-	var wall := _game.world.get_node("ImpactWall") as Node3D
-	await _place_player(_game.car.global_position + Vector3.BACK * 2.45)
+	var wall := _impact_test_box(IMPACT_TEST_ORIGIN + Vector3(0, 0.7, -11), Vector3(7, 1.4, 0.8))
+	_impact_test_box(IMPACT_TEST_ORIGIN + Vector3(0, -0.5, -11), Vector3(11, 1, 32))
+	await _place_player(_game.car.global_position + _game.car.global_basis.z * 2.45)
 	await _interact()
 	var damage_before: float = _game.career.health
 	_game.car.reset_to(Transform3D(Basis.IDENTITY, wall.position + Vector3(0.0, -0.15, 11.0)))
@@ -197,12 +199,13 @@ func _check_career() -> void:
 		"incapacitation respawns on foot and debits the clinic fee")
 
 	await _frames(96)
-	await _place_player(_game.car.global_position + Vector3.BACK * 2.45)
+	await _place_player(_game.car.global_position + _game.car.global_basis.z * 2.45)
 	await _interact()
-	_game.car.reset_to(Transform3D(Basis.IDENTITY, Vector3(-42.0, 0.55, -18.0)))
+	_impact_test_box(IMPACT_TEST_ORIGIN + Vector3(0, -0.5, -11), Vector3(11, 1, 32))
+	_game.car.reset_to(Transform3D(Basis.IDENTITY, IMPACT_TEST_ORIGIN + Vector3.UP * 0.55))
 	var pedestrian: Node3D = _game._mira
 	pedestrian.set_physics_process(false)
-	pedestrian.global_position = Vector3(-42.0, 0.07, -31.0)
+	pedestrian.global_position = IMPACT_TEST_ORIGIN + Vector3(0, 0.07, -13)
 	await _frames(3)
 	await _accelerate(110)
 	pedestrian.set_physics_process(true)
@@ -238,6 +241,18 @@ func _check_career() -> void:
 		await _frames(160)
 		_expect(_game.career.wanted == 0 and _game.career.cash == 40 and _game.traffic.police_vehicle() == null,
 			"remaining stopped beside the real patrol triggers detention, debits the fine and clears the car")
+
+
+func _impact_test_box(center: Vector3, size: Vector3) -> StaticBody3D:
+	var body := StaticBody3D.new()
+	var collider := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = size
+	collider.shape = box
+	body.add_child(collider)
+	_game.add_child(body)
+	body.global_position = center
+	return body
 
 
 func _accelerate(frames: int) -> void:

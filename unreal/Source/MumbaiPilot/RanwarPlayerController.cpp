@@ -6,9 +6,12 @@
 #include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/Texture2D.h"
+#include "Engine/UserInterfaceSettings.h"
 #include "Engine/World.h"
 #include "Framework/Application/SlateApplication.h"
 #include "GameFramework/GameUserSettings.h"
+#include "GameFramework/InputSettings.h"
+#include "GameFramework/PlayerInput.h"
 #include "Input/Events.h"
 #include "Input/Reply.h"
 #include "InputCoreTypes.h"
@@ -24,6 +27,7 @@
 #include "RanwarProfiles.h"
 #include "RanwarRoute.h"
 #include "RanwarTraffic.h"
+#include "RanwarVehicle.h"
 #include "Styling/CoreStyle.h"
 #include "Styling/SlateTypes.h"
 #include "TimerManager.h"
@@ -33,13 +37,17 @@
 #include "Widgets/Input/SSlider.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SDPIScaler.h"
 #include "Widgets/Layout/SScaleBox.h"
 #include "Widgets/Layout/SScrollBox.h"
+#include "Widgets/Layout/SWidgetSwitcher.h"
 #include "Widgets/Layout/SWrapBox.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SCompoundWidget.h"
 #include "Widgets/SOverlay.h"
 #include "Widgets/Text/STextBlock.h"
+
+#include <initializer_list>
 
 #define LOCTEXT_NAMESPACE "RanwarMenu"
 
@@ -52,6 +60,9 @@ namespace
     const FLinearColor Gold = FLinearColor::FromSRGBColor(FColor::FromHex(TEXT("F3C684")));
     const FLinearColor ButtonInk = FLinearColor::FromSRGBColor(FColor::FromHex(TEXT("27190D")));
     const FSlateColorBrush MapBackground(FLinearColor(0.009f, 0.021f, 0.034f));
+    const FSlateColorBrush GuideRowBackground(FLinearColor(0.025f, 0.047f, 0.079f, 0.92f));
+    const FSlateColorBrush GuideKeyBackground(FLinearColor(0.086f, 0.146f, 0.212f));
+    const FLinearColor GuideKeyText = FLinearColor::FromSRGBColor(FColor::FromHex(TEXT("B9F0E9")));
 
     FSlateColorBrush ColorBrush(const TCHAR* Hex)
     {
@@ -77,17 +88,27 @@ namespace
         SLATE_BEGIN_ARGS(SRanwarMenuRoot) {}
             SLATE_DEFAULT_SLOT(FArguments, Content)
             SLATE_EVENT(FSimpleDelegate, OnBack)
+            SLATE_EVENT(FSimpleDelegate, OnMap)
         SLATE_END_ARGS()
 
         void Construct(const FArguments& Args)
         {
             OnBack = Args._OnBack;
+            OnMap = Args._OnMap;
             ChildSlot[Args._Content.Widget];
         }
 
         FReply OnPreviewKeyDown(const FGeometry& Geometry, const FKeyEvent& Event) override
         {
             const FKey Key = Event.GetKey();
+            if ((Key == EKeys::M || Key == EKeys::Gamepad_Special_Left) && OnMap.IsBound())
+            {
+                if (!Event.IsRepeat())
+                {
+                    OnMap.Execute();
+                }
+                return FReply::Handled();
+            }
             if (Key != EKeys::Escape && Key != EKeys::Gamepad_Special_Right && Key != EKeys::Gamepad_FaceButton_Right)
             {
                 return FReply::Unhandled();
@@ -101,6 +122,7 @@ namespace
 
     private:
         FSimpleDelegate OnBack;
+        FSimpleDelegate OnMap;
     };
 
     TSharedRef<STextBlock> MenuText(TAttribute<FText> Text, int32 Size, const FLinearColor& Color, bool bWrap = true)
@@ -111,6 +133,369 @@ namespace
             .ColorAndOpacity(FSlateColor(Color))
             .AutoWrapText(bWrap);
     }
+
+    enum class EControlGuidePage : uint8 { OnFoot, Driving, Menus };
+
+    struct FControlGuideRow
+    {
+        FText Action;
+        TArray<FText> Inputs;
+        FText Usage;
+    };
+
+    FText ControlKeyName(const FKey& Key, bool bShowStickAxis = false)
+    {
+        if (Key == EKeys::Gamepad_LeftX || Key == EKeys::Gamepad_LeftY)
+        {
+            if (bShowStickAxis)
+            {
+                return Key == EKeys::Gamepad_LeftX ? LOCTEXT("LeftStickHorizontal", "Left stick ← / →")
+                    : LOCTEXT("LeftStickVertical", "Left stick ↑ / ↓");
+            }
+            return LOCTEXT("LeftStick", "Left stick");
+        }
+        if (Key == EKeys::Gamepad_RightX || Key == EKeys::Gamepad_RightY) { return LOCTEXT("RightStick", "Right stick"); }
+        if (Key == EKeys::MouseX || Key == EKeys::MouseY) { return LOCTEXT("Mouse", "Mouse"); }
+        if (Key == EKeys::Gamepad_FaceButton_Bottom) { return LOCTEXT("PadA", "A"); }
+        if (Key == EKeys::Gamepad_FaceButton_Right) { return LOCTEXT("PadB", "B"); }
+        if (Key == EKeys::Gamepad_FaceButton_Left) { return LOCTEXT("PadX", "X"); }
+        if (Key == EKeys::Gamepad_FaceButton_Top) { return LOCTEXT("PadY", "Y"); }
+        if (Key == EKeys::Gamepad_LeftThumbstick) { return LOCTEXT("PadLeftStickClick", "Left stick click"); }
+        if (Key == EKeys::Gamepad_DPad_Down) { return LOCTEXT("PadDown", "D-pad Down"); }
+        if (Key == EKeys::Gamepad_DPad_Up) { return LOCTEXT("PadUp", "D-pad Up"); }
+        if (Key == EKeys::Gamepad_Special_Left) { return LOCTEXT("PadView", "View"); }
+        if (Key == EKeys::Gamepad_Special_Right) { return LOCTEXT("PadMenu", "Menu"); }
+        if (Key == EKeys::Escape) { return LOCTEXT("Esc", "Esc"); }
+        if (Key == EKeys::SpaceBar) { return LOCTEXT("Space", "Space"); }
+        return Key.GetDisplayName(false);
+    }
+
+    void AddControlKey(TArray<FText>& Keys, const FText& Text)
+    {
+        if (!Keys.ContainsByPredicate([&Text](const FText& Key) { return Key.EqualTo(Text); }))
+        {
+            Keys.Add(Text);
+        }
+    }
+
+    TArray<FControlGuideRow> GetControlGuide(const UPlayerInput* Input, EControlGuidePage Page, bool bGamepad)
+    {
+        const auto Action = [Input, bGamepad](const FName Name)
+        {
+            TArray<FInputActionKeyMapping> Mappings;
+            if (Input)
+            {
+                Mappings = Input->GetKeysForAction(Name);
+            }
+            else
+            {
+                GetDefault<UInputSettings>()->GetActionMappingByName(Name, Mappings);
+            }
+            TArray<FText> Keys;
+            for (const FInputActionKeyMapping& Mapping : Mappings)
+            {
+                if (!Mapping.Key.IsValid() || Mapping.Key.IsGamepadKey() != bGamepad)
+                {
+                    continue;
+                }
+                FText NameText = ControlKeyName(Mapping.Key);
+                const auto AddModifier = [&NameText](bool bHeld, const FText& Modifier)
+                {
+                    if (bHeld)
+                    {
+                        NameText = FText::Format(LOCTEXT("ControlChord", "{0} + {1}"), Modifier, NameText);
+                    }
+                };
+                AddModifier(Mapping.bShift, LOCTEXT("ShiftModifier", "Shift"));
+                AddModifier(Mapping.bAlt, LOCTEXT("AltModifier", "Alt"));
+                AddModifier(Mapping.bCtrl, LOCTEXT("CtrlModifier", "Ctrl"));
+                AddModifier(Mapping.bCmd, LOCTEXT("CmdModifier", "Cmd"));
+                AddControlKey(Keys, NameText);
+            }
+            return Keys;
+        };
+        const auto Axes = [Input, bGamepad](std::initializer_list<FName> Names, bool bShowStickAxis = false)
+        {
+            TArray<FText> Keys;
+            for (const FName Name : Names)
+            {
+                TArray<FInputAxisKeyMapping> Mappings;
+                if (Input)
+                {
+                    Mappings = Input->GetKeysForAxis(Name);
+                }
+                else
+                {
+                    GetDefault<UInputSettings>()->GetAxisMappingByName(Name, Mappings);
+                }
+                for (const FInputAxisKeyMapping& Mapping : Mappings)
+                {
+                    if (Mapping.Key.IsValid() && Mapping.Key.IsGamepadKey() == bGamepad && !FMath::IsNearlyZero(Mapping.Scale))
+                    {
+                        AddControlKey(Keys, ControlKeyName(Mapping.Key, bShowStickAxis));
+                    }
+                }
+            }
+            return Keys;
+        };
+        const TArray<FText> Look = Axes({TEXT("Turn"), TEXT("LookUp"), TEXT("TurnWithStick"), TEXT("LookUpWithStick")});
+        if (Page == EControlGuidePage::OnFoot)
+        {
+            return {
+                {LOCTEXT("WalkAction", "Move"), Axes({TEXT("MoveForward"), TEXT("MoveRight")}),
+                    LOCTEXT("WalkUsage", "Move relative to the direction the camera faces.")},
+                {LOCTEXT("LookAction", "Look around"), Look, LOCTEXT("LookFootUsage", "Turn the camera to see around Omkar.")},
+                {LOCTEXT("RunAction", "Run"), Action(TEXT("Run")), LOCTEXT("RunUsage", "Hold while moving. Release to walk.")},
+                {LOCTEXT("JumpAction", "Jump"), Action(TEXT("Jump")), LOCTEXT("JumpUsage", "Press to clear a low obstacle.")},
+                {LOCTEXT("InteractAction", "Interact"), Action(TEXT("Interact")),
+                    LOCTEXT("InteractUsage", "Follow the prompt to talk, collect a parcel, or board a vehicle.")},
+                {LOCTEXT("CargoTransferAction", "Load / unload cargo"), Action(TEXT("CargoTransfer")),
+                    LOCTEXT("CargoTransferUsage", "Stand behind the parked cargo rickshaw and open its tailgate first.")},
+            };
+        }
+        if (Page == EControlGuidePage::Driving)
+        {
+            return {
+                {LOCTEXT("ThrottleAction", "Accelerate / reverse"), Axes({TEXT("MoveForward")}, true),
+                    LOCTEXT("ThrottleUsage", "Accelerate forward. Use reverse to slow down and back up.")},
+                {LOCTEXT("SteerAction", "Steer"), Axes({TEXT("MoveRight")}, true),
+                    LOCTEXT("SteerUsage", "Turn the vehicle left or right.")},
+                {LOCTEXT("LookAction", "Look around"), Look, LOCTEXT("LookDriveUsage", "Look around the vehicle while driving.")},
+                {LOCTEXT("BrakeAction", "Brake"), Action(TEXT("Jump")), LOCTEXT("BrakeUsage", "Hold to slow down and stop.")},
+                {LOCTEXT("HornAction", "Horn"), Action(TEXT("Horn")), LOCTEXT("HornUsage", "Press to sound the horn.")},
+                {LOCTEXT("WiperAction", "Wipers"), Action(TEXT("WindshieldWipers")),
+                    LOCTEXT("WiperUsage", "Toggle the wipers in an equipped vehicle.")},
+                {LOCTEXT("MeterAction", "Fare meter"), Action(TEXT("FareMeter")),
+                    LOCTEXT("MeterUsage", "Start, stop, then reset the taxi or rickshaw meter.")},
+                {LOCTEXT("ExitAction", "Leave the vehicle"), Action(TEXT("Interact")),
+                    LOCTEXT("ExitUsage", "Stop where there is room to step out, then press to exit.")},
+            };
+        }
+        return {
+            {LOCTEXT("PauseAction", "Pause / resume"), {ControlKeyName(bGamepad ? EKeys::Gamepad_Special_Right : EKeys::Escape)},
+                LOCTEXT("PauseUsage", "Open Pause during play. Press again at the Pause screen to resume.")},
+            {LOCTEXT("MapAction", "Open / close the map"), {ControlKeyName(bGamepad ? EKeys::Gamepad_Special_Left : EKeys::M)},
+                LOCTEXT("MapUsage", "Open the full map during play. Select Focus Ranwar to zoom into the playable area.")},
+            {LOCTEXT("NavigateAction", "Move selection"),
+                bGamepad ? TArray<FText>{LOCTEXT("PadDpad", "D-pad"), LOCTEXT("LeftStick", "Left stick")}
+                    : TArray<FText>{LOCTEXT("ArrowKeys", "Arrow keys"), LOCTEXT("TabKey", "Tab")},
+                LOCTEXT("NavigateUsage", "Move focus between menu items.")},
+            {LOCTEXT("SelectAction", "Select"),
+                bGamepad ? TArray<FText>{ControlKeyName(EKeys::Virtual_Gamepad_Accept.GetVirtualKey())}
+                    : TArray<FText>{ControlKeyName(EKeys::Enter), ControlKeyName(EKeys::SpaceBar), LOCTEXT("LeftClick", "Left click")},
+                LOCTEXT("SelectUsage", "Confirm the focused or clicked item.")},
+            {LOCTEXT("MenuBackAction", "Back"),
+                bGamepad ? TArray<FText>{ControlKeyName(EKeys::Gamepad_FaceButton_Right)} : TArray<FText>{ControlKeyName(EKeys::Escape)},
+                LOCTEXT("MenuBackUsage", "Go to the previous menu.")},
+        };
+    }
+
+    class SRanwarControlGuide final : public SCompoundWidget
+    {
+    public:
+        SLATE_BEGIN_ARGS(SRanwarControlGuide) {}
+            SLATE_ARGUMENT(const UPlayerInput*, PlayerInput)
+            SLATE_ARGUMENT(bool, Gamepad)
+            SLATE_ARGUMENT(EControlGuidePage, InitialPage)
+            SLATE_EVENT(FOnClicked, OnBack)
+        SLATE_END_ARGS()
+
+        void Construct(const FArguments& Args)
+        {
+            Device = Args._Gamepad ? 1 : 0;
+            Page = static_cast<int32>(Args._InitialPage);
+            TSharedRef<SHorizontalBox> DeviceRow = SNew(SHorizontalBox);
+            AddChoice(*DeviceRow, DeviceButtons, LOCTEXT("KeyboardMouse", "Keyboard & mouse"), true);
+            AddChoice(*DeviceRow, DeviceButtons, LOCTEXT("Gamepad", "Gamepad"), true);
+
+            TSharedRef<SHorizontalBox> PageRow = SNew(SHorizontalBox);
+            AddChoice(*PageRow, PageButtons, LOCTEXT("FootGuideTab", "On foot"), false);
+            AddChoice(*PageRow, PageButtons, LOCTEXT("DriveGuideTab", "Driving"), false);
+            AddChoice(*PageRow, PageButtons, LOCTEXT("MenusGuideTab", "Menus & map"), false);
+
+            Switcher = SNew(SWidgetSwitcher);
+            for (const bool bGamepad : {false, true})
+            {
+                for (const EControlGuidePage Category : {EControlGuidePage::OnFoot, EControlGuidePage::Driving, EControlGuidePage::Menus})
+                {
+                    Switcher->AddSlot()[BuildPage(Args._PlayerInput, Category, bGamepad)];
+                }
+            }
+            Refresh();
+
+            ChildSlot
+            [
+                SNew(SVerticalBox)
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 13)
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().FillWidth(1.0f).VAlign(VAlign_Center)
+                        [MenuText(LOCTEXT("ControlsTitle", "Controls"), 40, Ivory, false)]
+                    + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+                        [DeviceRow]
+                ]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 0, 0, 10)[PageRow]
+                + SVerticalBox::Slot().FillHeight(1.0f)[Switcher.ToSharedRef()]
+                + SVerticalBox::Slot().AutoHeight().Padding(0, 12, 0, 0)
+                [
+                    SNew(SHorizontalBox)
+                    + SHorizontalBox::Slot().FillWidth(1.0f).VAlign(VAlign_Center)
+                    [
+                        SNew(STextBlock).Text(LOCTEXT("ScrollControls", "Scroll with the wheel, Page Up / Down, or right stick"))
+                        .Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), 15))
+                        .ColorAndOpacity(FSlateColor(Muted)).AutoWrapText(true)
+                        .Visibility(this, &SRanwarControlGuide::GetScrollPromptVisibility)
+                    ]
+                    + SHorizontalBox::Slot().AutoWidth().Padding(8, 0, 0, 0)
+                    [
+                        SNew(SButton).ButtonStyle(&MenuButtonStyle(false)).ContentPadding(FMargin(20, 8))
+                        .OnClicked(Args._OnBack)
+                        [MenuText(LOCTEXT("BackButton", "Back"), 17, Ivory, false)]
+                    ]
+                ]
+            ];
+        }
+
+        TSharedPtr<SWidget> GetInitialFocus() const
+        {
+            return PageButtons[Page];
+        }
+
+        FReply OnPreviewKeyDown(const FGeometry& Geometry, const FKeyEvent& Event) override
+        {
+            const FKey Key = Event.GetKey();
+            if (Key == EKeys::PageUp || Key == EKeys::PageDown)
+            {
+                SScrollBox& Scroll = ActiveScroll();
+                const float PageHeight = static_cast<float>(Scroll.GetCachedGeometry().GetLocalSize().Y) * 0.8f;
+                ScrollGuide(Key == EKeys::PageDown ? PageHeight : -PageHeight);
+                return FReply::Handled();
+            }
+            return SCompoundWidget::OnPreviewKeyDown(Geometry, Event);
+        }
+
+        FReply OnAnalogValueChanged(const FGeometry& Geometry, const FAnalogInputEvent& Event) override
+        {
+            if (Event.GetKey() == EKeys::Gamepad_RightY && FMath::Abs(Event.GetAnalogValue()) > 0.32f)
+            {
+                ScrollGuide(-Event.GetAnalogValue() * 500.0f * FSlateApplication::Get().GetDeltaTime());
+                return FReply::Handled();
+            }
+            return SCompoundWidget::OnAnalogValueChanged(Geometry, Event);
+        }
+
+    private:
+        void AddChoice(SHorizontalBox& Parent, TArray<TSharedPtr<SButton>>& Buttons, const FText& Label, bool bDevice)
+        {
+            const int32 Index = Buttons.Num();
+            const TSharedRef<SButton> Button = SNew(SButton)
+                .HAlign(HAlign_Center)
+                .ButtonStyle(&MenuButtonStyle(false))
+                .ContentPadding(FMargin(13, 7))
+                .OnClicked(this, &SRanwarControlGuide::SelectChoice, bDevice, Index)
+                [
+                    SNew(STextBlock).Text(Label).Font(FCoreStyle::GetDefaultFontStyle(TEXT("Regular"), 17))
+                    .ColorAndOpacity(this, &SRanwarControlGuide::GetChoiceColor, bDevice, Index)
+                ];
+            Buttons.Add(Button);
+            Parent.AddSlot().AutoWidth().Padding(0, 0, 6, 0)[Button];
+        }
+
+        FReply SelectChoice(bool bDevice, int32 Index)
+        {
+            (bDevice ? Device : Page) = Index;
+            Refresh();
+            return FReply::Handled();
+        }
+
+        FSlateColor GetChoiceColor(bool bDevice, int32 Index) const
+        {
+            return FSlateColor((bDevice ? Device : Page) == Index ? ButtonInk : Ivory);
+        }
+
+        int32 GetActiveIndex() const
+        {
+            return Device * PageButtons.Num() + Page;
+        }
+
+        SScrollBox& ActiveScroll() const
+        {
+            return *GuideScrolls[GetActiveIndex()];
+        }
+
+        EVisibility GetScrollPromptVisibility() const
+        {
+            return ActiveScroll().GetScrollOffsetOfEnd() > 0.5f ? EVisibility::Visible : EVisibility::Hidden;
+        }
+
+        void ScrollGuide(float Delta)
+        {
+            SScrollBox& Scroll = ActiveScroll();
+            Scroll.SetScrollOffset(FMath::Clamp(Scroll.GetScrollOffset() + Delta, 0.0f, Scroll.GetScrollOffsetOfEnd()));
+        }
+
+        void Refresh()
+        {
+            for (int32 Index = 0; Index < DeviceButtons.Num(); ++Index)
+            {
+                DeviceButtons[Index]->SetButtonStyle(&MenuButtonStyle(Index == Device));
+            }
+            for (int32 Index = 0; Index < PageButtons.Num(); ++Index)
+            {
+                PageButtons[Index]->SetButtonStyle(&MenuButtonStyle(Index == Page));
+            }
+            Switcher->SetActiveWidgetIndex(GetActiveIndex());
+        }
+
+        static TSharedRef<SWidget> ControlColumns(const TSharedRef<SWidget>& Action, const TSharedRef<SWidget>& Inputs,
+            const TSharedRef<SWidget>& Usage)
+        {
+            return SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(0.24f).VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Action]
+                + SHorizontalBox::Slot().FillWidth(0.30f).VAlign(VAlign_Center).Padding(0, 0, 12, 0)[Inputs]
+                + SHorizontalBox::Slot().FillWidth(0.46f).VAlign(VAlign_Center)[Usage];
+        }
+
+        TSharedRef<SWidget> BuildPage(const UPlayerInput* Input, EControlGuidePage Category, bool bGamepad)
+        {
+            const TSharedRef<SScrollBox> Rows = SNew(SScrollBox);
+            GuideScrolls.Add(Rows);
+            for (const FControlGuideRow& Row : GetControlGuide(Input, Category, bGamepad))
+            {
+                const TSharedRef<SWrapBox> Keys = SNew(SWrapBox).UseAllottedSize(true).InnerSlotPadding(FVector2D(5, 4));
+                for (const FText& Key : Row.Inputs)
+                {
+                    Keys->AddSlot()
+                    [
+                        SNew(SBorder).BorderImage(&GuideKeyBackground).Padding(FMargin(7, 4))
+                        [MenuText(Key, 16, GuideKeyText, false)]
+                    ];
+                }
+                const TSharedRef<SWidget> InputCells = Row.Inputs.IsEmpty()
+                    ? StaticCastSharedRef<SWidget>(MenuText(LOCTEXT("UnboundControl", "Unbound"), 16, Muted))
+                    : StaticCastSharedRef<SWidget>(Keys);
+                Rows->AddSlot().Padding(0, 0, 0, 4)
+                [
+                    SNew(SBorder).BorderImage(&GuideRowBackground).Padding(FMargin(10, 8))
+                    [ControlColumns(MenuText(Row.Action, 17, Ivory), InputCells, MenuText(Row.Usage, 16, Muted))]
+                ];
+            }
+            return SNew(SVerticalBox)
+                + SVerticalBox::Slot().AutoHeight().Padding(10, 0, 10, 7)
+                [
+                    ControlColumns(MenuText(LOCTEXT("ActionColumn", "Action"), 15, Gold),
+                        MenuText(LOCTEXT("InputColumn", "Input"), 15, Gold), MenuText(LOCTEXT("UsageColumn", "How to use it"), 15, Gold))
+                ]
+                + SVerticalBox::Slot().FillHeight(1.0f)[Rows];
+        }
+
+        TArray<TSharedPtr<SButton>> DeviceButtons;
+        TArray<TSharedPtr<SButton>> PageButtons;
+        TArray<TSharedRef<SScrollBox>> GuideScrolls;
+        TSharedPtr<SWidgetSwitcher> Switcher;
+        int32 Device = 0;
+        int32 Page = 0;
+    };
 
     constexpr int32 MaxGraphicsQuality = 3;
 
@@ -151,6 +536,10 @@ void ARanwarPlayerController::SetupInputComponent()
         InputComponent->BindKey(EKeys::Escape, IE_Pressed, this, &ARanwarPlayerController::HandleMenuBack)
             .bExecuteWhenPaused = true;
         InputComponent->BindKey(EKeys::Gamepad_Special_Right, IE_Pressed, this, &ARanwarPlayerController::HandleMenuBack)
+            .bExecuteWhenPaused = true;
+        InputComponent->BindKey(EKeys::M, IE_Pressed, this, &ARanwarPlayerController::HandleMapShortcut)
+            .bExecuteWhenPaused = true;
+        InputComponent->BindKey(EKeys::Gamepad_Special_Left, IE_Pressed, this, &ARanwarPlayerController::HandleMapShortcut)
             .bExecuteWhenPaused = true;
     }
 }
@@ -194,7 +583,8 @@ void ARanwarPlayerController::InitializeRanwarView()
         {
             InitialPage = EMenuPage::Settings;
         }
-        else if (FParse::Param(FCommandLine::Get(), TEXT("RanwarMapPreview")))
+        else if (FParse::Param(FCommandLine::Get(), TEXT("RanwarMapPreview"))
+            || FParse::Param(FCommandLine::Get(), TEXT("RanwarMapFocusPreview")))
         {
             bStartedPlaying = true;
             InitialPage = EMenuPage::Map;
@@ -207,8 +597,18 @@ void ARanwarPlayerController::InitializeRanwarView()
         {
             InitialPage = EMenuPage::Profiles;
         }
+        else if (FParse::Param(FCommandLine::Get(), TEXT("RanwarControlsPreview")))
+        {
+            InitialPage = EMenuPage::Help;
+        }
 #endif
         ShowMenu(InitialPage);
+#if WITH_DEV_AUTOMATION_TESTS
+        if (InitialPage == EMenuPage::Map && FParse::Param(FCommandLine::Get(), TEXT("RanwarMapFocusPreview")))
+        {
+            ToggleMapFocus();
+        }
+#endif
     }
 }
 
@@ -301,6 +701,10 @@ void ARanwarPlayerController::HandleMenuBack()
     {
         ShowMenu(EMenuPage::Main);
     }
+    else if (CurrentPage == EMenuPage::Map && bMapFromGameplay)
+    {
+        StartOrResume();
+    }
     else if (CurrentPage != EMenuPage::Main)
     {
         ShowMenu(EMenuPage::Main);
@@ -308,6 +712,22 @@ void ARanwarPlayerController::HandleMenuBack()
     else if (bStartedPlaying)
     {
         StartOrResume();
+    }
+}
+
+void ARanwarPlayerController::HandleMapShortcut()
+{
+    if (!bStartedPlaying)
+    {
+        return;
+    }
+    if (MenuWidget && CurrentPage == EMenuPage::Map)
+    {
+        HandleMenuBack();
+    }
+    else if (!MenuWidget || CurrentPage == EMenuPage::Main)
+    {
+        ShowMenu(EMenuPage::Map);
     }
 }
 
@@ -330,6 +750,11 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
         return FReply::Unhandled();
     }
 
+    if (Page == EMenuPage::Map && (!MenuWidget || CurrentPage != EMenuPage::Map))
+    {
+        bMapFromGameplay = !MenuWidget;
+        bFocusRanwar = false;
+    }
     if (!MenuWidget)
     {
         bPausedByMenu = !UGameplayStatics::IsGamePaused(this) && SetPause(true);
@@ -344,8 +769,13 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
     {
         PendingSettings = Settings;
     }
+    const bool bReturningFromControls = MenuWidget && CurrentPage == EMenuPage::Help && Page == EMenuPage::Main;
     RemoveMenuWidget();
     CurrentPage = Page;
+    if (Page == EMenuPage::Map)
+    {
+        return ShowMapPage(*Viewport);
+    }
     if (!bStartedPlaying)
     {
         LoadTitleArt();
@@ -375,6 +805,7 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
             FirstFocus = Button;
         }
         Parent.AddSlot().AutoHeight().Padding(0.0f, 3.0f)[Button];
+        return Button;
     };
     const auto AddText = [&Content](const FText& Text, int32 Size, const FLinearColor& Color, bool bWrap = true)
     {
@@ -390,6 +821,14 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
     const auto PageAction = [this](EMenuPage Destination)
     {
         return FOnClicked::CreateUObject(this, &ARanwarPlayerController::ShowMenu, Destination);
+    };
+    const auto AddControlsButton = [&]()
+    {
+        const TSharedRef<SButton> Button = AddButton(*Content, LOCTEXT("ControlsButton", "Controls"), PageAction(EMenuPage::Help));
+        if (bReturningFromControls)
+        {
+            FirstFocus = Button;
+        }
     };
     const ARanwarRoute* Route = GetRoute();
 
@@ -409,7 +848,7 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
                 FOnClicked::CreateUObject(this, &ARanwarPlayerController::AbandonJob));
         }
         AddButton(*Content, LOCTEXT("SettingsButton", "Settings"), PageAction(EMenuPage::Settings));
-        AddButton(*Content, LOCTEXT("ControlsButton", "Controls"), PageAction(EMenuPage::Help));
+        AddControlsButton();
         AddButton(*Content, LOCTEXT("MainMenuButton", "Main Menu"),
             FOnClicked::CreateUObject(this, &ARanwarPlayerController::ReturnToMainMenu));
     }
@@ -445,7 +884,7 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
             FOnClicked::CreateUObject(this, &ARanwarPlayerController::StartNewGame), !bHasProgress);
         AddButton(*Content, LOCTEXT("ProfilesButton", "Profiles"), PageAction(EMenuPage::Profiles));
         AddButton(*Content, LOCTEXT("SettingsButton", "Settings"), PageAction(EMenuPage::Settings));
-        AddButton(*Content, LOCTEXT("ControlsButton", "Controls"), PageAction(EMenuPage::Help));
+        AddControlsButton();
         AddButton(*Content, LOCTEXT("CreditsButton", "Credits"), PageAction(EMenuPage::Credits));
 #if PLATFORM_DESKTOP
         AddButton(*Content, LOCTEXT("QuitButton", "Quit to Desktop"),
@@ -577,35 +1016,6 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
         AddToggle(LOCTEXT("SubtitleSize", "Subtitle Size"), &FSettings::bLargeSubtitles,
             LOCTEXT("Large", "Large"), LOCTEXT("Standard", "Standard"));
     }
-    else if (Page == EMenuPage::Map)
-    {
-        AddText(LOCTEXT("MapTitle", "Ranwar map"), 34, Ivory);
-        const APawn* LocalPawn = GetPawn();
-        const ARanwarTraffic* Traffic = MapTraffic.Get();
-        if (Traffic && LocalPawn)
-        {
-            FVector Destination;
-            TOptional<FVector> Objective;
-            if (Route && Route->GetWaypoint(Destination))
-            {
-                Objective = Destination;
-            }
-            Content->AddSlot().AutoHeight().Padding(0, 4, 0, 13)
-            [
-                SNew(SBorder).BorderImage(&MapBackground).Padding(0)
-                [
-                    RanwarMap::BuildWidget(*Traffic, LocalPawn->GetActorLocation(), LocalPawn->GetActorForwardVector(), Objective)
-                ]
-            ];
-            AddText(LOCTEXT("MapPlayer", "Gold arrow  ·  Your position"), 16, Gold);
-            AddText(LOCTEXT("MapFootway", "Dashed path  ·  Nagrana Lane"), 16, Muted);
-            if (Objective.IsSet())
-            {
-                AddText(LOCTEXT("MapObjective", "Orange diamond  ·  Objective"), 16, Muted);
-            }
-            AddText(LOCTEXT("MapAttribution", "© OpenStreetMap contributors"), 13, Muted);
-        }
-    }
     else if (Page == EMenuPage::Credits)
     {
         AddText(LOCTEXT("CreditsTitle", "Credits"), 34, Ivory);
@@ -616,23 +1026,7 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
         AddText(LOCTEXT("CreditsMap", "Map data: OpenStreetMap contributors, ODbL 1.0."), 17, Ivory);
         AddText(LOCTEXT("CreditsSources", "See the Notices folder for model, sound, motion and other source credits."), 17, Muted);
     }
-    else
-    {
-        AddText(LOCTEXT("ControlsTitle", "Controls"), 34, Ivory);
-        AddText(LOCTEXT("ControlFootGroup", "On foot"), 19, Gold);
-        AddText(LOCTEXT("ControlMovement", "W A S D / Left stick   Walk"), 17, Ivory);
-        AddText(LOCTEXT("ControlLook", "Mouse / Right stick   Look around"), 17, Ivory);
-        AddText(LOCTEXT("ControlRun", "Left Shift / X   Run while moving"), 17, Ivory);
-        AddText(LOCTEXT("ControlJump", "Space / A   Jump"), 17, Ivory);
-        AddText(LOCTEXT("ControlInteract", "E / B   Talk, enter or mount"), 17, Ivory);
-        AddText(LOCTEXT("ControlDrivingGroup", "Driving"), 19, Gold);
-        AddText(LOCTEXT("ControlDriving", "W A S D / Left stick   Steer and control speed"), 17, Ivory);
-        AddText(LOCTEXT("ControlBrake", "Space / A   Brake"), 17, Ivory);
-        AddText(LOCTEXT("ControlHorn", "H / Left stick click   Sound the horn"), 17, Ivory);
-        AddText(LOCTEXT("ControlExit", "E / B   Exit when stopped"), 17, Ivory);
-        AddText(LOCTEXT("ControlPause", "Esc / Menu   Pause"), 17, Ivory);
-    }
-    if (Page != EMenuPage::Main && Page != EMenuPage::ConfirmNewGame && Page != EMenuPage::Settings)
+    if (Page != EMenuPage::Main && Page != EMenuPage::ConfirmNewGame && Page != EMenuPage::Settings && Page != EMenuPage::Help)
     {
         AddButton(*Content, LOCTEXT("BackButton", "Back"), PageAction(EMenuPage::Main));
     }
@@ -642,7 +1036,31 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
         .NavigationScrollPadding(10.0f)
         + SScrollBox::Slot()[Content];
     TSharedRef<SWidget> Panel = Scroll;
-    if (Page == EMenuPage::Settings)
+    if (Page == EMenuPage::Help)
+    {
+        EControlGuidePage InitialGuide = IsValid(Cast<ARanwarVehicle>(GetPawn())) ? EControlGuidePage::Driving : EControlGuidePage::OnFoot;
+        bool bGamepad = false;
+#if WITH_DEV_AUTOMATION_TESTS
+        if (FParse::Param(FCommandLine::Get(), TEXT("RanwarControlsPreview")))
+        {
+            bGamepad = FParse::Param(FCommandLine::Get(), TEXT("RanwarControlsGamepad"));
+            FString Tab;
+            if (FParse::Value(FCommandLine::Get(), TEXT("RanwarControlsPage="), Tab))
+            {
+                if (Tab.Equals(TEXT("Driving"), ESearchCase::IgnoreCase)) { InitialGuide = EControlGuidePage::Driving; }
+                if (Tab.Equals(TEXT("Menus"), ESearchCase::IgnoreCase)) { InitialGuide = EControlGuidePage::Menus; }
+            }
+        }
+#endif
+        const TSharedRef<SRanwarControlGuide> Guide = SNew(SRanwarControlGuide)
+            .PlayerInput(PlayerInput)
+            .Gamepad(bGamepad)
+            .InitialPage(InitialGuide)
+            .OnBack(PageAction(EMenuPage::Main));
+        FirstFocus = Guide->GetInitialFocus();
+        Panel = Guide;
+    }
+    else if (Page == EMenuPage::Settings)
     {
         TSharedRef<SHorizontalBox> SettingsIdentity = SNew(SHorizontalBox);
         if (TitleMark)
@@ -719,41 +1137,160 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
     {
         Layout->AddSlot()[SNew(SBorder).BorderImage(&Backdrop).Padding(0)];
     }
+    const auto ViewportSize = [WeakViewport = TWeakObjectPtr<UGameViewportClient>(Viewport)]()
+    {
+        FVector2D Size(1280.0, 720.0);
+        if (const UGameViewportClient* ActiveViewport = WeakViewport.Get())
+        {
+            ActiveViewport->GetViewportSize(Size);
+        }
+        return Size;
+    };
     const bool bUseArtMargin = bIllustrated && Page == EMenuPage::Main;
-    const float PanelWidth = Page == EMenuPage::Settings ? 705.0f : Page == EMenuPage::Map ? 540.0f : 465.0f;
+    const float PanelWidth = Page == EMenuPage::Help ? 930.0f : (Page == EMenuPage::Settings ? 705.0f : 465.0f);
     const float LeftMargin = Page == EMenuPage::Settings ? 76.0f : 48.0f;
+    const TSharedRef<SBox> FramedPanel = SNew(SBox).WidthOverride(PanelWidth)
+    [
+        SNew(SBorder).BorderImage(bUseArtMargin ? FCoreStyle::Get().GetBrush("NoBrush") : &PanelBackground)
+        .Padding(bUseArtMargin ? 0.0f : 18.0f)[Panel]
+    ];
+    TSharedRef<SWidget> SizedPanel = FramedPanel;
+    if (Page == EMenuPage::Help)
+    {
+        constexpr float MinimumGuideScale = 0.72f;
+        const auto LayerScale = [ViewportSize]()
+        {
+            const FVector2D Size = ViewportSize();
+            return FMath::Max(0.01f, GetDefault<UUserInterfaceSettings>()->GetDPIScaleBasedOnSize(
+                FIntPoint(FMath::RoundToInt(Size.X), FMath::RoundToInt(Size.Y))));
+        };
+        FramedPanel->SetHeightOverride(TAttribute<FOptionalSize>::CreateLambda([ViewportSize, LayerScale]()
+        {
+            const float Height = (static_cast<float>(ViewportSize().Y) - 54.0f) / FMath::Max(MinimumGuideScale, LayerScale());
+            return FOptionalSize(FMath::Clamp(Height, 150.0f, 760.0f));
+        }));
+        SizedPanel = SNew(SDPIScaler)
+        .DPIScale_Lambda([LayerScale]() { return FMath::Max(1.0f, MinimumGuideScale / LayerScale()); })
+        [
+            FramedPanel
+        ];
+    }
+    else
+    {
+        FramedPanel->SetMaxDesiredHeight(TAttribute<FOptionalSize>::CreateLambda([ViewportSize]()
+        {
+            return FOptionalSize(FMath::Max(150.0f, static_cast<float>(ViewportSize().Y) - 50.0f));
+        }));
+    }
     Layout->AddSlot().HAlign(HAlign_Left).VAlign(VAlign_Center).Padding(FMargin(LeftMargin, 22, 24, 22))
     [
-        SNew(SScaleBox).Stretch(EStretch::ScaleToFitX).StretchDirection(EStretchDirection::DownOnly)
-        [
-            SNew(SBox).WidthOverride(PanelWidth)
-            .MaxDesiredHeight_Lambda([WeakViewport = TWeakObjectPtr<UGameViewportClient>(Viewport)]()
-            {
-                FVector2D Size(1280.0, 720.0);
-                if (const UGameViewportClient* ActiveViewport = WeakViewport.Get())
-                {
-                    ActiveViewport->GetViewportSize(Size);
-                }
-                return FOptionalSize(static_cast<float>(FMath::Max(150.0, Size.Y - 50.0)));
-            })
-            [
-                SNew(SBorder).BorderImage(bUseArtMargin ? FCoreStyle::Get().GetBrush("NoBrush") : &PanelBackground)
-                .Padding(bUseArtMargin ? 0.0f : 18.0f)
-                [
-                    Panel
-                ]
-            ]
-        ]
+        SNew(SScaleBox).Stretch(EStretch::ScaleToFitX).StretchDirection(EStretchDirection::DownOnly)[SizedPanel]
     ];
 
+    return PresentMenu(*Viewport, Layout, FirstFocus);
+}
+
+FReply ARanwarPlayerController::ToggleMapFocus()
+{
+    bFocusRanwar = !bFocusRanwar;
+    return ShowMenu(EMenuPage::Map);
+}
+
+FReply ARanwarPlayerController::ShowMapPage(UGameViewportClient& Viewport)
+{
+    const APawn* LocalPawn = GetPawn();
+    const ARanwarTraffic* Traffic = MapTraffic.Get();
+    const bool bCanFocus = Traffic && LocalPawn;
+    const bool bFocused = bFocusRanwar && bCanFocus;
+    TOptional<FVector> Objective;
+    if (const ARanwarRoute* Route = GetRoute())
+    {
+        FVector Destination;
+        if (Route->GetWaypoint(Destination))
+        {
+            Objective = Destination;
+        }
+    }
+    const TSharedRef<SWidget> Map = bFocused
+        ? RanwarMap::BuildWidget(*Traffic, LocalPawn->GetActorLocation(), LocalPawn->GetActorForwardVector(), Objective)
+        : RanwarMap::BuildCityWidget();
+    const TSharedRef<SButton> ZoomButton = SNew(SButton)
+        .IsEnabled(bCanFocus)
+        .ButtonStyle(&MenuButtonStyle(true))
+        .ContentPadding(FMargin(15.0f, 9.0f))
+        .OnClicked(FOnClicked::CreateUObject(this, &ARanwarPlayerController::ToggleMapFocus))
+        [MenuText(bFocused ? LOCTEXT("AtlasZoomOut", "Show Mumbai") : LOCTEXT("AtlasZoomIn", "Focus Ranwar"), 17, ButtonInk, false)];
+    const TSharedRef<SButton> CloseButton = SNew(SButton)
+        .ButtonStyle(&MenuButtonStyle(false))
+        .ContentPadding(FMargin(15.0f, 9.0f))
+        .OnClicked_Lambda([this]() { HandleMenuBack(); return FReply::Handled(); })
+        [MenuText(LOCTEXT("AtlasClose", "Close"), 17, Ivory, false)];
+    TSharedRef<SHorizontalBox> Legend = SNew(SHorizontalBox);
+    const auto AddLegend = [&Legend](const FText& Text, const FLinearColor& Color)
+    {
+        Legend->AddSlot().AutoWidth().Padding(0.0f, 0.0f, 20.0f, 0.0f)
+        [MenuText(Text, 14, Color, false)];
+    };
+    if (bFocused)
+    {
+        AddLegend(LOCTEXT("AtlasPlayer", "▲ You"), Gold);
+        AddLegend(LOCTEXT("AtlasRoads", "Roads"), FLinearColor(0.52f, 0.63f, 0.72f));
+        AddLegend(LOCTEXT("AtlasContextStreets", "Mapped streets"), FLinearColor(0.36f, 0.45f, 0.54f));
+        AddLegend(LOCTEXT("AtlasFootway", "Nagrana footway"), FLinearColor(0.38f, 0.77f, 0.67f));
+        if (Objective.IsSet())
+        {
+            AddLegend(LOCTEXT("AtlasObjective", "◇ Objective"), FLinearColor(1.0f, 0.45f, 0.19f));
+        }
+    }
+    else
+    {
+        AddLegend(LOCTEXT("AtlasPlayable", "◇ Playable · Ranwar / Hill Road"), Gold);
+        AddLegend(LOCTEXT("AtlasPending", "■ TBD areas"), Muted);
+    }
+    const TSharedRef<SWidget> Layout = SNew(SBorder)
+        .BorderImage(&MapBackground)
+        .Padding(FMargin(28.0f, 18.0f, 28.0f, 16.0f))
+        .Clipping(EWidgetClipping::ClipToBounds)
+        [
+            SNew(SVerticalBox)
+            + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 0.0f, 0.0f, 9.0f)
+            [
+                SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(1.0f).VAlign(VAlign_Center)
+                [MenuText(bFocused ? LOCTEXT("AtlasDistrict", "Ranwar / Hill Road") : LOCTEXT("AtlasCity", "Mumbai"), 34, Ivory, false)]
+                + SHorizontalBox::Slot().AutoWidth().Padding(0.0f, 0.0f, 10.0f, 0.0f)[ZoomButton]
+                + SHorizontalBox::Slot().AutoWidth()[CloseButton]
+            ]
+            + SVerticalBox::Slot().FillHeight(1.0f)
+            [SNew(SBorder).BorderImage(&Backdrop).Padding(0.0f).Clipping(EWidgetClipping::ClipToBounds)[Map]]
+            + SVerticalBox::Slot().AutoHeight().Padding(0.0f, 11.0f, 0.0f, 0.0f)
+            [
+                SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(1.0f)[Legend]
+                + SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+                [MenuText(LOCTEXT("AtlasAttribution", "© OpenStreetMap contributors · ODbL   |   Wards: BMC / OpenCity"), 12, Muted, false)]
+            ]
+        ];
+    return PresentMenu(Viewport, Layout, bCanFocus ? ZoomButton : CloseButton);
+}
+
+FReply ARanwarPlayerController::PresentMenu(UGameViewportClient& Viewport, const TSharedRef<SWidget>& Layout,
+    const TSharedPtr<SWidget>& FirstFocus)
+{
+    FSimpleDelegate MapShortcut;
+    if (bStartedPlaying && (CurrentPage == EMenuPage::Main || CurrentPage == EMenuPage::Map))
+    {
+        MapShortcut = FSimpleDelegate::CreateUObject(this, &ARanwarPlayerController::HandleMapShortcut);
+    }
     MenuWidget = SNew(SRanwarMenuRoot)
         .OnBack(FSimpleDelegate::CreateUObject(this, &ARanwarPlayerController::HandleMenuBack))
+        .OnMap(MapShortcut)
         [
             Layout
         ];
 
-    MenuViewport = Viewport;
-    Viewport->AddViewportWidgetContent(MenuWidget.ToSharedRef(), 50);
+    MenuViewport = &Viewport;
+    Viewport.AddViewportWidgetContent(MenuWidget.ToSharedRef(), 50);
 
     bShowMouseCursor = true;
     FInputModeGameAndUI InputMode;

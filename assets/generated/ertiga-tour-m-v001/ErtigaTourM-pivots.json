@@ -1,0 +1,154 @@
+{
+  "display_model": "ErtigaTourM",
+  "axis": "Unreal local centimeters, +X forward, +Y right, +Z up",
+  "nominal_body_size_cm_excluding_mirrors_and_mast": [
+    443.5,
+    173.5,
+    169.0
+  ],
+  "wheelbase_cm": 274.0,
+  "wheel_radius_cm": 31.3,
+  "wheel_pivots_cm": {
+    "WheelFrontLeft": [
+      135.0,
+      -74.2,
+      31.3
+    ],
+    "WheelFrontRight": [
+      135.0,
+      74.2,
+      31.3
+    ],
+    "WheelRearLeft": [
+      -139.0,
+      -74.2,
+      31.3
+    ],
+    "WheelRearRight": [
+      -139.0,
+      74.2,
+      31.3
+    ]
+  },
+  "driver_hip_cm": [
+    10.0,
+    37.0,
+    72.0
+  ],
+  "steering_center_cm": [
+    65.0,
+    37.0,
+    105.0
+  ],
+  "steering_radius_cm": 17.5,
+  "steering_tilt_from_vertical_degrees": 20,
+  "pedal_ankle_center_cm": [
+    83.0,
+    37.0,
+    41.0
+  ],
+  "benchmark_mesh": {
+    "file": "ErtigaTourM.glb",
+    "triangles": 91567,
+    "materials": 29,
+    "bounds_m": {
+      "min": [
+        -2.2174999713897705,
+        -0.0007519031642004848,
+        -0.9700000286102295
+      ],
+      "max": [
+        2.2174999713897705,
+        1.9329415559768677,
+        0.9700000286102295
+      ]
+    }
+  },
+  "components": [
+    {
+      "file": "ErtigaTourMBody.glb",
+      "triangles": 78255,
+      "materials": 28,
+      "bounds_m": {
+        "min": [
+          -2.2174999713897705,
+          0.21199999749660492,
+          -0.9700000286102295
+        ],
+        "max": [
+          2.2174999713897705,
+          1.9329415559768677,
+          0.9700000286102295
+        ]
+      }
+    },
+    {
+      "file": "ErtigaTourMWheelFrontLeft.glb",
+      "triangles": 3328,
+      "materials": 4,
+      "bounds_m": {
+        "min": [
+          -0.3137519359588623,
+          -0.3137519061565399,
+          -0.125
+        ],
+        "max": [
+          0.3137519359588623,
+          0.3137519061565399,
+          0.08849996328353882
+        ]
+      }
+    },
+    {
+      "file": "ErtigaTourMWheelFrontRight.glb",
+      "triangles": 3328,
+      "materials": 4,
+      "bounds_m": {
+        "min": [
+          -0.3137519359588623,
+          -0.3137519061565399,
+          -0.08849996328353882
+        ],
+        "max": [
+          0.3137519359588623,
+          0.3137519061565399,
+          0.12400001287460327
+        ]
+      }
+    },
+    {
+      "file": "ErtigaTourMWheelRearLeft.glb",
+      "triangles": 3328,
+      "materials": 4,
+      "bounds_m": {
+        "min": [
+          -0.3137519359588623,
+          -0.3137519061565399,
+          -0.125
+        ],
+        "max": [
+          0.3137519359588623,
+          0.3137519061565399,
+          0.08849996328353882
+        ]
+      }
+    },
+    {
+      "file": "ErtigaTourMWheelRearRight.glb",
+      "triangles": 3328,
+      "materials": 4,
+      "bounds_m": {
+        "min": [
+          -0.3137519359588623,
+          -0.3137519061565399,
+          -0.08849996328353882
+        ],
+        "max": [
+          0.3137519359588623,
+          0.3137519061565399,
+          0.12400001287460327
+        ]
+      }
+    }
+  ]
+}

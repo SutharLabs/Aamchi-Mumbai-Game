@@ -8,6 +8,8 @@ var _visuals: Array[Dictionary] = []
 var _collision := PackedVector3Array()
 var _materials: Dictionary = {}
 var _source_materials: Dictionary = {}
+var _foundation_only := false
+var _foundation_bounds := World.V1_EXTENT
 
 
 func _initialize() -> void:
@@ -16,12 +18,23 @@ func _initialize() -> void:
 
 func _export() -> void:
 	var args := OS.get_cmdline_user_args()
+	_foundation_only = args.has("--v1-foundation")
+	if _foundation_only:
+		args.remove_at(args.find("--v1-foundation"))
 	if args.size() != 1:
-		printerr("Usage: Godot --headless --path prototype --script <export_ranwar_source.gd> -- <output.json>")
+		printerr("Usage: Godot --headless --path prototype --script <export_ranwar_source.gd> -- <output.json> [--v1-foundation]")
 		quit(2)
 		return
 	var world := World.new()
+	world.force_legacy_area = not _foundation_only
+	world.build_v1_foundation = _foundation_only
 	root.add_child(world)
+	if _foundation_only:
+		_foundation_bounds = world.district_edges.playable_extent()
+		if FileAccess.file_exists(World.V1_VAIDYA_LAYOUT_PATH) and world.vaidya_layout.is_empty():
+			printerr("The Vaidya Marg extension layout could not be loaded.")
+			quit(1)
+			return
 	_capture(world)
 	var arrival := world.arrival_position()
 	var forward := Vector3.FORWARD.rotated(Vector3.UP, world.arrival_yaw())
@@ -48,14 +61,27 @@ func _export() -> void:
 			"details": "Walk through the open entrance to explore the ground floor."})
 	var launch := {"feet": _vector(arrival), "forward": _vector(forward)}
 	var routes: Array[Dictionary] = []
+	var widths := world.road_widths()
 	for index in world._roads.size():
-		routes.append({"name": World.ROAD_NAMES[index], "width_m": World.ROAD_WIDTHS[index],
-			"points": _vectors(world._roads[index])})
-	var data := {"schema": 1, "basis": "Godot x-right, y-up, -z-forward, metres",
+		var route := {"name": World.ROAD_NAMES[index], "width_m": widths[index],
+			"points": _vectors(world._roads[index])}
+		if _foundation_only and index == 0:
+			route["legacy_points"] = route["points"]
+			route["points"] = _vectors(World.hill_road_points(world.hill_road_layout["westbound_loop"]))
+		routes.append(route)
+	var data := {"schema": 1, "v1_foundation": _foundation_only, "basis": "Godot x-right, y-up, -z-forward, metres",
 		"render_meshes": _visuals, "collision_triangles": _vectors(_collision), "materials": _materials,
 		"player_start": launch, "doors": entries, "markers": markers, "roads": routes,
 		"building_sites": _building_sites(world),
 		"footway": _vectors(world._gully), "osm_attribution": "© OpenStreetMap contributors, ODbL 1.0"}
+	if _foundation_only:
+		data["hill_eastbound"] = {"width_m": world.hill_road_layout["width_m"],
+			"points": _vectors(World.hill_road_points(world.hill_road_layout["eastbound_play"]))}
+		data["hill_west_exit"] = {"width_m": world.hill_road_layout["width_m"],
+			"points": _vectors(World.hill_road_points(world.hill_road_layout["westbound_exit"]))}
+		data["hill_median_luminaires"] = _vectors(world.hill_median_luminaires)
+		if not world.vaidya_layout.is_empty():
+			data["vaidya_layout_sha256"] = FileAccess.get_sha256(World.V1_VAIDYA_LAYOUT_PATH)
 	var output := ProjectSettings.globalize_path(args[0])
 	var directory_error := DirAccess.make_dir_recursive_absolute(output.get_base_dir())
 	if directory_error != OK and directory_error != ERR_ALREADY_EXISTS:
@@ -113,6 +139,7 @@ func _building_sites(world: Node3D) -> Array[Dictionary]:
 func _roadside_position(world: Node3D, position: Vector3) -> Vector3:
 	var closest := position
 	var best_distance := INF
+	var widths: Array[float] = world.road_widths()
 	for road_index in world._roads.size():
 		var points: PackedVector3Array = world._roads[road_index]
 		for index in points.size() - 1:
@@ -121,7 +148,7 @@ func _roadside_position(world: Node3D, position: Vector3) -> Vector3:
 			if distance < best_distance:
 				best_distance = distance
 				var sideways := (position - nearest).normalized()
-				closest = nearest + sideways * (World.ROAD_WIDTHS[road_index] * 0.5 + 0.9)
+				closest = nearest + sideways * (widths[road_index] * 0.5 + 0.9)
 	closest.y = World.SIDEWALK_HEIGHT
 	return closest
 
@@ -226,9 +253,12 @@ func _capture_shape(node: CollisionShape3D) -> void:
 			_collision.append(node.global_transform * point)
 	elif shape is WorldBoundaryShape3D:
 		# Substitute the finite visible ground rectangle for the infinite ideal plane.
-		var frame := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(90.0, -0.50, -245.0))
-		_capture_prism(frame, PackedVector2Array([Vector2(-210, -350), Vector2(210, -350),
-			Vector2(210, 350), Vector2(-210, 350)]), 1.0)
+		var bounds := _foundation_bounds if _foundation_only else Rect2(-120.0, -595.0, 420.0, 700.0)
+		var middle: Vector2 = bounds.get_center()
+		var half: Vector2 = bounds.size * 0.5
+		var frame := Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(middle.x, -0.50, middle.y))
+		_capture_prism(frame, PackedVector2Array([Vector2(-half.x, -half.y), Vector2(half.x, -half.y),
+			Vector2(half.x, half.y), Vector2(-half.x, half.y)]), 1.0)
 
 
 func _capture_prism(frame: Transform3D, polygon: PackedVector2Array, depth: float) -> void:

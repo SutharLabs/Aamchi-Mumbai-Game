@@ -35,6 +35,7 @@ namespace
         switch (Kind)
         {
         case ERanwarVehicleKind::Rickshaw:
+        case ERanwarVehicleKind::CargoRickshaw:
             return { TEXT("rickshaw"), 48.0f, 0.60f, 0.31f, 432.0f, 586.0f };
         case ERanwarVehicleKind::Motorcycle:
             return { TEXT("motorcycle"), 75.0f, 0.69f, 0.49f, 466.0f, 650.0f };

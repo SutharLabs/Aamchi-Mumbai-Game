@@ -207,7 +207,8 @@ bool ARanwarRoute::SaveProgress(ERanwarJobStage NextStage, ERanwarDabbaStage Nex
 
 void ARanwarRoute::SpawnVehicles()
 {
-    auto SpawnParked = [this](ERanwarVehicleKind Kind, const FVector& Spot, double Yaw) -> ARanwarVehicle*
+    auto SpawnParked = [this](ERanwarVehicleKind Kind, const FVector& Spot, double Yaw,
+        URanwarVehicleVisualProfile* Visual = nullptr) -> ARanwarVehicle*
     {
         const FRotator Heading(0.0, Yaw, 0.0);
         FActorSpawnParameters Parameters;
@@ -215,7 +216,7 @@ void ARanwarRoute::SpawnVehicles()
         ARanwarVehicle* Vehicle = GetWorld()->SpawnActor<ARanwarVehicle>(Spot + FVector(0.0, 0.0, 300.0), Heading, Parameters);
         if (Vehicle)
         {
-            Vehicle->SetVehicleKind(Kind);
+            Vehicle->SetVehicleKind(Kind, Visual);
             if (Vehicle->PlaceOnGround(Spot, Heading))
             {
                 return Vehicle;
@@ -225,22 +226,39 @@ void ARanwarRoute::SpawnVehicles()
         return nullptr;
     };
 
-    TArray<FVector> Bays = YardBays;
-    for (int32 KindIndex = 0; KindIndex < UE_ARRAY_COUNT(YardKinds) && !Bays.IsEmpty(); ++KindIndex)
+    if (CargoRickshawVisual && CargoRickshawVisual->HasValidGeometry())
     {
-        while (!Bays.IsEmpty())
+        if (!SpawnParked(ERanwarVehicleKind::CargoRickshaw, CargoRickshawBay.GetLocation(),
+            CargoRickshawBay.Rotator().Yaw, CargoRickshawVisual))
         {
-            const int32 Index = FMath::RandHelper(Bays.Num());
-            const FVector Spot = Bays[Index];
-            Bays.RemoveAtSwap(Index);
-            const double Heading = YardHeading + (FMath::RandBool() ? 180.0 : 0.0);
-            if (SpawnParked(YardKinds[KindIndex], Spot, Heading))
+            UE_LOG(LogTemp, Warning, TEXT("Cargo rickshaw could not locate clear ground at its Wanton House bay."));
+        }
+    }
+
+    TArray<FTransform> Parking = RoadsideParking;
+    if (Parking.IsEmpty())
+    {
+        const FRotator LegacyHeading(0.0, YardHeading, 0.0);
+        for (const FVector& Spot : YardBays)
+        {
+            Parking.Emplace(LegacyHeading, Spot);
+        }
+    }
+    for (int32 KindIndex = 0; KindIndex < UE_ARRAY_COUNT(YardKinds) && !Parking.IsEmpty(); ++KindIndex)
+    {
+        while (!Parking.IsEmpty())
+        {
+            const int32 Index = FMath::RandHelper(Parking.Num());
+            const FTransform Spot = Parking[Index];
+            Parking.RemoveAtSwap(Index);
+            const double Heading = Spot.Rotator().Yaw + (FMath::RandBool() ? 180.0 : 0.0);
+            if (SpawnParked(YardKinds[KindIndex], Spot.GetLocation(), Heading))
             {
                 break;
             }
         }
     }
-    Bays = LoanBays;
+    TArray<FVector> Bays = LoanBays;
     while (!Bays.IsEmpty())
     {
         const int32 Index = FMath::RandHelper(Bays.Num());

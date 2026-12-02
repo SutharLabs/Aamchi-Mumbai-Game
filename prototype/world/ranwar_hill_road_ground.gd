@@ -9,7 +9,7 @@ const TAR := Color("696762")
 
 
 static func add_to(world: Node3D, start: Vector3, end: Vector3, stop: Vector3,
-		half_width: float, materials: Dictionary) -> void:
+		half_width: float, materials: Dictionary, church_side_only: bool = false) -> void:
 	var along := (end - start).normalized()
 	var across := Vector3(-along.z, 0.0, along.x)
 	var anchor := (stop - start).dot(along)
@@ -32,6 +32,8 @@ static func add_to(world: Node3D, start: Vector3, end: Vector3, stop: Vector3,
 	var asphalt_tone := asphalt.albedo_color
 	var frame := Basis(along, Vector3.UP, across)
 	for side: float in [-1.0, 1.0]:
+		if church_side_only and side < 0.0:
+			continue
 		_add_gutter(road, surface_start, frame, Vector2(first, last), half_width * side, asphalt_tone)
 		var seam_distance := first + 0.35
 		while seam_distance < last:

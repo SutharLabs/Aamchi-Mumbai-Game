@@ -48,7 +48,7 @@ def validate_asset(asset, source):
     return path
 
 
-def mesh_task(source, name):
+def mesh_task(source, name, destination=GEOMETRY):
     options = unreal.FbxImportUI()
     options.set_editor_property("automated_import_should_detect_type", False)
     options.set_editor_property("mesh_type_to_import", unreal.FBXImportType.FBXIT_STATIC_MESH)
@@ -64,7 +64,7 @@ def mesh_task(source, name):
     data.set_editor_property("generate_lightmap_u_vs", False)
     data.set_editor_property("normal_import_method", unreal.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
     data.set_editor_property("vertex_color_import_option", unreal.VertexColorImportOption.REPLACE)
-    task = import_task(source, GEOMETRY, name)
+    task = import_task(source, destination, name)
     task.set_editor_property("factory", unreal.FbxFactory())
     task.set_editor_property("options", options)
     return task
@@ -147,7 +147,7 @@ def add_ground_level_weathering(editor, material, color):
     return weathered
 
 
-def create_materials(source, manifest, asset_tools, assets):
+def create_materials(source, manifest, asset_tools, assets, *, materials_path=MATERIALS, textures_path=TEXTURES):
     from import_sandbar_street_assets import SANDBAR_SURFACES, sandbar_surface_textures
 
     result = {}
@@ -158,19 +158,19 @@ def create_materials(source, manifest, asset_tools, assets):
         for field in ("albedo_file", "normal_file"):
             if descriptor[field]:
                 path = safe_source(source, descriptor[field])
-                pending.append((name, field, import_task(path, TEXTURES, path.stem)))
+                pending.append((name, field, import_task(path, textures_path, path.stem)))
     asset_tools.import_asset_tasks([task for _, _, task in pending])
     textures = {(name, field): imported(task, unreal.Texture2D) for name, field, task in pending}
     variants = {name.rsplit("_", 1)[-1] for name in manifest} & SANDBAR_SURFACES.keys()
-    sandbar_maps = {variant: sandbar_surface_textures(assets, TEXTURES, variant)
+    sandbar_maps = {variant: sandbar_surface_textures(assets, textures_path, variant)
                     for variant in sorted(variants)}
     editor = unreal.MaterialEditingLibrary
 
     for name, descriptor in manifest.items():
-        asset_path = f"{MATERIALS}/{name}"
+        asset_path = f"{materials_path}/{name}"
         material = assets.load_asset(asset_path) if assets.does_asset_exist(asset_path) else None
         if material is None:
-            material = asset_tools.create_asset(name, MATERIALS, unreal.Material, unreal.MaterialFactoryNew())
+            material = asset_tools.create_asset(name, materials_path, unreal.Material, unreal.MaterialFactoryNew())
         if material is None:
             raise RuntimeError(f"Could not create material {name}.")
         editor.delete_all_material_expressions(material)
@@ -239,9 +239,9 @@ def spawn(actors, cls, label, point=(0.0, 0.0, 0.0), rotation=None):
     return actor
 
 
-def add_geometry(actors, asset_tools, assets, source, manifest, materials):
+def add_geometry(actors, asset_tools, assets, source, manifest, materials, *, geometry_path=GEOMETRY):
     descriptors = [*manifest["parts"], manifest["collision"]]
-    tasks = [mesh_task(validate_asset(part, source), part["asset"]) for part in descriptors]
+    tasks = [mesh_task(validate_asset(part, source), part["asset"], geometry_path) for part in descriptors]
     asset_tools.import_asset_tasks(tasks)
     sections = {}
     for part, task in zip(descriptors, tasks):
@@ -267,7 +267,7 @@ def add_geometry(actors, asset_tools, assets, source, manifest, materials):
         if not assets.save_loaded_asset(mesh):
             raise RuntimeError(f"Could not save {part['asset']}.")
         sections[part["asset"]] = (actor, part["bounds_m"])
-    ground, bounds = sections["Ground"]
+    ground, bounds = sections.get("Ground", sections[manifest["collision"]["asset"]])
     axes = determine_axes(ground, bounds)
     for name, (actor, bounds) in sections.items():
         if not matches(actor, bounds, axes):

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "wipers": [
+    {
+      "part": "TataAceGoldWiperFrontLeft",
+      "pivot_cm": [
+        179.896,
+        2.5,
+        114.4
+      ],
+      "axis": [
+        0.8385361433029175,
+        0.005031216889619827,
+        0.5448228120803833
+      ],
+      "sweep_degrees": -83.0,
+      "position": "front",
+      "triangles": 616
+    },
+    {
+      "part": "TataAceGoldWiperFrontRight",
+      "pivot_cm": [
+        179.601,
+        43.1,
+        114.4
+      ],
+      "axis": [
+        0.8355783224105835,
+        0.050134699791669846,
+        0.5470789074897766
+      ],
+      "sweep_degrees": -85.0,
+      "position": "front",
+      "triangles": 616
+    }
+  ]
+}

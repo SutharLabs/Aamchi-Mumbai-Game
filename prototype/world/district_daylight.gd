@@ -87,3 +87,5 @@ func _update_lighting() -> void:
 	_sun.light_color = Color("fff8ee").lerp(Color("f9ae78"), twilight)
 	_sun.shadow_enabled = daylight > 0.18 and not OS.has_feature("mobile")
 	_night_fill.light_energy = 0.32 * (1.0 - daylight)
+	for light: SpotLight3D in get_tree().get_nodes_in_group(&"hill_road_median_lights"):
+		light.light_energy = 2.1 * (1.0 - smoothstep(-0.12, 0.27, elevation))

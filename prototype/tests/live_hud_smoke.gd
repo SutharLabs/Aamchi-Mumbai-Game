@@ -41,7 +41,7 @@ func _run() -> void:
 	var hud: CanvasLayer = game.hud
 	var map := hud.find_child("LiveMap", true, false) as MapView
 	var status := hud.find_child("PlayerStatus", true, false) as StatusView
-	_expect(map.is_visible_in_tree() and map._roads.size() == game.world._roads.size(), "live map shows the playable road geometry")
+	_expect(map.is_visible_in_tree() and map._roads.size() == game.world.map_road_geometry().size(), "live map shows the playable road geometry")
 	_expect(status._health == 100 and status._wanted == 0 and status._vehicle == -1, "on foot the HUD shows player state")
 	var actor_before := map._position
 	game.player.global_position += Vector3.RIGHT * 4.0

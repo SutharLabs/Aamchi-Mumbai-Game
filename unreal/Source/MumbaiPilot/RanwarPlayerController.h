@@ -68,8 +68,12 @@ private:
     void SavePreferences() const;
     void ApplyMasterVolume();
     void HandleMenuBack();
+    void HandleMapShortcut();
     void RemoveMenuWidget();
     FReply ShowMenu(EMenuPage Page);
+    FReply ShowMapPage(UGameViewportClient& Viewport);
+    FReply PresentMenu(UGameViewportClient& Viewport, const TSharedRef<SWidget>& Layout, const TSharedPtr<SWidget>& FirstFocus);
+    FReply ToggleMapFocus();
     FReply StartOrResume();
     FReply StartNewGame();
     FReply ConfirmNewGame();
@@ -100,4 +104,6 @@ private:
     EMenuPage CurrentPage = EMenuPage::Main;
     bool bStartedPlaying = false;
     bool bPausedByMenu = false;
+    bool bMapFromGameplay = false;
+    bool bFocusRanwar = false;
 };

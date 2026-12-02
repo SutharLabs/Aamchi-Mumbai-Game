@@ -17,6 +17,7 @@
 #include "GroomComponent.h"
 #include "Misc/PackageName.h"
 #include "RanwarVehicle.h"
+#include "RanwarVehicleWipers.h"
 
 namespace
 {
@@ -28,6 +29,12 @@ namespace
     constexpr double JunctionTolerance = 2.0;
     constexpr double SpawnGap = 2400.0;
     constexpr double ActiveRadius = 19500.0;
+    const FVector TataAceExtent(190.5, 76.0, 79.0);
+    const FVector ErtigaExtent(222.0, 88.0, 72.0);
+    const RanwarDriverPose::FAmbientCab TataAceCab{{92.0, 35.0, 80.0}, {137.0, 35.0, 110.0},
+        {161.0, 47.0, 55.0}, 19.0, 37.0, 0.80};
+    const RanwarDriverPose::FAmbientCab ErtigaCab{{10.0, 37.0, 72.0}, {65.0, 37.0, 105.0},
+        {83.0, 49.0, 41.0}, 17.5, 20.0, 0.78};
 
     FVector TrafficExtent(bool bRickshaw)
     {
@@ -169,6 +176,7 @@ ARanwarTrafficCar::ARanwarTrafficCar()
     Body = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("VehicleBody"));
     Body->SetupAttachment(Chassis);
     Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+    GlassWipers = CreateDefaultSubobject<URanwarVehicleWipersComponent>(TEXT("GlassWipers"));
     SeatedDriver = CreateDefaultSubobject<UPoseableMeshComponent>(TEXT("SeatedDriver"));
     SeatedDriver->SetupAttachment(Body);
     SeatedDriver->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -176,26 +184,29 @@ ARanwarTrafficCar::ARanwarTrafficCar()
 }
 
 void ARanwarTrafficCar::Configure(UStaticMesh* Vehicle, TSubclassOf<AActor> NativeDriverClass,
-    USkeletalMesh* FallbackDriver, bool bRickshaw)
+    USkeletalMesh* FallbackDriver, ERanwarVehicleKind Kind, const FVector& Extent,
+    const RanwarDriverPose::FAmbientCab* Cab)
 {
-    Chassis->SetBoxExtent(TrafficExtent(bRickshaw));
+    Chassis->SetBoxExtent(Extent);
     Body->SetStaticMesh(Vehicle);
+    Body->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
     Body->SetRelativeLocation(FVector(0.0, 0.0, -GetRideHeight()));
-    const ERanwarVehicleKind Kind = bRickshaw ? ERanwarVehicleKind::Rickshaw : ERanwarVehicleKind::Hatchback;
+    GlassWipers->Configure(*Body);
     if (NativeDriverClass)
     {
-        if (!InstallNativeDriver(NativeDriverClass, Kind))
+        if (!InstallNativeDriver(NativeDriverClass, Kind, Cab))
         {
             UE_LOG(LogTemp, Warning, TEXT("Ranwar traffic could not fit %s to the driver seat."), *GetNameSafe(NativeDriverClass.Get()));
         }
     }
     else if (FallbackDriver)
     {
-        RanwarDriverPose::FitAmbient(*SeatedDriver, *FallbackDriver, Kind);
+        RanwarDriverPose::FitAmbient(*SeatedDriver, *FallbackDriver, Kind, Cab);
     }
 }
 
-bool ARanwarTrafficCar::InstallNativeDriver(TSubclassOf<AActor> DriverClass, ERanwarVehicleKind Kind)
+bool ARanwarTrafficCar::InstallNativeDriver(TSubclassOf<AActor> DriverClass, ERanwarVehicleKind Kind,
+    const RanwarDriverPose::FAmbientCab* Cab)
 {
     FActorSpawnParameters Parameters;
     Parameters.Owner = this;
@@ -219,7 +230,7 @@ bool ARanwarTrafficCar::InstallNativeDriver(TSubclassOf<AActor> DriverClass, ERa
         }
     }
     USkeletalMesh* Rig = DriverBody ? DriverBody->GetSkeletalMeshAsset() : nullptr;
-    if (!Rig || !RanwarDriverPose::FitAmbient(*SeatedDriver, *Rig, Kind))
+    if (!Rig || !RanwarDriverPose::FitAmbient(*SeatedDriver, *Rig, Kind, Cab))
     {
         Driver->Destroy();
         return false;
@@ -295,6 +306,11 @@ void ARanwarTraffic::BeginPlay()
         SetActorTickEnabled(false);
         return;
     }
+    if (!EastboundRoute.Points.IsEmpty())
+    {
+        TataAceGoldMesh = LoadTrafficAsset<UStaticMesh>(TEXT("/Game/ModelLibrary/TataAceGold/TataAceGold"), TEXT("TataAceGold"));
+        ErtigaTourMMesh = LoadTrafficAsset<UStaticMesh>(TEXT("/Game/ModelLibrary/ErtigaTourM/ErtigaTourM"), TEXT("ErtigaTourM"));
+    }
     NativeDriverClass = LoadTrafficDriverClass();
     if (!NativeDriverClass)
     {
@@ -353,23 +369,28 @@ bool ARanwarTraffic::BuildRoute()
         UE_LOG(LogTemp, Warning, TEXT("Ranwar traffic could not connect the registered roads into a directed loop."));
         return false;
     }
+    TArray<FVector> Route;
     for (int32 Index = 0; Index < Cycle.Num(); ++Index)
     {
         const FLane& Lane = Lanes[Cycle[Index]];
         Route.Append(Lane.Points);
         AppendTurn(Route, Lane, Lanes[Cycle[(Index + 1) % Cycle.Num()]]);
     }
-    const FVector RouteStart = Route[0];
-    Route.Add(RouteStart);
-    double Length = 0.0;
-    Distances.Add(Length);
-    for (int32 Index = 1; Index < Route.Num(); ++Index)
+    if (!LoopRoute.SetPoints(MoveTemp(Route), true))
     {
-        Length += FVector::Dist2D(Route[Index - 1], Route[Index]);
-        Distances.Add(Length);
+        return false;
     }
-    UE_LOG(LogTemp, Display, TEXT("Ranwar traffic registered a %.0f m directed left-hand circuit."), Length * 0.01);
-    return Length >= SpawnGap * 2.0;
+    UE_LOG(LogTemp, Display, TEXT("Ranwar traffic registered a %.0f m directed left-hand circuit."), LoopRoute.Distances.Last() * 0.01);
+    if (HillRoadEastbound.Points.Num() >= 2 && HillRoadEastbound.Points.Num() <= 64 && HillRoadEastbound.Directions == 1
+        && FMath::IsNearlyEqual(HillRoadEastbound.Width, 650.0)
+        && !HillRoadEastbound.Points.ContainsByPredicate([](const FVector& Point) { return Point.ContainsNaN(); }))
+    {
+        if (EastboundRoute.SetPoints(BuildLane(INDEX_NONE, HillRoadEastbound.Points, HillRoadEastbound.Width, false).Points, false))
+        {
+            UE_LOG(LogTemp, Display, TEXT("Ranwar traffic registered %.0f m of one-way Hill Road eastbound."), EastboundRoute.Distances.Last() * 0.01);
+        }
+    }
+    return true;
 }
 
 void ARanwarTraffic::Tick(float DeltaSeconds)
@@ -432,7 +453,9 @@ void ARanwarTraffic::RefreshPopulation(const APlayerController& Player)
             const FVector Position = Car->GetActorLocation();
             const double Range = FVector::DistSquared2D(PawnPosition, Position);
             const bool bStalled = State.StoppedSeconds > 10.0 && Range > FMath::Square(5200.0);
-            if ((Range > FMath::Square(ActiveRadius) || bStalled) && !Visible(Position))
+            const bool bPastEastbound = State.bEastbound && State.Distance >= EastboundRoute.Distances.Last() - 1.0;
+            // This route ends at the map boundary. A visible car has nowhere to continue.
+            if (bPastEastbound || ((Range > FMath::Square(ActiveRadius) || bStalled) && !Visible(Position)))
             {
                 Car->Destroy();
                 Car = nullptr;
@@ -447,16 +470,54 @@ void ARanwarTraffic::RefreshPopulation(const APlayerController& Player)
     {
         return;
     }
+    const bool bEastboundAvailable = !EastboundRoute.Points.IsEmpty()
+        && !ActiveCars.ContainsByPredicate([](const FTrafficState& State) { return State.bEastbound; });
+    if (bEastboundAvailable && SpawnCount > 0 && TrySpawnTraffic(PawnPosition, Visible, true))
+    {
+        return;
+    }
+    TrySpawnTraffic(PawnPosition, Visible, false);
+}
 
+bool ARanwarTraffic::TrySpawnTraffic(const FVector& PawnPosition, TFunctionRef<bool(const FVector&)> Visible, bool bEastbound)
+{
+    const FTrafficPath& Path = bEastbound ? EastboundRoute : LoopRoute;
     const bool bRickshaw = RickshawMesh && (SpawnCount % 3 == 1 || !HatchbackMesh);
     UStaticMesh* Mesh = bRickshaw ? RickshawMesh.Get() : HatchbackMesh.Get();
-    const FVector Extent = TrafficExtent(bRickshaw);
-    const double NearDistance = ClosestDistance(PawnPosition);
+    FVector Extent = TrafficExtent(bRickshaw);
+    ERanwarVehicleKind Kind = bRickshaw ? ERanwarVehicleKind::Rickshaw : ERanwarVehicleKind::Hatchback;
+    const RanwarDriverPose::FAmbientCab* Cab = nullptr;
+    if (bEastbound)
+    {
+        // The passenger van and cargo truck stay on the wider Hill Road carriageway.
+        const int32 Model = EastboundSpawnCount % 3;
+        if (Model == 0 && TataAceGoldMesh)
+        {
+            Mesh = TataAceGoldMesh.Get();
+            Extent = TataAceExtent;
+            Cab = &TataAceCab;
+        }
+        else if (Model == 1 && ErtigaTourMMesh)
+        {
+            Mesh = ErtigaTourMMesh.Get();
+            Extent = ErtigaExtent;
+            Cab = &ErtigaCab;
+        }
+        if (Cab)
+        {
+            Kind = ERanwarVehicleKind::Hatchback;
+        }
+    }
+    const double NearDistance = Path.ClosestDistance(PawnPosition);
     constexpr double SpawnOffsets[] = {4400.0, -4800.0, -7100.0, 7300.0, -9800.0, 10400.0, 13000.0, -13400.0};
     for (const double Offset : SpawnOffsets)
     {
-        const double Distance = WrapDistance(NearDistance + Offset);
-        const FVector Location = PositionAt(Distance) + FVector(0.0, 0.0, Extent.Z + GroundClearance);
+        const double Distance = Path.ResolveDistance(NearDistance + Offset);
+        if (bEastbound && (Distance < 900.0 || Distance > Path.Distances.Last() - 1800.0))
+        {
+            continue;
+        }
+        const FVector Location = Path.PositionAt(Distance) + FVector(0.0, 0.0, Extent.Z + GroundClearance);
         const double Range = FVector::DistSquared2D(PawnPosition, Location);
         if (Range < FMath::Square(2600.0) || Range > FMath::Square(14800.0)
             || (Visible(Location) && (SpawnCount > 0 || Range < FMath::Square(6000.0))))
@@ -468,7 +529,7 @@ void ARanwarTraffic::RefreshPopulation(const APlayerController& Player)
             const ARanwarTrafficCar* Other = Traffic.Car.Get();
             return Other && FVector::DistSquared2D(Other->GetActorLocation(), Location) < FMath::Square(SpawnGap);
         });
-        const FRotator Heading = DirectionAt(Distance).Rotation();
+        const FRotator Heading = Path.DirectionAt(Distance).Rotation();
         const FCollisionQueryParams SpawnQuery(SCENE_QUERY_STAT(RanwarTrafficSpawn), false);
         if (!bSpacing || GetWorld()->OverlapBlockingTestByProfile(
             Location, Heading.Quaternion(), UCollisionProfile::BlockAllDynamic_ProfileName,
@@ -481,23 +542,34 @@ void ARanwarTraffic::RefreshPopulation(const APlayerController& Player)
         Parameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
         if (ARanwarTrafficCar* Car = GetWorld()->SpawnActor<ARanwarTrafficCar>(Location, Heading, Parameters))
         {
-            Car->Configure(Mesh, NativeDriverClass, FallbackDriverMesh.Get(), bRickshaw);
-            ActiveCars.Add({Car, Distance, 0.0, 0.0});
+            Car->Configure(Mesh, NativeDriverClass, FallbackDriverMesh.Get(), Kind, Extent, Cab);
+            ActiveCars.Add({Car, Distance, 0.0, 0.0, bEastbound});
             ++SpawnCount;
+            if (bEastbound)
+            {
+                ++EastboundSpawnCount;
+            }
+            return true;
         }
-        return;
     }
+    return false;
 }
 
 void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
 {
     ARanwarTrafficCar* Car = State.Car.Get();
+    const FTrafficPath& Path = State.bEastbound ? EastboundRoute : LoopRoute;
     const FVector Origin = Car->GetActorLocation();
     const FVector Rise(0.0, 0.0, Car->GetRideHeight());
-    const FVector Direction = DirectionAt(State.Distance);
-    const FVector NextDirection = DirectionAt(State.Distance + 500.0);
+    const FVector Direction = Path.DirectionAt(State.Distance);
+    const FVector NextDirection = Path.DirectionAt(State.Distance + 500.0);
     const double Dot = FVector::DotProduct(Direction, NextDirection);
     double Target = FMath::GetMappedRangeValueClamped(FVector2D(0.84, 0.985), FVector2D(CornerSpeed, CruiseSpeed), Dot);
+    if (State.bEastbound)
+    {
+        const double Remaining = Path.Distances.Last() - State.Distance;
+        Target = FMath::Min(Target, FMath::Sqrt(2.0 * BrakeRate * FMath::Max(0.0, Remaining)));
+    }
     const UBoxComponent* Chassis = CastChecked<UBoxComponent>(Car->GetRootComponent());
     const FVector Size = Chassis->GetScaledBoxExtent();
     const ECollisionChannel Channel = Chassis->GetCollisionObjectType();
@@ -506,7 +578,7 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
     const double LookAhead = FollowGap + FMath::Square(State.Speed) / (2.0 * BrakeRate) + 75.0;
     const FCollisionShape Sensor = FCollisionShape::MakeBox(FVector(Size.X, Size.Y + 14.0, Size.Z * 0.80));
     FHitResult Ahead;
-    if (GetWorld()->SweepSingleByChannel(Ahead, Origin, PositionAt(State.Distance + LookAhead) + Rise,
+    if (GetWorld()->SweepSingleByChannel(Ahead, Origin, Path.PositionAt(State.Distance + LookAhead) + Rise,
         Car->GetActorQuat(), Channel, Sensor, Query, Responses))
     {
         const double Remaining = FMath::Max(0.0, Ahead.Distance - FollowGap);
@@ -519,8 +591,8 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
         return;
     }
     const double Travel = State.Speed * DeltaSeconds;
-    const double NextDistance = WrapDistance(State.Distance + Travel);
-    const FRotator Heading = DirectionAt(NextDistance).Rotation();
+    const double NextDistance = Path.ResolveDistance(State.Distance + Travel);
+    const FRotator Heading = Path.DirectionAt(NextDistance).Rotation();
     const FCollisionShape Footprint = FCollisionShape::MakeBox(Size - FVector(1.0));
     if (GetWorld()->OverlapBlockingTestByChannel(Origin, Heading.Quaternion(), Channel, Footprint, Query, Responses))
     {
@@ -529,10 +601,10 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
         return;
     }
     FHitResult Hit;
-    Car->SetActorLocationAndRotation(PositionAt(NextDistance) + Rise, Heading, true, &Hit);
+    Car->SetActorLocationAndRotation(Path.PositionAt(NextDistance) + Rise, Heading, true, &Hit);
     if (Hit.bBlockingHit)
     {
-        State.Distance = WrapDistance(State.Distance + Travel * Hit.Time);
+        State.Distance = Path.ResolveDistance(State.Distance + Travel * Hit.Time);
         State.Speed = 0.0;
         State.StoppedSeconds += DeltaSeconds;
         return;
@@ -541,48 +613,80 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
     State.StoppedSeconds = 0.0;
 }
 
-double ARanwarTraffic::WrapDistance(double Distance) const
+bool ARanwarTraffic::FTrafficPath::SetPoints(TArray<FVector> InPoints, bool bInClosed)
+{
+    if (InPoints.Num() < 2)
+    {
+        return false;
+    }
+    const FVector First = InPoints[0];
+    if (bInClosed)
+    {
+        InPoints.Add(First);
+    }
+    TArray<double> NewDistances;
+    NewDistances.Add(0.0);
+    for (int32 Index = 1; Index < InPoints.Num(); ++Index)
+    {
+        const double Length = NewDistances.Last() + FVector::Dist2D(InPoints[Index - 1], InPoints[Index]);
+        NewDistances.Add(Length);
+    }
+    if (NewDistances.Last() < SpawnGap * 2.0)
+    {
+        return false;
+    }
+    Points = MoveTemp(InPoints);
+    Distances = MoveTemp(NewDistances);
+    bClosed = bInClosed;
+    return true;
+}
+
+double ARanwarTraffic::FTrafficPath::ResolveDistance(double Distance) const
 {
     const double Length = Distances.Last();
+    if (!bClosed)
+    {
+        return FMath::Clamp(Distance, 0.0, Length);
+    }
     const double Wrapped = FMath::Fmod(Distance, Length);
     return Wrapped < 0.0 ? Wrapped + Length : Wrapped;
 }
 
-FVector ARanwarTraffic::PositionAt(double Distance) const
+FVector ARanwarTraffic::FTrafficPath::PositionAt(double Distance) const
 {
-    const double Wrapped = WrapDistance(Distance);
+    const double Wrapped = ResolveDistance(Distance);
     for (int32 Index = 1; Index < Distances.Num(); ++Index)
     {
         if (Wrapped < Distances[Index])
         {
             const double Span = Distances[Index] - Distances[Index - 1];
             const double Alpha = (Wrapped - Distances[Index - 1]) / Span;
-            return FMath::Lerp(Route[Index - 1], Route[Index], Alpha);
+            return FMath::Lerp(Points[Index - 1], Points[Index], Alpha);
         }
     }
-    return Route[0];
+    return Points.Last();
 }
 
-FVector ARanwarTraffic::DirectionAt(double Distance) const
+FVector ARanwarTraffic::FTrafficPath::DirectionAt(double Distance) const
 {
     return (PositionAt(Distance + 150.0) - PositionAt(Distance - 150.0)).GetSafeNormal2D();
 }
 
-double ARanwarTraffic::ClosestDistance(const FVector& Position) const
+double ARanwarTraffic::FTrafficPath::ClosestDistance(const FVector& Position) const
 {
     double Closest = 0.0;
     double Best = TNumericLimits<double>::Max();
-    for (int32 Index = 1; Index < Route.Num(); ++Index)
+    for (int32 Index = 1; Index < Points.Num(); ++Index)
     {
-        const FVector& Start = Route[Index - 1];
-        const FVector2D Delta(Route[Index] - Start);
+        const FVector& Start = Points[Index - 1];
+        const FVector2D Delta(Points[Index] - Start);
         const double Span = Delta.SizeSquared();
         if (Span <= UE_SMALL_NUMBER)
         {
             continue;
         }
         const double T = FMath::Clamp(FVector2D::DotProduct(FVector2D(Position - Start), Delta) / Span, 0.0, 1.0);
-        const double Range = FVector::DistSquared2D(Position, FMath::Lerp(Start, Route[Index], T));
+        const double Range = FVector::DistSquared2D(Position, FMath::Lerp(Start, Points[Index], T));
         if (Range < Best)
         {
             Best = Range;

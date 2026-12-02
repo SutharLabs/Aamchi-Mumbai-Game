@@ -1,0 +1,79 @@
+{
+  "asset_id": "mumbai-outdoor-electrical-feeder-pillar-blank-v001",
+  "name": "Mumbai outdoor electrical feeder pillar box",
+  "units": "metres",
+  "origin": "Ground center of the rectangular masonry plinth",
+  "axes": {
+    "blender": {
+      "up": "+Z",
+      "front": "-Y"
+    },
+    "glb": {
+      "up": "+Y",
+      "front": "+Z"
+    }
+  },
+  "source": "docs/workflows/evidence/hill-road/greybox-map/layers/carmel_roadside_cabinet.py",
+  "exporter": "tools/modeling/mumbai_roadside_red_cabinet.py",
+  "reference": "User-supplied Street View image of the red twin-door cabinet beside Apostolic Carmel Gate No. 1.",
+  "provenance": "Original mesh, lettering, stripe and notice geometry based on the visual reference.",
+  "textures": [
+    {
+      "file": "weathered_paint.jpg",
+      "license": "CC0 1.0",
+      "source": "https://ambientcg.com/a/PaintedPlaster006"
+    }
+  ],
+  "editable_parts": [
+    "body",
+    "door",
+    "edge",
+    "iron",
+    "letter",
+    "paper",
+    "stone",
+    "stripe"
+  ],
+  "layout_collision_parts": [
+    "body",
+    "stone"
+  ],
+  "glb": {
+    "node": "MumbaiOutdoorElectricalFeederPillarBlank",
+    "bounds_m": {
+      "min": [
+        -0.5400000214576721,
+        0,
+        -0.1809999942779541
+      ],
+      "max": [
+        0.5400000214576721,
+        2.048999786376953,
+        0.2800000011920929
+      ]
+    },
+    "triangles": 640,
+    "material_sections": [
+      "mat_L2_carmel_cabinet_body",
+      "mat_L2_carmel_cabinet_door",
+      "mat_L2_carmel_cabinet_edge",
+      "mat_L2_carmel_cabinet_iron",
+      "mat_L2_carmel_cabinet_letter",
+      "mat_L2_carmel_cabinet_paper",
+      "mat_L2_carmel_cabinet_stone",
+      "mat_L2_carmel_cabinet_stripe"
+    ],
+    "embedded_images": 1
+  },
+  "artifacts": {
+    "mumbai-outdoor-electrical-feeder-pillar-blank-v001.blend": {
+      "sha256": "44ddbff4ddeeb27977bea21f1e976c9938794588eba6256dabf9c3a9798c35b8",
+      "bytes": 202836
+    },
+    "mumbai-outdoor-electrical-feeder-pillar-blank-v001.glb": {
+      "sha256": "6182789767999de4117766d1a1f244326a30745b9ce72cfe294a781c0b0b7f00",
+      "bytes": 147344
+    }
+  },
+  "cabinet_number": null
+}

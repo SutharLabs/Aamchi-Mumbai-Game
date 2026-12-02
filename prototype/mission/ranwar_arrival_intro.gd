@@ -48,7 +48,7 @@ func advance(delta: float, camera: Camera3D) -> bool:
 			_player.show()
 			_player.visual.animation_player.active = true
 		var fraction := smoothstep(STEP_OUT, ON_PAVEMENT, elapsed)
-		var step := _dock + _forward * absf(Bus.FRONT_STEP.z) + _curb * 1.18
+		var step := _dock + _forward * absf(Bus.FRONT_STEP.z) + _curb * absf(Bus.FRONT_STEP.x)
 		step.y = _dock.y + Bus.FRONT_STEP.y
 		_player.global_position = step.lerp(feet, fraction)
 		var direction := _curb.lerp(_forward, smoothstep(ON_PAVEMENT - 0.65, ON_PAVEMENT, elapsed))

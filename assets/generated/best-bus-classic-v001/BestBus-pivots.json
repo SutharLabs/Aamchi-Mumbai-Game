@@ -1,0 +1,65 @@
+{
+  "axes": "Unreal local centimeters: +X forward, -Y curb/left, +Z up",
+  "door_open_yaw_degrees": {
+    "BestBusDoorFront": -90.0,
+    "BestBusDoorRear": 90.0
+  },
+  "door_opening_x_cm": [
+    292.0,
+    408.0
+  ],
+  "front_wheel_radius_cm": 47.0,
+  "pivots_cm": {
+    "BestBusDoorFront": [
+      405.5,
+      -125.8,
+      0.0
+    ],
+    "BestBusDoorRear": [
+      294.5,
+      -125.8,
+      0.0
+    ],
+    "BestBusWheelFrontLeft": [
+      225.0,
+      -116.0,
+      47.0
+    ],
+    "BestBusWheelFrontRight": [
+      225.0,
+      116.0,
+      47.0
+    ],
+    "BestBusWheelRearLeft": [
+      -296.0,
+      -116.0,
+      47.0
+    ],
+    "BestBusWheelRearRight": [
+      -296.0,
+      116.0,
+      47.0
+    ],
+    "BestBusWiperLeft": [
+      452.3,
+      -92.9,
+      265.4
+    ],
+    "BestBusWiperRight": [
+      452.3,
+      92.9,
+      265.4
+    ]
+  },
+  "rear_wheel_radius_cm": 47.0,
+  "wiper_sweep_degrees_from_park": {
+    "BestBusWiperLeft": [
+      -26.0,
+      40.0
+    ],
+    "BestBusWiperRight": [
+      26.0,
+      -40.0
+    ]
+  }
+}

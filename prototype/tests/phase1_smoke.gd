@@ -12,6 +12,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	game = Scenario.instantiate()
+	# This handling suite exercises the legacy ramp, wall and training curb.
+	game.world.force_legacy_area = true
 	root.add_child(game)
 	await _frames(30)
 	_expect(game.player.is_on_floor(), "player settles on the starting street")

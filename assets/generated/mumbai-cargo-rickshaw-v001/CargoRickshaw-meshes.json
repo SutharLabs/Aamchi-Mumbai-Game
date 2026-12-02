@@ -1,0 +1,242 @@
+{
+  "asset": "CargoRickshaw",
+  "source_basis": "Bajaj Maxima C factory proportions with the February 2026 Hill Road cargo and paint cues",
+  "reference": "https://www.bajajauto.com/three-wheelers/maxima-c/specifications",
+  "unreal_vehicle_axes": "+X forward, +Y right, +Z up",
+  "gltf_axes": "+X forward, +Y up, +Z right",
+  "factory_dimensions_m": {
+    "length": 3.23,
+    "width": 1.493,
+    "height": 1.818,
+    "wheelbase": 2.125
+  },
+  "wheel_radius_cm": 24.6,
+  "moving_pivots_unreal_cm": {
+    "CargoRickshawFork": [
+      120.0,
+      0,
+      52.0
+    ],
+    "CargoRickshawWheelFL": [
+      128.0,
+      0,
+      24.6
+    ],
+    "CargoRickshawRearWheel": [
+      -84.5,
+      0,
+      24.6
+    ],
+    "CargoRickshawWiperFront": [
+      143.6,
+      -30.4,
+      116.9
+    ],
+    "CargoRickshawTailgate": [
+      -162.1,
+      0,
+      68.5
+    ],
+    "CargoRickshawLoad": [
+      -92.0,
+      0,
+      68.7
+    ]
+  },
+  "front_wheel_mount_relative_to_fork_cm": [
+    8.0,
+    0,
+    -27.4
+  ],
+  "wiper_axis_unreal": [
+    0.857,
+    0,
+    0.515
+  ],
+  "wiper_sweep_degrees": 27,
+  "tailgate_axis_unreal": [
+    0,
+    1,
+    0
+  ],
+  "tailgate_open_degrees": -90,
+  "tailgate_collision_half_extent_unreal_cm": [
+    4.0,
+    73.0,
+    16.0
+  ],
+  "tailgate_collision_center_relative_unreal_cm": [
+    -1.0,
+    0,
+    15.3
+  ],
+  "seat_hip_unreal_cm": [
+    42.5,
+    0,
+    88.8
+  ],
+  "left_handle_unreal_cm": [
+    103.7,
+    -33.8,
+    101.7
+  ],
+  "right_handle_unreal_cm": [
+    103.7,
+    33.8,
+    101.7
+  ],
+  "parts": [
+    {
+      "file": "CargoRickshaw.glb",
+      "triangles": 104583,
+      "materials": 34,
+      "bounds_m": {
+        "min": [
+          -1.6894471645355225,
+          -0.0007621986442245543,
+          -0.7739999890327454
+        ],
+        "max": [
+          1.5714880228042603,
+          2.8719778060913086,
+          0.7739999890327454
+        ]
+      },
+      "bytes": 4314668,
+      "sha256": "18680ca9ed4fb74e4a7cdc83bd6fe54bd8c122920e72bf2ac643b2407c607f8f"
+    },
+    {
+      "file": "CargoRickshawBody.glb",
+      "triangles": 75219,
+      "materials": 29,
+      "bounds_m": {
+        "min": [
+          -1.6790000200271606,
+          0.09799999743700027,
+          -0.7739999890327454
+        ],
+        "max": [
+          1.538199782371521,
+          2.8719778060913086,
+          0.7739999890327454
+        ]
+      },
+      "bytes": 3340000,
+      "sha256": "e223eecdee16e1f1dc339e6034fc6827aa8b49f82db77772792ae355256517d4"
+    },
+    {
+      "file": "CargoRickshawFork.glb",
+      "triangles": 3528,
+      "materials": 9,
+      "bounds_m": {
+        "min": [
+          -0.2114880084991455,
+          -0.2778480648994446,
+          -0.38195472955703735
+        ],
+        "max": [
+          0.37148797512054443,
+          0.5632610321044922,
+          0.38195472955703735
+        ]
+      },
+      "bytes": 103196,
+      "sha256": "f7d8c8d278b9e4918be4e14ff45c4042081c0197d8988a9ea0674641f6ca1f4e"
+    },
+    {
+      "file": "CargoRickshawWheelFL.glb",
+      "triangles": 6000,
+      "materials": 5,
+      "bounds_m": {
+        "min": [
+          -0.24676215648651123,
+          -0.2467622011899948,
+          -0.09300000220537186
+        ],
+        "max": [
+          0.24676227569580078,
+          0.2467622011899948,
+          0.09799999743700027
+        ]
+      },
+      "bytes": 169012,
+      "sha256": "d0a132eb0011323b44ec9de2fd62ce44b41f58f5f3563ce56a25fece6331195e"
+    },
+    {
+      "file": "CargoRickshawRearWheel.glb",
+      "triangles": 11464,
+      "materials": 5,
+      "bounds_m": {
+        "min": [
+          -0.24676215648651123,
+          -0.2467622011899948,
+          -0.7229999899864197
+        ],
+        "max": [
+          0.246762216091156,
+          0.2467622011899948,
+          0.7229999899864197
+        ]
+      },
+      "bytes": 319060,
+      "sha256": "b7c53c459847fc15e36d383e745510832272c656ee0a2aad1e31d4111349e1ac"
+    },
+    {
+      "file": "CargoRickshawWiperFront.glb",
+      "triangles": 84,
+      "materials": 2,
+      "bounds_m": {
+        "min": [
+          -0.178999662399292,
+          -0.004605293273925781,
+          -0.003282308578491211
+        ],
+        "max": [
+          0.005643367767333984,
+          0.29219603538513184,
+          0.545072078704834
+        ]
+      },
+      "bytes": 4468,
+      "sha256": "f6cf3b41773782bfb435804415de30c9ba2517873bbfacb2386c70033386e070"
+    },
+    {
+      "file": "CargoRickshawTailgate.glb",
+      "triangles": 3064,
+      "materials": 6,
+      "bounds_m": {
+        "min": [
+          -0.06844711303710938,
+          -0.017000019550323486,
+          -0.7294999957084656
+        ],
+        "max": [
+          0.02500009536743164,
+          0.30699998140335083,
+          0.7294999957084656
+        ]
+      },
+      "bytes": 146764,
+      "sha256": "1e23478d90b05f560698675fe24fbd77033f9396007e79104c2eff5e1a51d8ec"
+    },
+    {
+      "file": "CargoRickshawLoad.glb",
+      "triangles": 5224,
+      "materials": 5,
+      "bounds_m": {
+        "min": [
+          -0.6504999995231628,
+          0.003000020980834961,
+          -0.7480000257492065
+        ],
+        "max": [
+          0.784000039100647,
+          1.2887492179870605,
+          0.7480000257492065
+        ]
+      },
+      "bytes": 246920,
+      "sha256": "dd809265a3f03b86da7608129b3e76249c418e6cd11eed67a3fe782b73d9a251"
+    }
+  ]
+}
