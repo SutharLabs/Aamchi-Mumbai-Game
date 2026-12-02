@@ -9,7 +9,7 @@
 
 namespace
 {
-    constexpr double WiperCycleSeconds = 1.45;
+    constexpr double VehicleWiperCycleSeconds = 1.45;
 }
 
 URanwarVehicleWipersComponent::URanwarVehicleWipersComponent()
@@ -90,7 +90,7 @@ void URanwarVehicleWipersComponent::TickComponent(float DeltaTime, ELevelTick Ti
         return;
     }
 
-    const double NextCycle = Cycle + DeltaTime / WiperCycleSeconds;
+    const double NextCycle = Cycle + DeltaTime / VehicleWiperCycleSeconds;
     if (bRunning)
     {
         Cycle = FMath::Fmod(NextCycle, 1.0);

@@ -2117,20 +2117,20 @@ namespace
                 Test.AddError(TEXT("Ranwar v1 needs its registered Nagrana footway and road network."));
                 return false;
             }
-            const TArray<FVector>& Footway = Traffic->GetMapFootway();
+            const TArray<FVector>& NagranaFootway = Traffic->GetMapFootway();
             FWalkaroundLeg& Lane = Legs.AddDefaulted_GetRef();
             Lane.Name = TEXT("Nagrana Lane from Hill Road to Waroda Road");
-            const FVector HillOut = (Footway.Last() - Footway[Footway.Num() - 2]).GetSafeNormal2D();
-            const FVector WarodaOut = (Footway[0] - Footway[1]).GetSafeNormal2D();
-            Lane.Points.Add({Footway.Last() + HillOut * 200.0});
-            for (int32 Index = Footway.Num() - 1; Index >= 0; --Index)
+            const FVector HillOut = (NagranaFootway.Last() - NagranaFootway[NagranaFootway.Num() - 2]).GetSafeNormal2D();
+            const FVector WarodaOut = (NagranaFootway[0] - NagranaFootway[1]).GetSafeNormal2D();
+            Lane.Points.Add({NagranaFootway.Last() + HillOut * 200.0});
+            for (int32 Index = NagranaFootway.Num() - 1; Index >= 0; --Index)
             {
                 const TCHAR* Photo = nullptr;
-                if (Index == Footway.Num() - 1)
+                if (Index == NagranaFootway.Num() - 1)
                 {
                     Photo = TEXT("01-Nagrana-Hill-Road-mouth");
                 }
-                else if (Index == Footway.Num() / 2)
+                else if (Index == NagranaFootway.Num() / 2)
                 {
                     Photo = TEXT("02-Nagrana-Lane");
                 }
@@ -2138,9 +2138,9 @@ namespace
                 {
                     Photo = TEXT("03-Nagrana-Waroda-Road-mouth");
                 }
-                Lane.Points.Add({Footway[Index], Photo});
+                Lane.Points.Add({NagranaFootway[Index], Photo});
             }
-            Lane.Points.Add({Footway[0] + WarodaOut * 200.0});
+            Lane.Points.Add({NagranaFootway[0] + WarodaOut * 200.0});
 
             const TArray<FRanwarTrafficRoad>& Roads = Traffic->GetRoads();
             return AddJunction(Roads[0], Roads[1], TEXT("Hill Road and St Peter's Road"), TEXT("04-Hill-Road-St-Peters-junction"))
