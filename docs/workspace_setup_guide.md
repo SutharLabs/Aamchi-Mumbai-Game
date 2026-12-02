@@ -10,6 +10,8 @@ Open this Aamchi Mumbai checkout under `C:\Suresh\Software\Labs_Apks`. The neigh
 
 [The game dependency lock](../game-dependencies.lock.json) records the shared revisions, asset ZIP digest, and hashes of the three CC0 props at their in-game paths. The same release ZIP is staged with the game under `builds/local/dependencies`. Keep the game-owned input manifest and its covered files together when moving or backing up this checkout. Generated Unreal content, exchange inputs, engine toolchains and study evidence use their local storage paths.
 
+Use [Development updates](DEVELOPMENT_UPDATES.md) for daily models, adopting shared packs, and updating the workflow pin.
+
 ## Windows Development build
 
 From the game root, with Unreal Engine 5.8.4, Visual Studio C++ Build Tools and the Windows SDK installed, use the checked source and staged maps.

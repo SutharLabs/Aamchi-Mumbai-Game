@@ -21,6 +21,8 @@ Open the Godot project for rapid source playtests or rebuilding local developmen
 
 | Document | Purpose |
 |---|---|
+| [Workspace setup guide](docs/workspace_setup_guide.md) | Local checkout, dependencies, engine setup, and build commands |
+| [Development updates](docs/DEVELOPMENT_UPDATES.md) | Daily asset work, adopting a shared pack, and updating shared workflows |
 | [Project record](docs/PROJECT_RECORD.md) | User requirements, decisions versus proposals, completed evidence, open decisions and risks |
 | [Open-world specification](docs/OPEN_WORLD_GAME_SPEC.md) | Requirements, acceptance checks, engineering budgets and implementation work orders |
 | [Phase progress](docs/PHASE_PROGRESS.md) | Current status, completed evidence, remaining tasks, dependencies and exit gate for all seven phases |
