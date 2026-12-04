@@ -84,8 +84,8 @@ func _build_bodywork() -> void:
 	var paint := RickshawDetail.finish("RickshawBlackEnamel", "23282a", 0.44, 0.09)
 	var yellow := RickshawDetail.finish("RickshawMumbaiYellow", "efb51d", 0.50, 0.07)
 	var fabric := RickshawDetail.canvas_finish()
-	var seat := RickshawDetail.finish("RickshawWeatheredVinyl", "4d3b33", 0.61)
-	var seam := RickshawDetail.finish("RickshawVinylPiping", "69574b", 0.73)
+	var seat := RickshawDetail.finish("RickshawWeatheredVinyl", "3a3735", 0.59)
+	var seam := RickshawDetail.finish("RickshawVinylPiping", "625a50", 0.73)
 	var trim := RickshawDetail.finish("RickshawDarkMetal", "53595b", 0.54, 0.38)
 	var tire := RickshawDetail.finish("RickshawTyreRubber", "1d2022", 0.84)
 	var bar_material := RickshawDetail.finish("RickshawMouldedControls", "252b2c", 0.63)
@@ -199,11 +199,19 @@ func _build_cabin(yellow: Material, fabric: Material, seat: Material, bar_materi
 		Vector3(0.452, 0.496, -0.986), Vector3(0.415, 0.466, -1.004),
 	])
 	BodyMesh.faces(self, "SlopedWindscreen", [windscreen], glazing)
+	var pressed_surround: Array[PackedVector3Array] = []
+	var flange := PackedVector3Array()
+	for point: Vector3 in windscreen:
+		var shoulder := (point.y - 0.744) * 0.132
+		flange.append(Vector3(point.x * 1.070, point.y + shoulder, point.z + shoulder * 0.635 + 0.016))
 	for index in range(windscreen.size()):
+		var next := (index + 1) % windscreen.size()
 		var a := windscreen[index]
-		var b := windscreen[(index + 1) % windscreen.size()]
-		BodyMesh.bar(self, "WindscreenYellowPressedRim", a + Vector3(0, 0, 0.009), b + Vector3(0, 0, 0.009), 0.027, yellow)
-		BodyMesh.bar(self, "GlazingRubberSeal", a - Vector3(0, 0, 0.009), b - Vector3(0, 0, 0.009), 0.010, bar_material)
+		var b := windscreen[next]
+		pressed_surround.append(PackedVector3Array([a, b, flange[next], flange[index]]))
+		BodyMesh.bar(self, "RolledYellowWindscreenFlange", flange[index], flange[next], 0.008, yellow)
+		BodyMesh.bar(self, "FlatGlazingRubberSeal", a - Vector3(0, 0, 0.005), b - Vector3(0, 0, 0.005), 0.007, bar_material)
+	BodyMesh.faces(self, "WindscreenPressedSteelSurround", pressed_surround, yellow)
 	RickshawDetail.loft(self, "StretchedBlackCanopy", [
 		_canopy_ring(-0.711, 0.475, 1.017, 1.076),
 		_canopy_ring(-0.693, 0.503, 1.022, 1.091),
@@ -223,7 +231,7 @@ func _build_cabin(yellow: Material, fabric: Material, seat: Material, bar_materi
 	for side: float in [-1.0, 1.0]:
 		BodyMesh.bar(self, "CurvedSideEdge", Vector3(side * 0.536, 0.993, -0.598), Vector3(side * 0.604, 0.979, 0.31), 0.017, bar_material)
 		BodyMesh.bar(self, "RearSideEdge", Vector3(side * 0.604, 0.979, 0.31), Vector3(side * 0.596, 0.945, 1.18), 0.017, bar_material)
-		BodyMesh.bar(self, "FrontCabPillar", Vector3(side * 0.490, 0.347, -0.929), Vector3(side * 0.510, 1.005, -0.650), 0.025, yellow)
+		BodyMesh.bar(self, "FrontCabPillar", Vector3(side * 0.490, 0.347, -0.929), Vector3(side * 0.510, 1.005, -0.650), 0.018, yellow)
 		BodyMesh.bar(self, "CanopyRearPole", Vector3(side * 0.544, 0.220, 1.204), Vector3(side * 0.584, 0.974, 1.180), 0.024, bar_material)
 		BodyMesh.bar(self, "PassengerStep", Vector3(side * 0.502, -0.187, -0.11), Vector3(side * 0.565, -0.170, 0.54), 0.021, trim)
 		BodyMesh.bar(self, "MirrorStalk", Vector3(side * 0.507, 0.650, -0.795), Vector3(side * 0.649, 0.737, -0.807), 0.012, trim)
@@ -231,6 +239,9 @@ func _build_cabin(yellow: Material, fabric: Material, seat: Material, bar_materi
 		shell.rotation.y = side * 0.095
 		var mirror := _oval("ConvexMirrorGlass", Vector3(side * 0.650, 0.756, -0.798), Vector3(0.088, 0.091, 0.012), trim)
 		mirror.rotation.y = side * 0.095
+		for station: Vector3 in [Vector3(0.571, 0.998, -0.510), Vector3(0.600, 0.986, 0.146), Vector3(0.609, 0.975, 0.721)]:
+			BodyMesh.bar(self, "CanopyRetainerFold", Vector3(side * station.x, station.y - 0.036, station.z),
+				Vector3(side * station.x, station.y + 0.014, station.z + 0.005), 0.009, fabric)
 	_build_back_curtain(fabric, glazing, bar_material)
 	_build_seats(seat, bar_material)
 	BodyMesh.bar(self, "SteeringStem", Vector3(0.0, -0.032, -0.767), Vector3(0.0, 0.378, -0.555), 0.033, trim)
@@ -386,7 +397,13 @@ func _build_lighting(trim: Material, rim: Material) -> void:
 		_add_box("RearAmberSignalLens", Vector3(0.081, 0.041, 0.009), Vector3(side * 0.462, 0.204, 1.307), turn_lens)
 		_add_box("RearReflectorStrip", Vector3(0.079, 0.018, 0.009), Vector3(side * 0.462, 0.076, 1.307), _brake_material)
 		for rib in range(4):
-			_add_box("RearLampMoulding", Vector3(0.077, 0.002, 0.0018), Vector3(side * 0.462, 0.115 + 0.013 * rib, 1.312), rim)
+			_add_box("RearStopLensMoulding", Vector3(0.077, 0.0015, 0.0018),
+				Vector3(side * 0.462, 0.115 + 0.013 * rib, 1.312), _brake_material)
+		for rib in range(-2, 3):
+			_add_box("RearAmberLensMoulding", Vector3(0.0013, 0.033, 0.0017),
+				Vector3(side * 0.462 + rib * 0.013, 0.204, 1.312), turn_lens)
+		_add_box("RearLensHousingDivider", Vector3(0.082, 0.004, 0.002),
+			Vector3(side * 0.462, 0.177, 1.312), trim)
 
 
 func _oval(label: String, at: Vector3, size: Vector3, material: Material) -> MeshInstance3D:

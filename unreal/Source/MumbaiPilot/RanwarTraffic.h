@@ -5,9 +5,12 @@
 #include "Templates/SubclassOf.h"
 #include "RanwarTraffic.generated.h"
 
+class ARanwarTrafficSignal;
+
 class APlayerController;
 class UBoxComponent;
 class UPoseableMeshComponent;
+class URanwarVehicleHeadlamps;
 class URanwarVehicleWipersComponent;
 class USkeletalMesh;
 class UStaticMesh;
@@ -72,6 +75,8 @@ private:
     TObjectPtr<UStaticMeshComponent> Body;
     UPROPERTY()
     TObjectPtr<URanwarVehicleWipersComponent> GlassWipers;
+    UPROPERTY()
+    TObjectPtr<URanwarVehicleHeadlamps> Headlamps;
 
     UPROPERTY()
     TObjectPtr<UPoseableMeshComponent> SeatedDriver;
@@ -89,6 +94,7 @@ public:
     ARanwarTraffic();
     const TArray<FRanwarTrafficRoad>& GetRoads() const { return Roads; }
     const FRanwarTrafficRoad& GetHillRoadEastbound() const { return HillRoadEastbound; }
+    const TArray<FVector>& GetHillRoadEastboundDriveLane() const { return EastboundRoute.Points; }
     const FRanwarTrafficRoad& GetHillRoadWestExit() const { return HillRoadWestExit; }
     const TArray<FVector>& GetMapFootway() const { return MapFootway; }
     const TArray<FRanwarTrafficRoad>& GetBandraJunctionRoads() const { return BandraJunctionRoads; }
@@ -214,6 +220,7 @@ private:
     FTrafficPath LoopRoute;
     FTrafficPath EastboundRoute;
     TArray<FTrafficState> ActiveCars;
+    TArray<TWeakObjectPtr<ARanwarTrafficSignal>> Signals;
     double RefreshTime = 0.0;
     int32 SpawnCount = 0;
     int32 EastboundSpawnCount = 0;

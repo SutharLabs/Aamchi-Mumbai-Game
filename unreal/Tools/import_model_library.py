@@ -212,6 +212,16 @@ def import_model_library(root):
         total += 1
     if import_feeder_pillar(root) is not None:
         total += 1
+    from import_mumbai_street_trees import SOURCE as STREET_TREE_SOURCE, import_mumbai_street_trees
+    if (root / STREET_TREE_SOURCE).is_dir():
+        import_mumbai_street_trees(root)
+        total += 1
+    from import_mumbai_street_furniture_blueprints import import_mumbai_street_furniture_blueprints
+    from import_mumbai_streetlights import SOURCE as STREETLIGHT_SOURCE
+    from import_mumbai_traffic_signals import ASSET_ID as TRAFFIC_SIGNAL_SOURCE
+    if (root / STREETLIGHT_SOURCE).is_dir() and (root / "assets" / "generated" / TRAFFIC_SIGNAL_SOURCE).is_dir():
+        import_mumbai_street_furniture_blueprints(root)
+        total += 2
     unreal.log(f"Ranwar model library ready with {total} source groups.")
 
 

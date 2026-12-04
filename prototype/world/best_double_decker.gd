@@ -21,6 +21,7 @@ var _paint_shadow := _material("70282a", 0.70, 0.12)
 var _pressed_grille := _material("4f5150", 0.59, 0.40)
 var _silver_gutter := _material("8a918d", 0.49, 0.39)
 var _rear_destination: StandardMaterial3D
+var _front_number: StandardMaterial3D
 
 
 func _ready() -> void:
@@ -33,10 +34,13 @@ func _ready() -> void:
 	SurfaceDetail.apply(_rubber, SurfaceDetail.Kind.RUBBER)
 	SurfaceDetail.apply(_tire_sidewall, SurfaceDetail.Kind.RUBBER)
 	SurfaceDetail.apply(_tire_tread, SurfaceDetail.Kind.TREAD)
+	SurfaceDetail.apply(_sealed_glass, SurfaceDetail.Kind.SEALED_BEAM)
 	_build_livery_finishes()
-	_destination_sign = _livery_texture(Vector2i(448, 96), "#1c2325", [
-		["310", "#ffb854", Vector2(63, 50), Vector2(98, 64)],
-		["BANDRA", "#ffb854", Vector2(266, 49), Vector2(260, 58)],
+	_destination_sign = _livery_texture(Vector2i(352, 112), "#28302d", [
+		["BANDRA", "#e1d8bc", Vector2(176, 56), Vector2(288, 65)],
+	])
+	_front_number = _livery_texture(Vector2i(112, 112), "#28302d", [
+		["310", "#e1d8bc", Vector2(56, 56), Vector2(86, 70)],
 	])
 	_rear_destination = _livery_texture(Vector2i(400, 96), "#292d2c", [
 		["310", "#dfc68c", Vector2(66, 47), Vector2(90, 57)],
@@ -90,7 +94,7 @@ func _build_double_side(side: float) -> void:
 	_side_band(side, SIDE_FRONT, SIDE_REAR, 3.18, 3.35, _belt, 1.254)
 	_side_band(side, SIDE_FRONT, SIDE_REAR, 4.43, 4.55, _paint)
 	_side_band(side, SIDE_FRONT, SIDE_REAR, 4.539, 4.565, _silver_gutter, 1.250)
-	_side_band(side, SIDE_FRONT, SIDE_REAR, 2.716, 2.742, _paint_shadow, 1.255)
+	_interdeck_pressed_joins(side)
 	_side_band(side, SIDE_FRONT, lower_end, 0.416, 0.440, _paint_shadow, 1.254)
 	_double_window_row(side, SIDE_FRONT, -3.26, 1.63, 2.55, 1, false)
 	_double_window_row(side, -3.26, lower_end, 1.63, 2.55, 7 if side < 0.0 else 8, true)
@@ -100,6 +104,7 @@ func _build_double_side(side: float) -> void:
 		_side_band(side, PORTAL_FRONT - 0.036, PORTAL_FRONT, SIDE_SKIRT, PORTAL_HEAD, _paint, 1.246)
 		_box(Vector3(-1.229, 2.673, (PORTAL_FRONT + PORTAL_REAR) * 0.5), Vector3(0.064, 0.032, PORTAL_REAR - PORTAL_FRONT), _silver_gutter)
 		_box(Vector3(-1.206, 1.455, PORTAL_FRONT - 0.020), Vector3(0.071, 2.40, 0.039), _paint_shadow)
+		_platform_destination()
 	else:
 		_panel_seam(side, -3.25, 0.93, 0.80, Vector2(0.79, 0.92))
 	_livery_oval(Vector3(side * 1.258, 1.104, 0.51), Vector2(0.68, 0.328), side * PI * 0.5)
@@ -107,6 +112,27 @@ func _build_double_side(side: float) -> void:
 		_panel_seam(side, z, 0.642, 0.49, Vector2(0.76, 0.26))
 	_mirror(side)
 	_rivet_rows(side, lower_end)
+
+
+func _interdeck_pressed_joins(side: float) -> void:
+	_side_band(side, SIDE_FRONT + 0.006, SIDE_REAR - 0.006, 2.717, 2.733, _paint_shadow, 1.254)
+	for index in 13:
+		var z := SIDE_FRONT + 0.39 + index * 0.63
+		_box(Vector3(side * 1.256, 2.732, z), Vector3(0.014, 0.018, 0.43), _paint)
+		for screw: float in [-0.190, 0.190]:
+			_box(Vector3(side * 1.265, 2.732, z + screw), Vector3(0.007, 0.012, 0.013), _grille_metal)
+	for z: float in [-3.26, -1.35, 0.54, 2.47, 3.94]:
+		_box(Vector3(side * 1.252, 2.957, z), Vector3(0.010, 0.424, 0.010), _paint_shadow)
+
+
+func _platform_destination() -> void:
+	const FORWARD_BADGE := 2.963
+	const ROUTE_SIGN := 3.674
+	var side_yaw := -PI * 0.5
+	_end_plate(Vector3(-1.254, 2.963, FORWARD_BADGE), Vector2(0.272, 0.213), 0.052, _paint_shadow, side_yaw)
+	_end_plate(Vector3(-1.262, 2.963, FORWARD_BADGE), Vector2(0.227, 0.166), 0.039, _best_badge, side_yaw)
+	_end_plate(Vector3(-1.254, 2.968, ROUTE_SIGN), Vector2(1.025, 0.251), 0.067, _paint_shadow, side_yaw)
+	_end_plate(Vector3(-1.263, 2.968, ROUTE_SIGN), Vector2(0.965, 0.202), 0.051, _rear_destination, side_yaw)
 
 
 func _side_band(side: float, start: float, finish: float, low: float, high: float,
@@ -309,6 +335,11 @@ func _end_window_row(z: float, low: float, high: float, rails: bool) -> void:
 func _build_double_nose() -> void:
 	_end_band(NOSE_Z, 0.44, 1.550, _paint)
 	_end_band(NOSE_Z - 0.004, 1.46, 1.543, _belt)
+	var chevron := SurfaceTool.new()
+	chevron.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_skin_patch(chevron, PackedVector3Array([Vector3(-1.033, 1.462, NOSE_Z - 0.006),
+		Vector3(1.033, 1.462, NOSE_Z - 0.006), Vector3(0, 0.564, NOSE_Z - 0.006)]), Vector3.FORWARD)
+	_cabin_surface(chevron, _belt)
 	_end_window_row(NOSE_Z, 1.55, 2.53, false)
 	_end_band(NOSE_Z, 2.53, 3.35, _paint)
 	_end_band(NOSE_Z - 0.010, 3.181, 3.341, _belt)
@@ -316,18 +347,23 @@ func _build_double_nose() -> void:
 	_end_band(NOSE_Z, 4.43, 4.55, _paint)
 	for side: float in [-1.0, 1.0]:
 		_box(Vector3(side * 0.535, 1.770, NOSE_Z - 0.019), Vector3(0.903, 0.035, 0.027), _window_surround)
-		_disc(Vector3(side * 0.815, 0.708, NOSE_Z - 0.017), 0.108, _lamp, -1.0)
+		_sealed_beam(Vector3(side * 0.815, 0.708, NOSE_Z - 0.012), 0.108)
 		_disc(Vector3(side * 0.984, 0.959, NOSE_Z - 0.013), 0.046, _indicator, -1.0)
 		_disc(Vector3(side * 0.983, 0.847, NOSE_Z - 0.013), 0.032, _lamp, -1.0)
 		for i in 7:
 			_box(Vector3(side * 0.825, 1.155 + i * 0.037, NOSE_Z - 0.012), Vector3(0.319, 0.012, 0.022), _pressed_grille)
-	_end_plate(Vector3(0.0, 2.968, NOSE_Z - 0.014), Vector2(1.81, 0.323), 0.071, _paint_shadow)
-	_end_plate(Vector3(0.0, 2.968, NOSE_Z - 0.026), Vector2(1.69, 0.262), 0.055, _destination_sign)
+	_front_route_housings()
 	_end_plate(Vector3(0, 1.005, NOSE_Z - 0.014), Vector2(1.15, 0.798), 0.12, _pressed_grille)
 	_end_plate(Vector3(0, 1.006, NOSE_Z - 0.023), Vector2(1.04, 0.689), 0.096, _grille_shadow)
 	for i in 16:
-		var w := lerpf(0.52, 0.98, minf(1.0, i * 0.118))
-		_box(Vector3(0, 0.705 + i * 0.039, NOSE_Z - 0.034), Vector3(w, 0.016, 0.025), _pressed_grille)
+		var y := 0.705 + i * 0.039
+		var half_width := lerpf(0.26, 0.49, minf(1.0, i * 0.118))
+		var center := minf(half_width, 1.033 * (y - 0.564) / (1.462 - 0.564))
+		_box(Vector3(0, y, NOSE_Z - 0.034), Vector3(center * 2.0, 0.016, 0.025), _belt)
+		if half_width > center + 0.002:
+			for side: float in [-1.0, 1.0]:
+				_box(Vector3(side * (half_width + center) * 0.5, y, NOSE_Z - 0.034),
+					Vector3(half_width - center, 0.016, 0.025), _paint)
 	for side: float in [-1.0, 1.0]:
 		var ferrule := _box(Vector3(side * 0.099, 1.028, NOSE_Z - 0.049), Vector3(0.048, 0.333, 0.021), _silver_gutter)
 		ferrule.rotation.z = side * 0.44
@@ -336,26 +372,43 @@ func _build_double_nose() -> void:
 	_end_plate(Vector3(0.826, 0.548, NOSE_Z - 0.029), Vector2(0.244, 0.143), 0.014, _tail_registration)
 
 
+func _front_route_housings() -> void:
+	var press := SurfaceTool.new()
+	press.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_skin_patch(press, PackedVector3Array([Vector3(-1.024, 2.763, NOSE_Z - 0.007),
+		Vector3(1.024, 2.763, NOSE_Z - 0.007), Vector3(0.955, 2.593, NOSE_Z - 0.041),
+		Vector3(-0.955, 2.593, NOSE_Z - 0.041)]), Vector3.FORWARD)
+	_skin_patch(press, PackedVector3Array([Vector3(-0.955, 2.593, NOSE_Z - 0.041),
+		Vector3(0.955, 2.593, NOSE_Z - 0.041), Vector3(1.025, 2.558, NOSE_Z - 0.006),
+		Vector3(-1.025, 2.558, NOSE_Z - 0.006)]), Vector3.FORWARD)
+	_cabin_surface(press, _paint)
+	_end_plate(Vector3(0.240, 2.984, NOSE_Z - 0.014), Vector2(0.789, 0.279), 0.066, _paint_shadow)
+	_end_plate(Vector3(0.240, 2.984, NOSE_Z - 0.026), Vector2(0.743, 0.230), 0.053, _destination_sign)
+	_end_plate(Vector3(-0.564, 2.984, NOSE_Z - 0.014), Vector2(0.313, 0.287), 0.065, _paint_shadow)
+	_end_plate(Vector3(-0.564, 2.984, NOSE_Z - 0.026), Vector2(0.271, 0.237), 0.051, _front_number)
+
+
 func _build_double_tail() -> void:
 	_end_band(TAIL_Z, 0.47, 1.46, _paint)
 	_end_band(TAIL_Z, 1.46, 1.63, _belt)
-	_end_window_row(TAIL_Z, 1.63, 2.54, true)
+	_end_window_row(TAIL_Z, 1.63, 2.54, false)
 	_end_band(TAIL_Z, 2.54, 3.35, _paint)
 	_end_band(TAIL_Z + 0.004, 3.181, 3.341, _belt)
-	_end_window_row(TAIL_Z, 3.35, 4.43, true)
+	_end_window_row(TAIL_Z, 3.35, 4.43, false)
 	_end_band(TAIL_Z, 4.43, 4.55, _paint)
-	_end_plate(Vector3(0.096, 2.942, TAIL_Z + 0.013), Vector2(1.106, 0.259), 0.047, _rear_destination)
-	_end_plate(Vector3(-0.615, 2.943, TAIL_Z + 0.014), Vector2(0.262, 0.170), 0.047, _best_badge)
-	_end_plate(Vector3(0, 0.788, TAIL_Z + 0.023), Vector2(0.250, 0.166), 0.017, _tail_registration)
+	for y: float in [2.696, 2.748]:
+		_box(Vector3(0, y, TAIL_Z + 0.007), Vector3(2.059, 0.014, 0.015), _paint_shadow)
+	_end_plate(Vector3(0.819, 1.161, TAIL_Z + 0.023), Vector2(0.247, 0.169), 0.017, _tail_registration)
 	for side: float in [-1.0, 1.0]:
-		_box(Vector3(side * 0.846, 1.010, TAIL_Z + 0.018), Vector3(0.259, 0.154, 0.042), _paint_shadow)
-		_disc(Vector3(side * 0.783, 1.017, TAIL_Z + 0.037), 0.047, _brake, 1.0)
-		_disc(Vector3(side * 0.905, 1.017, TAIL_Z + 0.037), 0.042, _indicator, 1.0)
+		_end_plate(Vector3(side * 0.822, 0.975, TAIL_Z + 0.012), Vector2(0.369, 0.157), 0.024, _sash_metal)
+		_disc(Vector3(side * 0.712, 0.975, TAIL_Z + 0.007), 0.045, _lamp, 1.0)
+		_disc(Vector3(side * 0.822, 0.975, TAIL_Z + 0.007), 0.045, _brake, 1.0)
+		_disc(Vector3(side * 0.930, 0.975, TAIL_Z + 0.007), 0.045, _indicator, 1.0)
 		_disc(Vector3(side * 0.901, 0.698, TAIL_Z + 0.013), 0.029, _brake, 1.0)
 	_box(Vector3(0, 0.465, TAIL_Z + 0.006), Vector3(2.12, 0.095, 0.085), _roof_silver)
 
 
-func _end_plate(at: Vector3, size: Vector2, radius: float, material: Material) -> void:
+func _end_plate(at: Vector3, size: Vector2, radius: float, material: Material, yaw := NAN) -> void:
 	var points := PackedVector3Array([Vector3.ZERO])
 	var uvs := PackedVector2Array([Vector2(0.5, 0.5)])
 	var contour := _rounded_outline(size, radius)
@@ -371,7 +424,7 @@ func _end_plate(at: Vector3, size: Vector2, radius: float, material: Material) -
 	mesh.mesh = panel.commit()
 	mesh.material_override = material
 	mesh.position = at
-	mesh.rotation.y = PI if at.z < 0.0 else 0.0
+	mesh.rotation.y = (PI if at.z < 0.0 else 0.0) if is_nan(yaw) else yaw
 	add_child(mesh)
 
 

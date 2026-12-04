@@ -71,34 +71,169 @@ def projected_patch(v, label, outline, radii, surface, finish, *, reverse=False)
     return v.mesh(label, points, faces, finish, smooth=True)
 
 
-def window_group(v, side, surround):
+FRONT_DOOR_OUTER = (
+    (1.024, .781, 1.059), (.871, .765, 1.213), (.724, .750, 1.429), (.561, .734, 1.548),
+    (.502, .728, 1.591), (.456, .724, 1.612), (.413, .722, 1.625),
+    (.322, .718, 1.652), (.248, .722, 1.650), (.163, .726, 1.650),
+    (.069, .730, 1.650), (-.049, .732, 1.643), (-.119, .733, 1.638),
+    (-.110, .742, 1.565), (-.100, .821, 1.229), (-.091, .847, 1.106),
+    (.206, .852, 1.090), (.693, .838, 1.065), (1.024, .781, 1.059),
+)
+FRONT_DOOR_GLASS = (
+    (.926, .784, 1.104), (.812, .769, 1.230), (.674, .752, 1.405), (.518, .737, 1.521),
+    (.463, .732, 1.562), (.425, .729, 1.581), (.387, .730, 1.594),
+    (.310, .732, 1.621), (.245, .730, 1.621), (.159, .731, 1.620),
+    (.077, .732, 1.619), (-.068, .735, 1.620), (-.074, .738, 1.601),
+    (-.080, .749, 1.570), (-.058, .816, 1.237), (-.060, .834, 1.128),
+    (.226, .837, 1.118), (.753, .823, 1.094), (.926, .784, 1.104),
+)
+DOOR_CURVE_STEPS = 12
+
+
+def front_door_curve(controls, side):
+    """Sample the stamped gaps and inner opening at corresponding curve parameters."""
+    outline = []
+    for index in range(0, len(controls) - 1, 3):
+        a, b, c, d = (Vector(p) for p in controls[index:index + 4])
+        for step in range(DOOR_CURVE_STEPS):
+            t = step / DOOR_CURVE_STEPS
+            s = 1 - t
+            x, y, z = a * s ** 3 + b * (3 * s * s * t) + c * (3 * s * t * t) + d * t ** 3
+            outline.append((x, side * y, z))
+    return outline
+
+
+def windscreen_point(height, across):
+    # Map each upper corner onto an elliptical fillet. The top and side arrive
+    # at the same tangent, which keeps the corner round from oblique views.
+    corner_width, corner_height = .105, .135
+    u = max(0., (abs(across) - (1 - corner_width)) / corner_width)
+    v = max(0., (height - (1 - corner_height)) / corner_height)
+    across = math.copysign(
+        abs(across) - corner_width * u * (1 - math.sqrt(1 - .5 * v * v)), across)
+    height -= corner_height * v * (1 - math.sqrt(1 - .5 * u * u))
+
+    width = .737 - .081 * height + .008 * math.sin(math.pi * height)
+    square = across * across
+    upper = max(0., (height - .65) / .35)
+    upper = upper * upper * (3 - 2 * upper)
+    base = .559 * height + (.008 * (1 - height) ** 5 - .034 * height ** 6 * (1 - upper)) * square ** 4
+    x = 1.027 - (.565 / .535) * base - .038 * square - upper * (.015 + .009 * square)
+    # Two photo views support a shallower centre rise while keeping the side
+    # edge and the glass-to-pillar fillets at their fitted positions.
+    z = 1.072 + base + .012 * square + upper * (.022 - .031 * square - .008 * (1 - square) ** 2)
+    return x, width * across, z
+
+
+def windscreen_outline(rows):
+    return [*rows[0], *(row[-1] for row in rows[1:]), *reversed(rows[-1][:-1]),
+            *(row[0] for row in reversed(rows[1:-1]))]
+
+
+def front_windscreen(v, grid):
+    """Form the bowed pane and its painted frame from the same rounded outline."""
+    side_steps = 2 * DOOR_CURVE_STEPS
+    lateral_steps = 56
+    across = [2 * i / lateral_steps - 1 for i in range(lateral_steps + 1)]
+    door = front_door_curve(FRONT_DOOR_OUTER, 1)
+    low = door[0][2]
+    high = door[side_steps][2]
+    # Pair glass and door stations by height to keep the pressed shoulder untwisted.
+    heights = [(p[2] - low) / (high - low) for p in door[:side_steps + 1]]
+    outer_pane = [[windscreen_point(height, u) for u in across] for height in heights]
+    clear_pane = [[windscreen_point(.027 + .947 * height, u * .973) for u in across] for height in heights]
+    grid(v, "Compound-curved bonded windshield", clear_pane, "glass", reverse=True)
+    border = list(zip(windscreen_outline(outer_pane), windscreen_outline(clear_pane), strict=True))
+    # The ceramic border and glass occupy adjacent faces on one curved surface.
+    grid(v, "Flush bonded windshield black ceramic border", [*border, border[0]], "trim")
+
+    x, width, z = door[side_steps]
+    roof_front = [(x + .010 * (1 - u * u), width * u, z + .049 * (1 - u * u)) for u in across]
+    pane = [*(row[0] for row in outer_pane[:-1]), *outer_pane[-1],
+            *(row[-1] for row in reversed(outer_pane[:-1]))]
+    outline = [*((x, -y, z) for x, y, z in door[:side_steps]), *roof_front,
+               *reversed(door[:side_steps])]
+    frame = []
+    for (px, py, pz), outer in zip(pane, outline, strict=True):
+        inside = Vector((px, py, pz))
+        outer = Vector(outer)
+        upper = min(1., max(0., (pz - 1.43) / .17))
+        crown = (.025 - .006 * (py / .737) ** 2) * (1 - .76 * upper * upper * (3 - 2 * upper))
+        roll = Vector((.72, .25 * py / .737, .69))
+        frame.append([tuple(inside.lerp(outer, u) + roll * (crown * math.sin(math.pi * u)))
+                      for u in (0., .11, .24, .39, .55, .71, .86, 1.)])
+    grid(v, "Continuous rolled windshield header and steel A-pillars", frame, "paint")
+
+    front_roof = [roof_front]
+    for x, width, z in door[side_steps + 1:4 * DOOR_CURVE_STEPS + 1]:
+        rise = min(1.690 - z, .049 + .019 * min(1., (.413 - x) / .535))
+        front_roof.append([(x + .010 * (1 - u * u), width * u, z + rise * (1 - u * u)) for u in across])
+    aft_roof = [
+        (-1.849, .662, 1.562, .052), (-1.634, .711, 1.593, .062),
+        (-1.262, .723, 1.614, .064), (-.687, .737, 1.624, .066), (-.396, .736, 1.631, .063),
+    ]
+    aft_rows = [[(x, width * u, z + rise * (1 - u * u)) for u in across] for x, width, z, rise in aft_roof]
+    # Keep the nominal 1.690 m roof height and roll the shoulders in toward the glass.
+    grid(v, "Pressed roof sharing the windshield header edge", [*aft_rows, *reversed(front_roof)], "paint")
+
+    for side in (-1, 1):
+        shaped = frame[:side_steps + 1] if side < 0 else list(reversed(frame[-side_steps - 1:]))
+        grid(v, "Moulded inner A-pillar closeout", [
+            [(x - .009, y - side * .010, z), (xx - .013, yy - side * .025, zz - .012)]
+            for (x, y, z), *_, (xx, yy, zz) in shaped
+        ], "plastic", reverse=side < 0)
+        foot = shaped[0]
+        glass_corner = outer_pane[0][0 if side < 0 else -1]
+        return_rows = []
+        for t in COWL_SECTIONS:
+            cowl_delta = Vector(cowl_point(glass_corner, side, t)) - Vector(foot[0])
+            wing_delta = Vector((.033 * t, side * .051 * t, -.028 * t + .008 * math.sin(math.pi * t)))
+            return_rows.append([tuple(Vector(p) + cowl_delta.lerp(wing_delta, i / (len(foot) - 1)))
+                                for i, p in enumerate(foot)])
+        grid(v, "Rolled A-pillar foot meeting the bonnet and mirror sail", return_rows, "paint",
+             reverse=side < 0)
+        grid(v, "Folded painted scuttle end under the pillar and fixed wing", [
+            [(.999, side * .753, 1.013), (1.018, side * .806, 1.015), (1.017, side * .846, 1.027)],
+            [(1.027, side * .753, 1.039), (1.040, side * .806, 1.038), (1.057, side * .846, 1.033)],
+        ], "paint", reverse=side > 0)
+    return outer_pane
+
+
+def window_group(v, side, surround, grid):
+    outer = front_door_curve(FRONT_DOOR_OUTER, side)
+    opening = front_door_curve(FRONT_DOOR_GLASS, side)
+    front_header_end = 4 * DOOR_CURVE_STEPS
+    belt_start = 5 * DOOR_CURVE_STEPS
+    frame = list(zip([*outer, outer[0]], [*opening, opening[0]], strict=True))
+    brow = frame[:front_header_end + 1]
+    grid(v, "Painted door brow and swept opening", brow, "paint", reverse=side > 0)
+    grid(v, "Dark inner door-header trim", [
+        [(x - .002, y - side * .010, z) for x, y, z in row] for row in brow
+    ], "plastic", reverse=side < 0)
+    grid(v, "Satin door-side B-pillar", frame[front_header_end:belt_start + 1], "satin", reverse=side > 0)
+    grid(v, "Front door belt below the glass", frame[belt_start:], "paint", reverse=side > 0)
+    v.glass("Raked front door glass", opening if side < 0 else list(reversed(opening)), border=.0037)
+    v.tube("Fine front door shutline", [(x, y + side * .001, z + .0005) for x, y, z in outer[:belt_start + 1]],
+           "seam", .0014, smooth=False)
+
     inner = (
-        [(.896, .776, 1.090), (.745, .752, 1.283), (.545, .730, 1.427),
-         (.342, .717, 1.531), (.126, .710, 1.575), (-.037, .714, 1.583),
-         (.012, .836, 1.126)],
-        [(-.202, .832, 1.140), (-.197, .716, 1.583), (-.998, .713, 1.565),
-         (-1.082, .829, 1.198)],
+        [(-.153, .834, 1.138), (-.151, .731, 1.607), (-1.010, .720, 1.587),
+         (-1.112, .831, 1.192)],
         [(-1.312, .815, 1.215), (-1.213, .710, 1.548), (-1.554, .694, 1.537),
          (-1.717, .685, 1.493), (-1.641, .751, 1.385), (-1.504, .805, 1.236)],
     )
     boundary = (
-        [(1.001, .782, 1.064), (.867, .765, 1.248), (.665, .739, 1.435),
-         (.438, .706, 1.605), (.222, .720, 1.624), (-.119, .726, 1.630),
-         (-.091, .847, 1.106)],
-        [(-.091, .847, 1.106), (-.119, .726, 1.630), (-1.071, .727, 1.620),
+        [(-.091, .847, 1.106), (-.119, .733, 1.638), (-1.071, .727, 1.620),
          (-1.222, .844, 1.182)],
         [(-1.222, .844, 1.182), (-1.071, .727, 1.620), (-1.556, .710, 1.598),
          (-1.849, .664, 1.561), (-2.055, .766, 1.118), (-1.479, .826, 1.174)],
     )
-    radii = ((.021, .026, .024, .04, .017, .021, .022),
-             (.016, .019, .024, .019),
-             (.021, .025, .047, .066, .038, .062))
-    titles = ("Raked front door glass", "Rectilinear rear door glass", "Tapered quarter glass")
+    radii = ((.016, .019, .024, .019), (.021, .025, .047, .066, .038, .062))
+    titles = ("Rectilinear rear door glass", "Tapered quarter glass")
     for i, name in enumerate(titles):
         aperture = rounded_outline([(x, side * y, z) for x, y, z in inner[i]], radii[i])
-        outside = rounded_outline([(x, side * y, z) for x, y, z in boundary[i]],
-                                  tuple(.0001 for _ in radii[i]))
-        if i == 2:
+        outside = rounded_outline([(x, side * y, z) for x, y, z in boundary[i]], (.0001,) * len(radii[i]))
+        if i == 1:
             # Two adjoining bands leave a painted D-pillar after the blacked-out quarter pane.
             quarter_border = [(-1.223, side * .844, 1.187), (-1.072, side * .729, 1.617),
                               (-1.567, side * .708, 1.595), (-1.843, side * .668, 1.550),
@@ -107,30 +242,10 @@ def window_group(v, side, surround):
             surround(v, "Painted D-pillar return around quarter light", dark, outside, colour="paint")
             surround(v, "Blackout frit sweeping into rear quarter", aperture, dark, colour="trim")
         else:
-            surround(v, name + " structural surround", aperture, outside, colour="paint" if i == 0 else "trim")
-            if i == 0:
-                # The A-pillar is painted. A continuous B-pillar backing follows
-                # the trailing pane edge and meets the rear-door blackout.
-                molding = []
-                for top, bottom in zip(
-                    ((-.140,.728,1.612),(-.091,.725,1.611),(-.037,.716,1.583)),
-                    ((-.108,.850,1.106),(-.049,.845,1.116),(.012,.838,1.126)),
-                ):
-                    molding.append([(top[0]+(bottom[0]-top[0])*t,
-                                     side*(top[1]+(bottom[1]-top[1])*t),
-                                     top[2]+(bottom[2]-top[2])*t)
-                                    for t in (0.,.19,.38,.62,.81,1.)])
-                vertices = [p for row in molding for p in row]
-                faces = [(6*i+j,6*(i+1)+j,6*(i+1)+j+1,6*i+j+1) for i in range(2) for j in range(5)]
-                v.mesh("Continuous tapered satin B-pillar moulding", vertices,
-                       faces if side < 0 else [tuple(reversed(f)) for f in faces],
-                       "trim", smooth=True)
+            surround(v, name + " structural surround", aperture, outside, colour="trim")
         v.glass(name, aperture if side > 0 else list(reversed(aperture)), border=.0042)
-    for (x1, y1, z1), (x2, y2, z2) in zip(boundary[0][2:6], boundary[0][3:7]):
-        v.tube("Front door cut edge at roof", [(x1, side * (y1 + .001), z1),
-                (x2, side * (y2 + .001), z2)], "seam", .0019)
-    v.tube("Rear door upper shut edge", [(-.119, side * .727, 1.630),
-           (-.593, side * .735, 1.638), (-1.071, side * .729, 1.624)], "seam", .0018)
+    v.tube("Rear door upper shut edge", [(-.119, side * .734, 1.638),
+           (-.593, side * .731, 1.630), (-1.071, side * .728, 1.620)], "seam", .0015)
 
 
 def door_skins(v, stations, station_at, grid):
@@ -138,10 +253,14 @@ def door_skins(v, stations, station_at, grid):
     profile = ((0., -.023), (.075, -.016), (.17, -.008), (.26, -.014), (.39, -.017),
                (.56, -.018), (.72, -.015), (.795, -.008), (.85, -.002),
                (.895, 0.), (.947, -.007), (1., -.020))
-    first, last = stations[0][0], stations[-1][0]
+    # The outer panels end at the bumper shut joints instead of extending into
+    # the sculpted nose and tail. Both bumper skins use these same terminal edges.
+    first, last = -2.075, 1.985
 
     def side_at(x, f, side):
         width, bottom, top = station_at(stations, x)
+        toe = max(0., min(1., (x - 1.743) / .155))
+        bottom += max(0., .394 - bottom) * toe*toe*(3. - 2.*toe)
         wheel_floor = max((v.radius + math.sqrt(max(0, arch_radius ** 2 - (x - axle) ** 2))
                            for axle in axles if abs(x - axle) <= arch_radius), default=bottom)
         base = max(bottom, wheel_floor)
@@ -154,15 +273,17 @@ def door_skins(v, stations, station_at, grid):
             if section <= b + 1e-8:
                 inset = inset_a + (inset_b - inset_a) * (section - a) / (b - a)
                 break
-        retreat = .102 * max(0., 1 - (last - x) / .42) ** 2 * max(0., .835 - z) / .49
-        retreat += .238 * max(0., (x - 1.69) / (last - 1.69)) ** 1.95 * f ** 4
-        lamp = min(1., max(0., (-2.018 - x) / .102))
-        lamp *= min(1., max(0., (z - .942) / .034)) * min(1., max(0., (1.129-z) / .042))
-        return x - retreat + .085*lamp, side * (width + inset - .024*lamp), z
+        return x, side * (width + inset), z
+
+    def front_limit(f):
+        # The front wing curves back under the outboard tip of the projector.
+        t = max(0., min(1., (f - .54) / .46))
+        toe = max(0., 1. - f / .37)
+        return last - .151*t*t*(3. - 2.*t) - .085*toe*toe
 
     def seam_x(index, f):
         return (first, -.944 - .278 * (1 - (1 - f) ** 3), -.104 + .013 * f - .013 * math.sin(2 * math.pi * f),
-                .827 + .174 * f - .044 * math.sin(math.pi * f), last)[index]
+                .827 + .174 * f - .044 * math.sin(math.pi * f) + .023 * f ** 4, front_limit(f))[index]
 
     def strip(v, name, side, lo, hi, levels, finish="paint", *, steps=43, inset=0.0):
         rows = []
@@ -207,16 +328,17 @@ def door_skins(v, stations, station_at, grid):
             grid(v, "Dark inner wheel arch liner",
                  [[(x, y, z), (x, y - side * .097, z - .019)] for x, y, z in arch],
                  "bumper", reverse=side < 0)
-        glazing_sill = [(-2.055, .766, 1.118), (-1.479, .826, 1.174),
-                        (-1.222, .844, 1.182), (-.091, .847, 1.106), (1.001, .782, 1.064)]
-        rows = []
+        front = front_door_curve(FRONT_DOOR_OUTER, 1)
+        glazing_sill = [(-2.055, .766, 1.118), (-1.479, .826, 1.174), (-1.222, .844, 1.182),
+                        *front[-DOOR_CURVE_STEPS:], front[0]]
+        samples = []
         for (ax, ay, az), (bx, by, bz) in zip(glazing_sill, glazing_sill[1:]):
-            for i in range(19):
-                t = i / 18
-                x, y, z = ax + (bx - ax) * t, ay + (by - ay) * t, az + (bz - az) * t
-                xx, body_y, body_z = side_at(x, 1., side)
-                rows.append([(xx, body_y, body_z), (x, side * (y + .012), z - .012),
-                             (x, side * y, z + .001)])
+            steps = max(2, math.ceil((bx - ax) / .06))
+            for i in range(steps):
+                t = i / steps
+                samples.append((ax + (bx - ax) * t, ay + (by - ay) * t, az + (bz - az) * t))
+        rows = [[side_at(x, 1., side), (x, side * (y + .012), z - .012), (x, side * y, z)]
+                for x, y, z in [*samples, glazing_sill[-1]]]
         grid(v, "Pressed shoulder returning into window sill", rows, "paint", reverse=side > 0)
         for x in (.061, -1.034):
             outer = side_at(x, .925, side)
@@ -239,9 +361,36 @@ def door_skins(v, stations, station_at, grid):
             v.tube("Fuel door perimeter", rounded_outline(flap, (.024, .024, .024, .024)),
                    "seam", .00165, closed=True, smooth=False)
 
+    def terminal_edge(front, side, z):
+        sample = lambda f: side_at(front_limit(f) if front else first, f, side)
+        lower, upper = 0., 1.
+        for _ in range(15):
+            mid = (lower+upper)*.5
+            if sample(mid)[2] < z:
+                lower = mid
+            else:
+                upper = mid
+        return sample((lower+upper)*.5)
+
+    return terminal_edge
+
 
 def lamp_depth(y, z):
     return 2.179 - .285 * (max(0., y - .438) / .400) ** 1.40 + .039 * (z - .84)
+
+
+def bonnet_rear_edge(u):
+    return 1.088 - .054 * u * u, .809 * u, 1.050 - .036 * u * u
+
+
+COWL_SECTIONS = (0., .25, .52, .72, 1.)
+
+
+def cowl_point(glass, lateral, fraction):
+    x, y, z = glass
+    xx, yy, zz = bonnet_rear_edge(lateral)
+    return (x + (xx - .003 - x) * fraction, y + (yy - y) * fraction,
+            z + (zz - .003 - z) * fraction - .006 * math.sin(math.pi * fraction))
 
 
 def bonnet(v, grid, stations, station_at):
@@ -253,47 +402,35 @@ def bonnet(v, grid, stations, station_at):
     contour = [(-y, x, z) for y, x, z in reversed(half[1:])] + list(half)
     def hood_point(u, end_y, end_x, end_z):
         lateral = end_y / .834
-        start_z = 1.058 - .044 * lateral ** 2
+        start_x, start_y, start_z = bonnet_rear_edge(lateral)
         z = start_z + (end_z - start_z) * u + .022 * math.sin(u * math.pi) * (1. - .75 * lateral ** 2)
         # The two pressed stiffening lines run from the cowl toward the swept lamps.
         shoulder = math.exp(-((abs(lateral) - (.54 + .13 * u)) / .147) ** 2)
         z += .020 * math.sin(u * math.pi) * shoulder
         z -= .005 * math.sin(u * math.pi) * math.exp(-((abs(lateral) - .36) / .15) ** 2)
-        return .943 + (end_x - .943) * u, lateral * .809 + (end_y - lateral * .809) * u, z
+        return start_x + (end_x - start_x) * u, start_y + (end_y - start_y) * u, z
 
     rows = [[hood_point(u, *point) for point in contour] for u in (0., .12, .26, .40, .55, .68, .79, .88, .94, 1.)]
     grid(v, "Crowned bonnet shaped around the lamp housings", rows, "paint")
     for side in (-1, 1):
         flange = []
         for index in range(24):
-            u = .91 * index / 23
+            u = index / 23
             x, y, z = hood_point(u, side * .834, 1.882, .935)
-            find = x
-            for _ in range(4):
-                find = x + .238 * max(0., (find - 1.69) / (stations[-1][0] - 1.69)) ** 1.95
-            width, _, shoulder_z = station_at(stations, find)
-            flange.append([(x, side * (width - .024), shoulder_z), (x, y + side * .0038, z - .0025)])
+            width, _, shoulder_z = station_at(stations, x)
+            flange.append([(x, side * (width - .020), shoulder_z), (x, y + side * .0038, z - .0025)])
         grid(v, "Formed front wing shoulder beside the bonnet shut gap", flange, "paint", reverse=side > 0)
 
 
 def cowl(v, rows, grid):
     # A machined low grille bridges the glass-lower edge and the bonnet. It sits
     # beneath the fixed spindles, leaving the two wiper arms and blade hooks visible.
-    original = next(obj for obj in v.parts if obj.name.startswith("Tour M raked front windscreen flexible seal"))
-    v.parts.remove(original)
-    bpy.data.objects.remove(original, do_unlink=True)
     glass = rows[0]
-    header = [*rows[0], *(row[-1] for row in rows[1:]), *reversed(rows[-1][:-1]),
-              *(row[0] for row in reversed(rows[1:-1]))]
-    v.tube("Narrow windscreen gasket", header, "trim", .0053, closed=True, smooth=False)
-    sill = []
-    for f in (0., .30, .68, 1.):
-        sill.append([(x + .056 * f, y * (1. - .025 * f), z - .043 * f) for x, y, z in glass])
-    grid(v, "Raked low-profile windshield cowl", sill, "trim", reverse=True)
-    for j in range(-17, 18):
-        y = j * .037
-        x = 1.062 - .029 * (y / .737) ** 2
-        v.tube("Cowl drainage vent", [(x + .005, y - .012, 1.045), (x + .005, y + .010, 1.045)],
+    coordinates = [2 * i / (len(glass) - 1) - 1 for i in range(len(glass))]
+    sill = [[cowl_point(p, u, f) for p, u in zip(glass, coordinates, strict=True)] for f in COWL_SECTIONS]
+    grid(v, "Recessed scuttle following the lower glass and bonnet shut line", sill, "trim")
+    for x, y, z in sill[3][3:-3]:
+        v.tube("Cowl drainage vent", [(x, y - .011, z + .0011), (x, y + .010, z + .0011)],
                "satin", .0017, smooth=False)
 
 
@@ -387,18 +524,19 @@ def steering_finish(v, center, angle):
 
 def shaped_mirrors(v):
     for side in (-1, 1):
-        mount = [(.943, side * .801, 1.076), (.713, side * .804, 1.101),
-                 (.714, side * .787, 1.232), (.813, side * .788, 1.175)]
-        v.panel("Triangle satin door-mirror base", rounded_outline(mount, (.013, .014, .015, .012)),
-                "trim")
+        mount = [(1.025, side * .799, 1.066), (.718, side * .809, 1.085),
+                 (.714, side * .783, 1.222), (.842, side * .778, 1.164)]
+        mount = rounded_outline(mount, (.017, .017, .023, .017))
+        v.panel("Long tapered satin door-mirror sail", mount if side > 0 else list(reversed(mount)), "trim", smooth=True)
         v.tube("Short mirror hinge saddle", [(.785, side * .798, 1.128),
                (.782, side * .832, 1.127), (.765, side * .858, 1.139)], "satin", .016, smooth=False)
-        sections = ((.830, .761, 1.154, .012, .012), (.849, .768, 1.170, .065, .044),
-                    (.881, .761, 1.173, .079, .063), (.922, .751, 1.171, .077, .061),
-                    (.952, .738, 1.165, .052, .046), (.970, .728, 1.157, .016, .019))
+        sections = ((.821, .762, 1.151, .013, .012), (.839, .769, 1.164, .056, .037),
+                    (.862, .769, 1.168, .071, .048), (.901, .759, 1.169, .079, .051),
+                    (.934, .748, 1.168, .076, .049), (.959, .736, 1.164, .060, .038),
+                    (.974, .727, 1.159, .034, .025), (.979, .725, 1.157, .012, .015))
         verts = []
         faces = []
-        n = 22
+        n = 28
         for lateral, x, z, half_x, half_z in sections:
             for k in range(n):
                 angle = math.tau * k / n
@@ -406,22 +544,23 @@ def shaped_mirrors(v):
         for i in range(len(sections)-1):
             for k in range(n):
                 p = (k+1) % n
-                f = (n*i+k, n*i+p, n*(i+1)+p, n*(i+1)+k)
-                faces.append(f if side > 0 else tuple(reversed(f)))
-        faces.extend((tuple(range(n-1,-1,-1)), tuple(range(n*(len(sections)-1),len(verts)))))
-        v.mesh("Rounded teardrop mirror housing", verts, faces, "paint", smooth=True)
-        back = [(.690, side * .856, 1.159), (.691, side * .873, 1.214),
-                (.692, side * .940, 1.208), (.697, side * .961, 1.162),
-                (.695, side * .933, 1.127), (.690, side * .867, 1.129)]
+                faces.append((n*i+k, n*(i+1)+k, n*(i+1)+p, n*i+p))
+        faces.extend((tuple(range(n)), tuple(range(len(verts) - 1, len(verts) - n - 1, -1))))
+        if side < 0:
+            faces = [tuple(reversed(face)) for face in faces]
+        v.mesh("Closed flattened door-mirror housing", verts, faces, "paint", smooth=True)
+        back = [(.681, side * .848, 1.155), (.680, side * .867, 1.201),
+                (.665, side * .938, 1.199), (.667, side * .964, 1.159),
+                (.667, side * .937, 1.134), (.675, side * .859, 1.137)]
         mirror = rounded_outline(back, (.012, .017, .017, .014, .015, .014))
         v.panel("Rounded door mirror glass", mirror if side > 0 else list(reversed(mirror)), "chrome")
         v.tube("Mirror glass gasket", mirror, "trim", .0031, closed=True, smooth=False)
-        v.tube("Swept mirror turn-signal strip", [(.822, side * .850, 1.151),
-               (.840, side * .887, 1.151), (.818, side * .926, 1.151), (.772, side * .955, 1.152)],
-               "clear", .0045, smooth=False)
+        v.tube("Slim horizontal mirror turn-signal strip", [(.833, side * .852, 1.153),
+               (.838, side * .888, 1.153), (.825, side * .924, 1.153), (.799, side * .954, 1.154)],
+               "clear", .0032, smooth=False)
 
 
-def front_fascia(v, grid, badge, plate_at, surround):
+def front_fascia(v, grid, badge, plate_at, surround, terminal_edge):
     def grille_x(y):
         return 2.191 - .024 * (y / .52) ** 2
 
@@ -442,8 +581,16 @@ def front_fascia(v, grid, badge, plate_at, surround):
         half = abs(y)
         top = at_extent(half, rail)
         bottom = .335 + .059 * (half / .852) ** 2
-        points = [(x - setback * (half / .852) ** 4, y, bottom + (top - bottom) * u)
-                  for u, x, setback in body_levels]
+        points = []
+        for u, x, setback in body_levels:
+            z = bottom + (top - bottom)*u
+            nose = x - setback * (half/.852)**4
+            # The stamped skin falls behind the swept lamp, leaving the clear lens
+            # fully exposed at the shoulder even in an oblique front view.
+            fade = max(0., (z-.694) / max(.001, top-.694))**2
+            if half > .700 and z > .694:
+                nose -= fade*max(0., nose - lamp_depth(half, top) + .011)
+            points.append((nose,y,z))
         top_x = (grille_x(y) - .005 if half <= .448 else lamp_depth(half, top) - .008)
         return [*points, (top_x, y, top)]
 
@@ -456,11 +603,9 @@ def front_fascia(v, grid, badge, plate_at, surround):
         rim = bumper_rows(side * .852)
         return_rows = []
         for x, y, z in rim:
-            u = (z - .394) / .50
-            # The body's wrapped front wing starts behind and slightly inboard of the facade edge.
-            end = (x - .060 - .016*u, side*(.795 - .005*u), z + .001)
-            mid = ((x+end[0])*.5, side*(.826 + .010*math.sin(u*math.pi)), z + .002)
-            return_rows.append([(x,y,z),mid,end])
+            end = terminal_edge(True, side, z)
+            mid = tuple((start + stop) * .5 for start, stop in zip((x, y, z), end))
+            return_rows.append([(x, y, z), mid, end])
         grid(v, "Soft side return bridging bumper to front wheel wing", return_rows, "paint", reverse=side > 0)
 
     def bumper_x(y, z):
@@ -472,23 +617,21 @@ def front_fascia(v, grid, badge, plate_at, surround):
         return projected_patch(v, label, outline, radii,
                                lambda y, z: min(2.2168, bumper_x(y, z) + offset), finish)
 
-    apron = [(-.773, .587), (-.727, .607), (-.604, .569), (-.514, .507), (-.440, .464),
-             (.440, .464), (.514, .507), (.604, .569), (.727, .607), (.773, .587),
-             (.785, .487), (.764, .414), (.702, .381), (.488, .388), (-.488, .388),
-             (-.702, .381), (-.764, .414), (-.785, .487)]
-    apron_radii = (.019, .022, .020, .020, .017, .017, .020, .020, .022, .019,
-                   .024, .019, .013, .017, .017, .013, .019, .024)
-    fascia_patch("Continuous shaped lower grille and fog surround", apron, "trim", .0058, apron_radii)
     for side in (-1, 1):
-        z = .523
-        y = side * .684
-        v.ring("Round dark factory fog blank", (bumper_x(y, z) + .009, y, z),
-               [(-.001, .037), (.001, .039), (.004, .032)], "bumper", axis="front", segments=24)
-        insert = [(.503, .461), (.626, .472), (.681, .492), (.735, .529),
-                  (.733, .471), (.676, .416), (.600, .415), (.544, .424)]
-        fascia_patch("Sweep of painted bumper dividing the corner intake",
-                    [(side * y, z) for y, z in insert], "paint", .011,
-                    (.013, .013, .011, .013, .011, .012, .013, .014))
+        # The Tour M corner has a dark upper pocket and a lower air guide,
+        # separated by the uninterrupted white bumper between the two inserts.
+        pockets = (
+            (((.584,.546),(.701,.602),(.755,.601),(.781,.559),(.775,.482),(.735,.458),(.635,.522)),
+             (.016,.023,.021,.020,.017,.016,.014)),
+            (((.448,.467),(.547,.454),(.685,.425),(.742,.432),(.721,.401),(.516,.398)),
+             (.010,.012,.015,.012,.014,.012)),
+        )
+        for coords, radii in pockets:
+            profile = [(side * y, z) for y, z in coords]
+            fascia_patch("Shaped dark corner pocket", profile, "satin", .013, radii)
+        y, z = side * .721, .548
+        v.ring("Factory fog blank seated in the upper pocket", (bumper_x(y, z) + .014, y, z),
+               [(-.003, .036), (.004, .037), (.006, .032)], "bumper", axis="front", segments=28)
 
     profile = [(-.469, .833), (-.282, .837), (0, .834), (.282, .837), (.469, .833),
                (.454, .772), (.410, .727), (.386, .676), (.326, .650),
@@ -523,11 +666,11 @@ def front_fascia(v, grid, badge, plate_at, surround):
                 grid(v, "Slanted folded chrome grille wing", cross_section, "reflector", reverse=side < 0)
     badge(v, 2.209, .741, truck=False)
     fascia_patch("Long lower bumper intake", [(-.431, .471), (.431, .471), (.378, .387), (-.378, .387)],
-                "trim", .005, (.012, .012, .015, .015))
+                 "trim", .010, (.012, .012, .015, .015))
     for i in range(3):
         z = .403 + i * .025
         v.tube("Lower bumper horizontal vent slat",
-               [(min(bumper_x(y, z) + .009, 2.2148), y, z) for y in (-.370, -.250, 0., .250, .370)],
+               [(min(bumper_x(y, z) + .014, 2.2148), y, z) for y in (-.370, -.250, 0., .250, .370)],
                "bumper", .0026, smooth=False)
     plate_at(v, "MH 01 CT 5207", (2.2015, 0, .563), 1)
 
@@ -562,7 +705,7 @@ def spoiler(v, grid):
     v.box("Rear glass washer", (-2.015, -.124, 1.553), (.009, .015, .013), "trim", .004)
 
 
-def liftgate(v, grid, plate_at):
+def liftgate(v, grid, plate_at, terminal_edge):
     def width(z):
         return .742 + .035 * math.sin(math.pi * (z - .299) / .826)
 
@@ -601,6 +744,17 @@ def liftgate(v, grid, plate_at):
                 else:
                     rows.append([body(y + side * .006, z), body(side * width(z), z)])
             grid(v, name, rows, "seam" if index == 0 else "paint", reverse=side < 0)
+        corner = []
+        corner_edge = [row[0 if side < 0 else -1] for row in bumper]
+        for u in height_rows:
+            z = .602 + (1.126-.602)*u
+            corner_edge.append(body(side*width(z), z))
+        for tail in corner_edge:
+            z = tail[2]
+            flank = terminal_edge(False, side, z)
+            middle = tuple((a + b) * .5 for a, b in zip(tail, flank))
+            corner.append([tail, middle, flank])
+        grid(v, "Continuous rounded rear bumper corner", corner, "paint", reverse=side < 0)
         for y in (.281, .560):
             v.ring("Flush reversing sensor", body(side * y, .459, -.003),
                    [(-.001, .0072), (.003, .0079)], "steel", axis="front", segments=18)
@@ -613,6 +767,17 @@ def liftgate(v, grid, plate_at):
              [[body(.556 * p, z, sign) for p in cols] for z in (.972, .995)], colour)
 
 
+def liftgate_glass_frit(v, glass, surround):
+    # The backlight is bonded into an opaque ceramic border. The seal follows
+    # the glass curvature, so the body colour never shows through its margins.
+    border = [*glass[0], *(row[-1] for row in glass[1:]), *reversed(glass[-1][:-1]),
+              *(row[0] for row in reversed(glass[1:-1]))]
+    outer = [(x - .003, y, z) for x, y, z in border]
+    inner = [(x - .004 - .016 * (z - 1.335), y * .935, 1.335 + (z - 1.335) * .82)
+             for x, y, z in border]
+    surround(v, "Black ceramic frit bonded around backlight", inner, outer, colour="satin")
+
+
 def tail_lamps(v, side, grid):
     lower = [(side*y, z) for y, z in ((.419,.985),(.479,1.033),(.604,1.051),(.685,1.115),
              (.760,1.124),(.795,1.078),(.789,1.000),(.742,.967),(.544,.953),(.472,.957))]
@@ -621,15 +786,18 @@ def tail_lamps(v, side, grid):
     def lens_depth(y,z):
         return rear_skin(y,z)-.025-.012*max(0.,(abs(y)-.584)/.210)
 
-    projected_patch(v, "Lower origami red tail lens", lower, lower_radii,
+    projected_patch(v, "Close-fitting dark tail lens mounting seam", lower, lower_radii,
+                    lambda y,z: lens_depth(y,z) + .004, "seam", reverse=side>0)
+    shell = [(y * .986 + side*.011, 1.031 + (z - 1.031) * .96) for y, z in lower]
+    projected_patch(v, "Lower origami red tail lens", shell, lower_radii,
                     lens_depth, "tail_ruby", reverse=side>0)
     # The visible wing sweeps onto the outboard quarter past the edge of the rear-facing lens.
-    wing = [(lens_depth(side*.786,1.079),side*.786,1.079),(-2.083,side*.799,1.125),
-            (-1.998,side*.822,1.110),(-1.922,side*.837,1.068),
-            (-1.984,side*.826,1.009),(-2.073,side*.801,.984),
-            (lens_depth(side*.784,.996),side*.784,.996)]
+    wing = [(lens_depth(side*.777,1.078),side*.777,1.078),(-2.103,side*.789,1.119),
+            (-2.003,side*.806,1.105),(-1.935,side*.826,1.059),
+            (-1.994,side*.812,1.018),(-2.088,side*.785,.982),
+            (lens_depth(side*.774,.996),side*.774,.996)]
     ring = rounded_outline(wing, (.009,.011,.012,.014,.012,.011,.008))
-    center = [tuple(sum(p[i] for p in ring)/len(ring) + (side*.0018 if i==1 else 0.) for i in range(3))]
+    center = [tuple(sum(p[i] for p in ring)/len(ring) + (side*.013 if i==1 else 0.) for i in range(3))]
     faces=[(0,i+1,(i+1)%len(ring)+1) for i in range(len(ring))]
     v.mesh("Solid ruby lamp wrapping onto rear quarter", center+ring,
            faces if side>0 else [tuple(reversed(f)) for f in faces], "tail_ruby", smooth=True)
@@ -637,6 +805,15 @@ def tail_lamps(v, side, grid):
                                      (.756,1.022),(.731,1.006),(.531,.984))]
     projected_patch(v, "Narrow clear reversing and indicator band", white, (.006,.006,.008,.006,.006,.007),
                     lambda y,z: lens_depth(y,z)-.006, "clear", reverse=side>0)
+    points = ((.461,.981),(.488,.967),(.634,.976),(.759,.991),(.771,1.042),(.751,1.099))
+    v.tube("Continuous internal ruby tail-light guide", [(lens_depth(side*y,z)-.004,side*y,z)
+           for y,z in points], "red", .0048, smooth=False)
+    for i in range(12):
+        y = .533 + i*.017
+        z = 1.000 + (y - .530) * .126
+        v.tube("Clear retroreflector prism in lower tail lamp", [
+            (lens_depth(side*y,z+off)-.007, side*y, z+off) for off in (-.005,.005)
+        ], "reflector", .0013, smooth=False)
     strip = [(side*y,z) for y,z in ((.678,1.109),(.745,1.117),(.721,1.446),(.668,1.475))]
     projected_patch(v, "Red upper lamp following the rear pillar", strip, (.011, .012, .019, .009),
                     lambda y, z: rear_skin(y, z) - .014, "tail_ruby", reverse=side > 0)

@@ -26,6 +26,7 @@
 #include "RanwarEnvironment.h"
 #include "RanwarFareMeterDisplay.h"
 #include "RanwarGame.h"
+#include "RanwarVehicleHeadlamps.h"
 #include "RanwarVehicleWipers.h"
 #include "ReferenceSkeleton.h"
 #include "UObject/ConstructorHelpers.h"
@@ -554,6 +555,7 @@ ARanwarVehicle::ARanwarVehicle()
     VehicleMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     GlassWipers = CreateDefaultSubobject<URanwarVehicleWipersComponent>(TEXT("GlassWipers"));
     FareDisplay = CreateDefaultSubobject<URanwarFareMeterDisplayComponent>(TEXT("FareDisplay"));
+    Headlamps = CreateDefaultSubobject<URanwarVehicleHeadlamps>(TEXT("Headlamps"));
 
     VisualFork = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("VisualFork"));
     VisualFork->SetupAttachment(VehicleMesh);
@@ -662,6 +664,7 @@ void ARanwarVehicle::SetVehicleKind(ERanwarVehicleKind Kind, URanwarVehicleVisua
         GlassWipers->Configure(*VehicleMesh);
         FareDisplay->Configure(*VehicleMesh, false);
         SetDetailedVisual(nullptr);
+        Headlamps->Configure(*VehicleMesh, Kind, Spec.ChassisExtent);
         StandInBody->SetVisibility(false);
         for (UStaticMeshComponent* Wheel : StandInWheels)
         {
@@ -695,6 +698,7 @@ void ARanwarVehicle::SetVehicleKind(ERanwarVehicleKind Kind, URanwarVehicleVisua
     }
     GlassWipers->Configure(*VehicleMesh, VisualProfile ? VisualProfile->WiperProfile.Get() : nullptr);
     FareDisplay->Configure(*VehicleMesh, Kind == ERanwarVehicleKind::Rickshaw);
+    Headlamps->Configure(*VehicleMesh, Kind, Spec.ChassisExtent);
     RefreshFareDisplay();
     const bool bShowStandIn = VehicleMesh->GetStaticMesh() == nullptr;
     StandInBody->SetVisibility(bShowStandIn);
@@ -1044,6 +1048,7 @@ bool ARanwarVehicle::TryEnter(ARanwarCharacter* Character)
         return false;
     }
     EngineAudio = RanwarAudio::StartVehicleEngine(*this, VehicleKind);
+    Headlamps->SetPowered(true);
     if (ARanwarBus* Bus = DrivenBus.Get())
     {
         Bus->SetDrivingVisuals(true);
@@ -1077,6 +1082,7 @@ bool ARanwarVehicle::ExitDriver()
 void ARanwarVehicle::UnPossessed()
 {
     GlassWipers->SetRunning(false);
+    Headlamps->SetPowered(false);
     if (FareMeter.GetState() == ERanwarFareMeterState::Engaged)
     {
         FareMeter.Stop();

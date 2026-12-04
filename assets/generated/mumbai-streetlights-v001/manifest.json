@@ -1,0 +1,175 @@
+{
+  "units": "metres",
+  "axes": "GLB right-handed +Y up, +X primary arm. Blender +Z up and local -Y becomes GLB +Z.",
+  "pivot": "Pole center at the bottom of the concrete footing. Place on finished surface.",
+  "models": [
+    {
+      "file": "mumbai-streetlight-curb-single-v001.glb",
+      "static_mesh": "SM_MumbaiStreetlightCurbSingle",
+      "lens_file": "mumbai-streetlight-curb-single-lens-v001.glb",
+      "lens_mesh": "SM_MumbaiStreetlightCurbSingleLens",
+      "lens_material_slot": 0,
+      "approximate_dimensions": true,
+      "blender_bounds_m": [
+        [
+          -0.17,
+          -0.17,
+          0.0
+        ],
+        [
+          2.01,
+          0.17,
+          7.8043
+        ]
+      ],
+      "triangles": 3044,
+      "base_collision_box_m": [
+        0.34,
+        0.34,
+        0.11
+      ],
+      "shaft_collision_height_m": 7.14,
+      "shaft_collision_radius_m": 0.073,
+      "emitters_gltf_m": [
+        {
+          "name": "Lamp_01",
+          "position": [
+            1.748,
+            7.609,
+            -0.0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mumbai-streetlight-median-twin-v001.glb",
+      "static_mesh": "SM_MumbaiStreetlightMedianTwin",
+      "lens_file": "mumbai-streetlight-median-twin-lens-v001.glb",
+      "lens_mesh": "SM_MumbaiStreetlightMedianTwinLens",
+      "lens_material_slot": 0,
+      "approximate_dimensions": true,
+      "blender_bounds_m": [
+        [
+          -2.44,
+          -0.155,
+          0.0
+        ],
+        [
+          2.44,
+          0.155,
+          8.5043
+        ]
+      ],
+      "triangles": 4960,
+      "base_collision_box_m": [
+        0.31,
+        0.31,
+        0.075
+      ],
+      "shaft_collision_height_m": 7.925,
+      "shaft_collision_radius_m": 0.075,
+      "emitters_gltf_m": [
+        {
+          "name": "Lamp_01",
+          "position": [
+            2.208,
+            8.342,
+            -0.0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "name": "Lamp_02",
+          "position": [
+            -2.208,
+            8.342,
+            -0.0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mumbai-streetlight-bandra-fork-v001.glb",
+      "static_mesh": "SM_MumbaiStreetlightBandraFork",
+      "lens_file": "mumbai-streetlight-bandra-fork-lens-v001.glb",
+      "lens_mesh": "SM_MumbaiStreetlightBandraForkLens",
+      "lens_material_slot": 0,
+      "approximate_dimensions": true,
+      "blender_bounds_m": [
+        [
+          -1.56273,
+          -2.65904,
+          0.0
+        ],
+        [
+          3.06,
+          2.65904,
+          9.31536
+        ]
+      ],
+      "triangles": 6688,
+      "base_collision_box_m": [
+        0.4,
+        0.4,
+        0.145
+      ],
+      "shaft_collision_height_m": 8.705,
+      "shaft_collision_radius_m": 0.086,
+      "emitters_gltf_m": [
+        {
+          "name": "Lamp_01",
+          "position": [
+            2.828,
+            9.152,
+            -0.0
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "name": "Lamp_02",
+          "position": [
+            -1.414,
+            9.152,
+            -2.44912
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        },
+        {
+          "name": "Lamp_03",
+          "position": [
+            -1.414,
+            9.152,
+            2.44912
+          ],
+          "direction": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

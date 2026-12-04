@@ -63,6 +63,7 @@ var _wheelhouse := _material("222426", 0.93)
 var _grille_metal := _material("4f4841", 0.6, 0.34)
 var _trim := _material("dbd1bc")
 var _lamp := _material("a4b3b5", 0.19, 0.30)
+var _sealed_glass := _material("c0c7bc", 0.26, 0.25)
 var _lamp_trim := _material("384952", 0.23, 0.55)
 var _safety := _material("cb9a32", 0.48)
 var _brake := _material("d7503a")
@@ -129,6 +130,7 @@ func _build_coach() -> void:
 	SurfaceDetail.apply(_sash_metal, SurfaceDetail.Kind.PAINT)
 	SurfaceDetail.apply(_upholstery, SurfaceDetail.Kind.UPHOLSTERY)
 	SurfaceDetail.apply(_priority_upholstery, SurfaceDetail.Kind.UPHOLSTERY)
+	SurfaceDetail.apply(_sealed_glass, SurfaceDetail.Kind.SEALED_BEAM)
 	_wheelhouse.cull_mode = BaseMaterial3D.CULL_DISABLED
 	# Rounded plan section with a narrower, slightly inset nose and tail.
 	_body_band(0.53, 1.20, 1.26, _paint, true)
@@ -821,10 +823,13 @@ func _build_front() -> void:
 		for post in [x - 0.499, x + 0.499]:
 			_box(Vector3(post, 2.086, -4.511), Vector3(0.027, 1.069, 0.016), _rubber)
 		_box(Vector3(x, 1.625, -4.520), Vector3(1.015, 0.036, 0.014), _roof_silver)
-		_front_panel(Vector3(side * 0.969, 0.926, -4.507), Vector2(0.192, 0.451), 0.035, _badge_ivory)
-		_front_disc(Vector3(side * 0.969, 1.075, -4.518), 0.061, _indicator)
-		_front_disc(Vector3(side * 0.969, 0.930, -4.519), 0.072, _lamp)
-		_front_disc(Vector3(side * 0.969, 0.782, -4.518), 0.053, _lamp_trim)
+		_box(Vector3(x, 1.704, -4.518), Vector3(1.012, 0.030, 0.018), _window_surround)
+		for latch_x: float in [x - 0.340, x + 0.340]:
+			_box(Vector3(latch_x, 1.691, -4.530), Vector3(0.043, 0.025, 0.017), _sash_metal)
+		_front_panel(Vector3(side * 1.005, 1.031, -4.509), Vector2(0.134, 0.235), 0.032, _sash_metal)
+		_front_disc(Vector3(side * 1.005, 1.085, -4.517), 0.041, _indicator)
+		_front_disc(Vector3(side * 1.005, 0.974, -4.517), 0.034, _lamp)
+		_sealed_beam(Vector3(side * 0.946, 0.825, -4.516), 0.101)
 
 	_front_panel(Vector3(0, 1.418, -4.518), Vector2(2.218, 0.18), 0.047, _mutp_belt)
 	for side: float in [-1.0, 1.0]:
@@ -918,6 +923,13 @@ func _build_rear() -> void:
 	_rear_panel(Vector3(0, 0.513, 4.525), Vector2(2.313, 0.085), 0.028, _roof_silver)
 	for side: float in [-1.0, 1.0]:
 		_rear_panel(Vector3(side * 1.052, 0.518, 4.523), Vector2(0.088, 0.042), 0.010, _brake)
+		_box(Vector3(side * 0.841, 1.628, 4.498), Vector3(0.270, 0.015, 0.018), _sash_metal)
+		_box(Vector3(side * 1.060, 0.905, 4.504), Vector3(0.014, 0.639, 0.012), _grille_metal)
+	_rear_panel(Vector3(0, 0.823, 4.507), Vector2(1.781, 0.509), 0.031, _grille_metal, 0.007)
+	_rear_panel(Vector3(0, 0.823, 4.512), Vector2(1.752, 0.481), 0.029, _paint, 0.007)
+	for x: float in [-0.739, 0.739]:
+		_box(Vector3(x, 1.046, 4.518), Vector3(0.107, 0.023, 0.014), _sash_metal)
+		_box(Vector3(x, 0.646, 4.522), Vector3(0.067, 0.016, 0.019), _grille_metal)
 
 
 func _rear_panel(at: Vector3, size: Vector2, radius: float, finish: StandardMaterial3D,
@@ -1051,6 +1063,20 @@ func _front_disc(at: Vector3, radius: float, material: StandardMaterial3D) -> vo
 		Vector2(0.045, radius * 0.72), Vector2(0.047, radius * 0.42), Vector2(0.047, 0)])
 	_axial_mesh(lamp, bezel, _steel, 0, bezel.size() - 1, 36)
 	_axial_mesh(lamp, lens, material, 0, lens.size() - 1, 36)
+
+
+func _sealed_beam(at: Vector3, radius: float) -> void:
+	var lamp := Node3D.new()
+	lamp.position = at + Vector3(0, 0, 0.039)
+	lamp.rotation.y = PI * 0.5
+	add_child(lamp)
+	var pressing := PackedVector2Array([Vector2(0.015, radius + 0.037), Vector2(0.024, radius + 0.027),
+		Vector2(0.035, radius + 0.015), Vector2(0.035, radius + 0.004)])
+	var steel := PackedVector2Array([Vector2(0.033, radius + 0.010), Vector2(0.040, radius + 0.009),
+		Vector2(0.042, radius + 0.002), Vector2(0.038, radius - 0.002)])
+	_axial_mesh(lamp, pressing, _paint, 0, pressing.size() - 1, 40)
+	_axial_mesh(lamp, steel, _steel, 0, steel.size() - 1, 40)
+	_front_panel(at + Vector3(0, 0, -0.006), Vector2.ONE * radius * 2.0, radius, _sealed_glass)
 
 
 func _radiator_slats() -> void:

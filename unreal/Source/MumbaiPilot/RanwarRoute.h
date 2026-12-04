@@ -89,6 +89,7 @@ public:
     bool CanAbandonJob() const;
     bool AbandonJob();
     bool HasCargoRickshawBay() const { return CargoRickshawVisual != nullptr; }
+    FVector GetCargoRickshawBayLocation() const { return CargoRickshawBay.GetLocation(); }
 
 protected:
     void BeginPlay() override;

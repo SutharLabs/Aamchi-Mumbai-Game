@@ -46,20 +46,16 @@ func _write_bus(output: String) -> Error:
 	root.add_child(bus)
 	bus.set_door_open(1.0)
 	var parts: Array[Dictionary] = []
-	_collect_visible_parts(bus, Transform3D(UNREAL_AXES, Vector3.ZERO), parts)
-	var result := _write_mesh(_combine_parts(BUS_FINISHES, parts, 0.0), "BestBus", output)
+	_collect_visible_parts(bus, Transform3D(UNREAL_AXES, Vector3.ZERO), parts, [])
+	var finishes := _bus_finishes(parts, BUS_FINISHES)
+	var result := _write_mesh(_combine_parts(BUS_FINISHES, parts, Vector3.ZERO, finishes), "BestBus", output)
 	if result == OK:
-		result = _write_bus_parts(bus, parts, output)
+		result = _write_bus_parts(bus, finishes, output)
 	bus.free()
 	return result
 
 
-func _write_bus_parts(bus: Node3D, complete: Array[Dictionary], output: String) -> Error:
-	var finishes: Dictionary[Material, int] = {}
-	for part: Dictionary in complete:
-		var material: Material = part.material
-		if not finishes.has(material):
-			finishes[material] = finishes.size()
+func _write_bus_parts(bus: Node3D, finishes: Dictionary[Material, StandardMaterial3D], output: String) -> Error:
 	var pivots := {}
 	var wiper_sweep := {}
 	bus.set_door_open(0.0)
@@ -75,14 +71,14 @@ func _write_bus_parts(bus: Node3D, complete: Array[Dictionary], output: String) 
 		if node_name.begins_with("Wiper"):
 			wiper_sweep[name] = [node.get_meta("ue_outer_sweep_degrees"), node.get_meta("ue_inner_sweep_degrees")]
 		var pieces: Array[Dictionary] = []
-		_collect_visible_parts(node, Transform3D(UNREAL_AXES, -pivot), pieces)
-		var result := _write_mesh(_share_bus_finishes(pieces, finishes), name, output)
+		_collect_visible_parts(node, Transform3D(UNREAL_AXES, -pivot), pieces, [])
+		var result := _write_mesh(_combine_parts(BUS_FINISHES, pieces, Vector3.ZERO, finishes), name, output)
 		if result != OK:
 			return result
 		node.hide()
 	var body: Array[Dictionary] = []
-	_collect_visible_parts(bus, Transform3D(UNREAL_AXES, Vector3.ZERO), body)
-	var result := _write_mesh(_share_bus_finishes(body, finishes), "BestBusBody", output)
+	_collect_visible_parts(bus, Transform3D(UNREAL_AXES, Vector3.ZERO), body, [])
+	var result := _write_mesh(_combine_parts(BUS_FINISHES, body, Vector3.ZERO, finishes), "BestBusBody", output)
 	if result != OK:
 		return result
 	var center := -Bus.FRONT_STEP.z * 100.0
@@ -103,18 +99,15 @@ func _write_bus_parts(bus: Node3D, complete: Array[Dictionary], output: String) 
 	return OK
 
 
-func _share_bus_finishes(pieces: Array[Dictionary], finishes: Dictionary[Material, int], finish_namespace := BUS_FINISHES) -> ArrayMesh:
-	var mesh := _combine_parts(finish_namespace, pieces, 0.0)
-	if mesh == null:
-		return null
-	var seen: Dictionary[Material, bool] = {}
-	for part: Dictionary in pieces:
+func _bus_finishes(assembly: Array[Dictionary], prefix: String) -> Dictionary[Material, StandardMaterial3D]:
+	var finishes: Dictionary[Material, StandardMaterial3D] = {}
+	for part: Dictionary in assembly:
 		var material: Material = part.material
-		if not seen.has(material):
-			var finish := mesh.surface_get_material(seen.size())
-			finish.resource_name = "%s_Finish_%02d" % [finish_namespace, finishes[material]]
-			seen[material] = true
-	return mesh
+		if not finishes.has(material):
+			var finish := material.duplicate() as StandardMaterial3D
+			finish.resource_name = "%s_Finish_%02d" % [prefix, finishes.size()]
+			finishes[material] = finish
+	return finishes
 
 
 func _bake_civilian(identity: String, shirt: Color, overshirt: bool, kurta_with_dupatta: bool,

@@ -23,6 +23,8 @@ public:
     ARanwarEnvironment();
     static APostProcessVolume* CreateExposure(UWorld& World);
     double GetTimeMinutes() const { return Minutes; }
+    FDateTime GetCalendarDate() const { return StartDate + FTimespan::FromDays(DaysPassed); }
+    float GetNightLightWeight() const { return NightLightWeight; }
     void SetTimeMinutes(double Value);
 
 protected:
@@ -57,6 +59,9 @@ private:
     TArray<TObjectPtr<AStaticMeshActor>> LampLenses;
 
     UPROPERTY(VisibleAnywhere, Category = "Ranwar sky")
+    TObjectPtr<UStaticMeshComponent> ClearSky;
+
+    UPROPERTY(VisibleAnywhere, Category = "Ranwar sky")
     TObjectPtr<UStaticMeshComponent> CloudLayer;
 
     UPROPERTY(VisibleAnywhere, Category = "Ranwar sky")
@@ -66,10 +71,18 @@ private:
     TObjectPtr<UMaterialInstanceDynamic> CloudFinish;
 
     UPROPERTY(Transient)
+    TObjectPtr<UMaterialInstanceDynamic> ClearSkyFinish;
+
+    UPROPERTY(Transient)
     TObjectPtr<UMaterialInstanceDynamic> LampLensFinish;
 
     TArray<float> StreetPeak;
     TArray<float> InnerPeak;
+    UPROPERTY(EditAnywhere, Category = "Ranwar calendar")
+    FDateTime StartDate = FDateTime(2026, 12, 4);
+
+    int32 DaysPassed = 0;
     double Minutes = 630.0;
+    float NightLightWeight = 0.0f;
     bool bAdvanceClock = true;
 };

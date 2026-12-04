@@ -43,3 +43,5 @@ Use a focused editor or gameplay check for daily iteration. For Windows validati
 | Recheck the full cook using the staged native maps | `powershell -NoProfile -File .\unreal\Tools\make-dev.ps1 -FullCook -SmokeTest` |
 
 Record the game revision and local edits, the asset and map hashes, the workflow revision used, the test route and conditions, and the resulting `BuildReceipt.json`. Preserve the previous accepted package through verification. Use the [game build guide](BUILD_WORKFLOW.md) for platform results and the release procedure.
+
+Use the [patch guide](PATCH_GUIDE.md) when handing off or restoring a branch patch ZIP.

@@ -13,6 +13,7 @@ class UAudioComponent;
 class UBoxComponent;
 class UPoseableMeshComponent;
 class URanwarFareMeterDisplayComponent;
+class URanwarVehicleHeadlamps;
 class URanwarVehicleWipersComponent;
 class URanwarVehicleWiperProfile;
 class USpringArmComponent;
@@ -225,6 +226,9 @@ private:
 
     UPROPERTY()
     TObjectPtr<UAudioComponent> EngineAudio;
+
+    UPROPERTY()
+    TObjectPtr<URanwarVehicleHeadlamps> Headlamps;
 
     UPROPERTY(EditAnywhere, Category = "Vehicle")
     ERanwarVehicleKind VehicleKind = ERanwarVehicleKind::Hatchback;

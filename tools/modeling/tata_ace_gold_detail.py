@@ -8,7 +8,7 @@ from mathutils import Vector
 
 from mumbai_street_vehicles import (
     Vehicle, badge, cabin, cap, face_window, front_skin, grid, material,
-    mirrors, mix, plate_at, station_at, surround, windshield,
+    mix, plate_at, station_at, surround, windshield,
 )
 
 
@@ -83,12 +83,13 @@ def skin_width(x, z):
     curvature = .057 * max(0., fraction - .74) + .024 * max(0., .29 - fraction)
     # The pressed horizontal swage falls toward the headlamps.
     swage = swage_height(x)
-    crease = .008 * max(0., 1. - abs(z - swage) / .025)
+    nose_gain = max(0., min(1., (1.590 - x) / .240))
+    crease = .008 * nose_gain * max(0., 1. - abs(z - swage) / .024)
     return width - curvature - crease
 
 
 def swage_height(x):
-    return 1.063 - .110 * (x - .65)
+    return 1.063 - .078 * (x - .65)
 
 
 def cab_doors(v):
@@ -220,10 +221,13 @@ def side_glazing(v):
             (.432, side * .41, 1.405), (.432, side * .49, 1.45),
             (.429, side * .49, 1.691), (.429, side * .40, 1.685),
         ], .022), "paint", smooth=True)
-    v.box("Cab rear lower pressed cross rib", (.425, 0, 1.22), (.054, 1.09, .090), "paint", .032)
-    v.box("Cab intake head", (.409, .510, 1.674), (.113, .203, .159), "bumper", .042)
-    v.box("Right cab rear intake duct", (.411, .543, 1.322), (.086, .14, .627),
-          "bumper", .028)
+    v.box("Cab rear lower pressed cross rib", (.425, 0, 1.220), (.054, 1.09, .090), "paint", .032)
+    for y in (-.45, -.30, -.15, 0., .15, .30, .38):
+        v.box("Vertical rear firewall panel draw stiffener", (.442, y, 1.169),
+              (.025, .080, .137), "paint", .011)
+    v.box("Cab intake head", (.397, .505, 1.674), (.133, .219, .169), "bumper", .051)
+    v.box("Right cab rear intake duct", (.409, .539, 1.299), (.094, .143, .693),
+           "bumper", .029, tilt=-.055)
     for z in (1.146, 1.395, 1.626):
         v.ring("Right intake duct fastener", (.366, .585, z), [(-.002, .008), (.002, .007)],
                "steel", axis="front", segments=12)
@@ -267,14 +271,23 @@ def front_lights(v):
             if i > 9:
                 top -= (i - 9) * .012
             v.tube("Moulded clear headlamp prism", [surface(sign * y, bottom, .016),
-                   surface(sign * (y + .003), (bottom + top) * .5, .020),
-                   surface(sign * (y + .006), top, .017)], "lamp_bright", .00155)
-        center = (sign * .554, .692)
-        reflector = [surface(center[0] + .040 * math.cos(math.tau * i / 32),
-                             center[1] + .032 * math.sin(math.tau * i / 32), .019) for i in range(32)]
-        v.tube("Inner headlamp bowl reflector edge", reflector, "lamp_lens", .0020, closed=True)
-        v.box("Headlamp bulb reflection", surface(*center, .022), (.005, .032, .020),
-              "lamp_bright", .008)
+                   surface(sign * (y + .003), (bottom + top) * .5, .019),
+                   surface(sign * (y + .006), top, .017)], "lamp_bright", .00105, smooth=False)
+        for index, fraction in enumerate((0., .18, .37, .55, .72, .88)):
+            # Progressive horizontal bands produce the bright, stepped reflector
+            # seen across the real headlamp rather than a flat patterned panel.
+            path = []
+            for i in range(11):
+                t = i / 10
+                y = .441 + .234 * t
+                z = .628 + fraction * (.098 + .044 * t) + .009 * t * t
+                path.append(surface(sign * y, z, .0216 + .0018 * math.sin(t*math.pi)))
+            if index < 5:
+                v.tube("Reflector stepped optical facet", path, "lamp_bright", .0020, smooth=False)
+            else:
+                v.tube("Reflector upper cutoff partition", path, "lamp_lens", .0020, smooth=False)
+        v.box("Recessed central bulb highlight", surface(sign*.554, .691, .0225),
+              (.006, .021, .012), "lamp_bright", .004)
         polygon_fan("Clear cover in front of reflector flutes", lens, .025, "optic_cover")
     v.group = "Bodywork"
 
@@ -385,16 +398,39 @@ def nose_hardware(v):
         y, z = side * .580, .363
         lens = [(y + .044 * math.cos(i * math.tau / 28), z + .046 * math.sin(i * math.tau / 28))
                 for i in range(28)]
-        v.panel("Matte inset fog-lamp blank", [face_on(BUMPER, py, pz, .004) for py, pz in lens],
-                "grille_black", smooth=True)
+        outside = ((y-side*.058,.411),(y+side*.069,.404),(y+side*.091,.345),(y+side*.050,.317),
+                   (y-side*.073,.319),(y-side*.091,.353))
+        conformed_panel(v, "Pressed fog blank pocket recessed surround", outside,
+                        lambda py, pz: face_on(BUMPER, py, pz, .0085), "grille_black")
+        v.panel("Matte inset fog-lamp blank", [face_on(BUMPER, py, pz, .015) for py, pz in lens],
+                 "bumper", smooth=True)
         v.tube("Molded circular blank pocket surround",
-               [face_on(BUMPER, py, pz, .005) for py, pz in lens],
-               "grille", .0055, closed=True)
-    strip = [face_on(BUMPER, i * .739 / 18, .476 + .011 * (i / 18) ** 4, .0002)
-             for i in range(-18, 19)]
-    v.tube("Full-width bumper bright rub strip", strip, "steel", .0025)
+               [face_on(BUMPER, py, pz, .016) for py, pz in lens],
+               "grille", .0028, closed=True)
+        strip = [[face_on(BUMPER, side * y, .474 + .011*(y/.724)**4 + rise, lift)
+                  for y in [.175 + (.724-.175)*i/24 for i in range(25)]]
+                 for rise, lift in ((-.008,.003),(-.005,.006),(.005,.006),(.008,.003))]
+        grid(v, "Twin bright bumper reflector welt alongside plate", strip, "lamp_lens", reverse=side>0)
     plate_at(v, "MH 02 AB 4106", (1.8845, 0., .460), 1)
     v.group = "Bodywork"
+
+
+def door_mirrors(v):
+    for side in (-1, 1):
+        v.box("Tall door-mounted mirror foot", (1.597, side*.704, 1.203),
+              (.069,.033,.113), "bumper", .018, tilt=-.15)
+        v.tube("Curved mirror support with vertical stalk end", [(1.602,side*.707,1.183),
+               (1.594,side*.746,1.233),(1.576,side*.820,1.261),(1.564,side*.828,1.326)],
+               "trim", .0115)
+        body = ((.765,1.319),(.772,1.435),(.796,1.456),(.868,1.452),
+                (.884,1.428),(.878,1.306),(.849,1.292),(.782,1.303))
+        rim = [(1.546, side*y, z) for y,z in round_corners(body,.016)]
+        v.panel("Rounded rectangular molded mirror housing", [(1.599, y, z) for _,y,z in rim], "bumper")
+        surround(v, "Soft graphite mirror shell sidewalls", rim,
+                 [(1.599, side*(abs(y)-.010), 1.373+(z-1.373)*.91) for _,y,z in rim], colour="bumper")
+        reflection = [(1.544,side*(.824+(abs(y)-.824)*.86),1.374+(z-1.374)*.875) for _,y,z in rim]
+        surround(v, "Molded rubber mirror edge", reflection, rim, colour="trim")
+        v.panel("Neutral silver mirror glass surface", reflection if side>0 else list(reversed(reflection)), "steel")
 
 
 def scuttle(v):
@@ -603,7 +639,7 @@ def build_ace():
                                    (1.311, .620, 1.746, .031)], "liner")
     side_glazing(v)
     v.group = "Door mirrors"
-    mirrors(v, 1.574, .729, 1.255, truck=True)
+    door_mirrors(v)
     cargo_deck(v)
     for side in (-1, 1):
         y = side * .584

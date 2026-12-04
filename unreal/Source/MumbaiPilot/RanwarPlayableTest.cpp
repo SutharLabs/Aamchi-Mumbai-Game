@@ -14,6 +14,7 @@
 #include "Components/LightComponent.h"
 #include "Components/PoseableMeshComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/Light.h"
@@ -37,9 +38,13 @@
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "MumbaiMapData.h"
+#include "RanwarAtm.h"
+#include "RanwarBankEntrance.h"
 #include "RanwarBus.h"
 #include "RanwarGame.h"
 #include "RanwarEnvironment.h"
+#include "RanwarTrafficSignal.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "RanwarFareMeterDisplay.h"
 #include "RanwarMap.h"
 #include "RanwarParcelContact.h"
@@ -47,6 +52,7 @@
 #include "RanwarStrideAnimation.h"
 #include "RanwarTraffic.h"
 #include "RanwarVehicle.h"
+#include "RanwarVehicleHeadlamps.h"
 #include "RanwarVehicleWipers.h"
 #include "UnrealClient.h"
 #include "UObject/Package.h"
@@ -704,6 +710,199 @@ namespace
         TWeakObjectPtr<ARanwarVehicle> Mounted;
     };
 
+    class FCheckStreetFurniture final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckStreetFurniture(FAutomationTestBase& InTest)
+            : Test(InTest), Deadline(FPlatformTime::Seconds() + 45.0) {}
+
+        ~FCheckStreetFurniture() override
+        {
+            if (AWorldSettings* WorldSettings = Settings.Get())
+            {
+                WorldSettings->SetTimeDilation(OriginalDilation);
+            }
+        }
+
+        bool Update() override
+        {
+            UWorld* World = GetRanwarGameWorld();
+            if (FPlatformTime::Seconds() > Deadline)
+            {
+                Test.AddError(TEXT("The installed signal did not complete a live red, amber and green cycle."));
+                return true;
+            }
+            if (!World || !World->GetFirstPlayerController() || !World->GetFirstPlayerController()->GetPawn())
+            {
+                return false;
+            }
+            if (!Signal.IsValid() && !Settings.IsValid())
+            {
+                int32 SignalCount = 0;
+                for (TActorIterator<ARanwarTrafficSignal> It(World); It; ++It)
+                {
+                    ++SignalCount;
+                    if (FVector::Dist2D(It->GetActorLocation(), FVector(8140, 1260, 0)) < 30.0)
+                    {
+                        Signal = *It;
+                    }
+                }
+                if (!Test.TestTrue(TEXT("The v1 map has nine grounded, timed signal heads and a Hill Road stop controlled by one"),
+                    SignalCount == 9 && Signal.IsValid()))
+                {
+                    return true;
+                }
+                Test.TestEqual(TEXT("The main approach shows amber before clearing"), ARanwarTrafficSignal::AspectAt(29.0, false), ERanwarSignalAspect::Amber);
+                Test.TestEqual(TEXT("Main approach shows red during clearance"), ARanwarTrafficSignal::AspectAt(32.0, false), ERanwarSignalAspect::Red);
+                Test.TestEqual(TEXT("The crossing approach also shows red during clearance"), ARanwarTrafficSignal::AspectAt(32.0, true), ERanwarSignalAspect::Red);
+                Test.TestEqual(TEXT("Only the crossing approach gets green after the clearance"), ARanwarTrafficSignal::AspectAt(36.0, true), ERanwarSignalAspect::Green);
+
+                const TActorIterator<ARanwarEnvironment> Clock(World);
+                if (!Test.TestTrue(TEXT("The streetlights share the Ranwar clock"), static_cast<bool>(Clock)))
+                {
+                    return true;
+                }
+                ARanwarEnvironment& Environment = **Clock;
+                const double Time = Environment.GetTimeMinutes();
+                TArray<ULightComponent*> Lamps;
+                const ALight* Moon = nullptr;
+                int32 RoadwayProfiles = 0;
+                for (TActorIterator<ALight> It(World); It; ++It)
+                {
+                    if (It->ActorHasTag(TEXT("RanwarStreetLight")))
+                    {
+                        ULightComponent* Light = It->GetLightComponent();
+                        Lamps.Add(Light);
+                        RoadwayProfiles += Light && Light->IESTexture ? 1 : 0;
+                    }
+                    if (It->ActorHasTag(TEXT("RanwarMoon")))
+                    {
+                        Moon = *It;
+                    }
+                }
+                Test.TestTrue(TEXT("The replaced curb, median, and fork assemblies have practical lights"), Lamps.Num() >= 38);
+                Test.TestEqual(TEXT("The surveyed road fixtures use the cooked asymmetric roadway profile"), RoadwayProfiles, 109);
+                Environment.SetTimeMinutes(720.0);
+                const auto* Sky = Cast<UStaticMeshComponent>(Environment.GetDefaultSubobjectByName(TEXT("ClearSky")));
+                Test.TestTrue(TEXT("The native level has a non-solid clear sky and no daytime practical weight"),
+                    Sky && Sky->GetStaticMesh() && Sky->GetMaterial(0) && Environment.GetNightLightWeight() < 0.01f);
+                Test.TestTrue(TEXT("Streetlights are off at noon"), Algo::AllOf(Lamps,
+                    [](const ULightComponent* Light) { return Light && Light->Intensity < 1.0f; }));
+                const ULightComponent* MoonLight = Moon ? Moon->GetLightComponent() : nullptr;
+                Test.TestTrue(TEXT("Moonlight is off at noon"), MoonLight && MoonLight->Intensity == 0.0f && !MoonLight->CastShadows);
+                if (MoonLight)
+                {
+                    Environment.SetTimeMinutes(1140.0);
+                    const FVector EveningMoon = -Moon->GetActorForwardVector();
+                    const float EveningLight = MoonLight->Intensity;
+                    Environment.SetTimeMinutes(0.0);
+                    const FVector MidnightMoon = -Moon->GetActorForwardVector();
+                    Test.TestTrue(TEXT("Moonlight rises in the east, moves higher and strengthens by midnight"),
+                        EveningMoon.X > 0.75 && EveningMoon.Z > 0.20 && EveningMoon.Z < 0.40
+                        && MidnightMoon.Z > 0.90 && EveningLight > 0.0f && MoonLight->Intensity > EveningLight * 1.5f
+                        && MoonLight->CastShadows);
+                    Environment.SetTimeMinutes(330.0);
+                    const FVector DawnMoon = -Moon->GetActorForwardVector();
+                    Test.TestTrue(TEXT("The setting moon crosses the western sky and fades toward dawn"),
+                        DawnMoon.X < -0.75 && DawnMoon.Z > 0.10 && DawnMoon.Z < 0.30
+                        && MoonLight->Intensity > 0.0f && MoonLight->Intensity < EveningLight);
+                }
+                Environment.SetTimeMinutes(1320.0);
+                Test.TestTrue(TEXT("The same streetlights turn on at night"), Algo::AllOf(Lamps,
+                    [](const ULightComponent* Light) { return Light && Light->Intensity > 200.0f; }));
+                CheckVehicleBeams(*World, Environment);
+                Environment.SetTimeMinutes(Time);
+
+                Settings = World->GetWorldSettings();
+                OriginalDilation = Settings->TimeDilation;
+                Settings->SetTimeDilation(7.0f);
+            }
+            ARanwarTrafficSignal& Live = *Signal.Get();
+            const ERanwarSignalAspect Aspect = Live.GetAspect();
+            if (!Seen.Contains(Aspect))
+            {
+                Seen.Add(Aspect);
+                const TCHAR* Optics[] = {TEXT("RedLens"), TEXT("AmberLens"), TEXT("GreenLens")};
+                for (int32 Index = 0; Index < UE_ARRAY_COUNT(Optics); ++Index)
+                {
+                    const auto* Lens = Cast<UStaticMeshComponent>(Live.GetDefaultSubobjectByName(Optics[Index]));
+                    auto* Finish = Lens ? Cast<UMaterialInstanceDynamic>(Lens->GetMaterial(0)) : nullptr;
+                    const float Intensity = Finish ? Finish->K2_GetScalarParameterValue(TEXT("SignalIntensity")) : -1.0f;
+                    Test.TestTrue(TEXT("Only the current optic uses its emitting LED texture"),
+                        Index == static_cast<int32>(Aspect) ? Intensity > 0.0f : Intensity == 0.0f);
+                }
+                const double Stop = Live.GetStopDistance(FVector(8600, 860, 0), FVector(-1, 0, 0), 1200.0);
+                Test.TestTrue(TEXT("The Hill Road traffic stop constraint clears only on green"),
+                    Aspect == ERanwarSignalAspect::Green ? Stop == 1200.0 : FMath::IsNearlyEqual(Stop, 300.0, 2.0));
+            }
+            return Seen.Num() == 3;
+        }
+
+    private:
+        void CheckVehicleBeams(UWorld& World, ARanwarEnvironment& Environment)
+        {
+            APlayerController* Player = World.GetFirstPlayerController();
+            auto* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+            if (!Test.TestNotNull(TEXT("Omkar is ready to test the car lamps"), Walker))
+            {
+                return;
+            }
+            const FVector Original = Walker->GetActorLocation();
+            for (TActorIterator<ARanwarVehicle> It(&World); It; ++It)
+            {
+                ARanwarVehicle* Vehicle = *It;
+                const TInlineComponentArray<USpotLightComponent*> Lights(Vehicle);
+                if (Vehicle->IsBus() || Lights.Num() != 2)
+                {
+                    continue;
+                }
+                const FVector Side = Vehicle->GetActorRightVector() * 160.0;
+                for (const FVector& Stand : {Vehicle->GetActorLocation() + Side, Vehicle->GetActorLocation() - Side})
+                {
+                    if (!PlaceWalkerOnClearGround(World, *Walker, Stand) || !Vehicle->CanEnter(Walker))
+                    {
+                        continue;
+                    }
+                    Test.TestTrue(TEXT("A parked vehicle stays dark at night"), Algo::AllOf(Lights,
+                        [](const USpotLightComponent* Light) { return !Light->IsVisible(); }));
+                    if (!Test.TestTrue(TEXT("Omkar starts a vehicle at night"), Vehicle->TryEnter(Walker)))
+                    {
+                        return;
+                    }
+                    Test.TestTrue(TEXT("Two dipped road beams point forward and down from the occupied vehicle"), Algo::AllOf(Lights,
+                        [Vehicle](const USpotLightComponent* Light)
+                        {
+                            const FVector Beam = Light->GetForwardVector();
+                            return Light->ComponentHasTag(TEXT("RanwarHeadlamp")) && Light->IsVisible()
+                                && Light->Intensity >= 15000.0f && Light->AttenuationRadius >= 4000.0f
+                                && Light->LightFunctionMaterial
+                                && FVector::DotProduct(Beam, Vehicle->GetActorForwardVector()) > 0.96 && Beam.Z < -0.04;
+                        }));
+                    Environment.SetTimeMinutes(720.0);
+                    Vehicle->FindComponentByClass<URanwarVehicleHeadlamps>()->SetPowered(true);
+                    Test.TestTrue(TEXT("An occupied vehicle has no projected lamps at noon"), Algo::AllOf(Lights,
+                        [](const USpotLightComponent* Light) { return !Light->IsVisible(); }));
+                    Environment.SetTimeMinutes(1320.0);
+                    Vehicle->FindComponentByClass<URanwarVehicleHeadlamps>()->SetPowered(true);
+                    Test.TestTrue(TEXT("Omkar exits the stationary nighttime vehicle"), Vehicle->ExitDriver());
+                    Test.TestTrue(TEXT("Leaving the vehicle switches both beams off"), Algo::AllOf(Lights,
+                        [](const USpotLightComponent* Light) { return !Light->IsVisible(); }));
+                    Walker->SetActorLocation(Original, false, nullptr, ETeleportType::TeleportPhysics);
+                    return;
+                }
+            }
+            Walker->SetActorLocation(Original, false, nullptr, ETeleportType::TeleportPhysics);
+            Test.AddError(TEXT("No accessible parked vehicle could be used to check the headlights."));
+        }
+
+        FAutomationTestBase& Test;
+        const double Deadline;
+        TWeakObjectPtr<ARanwarTrafficSignal> Signal;
+        TWeakObjectPtr<AWorldSettings> Settings;
+        TSet<ERanwarSignalAspect> Seen;
+        float OriginalDilation = 1.0f;
+    };
+
     void CheckEnvironmentClock(FAutomationTestBase& Test, UWorld& World, ARanwarEnvironment& Environment)
     {
         const double Start = Environment.GetTimeMinutes();
@@ -742,14 +941,14 @@ namespace
         Environment.SetTimeMinutes(1050.0);
         const float DuskLampIntensity = Streets[0]->Intensity;
         Test.TestTrue(TEXT("Street lamps begin glowing while the sun is still above the horizon"),
-            Sun->Intensity > 1000.0f && Sun->Intensity < 12000.0f && DuskLampIntensity > 10.0f);
+            Sun->Intensity > 1000.0f && Sun->Intensity < 26000.0f && DuskLampIntensity > 10.0f);
         Environment.SetTimeMinutes(1290.0);
-        Test.TestTrue(TEXT("Night has diffuse fill and warm local light with no extra shadow passes"),
-            Sun->Intensity < 1.0f && Moon->Intensity > 100.0f
+        Test.TestTrue(TEXT("Night has faint directional moonlight and warm local light"),
+            Sun->Intensity < 1.0f && Moon->Intensity > 50.0f && Moon->Intensity < 150.0f && Moon->CastShadows
             && Algo::AllOf(Streets, [DuskLampIntensity](const ULightComponent* Light)
                 { return Light->Intensity > DuskLampIntensity && !Light->CastShadows; })
             && Algo::AllOf(Shops, [](const ULightComponent* Light)
-                { return Light->Intensity > 150.0f && !Light->CastShadows; }));
+                { return Light->Intensity > 150.0f; }));
         Environment.SetTimeMinutes(1442.0);
         Test.TestEqual(TEXT("The minute clock wraps through midnight"), Environment.GetTimeMinutes(), 2.0);
         Environment.SetTimeMinutes(Start);
@@ -1729,6 +1928,19 @@ namespace
             return false;
         }
         Leg.Name = SelectedRoad == INDEX_NONE ? TEXT("Ranwar perimeter") : SurveyRoadNames[SelectedRoad];
+        if (bDrive && SelectedRoad == RoadCount)
+        {
+            const TArray<FVector>& Lane = Traffic->GetHillRoadEastboundDriveLane();
+            if (!Test.TestTrue(TEXT("Hill Road eastbound has a registered driving lane"), Lane.Num() >= 3))
+            {
+                return false;
+            }
+            for (int32 Index = 0; Index < Lane.Num(); ++Index)
+            {
+                Leg.Points.Add({Lane[Index], Index == Lane.Num() / 2 ? TEXT("Hill-Road-eastbound") : nullptr});
+            }
+            return true;
+        }
         const TArray<FRanwarTrafficRoad>& Roads = Traffic->GetRoads();
         const TCHAR* Photos[] = {TEXT("Hill-Road-westbound"), TEXT("St-Peters-Road"),
             TEXT("Waroda-Road-east"), TEXT("Waroda-Road-west"), TEXT("Hill-Road-eastbound"), TEXT("Hill-Road-western-exit")};
@@ -1988,7 +2200,11 @@ namespace
                 // Try passing on either side without changing capsule or traffic collision.
                 Direction = Direction.RotateAngleAxis(BlockedSeconds < 2.5 ? 52.0 : -52.0, FVector::UpVector);
             }
-            Walker->AddMovementInput(Direction);
+            // Slow the walking input near each survey waypoint so an accelerated world tick
+            // cannot send the character past it before the arrival check can run.
+            const float Input = static_cast<float>(FMath::GetMappedRangeValueClamped(
+                FVector2D(65.0, 220.0), FVector2D(0.25, 1.0), Distance));
+            Walker->AddMovementInput(Direction, Input);
             return false;
         }
 
@@ -2069,8 +2285,10 @@ namespace
                 const auto At = [](double X, double Z) { return FromGameMetres(X, Z); };
                 bValid &= Add(TEXT("St Roque connection"), {At(223.30, 4.85), At(195.80, 4.75), At(166.44, 4.88),
                     At(149.15, 4.96), At(106.39, 5.18), At(106.37, 3.74)});
-                bValid &= Add(TEXT("St Roque connection - lower end"), {At(106.34, 0.922), At(106.20, -11.11),
-                    At(108.74, -27.24), At(108.48, -31.03), At(107.31, -31.57)});
+                // OSM way 31217233 ends at the surface approach. Its lower-layer continuation
+                // crosses the mapped house block and is checked separately by the site cameras.
+                bValid &= Add(TEXT("St Roque connection - surface approach"), {At(105.08, 0.10),
+                    At(105.18, -2.10), At(105.26, -4.50), At(105.81, -8.30), At(106.20, -11.11)});
                 bValid &= Add(TEXT("Local road 31201838"), {At(-4.49, -578.21), At(29.87, -578.24), At(56.49, -578.27)});
                 bValid &= Add(TEXT("Local road 31214151"), {At(180.93, 119.60), At(120.80, 117.33), At(117.54, 117.32),
                     At(99.64, 117.31), At(95.57, 119.40), At(93.23, 124.95), At(86.40, 155.42)});
@@ -4682,6 +4900,12 @@ namespace
         BandraExtension,
         ArrivalFrontage,
         WantonHouse,
+        BuildingReview,
+        StorefrontBoundaries,
+        CurbJunctions,
+        StreetFurniture,
+        RetailAndRoadEdges,
+        BanksAndDoors,
     };
 
     class FCheckRanwarSiteViews final : public IAutomationLatentCommand
@@ -4729,7 +4953,26 @@ namespace
                     ViewportCamera->SetConstraintAspectRatio(false);
                     ViewportCamera->SetAspectRatioAxisConstraint(EAspectRatioAxisConstraint::AspectRatio_MaintainXFOV);
                 }
-                if (SiteSet == ERanwarSiteSet::WantonHouse)
+                if (SiteSet == ERanwarSiteSet::StorefrontBoundaries)
+                {
+                    VerifyBoundaryCollision(*World, *Player->GetPawn());
+                }
+                if (SiteSet == ERanwarSiteSet::CurbJunctions || SiteSet == ERanwarSiteSet::RetailAndRoadEdges)
+                {
+                    VerifyCurbJunctions(*World, *Player->GetPawn());
+                }
+                if (SiteSet == ERanwarSiteSet::BanksAndDoors)
+                {
+                    VerifyBankFrontages(*World, *Player->GetPawn());
+                }
+                if (SiteSet == ERanwarSiteSet::RetailAndRoadEdges)
+                {
+                    VerifyPublicShopEntrances(*World, *Player->GetPawn());
+                }
+                if (SiteSet == ERanwarSiteSet::WantonHouse || SiteSet == ERanwarSiteSet::BuildingReview
+                    || SiteSet == ERanwarSiteSet::StorefrontBoundaries || SiteSet == ERanwarSiteSet::CurbJunctions
+                    || SiteSet == ERanwarSiteSet::StreetFurniture || SiteSet == ERanwarSiteSet::RetailAndRoadEdges
+                    || SiteSet == ERanwarSiteSet::BanksAndDoors)
                 {
                     if (AHUD* HUD = Player->GetHUD(); HUD && HUD->bShowHUD)
                     {
@@ -4803,6 +5046,12 @@ namespace
             case ERanwarSiteSet::BandraExtension: return MakeArrayView(BandraExtensionViews);
             case ERanwarSiteSet::ArrivalFrontage: return MakeArrayView(ArrivalFrontageViews);
             case ERanwarSiteSet::WantonHouse: return MakeArrayView(WantonHouseViews);
+            case ERanwarSiteSet::BuildingReview: return MakeArrayView(BuildingReviewViews);
+            case ERanwarSiteSet::StorefrontBoundaries: return MakeArrayView(StorefrontBoundaryViews);
+            case ERanwarSiteSet::CurbJunctions: return MakeArrayView(CurbJunctionViews);
+            case ERanwarSiteSet::StreetFurniture: return MakeArrayView(StreetFurnitureViews);
+            case ERanwarSiteSet::RetailAndRoadEdges: return MakeArrayView(RetailAndRoadEdgeViews);
+            case ERanwarSiteSet::BanksAndDoors: return MakeArrayView(BankAndDoorViews);
             default: return MakeArrayView(Views);
             }
         }
@@ -4810,6 +5059,154 @@ namespace
         static FVector ToUnreal(const FVector& GameMetres)
         {
             return 100.0 * FVector(-GameMetres.Z, GameMetres.X, GameMetres.Y);
+        }
+
+        void VerifyBoundaryCollision(UWorld& World, const APawn& Pawn) const
+        {
+            struct FBoundaryProbe
+            {
+                const TCHAR* Name;
+                FVector Start;
+                FVector End;
+                bool bBlocked;
+            };
+            const FBoundaryProbe Probes[] = {
+                {TEXT("Waroda school service gate"), {142.4, 0.87, -354.30}, {136.4, 0.87, -354.30}, true},
+                {TEXT("Waroda school wall beside service gate"), {143.6, 0.87, -359.0}, {138.1, 0.87, -359.0}, true},
+                {TEXT("Waroda school wall north"), {130.0, 0.87, -328.0}, {125.0, 0.87, -328.0}, true},
+                {TEXT("Waroda school public approach"), {138.6, 0.87, -345.7}, {134.3, 0.87, -347.2}, false},
+                {TEXT("Carmel corner return"), {-15.25, 1.05, -48.80}, {-15.25, 1.05, -46.90}, true},
+                {TEXT("Carmel pavement"), {-11.0, 1.05, -50.0}, {-11.0, 1.05, -46.0}, false},
+                {TEXT("Carmel service gate opening"), {-10.0, 1.05, -15.10}, {-18.0, 1.05, -15.10}, false},
+                {TEXT("Shams side screen tie"), {-16.30, 0.18, 12.40}, {-16.30, 0.18, 11.40}, true},
+                {TEXT("Studio west return"), {236.92, 0.87, 219.95}, {238.12, 0.87, 219.95}, true},
+                {TEXT("Studio east masonry join"), {259.55, 0.87, 227.49}, {259.68, 0.87, 228.24}, true},
+                {TEXT("Studio apron"), {240.37, 0.87, 228.89}, {240.23, 0.87, 229.98}, false},
+                {TEXT("Galaxy timber side return"), {37.58, 0.87, 271.88}, {37.086, 0.87, 272.97}, true},
+                {TEXT("Galaxy public shop apron"), {34.42, 0.87, 278.78}, {34.08, 0.87, 279.92}, false},
+                {TEXT("Kinara driveway gate"), {393.375, 0.87, -319.561}, {393.056, 0.87, -320.295}, true},
+                {TEXT("Kinara north gate flank"), {399.517, 0.87, -322.282}, {399.119, 0.87, -323.199}, true},
+                {TEXT("Kinara south gate flank"), {388.140, 0.87, -317.267}, {387.814, 0.87, -318.019}, true},
+                {TEXT("Phalshruti driveway gate"), {415.635, 0.766, -329.993}, {415.397, 0.766, -330.544}, true},
+                {TEXT("Phalshruti north gate flank"), {421.374, 0.87, -332.476}, {421.136, 0.87, -333.026}, true},
+                {TEXT("Phalshruti south gate flank"), {408.880, 0.87, -327.070}, {408.642, 0.87, -327.620}, true},
+            };
+            FCollisionQueryParams Params(SCENE_QUERY_STAT(RanwarBoundaryProbe), true, &Pawn);
+            for (const FBoundaryProbe& Probe : Probes)
+            {
+                FHitResult Hit;
+                const bool bBlocked = World.LineTraceSingleByChannel(Hit, ToUnreal(Probe.Start), ToUnreal(Probe.End),
+                    ECC_Pawn, Params);
+                Test.TestEqual(FString::Printf(TEXT("%s has the intended boundary collision"), Probe.Name),
+                    bBlocked, Probe.bBlocked);
+            }
+        }
+
+        void VerifyBankFrontages(UWorld& World, const APawn& Pawn) const
+        {
+            auto Clock = TActorIterator<ARanwarEnvironment>(&World);
+            if (!Test.TestTrue(TEXT("The district clock drives branch schedules"), static_cast<bool>(Clock)))
+            {
+                return;
+            }
+            const double Minutes = Clock->GetTimeMinutes();
+            const bool bExpectedOpen = Minutes >= 600.0 && Minutes < 930.0;
+            FCollisionQueryParams Params(SCENE_QUERY_STAT(RanwarBankDoor), true, &Pawn);
+            int32 Entries = 0;
+            for (TActorIterator<ARanwarBankEntrance> Bank(&World); Bank; ++Bank)
+            {
+                ++Entries;
+                const FVector Center = Bank->GetActorLocation() + FVector(0.0, 0.0, 140.0);
+                const FVector Outside = Center + 85.0 * Bank->GetActorForwardVector();
+                const FVector Inside = Center - 85.0 * Bank->GetActorForwardVector();
+                FHitResult Hit;
+                const bool bBlocked = World.LineTraceSingleByChannel(Hit, Outside, Inside, ECC_Pawn, Params);
+                Test.TestEqual(FString::Printf(TEXT("%s matches the scheduled state"), *Bank->GetName()),
+                    Bank->IsPassageOpen(), bExpectedOpen);
+                Test.TestEqual(FString::Printf(TEXT("%s collision matches its shutter"), *Bank->GetName()),
+                    bBlocked, !bExpectedOpen);
+                if (bBlocked && !bExpectedOpen)
+                {
+                    Test.TestEqual(TEXT("A closed doorway is blocked by its scheduled shutter"),
+                        Hit.GetActor(), static_cast<AActor*>(*Bank));
+                }
+            }
+            Test.TestEqual(TEXT("Five scheduled banks are in the playable map"), Entries, 5);
+            int32 Machines = 0;
+            TSet<FString> Labels;
+            for (TActorIterator<ARanwarAtm> Atm(&World); Atm; ++Atm)
+            {
+                ++Machines;
+                Labels.Add(Atm->GetBankLabel().ToString());
+                Test.TestTrue(TEXT("Each ATM has a visible cabinet mesh with its finish slot"), Atm->HasVisibleCabinet());
+            }
+            Test.TestEqual(TEXT("Two ATM placements share a reusable class"), Machines, 2);
+            Test.TestTrue(TEXT("ATM instances have distinct bank labels"),
+                Labels.Contains(TEXT("HDFC Bank")) && Labels.Contains(TEXT("Axis Bank")));
+        }
+
+        void VerifyPublicShopEntrances(UWorld& World, const APawn& Pawn) const
+        {
+            struct FShopEntrance
+            {
+                const TCHAR* Name;
+                FVector From;
+                FVector Into;
+            };
+            const FShopEntrance Entrances[] = {
+                {TEXT("Hearsch courtyard customer area"), {-39.90, 0.96, -103.62}, {-41.40, 0.96, -103.62}},
+                {TEXT("Yacht front room"), {-24.80, 1.19, 60.77}, {-26.02, 1.19, 60.39}},
+            };
+            const FCollisionQueryParams Params(SCENE_QUERY_STAT(RanwarPublicShopEntrances), true, &Pawn);
+            const FCollisionShape Capsule = FCollisionShape::MakeCapsule(30.0, 84.0);
+            for (const FShopEntrance& Entrance : Entrances)
+            {
+                FHitResult Hit;
+                const bool bBlocked = World.SweepSingleByChannel(Hit, ToUnreal(Entrance.From),
+                    ToUnreal(Entrance.Into), FQuat::Identity, ECC_Pawn, Capsule, Params);
+                Test.TestFalse(FString::Printf(TEXT("%s remains clear for the player capsule"), Entrance.Name), bBlocked);
+                if (bBlocked)
+                {
+                    Test.AddInfo(FString::Printf(TEXT("Shop entrance collision at %s against %s"),
+                        *Hit.ImpactPoint.ToCompactString(), *GetNameSafe(Hit.GetActor())));
+                }
+            }
+        }
+
+        void VerifyCurbJunctions(UWorld& World, const APawn& Pawn) const
+        {
+            struct FRoadSurfaceProbe
+            {
+                const TCHAR* Name;
+                FVector2D Site;
+                double MinHeight;
+                double MaxHeight;
+            };
+            const FRoadSurfaceProbe Probes[] = {
+                {TEXT("Veronica Road junction"), {244.91, -129.06}, 0.0, 0.08},
+                {TEXT("Veronica Road western side lane"), {152.49, -219.10}, 0.0, 0.08},
+                {TEXT("Veronica Road eastern side lane"), {217.85, -196.88}, 0.0, 0.08},
+                {TEXT("Veronica Road residential connection"), {194.14, -203.55}, 0.0, 0.08},
+                {TEXT("Chapel Road public spur"), {233.39, -254.47}, 0.0, 0.08},
+                {TEXT("Waroda and Church Street former curb island"), {132.949, -337.455}, 0.0, 0.08},
+                {TEXT("B.J. Road former double curb"), {28.94, 174.80}, 0.0, 0.08},
+                {TEXT("B.J. Road retained footway"), {26.57, 174.80}, 0.10, 0.18},
+                {TEXT("Vaidya Playground MET driveway at grade"), {350.3442, -350.6234}, 0.0, 0.08},
+                {TEXT("Vaidya Playground north driveway at grade"), {355.8184, -368.3322}, 0.0, 0.08},
+                {TEXT("Vaidya Playground south driveway at grade"), {351.8032, -381.6174}, 0.0, 0.08},
+            };
+            const FCollisionQueryParams Params(SCENE_QUERY_STAT(RanwarCurbProbe), true, &Pawn);
+            for (const FRoadSurfaceProbe& Probe : Probes)
+            {
+                const FVector Start = ToUnreal({Probe.Site.X, 0.45, Probe.Site.Y});
+                const FVector End = ToUnreal({Probe.Site.X, -0.10, Probe.Site.Y});
+                FHitResult Hit;
+                const bool bFound = World.LineTraceSingleByChannel(Hit, Start, End, ECC_Pawn, Params);
+                const double Height = Hit.ImpactPoint.Z / 100.0;
+                Test.TestTrue(FString::Printf(TEXT("%s surface height %.3f m is within %.2f-%.2f m"),
+                    Probe.Name, Height, Probe.MinHeight, Probe.MaxHeight),
+                    bFound && Height >= Probe.MinHeight && Height <= Probe.MaxHeight);
+            }
         }
 
         static FSiteView StreetView(const TCHAR* Name, const FVector& Eye, double Heading, double Pitch,
@@ -4828,6 +5225,78 @@ namespace
             return FPaths::ScreenShotDir() / (FString(View.Name) + TEXT(".png"));
         }
 
+        const FSiteView BankAndDoorViews[8] = {
+            {TEXT("Hill-Road-HDFC-Ocean-View"), {182.4, 1.69, 215.7}, {182.15, 1.39, 211.02}, 70.0f},
+            {TEXT("Chapel-Road-Samata-Counter"), {355.2, 1.72, -216.1}, {354.65, 1.49, -211.31}, 68.0f},
+            {TEXT("Hill-Road-Bank-of-Baroda"), {11.9, 1.72, -114.4}, {17.51, 1.55, -113.79}, 65.0f},
+            {TEXT("Hill-Road-SBI-Meena"), {-1.7, 1.70, -194.0}, {-7.15, 1.49, -194.85}, 67.0f},
+            {TEXT("Vaidya-Marg-Axis-MET-and-ATM"), {369.0, 1.73, -312.4}, {364.0, 1.56, -311.7}, 81.0f},
+            {TEXT("MET-Bhujbal-Office-Facade"), {391.0, 2.0, -303.5}, {368.1, 10.0, -303.52}, 83.0f},
+            {TEXT("Waroda-Care-N-Cure-Closed-Gable"), {136.0, 1.65, -477.0}, {136.55, 1.54, -472.11}, 63.0f},
+            {TEXT("Hill-Road-Milagres-Office-Directory"), {10.7, 1.75, -112.0}, {17.35, 7.30, -112.31}, 74.0f},
+        };
+
+        const FSiteView RetailAndRoadEdgeViews[20] = {
+            {TEXT("St-Roque-Royal-Manor-Road-Edge"), {221.60, 1.80, -115.90}, {218.56, 0.80, -106.47}, 72.0f},
+            {TEXT("St-Roque-Surface-Connector-Bend"), {116.30, 1.75, 5.61}, {105.80, 0.42, 2.20}, 76.0f},
+            {TEXT("St-Roque-Surface-Connector-Overhead"), {111.75, 33.0, -0.65}, {111.75, 0.0, -0.67}, 68.0f},
+            {TEXT("Vaidya-Playground-South-Curb-Cut"), {343.5, 1.80, -381.0}, {351.803, 0.09, -381.617}, 72.0f},
+            {TEXT("Vaidya-Playground-North-Curb-Cut"), {347.8, 1.80, -368.0}, {355.818, 0.09, -368.332}, 72.0f},
+            {TEXT("Vaidya-Playground-MET-Curb-Cut"), {357.5, 1.80, -350.0}, {350.344, 0.09, -350.623}, 72.0f},
+            {TEXT("Chapel-Marian-Terrace-Shop-Fascia"), {355.604, 1.70, -218.902}, {354.670, 2.05, -211.460}, 65.5f},
+            {TEXT("Chapel-Avenue-Mapped-Shop-Bays"), {386.112, 1.70, -207.239}, {380.932, 2.05, -198.685}, 65.5f},
+            {TEXT("Hill-Road-Ferns-Mansion-Yacht"), {-20.4, 1.68, 60.35}, {-24.8, 1.55, 59.8}, 67.0f},
+            {TEXT("Hill-Road-Yacht-Front-Room"), {-25.26, 1.88, 60.60}, {-27.95, 1.34, 59.83}, 83.0f},
+            {TEXT("Hill-Road-Wanton-Brush-Lettering"), {-11.7, 1.34, 15.05}, {-16.30, 2.78, 15.05}, 68.0f},
+            {TEXT("Hill-Road-Wanton-Dining-Details"), {-17.597, 1.61, 15.793}, {-25.205, 1.58, 14.213}, 67.0f},
+            {TEXT("St-Peters-Jimmes-Kitchen"), {128.373, 1.71, -477.932}, {127.490, 2.28, -472.726}, 67.0f},
+            {TEXT("Waroda-Mr-Misu"), {110.448, 1.71, -288.460}, {113.921, 1.82, -287.552}, 67.0f},
+            {TEXT("Hill-Road-Hearsch-Courtyard"), {-36.0, 1.65, -103.2}, {-40.6, 1.62, -105.6}, 68.0f},
+            {TEXT("Hill-Road-Hearsch-Pastry-Counter"), {-41.18, 1.66, -104.50}, {-42.53, 1.28, -105.01}, 84.0f},
+            {TEXT("Bazar-Road-Jeff-Caterers"), {152.45, 1.75, -476.10}, {159.49, 2.68, -477.82}, 65.5f},
+            {TEXT("Bandstand-Galaxy-Shop-Bays"), {22.8, 1.72, 278.3}, {37.9, 2.00, 279.65}, 67.0f},
+            {TEXT("Hill-Road-Anzar-Glazing-and-Ayaz"), {-5.75, 2.0, 116.0}, {10.0, 2.05, 119.0}, 92.0f},
+            StreetView(TEXT("Mehboob-Approach-Damian-Shop-Fascias"), {103.11, 1.8, 196.69}, 201.0, 6.0, 73.0f,
+                TEXT("Damian House, Hill Road, CK03xrOW2_1kMCJGyHXOxw")),
+        };
+
+        const FSiteView StreetFurnitureViews[6] = {
+            {TEXT("Bazar-Road-Mapped-Building-Edges"), {148.36, 5.3, -509.60}, {145.62, 0.62, -510.93}, 77.0f},
+            {TEXT("Chimbai-Road-St-Andrews-Clear-Approach"), {-58.42, 1.68, 84.10}, {-60.40, 0.82, 88.35}, 75.0f},
+            {TEXT("Hill-Road-Internal-Lane-Mouth"), {82.93, 1.75, 170.91}, {80.70, 0.20, 180.00}, 75.0f},
+            {TEXT("I-Love-Bandra-Mast-and-Signals"), {29.31, 2.35, 193.45}, {36.45, 4.1, 173.80}, 76.0f},
+            {TEXT("Waroda-Road-Single-Arm-Lamp"), {82.65, 2.15, -159.50}, {76.45, 4.7, -155.29}, 80.0f},
+            {TEXT("Hill-Road-Median-Twin-Lamp"), {7.5, 2.00, -244.0}, {14.65, 4.6, -213.0}, 73.0f},
+        };
+        const FSiteView CurbJunctionViews[9] = {
+            {TEXT("St-Roque-Lower-End-Building-Comparison"), {108.74, 1.72, -27.24},
+                {105.45, 0.85, -32.37}, 74.0f},
+            {TEXT("St-Roque-Surface-Approach-Overhead"), {109.20, 54.0, -23.00},
+                {109.2, 0.0, -23.01}, 67.0f},
+            {TEXT("Veronica-Road-Junction-Curb"), {241.5, 1.70, -128.48}, {246.4, 0.14, -129.55}, 74.0f},
+            {TEXT("Veronica-Road-West-Side-Lane"), {158.21, 2.25, -219.10}, {152.49, 0.22, -219.10}, 76.0f},
+            {TEXT("Veronica-Road-East-Side-Lane"), {215.20, 1.75, -194.11}, {217.85, 0.18, -196.88}, 78.0f},
+            {TEXT("Veronica-Road-Residential-Connection"), {190.96, 1.75, -201.40}, {194.14, 0.18, -203.55}, 74.0f},
+            {TEXT("Chapel-Road-Public-Spur"), {233.15, 1.75, -248.10}, {233.39, 0.17, -254.47}, 75.0f},
+            {TEXT("Waroda-Church-Street-Curb"), {136.2, 2.85, -337.9}, {133.2, 0.10, -337.4}, 81.0f},
+            StreetView(TEXT("BJ-Road-I-Love-Bandra-Curb"), {29.31, 1.80, 193.45}, 105.0, 0.0, 87.0f,
+                TEXT("B.J. Road November 2024 approach, looking toward I Love Bandra from the cemetery curve")),
+        };
+        const FSiteView StorefrontBoundaryViews[13] = {
+            {TEXT("Hill-Road-Old-Street-Painted-Shutters"), {-3.4, 1.73, 30.47}, {3.88, 1.47, 29.02}, 65.0f},
+            {TEXT("Waroda-Veronicas-Painted-Frontage"), {61.5, 1.80, -71.12}, {68.96, 2.94, -70.78}, 86.0f},
+            {TEXT("Chapel-Cecilia-Villa-Wall-Painting"), {316.90, 1.90, -230.25}, {316.85, 2.77, -219.67}, 75.0f},
+            {TEXT("Chapel-Cecilia-Villa-Painted-Face"), {316.0, 1.81, -227.60}, {316.30, 3.22, -219.90}, 55.0f},
+            {TEXT("Waroda-St-Stanislaus-Service-Gate"), {143.50, 1.80, -353.89}, {139.01, 1.10, -353.89}, 76.0f},
+            {TEXT("Waroda-Nagrana-Lane-Opening"), {79.92, 1.70, -154.18}, {87.77, 1.32, -153.34}, 75.0f},
+            {TEXT("Waroda-Care-N-Cure-Painted-Fascia"), {152.82, 2.20, -472.08}, {144.25, 2.56, -467.48}, 76.0f},
+            {TEXT("Carmel-Classic-Corner-Wall-Return"), {-8.4, 1.67, -51.3}, {-16.4, 1.30, -47.2}, 75.0f},
+            {TEXT("Shams-Palace-Side-Fence-Join"), {-11.85, 1.67, 10.9}, {-16.5, 1.28, 11.8}, 70.0f},
+            {TEXT("Mehboob-Studio-Gate-Returns"), {247.2, 24.0, 237.6}, {248.0, 0.1, 221.4}, 82.0f},
+            {TEXT("Galaxy-Apartments-Timber-Gate-Return"), {26.5, 6.0, 268.0}, {37.0, 0.9, 272.2}, 68.0f},
+            {TEXT("KC-Marg-Kinara-Gate"), {395.31, 1.75, -315.11}, {393.12, 1.02, -320.16}, 75.0f},
+            {TEXT("KC-Marg-Phalshruti-Gate"), {417.18, 1.75, -326.47}, {415.45, 1.08, -330.43}, 75.0f},
+        };
         const FSiteView ArrivalFrontageViews[2] = {
             {TEXT("Hill-Road-BEST-Bus-Lay-By"), {10.5, 2.10, -328.4}, {18.1, 1.65, -338.2}, 77.0f},
             {TEXT("St-Peters-Arrival-Frontage"), {12.0, 1.8, -350.9}, {17.8, 0.95, -352.4}, 64.0f},
@@ -4865,6 +5334,26 @@ namespace
                 TEXT("August 2026 seating photo showing the recessed display shelves")},
             {TEXT("Hill-Road-Green-Cargo-Rickshaw"), {-5.85, 1.82, 17.6}, {-12.9, 1.58, 21.2}, 77.0f,
                 TEXT("Green caged cargo rickshaw outside Sham's Palace in the supplied February 2026 reference")},
+        };
+        const FSiteView BuildingReviewViews[15] = {
+            {TEXT("Veronicas-Overhead"), {74.5, 31.0, -69.4}, {74.7, 0.0, -69.6}, 52.0f},
+            {TEXT("Veronicas-Waroda-Front"), {64.95, 1.70, -72.15}, {69.06, 2.30, -71.57}, 78.0f,
+                TEXT("Waroda Road Street View, February 2026, IH2L7ZXGMMEgiNFy-yGJnw")},
+            {TEXT("Veronicas-Public-Counter"), {74.18, 1.62, -71.34}, {72.28, 1.10, -69.54}, 80.0f},
+            {TEXT("Nostalgia-Overhead"), {-23.9, 41.0, 54.0}, {-24.1, 0.0, 54.2}, 58.0f},
+            {TEXT("Nostalgia-Hill-Road-Front"), {-15.5, 1.68, 55.5}, {-23.65, 1.75, 54.27}, 65.0f},
+            {TEXT("Nostalgia-Public-Counter"), {-24.4, 1.65, 52.1}, {-26.93, 1.42, 54.89}, 75.0f,
+                TEXT("Owner photo of the public bakery, July 2024")},
+            {TEXT("Stanislaus-Campus-Overhead"), {84.8, 138.0, -366.1}, {85.0, 0.0, -366.0}, 72.0f},
+            {TEXT("Stanislaus-Openwork-Verandah"), {75.0, 2.5, -390.0}, {91.5, 6.5, -347.0}, 77.0f},
+            {TEXT("Vaidya-MET-and-Lilavati-Overhead"), {411.8, 176.0, -271.9}, {412.0, 0.0, -272.0}, 72.0f},
+            {TEXT("MET-Front"), {377.9, 1.70, -306.4}, {366.0, 4.2, -302.5}, 86.0f},
+            {TEXT("MET-Public-Atrium"), {366.99, 1.76, -302.65}, {362.36, 2.00, -301.18}, 78.0f},
+            {TEXT("Lilavati-KC-Marg-Forecourt"), {434.0, 1.80, -321.0}, {441.2, 6.5, -284.8}, 78.0f},
+            {TEXT("Lilavati-Public-Lobby"), {441.38, 1.68, -288.72}, {440.12, 1.90, -282.80}, 75.0f},
+            {TEXT("Mehboob-Approach-Overhead"), {188.0, 103.0, 190.1}, {188.2, 0.0, 190.3}, 67.0f},
+            StreetView(TEXT("Patel-Shops-Mehboob-Approach"), {236.29, 1.80, 235.90}, 95.0, 0.0, 64.0f,
+                TEXT("Mehboob Studios approach, February 2026, B0DuZV_lqnNuZlRbnGJlQw")),
         };
         const FSiteView Views[29] = {
             {TEXT("St-Peters-Church-and-Hall"), {-8.97, 2.5, -421.77}, {40.97, 6.0, -419.29}, 107.0f},
@@ -4983,6 +5472,28 @@ namespace
     };
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarCounterCalendar, "AamchiMumbai.Ranwar.CounterCalendar",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarCounterCalendar::RunTest(const FString&)
+{
+    const auto OpenAt = [](int32 Day, double Minutes)
+    {
+        return ARanwarBankEntrance::IsCounterOpen(FDateTime(2026, 12, Day), Minutes, 570, 930);
+    };
+    TestFalse(TEXT("Before opening"), OpenAt(4, 569.99));
+    TestTrue(TEXT("Open at the first service minute"), OpenAt(4, 570.0));
+    TestFalse(TEXT("Closed at the last service minute"), OpenAt(4, 930.0));
+    TestTrue(TEXT("Open on first Saturday"), OpenAt(5, 720.0));
+    TestFalse(TEXT("Closed on second Saturday"), OpenAt(12, 720.0));
+    TestTrue(TEXT("Open on third Saturday"), OpenAt(19, 720.0));
+    TestFalse(TEXT("Closed on fourth Saturday"), OpenAt(26, 720.0));
+    TestFalse(TEXT("Closed on Sunday"), OpenAt(6, 720.0));
+    TestTrue(TEXT("Open on fifth Saturday when present"),
+        ARanwarBankEntrance::IsCounterOpen(FDateTime(2027, 1, 30), 720.0, 570, 930));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarPlayableSmoke, "AamchiMumbai.Ranwar.Playable",
     EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
 
@@ -5020,6 +5531,19 @@ bool FRanwarWantonHouseWalk::RunTest(const FString&)
         return false;
     }
     ADD_LATENT_AUTOMATION_COMMAND(FCheckWantonHouseWalk(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarStreetFurniture, "AamchiMumbai.Ranwar.StreetFurniture",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarStreetFurniture::RunTest(const FString&)
+{
+    if (!IsRenderedRanwarSurvey(*this))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckStreetFurniture(*this));
     return true;
 }
 
@@ -5114,9 +5638,33 @@ bool FRanwarSiteViews::RunTest(const FString&)
         {
             SiteSet = ERanwarSiteSet::WantonHouse;
         }
+        else if (SiteSetArgument.Equals(TEXT("BuildingReview"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::BuildingReview;
+        }
+        else if (SiteSetArgument.Equals(TEXT("StorefrontBoundaries"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::StorefrontBoundaries;
+        }
+        else if (SiteSetArgument.Equals(TEXT("CurbJunctions"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::CurbJunctions;
+        }
+        else if (SiteSetArgument.Equals(TEXT("StreetFurniture"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::StreetFurniture;
+        }
+        else if (SiteSetArgument.Equals(TEXT("BanksAndDoors"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::BanksAndDoors;
+        }
+        else if (SiteSetArgument.Equals(TEXT("RetailAndRoadEdges"), ESearchCase::IgnoreCase))
+        {
+            SiteSet = ERanwarSiteSet::RetailAndRoadEdges;
+        }
         else
         {
-            AddError(TEXT("Choose VaidyaFrontages, VillageFrontages, BandraJunction, BandraExtension, ArrivalFrontage or WantonHouse for -RanwarSiteSet, or omit it for the district survey."));
+            AddError(TEXT("Unknown -RanwarSiteSet. Use an established district survey set or omit the option."));
             return false;
         }
     }

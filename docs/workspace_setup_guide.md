@@ -12,6 +12,8 @@ Open this Aamchi Mumbai checkout under `C:\Suresh\Software\Labs_Apks`. The neigh
 
 Use [Development updates](DEVELOPMENT_UPDATES.md) for daily models, adopting shared packs, and updating the workflow pin.
 
+Use the [patch guide](PATCH_GUIDE.md) to restore a development snapshot from a branch ZIP.
+
 ## Windows Development build
 
 From the game root, with Unreal Engine 5.8.4, Visual Studio C++ Build Tools and the Windows SDK installed, use the checked source and staged maps.

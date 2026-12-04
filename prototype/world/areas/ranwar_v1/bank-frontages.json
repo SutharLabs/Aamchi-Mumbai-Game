@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "branches": [
+    {"id":"hdfc-ocean-view","name":"HDFC Bank","way":360448447,"xz":[182.1536,211.0166],"normal":[-0.1736,0.9848],"floor":0.04,"width":1.95,"height":2.40,"depth":2.85,"accent":[0.024,0.13,0.33],"weekday":[570,930],"hours_basis":"Ocean View Google Maps branch listing, checked 2026-12-04","existing_fascia":true,"atm":"lobby"},
+    {"id":"samata-marian","name":"Samata Sahakari Bank","way":440051795,"xz":[354.65,-211.305],"normal":[0.1246,-0.9922],"floor":0.151,"width":1.80,"height":2.25,"depth":2.65,"accent":[0.021,0.08,0.24],"weekday":[540,1020],"hours_basis":"branch directory, working Saturday interval inherits weekday","existing_fascia":true},
+    {"id":"bob-milagres","name":"Bank of Baroda","way":227896982,"xz":[17.51,-113.79],"normal":[-0.9942,-0.1074],"floor":0.09,"width":1.85,"height":2.40,"depth":2.80,"accent":[0.76,0.22,0.047],"weekday":[600,1020],"hours_basis":"branch locator"},
+    {"id":"sbi-meena","name":"State Bank of India","way":255362104,"xz":[-7.147,-194.85],"normal":[0.9887,0.1498],"floor":0.09,"width":1.75,"height":2.40,"depth":2.70,"accent":[0.025,0.26,0.51],"weekday":[600,960],"hours_basis":"bank branch 50458 customer service notice"},
+    {"id":"axis-met","name":"Axis Bank","way":237027564,"xz":[363.865,-312.4],"normal":[0.926,-0.377],"floor":0.151,"width":1.85,"height":2.40,"depth":2.85,"accent":[0.39,0.042,0.18],"weekday":[570,930],"hours_basis":"branch locator","atm":"separate"}
+  ]
+}

@@ -327,14 +327,115 @@ def prepare(source, name, output):
     return receipt
 
 
+def add_detail(file, name, color, metallic, roughness, faces):
+    attrs = defaultdict(list)
+    indices = []
+    for face in faces:
+        start = len(attrs["POSITION"])
+        u = vector_subtract(face[1], face[0])
+        v = vector_subtract(face[3], face[0])
+        cross = (u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0])
+        normal = tuple(axis / math.hypot(*cross) for axis in cross)
+        attrs["POSITION"].extend(face)
+        attrs["NORMAL"].extend([normal] * 4)
+        attrs["TANGENT"].extend([tangent_from_normal(normal)] * 4)
+        attrs["TEXCOORD_0"].extend(((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)))
+        indices.extend((start + corner,) for corner in (0, 1, 2, 0, 2, 3))
+    material = file.material({"name": f"{file.name}_{name}", "doubleSided": True,
+                              "pbrMetallicRoughness": {"baseColorFactor": [*color, 1.0],
+                                                       "metallicFactor": metallic, "roughnessFactor": roughness}})
+    file.add_geometry(material, attrs, indices)
+    return len(indices) // 3
+
+
+def ring_faces(center, inside, outside, sectors, *, slots=False):
+    x, y, z = center
+    for index in range(sectors):
+        if slots and index % 2:
+            continue
+        first = math.tau * index / sectors
+        last = math.tau * (index + 1) / sectors
+        yield tuple((x + radius * math.cos(angle), y + radius * math.sin(angle), z)
+                    for radius, angle in ((inside, first), (outside, first), (outside, last), (inside, last)))
+
+
+def brake_trim(file, kind):
+    # Tone wheel on a modern naked bike and the machined hub collar on the retro scooter.
+    if kind == "Motorcycle":
+        center = (0.0, 0.0, 0.057)
+        faces = list(ring_faces(center, 0.102, 0.108, 48))
+        faces.extend(ring_faces(center, 0.108, 0.120, 72, slots=True))
+    else:
+        center = (0.0, 0.0, -0.065)
+        faces = list(ring_faces(center, 0.033, 0.040, 32))
+        faces.extend(ring_faces((0.0, 0.0, -0.066), 0.064, 0.066, 40))
+    return add_detail(file, "MachinedBrakeHardware", (0.38, 0.43, 0.47), 0.81, 0.32, faces)
+
+
+def lamp_trim(file, kind):
+    # Lens fluting sits under the brightest part of the cover and follows the existing aperture.
+    if kind == "Scooter":
+        lens_x = 0.0065
+        low, high, half_width = 0.406, 0.512, 0.058
+    else:
+        lens_x = 0.135
+        low, high, half_width = 0.057, 0.155, 0.063
+    faces = []
+    for index in range(9):
+        y = low + (high - low) * (index + 1) / 10.0
+        span = half_width * math.sqrt(1.0 - ((2.0 * index - 8.0) / 11.0) ** 2)
+        faces.append(((lens_x, y, -span), (lens_x, y, span),
+                      (lens_x, y + 0.0012, span), (lens_x, y + 0.0012, -span)))
+    return add_detail(file, "MouldedLensFlutes", (0.50, 0.55, 0.59), 0.27, 0.21, faces)
+
+
+def refine_visual(path, kind, part, report):
+    original = SourceModel(path, report["sha256"])
+    file = PartFile(path.stem)
+    file.document = original.content
+    file.binary = bytearray(original.binary)
+    if part == "Fork":
+        added = lamp_trim(file, kind)
+    else:
+        added = brake_trim(file, kind)
+    report["sha256"] = file.save(path)
+    report["triangles"] += added
+    report["materials"] += 1
+
+
+def add_reference_details(result, output):
+    if result.get("schema") != 1 or set(result["vehicles"]) != set(APPROVED) or result.get("trim_revision"):
+        raise ValueError("Expected the baseline two-wheeler visual manifest.")
+    for kind, entry in result["vehicles"].items():
+        if entry["source_sha256"] != APPROVED[kind][1] or set(entry["parts"]) != set(PARTS):
+            raise ValueError(f"Unexpected two-wheeler inputs for {kind}.")
+        for part in ("Fork", "FrontWheel"):
+            name = f"{kind}Vinish{part}.glb"
+            refine_visual(output / name, kind, part, entry["parts"][part])
+    result["trim_revision"] = 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path, help="Directory containing both verified original Vinish GLBs")
     parser.add_argument("output", type=Path, help="Directory for the Unreal vehicle visual exchange")
+    parser.add_argument("--prepared", action="store_true", help="Refine a verified split baseline exchange")
     args = parser.parse_args()
-    options = {name: SourceModel(args.source / file, digest) for name, (file, digest) in APPROVED.items()}
     args.output.mkdir(parents=True, exist_ok=True)
-    result = {"schema": 1, "vehicles": {name: prepare(source, name, args.output) for name, source in options.items()}}
+    if args.prepared:
+        if args.source.resolve() == args.output.resolve():
+            parser.error("Use a separate output directory for the prepared baseline.")
+        result = json.loads((args.source / "manifest.json").read_text(encoding="utf-8"))
+        for kind in APPROVED:
+            for part in PARTS:
+                name = f"{kind}Vinish{part}.glb"
+                source = args.source / name
+                SourceModel(source, result["vehicles"][kind]["parts"][part]["sha256"])
+                (args.output / name).write_bytes(source.read_bytes())
+    else:
+        options = {name: SourceModel(args.source / file, digest) for name, (file, digest) in APPROVED.items()}
+        result = {"schema": 1, "vehicles": {name: prepare(source, name, args.output) for name, source in options.items()}}
+    add_reference_details(result, args.output)
     manifest = args.output / "manifest.json"
     temporary = manifest.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(result, indent=2) + chr(10), encoding="utf-8")

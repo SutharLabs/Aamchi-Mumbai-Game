@@ -36,6 +36,8 @@ var _smoke_lens := material("acb8bc", 0.25, 0.21)
 var _lamp_red := material("861b23", 0.32, 0.13)
 var _amber := material("b86922", 0.37, 0.12)
 var _lamp_reflector := material("c7cbd0", 0.29, 0.45)
+var _lamp_return := material("b32c34", 0.26, 0.16)
+var _black_paint := material("2d3132", 0.47, 0.03)
 var _edge_seal := material("313438", 0.56)
 var _front_skin := PackedVector3Array()
 var _side_skin := PackedVector3Array()
@@ -50,7 +52,8 @@ func _init(host: Node3D, body_paint: StandardMaterial3D, roof_paint: StandardMat
 	_glass = glass
 	_glass.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	_glass.albedo_color = Color(0.62, 0.72, 0.74, 0.30)
+	_glass.albedo_color = Color(0.48, 0.61, 0.62, 0.16)
+	_glass.roughness = 0.13
 	SurfaceDetail.apply(_body_paint, SurfaceDetail.Kind.PAINT)
 	_rubber.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_steel.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -83,6 +86,7 @@ static func shell_ring(z: float, wheel_offset: float) -> PackedVector3Array:
 	var bottom := lerpf(sill, maxf(sill, TYRE_CENTRE_HEIGHT + arch), 1.0 - smoothstep(0.306, 0.333, wheel_offset))
 	var shoulder := lerpf(0.424, 0.328 if z < 0.0 else 0.385, end)
 	var fender := 1.0 - smoothstep(0.215, 0.47, wheel_offset)
+	var crown := 0.019 if z < 0.0 else 0.032
 	var door_press := smoothstep(-0.89, -0.54, z) * (1.0 - smoothstep(0.69, 1.06, z))
 	var rim := PackedVector3Array([
 		Vector3(width - 0.059, bottom, z),
@@ -94,7 +98,7 @@ static func shell_ring(z: float, wheel_offset: float) -> PackedVector3Array:
 		Vector3(width - 0.011, shoulder - 0.046, z),
 		Vector3(width - 0.028, shoulder - 0.012, z),
 		Vector3(width * 0.84, shoulder + 0.017, z),
-		Vector3(width * 0.49, shoulder + 0.035, z),
+		Vector3(width * 0.49, shoulder + crown, z),
 	])
 	if z <= -SHELL_HALF_LENGTH + 0.001:
 		for i in rim.size():
@@ -164,15 +168,21 @@ static func _rear_cap(surface: SurfaceTool, cap: PackedVector3Array) -> void:
 		var b := Vector2.from_angle(angles[(i + 1) % angles.size()])
 		var outer_a := _cap_point(edge, center, a, SHELL_HALF_LENGTH)
 		var outer_b := _cap_point(edge, center, b, SHELL_HALF_LENGTH)
-		var lip_a := _cap_point(mouth, center, a, SHELL_HALF_LENGTH - 0.010)
-		var lip_b := _cap_point(mouth, center, b, SHELL_HALF_LENGTH - 0.010)
-		var inner_a := _cap_point(inset, center, a, SHELL_HALF_LENGTH - 0.040)
-		var inner_b := _cap_point(inset, center, b, SHELL_HALF_LENGTH - 0.040)
-		var pocket_center := Vector3(center.x, center.y, SHELL_HALF_LENGTH - 0.040)
-		for v: Vector3 in [outer_a, outer_b, lip_b, outer_a, lip_b, lip_a,
-				lip_a, lip_b, inner_b, lip_a, inner_b, inner_a, inner_a, inner_b, pocket_center]:
-			surface.set_uv(Vector2(0.5 + v.x * 0.62, 0.5 + v.y))
-			surface.add_vertex(v)
+		var lip_a := _cap_point(mouth, center, a, SHELL_HALF_LENGTH)
+		var lip_b := _cap_point(mouth, center, b, SHELL_HALF_LENGTH)
+		var inner_a := _cap_point(inset, center, a, SHELL_HALF_LENGTH - 0.024)
+		var inner_b := _cap_point(inset, center, b, SHELL_HALF_LENGTH - 0.024)
+		var pocket_center := Vector3(center.x, center.y, SHELL_HALF_LENGTH - 0.024)
+		var zones := [
+			[outer_a, outer_b, lip_b, outer_a, lip_b, lip_a],
+			[lip_a, lip_b, inner_b, lip_a, inner_b, inner_a],
+			[inner_a, inner_b, pocket_center],
+		]
+		for zone in zones.size():
+			for v: Vector3 in zones[zone]:
+				surface.set_smooth_group(zone + 1)
+				surface.set_uv(Vector2(0.5 + v.x * 0.62, 0.5 + v.y))
+				surface.add_vertex(v)
 
 
 static func _cap_point(edge: PackedVector2Array, center: Vector2, ray: Vector2, z: float) -> Vector3:
@@ -353,10 +363,22 @@ func build_door_hardware(side: float) -> void:
 		Vector3(0.804, -0.225, 0.34), Vector3(0.796, -0.218, 0.880),
 	]), side)
 	for z: float in [0.105, 1.059]:
-		var x := side * 0.816
-		_box("DoorHandleRecess", Vector3(x, 0.278, z), Vector3(0.012, 0.050, 0.125), _rubber)
-		_bar("BlackPullHandle", Vector3(x + side * 0.011, 0.279, z - 0.044),
-			Vector3(x + side * 0.012, 0.279, z + 0.046), 0.013, _vinyl)
+		var at := _skin_side(Vector3(0.806, 0.281, z), side, 0.004)
+		_rounded("DoorHandleRecess", at, Vector3(0.012, 0.040, 0.136), 0.006, _rubber)
+		_rounded("MouldedDoorPull", at + Vector3(side * 0.012, 0.008, -0.002),
+			Vector3(0.029, 0.023, 0.111), 0.009, _black_paint)
+		_rounded("FixedDoorPullEnd", at + Vector3(side * 0.011, 0.008, 0.055),
+			Vector3(0.023, 0.025, 0.022), 0.006, _vinyl)
+		if side > 0.0 and z < 0.2:
+			_disc("DriverDoorLockCylinder", at + Vector3(side * 0.017, 0.008, 0.056),
+				0.006, 0.004, _steel, Basis(Vector3.BACK, PI * 0.5), 16)
+	if side < 0.0:
+		var filler := _rounded_outline(PackedVector3Array([
+			Vector3(0.790, 0.201, 1.340), Vector3(0.790, 0.201, 1.501),
+			Vector3(0.790, 0.354, 1.515), Vector3(0.790, 0.354, 1.336),
+		]), 0.17)
+		filler.append(filler[0])
+		_fit_shutline(filler, side)
 	_box("MirrorSail", Vector3(side * 0.759, 0.523, -0.688), Vector3(0.029, 0.100, 0.105), _rubber)
 	_bar("MirrorPivot", Vector3(side * 0.757, 0.530, -0.686),
 		Vector3(side * 0.847, 0.550, -0.706), 0.022, _rubber)
@@ -415,9 +437,8 @@ func build_fascias(track_panel: Callable, shell_faces: PackedVector3Array) -> Ar
 			Vector3(0.640, 0.466, 1.784), Vector3(0.717, 0.473, 1.736),
 			Vector3(0.719, 0.606, 1.710), Vector3(0.643, 0.602, 1.754),
 		], flip), normal))
-		for j in range(6):
-			_bar("TailLightInternalRib", Vector3(side * (0.636 - j * 0.004), 0.642 + j * 0.054, 1.751 - j * 0.030),
-				Vector3(side * (0.687 - j * 0.006), 0.646 + j * 0.054, 1.713 - j * 0.030), 0.0017, _lamp_red)
+		_lens_ribs(_rounded_outline(vertical, 0.12), normal, 0.668, 0.968, 7, _lamp_return)
+		_lens_ribs(tail_clear[-1], normal, 0.499, 0.578, 4, _lamp_reflector)
 	var head_mesh := track_panel.call("SweptHeadlightLenses", head, _lamp_clear) as MeshInstance3D
 	var backing_mesh := track_panel.call("SatinHeadlampBackings", head_backing, _lamp_reflector) as MeshInstance3D
 	var tails := track_panel.call("VerticalTourH3TailLamps", rear, _lamp_red) as MeshInstance3D
@@ -428,6 +449,22 @@ func build_fascias(track_panel: Callable, shell_faces: PackedVector3Array) -> Ar
 	_build_registration()
 	_fascia_hardware()
 	return [head_mesh, tails, indicators_mesh, clear_mesh, backing_mesh]
+
+
+func _lens_ribs(boundary: PackedVector3Array, normal: Vector3, low: float, high: float,
+		ribs: int, finish: Material) -> void:
+	for row in ribs:
+		var height := lerpf(low, high, float(row) / (ribs - 1))
+		var cuts := PackedVector3Array()
+		for index in boundary.size():
+			var first := boundary[index]
+			var last := boundary[(index + 1) % boundary.size()]
+			if (first.y <= height) != (last.y <= height):
+				cuts.append(first.lerp(last, (height - first.y) / (last.y - first.y)))
+		if cuts.size() == 2:
+			var offset := normal.normalized() * 0.0018
+			_bar("FineLampLensPrism", cuts[0].lerp(cuts[1], 0.13) + offset,
+				cuts[0].lerp(cuts[1], 0.87) + offset, 0.0011, finish)
 
 
 func _fit_shutline(path: PackedVector3Array, side: float) -> void:
@@ -502,7 +539,7 @@ func _build_grilles(track_panel: Callable) -> void:
 			Vector3(-0.363, y + 0.012, -1.841), Vector3(-0.271, y, -1.844), Vector3(-0.184, y, -1.845),
 			Vector3(-0.135, y + 0.016, -1.847), Vector3(0.135, y + 0.016, -1.847),
 			Vector3(0.184, y, -1.845), Vector3(0.271, y, -1.844), Vector3(0.363, y + 0.012, -1.841),
-		]), 0.014), 0.0045, _steel)
+		]), 0.014), 0.0045, _black_paint)
 	for x: float in [-0.314, -0.25, -0.189, -0.118, -0.059, 0.059, 0.118, 0.189, 0.25, 0.314]:
 		_bar("RecessedRadiatorStay", _front_point(Vector3(x, 0.223, -1.839), 0.011),
 			_front_point(Vector3(x + 0.009, 0.330, -1.838), 0.011), 0.003, _vinyl)
@@ -581,7 +618,7 @@ func _front_reflector(side: float) -> void:
 func _build_registration() -> void:
 	for face: float in [-1.0, 1.0]:
 		var front := face < 0.0
-		var at := Vector3(0.0, 0.089 if front else 0.170, -1.807 if front else 1.796)
+		var at := Vector3(0.0, 0.089 if front else 0.170, -1.807 if front else 1.810)
 		_rounded("BlackPlateCarrier", at, Vector3(0.334, 0.079, 0.008), 0.007, _rubber)
 		_rounded("YellowMumbaiCommercialPlate", at + Vector3(0, 0, face * 0.006),
 			Vector3(0.325, 0.071, 0.004), 0.004, _paper_yellow)
@@ -596,8 +633,19 @@ func _fascia_hardware() -> void:
 		Vector3(-0.729, 0.407, -1.548), Vector3(-0.575, 0.380, -1.762), Vector3(-0.367, 0.366, -1.826),
 		Vector3(0.367, 0.366, -1.826), Vector3(0.575, 0.380, -1.762), Vector3(0.729, 0.407, -1.548),
 	]), 0.0036, _rubber)
-	_rounded("CargoHatchPull", Vector3(0, 0.259, 1.812), Vector3(0.397, 0.035, 0.022), 0.012, _chrome)
+	_rounded("BlackLiftgateGarnish", Vector3(0, 0.248, 1.818),
+		Vector3(0.445, 0.048, 0.021), 0.010, _black_paint)
+	_rounded("RecessedLiftgateRelease", Vector3(0, 0.245, 1.831),
+		Vector3(0.134, 0.017, 0.009), 0.004, _rubber)
+	for x: float in [-0.131, 0.131]:
+		_rounded("PlateLampHousing", Vector3(x, 0.225, 1.827), Vector3(0.041, 0.010, 0.011), 0.003, _vinyl)
+		_rounded("PlateLampDiffuser", Vector3(x, 0.220, 1.832), Vector3(0.031, 0.004, 0.006), 0.001, _smoke_lens)
 	_badge("RearMarutiStyleEmblem", Vector3(0, 0.355, 1.825), false)
+	_rounded("HighStopLampHousing", Vector3(0, 0.976, 1.542), Vector3(0.243, 0.049, 0.022), 0.012, _vinyl)
+	_rounded("HighStopLampLens", Vector3(0, 0.975, 1.554), Vector3(0.212, 0.021, 0.007), 0.004, _lamp_red)
+	for i in range(11):
+		var x := -0.095 + i * 0.019
+		_bar("HighStopLensPrism", Vector3(x, 0.969, 1.558), Vector3(x, 0.982, 1.558), 0.0011, _lamp_return)
 	_polyline("RearLiftgateSeam", PackedVector3Array([
 		Vector3(-0.558, 0.448, 1.782), Vector3(-0.535, 0.290, 1.8275),
 		Vector3(-0.484, 0.041, 1.8275), Vector3(-0.422, -0.023, 1.8275),
@@ -605,9 +653,15 @@ func _fascia_hardware() -> void:
 		Vector3(0.535, 0.290, 1.8275), Vector3(0.558, 0.448, 1.782),
 	]), 0.0026, _rubber)
 	for side: float in [-1.0, 1.0]:
-		_rounded("RearBumperReflector", Vector3(side * 0.545, -0.102, 1.824), Vector3(0.094, 0.021, 0.010), 0.005, _lamp_red)
-		_disc("RearParkingSensor", Vector3(side * 0.381, -0.031, 1.827), 0.0077, 0.0018,
-			_vinyl, Basis(Vector3.RIGHT, PI * 0.5), 13)
+		_rounded("RearBumperReflectorRecess", Vector3(side * 0.545, -0.102, 1.824),
+			Vector3(0.103, 0.025, 0.006), 0.004, _black_paint)
+		_rounded("RearBumperReflector", Vector3(side * 0.545, -0.102, 1.829),
+			Vector3(0.094, 0.019, 0.006), 0.004, _lamp_red)
+		for lateral: float in [0.215, 0.395]:
+			var at := Vector3(side * lateral, -0.061, 1.825)
+			_disc("RearParkingSensorSeal", at, 0.0090, 0.003, _edge_seal, Basis(Vector3.RIGHT, PI * 0.5), 16)
+			_disc("FlushRearParkingSensor", at + Vector3(0, 0, 0.002), 0.0066, 0.002,
+				_body_paint, Basis(Vector3.RIGHT, PI * 0.5), 16)
 
 
 func build_wheelhouse(side: float, axle: float) -> void:

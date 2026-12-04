@@ -221,8 +221,10 @@ static func _fare_meter(parent: Node3D, housing: Material, fastener: Material) -
 
 
 static func lights(parent: Node3D, metal: Material, plastic: Material, lamp: Material, amber: Material) -> void:
-	var reflector := finish("RickshawHeadlampReflector", "b7bdc4", 0.27, 0.56)
-	var chrome := finish("RickshawThinLampBezel", "babfc2", 0.35, 0.47)
+	var reflector := finish("RickshawHeadlampReflector", "c3c7c7", 0.32, 0.38)
+	var chrome := finish("RickshawThinLampBezel", "aeb5b6", 0.35, 0.48)
+	reflector.cull_mode = BaseMaterial3D.CULL_DISABLED
+	chrome.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var mask := finish("RickshawStampedLampCarrier", "2d3134", 0.48)
 	mask.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var center_panel := PackedVector3Array([
@@ -255,22 +257,40 @@ static func lights(parent: Node3D, metal: Material, plastic: Material, lamp: Mat
 		optics.position = Vector3(x, 0.183, -1.290)
 		optics.rotation.y = -side * 0.24
 		parent.add_child(optics)
-		_circular_control(optics, Vector3(0, 0, 0.004), 0.0845, 0.014, chrome)
-		_circular_control(optics, Vector3(0, 0, -0.003), 0.0815, 0.008, reflector)
+		var ring: Array[PackedVector3Array] = []
+		var dish: Array[PackedVector3Array] = []
+		for segment in 36:
+			var a := float(segment) * TAU / 36.0
+			var b := float(segment + 1) * TAU / 36.0
+			ring.append(PackedVector3Array([
+				_lamp_point(a, 0.0845, -0.006), _lamp_point(a, 0.079, -0.013),
+				_lamp_point(b, 0.079, -0.013), _lamp_point(b, 0.0845, -0.006),
+			]))
+			for depth: Vector3 in [Vector3(0.079, 0.053, -0.010), Vector3(0.053, 0.024, -0.007)]:
+				dish.append(PackedVector3Array([
+					_lamp_point(a, depth.x, depth.z), _lamp_point(a, depth.y, depth.z + 0.003),
+					_lamp_point(b, depth.y, depth.z + 0.003), _lamp_point(b, depth.x, depth.z),
+				]))
+			dish.append(PackedVector3Array([
+				_lamp_point(a, 0.024, -0.004), Vector3(0, 0, -0.003), _lamp_point(b, 0.024, -0.004),
+			]))
+		BodyMesh.faces(optics, "RolledMetalHeadlampRetainer", ring, chrome)
+		BodyMesh.faces(optics, "PressedMultiFacetHeadlampReflector", dish, reflector)
+		_circular_control(optics, Vector3(0, 0, -0.004), 0.010, 0.008, metal)
 		var dome := SphereMesh.new()
 		dome.radius = 0.5
 		dome.height = 1.0
 		dome.radial_segments = 32
 		dome.rings = 12
 		var lens_cover := BodyMesh.part(optics, "ConvexRoundHeadlampGlass", dome, lamp)
-		lens_cover.position.z = -0.007
-		lens_cover.scale = Vector3(0.163, 0.163, 0.012)
+		lens_cover.position.z = -0.012
+		lens_cover.scale = Vector3(0.157, 0.157, 0.014)
 		var ribs: Array[Array] = []
 		for index in range(-4, 5):
 			var offset := index * 0.014
 			var half := sqrt(0.073 * 0.073 - offset * offset)
-			ribs.append([Vector3(offset, 0, -0.0086), Vector3(0.0012, half * 2.0, 0.0011)])
-		BodyMesh.detail_boxes(optics, "InternalLampFluting", ribs, metal)
+			ribs.append([Vector3(offset, 0, -0.014), Vector3(0.0012, half * 2.0, 0.0011)])
+		BodyMesh.detail_boxes(optics, "FlutesMouldedIntoTheLens", ribs, lamp)
 		for bolt_y: float in [0.156, 0.223]:
 			_circular_control(parent, Vector3(side * 0.327, bolt_y, -1.241), 0.0040, 0.004, chrome)
 		var housing := _box(parent, "FrontIndicatorBezel", Vector3(side * 0.358, 0.287, -1.157), Vector3(0.150, 0.061, 0.031), metal)
@@ -281,6 +301,10 @@ static func lights(parent: Node3D, metal: Material, plastic: Material, lamp: Mat
 			var groove := _box(parent, "IndicatorGlassMoulding", lens.position + lens.basis.x * index * 0.015 + Vector3(0, 0, -0.005),
 				Vector3(0.0014, 0.034, 0.0010), metal)
 			groove.rotation.y = lens.rotation.y
+
+
+static func _lamp_point(angle: float, radius: float, z: float) -> Vector3:
+	return Vector3(cos(angle) * radius, sin(angle) * radius, z)
 
 
 static func build_curtain_side(parent: Node3D, side: float, fabric: Material, glass: Material, seam: Material) -> void:
@@ -304,6 +328,9 @@ static func build_curtain_side(parent: Node3D, side: float, fabric: Material, gl
 		BodyMesh.bar(parent, "StitchedRearQuarterWindowEdge", a, b, 0.006, seam)
 	BodyMesh.faces(parent, "RearSideCanvasCurtain", canvas, fabric)
 	BodyMesh.faces(parent, "RearQuarterFlexibleClearPane", [window], glass)
+	for index in [0, 1, 2, 4, 5, 6, 7]:
+		BodyMesh.bar(parent, "RolledRearQuarterCurtainHem", outside[index],
+			outside[(index + 1) % outside.size()], 0.006, seam)
 
 
 static func build_engine_cover(parent: Node3D, trim: Material, steel: Material, yellow: Material) -> void:

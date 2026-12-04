@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "asset_id": "mumbai-street-trees-v001",
+  "authored_geometry": "Aamchi Mumbai Game original tree geometry and foliage atlas",
+  "authoring_source": "docs/workflows/evidence/hill-road/greybox-map/layers/ranwar_v1_trees.py",
+  "native_collision": "Decorative static meshes with automatic hulls removed; trunk_proxy gives dimensions for a separate optional capsule component.",
+  "embedded_textures_per_variant": 3,
+  "axes": "glTF meters, +Y up; origin at trunk center on grade",
+  "bark_license": "CC0-1.0",
+  "bark_license_url": "https://polyhaven.com/license",
+  "bark_sources": {
+    "palm": {
+      "url": "https://polyhaven.com/a/palm_tree_bark",
+      "artists": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+      ]
+    },
+    "broadleaf": {
+      "url": "https://polyhaven.com/a/tree_bark_03",
+      "artists": [
+        "Rob Tuytel"
+      ]
+    }
+  },
+  "variants": [
+    {
+      "style": "palm",
+      "display_name": "Coconut palm",
+      "folder": "CoconutPalm",
+      "name": "SM_MumbaiTree_CoconutPalm",
+      "file": "SM_MumbaiTree_CoconutPalm.glb",
+      "sha256": "5239151c24134012d35e106ee47eab2d22940159e0d798c3e09d4b19b5188614",
+      "bytes": 1210332,
+      "height_m": 13.0,
+      "crown_radius_m": 2.95,
+      "triangles": 901,
+      "glb_bounds_m": [
+        [
+          -1.12205,
+          -0.06267,
+          -2.17158
+        ],
+        [
+          2.9442,
+          13,
+          2.04437
+        ]
+      ],
+      "trunk_proxy": {
+        "radius_m": 0.16,
+        "height_m": 2.4
+      },
+      "native_path": "/Game/ModelLibrary/MumbaiStreetTrees/CoconutPalm/SM_MumbaiTree_CoconutPalm/StaticMeshes/SM_MumbaiTree_CoconutPalm"
+    },
+    {
+      "style": "spreading",
+      "display_name": "Spreading broadleaf",
+      "folder": "BroadleafSpreading",
+      "name": "SM_MumbaiTree_BroadleafSpreading",
+      "file": "SM_MumbaiTree_BroadleafSpreading.glb",
+      "sha256": "390e6a17b055302bf78deca8efae4620ddb079b6ed3eeb79aadaebfb62b4651b",
+      "bytes": 1587780,
+      "height_m": 12.0,
+      "crown_radius_m": 4.6,
+      "triangles": 2360,
+      "glb_bounds_m": [
+        [
+          -4.17853,
+          -0.54057,
+          -3.62177
+        ],
+        [
+          4.41214,
+          12,
+          4.50337
+        ]
+      ],
+      "trunk_proxy": {
+        "radius_m": 0.25,
+        "height_m": 2.4
+      },
+      "native_path": "/Game/ModelLibrary/MumbaiStreetTrees/BroadleafSpreading/SM_MumbaiTree_BroadleafSpreading/StaticMeshes/SM_MumbaiTree_BroadleafSpreading"
+    },
+    {
+      "style": "mature",
+      "display_name": "Mature broadleaf",
+      "folder": "BroadleafMature",
+      "name": "SM_MumbaiTree_BroadleafMature",
+      "file": "SM_MumbaiTree_BroadleafMature.glb",
+      "sha256": "e4f4b98fca1e2a276868207a03b17e84f629c397b378eb77e9ef32fd0d761c4c",
+      "bytes": 1712156,
+      "height_m": 14.5,
+      "crown_radius_m": 5.5,
+      "triangles": 4402,
+      "glb_bounds_m": [
+        [
+          -5.11428,
+          -0.83434,
+          -5.03614
+        ],
+        [
+          5.05037,
+          14.5,
+          5.10107
+        ]
+      ],
+      "trunk_proxy": {
+        "radius_m": 0.35,
+        "height_m": 2.4
+      },
+      "native_path": "/Game/ModelLibrary/MumbaiStreetTrees/BroadleafMature/SM_MumbaiTree_BroadleafMature/StaticMeshes/SM_MumbaiTree_BroadleafMature"
+    },
+    {
+      "style": "upright",
+      "display_name": "Upright broadleaf",
+      "folder": "BroadleafUpright",
+      "name": "SM_MumbaiTree_BroadleafUpright",
+      "file": "SM_MumbaiTree_BroadleafUpright.glb",
+      "sha256": "0d0a6a9c5413c46d0552f8329c414701f7eec8900e93b45a59d761f2eba12003",
+      "bytes": 1562764,
+      "height_m": 9.5,
+      "crown_radius_m": 3.0,
+      "triangles": 1926,
+      "glb_bounds_m": [
+        [
+          -2.16653,
+          -0.41555,
+          -2.87476
+        ],
+        [
+          2.96727,
+          9.5,
+          2.39636
+        ]
+      ],
+      "trunk_proxy": {
+        "radius_m": 0.19,
+        "height_m": 2.4
+      },
+      "native_path": "/Game/ModelLibrary/MumbaiStreetTrees/BroadleafUpright/SM_MumbaiTree_BroadleafUpright/StaticMeshes/SM_MumbaiTree_BroadleafUpright"
+    },
+    {
+      "style": "ornamental",
+      "display_name": "Ornamental broadleaf",
+      "folder": "BroadleafOrnamental",
+      "name": "SM_MumbaiTree_BroadleafOrnamental",
+      "file": "SM_MumbaiTree_BroadleafOrnamental.glb",
+      "sha256": "2bc0c770299b4e5f5d1df5c8790c79717254ffa4502433694eecf0fda0daa3a3",
+      "bytes": 1546428,
+      "height_m": 7.0,
+      "crown_radius_m": 2.6,
+      "triangles": 1634,
+      "glb_bounds_m": [
+        [
+          -2.22663,
+          -0.3147,
+          -2.56756
+        ],
+        [
+          2.14087,
+          7,
+          2.31199
+        ]
+      ],
+      "trunk_proxy": {
+        "radius_m": 0.15,
+        "height_m": 2.4
+      },
+      "native_path": "/Game/ModelLibrary/MumbaiStreetTrees/BroadleafOrnamental/SM_MumbaiTree_BroadleafOrnamental/StaticMeshes/SM_MumbaiTree_BroadleafOrnamental"
+    },
+    {
+      "style": "airy",
+      "display_name": "Airy broadleaf",
+      "folder": "BroadleafAiry",
+      "name": "SM_MumbaiTree_BroadleafAiry",
+      "file": "SM_MumbaiTree_BroadleafAiry.glb",
+      "sha256": "d249af3dd50637274b3fb3ef32dbc5c1e6a1f5930cc6dbd5d74bfbdb8037bb86",
+      "bytes": 1564524,
+      "height_m": 13.0,
+      "crown_radius_m": 4.4,
+      "triangles": 1922,
+      "glb_bounds_m": [
+        [
+          -3.55644,
+          -0.55552,
+          -3.62082
+        ],
+        [
+          4.02255,
+          13,
+          4.28399
+        ]
+      ],
+      "trunk_proxy": {
+        "radius_m": 0.23,
+        "height_m": 2.4
+      },
+      "native_path": "/Game/ModelLibrary/MumbaiStreetTrees/BroadleafAiry/SM_MumbaiTree_BroadleafAiry/StaticMeshes/SM_MumbaiTree_BroadleafAiry"
+    }
+  ]
+}

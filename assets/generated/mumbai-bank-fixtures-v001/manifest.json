@@ -1,0 +1,124 @@
+{
+  "asset_id": "mumbai-bank-fixtures-v001",
+  "generator": "tools/modeling/mumbai_bank_fixtures.py",
+  "provenance": "Original game meshes and materials with no third-party textures or bank marks.",
+  "units": "metres",
+  "axes": {
+    "blender": {
+      "forward": "+X",
+      "up": "+Z"
+    },
+    "glb": {
+      "forward": "+X",
+      "up": "+Y"
+    },
+    "native_unreal": {
+      "forward": "+X",
+      "up": "+Z",
+      "bounds_units": "centimetres"
+    }
+  },
+  "atm": {
+    "origin": "ground center",
+    "label_native_cm": [
+      34.3,
+      0.0,
+      158.0
+    ],
+    "header_face_native_x_cm": 32.9,
+    "header_material_slot": "atm_header"
+  },
+  "shutter": {
+    "origin": "opening center",
+    "face_width_height_cm": [
+      180.0,
+      240.0
+    ]
+  },
+  "models": {
+    "MumbaiAtm": {
+      "file": "MumbaiAtm.glb",
+      "sha256": "89e97576f25055d41e09614094d6f5ca14a42942cedc53cf8c5d8e15f7fbf06f",
+      "bytes": 642012,
+      "native_bounds_cm": [
+        [
+          -33.0,
+          -36.5,
+          0
+        ],
+        [
+          33.0,
+          36.5,
+          168.0
+        ]
+      ],
+      "glb_bounds_m": [
+        [
+          -0.33000004291534424,
+          0,
+          -0.36500000953674316
+        ],
+        [
+          0.33000001311302185,
+          1.6800000667572021,
+          0.36500000953674316
+        ]
+      ],
+      "triangles": 11708,
+      "material_sections": {
+        "atm_charcoal": 3348,
+        "atm_enamel": 1464,
+        "atm_bezel": 1108,
+        "atm_satin_alloy": 2052,
+        "atm_recess": 476,
+        "atm_header": 188,
+        "atm_screen": 108,
+        "atm_screen_graphics": 432,
+        "atm_keycap": 1296,
+        "atm_key_ink": 696,
+        "atm_key_cancel": 108,
+        "atm_key_clear": 108,
+        "atm_key_enter": 108,
+        "atm_key_aux": 108,
+        "atm_reader_light": 108
+      }
+    },
+    "MumbaiBankShutter": {
+      "file": "MumbaiBankShutter.glb",
+      "sha256": "5861b1cbdba226761bf196124a84f82f764c55cc6d13f2a5ae5e287dfa231a2c",
+      "bytes": 124240,
+      "native_bounds_cm": [
+        [
+          -3.2,
+          -90.0,
+          -120.0
+        ],
+        [
+          3.9,
+          90.0,
+          120.0
+        ]
+      ],
+      "glb_bounds_m": [
+        [
+          -0.032000038772821426,
+          -1.1999999284744263,
+          -0.8999999761581421
+        ],
+        [
+          0.038999997079372406,
+          1.2000000476837158,
+          0.8999999761581421
+        ]
+      ],
+      "triangles": 2452,
+      "material_sections": {
+        "shutter_galvanized": 1040,
+        "shutter_brushed": 320,
+        "shutter_end_rail": 768,
+        "shutter_bottom_seal": 216,
+        "shutter_lock": 108
+      }
+    }
+  }
+}

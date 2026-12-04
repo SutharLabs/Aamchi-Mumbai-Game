@@ -605,7 +605,6 @@
         "far",
         "ground",
         "near",
-        "props",
         "vegetation"
       ]
     },
@@ -904,8 +903,7 @@
         "collision",
         "far",
         "ground",
-        "near",
-        "props"
+        "near"
       ]
     },
     {
@@ -934,8 +932,7 @@
         "collision",
         "far",
         "ground",
-        "near",
-        "props"
+        "near"
       ]
     },
     {
@@ -1342,16 +1339,6 @@
       "width": 1.0,
       "kind": "building_door",
       "owner": "255362056",
-      "layer": 2,
-      "entrance": "main"
-    },
-    {
-      "x": -23.07,
-      "z": 51.21,
-      "heading_deg": 252.8,
-      "width": 1.8,
-      "kind": "society_door",
-      "owner": "255362057",
       "layer": 2,
       "entrance": "main"
     },
@@ -3896,16 +3883,6 @@
       "entrance": "main"
     },
     {
-      "x": 136.55,
-      "z": -472.11,
-      "heading_deg": 358.5,
-      "width": 1.1,
-      "kind": "shop_stair_door",
-      "owner": "545339676",
-      "layer": 2,
-      "entrance": "main"
-    },
-    {
       "x": -4.11,
       "z": -377.65,
       "heading_deg": 268.7,
@@ -5576,24 +5553,14 @@
       "entrance": "side"
     },
     {
-      "x": 71.89,
-      "z": -73.83,
-      "heading_deg": 354.2,
-      "width": 1.1,
+      "x": 69.07,
+      "z": -71.57,
+      "heading_deg": 82.0,
+      "width": 1.18,
       "kind": "shop_stair_door",
       "owner": "1019698315",
       "layer": 2,
       "entrance": "main"
-    },
-    {
-      "x": 68.6,
-      "z": -68.23,
-      "heading_deg": 82.0,
-      "width": 1.1,
-      "kind": "shop_stair_door",
-      "owner": "1019698315",
-      "layer": 2,
-      "entrance": "side"
     },
     {
       "x": 66.83,
@@ -7354,6 +7321,76 @@
       "role": "shared edge",
       "source": "gap shared",
       "model": "none"
+    },
+    {
+      "x": -22.734,
+      "z": 52.607,
+      "heading_deg": 252.78,
+      "width": 1.3,
+      "kind": "public_shop_door",
+      "owner": "255362057",
+      "layer": 2,
+      "entrance": "nostalgia"
+    },
+    {
+      "x": -25.327,
+      "z": 60.603,
+      "heading_deg": 252.78,
+      "width": 1.27,
+      "kind": "public_shop_door",
+      "owner": "255362057",
+      "layer": 2,
+      "entrance": "yacht"
+    },
+    {
+      "x": 182.1536,
+      "z": 211.0166,
+      "heading_deg": 170.0,
+      "width": 1.95,
+      "kind": "scheduled_bank_door",
+      "owner": "360448447",
+      "layer": 2,
+      "entrance": "hdfc-ocean-view"
+    },
+    {
+      "x": 354.65,
+      "z": -211.305,
+      "heading_deg": 352.84,
+      "width": 1.8,
+      "kind": "scheduled_bank_door",
+      "owner": "440051795",
+      "layer": 2,
+      "entrance": "samata-marian"
+    },
+    {
+      "x": 17.51,
+      "z": -113.79,
+      "heading_deg": 83.83,
+      "width": 1.85,
+      "kind": "scheduled_bank_door",
+      "owner": "227896982",
+      "layer": 2,
+      "entrance": "bob-milagres"
+    },
+    {
+      "x": -7.147,
+      "z": -194.85,
+      "heading_deg": 261.38,
+      "width": 1.75,
+      "kind": "scheduled_bank_door",
+      "owner": "255362104",
+      "layer": 2,
+      "entrance": "sbi-meena"
+    },
+    {
+      "x": 363.865,
+      "z": -312.4,
+      "heading_deg": 292.15,
+      "width": 1.85,
+      "kind": "scheduled_bank_door",
+      "owner": "237027564",
+      "layer": 2,
+      "entrance": "axis-met"
     }
   ],
   "playable_outline_xz": [
@@ -8268,16 +8305,36 @@
       "routes": {
         "bandstand_walk": [
           [
-            30.1,
+            29.47,
             165.98
           ],
           [
-            29.75,
+            29.18,
+            168.7
+          ],
+          [
+            27.73,
+            170.0
+          ],
+          [
+            26.82,
+            171.4
+          ],
+          [
+            26.57,
             174.8
           ],
           [
-            28.86,
+            26.03,
             181.18
+          ],
+          [
+            25.21,
+            187.9
+          ],
+          [
+            25.39,
+            191.0
           ],
           [
             26.25,
@@ -8489,6 +8546,1020 @@
       }
     }
   },
+  "roadside_lights": [
+    {
+      "xz": [
+        -7.93,
+        -625.61
+      ],
+      "arm_dir": [
+        -0.99,
+        0.15
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        -3.34,
+        -595.96
+      ],
+      "arm_dir": [
+        -0.99,
+        0.15
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        0.13,
+        -565.84
+      ],
+      "arm_dir": [
+        -1.0,
+        0.06
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        1.99,
+        -535.9
+      ],
+      "arm_dir": [
+        -1.0,
+        0.06
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        5.43,
+        -475.96
+      ],
+      "arm_dir": [
+        -1.0,
+        0.05
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        7.84,
+        -446.18
+      ],
+      "arm_dir": [
+        -1.0,
+        0.09
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        10.31,
+        -416.33
+      ],
+      "arm_dir": [
+        -1.0,
+        0.1
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        13.17,
+        -386.46
+      ],
+      "arm_dir": [
+        -1.0,
+        0.1
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        16.03,
+        -356.55
+      ],
+      "arm_dir": [
+        -1.0,
+        0.08
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        19.61,
+        -296.57
+      ],
+      "arm_dir": [
+        -1.0,
+        0.06
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        21.4,
+        -266.62
+      ],
+      "arm_dir": [
+        -1.0,
+        0.06
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        22.77,
+        -236.44
+      ],
+      "arm_dir": [
+        -1.0,
+        0.0
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        22.81,
+        -206.44
+      ],
+      "arm_dir": [
+        -1.0,
+        0.0
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        20.39,
+        -176.17
+      ],
+      "arm_dir": [
+        -0.99,
+        -0.1
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        17.38,
+        -146.32
+      ],
+      "arm_dir": [
+        -0.99,
+        -0.1
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        14.37,
+        -116.47
+      ],
+      "arm_dir": [
+        -0.99,
+        -0.1
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        11.36,
+        -86.62
+      ],
+      "arm_dir": [
+        -0.99,
+        -0.1
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        8.67,
+        -56.81
+      ],
+      "arm_dir": [
+        -1.0,
+        -0.08
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        6.14,
+        -26.91
+      ],
+      "arm_dir": [
+        -1.0,
+        -0.08
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        3.41,
+        10.81
+      ],
+      "arm_dir": [
+        -1.0,
+        -0.04
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        1.41,
+        62.66
+      ],
+      "arm_dir": [
+        -1.0,
+        -0.01
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        2.83,
+        92.37
+      ],
+      "arm_dir": [
+        -1.0,
+        0.05
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        6.55,
+        121.57
+      ],
+      "arm_dir": [
+        -0.98,
+        0.18
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        -21.3,
+        -412.74
+      ],
+      "arm_dir": [
+        -0.01,
+        -1.0
+      ],
+      "street": "Manuel Gonsalves Road"
+    },
+    {
+      "xz": [
+        -51.3,
+        -412.56
+      ],
+      "arm_dir": [
+        -0.01,
+        -1.0
+      ],
+      "street": "Manuel Gonsalves Road"
+    },
+    {
+      "xz": [
+        -81.3,
+        -412.38
+      ],
+      "arm_dir": [
+        -0.01,
+        -1.0
+      ],
+      "street": "Manuel Gonsalves Road"
+    },
+    {
+      "xz": [
+        -111.3,
+        -412.2
+      ],
+      "arm_dir": [
+        -0.01,
+        -1.0
+      ],
+      "street": "Manuel Gonsalves Road"
+    },
+    {
+      "xz": [
+        -141.3,
+        -412.01
+      ],
+      "arm_dir": [
+        -0.01,
+        -1.0
+      ],
+      "street": "Manuel Gonsalves Road"
+    },
+    {
+      "xz": [
+        -13.18,
+        39.34
+      ],
+      "arm_dir": [
+        1.0,
+        0.03
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
+        170.21,
+        -454.57
+      ],
+      "arm_dir": [
+        0.84,
+        -0.55
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        190.49,
+        -394.87
+      ],
+      "arm_dir": [
+        0.96,
+        -0.29
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        199.21,
+        -364.19
+      ],
+      "arm_dir": [
+        -0.99,
+        0.14
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        198.71,
+        -335.82
+      ],
+      "arm_dir": [
+        0.99,
+        -0.15
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        212.67,
+        -303.94
+      ],
+      "arm_dir": [
+        -0.68,
+        0.73
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        218.82,
+        -274.91
+      ],
+      "arm_dir": [
+        1.0,
+        0.1
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        246.54,
+        -254.08
+      ],
+      "arm_dir": [
+        -0.39,
+        0.92
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        277.85,
+        -235.77
+      ],
+      "arm_dir": [
+        0.4,
+        -0.92
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        330.58,
+        -216.31
+      ],
+      "arm_dir": [
+        0.23,
+        -0.97
+      ],
+      "street": "Chapel Road"
+    },
+    {
+      "xz": [
+        86.07,
+        -218.56
+      ],
+      "arm_dir": [
+        0.99,
+        0.15
+      ],
+      "street": "Waroda Road"
+    },
+    {
+      "xz": [
+        88.38,
+        -185.84
+      ],
+      "arm_dir": [
+        -0.99,
+        -0.15
+      ],
+      "street": "Waroda Road"
+    },
+    {
+      "xz": [
+        80.85,
+        -126.51
+      ],
+      "arm_dir": [
+        -0.99,
+        -0.1
+      ],
+      "street": "Waroda Road"
+    },
+    {
+      "xz": [
+        65.66,
+        -88.68
+      ],
+      "arm_dir": [
+        0.97,
+        0.24
+      ],
+      "street": "Waroda Road"
+    },
+    {
+      "xz": [
+        62.36,
+        -56.23
+      ],
+      "arm_dir": [
+        -0.93,
+        -0.36
+      ],
+      "street": "Waroda Road"
+    },
+    {
+      "xz": [
+        41.19,
+        -35.85
+      ],
+      "arm_dir": [
+        0.83,
+        0.55
+      ],
+      "street": "Waroda Road"
+    },
+    {
+      "xz": [
+        216.98,
+        -96.04
+      ],
+      "arm_dir": [
+        1.0,
+        -0.03
+      ],
+      "street": "St Roque Road"
+    },
+    {
+      "xz": [
+        225.13,
+        -68.3
+      ],
+      "arm_dir": [
+        -1.0,
+        0.03
+      ],
+      "street": "St Roque Road"
+    },
+    {
+      "xz": [
+        219.01,
+        -36.08
+      ],
+      "arm_dir": [
+        1.0,
+        -0.03
+      ],
+      "street": "St Roque Road"
+    },
+    {
+      "xz": [
+        227.29,
+        -4.34
+      ],
+      "arm_dir": [
+        -1.0,
+        0.03
+      ],
+      "street": "St Roque Road"
+    },
+    {
+      "xz": [
+        220.79,
+        27.84
+      ],
+      "arm_dir": [
+        1.0,
+        -0.02
+      ],
+      "street": "St Roque Road"
+    },
+    {
+      "xz": [
+        237.6,
+        49.97
+      ],
+      "arm_dir": [
+        -0.27,
+        0.96
+      ],
+      "street": "St Roque Road"
+    },
+    {
+      "xz": [
+        268.72,
+        55.31
+      ],
+      "arm_dir": [
+        -0.08,
+        -1.0
+      ],
+      "street": "St Roque Road"
+    },
+    {
+      "xz": [
+        300.08,
+        45.7
+      ],
+      "arm_dir": [
+        0.08,
+        1.0
+      ],
+      "street": "St Roque Road"
+    },
+    {
+      "xz": [
+        326.72,
+        -5.61
+      ],
+      "arm_dir": [
+        -0.74,
+        0.67
+      ],
+      "street": "Rebello Road"
+    },
+    {
+      "xz": [
+        299.96,
+        -24.57
+      ],
+      "arm_dir": [
+        0.74,
+        -0.67
+      ],
+      "street": "Rebello Road"
+    },
+    {
+      "xz": [
+        283.89,
+        -53.17
+      ],
+      "arm_dir": [
+        -0.74,
+        0.67
+      ],
+      "street": "Rebello Road"
+    },
+    {
+      "xz": [
+        257.12,
+        -72.12
+      ],
+      "arm_dir": [
+        0.74,
+        -0.67
+      ],
+      "street": "Rebello Road"
+    },
+    {
+      "xz": [
+        -34.85,
+        68.68
+      ],
+      "arm_dir": [
+        0.15,
+        0.99
+      ],
+      "street": "St. Paul Road"
+    },
+    {
+      "xz": [
+        -65.33,
+        81.95
+      ],
+      "arm_dir": [
+        -0.0,
+        -1.0
+      ],
+      "street": "St. Paul Road"
+    },
+    {
+      "xz": [
+        -98.6,
+        75.84
+      ],
+      "arm_dir": [
+        0.38,
+        0.92
+      ],
+      "street": "St. Paul Road"
+    },
+    {
+      "xz": [
+        -130.2,
+        95.82
+      ],
+      "arm_dir": [
+        -0.08,
+        -1.0
+      ],
+      "street": "St. Paul Road"
+    },
+    {
+      "xz": [
+        -156.43,
+        83.28
+      ],
+      "arm_dir": [
+        -0.33,
+        0.94
+      ],
+      "street": "St. Paul Road"
+    },
+    {
+      "xz": [
+        132.55,
+        -117.48
+      ],
+      "arm_dir": [
+        0.02,
+        -1.0
+      ],
+      "street": "Veronica Street"
+    },
+    {
+      "xz": [
+        164.71,
+        -123.88
+      ],
+      "arm_dir": [
+        -0.02,
+        1.0
+      ],
+      "street": "Veronica Street"
+    },
+    {
+      "xz": [
+        196.53,
+        -115.89
+      ],
+      "arm_dir": [
+        0.02,
+        -1.0
+      ],
+      "street": "Veronica Street"
+    },
+    {
+      "xz": [
+        327.49,
+        -150.78
+      ],
+      "arm_dir": [
+        0.07,
+        1.0
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        296.56,
+        -139.89
+      ],
+      "arm_dir": [
+        -0.16,
+        -0.99
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        263.21,
+        -140.77
+      ],
+      "arm_dir": [
+        0.4,
+        0.92
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        91.8,
+        -69.8
+      ],
+      "arm_dir": [
+        0.12,
+        -0.99
+      ],
+      "street": "Veronica Street"
+    },
+    {
+      "xz": [
+        102.94,
+        -96.16
+      ],
+      "arm_dir": [
+        0.99,
+        0.11
+      ],
+      "street": "Veronica Street"
+    },
+    {
+      "xz": [
+        235.58,
+        -121.41
+      ],
+      "arm_dir": [
+        -0.37,
+        -0.93
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        237.29,
+        -160.94
+      ],
+      "arm_dir": [
+        -0.9,
+        0.44
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        221.94,
+        -192.4
+      ],
+      "arm_dir": [
+        -0.9,
+        0.44
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        190.4,
+        -210.43
+      ],
+      "arm_dir": [
+        -0.35,
+        0.94
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        153.85,
+        -224.04
+      ],
+      "arm_dir": [
+        -0.35,
+        0.94
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        124.8,
+        -234.85
+      ],
+      "arm_dir": [
+        -0.35,
+        0.94
+      ],
+      "street": "Veronica Road"
+    },
+    {
+      "xz": [
+        282.61,
+        -542.05
+      ],
+      "arm_dir": [
+        -0.94,
+        0.35
+      ],
+      "street": "General Arun Kumar Vaidya Marg"
+    },
+    {
+      "xz": [
+        270.48,
+        -574.86
+      ],
+      "arm_dir": [
+        -0.94,
+        0.35
+      ],
+      "street": "General Arun Kumar Vaidya Marg"
+    },
+    {
+      "xz": [
+        258.31,
+        -607.68
+      ],
+      "arm_dir": [
+        -0.94,
+        0.35
+      ],
+      "street": "General Arun Kumar Vaidya Marg"
+    },
+    {
+      "xz": [
+        290.94,
+        -643.44
+      ],
+      "arm_dir": [
+        -0.37,
+        -0.93
+      ],
+      "street": "General Arun Kumar Vaidya Marg"
+    },
+    {
+      "xz": [
+        142.23,
+        -611.16
+      ],
+      "arm_dir": [
+        0.99,
+        0.13
+      ],
+      "street": "Bazar Road"
+    },
+    {
+      "xz": [
+        140.03,
+        -579.93
+      ],
+      "arm_dir": [
+        1.0,
+        0.01
+      ],
+      "street": "Bazar Road"
+    },
+    {
+      "xz": [
+        -129.27,
+        -82.95
+      ],
+      "arm_dir": [
+        0.08,
+        -1.0
+      ],
+      "street": "St. Andrews Road"
+    },
+    {
+      "xz": [
+        -94.32,
+        -80.33
+      ],
+      "arm_dir": [
+        0.07,
+        -1.0
+      ],
+      "street": "St. Andrews Road"
+    },
+    {
+      "xz": [
+        -59.4,
+        -78.02
+      ],
+      "arm_dir": [
+        0.07,
+        -1.0
+      ],
+      "street": "St. Andrews Road"
+    },
+    {
+      "xz": [
+        -24.48,
+        -75.72
+      ],
+      "arm_dir": [
+        0.07,
+        -1.0
+      ],
+      "street": "St. Andrews Road"
+    },
+    {
+      "xz": [
+        -11.65,
+        -188.96
+      ],
+      "arm_dir": [
+        -0.16,
+        0.99
+      ],
+      "street": "Somnath Lane"
+    },
+    {
+      "xz": [
+        -46.19,
+        -194.56
+      ],
+      "arm_dir": [
+        -0.16,
+        0.99
+      ],
+      "street": "Somnath Lane"
+    },
+    {
+      "xz": [
+        -81.05,
+        -199.38
+      ],
+      "arm_dir": [
+        -0.09,
+        1.0
+      ],
+      "street": "Somnath Lane"
+    },
+    {
+      "xz": [
+        -116.03,
+        -202.22
+      ],
+      "arm_dir": [
+        -0.06,
+        1.0
+      ],
+      "street": "Somnath Lane"
+    },
+    {
+      "xz": [
+        -87.93,
+        134.12
+      ],
+      "arm_dir": [
+        0.47,
+        0.88
+      ],
+      "street": "Chimbai Road"
+    },
+    {
+      "xz": [
+        295.42,
+        -500.14
+      ],
+      "arm_dir": [
+        0.93,
+        -0.37
+      ],
+      "street": "General Arun Kumar Vaidya Marg"
+    },
+    {
+      "xz": [
+        182.71,
+        -314.03
+      ],
+      "arm_dir": [
+        0.1,
+        -0.99
+      ],
+      "street": "Church Street"
+    }
+  ],
   "carmel_gate_anchors_xz": {
     "13064131461": [
       -13.570204378193406,
@@ -8561,6 +9632,6 @@
       "source": "kit"
     }
   ],
-  "asset_sha256": "29b84500e0f3196b08c40c46d3e86608498b94c7933be62a7918197fe4b2d336",
+  "asset_sha256": "f60af24079490dcc9f4eac774fca69fe6620e4f87d2eec988293ad9dbe6062e3",
   "source_blend_sha256": "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
 }

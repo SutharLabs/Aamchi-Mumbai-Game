@@ -169,6 +169,12 @@ func _stairs() -> void:
 	_boarding_tread(-1.30, -1.10, 0.26, 0.0)
 	_boarding_tread(-1.10, -0.87, 0.52, 0.26)
 	_boarding_tread(-0.87, -0.81, LOWER_DECK, 0.52)
+	# The old platform has a folded jamb, a narrow black seal and exposed fixings.
+	for z: float in [ENTRY_FRONT - 0.020, ENTRY_BACK + 0.016]:
+		_box(Vector3(-1.242, 1.593, z), Vector3(0.027, 2.006, 0.027), _metal)
+		_box(Vector3(-1.225, 1.598, z), Vector3(0.016, 2.018, 0.016), _rubber)
+		for y: float in [0.692, 1.204, 1.723, 2.220, 2.482]:
+			_discs(Vector3(-1.259, y, z), 0.006, 0.005, _metal, Basis(Vector3.BACK, PI / 2.0), 8)
 	for z: float in [3.00, 4.25]:
 		var x := -1.17
 		_tube([Vector3(x, 0.59, z), Vector3(x, 1.66, z),

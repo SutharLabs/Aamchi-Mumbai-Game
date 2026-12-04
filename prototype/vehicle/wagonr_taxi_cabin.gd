@@ -69,7 +69,11 @@ func _floor_and_trim() -> void:
 		_round("InteriorDoorSillBacking", Vector3(side * 0.671, 0.067, 0.271), Vector3(0.100, 0.166, 2.18), 0.021, _console)
 		_round("FrontFootwellKickPanel", Vector3(side * 0.704, 0.206, -0.692), Vector3(0.085, 0.394, 0.416), 0.033, _console)
 		_round("RearInteriorQuarterPanel", Vector3(side * 0.636, 0.305, 1.304), Vector3(0.073, 0.331, 0.508), 0.035, _console)
-		_round("SunVisorAndTicketHolder", Vector3(side * 0.315, 1.001, -0.353), Vector3(0.306, 0.035, 0.130), 0.012, _lower_trim)
+		_round("FoldingSunVisor", Vector3(side * 0.315, 1.001, -0.353), Vector3(0.306, 0.035, 0.130), 0.012, _lower_trim)
+		_bar("VisorHingePin", Vector3(side * 0.443, 1.009, -0.408),
+			Vector3(side * 0.484, 1.009, -0.408), 0.005, _console)
+		if side > 0.0:
+			_round("DriverVisorTicketBand", Vector3(0.345, 0.982, -0.352), Vector3(0.021, 0.004, 0.105), 0.002, _seat)
 		_round("FrontFloorMat", Vector3(side * 0.368, 0.059, -0.491), Vector3(0.469, 0.016, 0.550), 0.007, _rubber)
 		_round("RearFloorMat", Vector3(side * 0.355, 0.059, 0.598), Vector3(0.47, 0.017, 0.331), 0.007, _rubber)
 		for j in range(17):
@@ -99,6 +103,7 @@ func _door_card(side: float, z: float, front: bool) -> void:
 	_round("DoorArmrest", Vector3(side * 0.652, 0.298, z + 0.031), Vector3(0.083, 0.052, length * 0.63), 0.025, _console)
 	_round("DoorMapPocket", Vector3(side * 0.678, 0.147, z + 0.086), Vector3(0.074, 0.097, length * 0.50), 0.032, _console)
 	_round("MapPocketInset", Vector3(side * 0.638, 0.170, z + 0.087), Vector3(0.021, 0.045, length * 0.41), 0.009, _rubber)
+	_bottle_holder(Vector3(side * 0.632, 0.193, z + 0.175), 0.046)
 	_bar("InteriorReleaseHandle", Vector3(side * 0.692, 0.405, z - 0.287),
 		Vector3(side * 0.688, 0.406, z - 0.192), 0.009, _satin)
 	if front:
@@ -147,10 +152,30 @@ func _cockpit() -> void:
 			var tickmark := Vector3(x + cos(angle) * 0.031, 0.403 + sin(angle) * 0.031, -0.472)
 			_round("HVACModeMark", tickmark, Vector3(0.0032, 0.0032, 0.0016), 0.0005, _ink)
 	_round("CenterTunnel", Vector3(0, 0.179, -0.192), Vector3(0.198, 0.242, 0.930), 0.062, _console)
+	_bottle_holder(Vector3(-0.044, 0.321, -0.206), 0.043)
 	_gear_controls()
 	_cluster()
 	_steering()
 	_meter()
+
+
+func _bottle_holder(at: Vector3, radius: float) -> void:
+	var lip: Array[PackedVector3Array] = []
+	var wall: Array[PackedVector3Array] = []
+	for index in 24:
+		var first := TAU * index / 24.0
+		var last := TAU * (index + 1) / 24.0
+		var a := Vector3(cos(first), 0, sin(first))
+		var b := Vector3(cos(last), 0, sin(last))
+		var rim_a := at + a * radius
+		var rim_b := at + b * radius
+		var base_a := rim_a - a * 0.006 - Vector3.UP * 0.029
+		var base_b := rim_b - b * 0.006 - Vector3.UP * 0.029
+		lip.append(PackedVector3Array([rim_a, rim_a + a * 0.006, rim_b + b * 0.006, rim_b]))
+		wall.append(PackedVector3Array([rim_a, rim_b, base_b, base_a]))
+	Body.faces(_host, "MouldedBottleHolderBevel", lip, _console)
+	Body.faces(_host, "BottleHolderInnerWall", wall, _rubber)
+	_disc("BottleHolderRubberFloor", at - Vector3.UP * 0.027, radius - 0.006, 0.004, _rubber, Basis.IDENTITY, 24)
 
 
 func _gear_controls() -> void:

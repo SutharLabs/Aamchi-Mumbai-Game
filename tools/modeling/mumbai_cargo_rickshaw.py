@@ -1,9 +1,10 @@
 """Author the loaded Mumbai cargo rickshaw from original geometry.
 
-blender --background --factory-startup --python tools/modeling/mumbai_cargo_rickshaw.py -- [--render <directory>]
+blender --background --factory-startup --python tools/modeling/mumbai_cargo_rickshaw.py -- [--output <directory>] [--render <directory>]
 """
 
 import argparse
+from array import array
 import hashlib
 import json
 import math
@@ -50,6 +51,7 @@ def finish_library(v):
         "vinyl_stitch": ("Warm gray vinyl seam", (.18, .15, .116), .88, 0),
         "dash": ("Fine grained charcoal instrument panel", (.032, .035, .032), .70, 0),
         "latch": ("Plate steel release handles", (.14, .155, .149), .67, .61),
+        "lamp_reflector": ("Pressed bright aluminium reflector", (.53, .58, .62), .28, .62),
     }
     for key, (label, rgb, roughness, metallic) in palette.items():
         v.finish[key] = material(label, (*rgb, 1), roughness, metallic)
@@ -57,6 +59,28 @@ def finish_library(v):
     shader.inputs["Base Color"].default_value = (.51, .65, .61, 1)
     shader.inputs["Alpha"].default_value = .09
     shader.inputs["Roughness"].default_value = .13
+    v.finish["headlamp_glass"] = material("Clear moulded headlamp cover", (.72, .81, .82, .29), .16)
+    paint_surface(v.finish["paint"])
+
+
+def paint_surface(paint):
+    """Bake fine orange peel and larger sun fading into the cab and dropside enamel."""
+    size = 128
+    image = bpy.data.images.new("Maxima green enamel texture", width=size, height=size, alpha=False)
+    rng = random.Random(57964)
+    pixels = array("f")
+    for y in range(size):
+        for x in range(size):
+            u, v = math.tau * x / size, math.tau * y / size
+            fade = .014 * math.sin(2 * u + v) + .009 * math.cos(3 * v - u)
+            variation = fade + rng.uniform(-.012, .012)
+            pixels.extend((.18 + variation, .53 + variation, .37 + variation, 1.0))
+    image.pixels.foreach_set(pixels)
+    image.pack()
+    texture = paint.node_tree.nodes.new("ShaderNodeTexImage")
+    texture.image = image
+    paint.node_tree.links.new(texture.outputs["Color"], paint.node_tree.nodes.get("Principled BSDF").inputs["Base Color"])
+    paint["mumbai_uv_scale"] = 2.5
 
 
 def arch(v, name, center, radius, width, finish):
@@ -195,6 +219,14 @@ def cab_side(v, side, windows):
            side_outline(((.667, .588, 1.160), (.783, .586, 1.103),
                          (1.001, .579, 1.097), (1.061, .571, 1.132)), side),
            "latch", .006, smooth=False)
+    for profile in (rear, glass_panel):
+        v.tube("Inset stainless window runner",
+               rounded_corners(side_outline([(x, y - .004, z) for x, y, z in profile], side), .015),
+               "latch", .0024, closed=True, smooth=False)
+    v.tube("Recessed bead in the lower door pressing", rounded_corners(side_outline(
+        ((.335, .567, .645), (.970, .539, .645), (1.058, .545, .702),
+         (1.082, .571, .929), (.344, .586, .925)), side), .035),
+           "green_low", .0043, closed=True, smooth=False)
     lower_seam = ((.247, .569, .535), (1.037, .529, .535), (1.149, .539, .602),
                   (1.157, .576, 1.159), (1.089, .551, 1.665),
                   (.238, .577, 1.672), (.243, .595, 1.143))
@@ -241,6 +273,15 @@ def cab(v):
         ((.200, .487, 1.631, .052), (.320, .530, 1.647, .115), (.610, .526, 1.639, .121),
          (.913, .503, 1.618, .111), (1.090, .467, 1.595, .102)), "liner")
     v.box("Driver floor and step-through", (.701, 0, .515), (1.022, 1.078, .091), "green_low", .024)
+    grid(v, "Sloped pressed steel lining behind the pedals", [
+        [(1.172, -.511, .538), (1.172, .511, .538)],
+        [(1.279, -.501, .620), (1.279, .501, .620)],
+        [(1.379, -.495, .875), (1.379, .495, .875)],
+    ], "green_low", reverse=True)
+    for side in (-1, 1):
+        side_panel(v, "Floor plate return at the cab nose",
+                   ((1.077, .515, .518), (1.289, .475, .545), (1.345, .483, .654),
+                    (1.204, .542, .737), (1.076, .547, .635)), side, "green_low", .008)
     v.box("Isolation mat", (.772, 0, .568), (.808, .922, .028), "floor", .012)
     for i in range(12):
         v.box("Traction rib", (.446 + i * .054, .009, .581), (.011, .675, .004), "plastic", .001)
@@ -260,16 +301,7 @@ def cab(v):
         v.box("Cab convex mirror housing", (1.270, side * .681, 1.533), (.046, .123, .099),
               "trim", .014, tilt=-.127)
         v.box("Cab mirror glass", (1.242, side * .682, 1.534), (.009, .107, .083), "chrome", .010, tilt=-.127)
-        y = side * .299
-        for radius, depth, finish in ((.092, 1.510, "bumper"), (.080, 1.519, "steel"),
-                                      (.073, 1.524, "clear")):
-            v.ring("Recessed round front headlamp", (depth, y, .844),
-                   [(-.025, radius), (0, radius), (.011, radius * .80)], finish, axis="front", segments=32)
-        for finger in range(-2, 3):
-            z = .841 + .019 * finger
-            v.tube("Fine headlight lens fluting", [(1.535, y - .054 + .007 * abs(finger), z),
-                                                 (1.537, y + .052 - .007 * abs(finger), z)],
-                   "steel", .0012, smooth=False)
+        front_headlamp(v, side * .299)
         v.box("Indicator plinth", (1.426, side * .399, 1.040), (.039, .162, .062), "trim", .012)
         v.box("Amber signal lens", (1.452, side * .397, 1.043), (.024, .132, .046), "orange", .010)
         for rib in range(6):
@@ -287,6 +319,42 @@ def cab(v):
     v.tube("Rounded mudguard leading seam", [(1.552, -.075, .340), (1.563, 0, .351),
                                             (1.552, .075, .340)], "green_light", .007, smooth=False)
     v.group = "Bodywork"
+
+
+def front_headlamp(v, lateral):
+    x, z = 1.527, .844
+    segments = 40
+    circular = [(math.cos(math.tau * i / segments), math.sin(math.tau * i / segments))
+                for i in range(segments)]
+    for label, profile, finish in (
+        ("Rolled perimeter of the lamp pocket", ((-.028, .090), (-.008, .089), (.002, .083)), "bumper"),
+        ("Thin pressed alloy lamp retainer", ((-.002, .083), (.006, .080), (.006, .075)), "steel"),
+        ("Deep shaped headlamp reflector", ((.001, .075), (-.009, .061), (-.018, .042),
+          (-.023, .019), (-.024, 0)), "lamp_reflector"),
+        ("Sealed centre bulb", ((-.021, .010), (-.012, .009), (-.009, .005), (-.009, 0)), "clear"),
+        ("Convex clear lens", ((.006, .077), (.010, .068), (.014, .045),
+          (.016, .020), (.017, 0)), "headlamp_glass"),
+    ):
+        vertices = [(x + offset, lateral + radius * u, z + radius * w)
+                    for offset, radius in profile if radius for u, w in circular]
+        faces = []
+        for row in range(len(vertices) // segments - 1):
+            low = row * segments
+            for index in range(segments):
+                following = (index + 1) % segments
+                faces.append((low + index, low + following, low + following + segments, low + index + segments))
+        if not profile[-1][1]:
+            hub = len(vertices)
+            vertices.append((x + profile[-1][0], lateral, z))
+            faces.extend((hub - segments + index, hub - segments + (index + 1) % segments, hub)
+                         for index in range(segments))
+        v.mesh(label, vertices, faces, finish, smooth=True)
+    for rib in range(-4, 5):
+        y = rib * .013
+        reach = math.sqrt(.070 ** 2 - y ** 2)
+        points = [(1.534 + .010 * (1 - (math.hypot(y, reach * row) / .075) ** 2),
+                   lateral + y, .844 + reach * row) for row in (-1.0, -.5, 0.0, .5, 1.0)]
+        v.tube("Moulded vertical ribs in the clear lens", points, "headlamp_glass", .0009, smooth=False)
 
 
 def interior(v):
@@ -312,6 +380,8 @@ def interior(v):
                "vinyl_stitch", .0027, smooth=False)
     v.box("Stamped upper instrument beam", (1.219, 0, 1.074), (.154, .870, .068), "green_low", .023, tilt=.067)
     v.box("Molded dashboard close to the windscreen", (1.227, 0, 1.113), (.151, .842, .061), "dash", .022, tilt=-.102)
+    v.tube("Soft stitched scuttle edge", [(1.152, -.406, 1.105), (1.148, -.305, 1.117),
+           (1.147, 0, 1.116), (1.148, .305, 1.117), (1.152, .406, 1.105)], "vinyl_stitch", .003)
     v.box("Instrument binnacle", (1.177, -.020, 1.142), (.142, .232, .095), "dash", .024, tilt=-.187)
     v.ring("Analog speedometer bezel", (1.113, -.023, 1.146), [(-.009, .040), (.010, .036)],
            "trim", axis="front", segments=30)
@@ -451,6 +521,10 @@ def bed_and_rack(v):
         v.box("Rear lamp grommet", (-1.613, y, .536), (.084, .159, .100), "trim", .014)
         v.box("Rear stop lamp lens", (-1.660, y - .035, .544), (.022, .062, .058), "red", .008)
         v.box("Rear amber lens", (-1.659, y + .034, .544), (.021, .054, .058), "orange", .008)
+        for position, finish in ((y - .035, "red"), (y + .034, "orange")):
+            for flute in range(-2, 3):
+                v.box("Rear lamp pressed lens rib", (-1.672, position + flute * .008, .543),
+                      (.003, .0012, .040), finish, .0005)
     v.box("Rear commercial plate", (-1.669, 0, .544), (.014, .227, .052), "plate", .004)
     v.label("MH 02 · AMG", (-1.679, 0, .545), (-1, 0, 0), .024, "trim")
     build_tailgate(v)
@@ -666,10 +740,12 @@ def render(assembled, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
     parser.add_argument("--render", type=Path)
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else ()
     options = parser.parse_args(argv)
-    OUTPUT.mkdir(parents=True, exist_ok=True)
+    output = options.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
     bpy.ops.object.select_all(action="SELECT")
     bpy.ops.object.delete(use_global=False)
     v = Vehicle((.024, .258, .120))
@@ -686,7 +762,7 @@ def main():
         finish.name = f"{NAME}_{key}"
     bpy.context.view_layer.update()
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT / f"{NAME}.blend"))
+    bpy.ops.wm.save_as_mainfile(filepath=str(output / f"{NAME}.blend"))
     moving_parts = {
         "CargoRickshawFork": (FORK, [*v.groups["CargoRickshawFork"].objects]),
         "CargoRickshawWheelFL": ((FRONT_X, 0, RADIUS), [*v.groups["CargoRickshawWheelFL"].objects]),
@@ -697,12 +773,12 @@ def main():
         "CargoRickshawLoad": (LOAD, [*v.groups["CargoRickshawLoad"].objects]),
     }
     moving_objects = {obj for _, section in moving_parts.values() for obj in section}
-    pieces = [export_mesh(NAME, v.parts, OUTPUT),
-              export_mesh(NAME + "Body", [p for p in v.parts if p not in moving_objects], OUTPUT)]
+    pieces = [export_mesh(NAME, v.parts, output),
+              export_mesh(NAME + "Body", [p for p in v.parts if p not in moving_objects], output)]
     for name, (pivot, sources) in moving_parts.items():
-        pieces.append(export_mesh(name, sources, OUTPUT, pivot))
+        pieces.append(export_mesh(name, sources, output, pivot))
     for part in pieces:
-        artifact = OUTPUT / part["file"]
+        artifact = output / part["file"]
         part["bytes"] = artifact.stat().st_size
         part["sha256"] = hashlib.sha256(artifact.read_bytes()).hexdigest()
     report = {
@@ -726,10 +802,10 @@ def main():
         "right_handle_unreal_cm": cm((1.037, .338, 1.017)),
         "parts": pieces,
     }
-    (OUTPUT / "CargoRickshaw-meshes.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (output / "CargoRickshaw-meshes.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print("CARGO_RICKSHAW_READY", json.dumps(report), flush=True)
     if options.render:
-        render(OUTPUT / f"{NAME}.glb", options.render.resolve())
+        render(output / f"{NAME}.glb", options.render.resolve())
 
 
 if __name__ == "__main__":

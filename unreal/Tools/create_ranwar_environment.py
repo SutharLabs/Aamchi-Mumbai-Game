@@ -176,6 +176,12 @@ def sample_road(road, axes, fraction):
     raise RuntimeError("Street light could not find a usable Ranwar road segment.")
 
 
+def rgb_color(red, green, blue):
+    color = unreal.Color()
+    color.r, color.g, color.b, color.a = red, green, blue, 255
+    return color
+
+
 def practical_light(actors, spawn, cls, label, tag, position, intensity, radius, color, cast_shadows=False):
     light = spawn(actors, cls, label, position, unreal.Rotator(pitch=-90.0))
     light.set_editor_property("tags", [tag])
@@ -183,7 +189,7 @@ def practical_light(actors, spawn, cls, label, tag, position, intensity, radius,
     component.set_mobility(unreal.ComponentMobility.MOVABLE)
     component.set_editor_property("intensity_units", unreal.LightUnits.CANDELAS)
     component.set_editor_property("intensity", intensity)
-    component.set_editor_property("light_color", unreal.Color(*color, 255))
+    component.set_editor_property("light_color", rgb_color(*color))
     component.set_editor_property("attenuation_radius", radius)
     component.set_editor_property("max_draw_distance", 8000.0)
     component.set_editor_property("max_distance_fade_range", 1400.0)
@@ -273,7 +279,7 @@ def add_environment(actors, spawn, axes, manifest, source, import_task, imported
     moon.light_component.set_mobility(unreal.ComponentMobility.MOVABLE)
     moon.light_component.set_editor_property("atmosphere_sun_light", True)
     moon.light_component.set_editor_property("atmosphere_sun_light_index", 1)
-    moon.light_component.set_editor_property("light_color", unreal.Color(165, 191, 246, 255))
+    moon.light_component.set_editor_property("light_color", rgb_color(165, 191, 246))
     moon.light_component.set_editor_property("cast_shadows", False)
     moon.light_component.set_editor_property("intensity", 0.0)
     sky = spawn(actors, unreal.SkyLight, "Bandra skylight")

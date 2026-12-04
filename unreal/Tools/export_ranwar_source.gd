@@ -154,6 +154,9 @@ func _roadside_position(world: Node3D, position: Vector3) -> Vector3:
 
 
 func _capture(node: Node) -> void:
+	# Native v1 places the reusable fixture at the exported paired luminaire anchors.
+	if _foundation_only and str(node.name).begins_with("HillRoadMedianLight"):
+		return
 	if node is MeshInstance3D:
 		_capture_mesh(node)
 	elif node is CollisionShape3D and not node.disabled:

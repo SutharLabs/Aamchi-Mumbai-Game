@@ -579,6 +579,9 @@ def cabin(v, hip, wheel, radius, degrees, ankle, *, truck, half_width,
                   (.006, .043 - (i == 2) * .012, .005), "steel", .001)
     console_x = hx + .130
     v.box("Transmission tunnel", (console_x, 0, floor_z + .138), (.53, .193, .205), "plastic", .031)
+    for width, rise in ((.056,.221),(.047,.230),(.041,.240),(.034,.252)):
+        v.box("Fold of the manual gear lever gaiter", (console_x + .096, 0, floor_z + rise),
+              (width * 1.36, width * 1.80, .012), "trim", .005)
     v.tube("Manual gear shifter", [(console_x + .096, 0, floor_z + .222),
                                   (console_x + .067, 0, floor_z + .324)], "steel", .013)
     v.box("Manual shift knob", (console_x + .062, 0, floor_z + .342), (.068, .058, .043), "trim", .022)
@@ -588,6 +591,28 @@ def cabin(v, hip, wheel, radius, degrees, ankle, *, truck, half_width,
         seat(v, (hx, pos, hz - .090), .460 if truck else .476)
         y = math.copysign(half_width - .08, pos)
         v.box("Front interior door card", (hx + .142, y, hz + .025), (.811, .047, .386), "plastic", .035)
+        handed = math.copysign(1, y)
+        if truck:
+            release = (hx + .260, y - handed * .026, hz + .049)
+            v.ring("Door manual-window regulator base", release,
+                   [(-.005,.022),(.005,.022)], "plastic", segments=20)
+            glass_crank = (hx + .322, y - handed * .042, hz + .009)
+            v.tube("Ace door window crank", [release, glass_crank], "trim", .007, smooth=False)
+            v.ring("Window crank swiveling grip", glass_crank,
+                   [(-.011,.012),(.011,.011)], "bumper", segments=18)
+        else:
+            v.box("Tour M upper door card beige insert", (hx + .111, y - handed*.017, hz + .151),
+                  (.707,.029,.110), "beige", .024, tilt=-.015)
+            v.box("Molded lower map and bottle pocket", (hx+.066, y - handed*.031, hz - .075),
+                  (.499,.058,.109), "beige", .022)
+            v.box("Dark mouth of the molded lower door pocket", (hx+.071, y - handed*.049, hz - .034),
+                  (.420,.021,.046), "trim", .010)
+            v.box("Power-window rocker instrument strip", (hx + .259, y-handed*.064, hz+.105),
+                  (.140,.046,.019), "plastic", .006)
+            switches = (.219,.249,.279,.309) if pos>0 else (.272,)
+            for offset in switches:
+                v.box("Inset raised power-window rocker", (hx+offset,y-handed*.065,hz+.117),
+                      (.021,.020,.007), "trim", .002)
         v.box("Front door armrest", (hx + .113, y - math.copysign(.056, y), hz + .066),
               (.335, .084, .059), "bumper", .021)
         v.box("Door release", (hx + .295, y - math.copysign(.027, y), hz + .151),
@@ -737,6 +762,10 @@ def ertiga():
     v.finish["instrument"] = material("Blue illuminated analogue dial accents", (.056, .151, .278, 1), .39)
     v.finish["wheel_leather"] = material("Fine grey grained steering wheel", (.064, .065, .061, 1), .77)
     v.finish["tail_ruby"] = material("Moulded solid ruby tail optics", (.261,.009,.015,1), .23, .05)
+    glazing = v.finish["glass"].node_tree.nodes.get("Principled BSDF")
+    glazing.inputs["Base Color"].default_value = (.085, .111, .123, 1)
+    glazing.inputs["Alpha"].default_value = .32
+    glazing.inputs["Roughness"].default_value = .08
     detail.surface_textures(v)
     v.radius = .313
     stations = [(-2.198, .651, .344, 1.036), (-2.108, .751, .321, 1.088),
@@ -745,35 +774,23 @@ def ertiga():
                 (-.290, .865, .267, 1.105), (.650, .8675, .268, 1.065),
                 (1.350, .853, .271, .985), (1.795, .819, .293, .927),
                 (2.077, .736, .314, .865), (2.172, .667, .369, .826)]
-    detail.door_skins(v, stations, station_at, grid)
+    terminal_edge = detail.door_skins(v, stations, station_at, grid)
     detail.bonnet(v, grid, stations, station_at)
-    detail.front_fascia(v, grid, badge, plate_at, surround)
+    detail.front_fascia(v, grid, badge, plate_at, surround, terminal_edge)
     detail.headlamps(v, grid, surround)
-    windscreen = windshield(v, "Tour M raked front windscreen", 1.027, .737, 1.072, .462, .659, 1.607)
-    face_window(v, "Windscreen A", windscreen, .060, .054, .041,
-                roof_join=(.461, .694, 1.613, .047),
-                pillar=((1.000, .781, 1.073), (.439, .684, 1.627)))
-    for side in (-1, 1):
-        grid(v, "Fixed front door pillar and fender corner", [
-            [(1.026, side * .729, 1.069), (1.001, side * .782, 1.064)],
-            [(.932, side * .730, 1.153), (.923, side * .773, 1.176)],
-            [(.832, side * .722, 1.244), (.865, side * .765, 1.249)],
-            [(.699, side * .709, 1.366), (.739, side * .748, 1.373)],
-            [(.560, side * .697, 1.495), (.665, side * .739, 1.435)],
-            [(.440, side * .687, 1.614), (.438, side * .706, 1.605)],
-        ], "paint", reverse=side < 0)
+    windscreen = detail.front_windscreen(v, grid)
     detail.cowl(v, windscreen, grid)
     detail.wipers(v)
-    cap(v, "Family MPV pressed roof", [(-1.849, .662, 1.562, .052), (-1.634, .711, 1.593, .062),
-             (-1.262, .723, 1.614, .064), (-.687, .737, 1.624, .066),
-             (-.088, .722, 1.622, .065), (.260, .715, 1.613, .062), (.461, .694, 1.613, .047)])
+    headliner_join = (-.225, .675, 1.579, .054)
     cap(v, "Woven panoramic headliner", [(-1.846, .642, 1.544, .048), (-1.423, .682, 1.563, .061),
-                                        (-.60, .699, 1.573, .061), (.42, .667, 1.563, .061)], "liner")
+                                        (-.60, .699, 1.573, .061), headliner_join], "liner")
+    cap(v, "Charcoal inner windshield header", [headliner_join, (.36, .638, 1.588, .043)], "plastic")
     rear = windshield(v, "Tour M sloped rear glass", -2.061, .659, 1.123, -1.815, .636, 1.548)
     face_window(v, "Liftgate", rear, -.036, .045, .049,
                 roof_join=(-1.849, .662, 1.562, .052),
                 pillar=((-2.056, .766, 1.130), (-1.785, .666, 1.558)))
-    detail.liftgate(v, grid, plate_at)
+    detail.liftgate_glass_frit(v, rear, surround)
+    detail.liftgate(v, grid, plate_at, terminal_edge)
     v.label("ERTIGA", (-2.182, .518, .902), (-1, 0, 0), .048, "chrome")
     v.label("TOUR M", (-2.182, -.489, .901), (-1, 0, 0), .045, "chrome")
     detail.spoiler(v, grid)
@@ -782,7 +799,7 @@ def ertiga():
         v.tube("Rear glass defogger line", trace, "seam", .00075, smooth=False)
     for side in (-1, 1):
         detail.tail_lamps(v, side, grid)
-        detail.window_group(v, side, surround)
+        detail.window_group(v, side, surround, grid)
         v.box("Rear lower mud flap", (-1.775, side * .704, .344), (.023, .204, .158), "trim", .014, tilt=-.10)
     detail.shaped_mirrors(v)
     v.box("Antenna base", (.248, 0, 1.676), (.063, .032, .027), "trim", .012)

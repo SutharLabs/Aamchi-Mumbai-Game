@@ -1,0 +1,147 @@
+{
+  "asset": "mumbai-traffic-signal-v001",
+  "units": "metres",
+  "axes": {
+    "up": "+Y",
+    "lens_facing": "-Z",
+    "arm": "+X"
+  },
+  "head_pivot": "housing center at amber lens height",
+  "pole_pivot": "at ground level",
+  "lens_pivot": "center of the glazing rim",
+  "head_mounts": {
+    "roadside": [
+      0.25,
+      2.88,
+      -0.0
+    ],
+    "cantilever": [
+      3.23,
+      5.89,
+      -0.0
+    ]
+  },
+  "lens_mounts_from_head": {
+    "red": [
+      0.0,
+      0.365,
+      -0.125
+    ],
+    "amber": [
+      0.0,
+      0.0,
+      -0.125
+    ],
+    "green": [
+      0.0,
+      -0.365,
+      -0.125
+    ]
+  },
+  "signal_order": [
+    "red",
+    "amber",
+    "green"
+  ],
+  "signal_sync": "One active aspect in ordinary gameplay. Hold all signal optics off when unpowered.",
+  "preview": "The assembled GLBs show red active. Standalone optic meshes are unlit for native material control.",
+  "source": "tools/modeling/mumbai_traffic_signal.py",
+  "surface_source": "tools/modeling/mumbai_street_furniture_surfaces.py",
+  "references": [
+    "User-supplied Google Street View at 115 Hill Road and 98 Hill Road, February 2026",
+    "Project Street View sv01-st-peters-from-hill-road-junction.png, February 2026",
+    "https://portal.mcgm.gov.in/irj/go/km/docs/documents/Unified%20Schedule%20of%20Rates/Road%20and%20Traffic/Traffic%20-ATC%20Specification%2020.06.2018.pdf#page=36",
+    "https://portal.mcgm.gov.in/irj/go/km/docs/documents/Unified%20Schedule%20of%20Rates/Road%20and%20Traffic/Traffic%20USOR%202023.pdf#page=9"
+  ],
+  "exports": [
+    {
+      "file": "mumbai-traffic-signal-v001-pole-roadside.glb",
+      "bytes": 1002320,
+      "sha256": "96666b5c92f43aeb64878bbac2842d69fc48aa2580eb7f850270d6fac1749bef",
+      "nodes": [
+        "Signal_Pole_Roadside"
+      ],
+      "triangles": 1032
+    },
+    {
+      "file": "mumbai-traffic-signal-v001-pole-cantilever.glb",
+      "bytes": 1029876,
+      "sha256": "f33cdf1f2b8552b919fad3ac9a82a916f8259e5d311b98d6ea6915854b8c6b3a",
+      "nodes": [
+        "Signal_Pole_Cantilever"
+      ],
+      "triangles": 1284
+    },
+    {
+      "file": "mumbai-traffic-signal-v001-head.glb",
+      "bytes": 778740,
+      "sha256": "3188ef477eb8da806d385a01bb6ecd2edc67c1e76e0286226f0ad8c9cc13c8f4",
+      "nodes": [
+        "Signal_Head"
+      ],
+      "triangles": 4284
+    },
+    {
+      "file": "mumbai-traffic-signal-v001-lens-green-left.glb",
+      "bytes": 20028,
+      "sha256": "ea392daa1d2acd082c091f959c298b2317843409950f4e0c372dd1c78c3c804e",
+      "nodes": [
+        "Signal_Lens_Green_Left"
+      ],
+      "triangles": 624
+    },
+    {
+      "file": "mumbai-traffic-signal-v001-lens-red.glb",
+      "bytes": 32560,
+      "sha256": "4e89571d4f6cd6d1361e93db273fc5f69f7e0d676acab37aa774dedda76a1d43",
+      "nodes": [
+        "Signal_Lens_Red"
+      ],
+      "triangles": 624
+    },
+    {
+      "file": "mumbai-traffic-signal-v001-lens-amber.glb",
+      "bytes": 32928,
+      "sha256": "8fe5a0a00a3add8e25e2580c6ff48043150af07cfe08d27e28eae98b8c620125",
+      "nodes": [
+        "Signal_Lens_Amber"
+      ],
+      "triangles": 624
+    },
+    {
+      "file": "mumbai-traffic-signal-v001-lens-green.glb",
+      "bytes": 33132,
+      "sha256": "0e24fdf79e7f8359fbaeda3977b54f569c9eff8ec8bb5a4bbdf4b20540782ab9",
+      "nodes": [
+        "Signal_Lens_Green"
+      ],
+      "triangles": 624
+    },
+    {
+      "file": "mumbai-traffic-signal-v001.glb",
+      "bytes": 1560692,
+      "sha256": "88460c53e914579a09566fbbb2770b46fc957e721aa4cdc6b7b820cadba26f1b",
+      "nodes": [
+        "Bandra_Roadside_Head",
+        "Bandra_Roadside_Lens_Amber",
+        "Bandra_Roadside_Lens_Green",
+        "Bandra_Roadside_Lens_Red",
+        "Bandra_Roadside_Pole"
+      ],
+      "triangles": 7188
+    },
+    {
+      "file": "mumbai-traffic-signal-v001-cantilever.glb",
+      "bytes": 1588320,
+      "sha256": "cba5494eb880866c4169556fffea336b59ba0c00873661b1ee2f12a149a4190a",
+      "nodes": [
+        "Bandra_Cantilever_Head",
+        "Bandra_Cantilever_Lens_Amber",
+        "Bandra_Cantilever_Lens_Green",
+        "Bandra_Cantilever_Lens_Red",
+        "Bandra_Cantilever_Pole"
+      ],
+      "triangles": 7440
+    }
+  ]
+}

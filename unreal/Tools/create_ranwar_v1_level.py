@@ -226,30 +226,6 @@ def remove_eastbound_legacy_lamps(actors, eastbound, half_width):
     unreal.log(f"Ranwar v1 removed eastbound lamp assemblies {', '.join(sorted(conflicting))}.")
 
 
-def register_median_lights(actors, axes, manifest):
-    from create_ranwar_environment import STREET_TAG, practical_light
-    from create_ranwar_level import spawn
-
-    sources = manifest.get("hill_median_luminaires", [])
-    if not 0 < len(sources) <= 32 or len(sources) % 2 or any(
-        len(point) != 3 or not all(math.isfinite(value) for value in point) for point in sources
-    ):
-        raise ValueError("Hill Road median lighting is missing complete fixture coordinates.")
-    environments = [actor for actor in actors.get_all_level_actors() if isinstance(actor, unreal.RanwarEnvironment)]
-    if len(environments) != 1:
-        raise RuntimeError("The v1 level must have one environment clock for median lighting.")
-
-    environment = environments[0]
-    streets = list(environment.get_editor_property("streets"))
-    for index, point in enumerate(sources, start=1):
-        light = practical_light(actors, spawn, unreal.SpotLight, f"Hill Road median lantern {index}", STREET_TAG,
-                                axes.position(point), 1500.0, 1700.0, (255, 237, 198))
-        light.light_component.set_editor_property("max_draw_distance", 4800.0)
-        streets.append(light)
-    environment.set_editor_property("streets", streets)
-    unreal.log(f"Ranwar v1 registered {len(sources)} lanterns on {len(sources) // 2} Hill Road median poles.")
-
-
 def register_wanton_lights(actors, axes):
     from create_ranwar_environment import practical_light
     from create_ranwar_level import spawn
@@ -276,13 +252,24 @@ def register_wanton_lights(actors, axes):
     for index, point in enumerate(sconces, 1):
         add_fixture(interior, unreal.PointLight, f"Wanton wall sconce {index}", point,
                     100.0, 160.0, (255, 195, 109))
+    for label, point, color in (
+        ("Veronica's counter", (72.60, 2.56, -69.90), (255, 238, 208)),
+        ("Veronica's rear aisle", (76.51, 2.56, -70.93), (255, 239, 207)),
+        ("Nostalgia sales counter", (-25.20, 2.58, 54.15), (255, 232, 206)),
+        ("Nostalgia entrance", (-23.81, 2.58, 52.42), (255, 241, 218)),
+        ("Jimme’s front dining room", (127.49, 2.43, -470.83), (255, 237, 209)),
+        ("Mr MISU front display", (115.38, 2.26, -286.79), (255, 237, 210)),
+        ("Hearsch pastry counter", (-41.65, 2.45, -104.55), (255, 234, 204)),
+        ("Yacht front dining room", (-25.60, 2.47, 60.00), (255, 224, 190)),
+    ):
+        add_fixture(interior, unreal.SpotLight, label, point, 440.0, 310.0, color)
     environment.set_editor_property("interiors", interior)
 
     night = list(environment.get_editor_property("streets"))
     terrace = ((-15.175, 2.58, 13.778), (-15.326, 2.58, 16.267), (-15.596, 2.58, 17.620))
     for index, point in enumerate(terrace, 1):
         add_fixture(night, unreal.SpotLight, f"Wanton terrace light {index}", point,
-                    61.0, 330.0, (255, 218, 171))
+                    195.0, 420.0, (255, 218, 171))
     environment.set_editor_property("streets", night)
 
 
@@ -691,6 +678,10 @@ def main():
     from apply_ranwar_v1_facades import apply_facade_materials
     from create_ranwar_level import GEOMETRY, add_geometry, create_materials, ground_arrival_civilian, safe_source
     from import_model_library import import_feeder_pillar
+    from install_ranwar_banks import install_ranwar_banks
+    from install_ranwar_clear_sky import install_clear_sky
+    from install_ranwar_headlamp_optics import install_ranwar_headlamp_optics
+    from install_ranwar_street_furniture import install_street_furniture
 
     root = project.parent
     source = (root / "builds/local/unreal-ranwar-v1").resolve()
@@ -744,8 +735,11 @@ def main():
     register_vaidya_layout(traffic, axes, root, manifest, metadata, safe_source)
     register_bandra_junction(traffic, axes, metadata)
     remove_bandra_skyline_proxies(actors, axes, metadata)
-    register_median_lights(actors, axes, manifest)
+    install_clear_sky(actors, CONTENT)
+    install_ranwar_headlamp_optics()
+    install_street_furniture(actors, axes, root, manifest, metadata)
     register_wanton_lights(actors, axes)
+    install_ranwar_banks(actors, axes, root)
 
     if not assets.save_directory(CONTENT, only_if_is_dirty=True, recursive=True) or not editor.save_map(world, LEVEL):
         raise RuntimeError(f"Could not save {LEVEL} and its tile assets.")

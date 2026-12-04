@@ -57,15 +57,19 @@ func configure(roads: Array[PackedVector3Array], project: Callable, asphalt: Mat
 		var previous := road[-1] if stub["last"] else road[0]
 		var direction := Vector3.ZERO
 		var width: float = stub["width"]
+		# Ranwar v1 carries Bazar Road as mapped pavement clipped to the buildings.
+		var use_mapped_bazar: bool = not hill_road.is_empty() and stub["name"] == "Bazar Road"
 		for coordinate: Vector2 in stub["points"]:
 			var next: Vector3 = project.call(coordinate)
 			var outgoing := (next - previous).normalized()
-			if stub["name"] == "Bazar Road" and direction != Vector3.ZERO:
-				_add_bazar_road_join(previous, direction, outgoing, width, asphalt)
+			if not use_mapped_bazar:
+				if stub["name"] == "Bazar Road" and direction != Vector3.ZERO:
+					_add_bazar_road_join(previous, direction, outgoing, width, asphalt)
+				_add_road_segment(previous, next, width, asphalt)
 			direction = outgoing
-			_add_road_segment(previous, next, width, asphalt)
 			previous = next
-		_add_road_segment(previous, previous + direction * 15.0, width, asphalt)
+		if not use_mapped_bazar:
+			_add_road_segment(previous, previous + direction * 15.0, width, asphalt)
 		_add_gate(stub["name"], previous, direction, width)
 	for gate: Dictionary in hill_road.get("gates", []):
 		_add_layout_gate(gate, float(hill_road["width_m"]))

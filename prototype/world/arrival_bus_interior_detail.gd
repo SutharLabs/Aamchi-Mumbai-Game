@@ -211,6 +211,7 @@ func _driver_station() -> void:
 	_box(driver_seat + Vector3(-0.219, -0.10, -0.20), Vector3(0.043, 0.019, 0.026), _rubber)
 	_inner_cab_panels()
 	_instrument_cluster()
+	_driver_overhead_fittings()
 	_steering_wheel()
 	for x: float in [0.676, 0.795, 0.915]:
 		_tube([Vector3(x, 1.22, -4.255), Vector3(x, 1.028, -4.06)], 0.013, _steel)
@@ -222,6 +223,19 @@ func _driver_station() -> void:
 				Rect2(0, 0, 1, 1), _steel, pedal_basis)
 	_cab_levers()
 	_cab_partition()
+
+
+func _driver_overhead_fittings() -> void:
+	# The hardwired switch strip is bolted above the driver's sliding side glass.
+	const MOUNT := Vector3(1.136, 2.725, -3.566)
+	_box(MOUNT, Vector3(0.025, 0.135, 0.495), _cab_yellow)
+	_box(MOUNT - Vector3(0.018, 0, 0), Vector3(0.018, 0.087, 0.394), _rubber)
+	for index in 7:
+		var switch_z := MOUNT.z - 0.149 + index * 0.048
+		_box(Vector3(1.104, 2.722, switch_z), Vector3(0.016, 0.032, 0.028), _steel)
+		_box(Vector3(1.093, 2.719, switch_z), Vector3(0.015, 0.020, 0.019), _black_tube)
+	_tube([Vector3(1.147, 2.748, -3.326), Vector3(1.149, 2.746, -3.225),
+		Vector3(1.149, 2.754, -3.139)], 0.005, _black_tube)
 
 
 func _instrument_cluster() -> void:

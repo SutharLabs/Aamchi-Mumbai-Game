@@ -2,13 +2,13 @@ extends RefCounted
 ## Original repeatable surface maps for the BEST coach. All channels are baked
 ## into ImageTextures so the ordinary StandardMaterial3D exports through glTF.
 
-enum Kind { PAINT, RUBBER, UPHOLSTERY, FLOOR, TREAD, DIAMOND_PLATE, CAB_ENAMEL, CAB_FOOTWELL }
+enum Kind { PAINT, RUBBER, UPHOLSTERY, FLOOR, TREAD, DIAMOND_PLATE, CAB_ENAMEL, CAB_FOOTWELL, SEALED_BEAM }
 
 const FLOOR_METRES_PER_REPEAT := Vector2(0.96, 1.60)
 const DIAMOND_PLATE_METRES_PER_REPEAT := 0.64
 const SURFACE_NAMES := ["Coach enamel", "Moulded rubber", "Creased seat vinyl", "Ribbed aluminium deck",
-	"Tyre tread", "Stippled aluminium treadplate", "Cab enamel", "Scuffed cab panel"]
-const NORMAL_STRENGTH := [0.18, 0.29, 0.56, 0.61, 0.92, 0.77, 0.40, 0.47]
+	"Tyre tread", "Stippled aluminium treadplate", "Cab enamel", "Scuffed cab panel", "Fluted lamp glass"]
+const NORMAL_STRENGTH := [0.18, 0.29, 0.56, 0.61, 0.92, 0.77, 0.40, 0.47, 0.68]
 static var _maps: Dictionary = {}
 static var _cab_box: ArrayMesh
 
@@ -54,7 +54,7 @@ static func cab_panel_box() -> ArrayMesh:
 
 static func _bake(kind: Kind) -> Array[ImageTexture]:
 	var cab := kind == Kind.CAB_ENAMEL or kind == Kind.CAB_FOOTWELL
-	var width := 128 if kind == Kind.RUBBER else 256
+	var width := 128 if kind in [Kind.RUBBER, Kind.SEALED_BEAM] else 256
 	var height := 128
 	if cab:
 		width = 512
@@ -151,6 +151,12 @@ static func _sample(kind: Kind, uv: Vector2, mottling: float, wear: float, grain
 				bar * 0.84 + grain * 0.042)
 		Kind.CAB_ENAMEL, Kind.CAB_FOOTWELL:
 			return _cab_sample(uv, mottling, wear, grain, kind == Kind.CAB_FOOTWELL)
+		Kind.SEALED_BEAM:
+			var flute := cos(TAU * (19.0 * uv.x + 0.26 * uv.y))
+			var lower_prisms := smoothstep(0.42, 0.67, uv.y) * cos(TAU * 8.0 * uv.y)
+			var age := smoothstep(0.38, 0.84, mottling * 0.71 + wear * 0.29)
+			return Vector3(0.88 + flute * 0.039 + lower_prisms * 0.021 - age * 0.11,
+				0.24 + age * 0.114, flute * 0.22 + lower_prisms * 0.14 + grain * 0.025)
 	return Vector3(1.0, 1.0, 0.0)
 
 

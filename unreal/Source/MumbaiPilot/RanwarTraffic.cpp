@@ -12,11 +12,15 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "GroomComponent.h"
 #include "Misc/PackageName.h"
+#include "RanwarRoute.h"
+#include "RanwarTrafficSignal.h"
 #include "RanwarVehicle.h"
+#include "RanwarVehicleHeadlamps.h"
 #include "RanwarVehicleWipers.h"
 
 namespace
@@ -82,6 +86,42 @@ namespace
         }
         Lane.Points.Add(Lane.To - Last.GetSafeNormal2D() * LastInset + DriveLeft(Last.GetSafeNormal2D()) * Offset);
         return Lane;
+    }
+
+    void AddWantonLoadingBayPass(TArray<FVector>& Lane, const FVector& Bay)
+    {
+        for (int32 Index = 1; Index < Lane.Num(); ++Index)
+        {
+            const FVector Start = Lane[Index - 1];
+            const FVector End = Lane[Index];
+            const FVector Along = (End - Start).GetSafeNormal2D();
+            const double BayStation = FVector::DotProduct(Bay - Start, Along);
+            if (BayStation <= 1800.0 || BayStation + 1250.0 >= FVector::Dist2D(Start, End))
+            {
+                continue;
+            }
+            const FVector Right = FVector::CrossProduct(FVector::UpVector, Along);
+            const double BaySide = FVector::DotProduct(Bay - Start, Right);
+            if (BaySide < -140.0 || BaySide > 0.0)
+            {
+                continue;
+            }
+            // Pass the photographed curbside cargo bay through the middle of this
+            // carriageway. Ease both bends so the longer van stays clear of the curb.
+            constexpr double Centerward = 190.0;
+            const FVector Pass[] = {
+                Start + Along * (BayStation - 1800.0),
+                Start + Along * (BayStation - 1400.0) + Right * 40.0,
+                Start + Along * (BayStation - 1000.0) + Right * 142.0,
+                Start + Along * (BayStation - 700.0) + Right * Centerward,
+                Start + Along * (BayStation + 420.0) + Right * Centerward,
+                Start + Along * (BayStation + 680.0) + Right * 154.0,
+                Start + Along * (BayStation + 960.0) + Right * 52.0,
+                Start + Along * (BayStation + 1250.0),
+            };
+            Lane.Insert(Pass, UE_ARRAY_COUNT(Pass), Index);
+            return;
+        }
     }
 
     TArray<int32> FindCycle(const TArray<FLane>& Lanes, int32 Start)
@@ -177,6 +217,7 @@ ARanwarTrafficCar::ARanwarTrafficCar()
     Body->SetupAttachment(Chassis);
     Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     GlassWipers = CreateDefaultSubobject<URanwarVehicleWipersComponent>(TEXT("GlassWipers"));
+    Headlamps = CreateDefaultSubobject<URanwarVehicleHeadlamps>(TEXT("Headlamps"));
     SeatedDriver = CreateDefaultSubobject<UPoseableMeshComponent>(TEXT("SeatedDriver"));
     SeatedDriver->SetupAttachment(Body);
     SeatedDriver->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -192,6 +233,8 @@ void ARanwarTrafficCar::Configure(UStaticMesh* Vehicle, TSubclassOf<AActor> Nati
     Body->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
     Body->SetRelativeLocation(FVector(0.0, 0.0, -GetRideHeight()));
     GlassWipers->Configure(*Body);
+    Headlamps->Configure(*Body, Kind, Extent, true);
+    Headlamps->SetPowered(true);
     if (NativeDriverClass)
     {
         if (!InstallNativeDriver(NativeDriverClass, Kind, Cab))
@@ -311,6 +354,10 @@ void ARanwarTraffic::BeginPlay()
         TataAceGoldMesh = LoadTrafficAsset<UStaticMesh>(TEXT("/Game/ModelLibrary/TataAceGold/TataAceGold"), TEXT("TataAceGold"));
         ErtigaTourMMesh = LoadTrafficAsset<UStaticMesh>(TEXT("/Game/ModelLibrary/ErtigaTourM/ErtigaTourM"), TEXT("ErtigaTourM"));
     }
+    for (TActorIterator<ARanwarTrafficSignal> Signal(GetWorld()); Signal; ++Signal)
+    {
+        Signals.Add(*Signal);
+    }
     NativeDriverClass = LoadTrafficDriverClass();
     if (!NativeDriverClass)
     {
@@ -385,7 +432,12 @@ bool ARanwarTraffic::BuildRoute()
         && FMath::IsNearlyEqual(HillRoadEastbound.Width, 650.0)
         && !HillRoadEastbound.Points.ContainsByPredicate([](const FVector& Point) { return Point.ContainsNaN(); }))
     {
-        if (EastboundRoute.SetPoints(BuildLane(INDEX_NONE, HillRoadEastbound.Points, HillRoadEastbound.Width, false).Points, false))
+        TArray<FVector> Lane = BuildLane(INDEX_NONE, HillRoadEastbound.Points, HillRoadEastbound.Width, false).Points;
+        if (const TActorIterator<ARanwarRoute> DistrictRoute(GetWorld()); DistrictRoute && DistrictRoute->HasCargoRickshawBay())
+        {
+            AddWantonLoadingBayPass(Lane, DistrictRoute->GetCargoRickshawBayLocation());
+        }
+        if (EastboundRoute.SetPoints(MoveTemp(Lane), false))
         {
             UE_LOG(LogTemp, Display, TEXT("Ranwar traffic registered %.0f m of one-way Hill Road eastbound."), EastboundRoute.Distances.Last() * 0.01);
         }
@@ -584,13 +636,29 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
         const double Remaining = FMath::Max(0.0, Ahead.Distance - FollowGap);
         Target = FMath::Min(Target, FMath::Sqrt(2.0 * BrakeRate * Remaining));
     }
+    double SignalRoom = TNumericLimits<double>::Max();
+    for (const TWeakObjectPtr<ARanwarTrafficSignal>& Signal : Signals)
+    {
+        if (const ARanwarTrafficSignal* Controller = Signal.Get())
+        {
+            const double Stop = Controller->GetStopDistance(Origin, Direction, LookAhead + Size.X);
+            if (Stop < LookAhead + Size.X)
+            {
+                SignalRoom = FMath::Min(SignalRoom, FMath::Max(0.0, Stop - Size.X - 35.0));
+            }
+        }
+    }
+    if (SignalRoom < TNumericLimits<double>::Max())
+    {
+        Target = FMath::Min(Target, FMath::Sqrt(2.0 * BrakeRate * SignalRoom));
+    }
     State.Speed = FMath::FInterpConstantTo(State.Speed, Target, DeltaSeconds, Target < State.Speed ? BrakeRate : 380.0);
     if (State.Speed < 3.0)
     {
         State.StoppedSeconds += DeltaSeconds;
         return;
     }
-    const double Travel = State.Speed * DeltaSeconds;
+    const double Travel = FMath::Min(State.Speed * DeltaSeconds, SignalRoom);
     const double NextDistance = Path.ResolveDistance(State.Distance + Travel);
     const FRotator Heading = Path.DirectionAt(NextDistance).Rotation();
     const FCollisionShape Footprint = FCollisionShape::MakeBox(Size - FVector(1.0));

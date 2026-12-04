@@ -27,15 +27,11 @@ func _export() -> void:
 
 func _write_double_decker(coach: Node3D, output: String) -> Error:
 	var assembly: Array[Dictionary] = []
-	_collect_visible_parts(coach, Transform3D(UNREAL_AXES, Vector3.ZERO), assembly)
-	var result := _write_mesh(_combine_parts(FINISHES, assembly, 0.0), COACH, output)
+	_collect_visible_parts(coach, Transform3D(UNREAL_AXES, Vector3.ZERO), assembly, [])
+	var finishes := _bus_finishes(assembly, FINISHES)
+	var result := _write_mesh(_combine_parts(FINISHES, assembly, Vector3.ZERO, finishes), COACH, output)
 	if result != OK:
 		return result
-	var finishes: Dictionary[Material, int] = {}
-	for part: Dictionary in assembly:
-		var material: Material = part.material
-		if not finishes.has(material):
-			finishes[material] = finishes.size()
 	var pivots := {}
 	var wiper_sweep := {}
 	for name: String in MOVING:
@@ -48,14 +44,14 @@ func _write_double_decker(coach: Node3D, output: String) -> Error:
 		if name.begins_with("Wiper"):
 			wiper_sweep[COACH + name] = [part.get_meta("ue_outer_sweep_degrees"), part.get_meta("ue_inner_sweep_degrees")]
 		var pieces: Array[Dictionary] = []
-		_collect_visible_parts(part, Transform3D(UNREAL_AXES, -pivot), pieces)
-		result = _write_mesh(_share_bus_finishes(pieces, finishes, FINISHES), COACH + name, output)
+		_collect_visible_parts(part, Transform3D(UNREAL_AXES, -pivot), pieces, [])
+		result = _write_mesh(_combine_parts(FINISHES, pieces, Vector3.ZERO, finishes), COACH + name, output)
 		if result != OK:
 			return result
 		part.hide()
 	var body: Array[Dictionary] = []
-	_collect_visible_parts(coach, Transform3D(UNREAL_AXES, Vector3.ZERO), body)
-	result = _write_mesh(_share_bus_finishes(body, finishes, FINISHES), COACH + "Body", output)
+	_collect_visible_parts(coach, Transform3D(UNREAL_AXES, Vector3.ZERO), body, [])
+	result = _write_mesh(_combine_parts(FINISHES, body, Vector3.ZERO, finishes), COACH + "Body", output)
 	if result != OK:
 		return result
 	var manifest := FileAccess.open(output.path_join(COACH + "-pivots.json"), FileAccess.WRITE)

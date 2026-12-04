@@ -88,8 +88,8 @@
   "parts": [
     {
       "file": "CargoRickshaw.glb",
-      "triangles": 104583,
-      "materials": 34,
+      "triangles": 112129,
+      "materials": 36,
       "bounds_m": {
         "min": [
           -1.6894471645355225,
@@ -102,13 +102,13 @@
           0.7739999890327454
         ]
       },
-      "bytes": 4314668,
-      "sha256": "18680ca9ed4fb74e4a7cdc83bd6fe54bd8c122920e72bf2ac643b2407c607f8f"
+      "bytes": 7681240,
+      "sha256": "230fd52fee2eed5ca56a1da6d294c826086917407790d32f39c0614a207dd4b8"
     },
     {
       "file": "CargoRickshawBody.glb",
-      "triangles": 75219,
-      "materials": 29,
+      "triangles": 82765,
+      "materials": 31,
       "bounds_m": {
         "min": [
           -1.6790000200271606,
@@ -116,13 +116,13 @@
           -0.7739999890327454
         ],
         "max": [
-          1.538199782371521,
+          1.5447794198989868,
           2.8719778060913086,
           0.7739999890327454
         ]
       },
-      "bytes": 3340000,
-      "sha256": "e223eecdee16e1f1dc339e6034fc6827aa8b49f82db77772792ae355256517d4"
+      "bytes": 5699216,
+      "sha256": "c00b7f211f1dc26466dba0353be4d7933dc34de9b325290baca43661599c2251"
     },
     {
       "file": "CargoRickshawFork.glb",
@@ -140,8 +140,8 @@
           0.38195472955703735
         ]
       },
-      "bytes": 103196,
-      "sha256": "f7d8c8d278b9e4918be4e14ff45c4042081c0197d8988a9ea0674641f6ca1f4e"
+      "bytes": 241764,
+      "sha256": "931cad9dd2ab0c9782224959df573907fe2a192d5cb7101267490982c725109e"
     },
     {
       "file": "CargoRickshawWheelFL.glb",
@@ -216,8 +216,8 @@
           0.7294999957084656
         ]
       },
-      "bytes": 146764,
-      "sha256": "1e23478d90b05f560698675fe24fbd77033f9396007e79104c2eff5e1a51d8ec"
+      "bytes": 232904,
+      "sha256": "b63452ba7fa07865f17b3e8dd3bf92c04c3e9d2c506495e8960f85824bb98a56"
     },
     {
       "file": "CargoRickshawLoad.glb",
