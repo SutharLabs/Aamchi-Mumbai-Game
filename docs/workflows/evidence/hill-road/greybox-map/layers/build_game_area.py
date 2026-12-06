@@ -1,0 +1,1097 @@
+"""Create a batchable Ranwar area from the reviewed Blender stack.
+
+Run Blender in background mode with this file as --python. The input scene and
+authored gameplay scripts are read-only. The pack is written under layers/out.
+"""
+
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Vector
+from mathutils.geometry import tessellate_polygon
+
+
+LAYERS = Path(__file__).resolve().parent
+sys.path.insert(0, str(LAYERS))
+from anzar_villa_frontage import WAY_ID as ANZAR_WAY, build as build_anzar, facade_mask as anzar_facade_mask
+from bandra_junction import VIRENDRA, build as build_bandra_junction
+from deja_vu_passage import (
+    ACCESS_HEADING as DEJA_VU_ACCESS_HEADING,
+    ACCESS_POINT as DEJA_VU_ACCESS_POINT,
+    REPLACEMENT_FOOTPRINT,
+    WAY_ID as DEJA_VU_WAY,
+    build_replacement,
+    obsolete_facade_mask,
+)
+from st_paul_frontage import (CURB_HEIGHT, CURB_MATERIAL, CURB_REPEAT, LEGACY_ST_PAUL_OVERLAP,
+                              build_wall_joins, weather_painted_curbs)
+from royal_manor import (
+    WAY_ID as ROYAL_MANOR_WAY, PAVEMENT as ROYAL_MANOR_PAVEMENT,
+    build as build_royal_manor, facade_mask as royal_manor_facade_mask,
+)
+from st_roque_pavement import ST_ROQUE_APRONS, apply_st_roque_clips, build_st_roque_frontages
+from road_frontage_caps import CAPS, append_frontage_caps, clearance_digest
+from ranwar_ground_surfaces import (ASTRO_TURF, SURFACE_ROAD_CLIPS, SYNTHETIC_TURF, build_astro_turf,
+                                    coordinates, foundation_roads, game_xz, side_road_stubs)
+from carmel_campus import COURT as CARMEL_COURT, WALL as CARMEL_WALL, build as build_carmel
+from chapel_crosses import LEGACY_FIXTURES as LEGACY_CHAPEL_CROSSES, build as build_chapel_crosses
+from chapel_frontages import WAY_IDS as CHAPEL_WAYS, build as build_chapel_frontages, facade_mask as chapel_facade_mask
+from hearsch_frontage import WAY_ID as HEARSCH_WAY, build as build_hearsch_frontage, facade_mask as hearsch_facade_mask
+from hill113_frontage import WAY_IDS as HILL113_WAYS, build as build_hill113, facade_mask as hill113_facade_mask
+from old_street_frontage import WAY_IDS as OLD_STREET_WAYS, build as build_old_street, facade_mask as old_street_facade_mask
+from reviewed_access import with_reviewed_shop_access
+from ranwar_location_landmarks import read_layout, replace_school, revise_hall_geometry, school_facade_mask
+from ranwar_bank_frontages import build_bank_frontages
+from ranwar_office_frontages import build as build_ranwar_office_frontages
+from ranwar_east_retail_frontages import (
+    MISU_WAY, build as build_east_retail, facade_mask as east_retail_facade_mask, prepare_public_interiors,
+)
+from ranwar_junction_shop_signs import build_junction_shop_signs
+from ranwar_square_cottage import WAY_IDS as SQUARE_COTTAGE_WAYS, build as build_square_cottage, facade_mask as square_cottage_facade_mask
+from ranwar_village_frontage import WAY_IDS as VILLAGE_WAYS, build as build_village_frontage, facade_mask as village_facade_mask
+from ranwar_village_lanes import build as build_village_lanes
+from ranwar_village_mural import build as build_village_mural, facade_mask as village_mural_facade_mask
+from ranwar_village_square import build as build_village_square
+from v1_facade_details import enhance_frontages
+from vaidya_frontages import build as build_vaidya
+from vaidya_roads import VERGE_WIDTH
+from waroda_junction_frontage import WAY_IDS as WARODA_JUNCTION_WAYS, build as build_waroda_junction, facade_mask as waroda_junction_facade_mask
+
+GREYBOX = LAYERS.parent
+GAME = LAYERS.parents[5]
+ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+INSET_ST_PETERS = "--inset-st-peters" in ARGS
+REPAIR_VISIBILITY = "--repair-visibility" in ARGS or INSET_ST_PETERS
+PACK = "game-area-v1-visibility-inset" if INSET_ST_PETERS else "game-area-v1-visibility" if REPAIR_VISIBILITY else "game-area-v1"
+OUT = LAYERS / "out" / PACK
+WORLD = GAME / "prototype" / "world"
+SIZE = 100
+SEED = 20261127
+SOURCE_HASH = "33b95a77c3224c7af82a9aea138ebbc44461002e66a15ecea8a04b6a2b2dd2a2"
+SHOPS = {357472313, 360291657}
+# The road-side cut leaves this building's tank platform unsupported.
+UNSUPPORTED_TANK_ROOFS = {792086692}
+PLANAR = (0, 1)
+FIXTURE_PREFIXES = ("L3_lamp_", "L3_signal_", "L3_site_floodlight_", "lamp_")
+KIT_SIGNALS = "kit_traffic_signals_signal"
+# The photo-derived St Peter's plinth, piers and rails replace this gray
+# church-side slab at the BEST lay-by. Keep the parking parcel's return wall.
+LEGACY_ST_PETERS_ARRIVAL_WALL = ((16.27, -359.85), (17.75, -322.75))
+# Three original scene.json walls share the cemetery boundary with the
+# detailed junction masonry. The first endpoint also joins a retained wall.
+LEGACY_BANDRA_CEMETERY = ((5.56, 155.51), (13.89, 159.93), (25.43, 172.39), (18.59, 213.72))
+# The inferred rear of the cemetery parcel forms a pale band behind the
+# red-coped frontage from Hill Road. Its existing barrier still has collision.
+BANDRA_CEMETERY_REAR = ((-39.08, 181.81), (-19.62, 209.03), (-8.26, 207.37), (18.59, 213.72))
+# Replace the inherited studio frontage and trim the adjoining walls outside the public approach.
+LEGACY_STUDIO_FRONTAGE = ((237.542, 217.43), (237.44, 230.4), (256.10, 235.12), (257.753, 232.22))
+# Public Chimbai Road (OSM 31193497), alongside the St Andrew's gate apron.
+CHIMBAI_GATE_APPROACH = ((-58.0211, 83.1626), (-62.0871, 92.0243))
+CHIMBAI_GATE_HALF_WIDTH = 2.15
+# Mapped St Stanislaus compound runs on Waroda Road. The intentional access
+# between separate runs is outside the wall mesh and remains open.
+WARODA_SCHOOL_WALLS = (
+    ((63.4, -277.55), (98.68, -274.55), (131.14, -334.38), (117.48, -338.01)),
+    ((123.07, -344.07), (134.79, -341.82)),
+    ((138.1, -351.14), (141.56, -361.64), (104.56, -368.52)),
+    ((110.48, -399.42), (147.09, -392.71), (149.17, -403.66), (136.18, -406.21)),
+)
+LANDMARK_LAYOUT = read_layout() if INSET_ST_PETERS else {}
+SITE_INSETS = {
+    "kit_st_peters_hall_": tuple(LANDMARK_LAYOUT["hall_offset_xz"]),
+    "kit_st_peters_frontage_": tuple(LANDMARK_LAYOUT["frontage_offset_xz"]),
+} if INSET_ST_PETERS else {}
+SITE_ACCESS_INSETS = {
+    "kit_st_peters_hall": SITE_INSETS["kit_st_peters_hall_"],
+    "st_peters_frontage": SITE_INSETS["kit_st_peters_frontage_"],
+} if SITE_INSETS else {}
+if INSET_ST_PETERS:
+    SITE_ACCESS_INSETS[str(DEJA_VU_WAY)] = tuple(round(new - old, 2) for new, old in zip(DEJA_VU_ACCESS_POINT, (32.98, -174.93)))
+SITE_ACCESS_HEADINGS = {str(DEJA_VU_WAY): DEJA_VU_ACCESS_HEADING} if INSET_ST_PETERS else {}
+
+
+def point_in_ring(points, ring):
+    x, z = points.T
+    inside = np.zeros(len(points), dtype=bool)
+    for a, b in zip(ring, np.roll(ring, -1, axis=0)):
+        if a[1] != b[1]:
+            crosses = (z > a[1]) != (z > b[1])
+            intersects = x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]
+            inside ^= crosses & intersects
+    return inside
+
+
+class KeepOut:
+    def __init__(self, scene, *, include_vaidya=INSET_ST_PETERS):
+        self.vaidya_path = WORLD / "areas" / "ranwar_v1" / "vaidya-roads.json"
+        self.vaidya = json.loads(self.vaidya_path.read_bytes()) if include_vaidya and self.vaidya_path.is_file() else {}
+        game_source = (WORLD / "phase1_world.gd").read_text(encoding="utf-8")
+        self.roads, self.widths = foundation_roads(game_source)
+        hill = json.loads((WORLD / "areas" / "ranwar_v1" / "hill-road.json").read_text(encoding="utf-8"))
+        self.hill_layout = hill
+        if self.widths[0] != hill["width_m"]:
+            raise ValueError("The Hill Road traffic and carriageway widths differ.")
+        self.paths = [(path, width / 2 + (0.0 if index == 3 else 2.45))
+                      for index, (path, width) in enumerate(zip(self.roads, self.widths))]
+        self.paths[0] = (np.asarray(hill["westbound"]), hill["width_m"] / 2)
+        self.path_half_widths = [width / 2 for width in self.widths]
+        self.round_paths = {0, 1, 2, 3}
+        self.path_names = ["Hill Road westbound", "St Peter's Road", "Waroda Road east", "Waroda Road west"]
+        footway = next(line for line in scene["road_lines"] if line["name"] == "Nagrana Lane")
+        lane_text = game_source.split("const V1_GULLY_XZ: Array[Vector2] = [", 1)[1].split("\n]", 1)[0]
+        path = np.asarray(coordinates(lane_text))
+        if not np.array_equal(path, np.asarray(footway["xz"])):
+            raise ValueError("The gameplay Nagrana footway differs from the mapped v1 passage.")
+        self.paths.append((path, float(footway["w"]) / 2))
+        self.path_half_widths.append(float(footway["w"]) / 2)
+        self.path_names.append("Nagrana footway")
+        self.round_paths.add(4)
+
+        district_source = (WORLD / "ranwar_district_edges.gd").read_text(encoding="utf-8")
+        for name, path, width in side_road_stubs(district_source, self.roads, include_chapel=not self.vaidya):
+            self.paths.append((path, width / 2 + 1.35))
+            self.path_half_widths.append(width / 2)
+            self.path_names.append(f"{name} closure")
+        for lane in [{"points": hill["eastbound"], "width_m": hill["width_m"]},
+                     *hill["junction_connectors"], hill["stop_layby"]]:
+            half = lane["width_m"] / 2
+            self.round_paths.add(len(self.paths))
+            self.paths.append((np.asarray(lane["points"]), half))
+            self.path_half_widths.append(half)
+        self.path_names.extend(["Hill Road eastbound", *[f"Hill Road link {lane['osm_way']}"
+                                                        for lane in hill["junction_connectors"]], "BEST stop lay-by"])
+        self.vaidya_path_start = len(self.paths)
+        for lane in [*self.vaidya.get("roads", []), *self.vaidya.get("footways", [])]:
+            half = lane["width_m"] / 2
+            self.round_paths.add(len(self.paths))
+            self.paths.append((np.asarray(lane["points"]), half))
+            self.path_half_widths.append(half)
+            self.path_names.append(f"{lane['name']} ({lane['osm_way']})")
+        self.vaidya_flares = [(np.asarray(flare["center"]), flare["radius_m"])
+                              for flare in self.vaidya.get("junction_flares", [])]
+        self.path_min = np.asarray([np.min(path, axis=0) - radius for path, radius in self.paths])
+        self.path_max = np.asarray([np.max(path, axis=0) + radius for path, radius in self.paths])
+
+        arrival_line = next(
+            line for line in (WORLD / "bandra_facilities.gd").read_text(encoding="utf-8").splitlines()
+            if line.startswith("const ARRIVAL")
+        )
+        arrival = game_xz(coordinates(arrival_line)[0])
+        center, tangent = self.nearest(arrival, self.roads[0])
+        outward = np.array((-tangent[1], tangent[0]))
+        shelter = center + outward * 10.35 - tangent * 3.9
+        self.shelter = shelter, tangent
+        cross_line = next(
+            line for line in (WORLD / "bandra_landmarks.gd").read_text(encoding="utf-8").splitlines()
+            if line.startswith("const WARODA_CROSS")
+        )
+        cross = game_xz(coordinates(cross_line)[0])
+        cross_road = self.nearest(cross, self.roads[3])[0]
+        cross_direction = cross - cross_road
+        cross_actual = cross_road + cross_direction * (7.22 / np.linalg.norm(cross_direction))
+        self.circles = [(shelter, 5.0), (cross, 2.5), (cross_actual, 2.5)]
+        self.shops = [np.array(b['fp']) for b in scene['buildings'] if b['way'] in SHOPS]
+        if len(self.shops) != len(SHOPS):
+            raise ValueError("Required shop footprints missing from the source map.")
+
+    @staticmethod
+    def nearest(point, path):
+        nearest = None
+        best = math.inf
+        for a, b in zip(path, path[1:]):
+            direction = b - a
+            length = np.linalg.norm(direction)
+            t = direction / length
+            hit = a + t * np.clip((point - a) @ t, 0.0, length)
+            dist = np.linalg.norm(hit - point)
+            if dist < best:
+                best = dist
+                nearest = (hit, t)
+        return nearest
+
+    @staticmethod
+    def segment_mask(points, a, b, radius):
+        indices = np.flatnonzero(np.all(points >= np.minimum(a, b) - radius, axis=1)
+                                 & np.all(points <= np.maximum(a, b) + radius, axis=1))
+        if not len(indices):
+            return indices
+        delta = b - a
+        relative = points[indices] - a
+        pos = np.clip((relative @ delta) / (delta @ delta), 0, 1)
+        distance = relative - pos[:, None] * delta
+        return indices[np.einsum("ij,ij->i", distance, distance) < radius * radius]
+
+    def mask(self, points, *, include_route=True, shop_margin=1.4):
+        blocked = np.zeros(len(points), dtype=bool)
+        if not len(points):
+            return blocked
+        for ring in self.shops:
+            blocked |= point_in_ring(points, ring)
+            for a, b in zip(ring, np.roll(ring, -1, axis=0)):
+                blocked[self.segment_mask(points, a, b, shop_margin)] = True
+        if include_route:
+            low, high = points.min(axis=0), points.max(axis=0)
+            nearby = np.flatnonzero(((self.path_min <= high) & (self.path_max >= low)).all(axis=1))
+            for index in nearby:
+                path, radius = self.paths[index]
+                for a, b in zip(path, path[1:]):
+                    blocked[self.segment_mask(points, a, b, radius)] = True
+            for center, radius in [*self.circles, *self.vaidya_flares]:
+                distance = points - center
+                blocked |= np.einsum("ij,ij->i", distance, distance) < radius * radius
+        return blocked
+
+
+class VisualClearance:
+    """Exact planar subtraction at the authored travel surfaces and foreground structures."""
+
+    def __init__(self, keep_out):
+        self.areas = []
+        self.rings = []
+        for index, (path, _) in enumerate(keep_out.paths):
+            half = keep_out.path_half_widths[index] + (0.04 if index < 4 else 0.0)
+            for a, b in zip(path, path[1:]):
+                self._strip(a, b, half)
+            for vertex in path:
+                if index not in keep_out.round_paths:
+                    x, z = vertex
+                    self._ring([(x - half, z - half), (x + half, z - half),
+                                (x + half, z + half), (x - half, z + half)])
+                else:
+                    self._disc(vertex, half, 48)
+        self.protect_gameplay_sites(keep_out)
+
+    def protect_gameplay_sites(self, keep_out):
+        center, along = keep_out.shelter
+        self._strip(center - 3.15 * along, center + 3.15 * along, 1.85)
+        for center, _ in keep_out.circles[1:]:
+            self._disc(center, 1.15)
+        for center, radius in keep_out.vaidya_flares:
+            self._disc(center, radius, 48)
+        for shop in keep_out.shops:
+            a, b = shop.min(axis=0) - 1.3, shop.max(axis=0) + 1.3
+            self._ring([(a[0], a[1]), (b[0], a[1]), (b[0], b[1]), (a[0], b[1])])
+
+    def _ring(self, points):
+        ring = np.asarray(points)
+        self.rings.append(ring)
+        edges = np.roll(ring, -1, axis=0) - ring
+        inward = edges[:, ::-1].copy()
+        inward[:, 0] *= -1
+        self.areas.append((ring.min(axis=0), ring.max(axis=0), inward, np.einsum("ij,ij->i", inward, ring)))
+
+    def _strip(self, a, b, half):
+        direction = b - a
+        length = np.linalg.norm(direction)
+        if length <= 0:
+            return
+        offset = np.array((-direction[1], direction[0])) * (half / length)
+        self._ring([a - offset, b - offset, b + offset, a + offset])
+
+    def _disc(self, center, radius, sides=12):
+        angles = np.linspace(0, math.tau, sides, endpoint=False)
+        self._ring(center + radius * np.column_stack((np.cos(angles), np.sin(angles))))
+
+    def candidates(self, triangles, areas=None):
+        xz = triangles[:, :, PLANAR].copy()
+        xz[:, :, 1] *= -1
+        lo, hi = xz.min(axis=1), xz.max(axis=1)
+        partial = defaultdict(list)
+        removed = np.zeros(len(triangles), dtype=bool)
+        if not len(triangles):
+            return removed, partial
+        object_min = lo.min(axis=0)
+        object_max = hi.max(axis=0)
+        for area in self.areas if areas is None else areas:
+            minimum, maximum, inward, offset = area
+            if maximum[0] < object_min[0] or minimum[0] > object_max[0] \
+                    or maximum[1] < object_min[1] or minimum[1] > object_max[1]:
+                continue
+            selected = np.flatnonzero(~removed & (hi >= minimum).all(axis=1) & (lo <= maximum).all(axis=1))
+            if not len(selected):
+                continue
+            distances = xz[selected] @ inward.T - offset
+            entirely_inside = (distances >= 0).all(axis=(1, 2))
+            removed[selected[entirely_inside]] = True
+            may_intersect = ~(distances < 0).all(axis=1).any(axis=1)
+            for i in selected[may_intersect & ~entirely_inside]:
+                partial[i].append(area)
+        return removed, {i: areas for i, areas in partial.items() if not removed[i]}
+
+    @staticmethod
+    def exterior(polygon, region):
+        """Split off exterior pieces along the convex mask, preserving vertex attributes."""
+        _, _, normals, offsets = region
+        result = []
+        for normal, offset in zip(normals, offsets):
+            distances = polygon[:, 0] * normal[0] - polygon[:, 1] * normal[1] - offset
+            inside = distances >= 0
+            if not inside.any():
+                result.append(polygon)
+                break
+            if inside.all():
+                continue
+            retained, remaining = [], []
+            for i, point in enumerate(polygon):
+                previous = i - 1
+                if inside[i] != inside[previous]:
+                    fraction = distances[previous] / (distances[previous] - distances[i])
+                    cut = polygon[previous] + fraction * (point - polygon[previous])
+                    retained.append(cut)
+                    remaining.append(cut)
+                if inside[i]:
+                    remaining.append(point)
+                else:
+                    retained.append(point)
+            if len(retained) >= 3:
+                result.append(np.asarray(retained))
+            if len(remaining) < 3:
+                break
+            polygon = np.asarray(remaining)
+        return result
+
+
+class PedestrianClearance(VisualClearance):
+    """Trim reconstructed pavement to the same drive surfaces and parcels as the game."""
+
+    def __init__(self, keep_out, buildings, *, reserve_sidewalks):
+        self.areas = []
+        self.rings = []
+        for index, (path, _) in enumerate(keep_out.paths):
+            if index == 4:
+                continue  # The reconstructed Nagrana paving owns this passage.
+            if keep_out.path_names[index] == "Bazar Road closure":
+                continue  # The mapped surface replaces the wider foundation strip.
+            half = keep_out.path_half_widths[index]
+            if index >= keep_out.vaidya_path_start:
+                # The authored extension owns both the paved carriageway and its verge.
+                half += VERGE_WIDTH
+            for a, b in zip(path, path[1:]):
+                direction = b - a
+                length = np.linalg.norm(direction)
+                if length > 0:
+                    overlap = direction * (0.06 / length)
+                    self._strip(a - overlap, b + overlap, half)
+            for x, z in path:
+                if index in keep_out.round_paths:
+                    self._disc(np.array((x, z)), half, 48)
+                else:
+                    self._ring([(x - half, z - half), (x + half, z - half),
+                                (x + half, z + half), (x - half, z + half)])
+        # The old asphalt must also yield to the outside of each curved Vaidya verge.
+        for center, radius in keep_out.vaidya_flares:
+            self._disc(center, radius + VERGE_WIDTH, 48)
+        self.protect_gameplay_sites(keep_out)
+        if reserve_sidewalks:
+            self.reserve_hill_approaches(keep_out)
+            self.reserve_hill_separator(keep_out.hill_layout)
+            self.remove_waroda_sidewalk_remnants()
+        for building in buildings:
+            footprint = REPLACEMENT_FOOTPRINT if building["way"] == DEJA_VU_WAY else building["fp"]
+            outline = [Vector((x, z, 0.0)) for x, z in footprint]
+            for triangle in tessellate_polygon([outline]):
+                ring = np.asarray([footprint[index] for index in triangle])
+                u, v = ring[1:] - ring[0]
+                area = u[0] * v[1] - u[1] * v[0]
+                if abs(area) > 1e-8:
+                    self._ring(ring if area > 0 else ring[::-1])
+
+    def reserve_hill_approaches(self, keep_out):
+        source = (WORLD / "phase1_world.gd").read_text(encoding="utf-8")
+        dimensions = dict(re.findall(
+            r"^const (SIDEWALK_WIDTH|SIDEWALK_END_GAP|V1_HILL_PRACTICE_END|V1_HILL_STOP_BEFORE|V1_HILL_STOP_AFTER) "
+            r":= ([\d.]+)$", source, re.MULTILINE
+        ))
+        sidewalk_width = float(dimensions["SIDEWALK_WIDTH"])
+        half = 7.0  # The short church-side lay-by preserves the existing stop curb and start.
+        gap = float(dimensions["SIDEWALK_END_GAP"])
+        hill_road = keep_out.roads[0]
+        shelter, tangent = keep_out.shelter
+        outward = np.array((-tangent[1], tangent[0]))
+        stop = shelter - outward * 10.35 + tangent * 3.9
+        start, end = min(zip(hill_road, hill_road[1:]),
+                         key=lambda segment: np.linalg.norm(keep_out.nearest(stop, segment)[0] - stop))
+        length = np.linalg.norm(end - start)
+        at = np.linalg.norm(stop - start)
+        first = max(gap, at - float(dimensions["V1_HILL_STOP_BEFORE"]))
+        last = min(length - gap, at + float(dimensions["V1_HILL_STOP_AFTER"]))
+        if last > first:
+            along = (end - start) / length
+            church_side = np.array((-along[1], along[0]))
+            curb_start = start + church_side * (half + sidewalk_width / 2.0)
+            self._strip(curb_start + along * (first - 0.06), curb_start + along * (last + 0.06),
+                        sidewalk_width / 2.0 + 0.16)
+
+    def reserve_hill_separator(self, hill):
+        # The generated roadside paving also filled the space between the
+        # paired lanes. The foundation owns this central band, including gaps.
+        half = hill["median_separator_apron_width_m"] * 0.5
+        east = np.asarray(hill["eastbound"])[::-1]
+        west = np.asarray(hill["westbound"])[::-1]
+        first, last = max(east[0, 1], west[0, 1]), min(east[-1, 1], west[-1, 1])
+        stations = np.unique(np.concatenate((east[:, 1], west[:, 1], [first, last])))
+        stations = stations[(stations >= first) & (stations <= last)]
+        centers = (np.interp(stations, east[:, 1], east[:, 0])
+                   + np.interp(stations, west[:, 1], west[:, 0])) * 0.5
+        for (a, start), (b, end) in zip(zip(centers, stations), zip(centers[1:], stations[1:])):
+            self._ring(((a - half, start), (a + half, start),
+                        (b + half, end), (b - half, end)))
+
+    def remove_waroda_sidewalk_remnants(self):
+        # The restored Church Street junction left detached pieces of the old raised Waroda pavement.
+        # These surveyed bounds clip both the paver tops and the painted kerb faces on the source slab.
+        for min_x, min_z, max_x, max_z in (
+            (132.410, -338.600, 133.590, -336.190),
+            (143.770, -351.440, 145.600, -347.900),
+            (147.200, -360.520, 149.350, -357.870),
+        ):
+            self._ring(((min_x, min_z), (max_x, min_z), (max_x, max_z), (min_x, max_z)))
+
+
+class WallClearance(VisualClearance):
+    def __init__(self, gates):
+        self.areas = []
+        self.rings = []
+        self.render_only_areas = []
+        for gate in gates:
+            theta = math.radians(gate["heading_deg"])
+            outward = np.array((-math.sin(theta), -math.cos(theta)))
+            center = np.array((gate["x"], gate["z"]))
+            center += SITE_ACCESS_INSETS.get(gate["owner"], (0.0, 0.0))
+            self._strip(center - 2.45 * outward, center + 2.45 * outward, gate["width"] * 0.45)
+
+    def replace_runs(self, path, *, preserve_collision=False):
+        for a, b in zip(path, path[1:]):
+            start, end = np.asarray((a, b))
+            along = end - start
+            cap = along * (0.006 / np.linalg.norm(along))
+            # The legacy wall is 22 cm thick. Keep the adjacent old spans.
+            self._strip(start - cap, end + cap, 0.12)
+            if preserve_collision:
+                self.render_only_areas.append(self.areas.pop())
+
+
+def world_geometry(obj):
+    mesh = obj.data
+    mesh.calc_loop_triangles()
+    coords = np.empty(len(mesh.vertices) * 3, dtype=np.float32)
+    mesh.vertices.foreach_get("co", coords)
+    transform = np.asarray(obj.matrix_world, dtype=np.float32)
+    coords = coords.reshape(-1, 3) @ transform[:3, :3].T + transform[:3, 3]
+    corner_vertex = np.empty(len(mesh.loops), dtype=np.int32)
+    mesh.loops.foreach_get("vertex_index", corner_vertex)
+    triangles = np.empty(len(mesh.loop_triangles) * 3, dtype=np.int32)
+    mesh.loop_triangles.foreach_get("loops", triangles)
+    triangles = triangles.reshape(-1, 3)
+    if np.linalg.det(transform[:3, :3]) < 0:
+        triangles[:, [1, 2]] = triangles[:, [2, 1]]
+    return coords, corner_vertex, triangles, transform
+
+
+def source_section(obj):
+    collections = {c.name for c in obj.users_collection}
+    name = obj.name
+    if INSET_ST_PETERS and (name == KIT_SIGNALS or name.startswith(("L3_signal_", "L3_lamp_", "lamp_"))):
+        return None
+    if obj.get("st_paul_boundary"):
+        return "architecture"
+    if obj.get("vaidya_section"):
+        return obj["vaidya_section"]
+    if obj.get("bandra_section"):
+        return obj["bandra_section"]
+    if obj.get("village_section"):
+        return obj["village_section"]
+    if obj.get("ranwar_square_section"):
+        return obj["ranwar_square_section"]
+    if obj.get("osm_way") in SHOPS or any(name.startswith(f"L3_tank_{way}_") for way in SHOPS):
+        return None
+    if INSET_ST_PETERS and any(name.startswith(f"L3_tank_{way}_") for way in UNSUPPORTED_TANK_ROOFS):
+        return None
+    if INSET_ST_PETERS and name.startswith("open_25_pitch_"):
+        return None
+    if name in {ASTRO_TURF, CARMEL_COURT, ST_ROQUE_APRONS, ROYAL_MANOR_PAVEMENT}:
+        return "ground"
+    if name == "grass_lawn_study" or collections & {"Trees", "L3_Trees", "L4_People", "L4_Vehicles"}:
+        return None
+    if name.startswith(("L3_kitflora_", "L3_site_tree_", "L4_")):
+        return None
+    if obj.get("lod") == 1:
+        return "far"
+    if obj.get("lod") == 0:
+        return "near"
+    if collections & {"Ground", "Grass", "Streets", "L1_RoadDetail", "L1_Site", "L1_Markings"}:
+        return "ground"
+    if name.startswith(("V1_tree_", "L3_tree_")):
+        return "vegetation"
+    if name == KIT_SIGNALS or collections & {"L3_Props", "L3_StPetersSite", "L3_StreetLights", "StreetLights"}:
+        return "props"
+    return "architecture"
+
+
+def fixture_assignment(obj, centers, transform):
+    """Keep each complete street fixture or tree in the tile at its base."""
+    if obj.name.startswith((*FIXTURE_PREFIXES, "V1_tree_")):
+        return np.array(((transform[0, 3], -transform[1, 3]),)), np.zeros(len(centers), dtype=int)
+    if obj.name == KIT_SIGNALS:
+        kits = json.loads((GREYBOX / "kits.json").read_text(encoding="utf-8"))
+        group = next(group for group in kits["groups"] if group["name"] == "traffic_signals")
+        bases = np.asarray([(pole["a"][0], pole["a"][2]) for pole in group["prims"] if pole["p"] == "beam"])
+        distance = np.linalg.norm(centers[:, None] - bases[None], axis=2)
+        if (distance.min(axis=1) > 0.55).any():
+            raise ValueError("The traffic signal mesh differs from its authored pole placements.")
+        return bases, distance.argmin(axis=1)
+    return None
+
+
+def is_waroda_school_service_gate(obj):
+    return obj.get("gate_kind") == "service_gate" and obj.get("enclosure") == "St. Stanislaus High School"
+
+
+def collision_source(obj):
+    name = obj.name
+    return bool(
+        obj.get("bank_frontage") or obj.get("vaidya_collision") or obj.get("ranwar_square_collision") or obj.get("carmel_collision") or obj.get("osm_way")
+        or name in {"L2_gate_walls", CARMEL_WALL} or is_waroda_school_service_gate(obj)
+        or INSET_ST_PETERS and name.startswith("kit_st_peters_frontage_")
+        or name.startswith(("L3_site_fence_", "kit_st_andrews_church_", "kit_st_peters_church_",
+                            "kit_st_peters_hall_", "kit_st_andrews_gate_and_wall_", "L2_kit_vaidya_ground_wall"))
+        or "wall" in name and name.startswith(("kit_", "L2_kit_"))
+    )
+
+
+def add_fragments(partial, triangles, faces, tile_indices, uv, normals, names, section, batches):
+    groups = defaultdict(list)
+    source_retained = 0
+    for index, regions in partial.items():
+        face = faces[index]
+        vertices = triangles[index]
+        if uv is not None:
+            vertices = np.column_stack((vertices, uv[face], normals[face]))
+        pieces = [vertices]
+        for region in regions:
+            pieces = [piece for polygon in pieces for piece in VisualClearance.exterior(polygon, region)]
+        available = False
+        for polygon in pieces:
+            for edge in range(1, len(polygon) - 1):
+                tri = polygon[[0, edge, edge + 1]]
+                if np.linalg.norm(np.cross(tri[1, :3] - tri[0, :3], tri[2, :3] - tri[0, :3])) > 1e-6:
+                    name = names[index] if uv is not None else None
+                    groups[tuple(map(int, tile_indices[index]))].append((tri, name))
+                    available = True
+        source_retained += int(available)
+
+    count = 0
+    for key, group in groups.items():
+        arrays, materials = zip(*group)
+        vertices = np.concatenate(arrays)
+        indices = np.arange(len(vertices), dtype=np.int32)
+        batch = batches[(*key, section)]
+        if uv is None:
+            batch.add(vertices, indices, indices.reshape(-1, 3), None, None, None)
+        else:
+            norm = vertices[:, 5:8]
+            norm /= np.maximum(np.linalg.norm(norm, axis=1, keepdims=True), 1e-9)
+            batch.add(vertices[:, :3], indices, indices.reshape(-1, 3), vertices[:, 3:5], norm, materials)
+        count += len(materials)
+    return source_retained, count
+
+
+@dataclass
+class Batch:
+    vertices: list = field(default_factory=list)
+    faces: list = field(default_factory=list)
+    normals: list = field(default_factory=list)
+    uvs: list = field(default_factory=list)
+    material_ids: list = field(default_factory=list)
+    materials: dict = field(default_factory=dict)
+    cursor: int = 0
+
+    def add(self, coords, corners, faces, uv, norms, material_names):
+        source_vertices, target_faces = np.unique(corners[faces], return_inverse=True)
+        self.vertices.append(coords[source_vertices])
+        self.faces.append(target_faces.reshape(-1, 3) + self.cursor)
+        self.cursor += len(source_vertices)
+        if uv is not None:
+            self.uvs.append(uv[faces].reshape(-1, 2))
+            self.normals.append(norms[faces].reshape(-1, 3))
+            self.material_ids.append(np.asarray(
+                [self.materials.setdefault(str(name), len(self.materials)) for name in material_names],
+                dtype=np.int32,
+            ))
+
+    def build(self, name, origin):
+        vertices = np.concatenate(self.vertices) - origin
+        faces = np.concatenate(self.faces)
+        mesh = bpy.data.meshes.new(name)
+        mesh.from_pydata(vertices.tolist(), [], faces.tolist())
+        if self.materials:
+            for material in self.materials:
+                mesh.materials.append(bpy.data.materials[material])
+            mesh.polygons.foreach_set("material_index", np.concatenate(self.material_ids))
+            mesh.polygons.foreach_set("use_smooth", np.ones(len(faces), dtype=bool))
+            texcoords = mesh.uv_layers.new(name="UVMap")
+            texcoords.data.foreach_set("uv", np.concatenate(self.uvs).ravel())
+            mesh.normals_split_custom_set(np.concatenate(self.normals).tolist())
+        mesh.update()
+        return mesh, len(faces)
+
+
+def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, ground_clearances,
+                 batches, omitted, accounting):
+    mesh = obj.data
+    coords, corners, faces, transform = world_geometry(obj)
+    if LANDMARK_LAYOUT:
+        revise_hall_geometry(obj.name, coords, LANDMARK_LAYOUT)
+    if not len(faces):
+        return
+    inset = None
+    for prefix, offset in SITE_INSETS.items():
+        if obj.name.startswith(prefix):
+            inset = offset
+            coords += np.asarray((offset[0], -offset[1], 0.0), dtype=np.float32)
+            break
+    triangles = coords[corners[faces]]
+    centroid = triangles.mean(axis=1)
+    xz = centroid[:, PLANAR].copy()
+    xz[:, 1] *= -1
+    planted_tree = obj.name.startswith("V1_tree_")
+    fixture = fixture_assignment(obj, xz, transform) if section == "props" or planted_tree else None
+    tile_position = np.clip(fixture[0][fixture[1]] if fixture else xz, bounds[:2], bounds[2:])
+    tile_indices = np.floor(tile_position / SIZE).astype(int)
+
+    if obj.name == "ground":
+        kept = np.ones(len(faces), dtype=bool)
+    elif planted_tree:
+        # Branches above roadway clearance can shade the road. Discard the
+        # whole tree if a low branch fails rather than detaching its canopy.
+        low = triangles[:, :, 2].min(axis=1) < 4.5
+        ground_samples = triangles[low][:, :, PLANAR].copy().reshape(-1, 2)
+        ground_samples[:, 1] *= -1
+        blocked = (keep_out.mask(xz[low]).any() or keep_out.mask(ground_samples).any())
+        kept = np.full(len(faces), not blocked, dtype=bool)
+    else:
+        # Sample triangle centroids as well as all vertices near gameplay assets.
+        # Keep overhead props and facade elements above the walking clearance.
+        vertices_xz = triangles[:, :, PLANAR].copy()
+        vertices_xz[:, :, 1] *= -1
+        inside = keep_out.mask(xz)
+        if section in {"architecture", "props", "ground"}:
+            inside |= keep_out.mask(vertices_xz.reshape(-1, 2)).reshape(-1, 3).any(axis=1)
+        under_ceiling = triangles[:, :, 2].min(axis=1) < 4.5
+        if section in {"near", "far", "props"}:
+            inside = (inside & under_ceiling) | keep_out.mask(xz, include_route=False)
+        if fixture:
+            # A clipped support leaves a head suspended. Keep an assembly
+            # whole and assign all of its parts to the tile at the pole.
+            groups = fixture[1]
+            inside = np.isin(groups, np.unique(groups[inside]))
+        if section == "props" and obj.name == "L3_tarp_1421889468":
+            # Bharmal House loses the roof below its retained upper tarp.
+            inside[:] = inside.any()
+        kept = ~inside
+    previous_loss = len(faces) - int(np.count_nonzero(kept))
+    if inset is not None:
+        old_center = xz - np.asarray(inset)
+        old_vertices = vertices_xz - np.asarray(inset)
+        old_mask = keep_out.mask(old_center) | keep_out.mask(old_vertices.reshape(-1, 2)).reshape(-1, 3).any(axis=1)
+        previous_loss = int(np.count_nonzero(old_mask))
+    obsolete = np.zeros(len(faces), dtype=bool)
+    if section in {"near", "far"} and obj.name.startswith("L2_"):
+        facade_vertices = triangles[:, :, PLANAR].copy()
+        facade_vertices[:, :, 1] *= -1
+        obsolete = obsolete_facade_mask(facade_vertices)
+        if LANDMARK_LAYOUT:
+            obsolete |= school_facade_mask(facade_vertices, triangles[:, :, 2], LANDMARK_LAYOUT)
+            for facade_mask in (hill113_facade_mask, old_street_facade_mask, chapel_facade_mask,
+                                waroda_junction_facade_mask, anzar_facade_mask, village_facade_mask,
+                                village_mural_facade_mask,
+                                square_cottage_facade_mask, hearsch_facade_mask, east_retail_facade_mask,
+                                royal_manor_facade_mask):
+                obsolete |= facade_mask(facade_vertices, triangles[:, :, 2])
+    if INSET_ST_PETERS and obj.name == "grass_turf_osm":
+        # Keep the site's other grass. The separately bounded pitch owns the
+        # synthetic-turf faces that were baked into this mixed source mesh.
+        slots = {index for index, slot in enumerate(obj.material_slots)
+                 if slot.material and slot.material.name == SYNTHETIC_TURF}
+        obsolete |= np.asarray([mesh.polygons[t.polygon_index].material_index in slots for t in mesh.loop_triangles])
+    collision_kept = kept.copy() if collision_source(obj) else np.zeros(len(faces), dtype=bool)
+    partial = {}
+    collision_partial = {}
+    wholly_inside = np.zeros(len(faces), dtype=bool)
+    paving_clearance = ground_clearances.get(obj.name)
+    if paving_clearance is None and section == "ground" and obj.name.startswith("open_"):
+        paving_clearance = ground_clearances.get("open_")
+    if obj.get("bandra_section"):
+        # This layer is laid out and checked against the junction's own lanes.
+        render_kept = np.ones(len(faces), dtype=bool)
+        collision_kept = render_kept.copy() if obj.get("bandra_collision") else np.zeros(len(faces), dtype=bool)
+    elif obj.get("st_paul_boundary"):
+        render_kept = np.ones(len(faces), dtype=bool)
+        collision_kept = render_kept.copy() if obj["st_paul_boundary"] == "solid" else np.zeros(len(faces), dtype=bool)
+    elif obj.get("vaidya_section") and not planted_tree:
+        # The extension planner positions its own surfaces and parcel boundaries.
+        render_kept = np.ones(len(faces), dtype=bool)
+        collision_kept = render_kept.copy() if obj.get("vaidya_collision") else np.zeros(len(faces), dtype=bool)
+    elif section == "architecture" and obj.get("east_retail_way") == MISU_WAY:
+        # The facing stays inside the Blue Nile cap's visual road margin.
+        # The established wall still provides the site's collision.
+        render_kept = np.ones(len(faces), dtype=bool)
+    elif section == "architecture" and obj.name.startswith("V1_RoadEdge_"):
+        render_kept = np.ones(len(faces), dtype=bool)
+        collision_kept = render_kept.copy()
+    elif paving_clearance is not None:
+        wholly_inside, partial = paving_clearance.candidates(triangles)
+        partial = {face: masks for face, masks in partial.items() if not obsolete[face]}
+        render_kept = ~wholly_inside & ~obsolete
+        render_kept[list(partial)] = False
+        if obj.name in {"footways", "sidewalks"}:
+            collision_kept = render_kept.copy()
+            collision_partial = partial
+    elif clearance is not None and section in {"architecture", "near", "far"}:
+        openings = next((gate for prefix, gate in gate_clearances.items() if obj.name.startswith(prefix)), None)
+        if openings is None:
+            wholly_inside, partial = clearance.candidates(triangles)
+        else:
+            wholly_inside, partial = clearance.candidates(
+                triangles, clearance.areas + openings.areas + openings.render_only_areas
+            )
+            collision_removed, collision_partial = openings.candidates(triangles)
+            collision_partial = {i: areas for i, areas in collision_partial.items() if collision_kept[i]}
+            collision_kept &= ~collision_removed
+            collision_kept[list(collision_partial)] = False
+        partial = {face: masks for face, masks in partial.items() if not obsolete[face]}
+        render_kept = ~wholly_inside & ~obsolete
+        render_kept[list(partial)] = False
+        if obj.name == "L2_gate_walls":
+            # The broad route mask dropped these visible walls from collision.
+            # Reuse the more precise road and gate cuts for this frontage.
+            school_wall = np.zeros(len(faces), dtype=bool)
+            for run in WARODA_SCHOOL_WALLS:
+                points = np.asarray(run)
+                for a, b in zip(points, points[1:]):
+                    school_wall[KeepOut.segment_mask(xz, a, b, 0.25)] = True
+            collision_kept[school_wall] = render_kept[school_wall]
+            collision_partial = {face: masks for face, masks in collision_partial.items() if not school_wall[face]}
+            collision_partial.update((face, masks) for face, masks in partial.items() if school_wall[face])
+        if (section == "architecture" and obj.get("osm_way") and re.match(r"^T\d+_\d+", obj.name)
+                or is_waroda_school_service_gate(obj)):
+            collision_kept = render_kept.copy()
+            collision_partial = partial
+    else:
+        render_kept = kept & ~obsolete
+    if obj.get("east_retail_collision_only"):
+        render_kept[:] = False
+        partial.clear()
+    if not (render_kept.any() or collision_kept.any() or partial or collision_partial):
+        omitted[section] += len(faces)
+        if previous_loss or wholly_inside.any():
+            accounting.append({"name": obj.name, "section": section, "source_triangles": len(faces),
+                               "prior_removed": previous_loss, "source_triangles_retained": 0, "fragments": 0})
+        return
+
+    uv = np.zeros((len(mesh.loops), 2), dtype=np.float32)
+    if mesh.uv_layers.active:
+        mesh.uv_layers.active.data.foreach_get("uv", uv.ravel())
+    normals = np.empty((len(mesh.loops), 3), dtype=np.float32)
+    mesh.corner_normals.foreach_get("vector", normals.ravel())
+    normals = normals @ np.linalg.inv(transform[:3, :3])
+    normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-9)
+    default = bpy.data.materials.get("V1_Default") or bpy.data.materials.new("V1_Default")
+    material_slots = np.asarray(
+        [slot.material.name if slot.material else default.name for slot in obj.material_slots] or [default.name]
+    )
+    poly_ids = np.empty(len(faces), dtype=np.int32)
+    mesh.loop_triangles.foreach_get("polygon_index", poly_ids)
+    polygon_materials = np.empty(len(mesh.polygons), dtype=np.int32)
+    mesh.polygons.foreach_get("material_index", polygon_materials)
+    names = material_slots[np.minimum(polygon_materials[poly_ids], len(material_slots) - 1)]
+
+    if INSET_ST_PETERS and obj.name == "sidewalks":
+        # Keep each painted curb face in the existing stripe phase and unwrap its full vertical surface.
+        curb_loops = np.unique(faces[names == CURB_MATERIAL])
+        uv[curb_loops, 1] *= CURB_REPEAT / CURB_HEIGHT
+
+    for tile in np.unique(tile_indices[render_kept | collision_kept], axis=0):
+        in_tile = np.all(tile_indices == tile, axis=1)
+        visible = render_kept & in_tile
+        solid = collision_kept & in_tile
+        key = tuple(map(int, tile))
+        if visible.any():
+            batches[(*key, section)].add(coords, corners, faces[visible], uv, normals, names[visible])
+        if solid.any():
+            batches[(*key, "collision")].add(coords, corners, faces[solid], None, None, None)
+
+    fragment_source_retained, fragments = add_fragments(partial, triangles, faces, tile_indices, uv, normals, names, section, batches)
+    add_fragments(collision_partial, triangles, faces, tile_indices, None, None, None, "collision", batches)
+    originals_retained = int(np.count_nonzero(render_kept)) + fragment_source_retained
+    omitted[section] += len(faces) - originals_retained
+    if previous_loss or partial or wholly_inside.any() or inset is not None:
+        record = {"name": obj.name, "section": section, "source_triangles": len(faces),
+                  "prior_removed": previous_loss, "source_triangles_retained": originals_retained,
+                  "fragments": fragments}
+        if inset is not None:
+            record["site_inset_xz"] = inset
+        accounting.append(record)
+
+
+def replace_reference_frontages(originals, collection):
+    ways = (HILL113_WAYS | {ANZAR_WAY} | OLD_STREET_WAYS | CHAPEL_WAYS | WARODA_JUNCTION_WAYS
+            | VILLAGE_WAYS | SQUARE_COTTAGE_WAYS | {HEARSCH_WAY, ROYAL_MANOR_WAY})
+    prefixes = tuple(prefix for way in sorted(ways)
+                     for prefix in (f"L3_tank_{way}_", f"V1_RoadEdge_{way}_"))
+    retained = [obj for obj in originals if obj.get("osm_way") not in ways and not obj.name.startswith(prefixes)]
+    for build in (build_hill113, build_old_street, build_chapel_frontages, build_waroda_junction,
+                  build_anzar, build_village_frontage, build_square_cottage, build_hearsch_frontage, build_east_retail):
+        retained.extend(build(collection))
+    return retained
+
+
+def roadside_light_sites(scene, keep_out, outline):
+    references = json.loads((GREYBOX / "street-lights.json").read_text(encoding="utf-8"))
+    walls = [np.asarray(building["fp"]) for building in scene["buildings"]]
+    sites = []
+    for item in references["lights"]:
+        if item["kind"] != "pole" or item["street"].startswith("("):
+            continue
+        x, z = item["xz"]
+        point = np.array([[x, z]])
+        if not point_in_ring(point, np.asarray(outline)).item() or keep_out.mask(point).item():
+            continue
+        if any(np.linalg.norm(point[0] - prior["xz"]) < 26.0 for prior in sites):
+            continue
+        if any(point_in_ring(point, ring).item()
+               or any(len(KeepOut.segment_mask(point, a, b, 0.34))
+                      for a, b in zip(ring, np.roll(ring, -1, axis=0))) for ring in walls
+               if np.all(point[0] >= ring.min(axis=0) - 0.34) and np.all(point[0] <= ring.max(axis=0) + 0.34)):
+            continue
+        sites.append({key: item[key] for key in ("xz", "arm_dir", "street")})
+    return sites
+
+
+def main():
+    from ranwar_v1_trees import roadside_trees
+
+    source_glb = LAYERS / "out" / "ranwar-L5.glb"
+    with source_glb.open("rb") as stream:
+        actual_hash = hashlib.file_digest(stream, "sha256").hexdigest()
+    if actual_hash != SOURCE_HASH:
+        raise ValueError("L5 GLB identity differs from the reviewed source.")
+    bpy.ops.wm.open_mainfile(filepath=str(LAYERS / "out" / "ranwar-L5.blend"))
+    active_scene = bpy.context.scene
+    if INSET_ST_PETERS:
+        weather_painted_curbs()
+    access = json.loads(active_scene["access_points"])
+    if len(access) != 602:
+        raise ValueError("L5 access records differ from the reviewed model.")
+    if INSET_ST_PETERS:
+        access = with_reviewed_shop_access(access)
+    scene = json.loads((GREYBOX / "scene.json").read_text(encoding="utf-8"))
+    source_bounds = np.asarray(scene["bounds_xz"])
+    bounds = source_bounds.copy()
+    keep_out = KeepOut(scene)
+    playable_outline = []
+    if keep_out.vaidya:
+        west_x, north_z, east_x, south_z = source_bounds.tolist()
+        east_boundary = keep_out.vaidya["east_boundary"]
+        playable_outline = [[west_x, north_z], [east_x, north_z], *east_boundary,
+                            [east_x, south_z], [west_x, south_z]]
+        bounds[2] = max(x for x, _ in east_boundary)
+    visual_clearance = VisualClearance(keep_out) if REPAIR_VISIBILITY else None
+    gate_clearances = {}
+    ground_clearances = {}
+    if INSET_ST_PETERS:
+        scenery_clearance = PedestrianClearance(keep_out, scene["buildings"], reserve_sidewalks=False)
+        road_clearance = PedestrianClearance(keep_out, scene["buildings"], reserve_sidewalks=False)
+        sidewalk_clearance = PedestrianClearance(keep_out, scene["buildings"], reserve_sidewalks=True)
+        surface_road_clips = json.loads(SURFACE_ROAD_CLIPS.read_text(encoding="utf-8"))
+        for mode, clearance in (("road", road_clearance), ("sidewalk", sidewalk_clearance)):
+            for triangle in surface_road_clips[mode]:
+                clearance._ring(triangle)
+        st_roque_plan = surface_road_clips["st_roque"]
+        marking_clearance = apply_st_roque_clips(road_clearance, sidewalk_clearance, st_roque_plan)
+        ground_clearances = {
+            "footways": scenery_clearance,
+            "open_": scenery_clearance,
+            "sidewalks": sidewalk_clearance,
+            "carriageway": road_clearance,
+            "L1_road_markings": marking_clearance,
+            "L1_asphalt_patches": road_clearance,
+            "L1_manhole_covers": road_clearance,
+            ASTRO_TURF: scenery_clearance,
+            CARMEL_COURT: scenery_clearance,
+        }
+        gates = {point["owner"]: point for point in access if point["kind"].endswith("_gate")}
+        gate_clearances = {"L2_gate_walls": WallClearance([gates["st_peters_frontage"]]),
+                           "kit_st_peters_frontage_": WallClearance([gates["511068768"]])}
+        # The inferred apron wing crosses the public road on the aerial plan.
+        # Trim the plinth, railing and decorative lattice to the roadway edge.
+        chimbai = WallClearance([])
+        chimbai._strip(*np.asarray(CHIMBAI_GATE_APPROACH), CHIMBAI_GATE_HALF_WIDTH)
+        gate_clearances.update({prefix: chimbai for prefix in (
+            "kit_st_andrews_gate_and_wall_redwall", "kit_st_andrews_gate_and_wall_iron", "L2_st_andrews_gate",
+        )})
+        gate_clearances["L2_gate_walls"].replace_runs(LEGACY_ST_PETERS_ARRIVAL_WALL)
+        gate_clearances["L2_gate_walls"].replace_runs(LEGACY_ST_PAUL_OVERLAP)
+        # The inherited 22 cm partition crosses the new MET public doorway.
+        # Cut the 2.28 m aperture from the old rendered wall and retain both returns.
+        gate_clearances["L2_gate_walls"].replace_runs(
+            ((367.13763, -304.35601), (367.99657, -302.24399)), preserve_collision=True)
+    result = bpy.data.collections.new("Ranwar Game Area")
+    active_scene.collection.children.link(result)
+    originals = sorted(active_scene.objects, key=lambda obj: obj.name)
+    frontage_count = 0
+    facade_appearance = {}
+    carmel_gates = {}
+    bandra_junction = None
+    if INSET_ST_PETERS:
+        old_shell = next(obj for obj in originals if obj.get("osm_way") == DEJA_VU_WAY)
+        originals = [obj for obj in originals if obj != old_shell and obj.name != f"L3_tank_{DEJA_VU_WAY}_1"]
+        originals.extend(build_replacement(old_shell, result))
+        originals.append(build_astro_turf(result))
+        originals.append(build_st_roque_frontages(result, st_roque_plan))
+        carmel_objects, carmel_gates = build_carmel(result)
+        originals.extend(carmel_objects)
+        vaidya_objects = build_vaidya(result)
+        replaced_ways = {obj.get("osm_way") for obj in vaidya_objects if obj.get("osm_way")}
+        originals = [obj for obj in originals if obj.get("osm_way") not in replaced_ways]
+        originals.extend(vaidya_objects)
+        if playable_outline:
+            originals = [obj for obj in originals if obj.name not in LEGACY_CHAPEL_CROSSES]
+            originals.extend(build_chapel_crosses(result))
+        frontage_plan = json.loads(CAPS.read_text(encoding="utf-8"))
+        if frontage_plan.get("clearance_sha256") != clearance_digest(visual_clearance.rings):
+            raise ValueError("Regenerate the road-frontage cap plan for the current clearance.")
+        originals.extend(append_frontage_caps(originals, frontage_plan, result))
+        originals = prepare_public_interiors(originals, result)
+        originals = replace_school(originals, result, scene)
+        originals = replace_reference_frontages(originals, result)
+        originals.extend(build_royal_manor(result, st_roque_plan["royal_manor"]))
+        originals.extend(build_junction_shop_signs(result, scene))
+        originals.extend(build_wall_joins(result))
+        originals.extend(build_village_lanes(result, scene))
+        originals.extend(build_village_square(result))
+        originals.extend(build_village_mural(result, scene))
+        frontage_count = sum(obj.name.startswith("V1_RoadEdge_") for obj in originals)
+        new_frontages, facade_appearance = enhance_frontages(originals, scene, keep_out, visual_clearance, result)
+        originals.extend(new_frontages)
+        if playable_outline:
+            junction_objects, bandra_junction, junction_asphalt = build_bandra_junction(result)
+            originals = [obj for obj in originals if str(obj.get("osm_way")) != str(VIRENDRA)]
+            originals.extend(junction_objects)
+            gate_clearances["L2_gate_walls"].replace_runs(LEGACY_BANDRA_CEMETERY)
+            gate_clearances["L2_gate_walls"].replace_runs(BANDRA_CEMETERY_REAR, preserve_collision=True)
+            gate_clearances["L2_gate_walls"].replace_runs(LEGACY_STUDIO_FRONTAGE)
+            playable_outline[-1:-1] = bandra_junction["outline_xz"]
+            bounds[3] = max(z for _, z in bandra_junction["outline_xz"])
+            # Relieve the source paving along the restored approach, including
+            # the inherited sidewalk where it crosses the eastbound lane.
+            for triangle in junction_asphalt:
+                a, b, c = triangle
+                winding = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+                for clearance in {ground_clearances["footways"], ground_clearances["sidewalks"]}:
+                    clearance._ring(triangle if winding > 0 else triangle[::-1])
+    if INSET_ST_PETERS:
+        originals.extend(build_ranwar_office_frontages(result))
+        originals.extend(build_bank_frontages(originals, result, source_section))
+    parking_layout = json.loads((WORLD / "areas" / "ranwar_v1" / "parking.json").read_text(encoding="utf-8"))
+    parking = [tuple(item[:2]) for item in parking_layout["roadside"]]
+    parking.extend(tuple(parking_layout[key][:2]) for key in ("job_board", "recovery"))
+    trees = roadside_trees(scene, keep_out, access, result, SEED, parking)
+    bpy.context.view_layer.update()
+    batches = defaultdict(Batch)
+    excluded = Counter()
+    omitted = Counter()
+    accounting = []
+    scenic_bounds = np.array((*bounds[:2], 710.0 if playable_outline else 510.0, source_bounds[3]))
+    bandra_bounds = np.array((*bounds[:2], bounds[2], max(bounds[3], 246.0)))
+    for obj in [*originals, *trees]:
+        if obj.type != "MESH" or obj.get("superseded_by") or obj.hide_render and obj.get("lod") != 1:
+            continue
+        section = source_section(obj)
+        if section is None:
+            excluded[obj.users_collection[0].name] += 1
+            continue
+        tile_bounds = (bandra_bounds if obj.get("bandra_section") else
+                       scenic_bounds if obj.get("vaidya_section") else source_bounds)
+        collect_mesh(obj, section, tile_bounds, keep_out, visual_clearance, gate_clearances, ground_clearances,
+                     batches, omitted, accounting)
+
+    bpy.ops.object.select_all(action="DESELECT")
+    tile_records = {}
+    counts = defaultdict(Counter)
+    for (x, z, section), batch in sorted(batches.items()):
+        name = f"V1_Tile_{x}_{z}_{section}"
+        center = np.array(((x + 0.5) * SIZE, (z + 0.5) * SIZE))
+        origin = np.array((center[0], -center[1], 0))
+        mesh, triangles = batch.build(name, origin)
+        obj = bpy.data.objects.new(name, mesh)
+        result.objects.link(obj)
+        obj.location = origin
+        obj.select_set(True)
+        obj["section"] = section
+        obj["tile_xz"] = [x, z]
+        if section in {"near", "far"}:
+            obj["lod_switch_m"] = 120.0
+        record = tile_records.setdefault((x, z), {"x": x, "z": z, "center_xz": center.tolist(), "sections": []})
+        record["sections"].append(section)
+        counts[section].update({"nodes": 1, "triangles": triangles, "primitive_proxy": max(1, len(batch.materials))})
+        del batches[x, z, section]
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    glb = OUT / "ranwar-v1.glb"
+    if bpy.ops.export_scene.gltf(
+        filepath=str(glb), export_format="GLB", use_selection=True, export_cameras=False,
+        export_lights=False, export_yup=True, export_extras=True, export_image_format="AUTO",
+    ) != {"FINISHED"}:
+        raise RuntimeError("Optimized GLB export failed.")
+    manifest = {
+        "schema_version": 1, "asset": glb.name, "bounds_xz": bounds.tolist(),
+        "source_glb_sha256": actual_hash, "tiles": list(tile_records.values()), "access_points": access,
+    }
+    if playable_outline:
+        manifest["playable_outline_xz"] = playable_outline
+        manifest["vaidya_layout_sha256"] = hashlib.sha256(keep_out.vaidya_path.read_bytes()).hexdigest()
+    if bandra_junction:
+        manifest["bandra_junction"] = bandra_junction
+        manifest["roadside_lights"] = roadside_light_sites(scene, keep_out, playable_outline)
+    if carmel_gates:
+        manifest["carmel_gate_anchors_xz"] = carmel_gates
+    if SITE_INSETS:
+        manifest["site_insets_xz"] = SITE_INSETS
+        manifest["site_access_insets_xz"] = SITE_ACCESS_INSETS
+        manifest["site_access_headings_deg"] = SITE_ACCESS_HEADINGS
+        manifest["original_site_access_points"] = [point for point in access if point["owner"] in SITE_ACCESS_INSETS]
+        manifest["access_points"] = []
+        for point in access:
+            if point["owner"] in SITE_ACCESS_INSETS:
+                x, z = SITE_ACCESS_INSETS[point["owner"]]
+                point = dict(point, x=round(point["x"] + x, 2), z=round(point["z"] + z, 2))
+                if point["owner"] in SITE_ACCESS_HEADINGS:
+                    point["heading_deg"] = SITE_ACCESS_HEADINGS[point["owner"]]
+            manifest["access_points"].append(point)
+    (OUT / "area.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    (OUT / "source-omissions.json").write_text(json.dumps(accounting, indent=2) + "\n", encoding="utf-8")
+    report = {
+        "bounds_xz": bounds.tolist(), "bytes": glb.stat().st_size, "tiles": len(tile_records),
+        "sections": counts, "protected_triangles_removed": omitted,
+        "source_objects_excluded": excluded, "authored_osm_tree_count": len(trees),
+        "closed_road_frontages": frontage_count,
+        "facade_appearance": facade_appearance,
+    }
+    if LANDMARK_LAYOUT:
+        report["landmark_layout"] = {key: LANDMARK_LAYOUT[key] for key in (
+            "hall_wing_depth_m", "hall_eave_to_turf_m", "frontage_to_asphalt_m", "school_area_m2",
+        )}
+    (OUT / "stats-game-area-v1.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print("GAME_AREA_READY", json.dumps(report), flush=True)
+
+
+main()
