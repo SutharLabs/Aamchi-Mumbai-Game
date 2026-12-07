@@ -47,6 +47,7 @@ var _front_wheels: Array[Node3D] = []
 var _wheel_rolls: Array[Node3D] = []
 var _wheel_angle: float = 0.0
 var _brake_material: StandardMaterial3D
+var _high_stop_material: StandardMaterial3D
 var _step_contact := KinematicCollision3D.new()
 
 
@@ -180,6 +181,8 @@ func _physics_process(delta: float) -> void:
 	_update_wheels(delta)
 	if _brake_material != null:
 		_brake_material.emission_energy_multiplier = 1.7 if braking else 0.3
+	if _high_stop_material != null:
+		_high_stop_material.emission_energy_multiplier = 1.7 if braking else 0.0
 
 
 func _handle_slide_impacts(approach: Vector3) -> void:

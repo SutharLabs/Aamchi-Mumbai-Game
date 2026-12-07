@@ -479,6 +479,29 @@ class WallClearance(VisualClearance):
                 self.render_only_areas.append(self.areas.pop())
 
 
+def trim_vaidya_gate_plinth(obj, gate):
+    """Meet the entrance pier with the shared garden fence's existing end cap."""
+    mesh = obj.data
+    if not obj.matrix_world.is_identity:
+        raise ValueError("The Vaidya gate plinth is expected in world coordinates.")
+    coords = np.empty((len(mesh.vertices), 3), dtype=np.float32)
+    mesh.vertices.foreach_get("co", coords.ravel())
+    theta = math.radians(gate["heading_deg"])
+    along = np.array((math.cos(theta), -math.sin(theta)))
+    outward = np.array((-math.sin(theta), -math.cos(theta)))
+    position = coords[:, :2] * (1.0, -1.0) - (gate["x"], gate["z"])
+    station = position @ along
+    depth = position @ outward
+    # The old capped box intrudes 1.19 m into the opening. Retain its cap
+    # and move only those four positions to the inside edge of the steel pier.
+    cap = np.isclose(station, -0.711, atol=0.02) & (np.abs(depth) < 0.16) & (coords[:, 2] < 0.36)
+    if len(np.unique(coords[cap], axis=0)) != 4:
+        raise ValueError("The inherited Vaidya gate plinth end differs from the surveyed mesh.")
+    coords[cap, :2] += (-0.5 * gate["width"] - station[cap, None]) * along * (1.0, -1.0)
+    mesh.vertices.foreach_set("co", coords.ravel())
+    mesh.update()
+
+
 def world_geometry(obj):
     mesh = obj.data
     mesh.calc_loop_triangles()
@@ -893,6 +916,8 @@ def main():
         raise ValueError("L5 access records differ from the reviewed model.")
     if INSET_ST_PETERS:
         access = with_reviewed_shop_access(access)
+        main_playground_gate = next(point for point in access if point["owner"] == "vaidya_ground")
+        trim_vaidya_gate_plinth(active_scene.objects["L2_kit_vaidya_ground_wall"], main_playground_gate)
     scene = json.loads((GREYBOX / "scene.json").read_text(encoding="utf-8"))
     source_bounds = np.asarray(scene["bounds_xz"])
     bounds = source_bounds.copy()
@@ -1012,6 +1037,7 @@ def main():
     accounting = []
     scenic_bounds = np.array((*bounds[:2], 710.0 if playable_outline else 510.0, source_bounds[3]))
     bandra_bounds = np.array((*bounds[:2], bounds[2], max(bounds[3], 246.0)))
+    peninsula_bounds = np.asarray(bandra_junction["peninsula"]["scenery_bounds_xz"]) if bandra_junction else bandra_bounds
     for obj in [*originals, *trees]:
         if obj.type != "MESH" or obj.get("superseded_by") or obj.hide_render and obj.get("lod") != 1:
             continue
@@ -1019,7 +1045,8 @@ def main():
         if section is None:
             excluded[obj.users_collection[0].name] += 1
             continue
-        tile_bounds = (bandra_bounds if obj.get("bandra_section") else
+        tile_bounds = (peninsula_bounds if obj.get("bandra_scenery") else
+                       bandra_bounds if obj.get("bandra_section") else
                        scenic_bounds if obj.get("vaidya_section") else source_bounds)
         collect_mesh(obj, section, tile_bounds, keep_out, visual_clearance, gate_clearances, ground_clearances,
                      batches, omitted, accounting)

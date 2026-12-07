@@ -44,7 +44,7 @@
   ],
   "game_owned_inputs": {
     "manifest": "builds/local/dependencies/windows-inputs.sha256",
-    "manifest_sha256": "87fe6470dcf3d3cb8e54c0705f011913c6c6cc1a9ab8542aa43570e455702771",
-    "files": 4378
+    "manifest_sha256": "7f0b5f54affacd8eb8aa4e62850a3493060f3c4f01ecbc338a90ff4afec8a9e3",
+    "files": 4587
   }
 }

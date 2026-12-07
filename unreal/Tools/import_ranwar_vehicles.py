@@ -218,6 +218,16 @@ def _asset_digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def enable_wagonr_impact_geometry(assets):
+    mesh = assets.load_asset(f"{DESTINATION}/Hatchback")
+    if not isinstance(mesh, unreal.StaticMesh):
+        raise RuntimeError("Missing WagonR body for impact geometry.")
+    if not mesh.get_editor_property("allow_cpu_access"):
+        mesh.set_editor_property("allow_cpu_access", True)
+        if not assets.save_loaded_asset(mesh):
+            raise RuntimeError("Could not save WagonR impact geometry.")
+
+
 def _import_mumbai_mesh(name, source, info, digest, destination, finishes, assets, tools, *, distance_lods):
     from import_ranwar_arrival import _import_mesh, _source_slot_name
     from import_ranwar_arrival import _verify_mesh as verify_source_mesh
@@ -245,6 +255,10 @@ def _import_mumbai_mesh(name, source, info, digest, destination, finishes, asset
             mesh.set_material(index, material)
             rebound = True
     verify_source_mesh(mesh, name, bounds, source_materials)
+    if name == "Hatchback" and not mesh.get_editor_property("allow_cpu_access"):
+        # The impacted player taxi copies its cooked LODs for localized panel dents.
+        mesh.set_editor_property("allow_cpu_access", True)
+        rebound = True
     near_triangles = mesh.get_num_triangles(0)
     lod_count = mesh.get_num_lods()
     # Interchange removes collapsed triangles from procedural curved parts at LOD 0.
@@ -413,7 +427,62 @@ def _ensure_fare_meter_finish(assets, tools):
         raise RuntimeError("Could not save the fare-meter LED material.")
 
 
-def import_detailed_vehicles(root, *, library_only=False):
+def _bind_wagonr_rear_optics(finishes, assets, tools):
+    # Legacy taxi exports still import with their original passive finishes.
+    names = {"Hatchback_TailStop", "Hatchback_HighStop"}
+    found = names.intersection(finishes)
+    if not found:
+        return
+    if found != names:
+        raise RuntimeError("The WagonR needs both named stop-lamp finishes.")
+    name = "M_WagonRRearOptics"
+    package = f"{DESTINATION}/{name}"
+    material = assets.load_asset(package) if assets.does_asset_exist(package) else None
+    if material is None:
+        material = tools.create_asset(name, DESTINATION, unreal.Material, unreal.MaterialFactoryNew())
+        if not isinstance(material, unreal.Material):
+            raise RuntimeError("Could not author the WagonR rear optics.")
+        editor = unreal.MaterialEditingLibrary
+        material.set_editor_property("two_sided", True)
+        base = editor.create_material_expression(material, unreal.MaterialExpressionConstant3Vector, -540, -180)
+        base.set_editor_property("constant", unreal.LinearColor(0.2384, 0.0110, 0.0168, 1.0))
+        rough = editor.create_material_expression(material, unreal.MaterialExpressionConstant, -540, -20)
+        rough.set_editor_property("r", 0.32)
+        metal = editor.create_material_expression(material, unreal.MaterialExpressionConstant, -540, 105)
+        metal.set_editor_property("r", 0.13)
+        glow = editor.create_material_expression(material, unreal.MaterialExpressionConstant3Vector, -650, 245)
+        glow.set_editor_property("constant", unreal.LinearColor(0.78, 0.012, 0.007, 1.0))
+        intensity = editor.create_material_expression(material, unreal.MaterialExpressionScalarParameter, -650, 395)
+        intensity.set_editor_property("parameter_name", "WagonRRearLampLevel")
+        intensity.set_editor_property("default_value", 0.0)
+        emission = editor.create_material_expression(material, unreal.MaterialExpressionMultiply, -400, 235)
+        exposure = editor.create_material_expression(material, unreal.MaterialExpressionEyeAdaptationInverse, -175, 235)
+        light_input = editor.get_material_expression_input_names(exposure)[0]
+        connected = (
+            editor.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR),
+            editor.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS),
+            editor.connect_material_property(metal, "", unreal.MaterialProperty.MP_METALLIC),
+            editor.connect_material_expressions(glow, "", emission, "A"),
+            editor.connect_material_expressions(intensity, "", emission, "B"),
+            editor.connect_material_expressions(emission, "", exposure, light_input),
+            editor.connect_material_property(exposure, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR),
+        )
+        if not all(connected):
+            raise RuntimeError("Could not connect the WagonR rear optics shader.")
+        editor.recompile_material(material)
+        if not assets.save_loaded_asset(material):
+            raise RuntimeError("Could not save the WagonR rear optics shader.")
+    if not isinstance(material, unreal.Material):
+        raise RuntimeError(f"Expected a material at {package}.")
+    for finish_name in sorted(names):
+        finish = finishes[finish_name]
+        if not isinstance(finish, unreal.MaterialInstanceConstant):
+            raise RuntimeError(f"Expected an imported material instance for {finish_name}.")
+        if finish.get_editor_property("parent") != material:
+            unreal.MaterialEditingLibrary.set_material_instance_parent(finish, material)
+
+
+def import_detailed_vehicles(root, *, library_only=False, models=None):
     from import_ranwar_arrival import _mesh_finishes, _source_mesh_info
 
     root = root.resolve(strict=True)
@@ -422,7 +491,8 @@ def import_detailed_vehicles(root, *, library_only=False):
     if not library_only:
         _ensure_fare_meter_finish(assets, tools)
     imported = 0
-    for name, (model, destination) in DETAILED_VEHICLES.items():
+    selected = DETAILED_VEHICLES if models is None else {name: DETAILED_VEHICLES[name] for name in models}
+    for name, (model, destination) in selected.items():
         if library_only and destination == DESTINATION:
             continue
         directory = (root / "assets" / "generated" / model).resolve()
@@ -453,6 +523,8 @@ def import_detailed_vehicles(root, *, library_only=False):
                 raise ValueError(f"The full {name} GLB does not match its body and wiper geometry.")
 
         finishes = _mesh_finishes(source, full_bounds, source_materials, assets, tools, destination, family=name)
+        if name == "Hatchback":
+            _bind_wagonr_rear_optics(finishes, assets, tools)
         for material in finishes.values():
             if not assets.save_loaded_asset(material):
                 raise RuntimeError(f"Could not save {name} material {material.get_name()}.")

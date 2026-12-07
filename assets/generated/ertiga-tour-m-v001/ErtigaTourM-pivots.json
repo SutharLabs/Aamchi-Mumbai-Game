@@ -49,7 +49,7 @@
   ],
   "benchmark_mesh": {
     "file": "ErtigaTourM.glb",
-    "triangles": 107365,
+    "triangles": 112905,
     "materials": 29,
     "bounds_m": {
       "min": [
@@ -67,7 +67,7 @@
   "components": [
     {
       "file": "ErtigaTourMBody.glb",
-      "triangles": 94053,
+      "triangles": 99593,
       "materials": 28,
       "bounds_m": {
         "min": [

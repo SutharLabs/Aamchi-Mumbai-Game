@@ -43,6 +43,21 @@ BUILDINGS = (
     (756558641, "residential", 5, (104.4, 178.0)),
     (356284794, "residential", 3, (214.5, 194.0)),
 )
+# Visible blocks and road traces around the five-legged junction beyond the
+# playable studio apron. Ordered by their mapped way ID for reproducible export.
+# Level defaults are only used where the extract does not record a count.
+JUNCTION_BUILDINGS = (
+    (280020712, 6), (281153152, 4), (281243333, 5), (356284927, 8),
+    (356284982, 6), (356284987, 10), (356285007, 8), (358887800, 3),
+    (360246338, 2), (360246339, 5), (360246341, 4), (360330481, 6),
+    (360448407, 5), (541760153, 4), (1414318014, 2),
+)
+JUNCTION_ROADS = (
+    (31151528, 6.0), (31151934, 5.4), (152629599, 6.5), (215382428, 5.0),
+    (1053511382, 5.4), (1053511383, 5.4), (1053511384, 5.4),
+    (1137489456, 6.5), (1148423997, 5.5), (1148423998, 5.8),
+    (1148423999, 4.8), (1148424000, 4.8),
+)
 COMPOUND_WALLS = (
     # Low white Damian balustrade on brick with an open drive at the first end.
     ("damian", ((104.2, 207.8), (116.55, 214.9), (121.35, 217.3))),
@@ -93,6 +108,58 @@ STUDIO_TREES = (
     (249.3, 252.6, "spreading", 13.8, 5.5),
     (255.3, 252.32, "palm", 14.8, 2.6),
 )
+
+
+def prepare_studio_context(mapped, pavement, active_buildings, playable):
+    """Build scenery behind the five-leg junction using the real parcel rings."""
+    from shapely import constrained_delaunay_triangles
+    from shapely.geometry import LineString, Polygon, box
+    from shapely.geometry.polygon import orient
+    from shapely.ops import unary_union
+
+    in_view = Polygon(((242, 180.42), (358, 180.42), (390, 199), (395, 267),
+                       (387, 339), (354, 361), (268, 338), (243, 275)))
+
+    def triangles(shape):
+        return [list(face.exterior.coords)[:-1]
+                for part in pieces(shape, "Polygon")
+                for face in constrained_delaunay_triangles(part).geoms if face.area > 0.00001]
+
+    blocks = []
+    footprints = []
+    for way, default_levels in JUNCTION_BUILDINGS:
+        tags, coordinates = mapped[way]
+        footprint = orient(Polygon(coordinates), sign=1.0)
+        if not footprint.is_valid:
+            raise ValueError(f"Studio scenery footprint {way} is invalid.")
+        if footprint.distance(playable) < 0.04 or not in_view.covers(footprint):
+            continue
+        levels = tags.get("building:levels", "")
+        known_height = levels.isdecimal() and 1 <= int(levels) <= 18
+        count = int(levels) if known_height else default_levels
+        record = {
+            "way": way, "name": tags.get("name", ""), "levels": count,
+            "levels_from_map": known_height,
+            "ring": list(footprint.exterior.coords)[:-1], "roof": triangles(footprint),
+        }
+        blocks.append(record)
+        footprints.append(footprint)
+
+    if len(blocks) < 9:
+        raise ValueError("The mapped studio scenery lost its junction frontage.")
+    shells = unary_union(footprints)
+    active = pavement.union(active_buildings)
+    if shells.intersection(active).area > 0.001:
+        raise ValueError("Studio junction scenery must not cross the playable frontage.")
+    road_lines = [LineString(mapped[way][1]).intersection(in_view) for way, _ in JUNCTION_ROADS]
+    patched = unary_union([line.buffer(width / 2, quad_segs=3)
+                           for line, (_, width) in zip(road_lines, JUNCTION_ROADS)])
+    road = patched.intersection(in_view).difference(active.union(shells).buffer(0.014))
+    verge = road.buffer(1.10, quad_segs=3).intersection(in_view)
+    verge = verge.difference(road.union(active).union(shells).buffer(0.009))
+    backing = in_view.difference(playable).difference(box(0, 0, 500, 180.42))
+    return {"ground": triangles(backing), "road": triangles(road), "verge": triangles(verge),
+            "buildings": blocks, "road_area_m2": round(road.area, 3)}
 
 
 def prepare_studio(asphalt, walks, playable):
@@ -186,8 +253,10 @@ def prepare_studio(asphalt, walks, playable):
             radius = min(0.92, roads_and_walks.distance(center) - 0.21)
             if radius >= 0.45 and playable.covers(center) and not planting_reserve.covers(center):
                 shrubs.append((center.x, center.y, radius, 0.90 + 0.16 * (index % 4), index % 5 == 2))
+    context = prepare_studio_context(mapped, roads_and_walks, building_mask, playable)
     return {
         "buildings": buildings, "walls": walls, "apron": apron_faces, "gate": gate,
+        "junction_context": context,
         "shelter": SHELTER, "hut": HUT, "trees": trees, "shrubs": shrubs,
         "gate_reference": {"osm_driveway": STUDIO_DRIVEWAY, "gate_node": gate_node, "road_join": road_join,
                            "model_setback_m": GATE_SETBACK_M, "panos": REFERENCE_PANOS},
@@ -277,9 +346,56 @@ def build_patel_displays(frame, bays, shell, shelves, dark, ochre, red, white, g
 
 
 
+
+def build_studio_context(plan, bucket, add, edge):
+    """Bake distant plaster masses and recesses without collision or navigation."""
+    ground = bucket("Studio_Junction_Dry_Plots", (0.275, 0.255, 0.213), 0.97)
+    road = bucket("Studio_Junction_Asphalt", (0.132, 0.132, 0.126), 0.94)
+    verge = bucket("Studio_Junction_Footway", (0.37, 0.343, 0.295), 0.93)
+    for material, key, height in ((ground, "ground", -0.025), (road, "road", 0.041),
+                                  (verge, "verge", 0.068)):
+        for triangle in plan[key]:
+            material.face([(x, -z, height) for x, z in triangle], (0, 0, 1))
+        add(material, "ground")
+
+    plaster = [bucket(f"Studio_Junction_Plaster_{index}", color, 0.89)
+               for index, color in enumerate(((0.56, 0.54, 0.483), (0.63, 0.592, 0.516),
+                                              (0.62, 0.615, 0.575), (0.51, 0.516, 0.490)))]
+    coping = bucket("Studio_Junction_Concrete_Bands", (0.43, 0.424, 0.380), 0.91)
+    glazing = bucket("Studio_Junction_Shaded_Windows", (0.095, 0.135, 0.148), 0.53, 0.10)
+    store_glazing = bucket("Studio_Junction_Shops", (0.15, 0.18, 0.174), 0.56, 0.12)
+    fill = bucket("Studio_Junction_Roofs", (0.38, 0.37, 0.337), 0.92)
+    for block in plan["buildings"]:
+        ring = block["ring"]
+        levels = block["levels"]
+        height = levels * 3.05
+        wall = plaster[block["way"] % len(plaster)]
+        for triangle in block["roof"]:
+            fill.face([(x, -z, height) for x, z in triangle], (0, 0, 1))
+        for a, b in zip(ring, ring[1:] + ring[:1]):
+            frame, span = edge(a, b)
+            frame.quad(wall, 0.0, span, 0.0, height, 0.0)
+            frame.box(coping, 0.0, span, height - 0.08, height + 0.17, -0.12, 0.12, "FLRT")
+            if span < 4.0:
+                continue
+            columns = max(1, round(span / 3.0))
+            cell = span / columns
+            for level in range(levels):
+                floor = level * 3.05
+                frame.quad(coping, 0, span, floor + 0.12, floor + 0.25, 0.013)
+                for column in range(columns):
+                    left = (column + 0.17) * cell
+                    right = (column + 0.79) * cell
+                    pane = store_glazing if level == 0 and block["way"] == 280020712 else glazing
+                    frame.quad(pane, left, right, floor + 0.78, floor + 2.43, 0.016)
+    for material in (*plaster, coping, glazing, store_glazing, fill):
+        add(material, "architecture")
+
+
 def build_studio(plan, bucket, add, edge):
     from L2_facades import Bucket, M, clip_rect
 
+    build_studio_context(plan["junction_context"], bucket, add, edge)
     cream = bucket("Studio_Cream_Render", (0.65, 0.61, 0.49))
     white = bucket("Studio_Pale_Cement", (0.79, 0.764, 0.688))
     sand = bucket("Studio_Warm_Render", (0.67, 0.61, 0.51))

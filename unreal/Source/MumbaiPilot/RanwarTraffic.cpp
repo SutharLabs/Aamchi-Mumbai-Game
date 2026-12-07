@@ -610,6 +610,7 @@ bool ARanwarTraffic::TrySpawnTraffic(const FVector& PawnPosition, TFunctionRef<b
 void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
 {
     ARanwarTrafficCar* Car = State.Car.Get();
+    Car->SetLaneVelocity(FVector::ZeroVector);
     const FTrafficPath& Path = State.bEastbound ? EastboundRoute : LoopRoute;
     const FVector Origin = Car->GetActorLocation();
     const FVector Rise(0.0, 0.0, Car->GetRideHeight());
@@ -670,6 +671,7 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
     }
     FHitResult Hit;
     Car->SetActorLocationAndRotation(Path.PositionAt(NextDistance) + Rise, Heading, true, &Hit);
+    Car->SetLaneVelocity((Car->GetActorLocation() - Origin) / FMath::Max(DeltaSeconds, UE_SMALL_NUMBER));
     if (Hit.bBlockingHit)
     {
         State.Distance = Path.ResolveDistance(State.Distance + Travel * Hit.Time);

@@ -8,9 +8,11 @@
 #include "GameFramework/HUD.h"
 #include "RanwarGame.generated.h"
 
+class UCameraComponent;
 class USceneComponent;
 class USkeletalMeshComponent;
 class USkinnedMeshComponent;
+class USpringArmComponent;
 class UAnimSequence;
 class ARanwarRoute;
 class ARanwarVehicle;
@@ -75,6 +77,7 @@ private:
     bool TryLoadMetaHumanAppearance(const TCHAR* Folder);
     void ResetLocomotion();
     double UpdateLocomotion(float DeltaSeconds);
+    void UpdateWalkingCamera(float DeltaSeconds);
     void UpdateLandmarkFocus();
     void Interact();
     void TransferCargo();
@@ -82,6 +85,12 @@ private:
 
     UPROPERTY()
     TObjectPtr<USceneComponent> WalkTestMarker;
+
+    UPROPERTY()
+    TObjectPtr<USpringArmComponent> FollowArm;
+
+    UPROPERTY()
+    TObjectPtr<UCameraComponent> FollowCamera;
 
     UPROPERTY()
     TObjectPtr<UAnimSequence> IdleLoop;
@@ -117,6 +126,7 @@ private:
     double DistanceSinceStep = 0.0;
     double LastRunStepPosition = -1.0;
     double LocomotionPosition = 0.0;
+    FVector2D FootGroundLift = FVector2D::ZeroVector;
     FVector PreviousLocomotionLocation = FVector::ZeroVector;
     FVector2D NativeStanceSpeeds = FVector2D::ZeroVector;
     bool bNativeLocomotion = false;

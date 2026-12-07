@@ -40,12 +40,42 @@ CEMETERY_WALK = ((29.47, 165.98), (29.18, 168.70), (27.73, 170.0), (26.82, 171.4
                  (26.57, 174.8), (26.03, 181.18), (25.21, 187.9), (25.39, 191.0))
 
 
+def hill_road_corner_ramp(walk):
+    """Lower the paver end at the Hill Road residential approach crossing."""
+    from shapely.geometry import Polygon
+
+    # The street survey reaches this mapped corner at game (83.65, 179.16).
+    # Lower the existing pavers along the return of the side road.
+    start = (83.476, 179.950)
+    end = (83.822, 178.405)
+    width = math.dist(start, end)
+    along = ((end[0] - start[0]) / width, (end[1] - start[1]) / width)
+    toward_pavers = (-along[1], along[0])
+    ramp_length = 1.45
+
+    def point(offset, distance):
+        return tuple(origin + offset * across + distance * inward
+                     for origin, across, inward in zip(start, along, toward_pavers))
+
+    def grade(x, z):
+        at = (x - start[0]) * toward_pavers[0] + (z - start[1]) * toward_pavers[1]
+        return ROAD_LEVEL + min(1.0, max(0.0, at / ramp_length)) * (WALK_LEVEL - ROAD_LEVEL)
+
+    window = Polygon((point(-0.55, -0.06), point(width + 0.55, -0.06),
+                      point(width + 0.55, ramp_length), point(-0.55, ramp_length)))
+    ramp = walk.intersection(window)
+    if not ramp.is_valid or not 1.8 < ramp.area < 3.3:
+        raise ValueError("The Hill Road corner ramp no longer matches its paver end.")
+    return ramp, grade
+
+
 def prepare():
     from shapely import constrained_delaunay_triangles
     from shapely.affinity import translate
     from shapely.geometry import LineString, Point, Polygon, box
     from shapely.ops import substring, unary_union
     from bandra_extension import place_extension
+    from bandra_peninsula import prepare_peninsula, repair_turnaround_cap
     from bandra_promenade import prepare_promenade
     from bandra_studio import STUDIO_CURB_CUT, prepare_studio
 
@@ -157,6 +187,19 @@ def prepare():
     walk = walk.difference(road_clearance).difference(island.buffer(0.10)).difference(buildings)
     walk = walk.difference(Polygon(STUDIO_CURB_CUT))
     walk = unary_union([part for part in getattr(walk, "geoms", (walk,)) if part.area > 1.0])
+    asphalt, walk, repaired_cap_m2 = repair_turnaround_cap(asphalt, walk, mapped)
+    hill_ramp, ramp_height = hill_road_corner_ramp(walk)
+    ramp_faces = [[(x, z, ramp_height(x, z)) for x, z in face] for face in tris(hill_ramp)]
+    flat_walk = walk.difference(hill_ramp)
+    walk_boundary = walk.boundary
+
+    def runs(lines):
+        return [list(part.coords) for part in getattr(lines, "geoms", (lines,))
+                if part.geom_type == "LineString" and part.length > 0.0001]
+
+    flat_skirts = runs(walk_boundary.difference(hill_ramp))
+    ramp_skirts = [[(x, z, ramp_height(x, z)) for x, z in path]
+                   for path in runs(walk_boundary.intersection(hill_ramp))]
     house_apron = Polygon(((91.28, 160.41), (88.46, 176.06), (89.25, 178.1),
                           (86.0, 179.7), (85.35, 177.6), (88.9, 161.0)))
     apron_reserves = unary_union((road_clearance, walk, buildings))
@@ -235,6 +278,12 @@ def prepare():
 
     studio = prepare_studio(asphalt, walk, ground)
     promenade = prepare_promenade(asphalt, walk, ground)
+    retained_buildings = [*promenade["buildings"], *studio["buildings"], *studio["junction_context"]["buildings"]]
+    peninsula = prepare_peninsula(promenade["coast"]["shoreline_xz"],
+                                  ground, asphalt, walk, retained_buildings)
+    peninsula["metadata"]["repaired_turnaround_curb_m2"] = round(repaired_cap_m2, 2)
+    promenade["coast"]["shoreline_xz"] = peninsula["shoreline"]
+    coastal_ground = promenade.pop("coastal_ground")
     studio_apron = unary_union([Polygon(face) for face in studio["apron"]])
     walkable = unary_union((asphalt, walk, studio_apron))
     # Keep the walk survey on the retained side of the replaced shoulder.
@@ -262,9 +311,11 @@ def prepare():
     metadata = {"outline_xz": extension["outline"], "roads": [{"name": name, "points": points, "width_m": width}
                                                        for name, points, width in roads],
                 "landmark": {"name": "I Love Bandra", "position": SIGN_XZ},
-                "extension": extension["metadata"]}
-    plan = {"metadata": metadata, "asphalt": tris(asphalt), "walk": tris(walk), "island": list(island.exterior.coords)[:-1],
-            "walk_edges": rings(walk), "ground": tris(ground), "context": tris(context), "yellow_box": tris(yellow_box),
+                "extension": extension["metadata"], "coast": promenade["coast"],
+                "peninsula": peninsula["metadata"]}
+    plan = {"metadata": metadata, "asphalt": tris(asphalt), "walk": tris(flat_walk), "island": list(island.exterior.coords)[:-1],
+            "walk_edges": flat_skirts, "walk_ramp": ramp_faces, "walk_ramp_edges": ramp_skirts,
+            "ground": coastal_ground, "context": tris(context), "yellow_box": tris(yellow_box),
             "island_turf": tris(turf), "cemetery": cemetery,
             "virendra": list(shell.exterior.coords)[:-1], "virendra_roof": tris(shell),
             "bay_view": list(bay_view.exterior.coords)[:-1], "bay_view_roof": tris(bay_view),
@@ -272,7 +323,7 @@ def prepare():
             "frontage_plots": tris(frontage_plots),
             "coastal_marking": tris(extension["paint"]), "hill_median": tris(extension["median"]),
             "hill_median_edges": [ring for ring, hole in rings(extension["median"]) if not hole],
-            "median_plants": median_plants, "promenade": promenade, "studio": studio,
+            "median_plants": median_plants, "promenade": promenade, "peninsula": peninsula, "studio": studio,
             "trees": trees, "understory": understory, "signals": signals, "island_lamp": island_lamp,
             "construction_edging": construction_edging, "virendra_wall": list(virendra_wall.coords),
             "street_buildings": street_buildings}
@@ -282,24 +333,105 @@ def prepare():
     print(f"Sign base clearance inside turf: {turf.boundary.distance(sign_base):.3f} m.")
 
 
+
+def surface_atlases():
+    """Pack original tileable paint and rough-cut stone maps for the existing geometry."""
+    import bpy
+    import numpy as np
+    from common import value_noise
+
+    def packed(name, pixels, *, normal=False):
+        height, width, _ = pixels.shape
+        image = bpy.data.images.new(name, width, height, alpha=False)
+        if normal:
+            image.colorspace_settings.name = "Non-Color"
+        rgba = np.ones((height, width, 4), dtype=np.float32)
+        rgba[:, :, :3] = np.clip(pixels[::-1], 0.0, 1.0)
+        image.pixels.foreach_set(rgba.ravel())
+        image.pack()
+        return name
+
+    rng = np.random.default_rng(20261206)
+    size = 256
+    patch = value_noise(np, size, rng, 14)
+    grain = value_noise(np, size, rng, 68, octaves=2)
+    fine = (rng.random((size, size)) - 0.5) * 0.042
+    worn = np.clip((patch - 0.585) * 4.5 + (grain - 0.5) * 0.34, 0.0, 0.82)
+    concrete = np.array((0.38, 0.35, 0.29))
+    kerb = []
+    for label, paint in (("Ochre", (0.56, 0.405, 0.135)), ("Charcoal", (0.108, 0.105, 0.092))):
+        albedo = np.array(paint) * (1.0 - worn[..., None]) + concrete * worn[..., None]
+        albedo += ((grain - 0.5) * 0.085 + fine)[..., None]
+        kerb.append(packed("Bandra_Kerb_" + label, albedo))
+
+    size = 512
+    coords = (np.arange(size, dtype=np.float32) + 0.5) / size
+    irregular = (value_noise(np, size, rng, 44, octaves=2) - 0.5) * 0.082
+    across = coords[None, :] * 5.0
+    down = coords[:, None] * 6.0 + irregular
+    row = np.floor(down).astype(np.int32) % 6
+    staggered = across + (row % 2) * 0.5 + irregular
+    column = np.floor(staggered).astype(np.int32) % 5
+    joint = np.minimum(np.abs((staggered + 0.5) % 1.0 - 0.5),
+                       np.abs((down + 0.5) % 1.0 - 0.5))
+    stone = np.clip((joint - 0.009) / 0.022, 0.0, 1.0)
+    stone = stone * stone * (3.0 - 2.0 * stone)
+    slab_tints = np.array(((0.54, 0.475, 0.37), (0.47, 0.445, 0.394),
+                           (0.57, 0.523, 0.446), (0.43, 0.355, 0.29),
+                           (0.48, 0.292, 0.255), (0.55, 0.353, 0.29)))
+    slab_indices = rng.integers(0, 4, size=(6, 5))
+    # The architect's Bandstand documentation shows red-brown stone accents
+    # among warm grey paving. This mixed pattern is authored for the game.
+    slab_indices[1] = (4, 5, 4, 5, 4)
+    slab_indices[4] = (5, 4, 5, 4, 5)
+    variation = value_noise(np, size, rng, 32, octaves=3) - 0.5
+    color = slab_tints[slab_indices[row, column]] + variation[..., None] * 0.13
+    grout = np.array((0.24, 0.227, 0.198))
+    pavement = grout * (1.0 - stone[..., None]) + color * stone[..., None]
+    height = stone * 0.32 + variation * 0.28
+    dx = np.roll(height, 1, axis=1) - np.roll(height, -1, axis=1)
+    dy = np.roll(height, -1, axis=0) - np.roll(height, 1, axis=0)
+    vector = np.stack((dx, dy, np.ones_like(dx)), axis=2)
+    normal = vector / np.linalg.norm(vector, axis=2, keepdims=True) * 0.5 + 0.5
+    return kerb, packed("Bandra_Rough_Stone_Paving", pavement), packed(
+        "Bandra_Rough_Stone_Paving_Normal", normal, normal=True)
+
+
 def build(collection):
     import bpy
     from L2_facades import Bucket, Frame, M
     from ranwar_v1_trees import plant_tree
+    from bandra_peninsula import build_peninsula
     from bandra_promenade import build_promenade
     from bandra_studio import build_hill_planting, build_studio
 
     plan = json.loads(PLAN.read_text(encoding="utf-8"))
     made = []
+    kerb_images, pavers, pavers_normal = surface_atlases()
+    concrete = {"tex": "concrete.jpg", "normal": "concrete_normal.png", "normal_strength": 0.45}
+    surfaces = {
+        "Coastal_Promenade_Warm_Concrete": (
+            (1.0, 1.0, 1.0), 2.1,
+            {"tex": pavers, "normal": pavers_normal, "normal_strength": 0.63}),
+        "Coastal_Rubble_Mortar": ((0.53, 0.49, 0.40), 0.9, concrete),
+        "Coastal_Concrete_Coping": ((0.78, 0.72, 0.62), 0.9, concrete),
+        "Hill_Road_Planted_Median": (
+            (0.64, 0.68, 0.46), 1.4, {"tex": "gen_L1_dirt.png"}),
+    }
+    for name, image in zip(("Yellow_Curb", "Dark_Curb"), kerb_images):
+        surfaces[name] = ((1.0, 1.0, 1.0), 0.72, {**concrete, "tex": image, "normal_strength": 0.57})
 
     def bucket(name, color, roughness=0.82, metal=0.0):
-        return Bucket("V1_Bandra_" + name, M("bandra_" + name, color, roughness, metal=metal))
+        tint, tile_size, textures = surfaces.get(name, (color, 3.0, {}))
+        return Bucket("V1_Bandra_" + name, M("bandra_" + name, tint, roughness, metal=metal, **textures), tile_size)
 
-    def add(b, section, solid=False):
+    def add(b, section, solid=False, *, scenic=False):
         if b.f:
             obj = b.build(collection)
             obj["bandra_section"] = section
             obj["bandra_collision"] = solid
+            if scenic:
+                obj["bandra_scenery"] = True
             made.append(obj)
 
     def surface(b, name, height):
@@ -321,7 +453,8 @@ def build(collection):
     white_marking = bucket("B_J_Road_Faded_White", (0.59, 0.572, 0.52), 0.90)
     grass = bucket("Island_Turf", (0.16, 0.265, 0.074))
     median_planting = bucket("Hill_Road_Planted_Median", (0.19, 0.28, 0.095))
-    curb = (bucket("Yellow_Curb", (0.50, 0.365, 0.115)), bucket("Dark_Curb", (0.085, 0.080, 0.064)))
+    curb = (bucket("Yellow_Curb", (0.50, 0.365, 0.115), 0.9),
+            bucket("Dark_Curb", (0.085, 0.080, 0.064), 0.9))
     for item, name, level in ((ground, "ground", -0.018), (context, "context", -0.018), (asphalt, "asphalt", ROAD_LEVEL),
                               (sidewalk, "walk", WALK_LEVEL), (apron, "frontage_aprons", 0.026),
                               (plot_ground, "frontage_plots", -0.028),
@@ -330,10 +463,20 @@ def build(collection):
                               (grass, "island_turf", ISLAND_TURF_LEVEL),
                               (median_planting, "hill_median", HILL_PLANTER_LEVEL)):
         surface(item, name, level)
-    for ring, _ in plan["walk_edges"]:
-        for a, b in zip(ring, ring[1:] + ring[:1]):
+    for run in plan["walk_edges"]:
+        for a, b in zip(run, run[1:]):
             frame, length = edge(a, b)
             frame.box(sidewalk, 0.0, length, ROAD_LEVEL - 0.025, WALK_LEVEL, -0.018, 0.018, "FK")
+    for face in plan["walk_ramp"]:
+        sidewalk.face([(x, -z, height) for x, z, height in face], (0, 0, 1))
+    for run in plan["walk_ramp_edges"]:
+        for a, b in zip(run, run[1:]):
+            frame, length = edge(a[:2], b[:2])
+            bottom = ROAD_LEVEL - 0.025
+            for offset in (-0.018, 0.018):
+                normal = frame.nb if offset > 0 else tuple(-v for v in frame.nb)
+                sidewalk.face((frame.p(0, bottom, offset), frame.p(length, bottom, offset),
+                               frame.p(length, b[2], offset), frame.p(0, a[2], offset)), normal)
     band = 0
     curb_heights = [(plan["island"], ROAD_LEVEL + 0.108)]
     curb_heights.extend((ring, HILL_PLANTER_LEVEL + 0.045) for ring in plan["hill_median_edges"])
@@ -501,6 +644,7 @@ def build(collection):
         return obj
 
     build_promenade(plan["promenade"], bucket, add, edge, plant=plant)
+    build_peninsula(plan["peninsula"], bucket, add, edge, plant, asphalt.mat, sidewalk.mat)
     build_studio(plan["studio"], bucket, add, edge)
     for index, (x, z, style, height, radius) in enumerate(plan["studio"]["trees"]):
         plant(f"Bandra_Studio_Tree_{index}", (x, z), style, height, radius, yaw=0.62 * index)

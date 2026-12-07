@@ -4,6 +4,7 @@
 #include "Engine/DataAsset.h"
 #include "GameFramework/Pawn.h"
 #include "RanwarFareMeter.h"
+#include "RanwarImpact.h"
 #include "RanwarVehicle.generated.h"
 
 class ARanwarBus;
@@ -11,7 +12,9 @@ class ARanwarCharacter;
 class ARanwarEnvironment;
 class UAudioComponent;
 class UBoxComponent;
+class UCameraComponent;
 class UPoseableMeshComponent;
+class UProceduralMeshComponent;
 class URanwarFareMeterDisplayComponent;
 class URanwarVehicleHeadlamps;
 class URanwarVehicleWipersComponent;
@@ -135,6 +138,7 @@ public:
     FText GetVehicleName() const;
     double GetSpeedKph() const;
     float GetCondition() const { return Condition; }
+    bool HasDeformedBody() const { return !PanelDents.IsEmpty() && DamagedBody != nullptr; }
     const ARanwarCharacter* GetDriver() const;
     UStaticMeshComponent* GetVehicleMesh() const;
     virtual FVector GetVelocity() const override;
@@ -148,6 +152,8 @@ protected:
 
 private:
     void Advance(double Step);
+    void ResolveChassisHit(const FHitResult& Hit, const FVector& Incoming, const FVector& Direction, bool bBus, double HalfWidth);
+    void ApplyBodyDent(const FHitResult& Hit, float Depth);
     void SetThrottle(float Value);
     void SetSteering(float Value);
     void Turn(float Value);
@@ -184,6 +190,9 @@ private:
 
     UPROPERTY(VisibleAnywhere, Category = "Vehicle")
     TObjectPtr<UStaticMeshComponent> VehicleMesh;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UProceduralMeshComponent> DamagedBody;
 
     UPROPERTY()
     TObjectPtr<URanwarVehicleWipersComponent> GlassWipers;
@@ -225,6 +234,9 @@ private:
     TObjectPtr<USpringArmComponent> Arm;
 
     UPROPERTY()
+    TObjectPtr<UCameraComponent> DriverCamera;
+
+    UPROPERTY()
     TObjectPtr<UAudioComponent> EngineAudio;
 
     UPROPERTY()
@@ -244,9 +256,14 @@ private:
     double FrontWheelRoll = 0.0;
     double RearWheelRoll = 0.0;
     double CameraYaw = 0.0;
-    double CameraPitch = -12.0;
+    double CameraPitch;
     double CameraLookTime = 0.0;
+    float CameraSpeedBlend = 0.0f;
+    FVector LateralImpactVelocity = FVector::ZeroVector;
+    double ImpactTurnRate = 0.0;
     double LastImpactAt = -1.0;
+    TWeakObjectPtr<AActor> LastImpactActor;
+    TArray<FRanwarPanelDent, TInlineAllocator<4>> PanelDents;
     double LastHornAt = -1.0;
     float Condition = 100.0f;
     bool bBrakePressed = false;

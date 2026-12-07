@@ -1,6 +1,6 @@
 # Aamchi Mumbai Game patch guide
 
-Use a branch patch ZIP to transfer or recover an Aamchi development snapshot. The ZIP contains a Git bundle for source changes and the staged files identified in its manifest. The Windows development patch includes the pinned game-owned inputs, prepared Ranwar exchanges, and the staged shared asset pack. Apply it by itself to restore those inputs.
+Use a branch patch ZIP to transfer or recover an Aamchi development snapshot. The ZIP contains a Git bundle for source changes and the exact payload identified in its manifest. A Git update ZIP may include the hydrated Ranwar GLB and a Windows input checksum inventory. A Windows build still requires the appropriate generated maps and exchanges, either from an existing compatible workspace or from approved staging. Check each archive's instructions for its payload.
 
 ## Apply a patch ZIP
 
@@ -29,7 +29,7 @@ The installer fast-forwards Git, applies tracked deletions, and verifies the sta
 
 ## Verify the restored Windows inputs
 
-From the restored game root, run the normal build preflight with the installed Unreal and Windows development toolchain. Run the map-refresh preflight when the handoff covers the Ranwar exchange inputs.
+With the Windows toolchain installed, stage the inputs for the intended build path using the [workspace setup guide](workspace_setup_guide.md) and the [Ranwar import procedure](../unreal/ContentSource/RANWAR_STREET.md). A Git update ZIP can update source on Git independently of these assets. Existing native maps from an older snapshot can open against new code while still showing old placements or materials. Verify the generated map digest before testing a map-dependent change.
 
 ```powershell
 powershell -NoProfile -File .\unreal\Tools\make-dev.ps1 -Plan -SmokeTest
@@ -41,5 +41,5 @@ With the build plan verified, use the matching command in [Development updates](
 ## Prepare the next patch ZIP
 
 1. Record the intended receiving base, branch, and HEAD. Review the commits since that base and the staged, unstaged, and untracked edits. Capture the approved edits in a snapshot commit made in a disposable checkout.
-2. Package the Git bundle against the exact base with the manifest, source and working-edit inventories, application instructions, and helper. Include the staged inputs covered by the [game dependency lock](../game-dependencies.lock.json). Check the lock and its referenced manifest against the bytes before packaging. Keep optional authoring files and review captures in their own handoff when needed.
+2. Package the Git bundle against the exact base with the manifest, source and working-edit inventories, application instructions, and helper. Check the [game dependency lock](../game-dependencies.lock.json) against the inputs it records. Include the hydrated LFS object if the tracked Ranwar map changed. Keep licensed inputs in their approved staging channel. List separately any native build input packages the recipient needs.
 3. Record the ZIP's SHA-256 and apply it to a fresh checkout at the base. Verify the snapshot, changed paths, and locked files, then run the relevant Windows check from the restored game root. Use the [Git publishing procedure](AGENT_WORKFLOW.md#git-commit-synchronization-and-publishing) when promoting a reviewed snapshot.

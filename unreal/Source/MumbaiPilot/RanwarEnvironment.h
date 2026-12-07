@@ -12,6 +12,9 @@ class ASkyLight;
 class AStaticMeshActor;
 class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
+class UMaterialInterface;
+class UMaterialParameterCollection;
+class UProceduralMeshComponent;
 class UStaticMeshComponent;
 
 UCLASS()
@@ -26,6 +29,7 @@ public:
     FDateTime GetCalendarDate() const { return StartDate + FTimespan::FromDays(DaysPassed); }
     float GetNightLightWeight() const { return NightLightWeight; }
     void SetTimeMinutes(double Value);
+    void SetCalendarDate(FDateTime Value);
 
 protected:
     void BeginPlay() override;
@@ -33,6 +37,7 @@ protected:
 
 private:
     void ApplyEnvironment();
+    void BuildCoastalWater();
 
     UPROPERTY(EditAnywhere, Category = "Ranwar sky")
     TObjectPtr<ADirectionalLight> Sun;
@@ -48,6 +53,9 @@ private:
 
     UPROPERTY(Transient)
     TObjectPtr<APostProcessVolume> Exposure;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar surfaces")
+    TObjectPtr<UMaterialParameterCollection> SurfaceWeather;
 
     UPROPERTY(EditAnywhere, Category = "Ranwar sky")
     TArray<TObjectPtr<ALight>> Streets;
@@ -76,6 +84,18 @@ private:
     UPROPERTY(Transient)
     TObjectPtr<UMaterialInstanceDynamic> LampLensFinish;
 
+    UPROPERTY(VisibleAnywhere, Category = "Ranwar coast")
+    TObjectPtr<UProceduralMeshComponent> CoastalWater;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar coast")
+    TArray<FVector> CoastShoreline;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar coast")
+    TObjectPtr<UMaterialInterface> CoastMaterial;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UMaterialInstanceDynamic> CoastFinish;
+
     TArray<float> StreetPeak;
     TArray<float> InnerPeak;
     UPROPERTY(EditAnywhere, Category = "Ranwar calendar")
@@ -85,4 +105,7 @@ private:
     double Minutes = 630.0;
     float NightLightWeight = 0.0f;
     bool bAdvanceClock = true;
+#if WITH_DEV_AUTOMATION_TESTS
+    TOptional<float> PreviewRoadWetness;
+#endif
 };

@@ -4,6 +4,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
+#include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 #include "Misc/PackageName.h"
 #include "RanwarEnvironment.h"
@@ -77,14 +78,71 @@ void URanwarVehicleHeadlamps::Configure(UStaticMeshComponent& Frame, ERanwarVehi
         Beam.SetAttenuationRadius(bTraffic ? 2500.0f : 4300.0f);
         Beam.SetCastShadows(!bTraffic && Index == 0);
     }
+    ConfigureRearLamps(Frame, Kind);
     UpdateBeams();
+}
+
+void URanwarVehicleHeadlamps::ConfigureRearLamps(UStaticMeshComponent& Frame, ERanwarVehicleKind Kind)
+{
+    if (UStaticMeshComponent* Previous = RearLampFrame.Get())
+    {
+        if (TailStopFinish && Previous->GetMaterial(TailStopSlot) == TailStopFinish.Get())
+        {
+            Previous->SetMaterial(TailStopSlot, nullptr);
+        }
+        if (HighStopFinish && Previous->GetMaterial(HighStopSlot) == HighStopFinish.Get())
+        {
+            Previous->SetMaterial(HighStopSlot, nullptr);
+        }
+    }
+    RearLampFrame.Reset();
+    TailStopFinish = nullptr;
+    HighStopFinish = nullptr;
+    TailStopSlot = INDEX_NONE;
+    HighStopSlot = INDEX_NONE;
+    const UStaticMesh* Mesh = Frame.GetStaticMesh();
+    if (Kind != ERanwarVehicleKind::Hatchback || !Mesh)
+    {
+        return;
+    }
+
+    static const FName TailStopName(TEXT("Hatchback_TailStop"));
+    static const FName HighStopName(TEXT("Hatchback_HighStop"));
+    for (int32 Index = 0; Index < Mesh->GetStaticMaterials().Num(); ++Index)
+    {
+        UMaterialInterface* Finish = Mesh->GetMaterial(Index);
+        if (Finish && Finish->GetFName() == TailStopName)
+        {
+            TailStopFinish = Frame.CreateDynamicMaterialInstance(Index, Finish);
+            TailStopSlot = Index;
+        }
+        else if (Finish && Finish->GetFName() == HighStopName)
+        {
+            HighStopFinish = Frame.CreateDynamicMaterialInstance(Index, Finish);
+            HighStopSlot = Index;
+        }
+    }
+    RearLampFrame = &Frame;
 }
 
 void URanwarVehicleHeadlamps::SetPowered(bool bNewPowered)
 {
     bPowered = bNewPowered;
+    if (!bPowered)
+    {
+        bBrakePressed = false;
+    }
     SetComponentTickEnabled(bPowered);
     UpdateBeams();
+}
+
+void URanwarVehicleHeadlamps::SetBrakePressed(bool bNewBrakePressed)
+{
+    if (bBrakePressed != bNewBrakePressed)
+    {
+        bBrakePressed = bNewBrakePressed;
+        UpdateBeams();
+    }
 }
 
 void URanwarVehicleHeadlamps::TickComponent(float DeltaTime, ELevelTick TickType,
@@ -114,5 +172,16 @@ void URanwarVehicleHeadlamps::UpdateBeams()
         {
             Beam->SetIntensity(Weight * BeamIntensity);
         }
+    }
+
+    static const FName RearLampLevel(TEXT("WagonRRearLampLevel"));
+    const bool bStop = bPowered && bBrakePressed;
+    if (TailStopFinish)
+    {
+        TailStopFinish->SetScalarParameterValue(RearLampLevel, bStop ? 1.0f : (bLit ? Weight * 0.22f : 0.0f));
+    }
+    if (HighStopFinish)
+    {
+        HighStopFinish->SetScalarParameterValue(RearLampLevel, bStop ? 0.82f : 0.0f);
     }
 }

@@ -103,6 +103,7 @@ func _build_bodywork(patrol: bool) -> void:
 		var lenses := taxi.build_fascias(_track_panel, _shell.mesh.get_faces())
 		_front_lenses = lenses[0]
 		_brake_material = taxi.get_brake_material()
+		_high_stop_material = taxi.get_high_stop_material()
 		for index in lenses.size():
 			_lamp_damage_offsets[lenses[index]] = 0 if index % 2 == 0 else 2
 		_track_trim(fascia_start)

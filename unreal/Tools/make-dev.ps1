@@ -5,6 +5,8 @@ param(
     [switch]$RefreshMap,
     [switch]$FullCook,
     [switch]$SmokeTest,
+    [ValidateRange(30, 600)]
+    [int]$SmokeTimeoutSeconds = 90,
     [switch]$Plan,
     [ValidatePattern('\A[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*)?\z')]
     [ValidateLength(5, 50)]
@@ -188,7 +190,7 @@ function Move-WindowsPayload {
 }
 
 function Invoke-StagedSmokeTest {
-    param([string]$Executable, [string]$UserDir, [string]$Log)
+    param([string]$Executable, [string]$UserDir, [string]$Log, [int]$TimeoutSeconds)
 
     [IO.Directory]::CreateDirectory($UserDir) | Out-Null
     $info = [Diagnostics.ProcessStartInfo]::new()
@@ -200,10 +202,10 @@ function Invoke-StagedSmokeTest {
         '-ExecCmds="Automation RunTests AamchiMumbai.Ranwar.Playable" -TestExit="Automation Test Queue Empty"'
     $process = [Diagnostics.Process]::Start($info)
     try {
-        if (-not $process.WaitForExit(90000)) {
+        if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
             $process.Kill()
             if (-not $process.WaitForExit(5000)) { throw "Timed out closing the staged test process. See $Log" }
-            throw "The staged gameplay test timed out. See $Log"
+            throw "The staged gameplay test timed out after $TimeoutSeconds seconds. See $Log"
         }
         $passMarker = 'Result={Success} Name={Playable} Path={AamchiMumbai.Ranwar.Playable}'
         if ($process.ExitCode -ne 0 -or -not (Test-NonemptyFile $Log) -or
@@ -524,7 +526,7 @@ try {
     }
     if ($SmokeTest) {
         Write-Host 'Running the staged Ranwar gameplay smoke test with isolated save data'
-        Invoke-StagedSmokeTest $nativeExe $smokeProfile (Join-Path $logs 'ranwar-smoke.log')
+        Invoke-StagedSmokeTest $nativeExe $smokeProfile (Join-Path $logs 'ranwar-smoke.log') $SmokeTimeoutSeconds
     }
 
     $notices = Join-Path $staged 'Notices'

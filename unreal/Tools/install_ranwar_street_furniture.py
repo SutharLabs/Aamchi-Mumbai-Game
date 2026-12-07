@@ -21,6 +21,19 @@ GROUND_REFINEMENTS = {
 }
 
 
+# Projected onto the checked B.J. Road and promenade plans. The architect's
+# reference establishes lit paths; individual pole positions are game estimates.
+BANDSTAND_LIGHTS = (
+    ("B.J. Road", (21.73, 192.89), (25.62, 191.93), 1350.0),
+    ("B.J. Road", (18.16, 216.51), (20.16, 216.95), 1350.0),
+    ("B.J. Road", (14.92, 241.12), (16.88, 241.71), 1350.0),
+    ("B.J. Road", (13.08, 268.37), (9.94, 267.77), 1350.0),
+    ("Bandstand Promenade", (8.58, 290.79), (6.01, 290.43), 1000.0),
+    ("Bandstand Promenade", (5.47, 312.58), (2.90, 312.21), 1000.0),
+    ("Bandstand Promenade", (8.50, 340.65), (6.07, 341.59), 1000.0),
+)
+
+
 def world_vector(axes, x, z, height=0.0):
     return unreal.Vector(*axes.position((-z, -x, height)))
 
@@ -125,9 +138,20 @@ def install_lights(actors, axes, root, manifest, metadata, environment):
         raise RuntimeError("The I Love Bandra mast requires its grounded island.")
     place_light(actors, fixtures["bandra_fork"], finish, profile, "I Love Bandra fork luminaire", island,
                 world_vector(axes, 0.93, 0.36), lights, lenses, 1700.0)
+    placed_coast = 0
+    if metadata.get("bandra_junction", {}).get("extension"):
+        for street, (x, z), (target_x, target_z), candela in BANDSTAND_LIGHTS:
+            base = contact(environment, world_vector(axes, x, z))
+            if base is None:
+                raise RuntimeError(f"No supported footing for the {street} light at {(x, z)}.")
+            placed_coast += 1
+            place_light(actors, fixtures["curb_single"], finish, profile,
+                        f"{street} coast luminaire {placed_coast}", base,
+                        world_vector(axes, target_x - x, target_z - z), lights, lenses, candela)
     environment.set_editor_property("streets", lights)
     environment.set_editor_property("lamp_lenses", lenses)
-    unreal.log(f"Ranwar lights installed: {placed_curbs} curb, {len(paired) // 2} median and one fork fixture.")
+    unreal.log(f"Ranwar lights installed: {placed_curbs} curb, {len(paired) // 2} median, "
+               f"one fork and {placed_coast} coastal single-head fixtures.")
     return fixtures
 
 

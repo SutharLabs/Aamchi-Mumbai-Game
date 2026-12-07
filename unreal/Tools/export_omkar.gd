@@ -10,8 +10,9 @@ func _initialize() -> void:
 
 func _export() -> void:
 	var arguments := OS.get_cmdline_user_args()
-	if arguments.size() != 1 or not arguments[0].is_absolute_path() or arguments[0].get_extension().to_lower() != "glb":
-		printerr("Pass one absolute .glb output path after --.")
+	var separate_items := arguments.size() == 2 and arguments[1] == "--modular-wardrobe"
+	if (arguments.size() != 1 and not separate_items) or not arguments[0].is_absolute_path() or arguments[0].get_extension().to_lower() != "glb":
+		printerr("Pass an absolute .glb path and optional --modular-wardrobe after --.")
 		quit(ERR_INVALID_PARAMETER)
 		return
 
@@ -24,6 +25,7 @@ func _export() -> void:
 	var actor := Locomotion.new()
 	actor.name = "Omkar"
 	actor.wears_dhotar = true
+	actor.separate_wardrobe_items = separate_items
 	root.add_child(actor)
 	var animation_player := actor.animation_player
 	var locomotion := AnimationLibrary.new()

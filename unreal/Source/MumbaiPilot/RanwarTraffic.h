@@ -59,12 +59,16 @@ public:
     void Configure(UStaticMesh* Vehicle, TSubclassOf<AActor> NativeDriverClass, USkeletalMesh* FallbackDriver,
         ERanwarVehicleKind Kind, const FVector& Extent, const RanwarDriverPose::FAmbientCab* Cab);
     double GetRideHeight() const;
+    virtual FVector GetVelocity() const override { return LaneVelocity; }
+    void SetLaneVelocity(const FVector& Velocity) { LaneVelocity = Velocity; }
     const AActor* GetNativeDriverVisual() const { return NativeDriverVisual.Get(); }
 
 protected:
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
+    FVector LaneVelocity = FVector::ZeroVector;
+
     bool InstallNativeDriver(TSubclassOf<AActor> DriverClass, ERanwarVehicleKind Kind,
         const RanwarDriverPose::FAmbientCab* Cab);
 

@@ -785,16 +785,15 @@ def ertiga():
     cap(v, "Woven panoramic headliner", [(-1.846, .642, 1.544, .048), (-1.423, .682, 1.563, .061),
                                         (-.60, .699, 1.573, .061), headliner_join], "liner")
     cap(v, "Charcoal inner windshield header", [headliner_join, (.36, .638, 1.588, .043)], "plastic")
-    rear = windshield(v, "Tour M sloped rear glass", -2.061, .659, 1.123, -1.815, .636, 1.548)
+    rear, rear_clear = detail.rear_windscreen(v, grid, surround)
     face_window(v, "Liftgate", rear, -.036, .045, .049,
                 roof_join=(-1.849, .662, 1.562, .052),
                 pillar=((-2.056, .766, 1.130), (-1.785, .666, 1.558)))
-    detail.liftgate_glass_frit(v, rear, surround)
     detail.liftgate(v, grid, plate_at, terminal_edge)
     v.label("ERTIGA", (-2.182, .518, .902), (-1, 0, 0), .048, "chrome")
     v.label("TOUR M", (-2.182, -.489, .901), (-1, 0, 0), .045, "chrome")
     detail.spoiler(v, grid)
-    for row in rear[1:-1]:
+    for row in rear_clear[3:-3:3]:
         trace = [(x + .004, y, z) for x, y, z in row[1:-1]]
         v.tube("Rear glass defogger line", trace, "seam", .00075, smooth=False)
     for side in (-1, 1):

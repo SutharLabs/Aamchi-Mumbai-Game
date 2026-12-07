@@ -55,9 +55,9 @@ def make_cloud_mask(path):
                      + chunk(b"IDAT", zlib.compress(pixels, 6)) + chunk(b"IEND", b""))
 
 
-def new_material(name):
+def new_material(name, asset_directory=DESTINATION):
     material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-        name, DESTINATION, unreal.Material, unreal.MaterialFactoryNew())
+        name, asset_directory, unreal.Material, unreal.MaterialFactoryNew())
     if not material:
         raise RuntimeError(f"Could not create Ranwar environment material {name}.")
     return material
@@ -95,13 +95,23 @@ def cloud_finish(source, import_task, imported):
     task = import_task(path, DESTINATION, "BandraCloudMask")
     unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
     mask = imported(task, unreal.Texture2D)
-    material = new_material("BandraCloudSheet")
+    return build_cloud_sheet(mask)
+
+
+def build_cloud_sheet(mask, asset_directory=DESTINATION):
+    if not mask:
+        raise RuntimeError("The original Bandra cloud mask is missing.")
+    material = new_material("BandraCloudSheet", asset_directory)
     material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
     material.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
     material.set_editor_property("two_sided", True)
     editor = unreal.MaterialEditingLibrary
     sample = editor.create_material_expression(material, unreal.MaterialExpressionTextureSample, -740, 170)
     sample.set_editor_property("texture", mask)
+    wind = editor.create_material_expression(material, unreal.MaterialExpressionPanner, -960, 170)
+    wind.set_editor_property("speed_x", 0.00072)
+    wind.set_editor_property("speed_y", 0.00025)
+    editor.connect_material_expressions(wind, "", sample, "UVs")
     alpha = editor.create_material_expression(material, unreal.MaterialExpressionScalarParameter, -740, 350)
     alpha.set_editor_property("parameter_name", "CloudOpacity")
     alpha.set_editor_property("default_value", 0.52)

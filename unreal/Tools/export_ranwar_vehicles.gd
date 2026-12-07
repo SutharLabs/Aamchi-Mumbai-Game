@@ -59,7 +59,10 @@ func _export_vehicle(asset_name: String, kind: StringName, output: String) -> Er
 			return ERR_INVALID_DATA
 		if not finishes.has(material):
 			var finish := material.duplicate() as StandardMaterial3D
-			finish.resource_name = "%s_Finish_%02d" % [asset_name, finishes.size()]
+			if material.resource_name.begins_with(asset_name + "_"):
+				finish.resource_name = material.resource_name
+			else:
+				finish.resource_name = "%s_Finish_%02d" % [asset_name, finishes.size()]
 			finishes[material] = finish
 	var ground := Vector3(0, ground_y, 0)
 	var result := _write_glb(asset_name, parts, ground, finishes, output)

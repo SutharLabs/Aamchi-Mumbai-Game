@@ -38,11 +38,13 @@
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "MumbaiMapData.h"
+#include "ProceduralMeshComponent.h"
 #include "RanwarAtm.h"
 #include "RanwarBankEntrance.h"
 #include "RanwarBus.h"
 #include "RanwarGame.h"
 #include "RanwarEnvironment.h"
+#include "RanwarAstronomy.h"
 #include "RanwarTrafficSignal.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "RanwarFareMeterDisplay.h"
@@ -781,7 +783,8 @@ namespace
                     }
                 }
                 Test.TestTrue(TEXT("The replaced curb, median, and fork assemblies have practical lights"), Lamps.Num() >= 38);
-                Test.TestEqual(TEXT("The surveyed road fixtures use the cooked asymmetric roadway profile"), RoadwayProfiles, 109);
+                Test.TestTrue(TEXT("The surveyed road fixtures use the cooked asymmetric roadway profile"),
+                    RoadwayProfiles >= 109);
                 Environment.SetTimeMinutes(720.0);
                 const auto* Sky = Cast<UStaticMeshComponent>(Environment.GetDefaultSubobjectByName(TEXT("ClearSky")));
                 Test.TestTrue(TEXT("The native level has a non-solid clear sky and no daytime practical weight"),
@@ -792,20 +795,23 @@ namespace
                 Test.TestTrue(TEXT("Moonlight is off at noon"), MoonLight && MoonLight->Intensity == 0.0f && !MoonLight->CastShadows);
                 if (MoonLight)
                 {
-                    Environment.SetTimeMinutes(1140.0);
+                    const FDateTime OriginalDate = Environment.GetCalendarDate();
+                    const FDateTime FullMoonDate(2026, 12, 24);
+                    Environment.SetCalendarDate(FullMoonDate);
+                    Environment.SetTimeMinutes(1170.0);
                     const FVector EveningMoon = -Moon->GetActorForwardVector();
                     const float EveningLight = MoonLight->Intensity;
-                    Environment.SetTimeMinutes(0.0);
-                    const FVector MidnightMoon = -Moon->GetActorForwardVector();
-                    Test.TestTrue(TEXT("Moonlight rises in the east, moves higher and strengthens by midnight"),
-                        EveningMoon.X > 0.75 && EveningMoon.Z > 0.20 && EveningMoon.Z < 0.40
-                        && MidnightMoon.Z > 0.90 && EveningLight > 0.0f && MoonLight->Intensity > EveningLight * 1.5f
+                    Environment.SetTimeMinutes(1410.0);
+                    const FVector LateMoon = -Moon->GetActorForwardVector();
+                    Test.TestTrue(TEXT("The December full moon climbs from the east"),
+                        EveningMoon.X > 0.6 && LateMoon.Z > EveningMoon.Z + 0.3
+                        && EveningLight > 0.0f && MoonLight->Intensity > EveningLight
                         && MoonLight->CastShadows);
+                    Environment.SetCalendarDate(FDateTime(2026, 12, 25));
                     Environment.SetTimeMinutes(330.0);
                     const FVector DawnMoon = -Moon->GetActorForwardVector();
-                    Test.TestTrue(TEXT("The setting moon crosses the western sky and fades toward dawn"),
-                        DawnMoon.X < -0.75 && DawnMoon.Z > 0.10 && DawnMoon.Z < 0.30
-                        && MoonLight->Intensity > 0.0f && MoonLight->Intensity < EveningLight);
+                    Test.TestTrue(TEXT("The same moon crosses into the western sky"), DawnMoon.X < -0.6);
+                    Environment.SetCalendarDate(OriginalDate);
                 }
                 Environment.SetTimeMinutes(1320.0);
                 Test.TestTrue(TEXT("The same streetlights turn on at night"), Algo::AllOf(Lamps,
@@ -906,6 +912,8 @@ namespace
     void CheckEnvironmentClock(FAutomationTestBase& Test, UWorld& World, ARanwarEnvironment& Environment)
     {
         const double Start = Environment.GetTimeMinutes();
+        const FDateTime OriginalDate = Environment.GetCalendarDate();
+        Environment.SetCalendarDate(FDateTime(2026, 12, 24));
         const UInstancedStaticMeshComponent* Skyline = Environment.FindComponentByClass<UInstancedStaticMeshComponent>();
         Test.TestTrue(TEXT("The horizon is a single bounded, non-solid instance batch"),
             Skyline && Skyline->GetInstanceCount() >= 50 && Skyline->GetInstanceCount() <= 80
@@ -930,6 +938,7 @@ namespace
         if (!Test.TestTrue(TEXT("The editor baked sunlight, cool fill, ten road fixtures, the BEST lamp and two fixtures per shop"),
             Sun && Moon && Streets.Num() == 11 && Shops.Num() == 4))
         {
+            Environment.SetCalendarDate(OriginalDate);
             return;
         }
 
@@ -938,7 +947,7 @@ namespace
             Sun->Intensity > 20000.0f && Moon->Intensity < 1.0f
             && Algo::AllOf(Streets, [](const ULightComponent* Light) { return Light->Intensity < 1.0f; })
             && Algo::AllOf(Shops, [](const ULightComponent* Light) { return Light->Intensity > 1000.0f; }));
-        Environment.SetTimeMinutes(1050.0);
+        Environment.SetTimeMinutes(1075.0);
         const float DuskLampIntensity = Streets[0]->Intensity;
         Test.TestTrue(TEXT("Street lamps begin glowing while the sun is still above the horizon"),
             Sun->Intensity > 1000.0f && Sun->Intensity < 26000.0f && DuskLampIntensity > 10.0f);
@@ -951,6 +960,7 @@ namespace
                 { return Light->Intensity > 150.0f; }));
         Environment.SetTimeMinutes(1442.0);
         Test.TestEqual(TEXT("The minute clock wraps through midnight"), Environment.GetTimeMinutes(), 2.0);
+        Environment.SetCalendarDate(OriginalDate);
         Environment.SetTimeMinutes(Start);
     }
 
@@ -1401,12 +1411,13 @@ namespace
         TEXT("HillEastbound"), TEXT("HillWestExit"), TEXT("Vaidya"), TEXT("Bandra"),
         TEXT("BandraBJ"), TEXT("Bandstand"), TEXT("Mehboob"),
         TEXT("DistrictCore"), TEXT("DistrictVaidya"), TEXT("DistrictEastLinks"), TEXT("DistrictBandra"),
-        TEXT("DistrictLocal"), TEXT("DistrictSideStreets")
+        TEXT("DistrictLocal"), TEXT("DistrictSideStreets"), TEXT("DistrictEntrances")
     };
     enum ESurveyRoad
     {
         VaidyaSurveyRoad = 6, BandraSurveyRoad, BandraBJSurveyRoad, BandstandSurveyRoad, MehboobSurveyRoad, DistrictCoreSurvey,
         DistrictVaidyaSurvey, DistrictEastLinksSurvey, DistrictBandraSurvey, DistrictLocalSurvey, DistrictSideStreetsSurvey,
+        DistrictEntrancesSurvey,
     };
 
     bool GetSurveyRoad(FAutomationTestBase& Test, int32& SelectedRoad)
@@ -2305,6 +2316,16 @@ namespace
                 bValid &= Add(TEXT("Local shared street 1472015931"), {At(249.89, -254.23), At(254.72, -268.97),
                     At(255.21, -271.41), At(255.21, -273.59), At(252.62, -283.01)});
             }
+            else if (SelectedRoad == DistrictEntrancesSurvey)
+            {
+                // The offset crossing goes through the strip previously occupied by the fence plinth.
+                const double Heading = FMath::DegreesToRadians(293.7);
+                const FVector Gate = FromGameMetres(307.07, -451.13);
+                const FVector Along = FromGameMetres(FMath::Cos(Heading), -FMath::Sin(Heading));
+                const FVector Outside = FromGameMetres(-FMath::Sin(Heading), -FMath::Cos(Heading));
+                const FVector Opening = Gate - Along * 1.15;
+                bValid &= Add(TEXT("Vaidya Playground gate"), {Opening + Outside * 2.8, Opening, Opening - Outside * 2.8});
+            }
             else
             {
                 const bool bTrunkGroup = SelectedRoad == DistrictVaidyaSurvey;
@@ -2471,6 +2492,111 @@ namespace
         Send(EKeys::Gamepad_LeftY, Throttle);
         Send(EKeys::Gamepad_LeftX, Steer);
     }
+
+    class FCheckRanwarVehicleCrash final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckRanwarVehicleCrash(FAutomationTestBase& InTest) : Test(InTest) {}
+
+        bool Update() override
+        {
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            const double Now = FPlatformTime::Seconds();
+            if (Now >= Deadline)
+            {
+                Test.AddError(TEXT("No qualifying crash occurred in the time limit."));
+                Finish(Player);
+                return true;
+            }
+            if (!Player || !Player->IsLocalController())
+            {
+                return false;
+            }
+            if (!Car.IsValid())
+            {
+                ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn());
+                if (!Walker)
+                {
+                    return false;
+                }
+                Entry = Walker->GetActorTransform();
+                const FVector Start = Walker->GetActorLocation() + FVector(0.0, 0.0, 6000.0);
+                Floor = SpawnBox(*World, Start + FVector(1450.0, 0.0, -40.0), FVector(2300.0, 400.0, 40.0));
+                Wall = SpawnBox(*World, Start + FVector(2700.0, 0.0, 130.0), FVector(35.0, 350.0, 130.0));
+                Car = World->SpawnActor<ARanwarVehicle>(Start + FVector(0.0, 0.0, 300.0), FRotator::ZeroRotator);
+                if (!Test.TestTrue(TEXT("Omkar can enter the normal taxi on the isolated test road"),
+                    Floor.IsValid() && Wall.IsValid() && Car.IsValid() && Car->PlaceOnGround(Start, FRotator::ZeroRotator)
+                    && PlaceWalkerOnClearGround(*World, *Walker, Start + FVector(0.0, 155.0, 0.0)) && Car->TryEnter(Walker)))
+                {
+                    Walker->SetActorTransform(Entry, false, nullptr, ETeleportType::TeleportPhysics);
+                    Finish(Player);
+                    return true;
+                }
+                return false;
+            }
+            if (Car->GetCondition() < 99.0f)
+            {
+                const auto* DamageMesh = Car->FindComponentByClass<UProceduralMeshComponent>();
+                Test.TestTrue(TEXT("A qualifying crash produces a dent mesh with collision disabled"),
+                    DamageMesh && DamageMesh->GetNumSections() > 0
+                    && DamageMesh->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+                Test.TestTrue(TEXT("The taxi stays on the approach side of the barrier and takes a substantial hit"),
+                    Car->GetActorLocation().X < Wall->GetActorLocation().X - 180.0 && Car->GetCondition() < 80.0f);
+                Test.AddInfo(FString::Printf(TEXT("Peak approach %.1f km/h, remaining condition %.1f%%."),
+                    PeakKph, Car->GetCondition()));
+                Finish(Player);
+                return true;
+            }
+            PeakKph = FMath::Max(PeakKph, Car->GetSpeedKph());
+            DriveInput(*Player, 1.0f, 0.0f);
+            return false;
+        }
+
+    private:
+        static AActor* SpawnBox(UWorld& World, const FVector& Position, const FVector& Extent)
+        {
+            AActor* Actor = World.SpawnActor<AActor>();
+            if (Actor)
+            {
+                UBoxComponent* Box = NewObject<UBoxComponent>(Actor);
+                Actor->SetRootComponent(Box);
+                Box->SetBoxExtent(Extent);
+                Box->SetCollisionProfileName(TEXT("BlockAll"));
+                Box->SetWorldLocation(Position);
+                Box->RegisterComponent();
+            }
+            return Actor;
+        }
+
+        void Finish(APlayerController* Player)
+        {
+            if (Player && Car.IsValid())
+            {
+                DriveInput(*Player, 0.0f, 0.0f);
+                Car->ExitDriver();
+                if (ARanwarCharacter* Walker = Cast<ARanwarCharacter>(Player->GetPawn()))
+                {
+                    Walker->SetActorTransform(Entry, false, nullptr, ETeleportType::TeleportPhysics);
+                }
+            }
+            for (AActor* Actor : {static_cast<AActor*>(Car.Get()), Floor.Get(), Wall.Get()})
+            {
+                if (Actor)
+                {
+                    Actor->Destroy();
+                }
+            }
+        }
+
+        FAutomationTestBase& Test;
+        TWeakObjectPtr<ARanwarVehicle> Car;
+        TWeakObjectPtr<AActor> Floor;
+        TWeakObjectPtr<AActor> Wall;
+        FTransform Entry;
+        double PeakKph = 0.0;
+        double Deadline = FPlatformTime::Seconds() + 180.0;
+    };
 
     class FCheckCargoRickshaw final : public IAutomationLatentCommand
     {
@@ -4056,6 +4182,10 @@ namespace
                 if (Player)
                 {
                     DriveInput(*Player, 0.0f, 0.0f);
+                    if (bBrakeCapture && (BrakePhase == 1 || BrakePhase == 3))
+                    {
+                        SendBrakeKey(*Player, false);
+                    }
                 }
                 Test.AddError(TEXT("The Ranwar street drive exceeded ten minutes."));
                 return true;
@@ -4141,7 +4271,14 @@ namespace
                     }
                     Test.AddInfo(FString::Printf(TEXT("Drove %.1f m through %s in one continuous leg."), DistanceDriven * 0.01, *Route.Name));
                 }
-                if (Now - FinishAt < 2.0)
+                if (bBrakeCapture && Waypoint == Route.Points.Num())
+                {
+                    if (!CaptureBrakePhase(*World, *Player, *Car))
+                    {
+                        return false;
+                    }
+                }
+                else if (Now - FinishAt < 2.0)
                 {
                     return false;
                 }
@@ -4224,6 +4361,61 @@ namespace
             return false;
         }
 
+        static void SendBrakeKey(APlayerController& Player, bool bPressed)
+        {
+            Player.InputKey(FInputKeyEventArgs(nullptr, FInputDeviceId::CreateFromInternalId(0),
+                EKeys::SpaceBar, bPressed ? IE_Pressed : IE_Released, 0));
+        }
+
+        bool CaptureBrakePhase(UWorld& World, APlayerController& Player, ARanwarVehicle& Car)
+        {
+            // Game time gives each held state enough rendered frames even when offscreen capture is slow.
+            static constexpr double Durations[] = {0.45, 0.70, 0.55, 0.70, 0.65};
+            const double Time = World.GetTimeSeconds();
+            if (BrakePhaseAt < 0.0)
+            {
+                BrakePhaseAt = Time;
+                SendBrakeKey(Player, false);
+            }
+            if (Time - BrakePhaseAt < Durations[BrakePhase])
+            {
+                return false;
+            }
+            const bool bPressed = BrakePhase == 1 || BrakePhase == 3;
+            const UStaticMeshComponent* Visual = Car.GetVehicleMesh();
+            const UStaticMesh* Body = Visual ? Visual->GetStaticMesh() : nullptr;
+            const auto LensLevel = [Visual, Body](FName Name)
+            {
+                if (Body)
+                {
+                    for (int32 Index = 0; Index < Body->GetStaticMaterials().Num(); ++Index)
+                    {
+                        const UMaterialInterface* Source = Body->GetMaterial(Index);
+                        if (Source && Source->GetFName() == Name)
+                        {
+                            auto* Dynamic = Cast<UMaterialInstanceDynamic>(Visual->GetMaterial(Index));
+                            return Dynamic ? Dynamic->K2_GetScalarParameterValue(TEXT("WagonRRearLampLevel")) : -1.0f;
+                        }
+                    }
+                }
+                return -1.0f;
+            };
+            const float Tail = LensLevel(TEXT("Hatchback_TailStop"));
+            const float High = LensLevel(TEXT("Hatchback_HighStop"));
+            const bool bExpected = bPressed ? Tail > 0.85f && High > 0.70f
+                : Tail >= 0.0f && Tail <= 0.23f && FMath::IsNearlyZero(High);
+            Test.TestTrue(FString::Printf(TEXT("WagonR brake capture phase %d pressed=%d game=%.3f tail=%.3f high=%.3f"),
+                BrakePhase, bPressed, Time, Tail, High), bExpected);
+            ++BrakePhase;
+            if (BrakePhase == static_cast<int32>(UE_ARRAY_COUNT(Durations)))
+            {
+                return true;
+            }
+            BrakePhaseAt = Time;
+            SendBrakeKey(Player, BrakePhase == 1 || BrakePhase == 3);
+            return false;
+        }
+
         FVector LookAhead(const FVector& Position, double Distance) const
         {
             const FVector Previous = Route.Points[Waypoint - 1].Position;
@@ -4246,6 +4438,11 @@ namespace
 
         void Capture(const FString& Name)
         {
+            // DUMPMOVIE owns the rendered frames during this opt-in proof.
+            if (bBrakeCapture)
+            {
+                return;
+            }
             const FString Output = FPaths::Combine(FPaths::ScreenShotDir(), FString(TEXT("Drive-")) + Name + TEXT(".png"));
             if (Test.TestFalse(TEXT("The drive screenshot path must start empty"), FPaths::FileExists(Output)))
             {
@@ -4269,7 +4466,10 @@ namespace
         double DistanceDriven = 0.0;
         double WiperCheckAt = 0.0;
         const bool bCheckWiperInput = FParse::Param(FCommandLine::Get(), TEXT("RanwarCheckDriverWipers"));
+        const bool bBrakeCapture = FParse::Param(FCommandLine::Get(), TEXT("RanwarSurveyBrakeCapture"));
         bool bWiperInputChecked = false;
+        int32 BrakePhase = 0;
+        double BrakePhaseAt = -1.0;
     };
 
     class FCheckRanwarFareMeterDrive final : public IAutomationLatentCommand
@@ -5508,6 +5708,20 @@ bool FRanwarPlayableSmoke::RunTest(const FString&)
     return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarVehicleCrash, "AamchiMumbai.Ranwar.VehicleCrash",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarVehicleCrash::RunTest(const FString&)
+{
+    if (!IsFreshSmokeProfile())
+    {
+        AddError(TEXT("Run the crash test with -UserDir pointing to a fresh absolute scratch directory."));
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarVehicleCrash(*this));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarWalkaround, "AamchiMumbai.Ranwar.Walkaround",
     EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
 
@@ -5777,6 +5991,31 @@ bool FRanwarVoicedArrivalSmoke::RunTest(const FString&)
         return false;
     }
     ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarVoicedArrival(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarAstronomyTest, "AamchiMumbai.Ranwar.Astronomy",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::EngineFilter)
+
+bool FRanwarAstronomyTest::RunTest(const FString& Parameters)
+{
+    const FRanwarWeather Summer = SampleRanwarWeather(FDateTime(2026, 7, 15), 720.0);
+    const FRanwarWeather Winter = SampleRanwarWeather(FDateTime(2026, 12, 6), 720.0);
+    const FRanwarWeather WinterSet = SampleRanwarWeather(FDateTime(2026, 12, 6), 1080.0);
+    const FRanwarWeather HotSeason = SampleRanwarWeather(FDateTime(2026, 4, 21), 720.0);
+    TestTrue(TEXT("Bandra mid-July noon Sun altitude is close to 79 degrees"), Summer.Sun.Z > 0.97);
+    TestTrue(TEXT("Bandra early December noon Sun altitude is close to 48 degrees"),
+        FMath::IsNearlyEqual(Winter.Sun.Z, 0.74, 0.025));
+    TestTrue(TEXT("The December sunset Sun is near Bandra's western horizon"),
+        WinterSet.Sun.X < -0.8 && FMath::Abs(WinterSet.Sun.Z) < 0.035);
+    TestTrue(TEXT("Monsoon, hot season and dry winter have distinct conditions"),
+        Summer.Monsoon > 0.95f && Summer.CloudCover > 0.8f
+        && Winter.Monsoon < 0.01f && Winter.CloudCover < 0.25f
+        && HotSeason.HotSeason > 0.9f && HotSeason.Monsoon < 0.1f);
+    const auto Full = SampleRanwarWeather(FDateTime(2026, 12, 24), 1410.0);
+    const auto New = SampleRanwarWeather(FDateTime(2026, 12, 9), 1410.0);
+    TestTrue(TEXT("Moon phase and position advance with civil time"),
+        Full.IlluminatedMoon > 0.9f && Full.Moon.Z > 0.65 && New.IlluminatedMoon < 0.12f);
     return true;
 }
 

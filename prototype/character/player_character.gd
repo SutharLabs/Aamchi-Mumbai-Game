@@ -47,6 +47,7 @@ const CAST_SKIN: Array[Color] = [Color("ad775a"), Color("a86d52"), Color("bd886b
 @export var wears_dhotar := false
 @export var wears_overshirt := false
 @export var wears_kurta_with_dupatta := false
+@export var separate_wardrobe_items := false
 @export_enum("Side part", "Braid", "Bob") var kurta_hair_style: int = 0
 @export_enum("Automatic", "Ravi", "Kavita") var face_variant := "Automatic"
 
@@ -55,6 +56,7 @@ var skeleton := Skeleton3D.new()
 var _bone_ids: Dictionary[String, int] = {}
 var _joints: Dictionary[String, Vector3] = {}
 var _surface := SurfaceTool.new()
+var _wardrobe_items: Dictionary[StringName, SurfaceTool] = {}
 var _skin := OMKAR_SKIN
 var _omkar_style := false
 var _avatar_gender := ""
@@ -208,19 +210,40 @@ func _build_body() -> void:
 			_omkar_scan_material.normal_texture = OMKAR_SCAN_NORMAL
 			_omkar_scan_material.roughness_texture = OMKAR_SCAN_ROUGHNESS
 		material = _omkar_scan_material
-	_surface.generate_normals()
-	_surface.index()
-	_surface.generate_tangents()
-	_surface.set_material(material)
+	var skin := skeleton.create_skin_from_rest_transforms()
+	_add_skinned_surface(&"ClothedBody", _surface, material, skin)
+	for item_name: StringName in _wardrobe_items:
+		_add_skinned_surface(item_name, _wardrobe_items[item_name], material, skin)
+	_wardrobe_items.clear()
+
+
+func _add_skinned_surface(visual_name: StringName, surface: SurfaceTool,
+		material: Material, skin: Skin) -> void:
+	surface.generate_normals()
+	surface.index()
+	surface.generate_tangents()
+	surface.set_material(material)
 	var visual := MeshInstance3D.new()
-	visual.name = "ClothedBody"
-	visual.mesh = _surface.commit()
-	_surface.clear()
-	visual.skin = skeleton.create_skin_from_rest_transforms()
+	visual.name = visual_name
+	visual.mesh = surface.commit()
+	surface.clear()
+	visual.skin = skin
 	visual.skeleton = NodePath("../Skeleton3D")
 	# The skinned bounds include limbs during locomotion and the head during idle.
 	visual.custom_aabb = AABB(Vector3(-1.25, -0.55, -1.3), Vector3(2.5, 2.7, 2.6))
 	add_child(visual)
+
+
+func _build_wardrobe_item(item_name: StringName, build_item: Callable) -> void:
+	if not separate_wardrobe_items:
+		build_item.call()
+		return
+	var body_surface := _surface
+	_surface = SurfaceTool.new()
+	_surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	build_item.call()
+	_wardrobe_items[item_name] = _surface
+	_surface = body_surface
 
 
 func _build_torso() -> void:
@@ -354,7 +377,7 @@ func _build_avatar_torso() -> void:
 		_ring(Vector3(0.002, 1.399, -0.071), 0.008, 0.003, "Chest", "Neck", 0.24),
 	], Vector3.UP, Vector3.RIGHT, 8, trim)
 	if feminine and _avatar_outfit == "traditional":
-		_build_dupatta()
+		_build_wardrobe_item(&"Dupatta", _build_dupatta)
 
 
 func _build_kurta_torso() -> void:
@@ -372,7 +395,7 @@ func _build_kurta_torso() -> void:
 		_ring(Vector3(0, 1.398, -0.005), 0.071, 0.060, "Chest", "Neck", 0.38),
 		_ring(Vector3(0, 1.404, -0.005), 0.0, 0.0, "Neck"),
 	], Vector3.UP, Vector3.RIGHT, 16, shirt_color, 0.027)
-	_build_dupatta()
+	_build_wardrobe_item(&"Dupatta", _build_dupatta)
 
 
 func _build_dupatta() -> void:
@@ -951,9 +974,18 @@ func _build_arm(side: float, label: String) -> void:
 		_ring(Vector3(side * 0.373, 1.350, 0.005), 0.052, 0.046, upper),
 		_ring(Vector3(side * 0.448, 1.350, 0.004), 0.040, 0.038, upper, lower, 0.52),
 		_ring(Vector3(side * 0.508, 1.350, 0.003), 0.045, 0.040, lower),
+	]
+	if face_variant == "Kavita" and wears_kurta_with_dupatta:
+		# The fixed kurta covers the upper arm. Keep only the skin that joins its cuff.
+		forearm = [
+			_ring(Vector3(side * 0.536, 1.350, 0.001), 0.0, 0.0, lower),
+			_ring(Vector3(side * 0.545, 1.350, 0.001), 0.033, 0.030, lower),
+			_ring(Vector3(side * 0.555, 1.350, 0.001), 0.034, 0.030, lower),
+		]
+	forearm.append_array([
 		_ring(Vector3(side * 0.603, 1.350, 0.001), 0.035, 0.031, lower),
 		_ring(Vector3(side * 0.666, 1.350, 0.002), 0.027, 0.026, lower, hand, 0.56),
-	]
+	])
 	if not use_scanned_hand:
 		forearm.append(_ring(Vector3(side * 0.668, 1.350, 0.002), 0.0, 0.0, hand))
 	_tube(forearm, outward, Vector3.UP, 10, _skin, 0.0, -1, false)
@@ -1158,6 +1190,16 @@ func _build_footwear(side: float, foot: String, toes: String) -> void:
 		_ring(Vector3(x, 0.030, -0.168), 0.047, 0.024, toes),
 		_ring(Vector3(x, 0.029, -0.189), 0.0, 0.0, toes),
 	], Vector3.FORWARD, Vector3.RIGHT, 12, foot_color, 0.0, -1, not wears_dhotar)
+	if wears_dhotar:
+		# Keep the actual foot on the body when the open sandal is removed.
+		var name_for_side := &"LeftChappal" if side < 0.0 else &"RightChappal"
+		_build_wardrobe_item(name_for_side, _build_footwear_details.bind(side, foot, toes, sole_color))
+	else:
+		_build_footwear_details(side, foot, toes, sole_color)
+
+
+func _build_footwear_details(side: float, foot: String, toes: String, sole_color: Color) -> void:
+	var x := side * 0.103
 	_tube([
 		_ring(Vector3(x, 0.016, 0.088), 0.0, 0.0, foot),
 		_ring(Vector3(x, 0.017, 0.064), 0.047, 0.014, foot),

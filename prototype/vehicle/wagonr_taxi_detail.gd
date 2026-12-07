@@ -34,6 +34,8 @@ var _paper_yellow := material("e5ae28", 0.56)
 var _lamp_clear := material("d7e1e4", 0.17, 0.18)
 var _smoke_lens := material("acb8bc", 0.25, 0.21)
 var _lamp_red := material("861b23", 0.32, 0.13)
+var _high_stop: StandardMaterial3D
+var _bumper_reflector: StandardMaterial3D
 var _amber := material("b86922", 0.37, 0.12)
 var _lamp_reflector := material("c7cbd0", 0.29, 0.45)
 var _lamp_return := material("b32c34", 0.26, 0.16)
@@ -61,6 +63,13 @@ func _init(host: Node3D, body_paint: StandardMaterial3D, roof_paint: StandardMat
 	_lamp_red.emission_enabled = true
 	_lamp_red.emission = Color("b82524")
 	_lamp_red.emission_energy_multiplier = 0.18
+	_high_stop = _lamp_red.duplicate() as StandardMaterial3D
+	_high_stop.emission_energy_multiplier = 0.0
+	_bumper_reflector = _lamp_red.duplicate() as StandardMaterial3D
+	_bumper_reflector.emission_enabled = false
+	_lamp_red.resource_name = "Hatchback_TailStop"
+	_high_stop.resource_name = "Hatchback_HighStop"
+	_bumper_reflector.resource_name = "Hatchback_BumperReflector"
 	_lamp_clear.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_lamp_clear.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_lamp_clear.albedo_color.a = 0.35
@@ -508,6 +517,10 @@ func get_brake_material() -> StandardMaterial3D:
 	return _lamp_red
 
 
+func get_high_stop_material() -> StandardMaterial3D:
+	return _high_stop
+
+
 func _front_point(point: Vector3, projection: float) -> Vector3:
 	# Fit lenses and trim to the same curved skin that carries deformation and broken lamps.
 	var origin := Vector3(point.x, point.y, -2.0)
@@ -642,7 +655,7 @@ func _fascia_hardware() -> void:
 		_rounded("PlateLampDiffuser", Vector3(x, 0.220, 1.832), Vector3(0.031, 0.004, 0.006), 0.001, _smoke_lens)
 	_badge("RearMarutiStyleEmblem", Vector3(0, 0.355, 1.825), false)
 	_rounded("HighStopLampHousing", Vector3(0, 0.976, 1.542), Vector3(0.243, 0.049, 0.022), 0.012, _vinyl)
-	_rounded("HighStopLampLens", Vector3(0, 0.975, 1.554), Vector3(0.212, 0.021, 0.007), 0.004, _lamp_red)
+	_rounded("HighStopLampLens", Vector3(0, 0.975, 1.554), Vector3(0.212, 0.021, 0.007), 0.004, _high_stop)
 	for i in range(11):
 		var x := -0.095 + i * 0.019
 		_bar("HighStopLensPrism", Vector3(x, 0.969, 1.558), Vector3(x, 0.982, 1.558), 0.0011, _lamp_return)
@@ -656,7 +669,7 @@ func _fascia_hardware() -> void:
 		_rounded("RearBumperReflectorRecess", Vector3(side * 0.545, -0.102, 1.824),
 			Vector3(0.103, 0.025, 0.006), 0.004, _black_paint)
 		_rounded("RearBumperReflector", Vector3(side * 0.545, -0.102, 1.829),
-			Vector3(0.094, 0.019, 0.006), 0.004, _lamp_red)
+			Vector3(0.094, 0.019, 0.006), 0.004, _bumper_reflector)
 		for lateral: float in [0.215, 0.395]:
 			var at := Vector3(side * lateral, -0.061, 1.825)
 			_disc("RearParkingSensorSeal", at, 0.0090, 0.003, _edge_seal, Basis(Vector3.RIGHT, PI * 0.5), 16)

@@ -637,6 +637,13 @@ def remove_bandra_skyline_proxies(actors, axes, metadata):
     coast_length = math.hypot(coast_end.x - coast_start.x, coast_end.y - coast_start.y)
     coast_x = (coast_end.x - coast_start.x) / coast_length
     coast_y = (coast_end.y - coast_start.y) / coast_length
+    junction = metadata["bandra_junction"]
+    coast = [position(*point) for point in junction.get("coast", {}).get("shoreline_xz", [])]
+    peninsula = junction.get("peninsula", {}).get("scenery_bounds_xz")
+    if peninsula:
+        west, north, east, south = peninsula
+        inland_a = position(west, max(north, 392.791))
+        inland_b = position(east, south)
 
     environment, = [actor for actor in actors.get_all_level_actors() if isinstance(actor, unreal.RanwarEnvironment)]
     skyline = environment.get_editor_property("distant_buildings")
@@ -653,9 +660,15 @@ def remove_bandra_skyline_proxies(actors, axes, metadata):
         radius = 50.0 * math.hypot(transform.scale3d.x, transform.scale3d.y)
         x, y = center.x - coast_start.x, center.y - coast_start.y
         seaward = x * coast_x + y * coast_y >= -radius and x * coast_y - y * coast_x <= radius
+        if coast and coast[-1].x <= center.x <= coast[0].x:
+            a, b = next((a, b) for a, b in zip(coast, coast[1:]) if b.x <= center.x <= a.x)
+            water_edge = a.y + (b.y - a.y) * (center.x - a.x) / (b.x - a.x)
+            seaward = center.y - radius <= water_edge
         # The opaque skyline cubes belong beyond the authored streetscape.
         near_route = any(nearest_road_segment(center, route)[0] <= radius + 30000.0 for route in routes)
-        if seaward or near_route:
+        near_peninsula = peninsula and (inland_b.x - radius <= center.x <= inland_a.x + radius
+                                        and inland_b.y - radius <= center.y <= inland_a.y + radius)
+        if seaward or near_route or near_peninsula:
             obsolete.append(index)
             seaward_count += seaward
 
@@ -676,12 +689,18 @@ def main():
         raise RuntimeError("Run the Ranwar v1 importer from the game Unreal project.")
     sys.path.insert(0, str(project / "Tools"))
     from apply_ranwar_v1_facades import apply_facade_materials
-    from create_ranwar_level import GEOMETRY, add_geometry, create_materials, ground_arrival_civilian, safe_source
+    from create_ranwar_level import GEOMETRY, add_geometry, create_materials, ground_arrival_civilian, safe_source, spawn
     from import_model_library import import_feeder_pillar
+    from import_ranwar_vehicles import enable_wagonr_impact_geometry, import_detailed_vehicles
+    from install_bandra_details import install_bandra_details
+    from install_bandra_pedestrian import install_bandra_pedestrian
+    from install_bandra_surface_detail import install_bandra_surface_detail
+    from install_bandra_water import install_bandra_water
     from install_ranwar_banks import install_ranwar_banks
     from install_ranwar_clear_sky import install_clear_sky
     from install_ranwar_headlamp_optics import install_ranwar_headlamp_optics
     from install_ranwar_street_furniture import install_street_furniture
+    from install_ranwar_wet_surfaces import install_wet_surfaces
 
     root = project.parent
     source = (root / "builds/local/unreal-ranwar-v1").resolve()
@@ -727,16 +746,24 @@ def main():
     register_v1_parking(route, axes, json.loads(parking_source.read_text(encoding="utf-8")))
     register_wanton_cargo_rickshaw(route, axes, root)
     import_feeder_pillar(root, mesh_editor)
+    if import_detailed_vehicles(root, library_only=True, models=("ErtigaTourM",)) != 1:
+        raise RuntimeError("The Ertiga model library import did not produce its driving body and wipers.")
     tiles = import_tiles(actors, tile_source, points)
     apply_facade_materials(assets, asset_tools, require_vaidya=bool(manifest.get("vaidya_layout_sha256")))
+    install_wet_surfaces(actors, axes, tile_source, CONTENT)
+    install_bandra_surface_detail(assets, CONTENT)
     alignment, placements = align_tiles(tiles, points, axes)
     counts = configure_tiles(actors, assets, mesh_editor, tiles, placements, points)
     register_v1_routes(actors, route, traffic, axes, manifest, ground_arrival_civilian)
     register_vaidya_layout(traffic, axes, root, manifest, metadata, safe_source)
     register_bandra_junction(traffic, axes, metadata)
     remove_bandra_skyline_proxies(actors, axes, metadata)
+    install_bandra_pedestrian(actors, spawn, axes, metadata, ground_arrival_civilian, route)
+    install_bandra_details(actors, axes)
     install_clear_sky(actors, CONTENT)
+    install_bandra_water(actors, axes, metadata, CONTENT)
     install_ranwar_headlamp_optics()
+    enable_wagonr_impact_geometry(assets)
     install_street_furniture(actors, axes, root, manifest, metadata)
     register_wanton_lights(actors, axes)
     install_ranwar_banks(actors, axes, root)

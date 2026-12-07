@@ -15,6 +15,13 @@ COAST = (
     (-31.120, 246.863), (-28.077, 261.160), (-22.934, 302.949),
     (-6.693, 345.673), (27.263, 392.791),
 )
+# Continuation vertices from OSM coastline way 1459343479 close the north
+# and south scenery joins away from the playable route.
+SHORELINE = (
+    (-115.860, 214.170), (-87.510, 217.130), (-55.888, 221.324),
+    *COAST,
+    (95.780, 441.840), (173.740, 482.890), (202.600, 498.700),
+)
 WALL = (
     (15.4, 222.0), (12.7, 241.0), (11.4, 249.0), (12.0, 265.0),
     (11.05, 278.0), (10.35, 294.0), (9.6, 305.0), (10.2, 312.0),
@@ -63,7 +70,58 @@ BUILDINGS = (
     },
 )
 GROUND = 0.012
-WATER_LEVEL = -0.007
+WATER_LEVEL = -0.42
+NEARSHORE_WIDTH_M = 72.0
+# Model grades relative to the game road datum. Width and depth interpolate a
+# basalt shelf from the observed intertidal profile, pending elevation survey.
+SHELF_PROFILE = ((0.0, GROUND - 0.004), (3.0, -0.105), (7.2, -0.225),
+                 (12.4, -0.385), (20.0, -0.63), (33.0, -1.16))
+
+
+def make_rock_shelves(shore):
+    """Cut a tessellated rock shelf from the seaward side of the mapped edge."""
+    from shapely import constrained_delaunay_triangles
+    from shapely.geometry import Point, Polygon, box
+    from shapely.prepared import prep
+
+    def elevation(x, z):
+        point = Point(x, z)
+        distance = shore.distance(point)
+        station = shore.project(point)
+        lower, upper = next((a, b) for a, b in zip(SHELF_PROFILE, SHELF_PROFILE[1:])
+                            if distance <= b[0] + 0.00001)
+        mix = min(1.0, (distance - lower[0]) / (upper[0] - lower[0]))
+        # Continuous relief across strip joins, with dark hollows in the
+        # slab and a level seam against the already authored landward band.
+        relief = min(0.16, distance * 0.014) * (
+            0.65 * math.sin(station / 4.4 + distance * 0.24)
+            + 0.35 * math.sin(station / 2.7 - distance * 0.37)
+        )
+        return lower[1] + (upper[1] - lower[1]) * mix + relief
+
+    bands = []
+    inner = Polygon()
+    grid = 7.0
+    for width, _ in SHELF_PROFILE[1:]:
+        outer = shore.buffer(width, single_sided=True)
+        strip = outer.difference(inner)
+        xmin, zmin, xmax, zmax = strip.bounds
+        cuttable = prep(strip)
+        faces = []
+        # Intersect a small regular grid before triangulating so an entire
+        # 50 m chord cannot become one flat face or span multiple game tiles.
+        for row in range(math.floor(zmin / grid), math.ceil(zmax / grid)):
+            for col in range(math.floor(xmin / grid), math.ceil(xmax / grid)):
+                cell = box(col * grid, row * grid, (col + 1) * grid, (row + 1) * grid)
+                if not cuttable.intersects(cell):
+                    continue
+                for triangle in constrained_delaunay_triangles(strip.intersection(cell)).geoms:
+                    if triangle.area > 0.00001:
+                        faces.append(tuple((x, z, elevation(x, z))
+                                           for x, z in list(triangle.exterior.coords)[:-1]))
+        bands.append(faces)
+        inner = outer
+    return bands, inner
 
 
 def prepare_promenade(asphalt, walks, playable):
@@ -80,7 +138,19 @@ def prepare_promenade(asphalt, walks, playable):
 
     route = asphalt.union(walks)
     shore = LineString(COAST)
-    water = Polygon(((-76.0, COAST[0][1]), *COAST, (-76.0, COAST[-1][1])))
+    scenery_shore = LineString(SHORELINE)
+    shelves, bed = make_rock_shelves(scenery_shore)
+    public_clearance = route.buffer(0.25)
+    if bed.intersection(public_clearance).area > 0.001:
+        raise ValueError("The Bandstand rock shelves overlap public pavement.")
+    # The game-space ocean extends farther in the native runtime. Leave a
+    # bounded water surface here for other viewers of the shared area model.
+    water = scenery_shore.buffer(NEARSHORE_WIDTH_M, single_sided=True)
+    water = water.difference(public_clearance)
+    old_seaward_base = playable.intersection(water)
+    if old_seaward_base.difference(bed.buffer(0.002)).area > 0.015:
+        raise ValueError("Uncovered Bandstand ground extends beyond the rock shelf.")
+    coastal_ground = playable.difference(water)
     coast_land = Polygon((*COAST, (31.0, COAST[-1][1]), (22.5, COAST[0][1])))
     beach = shore.buffer(3.3, cap_style="flat").intersection(coast_land)
     planting_ground = coast_land.difference(unary_union((route.buffer(0.007), beach.buffer(0.002))))
@@ -208,7 +278,14 @@ def prepare_promenade(asphalt, walks, playable):
         "shore_planting": triangles(planting_ground.difference(apron)),
         "promenade_apron": triangles(apron),
         "shore_rock": triangles(beach.difference(route)),
-        "water": triangles(water.difference(route.buffer(0.25))),
+        "water": triangles(water),
+        "shore_shelves": shelves,
+        "coastal_ground": triangles(coastal_ground),
+        "coast": {"shoreline_xz": SHORELINE, "water_level_m": WATER_LEVEL,
+                  "nearshore_width_m": NEARSHORE_WIDTH_M,
+                  "shelf_area_m2": round(bed.area, 3), "water_area_m2": round(water.area, 3),
+                  "removed_seaward_base_m2": round(old_seaward_base.area, 3),
+                  "shelf_clearance_from_pavement_m": round(bed.distance(route), 3)},
         "plots": triangles(plots),
         "walls": wall_runs,
         "compound_walls": compound,
@@ -233,6 +310,17 @@ def build_promenade(plan, bucket, add, edge, *, plant=None):
         for triangle in plan[source]:
             material.face([(x, -z, height) for x, z in triangle], (0, 0, 1))
         add(material, "ground", solid=source in {"plots", "shore_planting", "promenade_apron"})
+
+    # Detached offshore scenery uses the same terrain section, and the
+    # shelves provide support behind the existing pedestrian clearance.
+    shelf_colors = ((0.15, 0.143, 0.132), (0.120, 0.118, 0.113),
+                    (0.091, 0.095, 0.090), (0.073, 0.081, 0.076),
+                    (0.057, 0.068, 0.064))
+    for index, faces in enumerate(plan.get("shore_shelves", ())):
+        stone = bucket(f"Coastal_Basalt_Shelf_{index}", shelf_colors[index], 0.92 - 0.09 * index)
+        for triangle in faces:
+            stone.face([(x, -z, height) for x, z, height in triangle], (0, 0, 1))
+        add(stone, "ground", solid=True)
 
     build_wall(plan["walls"], bucket, add, edge)
     build_compound_walls(plan["compound_walls"], bucket, add, edge)
@@ -413,7 +501,7 @@ def build_planting(plan, bucket, add):
     blooms = {name: [bucket(f"Coastal_Shrub_{name}_{index}", color, 0.9)
                      for index, color in enumerate(colors)] for name, colors in bloom_colors.items()}
     for x, z, radius, height in plan["rocks"]:
-        rounded_cluster(rng.choice(rock), (x, z), WATER_LEVEL - 0.06, radius, height, rng, 6)
+        rounded_cluster(rng.choice(rock), (x, z), GROUND - 0.13, radius, height, rng, 6)
     for spec in plan["understory"]:
         build_shrub(spec, rng, bark, leaves, blooms)
     for material in rock:

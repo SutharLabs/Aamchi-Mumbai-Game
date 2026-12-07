@@ -22,7 +22,10 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "GroomComponent.h"
 #include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/CommandLine.h"
 #include "Misc/PackageName.h"
+#include "Misc/Parse.h"
 #include "RanwarAudio.h"
 #include "RanwarBus.h"
 #include "RanwarEnvironment.h"
@@ -38,8 +41,65 @@
 
 namespace
 {
+    constexpr float WalkingFieldOfView = 78.0f;
+    constexpr float CloseWallWalkingFieldOfView = 86.0f;
+
     constexpr TCHAR MetaHumanFolder[] = TEXT("/Game/OmkarAssembled/r005/Omkar/");
     constexpr TCHAR PreviousMetaHumanFolder[] = TEXT("/Game/OmkarAssembled/r004/Omkar/");
+
+    constexpr double OmkarStandingHeightScale = 0.965;
+    constexpr float OmkarSkinBasecolorGain = 1.08f;
+    constexpr TCHAR OmkarSkinGainParameter[] = TEXT("Basecolor Global Multiply Post-Bake");
+
+    bool FindOmkarSkin(USkeletalMeshComponent& Mesh, FName MaterialName, int32& Slot,
+        FLinearColor& BasecolorMultiplier)
+    {
+        static const FHashedMaterialParameterInfo GainParameter(OmkarSkinGainParameter);
+        for (int32 Index = 0; Index < Mesh.GetNumMaterials(); ++Index)
+        {
+            const UMaterialInterface* Material = Mesh.GetMaterial(Index);
+            if (Material && Material->GetFName() == MaterialName)
+            {
+                Slot = Index;
+                return Material->GetVectorParameterValue(GainParameter, BasecolorMultiplier);
+            }
+        }
+        return false;
+    }
+
+    bool ApplyOmkarSkinTone(USkeletalMeshComponent& Body, USkeletalMeshComponent& Face)
+    {
+        int32 BodySlot = INDEX_NONE;
+        int32 FaceSlot = INDEX_NONE;
+        FLinearColor BodyMultiplier;
+        FLinearColor FaceMultiplier;
+        if (!FindOmkarSkin(Body, TEXT("MI_Body_Baked"), BodySlot, BodyMultiplier)
+            || !FindOmkarSkin(Face, TEXT("MI_Face_Skin_Baked_LOD5to7"), FaceSlot, FaceMultiplier))
+        {
+            return false;
+        }
+        UMaterialInstanceDynamic* BodySkin = UMaterialInstanceDynamic::Create(Body.GetMaterial(BodySlot), &Body);
+        UMaterialInstanceDynamic* FaceSkin = UMaterialInstanceDynamic::Create(Face.GetMaterial(FaceSlot), &Face);
+        if (!BodySkin || !FaceSkin)
+        {
+            return false;
+        }
+        static const FName GainParameter(OmkarSkinGainParameter);
+        const FLinearColor Gain(OmkarSkinBasecolorGain, OmkarSkinBasecolorGain, OmkarSkinBasecolorGain, 1.0f);
+        const FLinearColor BodyGain = BodyMultiplier * Gain;
+        const FLinearColor FaceGain = FaceMultiplier * Gain;
+        BodySkin->SetVectorParameterValue(GainParameter, BodyGain);
+        FaceSkin->SetVectorParameterValue(GainParameter, FaceGain);
+        const FHashedMaterialParameterInfo ParameterInfo(GainParameter);
+        if (!BodySkin->GetVectorParameterValue(ParameterInfo, BodyMultiplier) || !BodyMultiplier.Equals(BodyGain)
+            || !FaceSkin->GetVectorParameterValue(ParameterInfo, FaceMultiplier) || !FaceMultiplier.Equals(FaceGain))
+        {
+            return false;
+        }
+        Body.SetMaterial(BodySlot, BodySkin);
+        Face.SetMaterial(FaceSlot, FaceSkin);
+        return true;
+    }
 
     constexpr float WalkSpeed = 154.0f;
     constexpr float RunSpeed = 360.0f;
@@ -113,19 +173,20 @@ ARanwarCharacter::ARanwarCharacter()
     GetMesh()->SetRelativeLocation(FVector(0.0, 0.0, -84.0));
     GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
-    USpringArmComponent* Arm = CreateDefaultSubobject<USpringArmComponent>(TEXT("FollowArm"));
-    Arm->SetupAttachment(GetCapsuleComponent());
-    Arm->SetRelativeLocation(FVector(0.0, 0.0, 55.0));
-    Arm->TargetArmLength = 420.0f;
-    Arm->SocketOffset = FVector(0.0, -28.0, 28.0);
-    Arm->bUsePawnControlRotation = true;
-    Arm->bDoCollisionTest = true;
-    Arm->ProbeSize = 12.0f;
+    FollowArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("FollowArm"));
+    FollowArm->SetupAttachment(GetCapsuleComponent());
+    // A high pivot keeps a retracted boom near eye level. The offset lowers the normal view.
+    FollowArm->SetRelativeLocation(FVector(0.0, 0.0, 74.0));
+    FollowArm->TargetArmLength = 370.0f;
+    FollowArm->SocketOffset = FVector(0.0, -22.0, -7.0);
+    FollowArm->bUsePawnControlRotation = true;
+    FollowArm->bDoCollisionTest = true;
+    FollowArm->ProbeSize = 12.0f;
 
-    UCameraComponent* Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
-    Camera->SetupAttachment(Arm, USpringArmComponent::SocketName);
-    Camera->bUsePawnControlRotation = false;
-    Camera->SetFieldOfView(80.0f);
+    FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
+    FollowCamera->SetupAttachment(FollowArm, USpringArmComponent::SocketName);
+    FollowCamera->bUsePawnControlRotation = false;
+    FollowCamera->SetFieldOfView(WalkingFieldOfView);
 
     WalkTestMarker = CreateDefaultSubobject<USceneComponent>(TEXT("WalkTestMarker"));
     WalkTestMarker->SetupAttachment(GetCapsuleComponent());
@@ -156,6 +217,10 @@ void ARanwarCharacter::BeginPlay()
 void ARanwarCharacter::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    if (IsLocallyControlled())
+    {
+        UpdateWalkingCamera(DeltaSeconds);
+    }
     if (Health > 0.0f && IsPlayerControlled() && GetCharacterMovement()->IsMovingOnGround())
     {
         SafeGroundTransform = GetActorTransform();
@@ -171,8 +236,8 @@ void ARanwarCharacter::Tick(float DeltaSeconds)
         if (bNativeLocomotion)
         {
             const USkeletalMeshComponent* Avatar = GetAvatarBody();
-            const bool bLeftPlanted = Avatar->GetBoneLocation(TEXT("ball_l"), EBoneSpaces::ComponentSpace).Z < 4.5;
-            const bool bRightPlanted = Avatar->GetBoneLocation(TEXT("ball_r"), EBoneSpaces::ComponentSpace).Z < 4.5;
+            const bool bLeftPlanted = Avatar->GetBoneLocation(TEXT("ball_l"), EBoneSpaces::ComponentSpace).Z - FootGroundLift.X < 4.5;
+            const bool bRightPlanted = Avatar->GetBoneLocation(TEXT("ball_r"), EBoneSpaces::ComponentSpace).Z - FootGroundLift.Y < 4.5;
             if (bFootContactsInitialized && Traveled > 0.0)
             {
                 if (bLeftPlanted && !bLeftFootPlanted)
@@ -228,6 +293,18 @@ void ARanwarCharacter::Tick(float DeltaSeconds)
         LastRunStepPosition = -1.0;
         bFootContactsInitialized = false;
     }
+}
+
+void ARanwarCharacter::UpdateWalkingCamera(float DeltaSeconds)
+{
+    float TargetFieldOfView = WalkingFieldOfView;
+    if (FollowArm->IsCollisionFixApplied())
+    {
+        const double ClearDistance = FVector::Dist(FollowArm->GetComponentLocation(), FollowCamera->GetComponentLocation());
+        TargetFieldOfView = static_cast<float>(FMath::GetMappedRangeValueClamped(FVector2D(145.0, 275.0),
+            FVector2D(CloseWallWalkingFieldOfView, WalkingFieldOfView), ClearDistance));
+    }
+    FollowCamera->SetFieldOfView(FMath::FInterpTo(FollowCamera->FieldOfView, TargetFieldOfView, DeltaSeconds, 7.0f));
 }
 
 float ARanwarCharacter::TakeDamage(float DamageAmount, const FDamageEvent& DamageEvent,
@@ -382,8 +459,19 @@ bool ARanwarCharacter::TryLoadMetaHumanAppearance(const TCHAR* Folder)
         return false;
     }
     const FQuat Facing = FRotator(0.0, -Forward.Rotation().Yaw, 0.0).Quaternion();
-    const FTransform NormalizedBody(Facing,
+    const FTransform OriginalStandingBody(Facing,
         FVector(0.0, 0.0, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() - Bounds.Min.Z));
+#if WITH_DEV_AUTOMATION_TESTS
+    const bool bUseOriginalAppearance = FParse::Param(FCommandLine::Get(), TEXT("RanwarOmkarAppearanceOriginal"));
+#else
+    constexpr bool bUseOriginalAppearance = false;
+#endif
+    const bool bRefineAppearance = FCString::Strcmp(Folder, MetaHumanFolder) == 0 && !bUseOriginalAppearance;
+    const bool bCanScaleHeight = RelativeBody.GetRotation().GetUpVector().Equals(FVector::UpVector, 0.001);
+    const double StandingHeightScale = bRefineAppearance && bCanScaleHeight ? OmkarStandingHeightScale : 1.0;
+    const FTransform NormalizedBody(Facing,
+        FVector(0.0, 0.0, -GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() - Bounds.Min.Z * StandingHeightScale),
+        FVector(1.0, 1.0, StandingHeightScale));
     const FTransform OnFoot = RelativeBody.Inverse() * NormalizedBody;
     if (!Visual->AttachToComponent(GetCapsuleComponent(), FAttachmentTransformRules::KeepRelativeTransform))
     {
@@ -391,6 +479,21 @@ bool ARanwarCharacter::TryLoadMetaHumanAppearance(const TCHAR* Folder)
         return false;
     }
     Visual->SetActorRelativeTransform(OnFoot);
+    if (bRefineAppearance)
+    {
+        const bool bToneApplied = ApplyOmkarSkinTone(*Body, *Face);
+        const FTransform FaceRelativeToBody = Face->GetComponentTransform().GetRelativeTransform(Body->GetComponentTransform());
+        const FBox StandingBounds = Bounds + Face->GetSkeletalMeshAsset()->GetBounds().GetBox().TransformBy(FaceRelativeToBody);
+        const double OriginalHeight = StandingBounds.GetSize().Z;
+        const int32 Pelvis = Reference.FindBoneIndex(TEXT("pelvis"));
+        const FVector Hips = FAnimationRuntime::GetComponentSpaceTransformRefPose(Reference, Pelvis).GetLocation();
+        UE_LOG(LogTemp, Display,
+            TEXT("Ranwar: Omkar appearance Skin=%s Height=%.2f->%.2f cm PelvisShift=%.2f cm FootPlane=%.2f->%.2f cm."),
+            bToneApplied ? TEXT("applied") : TEXT("unavailable"), OriginalHeight, OriginalHeight * StandingHeightScale,
+            NormalizedBody.TransformPosition(Hips).Z - OriginalStandingBody.TransformPosition(Hips).Z,
+            OriginalStandingBody.TransformPosition(FVector(0.0, 0.0, Bounds.Min.Z)).Z,
+            NormalizedBody.TransformPosition(FVector(0.0, 0.0, Bounds.Min.Z)).Z);
+    }
     TInlineComponentArray<UGroomComponent*> Grooms(Visual);
     for (UGroomComponent* Groom : Grooms)
     {
@@ -534,6 +637,7 @@ void ARanwarCharacter::ResetLocomotion()
     Avatar->SetAnimInstanceClass(URanwarStrideAnimation::StaticClass());
     ActiveLoop = IdleLoop;
     LocomotionPosition = 0.0;
+    FootGroundLift = FVector2D::ZeroVector;
     PreviousLocomotionLocation = GetActorLocation();
     LastRunStepPosition = -1.0;
     DistanceSinceStep = 0.0;
@@ -575,7 +679,7 @@ double ARanwarCharacter::UpdateLocomotion(float DeltaSeconds)
     {
         Next = RunLoop.Get();
     }
-    else if (Speed > 13.0)
+    else if (Speed > (ActiveLoop == WalkLoop ? 8.0 : 15.0))
     {
         Next = WalkLoop.Get();
     }
@@ -596,6 +700,36 @@ double ARanwarCharacter::UpdateLocomotion(float DeltaSeconds)
         {
             Advance = Traveled / (bNativeLocomotion ? NativeSpeed * FootMotion.StrideScale : LegacySpeed);
         }
+    }
+    const auto* Movement = GetCharacterMovement();
+    if (bNativeLocomotion && Movement->IsMovingOnGround() && Movement->CurrentFloor.IsWalkableFloor())
+    {
+        static const FName FootBones[] = {TEXT("ball_l"), TEXT("ball_r")};
+        const USkeletalMeshComponent* Avatar = GetAvatarBody();
+        const double AvatarHeightScale = Avatar->GetComponentTransform().GetScale3D().Z;
+        const double FloorHeight = Movement->CurrentFloor.HitResult.ImpactPoint.Z;
+        FCollisionQueryParams Params(SCENE_QUERY_STAT(RanwarFootGround), false, this);
+        Params.AddIgnoredActor(MetaHumanVisual.Get());
+        for (int32 Side = 0; Side < UE_ARRAY_COUNT(FootBones); ++Side)
+        {
+            const FVector Foot = Avatar->GetBoneLocation(FootBones[Side]);
+            const double SwingHeight = Avatar->GetBoneLocation(FootBones[Side], EBoneSpaces::ComponentSpace).Z - FootGroundLift[Side];
+            const double Contact = 1.0 - FMath::SmoothStep(3.0, 12.0, SwingHeight);
+            constexpr double FootTraceHeight = 22.0;
+            const FVector GroundProbe(Foot.X, Foot.Y, FloorHeight);
+            FHitResult Hit;
+            const bool bGroundAhead = Contact > 0.0 && GetWorld()->LineTraceSingleByObjectType(Hit,
+                GroundProbe + FVector::UpVector * FootTraceHeight, GroundProbe - FVector::UpVector * FootTraceHeight,
+                FCollisionObjectQueryParams(ECC_WorldStatic), Params);
+            const double Lift = bGroundAhead && Hit.ImpactNormal.Z > 0.8
+                ? FMath::Clamp(Hit.ImpactPoint.Z - FloorHeight, -8.0, 8.0) * Contact / AvatarHeightScale : 0.0;
+            FootGroundLift[Side] = FMath::Lerp(FootGroundLift[Side], Lift, 1.0 - FMath::Exp(-12.0 * DeltaSeconds));
+        }
+        FootMotion.Lift = FootGroundLift;
+    }
+    else
+    {
+        FootGroundLift = FVector2D::ZeroVector;
     }
     if (ActiveLoop != Next)
     {

@@ -72,17 +72,17 @@ def projected_patch(v, label, outline, radii, surface, finish, *, reverse=False)
 
 
 FRONT_DOOR_OUTER = (
-    (1.024, .781, 1.059), (.871, .765, 1.213), (.724, .750, 1.429), (.561, .734, 1.548),
-    (.502, .728, 1.591), (.456, .724, 1.612), (.413, .722, 1.625),
-    (.322, .718, 1.652), (.248, .722, 1.650), (.163, .726, 1.650),
+    (1.024, .781, 1.059), (.863, .772, 1.245), (.701, .753, 1.443), (.534, .726, 1.542),
+    (.481, .713, 1.590), (.423, .696, 1.619), (.374, .683, 1.634),
+    (.300, .695, 1.654), (.237, .720, 1.651), (.163, .726, 1.650),
     (.069, .730, 1.650), (-.049, .732, 1.643), (-.119, .733, 1.638),
     (-.110, .742, 1.565), (-.100, .821, 1.229), (-.091, .847, 1.106),
     (.206, .852, 1.090), (.693, .838, 1.065), (1.024, .781, 1.059),
 )
 FRONT_DOOR_GLASS = (
-    (.926, .784, 1.104), (.812, .769, 1.230), (.674, .752, 1.405), (.518, .737, 1.521),
-    (.463, .732, 1.562), (.425, .729, 1.581), (.387, .730, 1.594),
-    (.310, .732, 1.621), (.245, .730, 1.621), (.159, .731, 1.620),
+    (.926, .784, 1.104), (.804, .773, 1.250), (.653, .755, 1.424), (.495, .731, 1.518),
+    (.447, .720, 1.559), (.397, .706, 1.587), (.349, .697, 1.601),
+    (.283, .705, 1.622), (.224, .723, 1.622), (.159, .731, 1.620),
     (.077, .732, 1.619), (-.068, .735, 1.620), (-.074, .738, 1.601),
     (-.080, .749, 1.570), (-.058, .816, 1.237), (-.060, .834, 1.128),
     (.226, .837, 1.118), (.753, .823, 1.094), (.926, .784, 1.104),
@@ -103,17 +103,23 @@ def front_door_curve(controls, side):
     return outline
 
 
-def windscreen_point(height, across):
-    # Map each upper corner onto an elliptical fillet. The top and side arrive
-    # at the same tangent, which keeps the corner round from oblique views.
-    corner_width, corner_height = .105, .135
+def upper_glass_roll(height, across, corner_width, corner_height):
     u = max(0., (abs(across) - (1 - corner_width)) / corner_width)
     v = max(0., (height - (1 - corner_height)) / corner_height)
     across = math.copysign(
         abs(across) - corner_width * u * (1 - math.sqrt(1 - .5 * v * v)), across)
     height -= corner_height * v * (1 - math.sqrt(1 - .5 * u * u))
+    return height, across
 
-    width = .737 - .081 * height + .008 * math.sin(math.pi * height)
+
+def windscreen_point(height, across):
+    # The wider fillet follows the upper turn visible in the front photo.
+    # Limit the extra taper to the upper screen, clear of the lower wiping area.
+    height, across = upper_glass_roll(height, across, .147, .157)
+
+    taper = min(1., max(0., (height - .38) / .62))
+    taper = taper*taper*(3 - 2*taper)
+    width = .737 - .081 * height + .008 * math.sin(math.pi * height) - .061*taper
     square = across * across
     upper = max(0., (height - .65) / .35)
     upper = upper * upper * (3 - 2 * upper)
@@ -121,7 +127,7 @@ def windscreen_point(height, across):
     x = 1.027 - (.565 / .535) * base - .038 * square - upper * (.015 + .009 * square)
     # Two photo views support a shallower centre rise while keeping the side
     # edge and the glass-to-pillar fillets at their fitted positions.
-    z = 1.072 + base + .012 * square + upper * (.022 - .031 * square - .008 * (1 - square) ** 2)
+    z = 1.072 + base + .012 * square + upper * (.021 - .032 * square - .008 * (1 - square) ** 2)
     return x, width * across, z
 
 
@@ -148,7 +154,10 @@ def front_windscreen(v, grid):
     grid(v, "Flush bonded windshield black ceramic border", [*border, border[0]], "trim")
 
     x, width, z = door[side_steps]
-    roof_front = [(x + .010 * (1 - u * u), width * u, z + .049 * (1 - u * u)) for u in across]
+    # Leave real longitudinal room for the crown ahead of the roof shoulder.
+    # On centerline the old roof edge sat directly above the glass and shaded
+    # like a short vertical wall at the glass-to-metal transition.
+    roof_front = [(x + .016 * (1 - u * u), width * u, z + .045 * (1 - u * u)) for u in across]
     pane = [*(row[0] for row in outer_pane[:-1]), *outer_pane[-1],
             *(row[-1] for row in reversed(outer_pane[:-1]))]
     outline = [*((x, -y, z) for x, y, z in door[:side_steps]), *roof_front,
@@ -166,13 +175,14 @@ def front_windscreen(v, grid):
 
     front_roof = [roof_front]
     for x, width, z in door[side_steps + 1:4 * DOOR_CURVE_STEPS + 1]:
-        rise = min(1.690 - z, .049 + .019 * min(1., (.413 - x) / .535))
-        front_roof.append([(x + .010 * (1 - u * u), width * u, z + rise * (1 - u * u)) for u in across])
+        rise = min(1.690 - z, .045 + .019 * min(1., (.374 - x) / .496))
+        front_roof.append([(x + .016 * (1 - u * u), width * u, z + rise * (1 - u * u)) for u in across])
     aft_roof = [
         (-1.849, .662, 1.562, .052), (-1.634, .711, 1.593, .062),
         (-1.262, .723, 1.614, .064), (-.687, .737, 1.624, .066), (-.396, .736, 1.631, .063),
     ]
-    aft_rows = [[(x, width * u, z + rise * (1 - u * u)) for u in across] for x, width, z, rise in aft_roof]
+    aft_rows = [[(x, width * u, z + min(rise, 1.690 - z) * (1 - u * u)) for u in across]
+                for x, width, z, rise in aft_roof]
     # Keep the nominal 1.690 m roof height and roll the shoulders in toward the glass.
     grid(v, "Pressed roof sharing the windshield header edge", [*aft_rows, *reversed(front_roof)], "paint")
 
@@ -361,8 +371,8 @@ def door_skins(v, stations, station_at, grid):
             v.tube("Fuel door perimeter", rounded_outline(flap, (.024, .024, .024, .024)),
                    "seam", .00165, closed=True, smooth=False)
 
-    def terminal_edge(front, side, z):
-        sample = lambda f: side_at(front_limit(f) if front else first, f, side)
+    def terminal_edge(front, side, z, *, inset=0.):
+        sample = lambda f: side_at((front_limit(f) - inset) if front else (first + inset), f, side)
         lower, upper = 0., 1.
         for _ in range(15):
             mid = (lower+upper)*.5
@@ -560,6 +570,19 @@ def shaped_mirrors(v):
                "clear", .0032, smooth=False)
 
 
+def bumper_return(outer, inner, approach, depart):
+    """Match the cross-car shoulder and the adjacent wheel wing at the join."""
+    first, end = Vector(outer), Vector(inner)
+    handle = min(.050, (end - first).length * .28)
+    a = first + (first - Vector(approach)).normalized() * handle
+    b = end - (Vector(depart) - end).normalized() * handle
+    points = []
+    for t in (0., .20, .40, .60, .80, 1.):
+        s = 1 - t
+        points.append(tuple(first*s**3 + a*3*s*s*t + b*3*s*t*t + end*t**3))
+    return points
+
+
 def front_fascia(v, grid, badge, plate_at, surround, terminal_edge):
     def grille_x(y):
         return 2.191 - .024 * (y / .52) ** 2
@@ -601,11 +624,13 @@ def front_fascia(v, grid, badge, plate_at, surround, terminal_edge):
          [list(row) for row in zip(*by_column)], "paint", reverse=True)
     for side in (-1,1):
         rim = bumper_rows(side * .852)
+        approach = bumper_rows(side * .836)
         return_rows = []
-        for x, y, z in rim:
+        for outer, previous in zip(rim, approach, strict=True):
+            z = outer[2]
             end = terminal_edge(True, side, z)
-            mid = tuple((start + stop) * .5 for start, stop in zip((x, y, z), end))
-            return_rows.append([(x, y, z), mid, end])
+            depart = terminal_edge(True, side, z, inset=.028)
+            return_rows.append(bumper_return(outer, end, previous, depart))
         grid(v, "Soft side return bridging bumper to front wheel wing", return_rows, "paint", reverse=side > 0)
 
     def bumper_x(y, z):
@@ -618,17 +643,18 @@ def front_fascia(v, grid, badge, plate_at, surround, terminal_edge):
                                lambda y, z: min(2.2168, bumper_x(y, z) + offset), finish)
 
     for side in (-1, 1):
-        # The Tour M corner has a dark upper pocket and a lower air guide,
-        # separated by the uninterrupted white bumper between the two inserts.
-        pockets = (
-            (((.584,.546),(.701,.602),(.755,.601),(.781,.559),(.775,.482),(.735,.458),(.635,.522)),
-             (.016,.023,.021,.020,.017,.016,.014)),
-            (((.448,.467),(.547,.454),(.685,.425),(.742,.432),(.721,.401),(.516,.398)),
-             (.010,.012,.015,.012,.014,.012)),
-        )
-        for coords, radii in pockets:
+        # A single return follows the photographed C around the painted lip.
+        # Split the molding at shared edges so its concave shape stays open.
+        upper = ((.555,.552),(.639,.585),(.782,.632),(.815,.620),(.810,.549),
+                 (.786,.505),(.714,.514),(.615,.546))
+        return_profile = ((.815,.620),(.832,.586),(.831,.474),(.813,.424),(.784,.408),
+                          (.752,.421),(.773,.459),(.786,.505),(.810,.549))
+        lower = ((.784,.408),(.708,.386),(.494,.374),(.419,.382),(.421,.458),
+                 (.517,.456),(.651,.430),(.752,.421))
+        for name, coords in (("Upper fog pocket", upper), ("Outer fog pocket return", return_profile),
+                             ("Lower fog pocket return", lower)):
             profile = [(side * y, z) for y, z in coords]
-            fascia_patch("Shaped dark corner pocket", profile, "satin", .013, radii)
+            fascia_patch(name, profile, "satin", .010, (.008,) * len(profile))
         y, z = side * .721, .548
         v.ring("Factory fog blank seated in the upper pocket", (bumper_x(y, z) + .014, y, z),
                [(-.003, .036), (.004, .037), (.006, .032)], "bumper", axis="front", segments=28)
@@ -715,11 +741,19 @@ def liftgate(v, grid, plate_at, terminal_edge):
     def hatch_bottom(p):
         return .486 + .116 * abs(p) ** 9
 
+    def hatch_surface(y, z):
+        lower = min(1., max(0., (z - .605) / .113))
+        upper = min(1., max(0., (.934 - z) / .068))
+        boundary = .405 + .053 * lower
+        side = min(1., max(0., (boundary - abs(y)) / .105))
+        inset = .036 * lower * upper * side*side*(3 - 2*side)
+        return body(y, z, inset)
+
     cols = [i / 20 for i in range(-20, 21)]
-    height_rows = (.0, .048, .104, .176, .284, .396, .53, .69, .84, 1.)
+    height_rows = (.0, .048, .104, .176, .236, .284, .34, .396, .45, .53, .61, .69, .76, .84, .91, 1.)
     hatch = []
     for u in height_rows:
-        hatch.append([body(p * (.630 + .054 * u), hatch_bottom(p) + (1.126 - hatch_bottom(p)) * u)
+        hatch.append([hatch_surface(p * (.630 + .054 * u), hatch_bottom(p) + (1.126 - hatch_bottom(p)) * u)
                       for p in cols])
     grid(v, "Pressed rear hatch main panel", hatch, "paint")
     grid(v, "Shut gap below hatch", [[(x + .004, y, z), (x + .005, y, z - .0046)]
@@ -752,8 +786,9 @@ def liftgate(v, grid, plate_at, terminal_edge):
         for tail in corner_edge:
             z = tail[2]
             flank = terminal_edge(False, side, z)
-            middle = tuple((a + b) * .5 for a, b in zip(tail, flank))
-            corner.append([tail, middle, flank])
+            approach = body(tail[1] - side*.016, z)
+            depart = terminal_edge(False, side, z, inset=.028)
+            corner.append(bumper_return(tail, flank, approach, depart))
         grid(v, "Continuous rounded rear bumper corner", corner, "paint", reverse=side < 0)
         for y in (.281, .560):
             v.ring("Flush reversing sensor", body(side * y, .459, -.003),
@@ -761,21 +796,37 @@ def liftgate(v, grid, plate_at, terminal_edge):
         profile = [(side * yy, zz) for yy, zz in ((.500, .421), (.664, .442), (.665, .413), (.498, .393))]
         projected_patch(v, "Flush red lower-bumper reflector", profile, (.009, .008, .009, .008),
                         lambda y, z: rear_skin(y, z) - .005, "red", reverse=side > 0)
-    plate_at(v, "MH 01 CT 5207", body(0, .811, -.008), -1)
+    plate_x, plate_y, plate_z = hatch_surface(0, .811)
+    plate_at(v, "MH 01 CT 5207", (plate_x - .008, plate_y, plate_z), -1)
     for sign, colour in ((-.004, "paint"), (-.007, "chrome")):
         grid(v, "Liftgate trim garnish",
              [[body(.556 * p, z, sign) for p in cols] for z in (.972, .995)], colour)
 
 
-def liftgate_glass_frit(v, glass, surround):
-    # The backlight is bonded into an opaque ceramic border. The seal follows
-    # the glass curvature, so the body colour never shows through its margins.
-    border = [*glass[0], *(row[-1] for row in glass[1:]), *reversed(glass[-1][:-1]),
-              *(row[0] for row in reversed(glass[1:-1]))]
-    outer = [(x - .003, y, z) for x, y, z in border]
-    inner = [(x - .004 - .016 * (z - 1.335), y * .935, 1.335 + (z - 1.335) * .82)
-             for x, y, z in border]
-    surround(v, "Black ceramic frit bonded around backlight", inner, outer, colour="satin")
+def rear_windscreen(v, grid, surround):
+    def surface(height, across):
+        return (-2.061 + .246*height + .038*across*across,
+                (.659 - .023*height)*across,
+                1.123 + .425*height + .012*across*across)
+
+    def clear_surface(height, across):
+        # The visible rear pane is smaller than the dark ceramic area, with
+        # rounded top and bottom corners visible on the square rear view.
+        if height < .5:
+            height, across = upper_glass_roll(1 - height, across, .170, .255)
+            height = 1 - height
+        else:
+            height, across = upper_glass_roll(height, across, .170, .255)
+        return surface(.117 + .810*height, .835*across)
+
+    columns = [i / 24 for i in range(-24, 25)]
+    heights = [i / 18 for i in range(19)]
+    outer = [[surface(height, across) for across in columns] for height in heights]
+    clear = [[clear_surface(height, across) for across in columns] for height in heights]
+    grid(v, "Tour M rounded rear glass aperture", clear, "glass", reverse=True)
+    surround(v, "Continuous ceramic border around the rear aperture", windscreen_outline(clear),
+             windscreen_outline(outer), colour="trim")
+    return outer, clear
 
 
 def tail_lamps(v, side, grid):

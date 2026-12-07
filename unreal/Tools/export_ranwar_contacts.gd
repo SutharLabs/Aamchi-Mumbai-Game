@@ -15,8 +15,9 @@ func _initialize() -> void:
 
 func _export() -> void:
 	var arguments := OS.get_cmdline_user_args()
-	if arguments.size() != 1 or not arguments[0].is_absolute_path():
-		printerr("Pass one absolute contact output directory after --.")
+	var separate_items := arguments.size() == 2 and arguments[1] == "--modular-wardrobe"
+	if (arguments.size() != 1 and not separate_items) or not arguments[0].is_absolute_path():
+		printerr("Pass an absolute contact output directory and optional --modular-wardrobe after --.")
 		quit(ERR_INVALID_PARAMETER)
 		return
 	var target := arguments[0]
@@ -24,13 +25,13 @@ func _export() -> void:
 	for name: String in CONTACTS:
 		if result != OK:
 			break
-		result = _write_contact(target, name)
+		result = _write_contact(target, name, separate_items)
 	if result != OK:
 		printerr("Ranwar contacts exchange failed: ", error_string(result))
 	quit(result)
 
 
-func _write_contact(target: String, name: String) -> Error:
+func _write_contact(target: String, name: String, separate_items: bool) -> Error:
 	var actor := Visual.new()
 	var receiving := name == "Kavita"
 	actor.name = name
@@ -38,6 +39,7 @@ func _write_contact(target: String, name: String) -> Error:
 	actor.shirt_color = CONTACTS[name]
 	actor.wears_overshirt = not receiving
 	actor.wears_kurta_with_dupatta = receiving
+	actor.separate_wardrobe_items = separate_items
 	actor.kurta_hair_style = 1 if receiving else 0
 	root.add_child(actor)
 	var library := ContactMotion.create_library(actor, receiving)

@@ -231,6 +231,18 @@
       ]
     },
     {
+      "x": -2,
+      "z": 2,
+      "center_xz": [
+        -150.0,
+        250.0
+      ],
+      "sections": [
+        "collision",
+        "ground"
+      ]
+    },
+    {
       "x": -1,
       "z": -7,
       "center_xz": [
@@ -593,6 +605,18 @@
       ]
     },
     {
+      "x": 0,
+      "z": 4,
+      "center_xz": [
+        50.0,
+        450.0
+      ],
+      "sections": [
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
       "x": 1,
       "z": -7,
       "center_xz": [
@@ -755,6 +779,43 @@
         "collision",
         "ground",
         "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": 3,
+      "center_xz": [
+        150.0,
+        350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": 1,
+      "z": 4,
+      "center_xz": [
+        150.0,
+        450.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 1,
+      "z": 5,
+      "center_xz": [
+        150.0,
+        550.0
+      ],
+      "sections": [
+        "ground"
       ]
     },
     {
@@ -921,6 +982,44 @@
       ]
     },
     {
+      "x": 2,
+      "z": 3,
+      "center_xz": [
+        250.0,
+        350.0
+      ],
+      "sections": [
+        "architecture",
+        "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": 2,
+      "z": 4,
+      "center_xz": [
+        250.0,
+        450.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 2,
+      "z": 5,
+      "center_xz": [
+        250.0,
+        550.0
+      ],
+      "sections": [
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
       "x": 3,
       "z": -7,
       "center_xz": [
@@ -1065,6 +1164,65 @@
       ]
     },
     {
+      "x": 3,
+      "z": 2,
+      "center_xz": [
+        350.0,
+        250.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 3,
+      "z": 3,
+      "center_xz": [
+        350.0,
+        350.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 3,
+      "z": 4,
+      "center_xz": [
+        350.0,
+        450.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 3,
+      "z": 5,
+      "center_xz": [
+        350.0,
+        550.0
+      ],
+      "sections": [
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 3,
+      "z": 6,
+      "center_xz": [
+        350.0,
+        650.0
+      ],
+      "sections": [
+        "ground"
+      ]
+    },
+    {
       "x": 4,
       "z": -5,
       "center_xz": [
@@ -1121,6 +1279,43 @@
       ]
     },
     {
+      "x": 4,
+      "z": 4,
+      "center_xz": [
+        450.0,
+        450.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 4,
+      "z": 5,
+      "center_xz": [
+        450.0,
+        550.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 4,
+      "z": 6,
+      "center_xz": [
+        450.0,
+        650.0
+      ],
+      "sections": [
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
       "x": 5,
       "z": -4,
       "center_xz": [
@@ -1156,6 +1351,55 @@
       "sections": [
         "architecture",
         "collision",
+        "ground"
+      ]
+    },
+    {
+      "x": 5,
+      "z": 4,
+      "center_xz": [
+        550.0,
+        450.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 5,
+      "z": 5,
+      "center_xz": [
+        550.0,
+        550.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 5,
+      "z": 6,
+      "center_xz": [
+        550.0,
+        650.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 5,
+      "z": 7,
+      "center_xz": [
+        550.0,
+        750.0
+      ],
+      "sections": [
         "ground"
       ]
     },
@@ -1206,6 +1450,44 @@
       "sections": [
         "architecture",
         "ground"
+      ]
+    },
+    {
+      "x": 6,
+      "z": 5,
+      "center_xz": [
+        650.0,
+        550.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 6,
+      "z": 6,
+      "center_xz": [
+        650.0,
+        650.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 6,
+      "z": 7,
+      "center_xz": [
+        650.0,
+        750.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
       ]
     },
     {
@@ -1217,6 +1499,123 @@
       ],
       "sections": [
         "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 7,
+      "z": 5,
+      "center_xz": [
+        750.0,
+        550.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 7,
+      "z": 6,
+      "center_xz": [
+        750.0,
+        650.0
+      ],
+      "sections": [
+        "architecture",
+        "ground"
+      ]
+    },
+    {
+      "x": 7,
+      "z": 7,
+      "center_xz": [
+        750.0,
+        750.0
+      ],
+      "sections": [
+        "architecture",
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 7,
+      "z": 8,
+      "center_xz": [
+        750.0,
+        850.0
+      ],
+      "sections": [
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 8,
+      "z": 6,
+      "center_xz": [
+        850.0,
+        650.0
+      ],
+      "sections": [
+        "ground"
+      ]
+    },
+    {
+      "x": 8,
+      "z": 7,
+      "center_xz": [
+        850.0,
+        750.0
+      ],
+      "sections": [
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 8,
+      "z": 8,
+      "center_xz": [
+        850.0,
+        850.0
+      ],
+      "sections": [
+        "ground",
+        "vegetation"
+      ]
+    },
+    {
+      "x": 9,
+      "z": 6,
+      "center_xz": [
+        950.0,
+        650.0
+      ],
+      "sections": [
+        "ground"
+      ]
+    },
+    {
+      "x": 9,
+      "z": 7,
+      "center_xz": [
+        950.0,
+        750.0
+      ],
+      "sections": [
+        "ground"
+      ]
+    },
+    {
+      "x": 9,
+      "z": 8,
+      "center_xz": [
+        950.0,
+        850.0
+      ],
+      "sections": [
         "ground"
       ]
     }
@@ -1303,26 +1702,6 @@
       "entrance": "second"
     },
     {
-      "x": -16.25,
-      "z": 13.74,
-      "heading_deg": 258.7,
-      "width": 1.1,
-      "kind": "shop_stair_door",
-      "owner": "255362038",
-      "layer": 2,
-      "entrance": "main"
-    },
-    {
-      "x": -32.59,
-      "z": 8.37,
-      "heading_deg": 348.7,
-      "width": 1.1,
-      "kind": "shop_stair_door",
-      "owner": "255362038",
-      "layer": 2,
-      "entrance": "second"
-    },
-    {
       "x": -96.26,
       "z": 39.41,
       "heading_deg": 177.3,
@@ -1369,26 +1748,6 @@
       "width": 1.8,
       "kind": "society_door",
       "owner": "255362104",
-      "layer": 2,
-      "entrance": "side"
-    },
-    {
-      "x": -14.0,
-      "z": -8.52,
-      "heading_deg": 260.2,
-      "width": 1.1,
-      "kind": "shop_stair_door",
-      "owner": "255362148",
-      "layer": 2,
-      "entrance": "main"
-    },
-    {
-      "x": -33.01,
-      "z": -0.84,
-      "heading_deg": 170.2,
-      "width": 1.1,
-      "kind": "shop_stair_door",
-      "owner": "255362148",
       "layer": 2,
       "entrance": "side"
     },
@@ -7323,6 +7682,16 @@
       "model": "none"
     },
     {
+      "x": -17.101,
+      "z": 15.912,
+      "heading_deg": 258.71,
+      "width": 1.58,
+      "kind": "public_shop_door",
+      "owner": "255362038",
+      "layer": 2,
+      "entrance": "wanton-house"
+    },
+    {
       "x": -22.734,
       "z": 52.607,
       "heading_deg": 252.78,
@@ -8544,6 +8913,868 @@
           ]
         ]
       }
+    },
+    "coast": {
+      "shoreline_xz": [
+        [
+          -115.86,
+          214.17
+        ],
+        [
+          -87.51,
+          217.13
+        ],
+        [
+          -55.888,
+          221.324
+        ],
+        [
+          -46.587,
+          226.035
+        ],
+        [
+          -34.149,
+          232.344
+        ],
+        [
+          -31.291,
+          245.911
+        ],
+        [
+          -31.12,
+          246.863
+        ],
+        [
+          -28.077,
+          261.16
+        ],
+        [
+          -22.934,
+          302.949
+        ],
+        [
+          -6.693,
+          345.673
+        ],
+        [
+          27.263,
+          392.791
+        ],
+        [
+          95.78,
+          441.84
+        ],
+        [
+          173.74,
+          482.89
+        ],
+        [
+          202.6,
+          498.7
+        ],
+        [
+          260.9,
+          513.0579
+        ],
+        [
+          300.5884,
+          526.1382
+        ],
+        [
+          318.1929,
+          543.5048
+        ],
+        [
+          343.779,
+          560.6435
+        ],
+        [
+          376.468,
+          572.91
+        ],
+        [
+          426.8329,
+          582.1001
+        ],
+        [
+          452.9985,
+          594.1899
+        ],
+        [
+          484.9102,
+          627.9728
+        ],
+        [
+          525.2317,
+          647.9358
+        ],
+        [
+          651.0635,
+          724.8734
+        ],
+        [
+          789.7582,
+          803.5731
+        ],
+        [
+          850.0417,
+          835.1999
+        ],
+        [
+          892.2082,
+          861.3479
+        ]
+      ],
+      "water_level_m": -0.42,
+      "nearshore_width_m": 72.0,
+      "shelf_area_m2": 15103.575,
+      "water_area_m2": 32218.01,
+      "removed_seaward_base_m2": 1232.766,
+      "shelf_clearance_from_pavement_m": 8.633
+    },
+    "peninsula": {
+      "coastline_way": 1459343479,
+      "scenery_bounds_xz": [
+        11.651,
+        251.52657454950236,
+        979.1647033769902,
+        893.6425660701884
+      ],
+      "playable": false,
+      "mapped_road_and_path_ways": [
+        {
+          "way": 31152109,
+          "name": "Mount Mary Road",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 168.34
+        },
+        {
+          "way": 31184544,
+          "name": "Bandstand Promenade",
+          "type": "footway",
+          "width_m": 3.1,
+          "trace_m": 913.94
+        },
+        {
+          "way": 39480170,
+          "name": "HK Bhaba Road",
+          "type": "tertiary",
+          "width_m": 6.0,
+          "trace_m": 539.81
+        },
+        {
+          "way": 39480556,
+          "name": "Byramji Jeejeebhoy Road",
+          "type": "secondary",
+          "width_m": 6.0,
+          "trace_m": 909.11
+        },
+        {
+          "way": 281153175,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 114.79
+        },
+        {
+          "way": 431745555,
+          "name": "",
+          "type": "steps",
+          "width_m": 1.6,
+          "trace_m": 9.37
+        },
+        {
+          "way": 438515730,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 69.8
+        },
+        {
+          "way": 438515732,
+          "name": "Bimal Roy Lane",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 74.56
+        },
+        {
+          "way": 438515734,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 41.07
+        },
+        {
+          "way": 464422286,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 46.91
+        },
+        {
+          "way": 571791053,
+          "name": "Pereira Road",
+          "type": "tertiary",
+          "width_m": 6.0,
+          "trace_m": 207.51
+        },
+        {
+          "way": 777258846,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 99.97
+        },
+        {
+          "way": 777258847,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 96.7
+        },
+        {
+          "way": 783730700,
+          "name": "Byramji Jeejeebhoy Road",
+          "type": "secondary",
+          "width_m": 6.0,
+          "trace_m": 371.27
+        },
+        {
+          "way": 1188220282,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 25.75
+        },
+        {
+          "way": 1190951347,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 60.84
+        },
+        {
+          "way": 1190951946,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 62.62
+        },
+        {
+          "way": 1411967073,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 14.59
+        },
+        {
+          "way": 1411967074,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 11.83
+        },
+        {
+          "way": 1411967075,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 8.8
+        },
+        {
+          "way": 1411967077,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 14.18
+        },
+        {
+          "way": 1411967078,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 10.38
+        },
+        {
+          "way": 1415665085,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 47.81
+        },
+        {
+          "way": 1415916170,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 113.59
+        },
+        {
+          "way": 1415916172,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 64.66
+        },
+        {
+          "way": 1415916175,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 125.97
+        },
+        {
+          "way": 1415916180,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 60.87
+        },
+        {
+          "way": 1415916181,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 6.08
+        },
+        {
+          "way": 1420711397,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 29.82
+        },
+        {
+          "way": 1449982830,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 30.1
+        },
+        {
+          "way": 1472229580,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 199.29
+        },
+        {
+          "way": 1472229581,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 21.2
+        },
+        {
+          "way": 1472229582,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 9.75
+        },
+        {
+          "way": 1472230419,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 67.71
+        },
+        {
+          "way": 1472230420,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 13.89
+        },
+        {
+          "way": 1472230421,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 54.82
+        },
+        {
+          "way": 1472230422,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 54.36
+        },
+        {
+          "way": 1472231373,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 7.31
+        },
+        {
+          "way": 1472231374,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 7.36
+        },
+        {
+          "way": 1472231375,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 6.67
+        },
+        {
+          "way": 1472233308,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 10.35
+        },
+        {
+          "way": 1472347096,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 30.45
+        },
+        {
+          "way": 1472347098,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 14.67
+        },
+        {
+          "way": 1472347099,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 7.81
+        },
+        {
+          "way": 1472347100,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 93.95
+        },
+        {
+          "way": 1472347101,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 28.3
+        },
+        {
+          "way": 1472347102,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 54.6
+        },
+        {
+          "way": 1472349423,
+          "name": "",
+          "type": "steps",
+          "width_m": 1.6,
+          "trace_m": 10.52
+        },
+        {
+          "way": 1472349424,
+          "name": "",
+          "type": "footway",
+          "width_m": 1.9,
+          "trace_m": 52.25
+        },
+        {
+          "way": 1473772479,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 35.87
+        },
+        {
+          "way": 1473772480,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 4.66
+        },
+        {
+          "way": 1517671734,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 65.27
+        },
+        {
+          "way": 1517671735,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 6.13
+        },
+        {
+          "way": 1517671736,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 49.87
+        },
+        {
+          "way": 1517671737,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 17.83
+        },
+        {
+          "way": 1517671738,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 28.61
+        },
+        {
+          "way": 1517671739,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 7.82
+        },
+        {
+          "way": 1517675749,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 20.94
+        },
+        {
+          "way": 1517675750,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 15.98
+        },
+        {
+          "way": 1517675751,
+          "name": "",
+          "type": "service",
+          "width_m": 3.2,
+          "trace_m": 21.87
+        },
+        {
+          "way": 1517892904,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 18.15
+        },
+        {
+          "way": 1517892905,
+          "name": "",
+          "type": "residential",
+          "width_m": 4.8,
+          "trace_m": 6.62
+        }
+      ],
+      "building_ways": [
+        {
+          "way": 255363716,
+          "name": "Yuwan B",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 255363748,
+          "name": "Shia Imami Ismaili Jamatkhana",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 353205357,
+          "name": "Bandstand Apartments",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284724,
+          "name": "Sea Springs",
+          "levels": 8,
+          "levels_from_map": true
+        },
+        {
+          "way": 356284753,
+          "name": "Sea Glimpse",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284769,
+          "name": "Sarita-A",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284774,
+          "name": "Mujassama",
+          "levels": 4,
+          "levels_from_map": true
+        },
+        {
+          "way": 356284799,
+          "name": "West-Wind",
+          "levels": 7,
+          "levels_from_map": true
+        },
+        {
+          "way": 356284809,
+          "name": "Mount Unique",
+          "levels": 5,
+          "levels_from_map": true
+        },
+        {
+          "way": 356284814,
+          "name": "Capco Wipro",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284834,
+          "name": "Deep Bella",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284843,
+          "name": "Sarita-B",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284847,
+          "name": "Vrindavan",
+          "levels": 14,
+          "levels_from_map": true
+        },
+        {
+          "way": 356284866,
+          "name": "Dattani Palace",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284876,
+          "name": "Vinaper Castle",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284886,
+          "name": "Noor-E-Rehmat",
+          "levels": 2,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284890,
+          "name": "Ritu",
+          "levels": 15,
+          "levels_from_map": true
+        },
+        {
+          "way": 356284897,
+          "name": "Windemere",
+          "levels": 10,
+          "levels_from_map": true
+        },
+        {
+          "way": 356284902,
+          "name": "Jivesh Terraces",
+          "levels": 21,
+          "levels_from_map": true
+        },
+        {
+          "way": 356284975,
+          "name": "Clergy Home",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 356284997,
+          "name": "Basera",
+          "levels": 2,
+          "levels_from_map": false
+        },
+        {
+          "way": 356285016,
+          "name": "Tej Kunj",
+          "levels": 2,
+          "levels_from_map": true
+        },
+        {
+          "way": 356285026,
+          "name": "Rayani House",
+          "levels": 7,
+          "levels_from_map": true
+        },
+        {
+          "way": 356285076,
+          "name": "Steesha",
+          "levels": 19,
+          "levels_from_map": true
+        },
+        {
+          "way": 356285096,
+          "name": "Silver Cascade",
+          "levels": 10,
+          "levels_from_map": true
+        },
+        {
+          "way": 356285103,
+          "name": "Panju Mahal",
+          "levels": 10,
+          "levels_from_map": true
+        },
+        {
+          "way": 357472041,
+          "name": "Rockdale",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 357472256,
+          "name": "Sir Dhunjibhoy Romanji Building for Shirinbai Cama Convalescent Home",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 357472268,
+          "name": "Noor-E-Rehmat",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 357472352,
+          "name": "Prathnalaya",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 357472371,
+          "name": "",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 358887793,
+          "name": "Kooka Villa",
+          "levels": 3,
+          "levels_from_map": true
+        },
+        {
+          "way": 358887805,
+          "name": "Vastu Bandra",
+          "levels": 15,
+          "levels_from_map": true
+        },
+        {
+          "way": 360246334,
+          "name": "",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 360330448,
+          "name": "Natalwalla Bungalow",
+          "levels": 2,
+          "levels_from_map": false
+        },
+        {
+          "way": 360330450,
+          "name": "",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 360330464,
+          "name": "",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 360330465,
+          "name": "Vipasaana",
+          "levels": 4,
+          "levels_from_map": false
+        },
+        {
+          "way": 360461625,
+          "name": "Sea Kist",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 543846809,
+          "name": "Marine Mansion",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 571791049,
+          "name": "Mudd Salon and Day Spa",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 571791050,
+          "name": "Sea Bird",
+          "levels": 6,
+          "levels_from_map": false
+        },
+        {
+          "way": 571791051,
+          "name": "",
+          "levels": 2,
+          "levels_from_map": false
+        },
+        {
+          "way": 1393438370,
+          "name": "Jeejeebhoy Byramji Sanatorium",
+          "levels": 3,
+          "levels_from_map": false
+        },
+        {
+          "way": 1393438371,
+          "name": "",
+          "levels": 2,
+          "levels_from_map": false
+        },
+        {
+          "way": 1415665086,
+          "name": "Dreamland",
+          "levels": 2,
+          "levels_from_map": false
+        },
+        {
+          "way": 1415916173,
+          "name": "",
+          "levels": 2,
+          "levels_from_map": false
+        },
+        {
+          "way": 1415916182,
+          "name": "Adani Electricity Bandstand Substation",
+          "levels": 1,
+          "levels_from_map": false
+        }
+      ],
+      "land_m2": 163888.05,
+      "coast_extension_m": 788.4,
+      "road_m2": 21169.91,
+      "footway_m2": 9948.49,
+      "visual_seam_m2": 457.76,
+      "plant_count": 80,
+      "building_path_overlap_m2": 0.0,
+      "repaired_turnaround_curb_m2": 22.03
     }
   },
   "roadside_lights": [
@@ -9632,6 +10863,6 @@
       "source": "kit"
     }
   ],
-  "asset_sha256": "f60af24079490dcc9f4eac774fca69fe6620e4f87d2eec988293ad9dbe6062e3",
+  "asset_sha256": "c0b67da97f4b4e08981be99247296ebc2d82672a63463a30530512b1a7d588f4",
   "source_blend_sha256": "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
 }

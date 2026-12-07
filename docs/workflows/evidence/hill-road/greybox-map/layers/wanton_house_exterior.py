@@ -7,6 +7,11 @@ from mathutils import Vector
 
 from L2_facades import Bucket, Frame, M
 from bandra_studio import write_sign
+from reviewed_access import (
+    WANTON_DOOR_CENTER as DOOR_CENTER,
+    WANTON_DOOR_DEPTH as DOOR_DEPTH,
+    WANTON_DOOR_WIDTH as DOOR_WIDTH,
+)
 from shams_carmel_frontage import ADDRESS_PIER
 from wanton_lettering import brush_lettering, script_lettering
 from wanton_marathi_signs import SHAPED_SIGNS, SUBTITLE, TITLE_FIRST, TITLE_SECOND
@@ -15,8 +20,7 @@ from wanton_marathi_signs import SHAPED_SIGNS, SUBTITLE, TITLE_FIRST, TITLE_SECO
 FRONT_OPENING = (0.80, 6.72)
 SIDE_OPENING = (0.42, 3.47)
 OPENING_HEIGHT = 2.93
-DOOR_CENTER = 4.37
-DOOR_START, DOOR_END = DOOR_CENTER - 0.79, DOOR_CENTER + 0.79
+DOOR_START, DOOR_END = DOOR_CENTER - DOOR_WIDTH / 2, DOOR_CENTER + DOOR_WIDTH / 2
 
 MATERIALS = {
     "plaster": ((0.79, 0.739, 0.631), 0.83, {"tex": "weathered_paint.jpg"}),
@@ -46,7 +50,7 @@ MATERIALS = {
 
 def entry_leaf(frame, buckets, jamb, side):
     """A carved leaf swung 90 degrees inward along its jamb."""
-    origin = frame.p(jamb, 0.0, -0.41)
+    origin = frame.p(jamb, 0.0, DOOR_DEPTH)
     leaf = Frame((origin[0], -origin[1]), tuple(-v for v in frame.n), tuple(v * side for v in frame.t))
     timber, shadow, edge = (buckets[key] for key in ("timber", "panel_shadow", "panel_edge"))
     leaf.box(timber, 0.00, 0.745, 0.035, 2.372, -0.028, 0.028, "FLRTBK")

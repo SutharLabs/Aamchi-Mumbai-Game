@@ -75,4 +75,8 @@ def install_clear_sky(actors, asset_directory):
     sphere.set_static_mesh(unreal.load_asset("/Engine/BasicShapes/Sphere.Sphere"))
     sphere.set_material(0, material)
     sphere.set_relative_scale3d(unreal.Vector(7000.0, 7000.0, 7000.0))
+    from create_ranwar_environment import build_cloud_sheet
+    cloud = environment.get_editor_property("cloud_layer")
+    mask = unreal.load_asset("/Game/Ranwar/Environment/BandraCloudMask.BandraCloudMask")
+    cloud.set_material(0, build_cloud_sheet(mask, asset_directory))
     unreal.log("Ranwar installed the clear-sky dome and time-dependent daylight palette.")

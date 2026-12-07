@@ -87,6 +87,12 @@ The importer generates one original 512 × 512 cloud mask and one non-solid batc
 
 For matched development captures, keep the camera and resolution fixed and add `-RanwarTime=630` for 10:30, `-RanwarTime=1050` for 17:30 or `-RanwarTime=1290` for 21:30. The flag freezes the clock for the run. The `AamchiMumbai.Ranwar.Playable` smoke accepts `-RanwarClockSmoke` to exercise the phase transitions, lamp states and live clock on a fresh scratch profile. Run `make-dev.ps1 -RefreshMap -SmokeTest` after editing the environment importer. [Windows build workflow](../../docs/BUILD_WORKFLOW.md)
 
+### Bandstand coast and seasonal previews
+
+Ranwar V1 evaluates the Sun and Moon in Bandra's local frame using the civil date and IST clock. The dry winter, hot pre-monsoon and southwest monsoon profiles vary the sky, cloud cover, haze and swell. The moving water covers the mapped basalt shelf, with shallow crests and reflected sunlight or moonlight. Tidal amplitude is scaled for the authored shoreline and visual clearance. The runtime surface uses a single non-solid procedural mesh and a DX11 material. [Geometric orbit model](https://stjarnhimlen.se/comp/ppcomp.html) · [Solar validation equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) · [Mumbai Port tide and wave conditions](https://www.mumbaiport.gov.in/show_content.php?lang=3&level=1&lid=69&ls_id=828)
+
+The Development build accepts `-RanwarDate=2026-07-15 -RanwarTime=720` for monsoon noon and `-RanwarDate=2026-12-24 -RanwarTime=1290` for a dry-season moonlit evening. Run the `AamchiMumbai.Ranwar.Astronomy` automation test for direction, phase and season checks. Compare the same Bandstand camera or walking route at each setting. Keep study imagery outside the shipped material inputs. [Bandstand architect's project photographs](https://pkdas.com/bandra-bandstand-seafront-restoration-redevelopment-mumbai-project-77-5-48.php)
+
 ## Sources
 
 The map and the original geometry preserve the source project attribution and gameplay offsets. The imported material response approximates the Godot surface shader with per-triangle material finishes, vertex tint, UVs, color and normal textures. See the existing [world record](../../prototype/world/README.md), [OpenStreetMap data offer](../../assets/maps/reference/bandra-ranwar-modern-osm-2026-11-20/ATTRIBUTION.md), [third-party notices](../../docs/THIRD_PARTY.md), and [Unreal FBX static-mesh pipeline](https://dev.epicgames.com/documentation/en-us/unreal-engine/fbx-static-mesh-pipeline-in-unreal-engine).

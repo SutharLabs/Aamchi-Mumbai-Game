@@ -16,6 +16,10 @@ The shared mesh uses deeper-set globes under the existing eyelids, brown iris de
 
 Matched Godot Compatibility captures on Intel Iris Xe examined Omkar in a walk pose and the male and female silhouettes at street distance and in close-up. The Omkar GLB has 7,692 triangles after the refinement, up from 7,244. Verification confirmed the same 21 joint transforms, inverse bind matrices and byte-identical idle, walk and run samples. The eight posed contact GLBs each preserve one material section and a floor-level origin. The run foot check recorded 2 mm of planted forefoot drift.
 
+## Modular wardrobe review
+
+Omkar's original footwear has independently weighted left and right chappal parts in the modular wardrobe review exchange. Removing either part leaves its foot on the base. Kavita's dupatta also exports independently from her kurta and follows the shared chest and neck joints. For Kavita, the fixed kurta now covers the transition to bare forearm skin just inside the cuff, so forearm geometry stays inside the garment during her handover. Both exporters accept `--modular-wardrobe` after their absolute output paths. Keep these reviews separate from the regular one-section import. [Omkar exporter](../../../unreal/Tools/export_omkar.gd) · [Contact exporter](../../../unreal/Tools/export_ranwar_contacts.gd)
+
 ## Omkar player redesign
 
 Updated **24 November 2026**. Omkar’s indigo sadara has a more fitted waist, shorter sleeves, a pocket and a curved back yoke. The sleeves share weighted vertices with cut armholes in the torso. The ivory dhotar has narrower cuffs and an inset pleat at the waist. Both original hand meshes have individually shaped fingers and reuse the established hand and forearm bones. The face reuses the documented MakeHuman geometry, with an adjusted jaw, cheek and swept crown. [Character mesh](../player_character.gd) · [Hand geometry](../omkar_hand.gd)

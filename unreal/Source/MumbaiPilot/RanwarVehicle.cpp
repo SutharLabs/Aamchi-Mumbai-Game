@@ -22,10 +22,14 @@
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Misc/PackageName.h"
+#include "KismetProceduralMeshLibrary.h"
+#include "ProceduralMeshComponent.h"
+#include "StaticMeshResources.h"
 #include "RanwarBus.h"
 #include "RanwarEnvironment.h"
 #include "RanwarFareMeterDisplay.h"
 #include "RanwarGame.h"
+#include "RanwarTraffic.h"
 #include "RanwarVehicleHeadlamps.h"
 #include "RanwarVehicleWipers.h"
 #include "ReferenceSkeleton.h"
@@ -36,7 +40,10 @@ namespace
     constexpr double ChassisGroundClearance = 26.0;
     constexpr double StepHeight = 24.0;
     constexpr double ExitSpeed = 75.0;
-    constexpr double CameraRestPitch = -12.0;
+    constexpr double CameraRestPitch = -11.0;
+    constexpr float SlowCameraArmScale = 0.90f;
+    constexpr float SlowVehicleFieldOfView = 76.0f;
+    constexpr float FastVehicleFieldOfView = 81.0f;
     constexpr double VisualSteeringLimit = 25.0;
     constexpr double MetaHumanSoleAllowance = 1.4;
     constexpr double BusSteeringLimit = 35.0;
@@ -539,6 +546,7 @@ bool URanwarVehicleVisualProfile::HasValidGeometry() const
 }
 
 ARanwarVehicle::ARanwarVehicle()
+    : CameraPitch(CameraRestPitch)
 {
     PrimaryActorTick.bCanEverTick = true;
     PrimaryActorTick.bStartWithTickEnabled = false;
@@ -594,7 +602,7 @@ ARanwarVehicle::ARanwarVehicle()
 
     Arm = CreateDefaultSubobject<USpringArmComponent>(TEXT("VehicleFollowArm"));
     Arm->SetupAttachment(Chassis);
-    Arm->SetRelativeLocation(FVector(0.0, 0.0, 58.0));
+    Arm->SetRelativeLocation(FVector(0.0, 0.0, 51.0));
     Arm->SetRelativeRotation(FRotator(CameraRestPitch, 0.0, 0.0));
     Arm->ProbeSize = 16.0f;
     Arm->bUsePawnControlRotation = false;
@@ -602,9 +610,9 @@ ARanwarVehicle::ARanwarVehicle()
     Arm->bEnableCameraLag = true;
     Arm->CameraLagSpeed = 8.0f;
     Arm->CameraLagMaxDistance = 65.0f;
-    UCameraComponent* Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("VehicleCamera"));
-    Camera->SetupAttachment(Arm, USpringArmComponent::SocketName);
-    Camera->SetFieldOfView(78.0f);
+    DriverCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("VehicleCamera"));
+    DriverCamera->SetupAttachment(Arm, USpringArmComponent::SocketName);
+    DriverCamera->SetFieldOfView(SlowVehicleFieldOfView);
 }
 
 void ARanwarVehicle::BeginPlay()
@@ -651,11 +659,23 @@ void ARanwarVehicle::SetVehicleKind(ERanwarVehicleKind Kind, URanwarVehicleVisua
     {
         FareMeter.Reset();
         FareClock.Reset();
+        if (DamagedBody)
+        {
+            DamagedBody->DestroyComponent();
+            DamagedBody = nullptr;
+        }
+        PanelDents.Reset();
+        VehicleMesh->SetVisibility(true);
+        LateralImpactVelocity = FVector::ZeroVector;
+        ImpactTurnRate = 0.0;
+        LastImpactActor.Reset();
+        LastImpactAt = -1.0;
+        Condition = 100.0f;
     }
     VehicleKind = Kind;
     Chassis->SetBoxExtent(Spec.ChassisExtent);
     VehicleMesh->SetRelativeLocation(FVector(0.0, 0.0, -RideHeight()));
-    Arm->TargetArmLength = static_cast<float>(Spec.CameraDistance);
+    Arm->TargetArmLength = static_cast<float>(Spec.CameraDistance) * SlowCameraArmScale;
 
     if (IsBus())
     {
@@ -1039,7 +1059,8 @@ bool ARanwarVehicle::TryEnter(ARanwarCharacter* Character)
     CameraYaw = 0.0;
     CameraPitch = CameraRestPitch;
     CameraLookTime = 0.0;
-    Arm->SetRelativeRotation(FRotator(CameraPitch, CameraYaw, 0.0));
+    CameraSpeedBlend = 0.0f;
+    UpdateVehicleLook(0.0);
     if (!ShowDriver(*Character))
     {
         Driver.Reset();
@@ -1131,7 +1152,7 @@ UStaticMeshComponent* ARanwarVehicle::GetVehicleMesh() const
 
 FVector ARanwarVehicle::GetVelocity() const
 {
-    return GetActorForwardVector() * ForwardSpeed;
+    return GetActorForwardVector() * ForwardSpeed + LateralImpactVelocity;
 }
 
 void ARanwarVehicle::SetupPlayerInputComponent(UInputComponent* Input)
@@ -1305,7 +1326,7 @@ void ARanwarVehicle::Advance(double Step)
     }
     const FVehicleSetup& Spec = SetupFor(VehicleKind, Bus && Bus->IsDoubleDecker());
     const FRanwarCoachAxles Axles = bBus ? Bus->GetAxles() : FRanwarCoachAxles{};
-    const bool bThrottle = FMath::Abs(Throttle) > 0.06;
+    const bool bThrottle = FMath::Abs(Throttle) > 0.06 && Condition > 0.0f;
     const bool bSameDirection = ForwardSpeed * Throttle >= 0.0;
     const double DriveCondition = 0.55 + static_cast<double>(Condition) * 0.0045;
     const double Target = bBrakePressed || !bThrottle || !bSameDirection
@@ -1313,7 +1334,10 @@ void ARanwarVehicle::Advance(double Step)
     const double Rate = bBrakePressed || (bThrottle && !bSameDirection)
         ? (bBus ? 510.0 : 1700.0) : (!bThrottle ? (bBus ? 155.0 : 300.0) : Spec.Acceleration);
     ForwardSpeed = FMath::FInterpConstantTo(ForwardSpeed, Target, Step, Rate);
-    if (FMath::IsNearlyZero(ForwardSpeed, 1.0))
+    LateralImpactVelocity = FMath::VInterpConstantTo(LateralImpactVelocity, FVector::ZeroVector, Step, 720.0);
+    ImpactTurnRate = FMath::FInterpConstantTo(ImpactTurnRate, 0.0, Step, 140.0);
+    if (FMath::IsNearlyZero(ForwardSpeed, 1.0) && LateralImpactVelocity.IsNearlyZero(1.0)
+        && FMath::IsNearlyZero(ImpactTurnRate, 1.0))
     {
         return;
     }
@@ -1326,13 +1350,14 @@ void ARanwarVehicle::Advance(double Step)
     const double Yaw = bBus ? FMath::RadiansToDegrees(Travel
         * FMath::Tan(FMath::DegreesToRadians(BusSteeringAngle(Steering, ForwardSpeed))) / (Axles.Front - Axles.Rear))
         : Steering * Spec.TurnRate * SteeringGain * FMath::Sign(ForwardSpeed) * Step;
-    FRotator Rotation(0.0, StartYaw + Yaw, 0.0);
-    if (!FMath::IsNearlyZero(Yaw) && !HasChassisClearance(Start, Rotation.Quaternion()))
+    const double TotalYaw = Yaw + ImpactTurnRate * Step;
+    FRotator Rotation(0.0, StartYaw + TotalYaw, 0.0);
+    if (!FMath::IsNearlyZero(TotalYaw) && !HasChassisClearance(Start, Rotation.Quaternion()))
     {
         Rotation.Yaw = StartYaw;
     }
     const FVector Direction = Rotation.Vector();
-    FVector TargetLocation = Start + Direction * Travel;
+    FVector TargetLocation = Start + Direction * Travel + LateralImpactVelocity * Step;
     if (bBus)
     {
         // Keep the rear tyres on the driven arc and let the nose swing around them.
@@ -1368,20 +1393,123 @@ void ARanwarVehicle::Advance(double Step)
     SetActorLocationAndRotation(TargetLocation, Rotation, true, &Hit);
     if (Hit.bBlockingHit)
     {
-        const double ImpactSpeed = Speed * FMath::Abs(FVector::DotProduct(Direction, Hit.ImpactNormal));
-        const double Now = GetWorld()->GetTimeSeconds();
-        if (ImpactSpeed > 510.0 && Now - LastImpactAt > 0.7)
+        const FVector Incoming = (TargetLocation - Start) / FMath::Max(Step, UE_SMALL_NUMBER);
+        ResolveChassisHit(Hit, FVector(Incoming.X, Incoming.Y, 0.0), Direction, bBus, Spec.ChassisExtent.Y);
+    }
+}
+
+void ARanwarVehicle::ResolveChassisHit(const FHitResult& Hit, const FVector& Incoming, const FVector& Direction,
+    bool bBus, double HalfWidth)
+{
+    AActor* Other = Hit.GetActor();
+    const bool bVehicle = Other && (Other->IsA<ARanwarVehicle>() || Other->IsA<ARanwarTrafficCar>());
+    ARanwarCharacter* Pedestrian = Cast<ARanwarCharacter>(Other);
+    const double MassShare = bVehicle ? (bBus ? 0.22 : 0.57) : Pedestrian ? 0.22 : (bBus ? 0.66 : 1.0);
+    const auto Result = ResolveRanwarVehicleImpact(Incoming, Other ? Other->GetVelocity() : FVector::ZeroVector,
+        Hit.ImpactNormal, Hit.ImpactPoint - GetActorLocation(), HalfWidth, MassShare);
+    if (Hit.bStartPenetrating || FVector::DotProduct(Result.Velocity, Hit.ImpactNormal) < -10.0)
+    {
+        ForwardSpeed *= 0.22;
+        LateralImpactVelocity = FVector::ZeroVector;
+    }
+    else
+    {
+        ForwardSpeed = FVector::DotProduct(Result.Velocity, Direction);
+        LateralImpactVelocity = bBus ? FVector::ZeroVector
+            : FVector::VectorPlaneProject(Result.Velocity, Direction).GetClampedToMaxSize(335.0);
+        ImpactTurnRate = bBus ? 0.0 : Result.TurnRate;
+    }
+
+    const double Now = GetWorld()->GetTimeSeconds();
+    if (Result.ConditionLoss > 0.01f && (LastImpactActor.Get() != Other || Now - LastImpactAt >= 0.50))
+    {
+        LastImpactAt = Now;
+        LastImpactActor = Other;
+        Condition = FMath::Max(0.0f, Condition - Result.ConditionLoss);
+        if (Pedestrian && Pedestrian != Driver.Get())
         {
-            const float Impact = static_cast<float>(FMath::Clamp((ImpactSpeed - 510.0) * 0.017, 0.0, 30.0));
-            Condition = FMath::Max(0.0f, Condition - Impact);
-            LastImpactAt = Now;
-            if (ARanwarCharacter* Pedestrian = Cast<ARanwarCharacter>(Hit.GetActor()); Pedestrian && Pedestrian != Driver.Get())
+            UGameplayStatics::ApplyDamage(Pedestrian, FMath::Clamp(Result.ClosingSpeed * 0.018, 0.0, 40.0),
+                GetController(), this, nullptr);
+        }
+        else if (VehicleKind == ERanwarVehicleKind::Hatchback && Result.DentDepth > 1.0f)
+        {
+            ApplyBodyDent(Hit, Result.DentDepth);
+        }
+    }
+}
+
+void ARanwarVehicle::ApplyBodyDent(const FHitResult& Hit, float Depth)
+{
+    UStaticMesh* Body = VehicleMesh->GetStaticMesh();
+    if (!Body || !Body->bAllowCPUAccess || !Body->GetRenderData() || Body->GetNumLODs() < 1)
+    {
+        return;
+    }
+    const FTransform Frame = VehicleMesh->GetComponentTransform();
+    FVector Point = Frame.InverseTransformPosition(Hit.ImpactPoint);
+    const FBox Bounds = Body->GetBoundingBox();
+    Point.Z = FMath::Clamp(Point.Z, Bounds.Min.Z + 34.0, Bounds.Max.Z - 48.0);
+    const FVector Inward = Frame.InverseTransformVectorNoScale(Hit.ImpactNormal).GetSafeNormal2D();
+    if (Inward.IsNearlyZero())
+    {
+        return;
+    }
+    FRanwarPanelDent* Match = PanelDents.FindByPredicate([&](const FRanwarPanelDent& Dent)
+        { return FVector::DistSquared(Dent.Position, Point) < 1600.0 && FVector::DotProduct(Dent.Inward, Inward) > 0.65; });
+    if (Match)
+    {
+        Match->Depth = FMath::Min(28.0, Match->Depth + Depth * 0.70);
+    }
+    else if (PanelDents.Num() < 4)
+    {
+        PanelDents.Add({Point, Inward, Depth});
+    }
+    else
+    {
+        int32 Smallest = 0;
+        for (int32 Index = 1; Index < PanelDents.Num(); ++Index)
+        {
+            if (PanelDents[Index].Depth < PanelDents[Smallest].Depth)
             {
-                UGameplayStatics::ApplyDamage(Pedestrian, Impact * 2.0f, GetController(), this, nullptr);
+                Smallest = Index;
             }
         }
-        ForwardSpeed *= 0.22;
+        if (PanelDents[Smallest].Depth >= Depth)
+        {
+            return;
+        }
+        PanelDents[Smallest] = {Point, Inward, Depth};
     }
+
+    if (!DamagedBody)
+    {
+        DamagedBody = NewObject<UProceduralMeshComponent>(this, TEXT("DeformedTaxiBody"));
+        DamagedBody->SetupAttachment(VehicleMesh);
+        DamagedBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        DamagedBody->SetGenerateOverlapEvents(false);
+        DamagedBody->RegisterComponent();
+    }
+
+    const int32 LOD = FMath::Min(1, Body->GetNumLODs() - 1);
+    const auto& Sections = Body->GetRenderData()->LODResources[LOD].Sections;
+    for (int32 Index = 0; Index < Sections.Num(); ++Index)
+    {
+        TArray<FVector> Positions;
+        TArray<int32> Triangles;
+        TArray<FVector> Normals;
+        TArray<FVector2D> UVs;
+        TArray<FProcMeshTangent> Tangents;
+        UKismetProceduralMeshLibrary::GetSectionFromStaticMesh(Body, LOD, Index, Positions, Triangles, Normals, UVs, Tangents);
+        for (FVector& Vertex : Positions)
+        {
+            const double LowerBody = FMath::SmoothStep(Bounds.Min.Z + 13.0, Bounds.Min.Z + 34.0, Vertex.Z);
+            const double UpperBody = 1.0 - FMath::SmoothStep(Bounds.Max.Z - 49.0, Bounds.Max.Z - 20.0, Vertex.Z);
+            Vertex = FMath::Lerp(Vertex, DentRanwarVehiclePanel(Vertex, MakeArrayView(PanelDents)), LowerBody * UpperBody);
+        }
+        DamagedBody->CreateMeshSection(Index, Positions, Triangles, Normals, UVs, {}, Tangents, false);
+        DamagedBody->SetMaterial(Index, VehicleMesh->GetMaterial(Sections[Index].MaterialIndex));
+    }
+    VehicleMesh->SetVisibility(false, false);
 }
 
 void ARanwarVehicle::SetThrottle(float Value)
@@ -1421,11 +1549,13 @@ void ARanwarVehicle::LookUpWithStick(float Value)
 void ARanwarVehicle::PressBrake()
 {
     bBrakePressed = true;
+    Headlamps->SetBrakePressed(true);
 }
 
 void ARanwarVehicle::ReleaseBrake()
 {
     bBrakePressed = false;
+    Headlamps->SetBrakePressed(false);
 }
 
 void ARanwarVehicle::RequestExit()
@@ -1441,6 +1571,13 @@ void ARanwarVehicle::UpdateVehicleLook(double DeltaSeconds)
         CameraYaw = FMath::FInterpTo(CameraYaw, 0.0, DeltaSeconds, 2.1);
     }
     Arm->SetRelativeRotation(FRotator(CameraPitch, CameraYaw, 0.0));
+
+    const FVehicleSetup& Spec = SetupFor(VehicleKind, IsDoubleDecker());
+    const double SpeedRatio = FMath::Abs(ForwardSpeed) / Spec.MaxSpeed;
+    const float TargetBlend = static_cast<float>(FMath::SmoothStep(0.12, 0.85, SpeedRatio));
+    CameraSpeedBlend = FMath::FInterpTo(CameraSpeedBlend, TargetBlend, static_cast<float>(DeltaSeconds), 3.0f);
+    Arm->TargetArmLength = static_cast<float>(Spec.CameraDistance) * FMath::Lerp(SlowCameraArmScale, 1.0f, CameraSpeedBlend);
+    DriverCamera->SetFieldOfView(FMath::Lerp(SlowVehicleFieldOfView, FastVehicleFieldOfView, CameraSpeedBlend));
 }
 
 bool ARanwarVehicle::ShowDriver(ARanwarCharacter& Character)
