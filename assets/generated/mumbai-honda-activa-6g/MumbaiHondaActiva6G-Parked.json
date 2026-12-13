@@ -1,0 +1,21 @@
+{
+  "asset": "MumbaiHondaActiva6G-Parked.glb",
+  "source": "MumbaiHondaActiva6G.blend",
+  "pose_frame": 1,
+  "triangles": 10715,
+  "triangle_budget": 10988,
+  "materials": 18,
+  "bounds_m_blender": [
+    [
+      -0.9258,
+      -0.35733,
+      -0.00081
+    ],
+    [
+      0.86411,
+      0.35733,
+      1.26322
+    ]
+  ],
+  "sha256": "77644f2006c861f48f67e94b7bacb31fe4eda4c989e47e7b53c3c49fc8d14bec"
+}

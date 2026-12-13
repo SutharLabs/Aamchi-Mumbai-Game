@@ -1,0 +1,57 @@
+{
+  "before_sha256": "d95270dd767841a7a5acabca7a60618257b083c94069663abade682aa4af7329",
+  "after_sha256": "af7b0a514b365b6958be89c67c9e2cd6343e1ce2b8e9c8f3ea5e3e227d4326cc",
+  "parked_asset_sha256": "77644f2006c861f48f67e94b7bacb31fe4eda4c989e47e7b53c3c49fc8d14bec",
+  "previous_parked_asset_sha256": "5d650baa2d2c4899d832b82b617fa4e2dc6b5ecc1d3641b97733221ceeea5847",
+  "old_triangles_per_scooter": 10535,
+  "new_triangles_per_scooter": 10514,
+  "four_placements": {
+    "V1_Tile_0_-4_props": [
+      [
+        14.2,
+        -357.2,
+        1.48
+      ]
+    ],
+    "V1_Tile_0_2_props": [
+      [
+        28.4,
+        289.8,
+        1.5
+      ]
+    ],
+    "V1_Tile_1_-2_props": [
+      [
+        120.8,
+        -146.4,
+        0.55
+      ],
+      [
+        155.2,
+        -114.0,
+        0.18
+      ]
+    ]
+  },
+  "changed_sections": [
+    "V1_Tile_0_-4_props",
+    "V1_Tile_0_2_props",
+    "V1_Tile_1_-2_props"
+  ],
+  "unchanged_sections": 520,
+  "collision_sections_unchanged": true,
+  "old_max_placement_error_m": 1.9072961592314641e-06,
+  "placement_vertical_lift_m": 0.04048001766204834,
+  "new_local_bounds_y_up": [
+    [
+      -0.9258019328117371,
+      -0.000808604818303138,
+      -0.3573322892189026
+    ],
+    [
+      0.864105224609375,
+      1.263222098350525,
+      0.3573322892189026
+    ]
+  ]
+}

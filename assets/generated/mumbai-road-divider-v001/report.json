@@ -1,0 +1,20 @@
+{
+  "hill_road_median": {
+    "triangles": 868,
+    "check": {
+      "open": 0,
+      "non_manifold": 0,
+      "extra": 0
+    },
+    "buried_removed": 30
+  },
+  "bj_road_coastal_kerb": {
+    "triangles": 492,
+    "check": {
+      "open": 0,
+      "non_manifold": 0,
+      "extra": 0
+    },
+    "buried_removed": 12
+  }
+}

@@ -168,7 +168,10 @@ ARanwarCharacter::ARanwarCharacter()
     Movement->MaxAcceleration = 960.0f;
     Movement->BrakingDecelerationWalking = 1200.0f;
     Movement->JumpZVelocity = 325.0f;
-    Movement->MaxStepHeight = 36.0f;
+    Movement->MaxStepHeight = 35.0f;
+    Movement->SetWalkableFloorAngle(46.0f);
+    Movement->bUseFlatBaseForFloorChecks = true;
+    Movement->LedgeCheckThreshold = 4.0f;
 
     GetMesh()->SetRelativeLocation(FVector(0.0, 0.0, -84.0));
     GetMesh()->SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -208,6 +211,13 @@ void ARanwarCharacter::BeginPlay()
     Super::BeginPlay();
     StartTransform = GetActorTransform();
     SafeGroundTransform = StartTransform;
+    SafeGroundHistory.Reset();
+    SafeGroundHistory.Add(StartTransform);
+    for (TActorIterator<ARanwarEnvironment> EnvIt(GetWorld()); EnvIt; ++EnvIt)
+    {
+        CachedEnvironment = *EnvIt;
+        break;
+    }
     LoadOmkarAppearance();
     WalkTestMarker->SetVisibility(GetAvatarBody()->GetSkeletalMeshAsset() == nullptr, true);
     GetWorldTimerManager().SetTimer(
@@ -221,10 +231,67 @@ void ARanwarCharacter::Tick(float DeltaSeconds)
     {
         UpdateWalkingCamera(DeltaSeconds);
     }
-    if (Health > 0.0f && IsPlayerControlled() && GetCharacterMovement()->IsMovingOnGround())
+    if (Health > 0.0f && IsPlayerControlled())
     {
-        SafeGroundTransform = GetActorTransform();
-        if (Health < 50.0f && GetWorld()->GetTimeSeconds() - LastDamageTime > 7.0)
+        const double CapsuleHalfH = GetCapsuleComponent() ? GetCapsuleComponent()->GetScaledCapsuleHalfHeight() : 84.0;
+        const double FootZ = GetActorLocation().Z - CapsuleHalfH;
+        const ARanwarEnvironment* Env = CachedEnvironment.Get();
+        const double SeaLevelZ = Env ? Env->GetSeaLevelZ() : -95.0;
+        const double SignedShoreDist = Env ? Env->GetSignedShorelineDistance(GetActorLocation()) : 1e6;
+
+        // Cached shoreline-relative foot-height ocean guard: SeaLevelZ is ~ -26 cm while dry Bandra pavement is ~ +1..+15 cm.
+        // Only rescue when feet genuinely drop to/below waterline near coast (< SeaLevelZ + 8 cm) or fall deep below world.
+        const bool bFeetInWater = (SignedShoreDist < 140.0 && FootZ < SeaLevelZ + 8.0) || (FootZ < SeaLevelZ - 140.0);
+        if (bFeetInWater)
+        {
+            bool bRecovered = false;
+            for (int32 i = SafeGroundHistory.Num() - 1; i >= 0; --i)
+            {
+                const FVector CandLoc = SafeGroundHistory[i].GetLocation() + FVector(0.0, 0.0, 14.0);
+                if (TeleportTo(CandLoc, SafeGroundHistory[i].Rotator(), false, false))
+                {
+                    bRecovered = true;
+                    break;
+                }
+            }
+            if (!bRecovered)
+            {
+                bRecovered = TeleportTo(StartTransform.GetLocation() + FVector(0.0, 0.0, 14.0), StartTransform.Rotator(), false, false);
+            }
+            ++OceanGuardRescueCount;
+            GetCharacterMovement()->StopMovementImmediately();
+            // Real camera cut snap after ocean recovery so camera lag never drags across the seawall!
+            if (APlayerController* PC = Cast<APlayerController>(GetController()))
+            {
+                if (PC->PlayerCameraManager)
+                {
+                    PC->PlayerCameraManager->SetGameCameraCutThisFrame();
+                }
+            }
+        }
+        else if (GetCharacterMovement()->IsMovingOnGround() && FootZ >= SeaLevelZ + 22.0 && SignedShoreDist >= 300.0)
+        {
+            const double Now = GetWorld()->GetTimeSeconds();
+            if (Now - LastSafeSampleTime >= 0.5)
+            {
+                const UPrimitiveComponent* FloorComp = GetCharacterMovement()->CurrentFloor.HitResult.GetComponent();
+                const AActor* FloorActor = FloorComp ? FloorComp->GetOwner() : nullptr;
+                const bool bSafeFloor = !FloorComp
+                    || (!FloorComp->IsSimulatingPhysics() && !Cast<APawn>(FloorActor)
+                        && (FloorComp->Mobility == EComponentMobility::Static || FloorComp->GetComponentVelocity().IsNearlyZero(1.0)));
+                if (bSafeFloor)
+                {
+                    SafeGroundTransform = GetActorTransform();
+                    SafeGroundHistory.Add(SafeGroundTransform);
+                    if (SafeGroundHistory.Num() > 4)
+                    {
+                        SafeGroundHistory.RemoveAt(0);
+                    }
+                    LastSafeSampleTime = Now;
+                }
+            }
+        }
+        if (GetCharacterMovement()->IsMovingOnGround() && Health < 50.0f && GetWorld()->GetTimeSeconds() - LastDamageTime > 7.0)
         {
             Health = FMath::Min(Health + DeltaSeconds * 4.0f, 50.0f);
         }

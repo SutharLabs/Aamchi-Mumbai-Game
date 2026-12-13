@@ -1,0 +1,81 @@
+{
+  "sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
+  "textures_met_expected_atlas_tile": {
+    "Matte Axis Grey panels": {
+      "vertices": 14490,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Knees": {
+      "vertices": 16963,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Rubber trim": {
+      "vertices": 29488,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Controls": {
+      "vertices": 6348,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Brightwork": {
+      "vertices": 3063,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Steel": {
+      "vertices": 15824,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Floor": {
+      "vertices": 726,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Tail Lens": {
+      "vertices": 528,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Clear molded lenses": {
+      "vertices": 1304,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Indicator": {
+      "vertices": 418,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Transmission": {
+      "vertices": 209,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Rubber": {
+      "vertices": 2896,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Vinyl": {
+      "vertices": 1754,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Matte Axis Grey cowl": {
+      "vertices": 804,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    },
+    "Silver LED reflector": {
+      "vertices": 212,
+      "wrong_vertices": 0,
+      "incorrect_tiles": []
+    }
+  },
+  "status": "pass"
+}

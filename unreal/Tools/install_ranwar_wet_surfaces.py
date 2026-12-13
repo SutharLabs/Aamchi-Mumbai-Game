@@ -19,15 +19,15 @@ IMPORTED_MATERIALS = "Tiles/ranwar-v1/Materials"
 # Wet coverage and minimum roughness by exposed surface. Paint, rubber, grass and
 # interior finishes retain their own materials.
 SURFACES = {
-    "mat_L1_asphalt": (0.95, 0.20),
-    "mat_L1_asphalt_lane": (1.00, 0.19),
-    "mat_L1_concrete": (0.78, 0.29),
-    "mat_L1_pavers": (0.79, 0.32),
-    "mat_L2_village_lane_grey": (0.94, 0.24),
-    "mat_L2_village_lane_repairs": (0.83, 0.25),
-    "mat_L2_village_lane_gutter": (1.00, 0.17),
-    "mat_L2_bandra_Studio_Junction_Asphalt": (0.98, 0.20),
-    "mat_L2_bandra_Studio_Junction_Footway": (0.81, 0.31),
+    "mat_L1_asphalt": (1.00, 0.08),
+    "mat_L1_asphalt_lane": (1.00, 0.07),
+    "mat_L1_concrete": (0.96, 0.09),
+    "mat_L1_pavers": (0.96, 0.09),
+    "mat_L2_village_lane_grey": (0.98, 0.09),
+    "mat_L2_village_lane_repairs": (0.94, 0.10),
+    "mat_L2_village_lane_gutter": (1.00, 0.05),
+    "mat_L2_bandra_Studio_Junction_Asphalt": (1.00, 0.06),
+    "mat_L2_bandra_Studio_Junction_Footway": (0.95, 0.10),
     "mat_L2_bandra_Coastal_Promenade_Warm_Concrete": (0.82, 0.32),
     "mat_L2_bandra_Coastal_Apartment_Aprons": (0.76, 0.31),
     "mat_L2_bandra_Weathered_Concrete_Apron": (0.79, 0.29),
@@ -44,14 +44,14 @@ return float2(dot(local, MaskU.xy), dot(local, MaskV.xy));
 """
 
 WETNESS = """
-// Long and short depressions break up the thin water film on the surface.
-float2 p = SurfacePosition.xy * 0.01;
+// Long and short depressions form crisp glossy Mumbai monsoon puddles with wet surrounding tar.
+float2 p = SurfacePosition.xy * 0.012;
 float depression = 0.52 * sin(dot(p, float2(0.56, 0.32)))
                  + 0.29 * sin(dot(p, float2(-0.83, 1.44)))
                  + 0.19 * sin(dot(p, float2(2.60, 0.72)));
-float pooled = smoothstep(-0.30, 0.58, depression);
+float pooled = smoothstep(-0.12, 0.42, depression);
 float openSky = 1.0 - smoothstep(0.25, 0.81, RoofCover);
-float film = saturate(Rain * WetResponse * openSky * lerp(0.48, 1.0, pooled));
+float film = saturate(Rain * WetResponse * openSky * lerp(0.55, 1.0, pooled));
 """
 
 PAVEMENT_NORMAL = """
@@ -66,11 +66,18 @@ def weather_collection(assets, asset_tools, directory):
         COLLECTION_NAME, directory, unreal.MaterialParameterCollection, unreal.MaterialParameterCollectionFactoryNew())
     if not isinstance(collection, unreal.MaterialParameterCollection):
         raise RuntimeError(f"Could not create {path}.")
-    if not collection.get_editor_property("scalar_parameters"):
-        parameter = unreal.CollectionScalarParameter()
-        parameter.set_editor_property("parameter_name", "RoadWetness")
-        parameter.set_editor_property("default_value", 0.0)
-        collection.set_editor_property("scalar_parameters", [parameter])
+    existing = list(collection.get_editor_property("scalar_parameters") or [])
+    existing_names = {str(p.get_editor_property("parameter_name")) for p in existing}
+    changed = False
+    for pname in ("RoadWetness", "NightWindows"):
+        if pname not in existing_names:
+            parameter = unreal.CollectionScalarParameter()
+            parameter.set_editor_property("parameter_name", pname)
+            parameter.set_editor_property("default_value", 0.0)
+            existing.append(parameter)
+            changed = True
+    if changed:
+        collection.set_editor_property("scalar_parameters", existing)
     if not assets.save_loaded_asset(collection):
         raise RuntimeError(f"Could not save {path}.")
     return collection
@@ -191,7 +198,7 @@ def attach_pavement_finish(material, collection, mask, basis, *, textures=(), fo
                  -810, -15, [("SurfacePosition", world, ""), ("RoofCover", roof, "R"),
                              ("Rain", rain, ""), ("WetResponse", response, "")])
 
-    base_amount = node(unreal.MaterialExpressionLinearInterpolate, -530, 40, const_a=1.0, const_b=0.55)
+    base_amount = node(unreal.MaterialExpressionLinearInterpolate, -530, 40, const_a=1.0, const_b=0.34)
     connect(wet, base_amount, "Alpha")
     base_color = node(unreal.MaterialExpressionMultiply, -245, 120)
     if not foundation:
@@ -210,7 +217,7 @@ def attach_pavement_finish(material, collection, mask, basis, *, textures=(), fo
     connect(dry_color, base_color, "A")
     connect(base_amount, base_color, "B")
 
-    wet_roughness = scalar("FilmRoughness", 0.20 if foundation else 0.22, -800, 685)
+    wet_roughness = scalar("FilmRoughness", 0.055 if foundation else 0.075, -800, 685)
     roughness = node(unreal.MaterialExpressionLinearInterpolate, -245, 540)
     connect(dry_roughness, roughness, "A")
     connect(wet_roughness, roughness, "B")

@@ -1,0 +1,328 @@
+{
+  "count": 46,
+  "catalog_size": 48,
+  "pois": [
+    {
+      "name": "TIBBS Frankies",
+      "kind": "fast_food",
+      "gx": 15.58,
+      "gz": -494.32,
+      "catalog_idx": 27
+    },
+    {
+      "name": "Naturals",
+      "kind": "ice_cream",
+      "gx": -33.09,
+      "gz": -68.35,
+      "catalog_idx": 10
+    },
+    {
+      "name": "A1 Bakery",
+      "kind": "cafe",
+      "gx": 12.79,
+      "gz": -42.81,
+      "catalog_idx": 2
+    },
+    {
+      "name": "Wonton House",
+      "kind": "restaurant",
+      "gx": -17.74,
+      "gz": 14.5,
+      "catalog_idx": 9
+    },
+    {
+      "name": "Ray's Cafe & Pizzeria",
+      "kind": "restaurant",
+      "gx": -8.84,
+      "gz": -247.64,
+      "catalog_idx": 4
+    },
+    {
+      "name": "House of Mandarin",
+      "kind": "restaurant",
+      "gx": -19.81,
+      "gz": -67.02,
+      "catalog_idx": 9
+    },
+    {
+      "name": "Yacht",
+      "kind": "bar",
+      "gx": -24.12,
+      "gz": 54.6,
+      "catalog_idx": -1
+    },
+    {
+      "name": "McDonald's",
+      "kind": "fast_food",
+      "gx": 26.79,
+      "gz": -233.6,
+      "catalog_idx": 14
+    },
+    {
+      "name": "Balaji Restaurant",
+      "kind": "restaurant",
+      "gx": 5.43,
+      "gz": -494.24,
+      "catalog_idx": 14
+    },
+    {
+      "name": "Bandra Medical Stores",
+      "kind": "pharmacy",
+      "gx": -21.98,
+      "gz": -582.04,
+      "catalog_idx": 12
+    },
+    {
+      "name": "Ice and Spice",
+      "kind": "restaurant",
+      "gx": 278.85,
+      "gz": -522.23,
+      "catalog_idx": 10
+    },
+    {
+      "name": "Mamta Medical and General Store",
+      "kind": "pharmacy",
+      "gx": 375.12,
+      "gz": -200.17,
+      "catalog_idx": 13
+    },
+    {
+      "name": "Ayaz's The Kebab Palace",
+      "kind": "fast_food",
+      "gx": 7.68,
+      "gz": 118.29,
+      "catalog_idx": 14
+    },
+    {
+      "name": "Kobe Sizzlers",
+      "kind": "restaurant",
+      "gx": 6.23,
+      "gz": 12.92,
+      "catalog_idx": 0
+    },
+    {
+      "name": "Rajaram Dental Clinic",
+      "kind": "dentist",
+      "gx": 408.57,
+      "gz": -112.02,
+      "catalog_idx": 14
+    },
+    {
+      "name": "Jimme's Kitchen",
+      "kind": "restaurant",
+      "gx": 127.51,
+      "gz": -470.51,
+      "catalog_idx": 29
+    },
+    {
+      "name": "Imbiss Meating Joint",
+      "kind": "restaurant",
+      "gx": 137.22,
+      "gz": -380.83,
+      "catalog_idx": 30
+    },
+    {
+      "name": "Kiddie Ville Clinic",
+      "kind": "clinic",
+      "gx": 39.18,
+      "gz": -144.16,
+      "catalog_idx": -1
+    },
+    {
+      "name": "Shree Ganesh Medical & General Stores",
+      "kind": "pharmacy",
+      "gx": -42.59,
+      "gz": -68.67,
+      "catalog_idx": 11
+    },
+    {
+      "name": "Old Street Cafe & Bar",
+      "kind": "bar",
+      "gx": 6.18,
+      "gz": 25.76,
+      "catalog_idx": 4
+    },
+    {
+      "name": "Shawarma House",
+      "kind": "fast_food",
+      "gx": 210.68,
+      "gz": -309.34,
+      "catalog_idx": 9
+    },
+    {
+      "name": "Marrakesh",
+      "kind": "restaurant",
+      "gx": 408.52,
+      "gz": -117.25,
+      "catalog_idx": 25
+    },
+    {
+      "name": "Subko Speciality Coffee Roasters and Bakehouse",
+      "kind": "cafe",
+      "gx": 217.39,
+      "gz": -401.53,
+      "catalog_idx": 6
+    },
+    {
+      "name": "Veronica\u2018s",
+      "kind": "cafe",
+      "gx": 80.62,
+      "gz": -70.05,
+      "catalog_idx": -1
+    },
+    {
+      "name": "Dimsum Wu",
+      "kind": "restaurant",
+      "gx": 383.5,
+      "gz": -195.48,
+      "catalog_idx": 24
+    },
+    {
+      "name": "Ganatra's Dental Care",
+      "kind": "dentist",
+      "gx": 195.25,
+      "gz": 189.28,
+      "catalog_idx": 14
+    },
+    {
+      "name": "Meraki",
+      "kind": "restaurant",
+      "gx": 122.54,
+      "gz": -471.6,
+      "catalog_idx": -1
+    },
+    {
+      "name": "Alive United",
+      "kind": "pharmacy",
+      "gx": -5.38,
+      "gz": -377.66,
+      "catalog_idx": 14
+    },
+    {
+      "name": "Maaji's Foods",
+      "kind": "restaurant",
+      "gx": 246.41,
+      "gz": -591.2,
+      "catalog_idx": -1
+    },
+    {
+      "name": "Retroz The Cafe",
+      "kind": "cafe",
+      "gx": 380.28,
+      "gz": -197.25,
+      "catalog_idx": 4
+    },
+    {
+      "name": "The South Spice",
+      "kind": "restaurant",
+      "gx": 319.34,
+      "gz": -216.78,
+      "catalog_idx": 23
+    },
+    {
+      "name": "Mokai",
+      "kind": "cafe",
+      "gx": 281.79,
+      "gz": -226.43,
+      "catalog_idx": 22
+    },
+    {
+      "name": "MyFroyoLand",
+      "kind": "ice_cream",
+      "gx": -1.68,
+      "gz": -343.51,
+      "catalog_idx": -1
+    },
+    {
+      "name": "Tokyo Matcha Bar",
+      "kind": "cafe",
+      "gx": 246.54,
+      "gz": -256.21,
+      "catalog_idx": 21
+    },
+    {
+      "name": "Frys With Fries",
+      "kind": "fast_food",
+      "gx": -18.88,
+      "gz": 20.77,
+      "catalog_idx": -1
+    },
+    {
+      "name": "Cafe Delight Restaurant",
+      "kind": "restaurant",
+      "gx": 3.83,
+      "gz": -16.98,
+      "catalog_idx": 4
+    },
+    {
+      "name": "Seefah",
+      "kind": "restaurant",
+      "gx": 29.32,
+      "gz": -230.93,
+      "catalog_idx": 17
+    },
+    {
+      "name": "70's Frogurt Hood",
+      "kind": "ice_cream",
+      "gx": 111.63,
+      "gz": -232.17,
+      "catalog_idx": -1
+    },
+    {
+      "name": "Uba Tuba",
+      "kind": "fast_food",
+      "gx": 106.99,
+      "gz": -233.27,
+      "catalog_idx": 19
+    },
+    {
+      "name": "Four Chopsticks",
+      "kind": "restaurant",
+      "gx": 219.44,
+      "gz": -305.66,
+      "catalog_idx": 36
+    },
+    {
+      "name": "Perfect Juice Centre & Snacks",
+      "kind": "fast_food",
+      "gx": 155.29,
+      "gz": -454.84,
+      "catalog_idx": 32
+    },
+    {
+      "name": "Bandra Eats",
+      "kind": "fast_food",
+      "gx": 154.21,
+      "gz": -487.95,
+      "catalog_idx": 12
+    },
+    {
+      "name": "Tandy's Creamery",
+      "kind": "ice_cream",
+      "gx": 153.79,
+      "gz": -489.98,
+      "catalog_idx": 33
+    },
+    {
+      "name": "Shree Laxmi Bar and Restaurant",
+      "kind": "pub",
+      "gx": 145.5,
+      "gz": -498.28,
+      "catalog_idx": 11
+    },
+    {
+      "name": "Mr MISU",
+      "kind": "cafe",
+      "gx": 116.51,
+      "gz": -286.2,
+      "catalog_idx": 18
+    },
+    {
+      "name": "Ettarra",
+      "kind": "cafe",
+      "gx": 216.2,
+      "gz": -284.54,
+      "catalog_idx": 20
+    }
+  ]
+}

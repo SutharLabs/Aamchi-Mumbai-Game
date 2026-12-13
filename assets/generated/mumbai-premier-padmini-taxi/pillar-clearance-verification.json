@@ -1,0 +1,565 @@
+{
+  "method": "Triangle BVH overlap on the Blender-evaluated authored surfaces. Both front doors sampled in consecutive quarter-degrees about their actual Z-axis hinges. Counts denote triangle surface intersections, not area or clearance. Core gate covers the fixed A-pillar and windshield rim. Roof, gutter and windshield pane are contextual observations.",
+  "reports": [
+    {
+      "version": 4,
+      "fixed_core_parts": [
+        "Pressed windscreen A-pillar flange",
+        "Pressed windscreen A-pillar flange.001",
+        "Continuous molded windshield gasket",
+        "Single narrow windshield insert"
+      ],
+      "fixed_context_parts": [
+        "Roof rain gutter",
+        "Roof rain gutter.001",
+        "Roof pressing with integrated rolled windscreen header",
+        "Windshield"
+      ],
+      "windscreen_source_sha256": "4dc6935a17e9f51440539991e510a3ea391216a92bdff13ac3eacdaf056ecd2b",
+      "shared_body_source_sha256": "05e05b7301946f27a0156b33dce1ba2a58c27a9303ca65c314f522570961960b",
+      "front_doors": {
+        "Door_FL": {
+          "sample_count": 225,
+          "part_names": [
+            "Door drop glass",
+            "Door drop glass rubber channel",
+            "Painted window frame",
+            "Window outside trim"
+          ],
+          "poses_with_core_intersections": 49,
+          "poses_with_context_intersections": 0,
+          "worst_core_pose": {
+            "angle_deg": 0.25,
+            "core_pairs": 408,
+            "context_pairs": 0
+          },
+          "reported_angles": [
+            {
+              "angle_deg": 0.0,
+              "core_pairs": 400,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Door drop glass",
+                  "pairs": 50,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Door drop glass rubber channel",
+                  "pairs": 92,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Painted window frame",
+                  "pairs": 114,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Window outside trim",
+                  "pairs": 52,
+                  "core": true
+                },
+                {
+                  "fixed": "Continuous molded windshield gasket",
+                  "moving": "Door drop glass rubber channel",
+                  "pairs": 44,
+                  "core": true
+                },
+                {
+                  "fixed": "Continuous molded windshield gasket",
+                  "moving": "Painted window frame",
+                  "pairs": 48,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 1.0,
+              "core_pairs": 370,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Door drop glass",
+                  "pairs": 52,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Door drop glass rubber channel",
+                  "pairs": 114,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Painted window frame",
+                  "pairs": 122,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Window outside trim",
+                  "pairs": 44,
+                  "core": true
+                },
+                {
+                  "fixed": "Continuous molded windshield gasket",
+                  "moving": "Painted window frame",
+                  "pairs": 38,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 5.0,
+              "core_pairs": 148,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Door drop glass rubber channel",
+                  "pairs": 70,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Painted window frame",
+                  "pairs": 78,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 10.0,
+              "core_pairs": 16,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Painted window frame",
+                  "pairs": 16,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 10.25,
+              "core_pairs": 16,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Painted window frame",
+                  "pairs": 16,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 10.5,
+              "core_pairs": 16,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange",
+                  "moving": "Painted window frame",
+                  "pairs": 16,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 20.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 40.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 56.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            }
+          ]
+        },
+        "Door_FR": {
+          "sample_count": 249,
+          "part_names": [
+            "Door drop glass",
+            "Door drop glass rubber channel",
+            "Painted window frame",
+            "Window outside trim"
+          ],
+          "poses_with_core_intersections": 49,
+          "poses_with_context_intersections": 0,
+          "worst_core_pose": {
+            "angle_deg": 0.0,
+            "core_pairs": 426,
+            "context_pairs": 0
+          },
+          "reported_angles": [
+            {
+              "angle_deg": 0.0,
+              "core_pairs": 426,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Door drop glass",
+                  "pairs": 56,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Door drop glass rubber channel",
+                  "pairs": 114,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Painted window frame",
+                  "pairs": 120,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Window outside trim",
+                  "pairs": 52,
+                  "core": true
+                },
+                {
+                  "fixed": "Continuous molded windshield gasket",
+                  "moving": "Door drop glass rubber channel",
+                  "pairs": 40,
+                  "core": true
+                },
+                {
+                  "fixed": "Continuous molded windshield gasket",
+                  "moving": "Painted window frame",
+                  "pairs": 44,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 1.0,
+              "core_pairs": 375,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Door drop glass",
+                  "pairs": 55,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Door drop glass rubber channel",
+                  "pairs": 118,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Painted window frame",
+                  "pairs": 126,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Window outside trim",
+                  "pairs": 42,
+                  "core": true
+                },
+                {
+                  "fixed": "Continuous molded windshield gasket",
+                  "moving": "Painted window frame",
+                  "pairs": 34,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 5.0,
+              "core_pairs": 138,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Door drop glass rubber channel",
+                  "pairs": 64,
+                  "core": true
+                },
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Painted window frame",
+                  "pairs": 74,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 10.0,
+              "core_pairs": 16,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Painted window frame",
+                  "pairs": 16,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 10.25,
+              "core_pairs": 16,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Painted window frame",
+                  "pairs": 16,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 10.5,
+              "core_pairs": 16,
+              "context_pairs": 0,
+              "pairs": [
+                {
+                  "fixed": "Pressed windscreen A-pillar flange.001",
+                  "moving": "Painted window frame",
+                  "pairs": 16,
+                  "core": true
+                }
+              ]
+            },
+            {
+              "angle_deg": 20.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 40.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 62.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            }
+          ]
+        }
+      },
+      "rim_nonadjacent_triangle_crossings": {
+        "Continuous molded windshield gasket": 0,
+        "Single narrow windshield insert": 0
+      },
+      "separate_rim_part_crossings": {
+        "Continuous molded windshield gasket \u00d7 Single narrow windshield insert": 434
+      }
+    },
+    {
+      "version": 5,
+      "fixed_core_parts": [
+        "Fixed pressed windshield A-pillar with side return",
+        "Fixed pressed windshield A-pillar with side return.001",
+        "Sectioned windshield gasket with inset satin bead"
+      ],
+      "fixed_context_parts": [
+        "Roof rain gutter",
+        "Roof rain gutter.001",
+        "Roof pressing with integrated rolled windscreen header",
+        "Windshield"
+      ],
+      "windscreen_source_sha256": "701d94734daf5d09c9709d7a713abe1c2bb34db565ebf047b587b2f9ad18b7b1",
+      "shared_body_source_sha256": "05e05b7301946f27a0156b33dce1ba2a58c27a9303ca65c314f522570961960b",
+      "front_doors": {
+        "Door_FL": {
+          "sample_count": 225,
+          "part_names": [
+            "Door drop glass",
+            "Door drop glass rubber channel",
+            "Painted window frame",
+            "Window outside trim"
+          ],
+          "poses_with_core_intersections": 0,
+          "poses_with_context_intersections": 0,
+          "worst_core_pose": {
+            "angle_deg": 0,
+            "core_pairs": 0,
+            "context_pairs": 0
+          },
+          "reported_angles": [
+            {
+              "angle_deg": 0.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 1.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 5.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 10.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 10.25,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 10.5,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 20.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 40.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 56.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            }
+          ]
+        },
+        "Door_FR": {
+          "sample_count": 249,
+          "part_names": [
+            "Door drop glass",
+            "Door drop glass rubber channel",
+            "Painted window frame",
+            "Window outside trim"
+          ],
+          "poses_with_core_intersections": 0,
+          "poses_with_context_intersections": 0,
+          "worst_core_pose": {
+            "angle_deg": 0,
+            "core_pairs": 0,
+            "context_pairs": 0
+          },
+          "reported_angles": [
+            {
+              "angle_deg": 0.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 1.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 5.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 10.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 10.25,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 10.5,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 20.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 40.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            },
+            {
+              "angle_deg": 62.0,
+              "core_pairs": 0,
+              "context_pairs": 0,
+              "pairs": []
+            }
+          ]
+        }
+      },
+      "rim_nonadjacent_triangle_crossings": {
+        "Sectioned windshield gasket with inset satin bead": 0
+      },
+      "separate_rim_part_crossings": {}
+    }
+  ],
+  "last_gate": {
+    "status": "PASS",
+    "door_poses_with_intersections": {},
+    "rim_nonadjacent_triangle_crossings": {}
+  },
+  "artifact_binding": {
+    "v004_glb_sha256": "52cb6d548f1defb0e9b0d6f4e0ab3bb339956ad31ddc8193145eb8f0a4750620",
+    "v005_glb_sha256": "4054ae45d9a6c1b4eb01bc03267dc73e15ba7187687e6c5de5f7d3f4c7c4e823",
+    "v005_blend_sha256": "3d0267c54488092a9daaaed77070e91b2cdc4989759d9de0e41e20c132c8ecd3",
+    "model_source": {
+      "build_mumbai_premier_padmini_taxi_v5.py": "10d42500ddfd67f40fea14852892353bcb82a3a96628cb203d43e3aea464b051"
+    }
+  },
+  "v004_v005_windshield_aperture": {
+    "comparison": "Entire forward Body_Glazing triangle multiset from the sculpted GLB meshes compared in rest world space.",
+    "coordinate_resolution_m": 1e-06,
+    "triangle_count_each": 312,
+    "unique_vertices_each": 182,
+    "triangle_multisets_identical": true
+  }
+}

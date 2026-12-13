@@ -13,6 +13,7 @@
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
 #include "GroomComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
 
 namespace
 {
@@ -213,6 +214,84 @@ bool ARanwarAmbientPedestrian::LoadVisual()
     if (Body)
     {
         MetaHumanVisual = Body->GetOwner();
+        // Iter 27 Wardrobe Diversity: deterministically vary Mumbai garment colors & stature across 10
+        // authentic Bandra street outfits so ambient pedestrians never appear as identical teal-shirt clones!
+        if (MetaHumanVisual)
+        {
+            const uint32 Hash = GetTypeHash(GetName()) ^ GetTypeHash(FIntVector(GetActorLocation() / 250.0));
+            static const FLinearColor ShirtPalette[] = {
+                FLinearColor(0.58f, 0.14f, 0.12f, 1.0f), // Bandra maroon kurta
+                FLinearColor(0.84f, 0.44f, 0.08f, 1.0f), // Saffron cotton shirt
+                FLinearColor(0.86f, 0.84f, 0.78f, 1.0f), // Crisp Mumbai white linen
+                FLinearColor(0.76f, 0.58f, 0.12f, 1.0f), // Warm mustard tee
+                FLinearColor(0.16f, 0.28f, 0.52f, 1.0f), // Royal indigo shirt
+                FLinearColor(0.24f, 0.36f, 0.22f, 1.0f), // Olive casual shirt
+                FLinearColor(0.68f, 0.24f, 0.34f, 1.0f), // Coral rose top
+                FLinearColor(0.22f, 0.23f, 0.26f, 1.0f), // Charcoal casual tee
+                FLinearColor(0.14f, 0.42f, 0.46f, 1.0f), // Coastal teal shirt
+                FLinearColor(0.78f, 0.70f, 0.54f, 1.0f), // Warm sand cotton kurta
+            };
+            static const FLinearColor PantPalette[] = {
+                FLinearColor(0.10f, 0.14f, 0.24f, 1.0f), // Dark indigo denim
+                FLinearColor(0.14f, 0.14f, 0.15f, 1.0f), // Charcoal trousers
+                FLinearColor(0.32f, 0.27f, 0.20f, 1.0f), // Khaki chinos
+                FLinearColor(0.20f, 0.28f, 0.38f, 1.0f), // Mid blue jeans
+                FLinearColor(0.18f, 0.16f, 0.14f, 1.0f), // Espresso cotton pants
+            };
+            const FLinearColor ShirtCol = ShirtPalette[Hash % UE_ARRAY_COUNT(ShirtPalette)];
+            const FLinearColor PantCol  = PantPalette[(Hash / 7) % UE_ARRAY_COUNT(PantPalette)];
+            const float HeightScale = 0.94f + 0.012f * static_cast<float>((Hash / 13) % 10);
+            MetaHumanVisual->SetActorScale3D(FVector(HeightScale));
+
+            TInlineComponentArray<UMeshComponent*> Parts(MetaHumanVisual);
+            for (UMeshComponent* Part : Parts)
+            {
+                const FString PName = Part ? Part->GetName().ToLower() : FString();
+                if (PName.Contains(TEXT("face")) || PName.Contains(TEXT("head")) || PName.Contains(TEXT("body"))
+                    || PName.Contains(TEXT("hair")) || PName.Contains(TEXT("beard")) || PName.Contains(TEXT("eye")))
+                {
+                    continue;
+                }
+                const bool bIsLegs = PName.Contains(TEXT("leg")) || PName.Contains(TEXT("pant")) || PName.Contains(TEXT("bottom"))
+                    || PName.Contains(TEXT("trouser")) || PName.Contains(TEXT("jean"));
+                const bool bIsShoes = PName.Contains(TEXT("shoe")) || PName.Contains(TEXT("feet")) || PName.Contains(TEXT("foot"));
+                const int32 NumMats = Part->GetNumMaterials();
+                for (int32 Slot = 0; Slot < NumMats; ++Slot)
+                {
+                    UMaterialInterface* BaseMat = Part->GetMaterial(Slot);
+                    if (!BaseMat) { continue; }
+                    const FString MName = BaseMat->GetName().ToLower();
+                    if (MName.Contains(TEXT("skin")) || MName.Contains(TEXT("eye")) || MName.Contains(TEXT("teeth")) || MName.Contains(TEXT("hair")))
+                    {
+                        continue;
+                    }
+                    // Verified on BP_Omkar r005 & r004: clothing resides on `SkeletalMesh` with slots named
+                    // `MI_WI_DefaultGarment_*_Shirt` and `MI_WI_DefaultGarment_*_Short` using exact vector params
+                    // `diffuse_color_1`, `diffuse_color_2`, `B_diffuse_color_1`, and `C_color`!
+                    const bool bMatIsBottom = bIsLegs || MName.Contains(TEXT("short")) || MName.Contains(TEXT("pant"))
+                        || MName.Contains(TEXT("trouser")) || MName.Contains(TEXT("jean")) || MName.Contains(TEXT("bottom"));
+                    const bool bMatIsShoes = bIsShoes || MName.Contains(TEXT("shoe")) || MName.Contains(TEXT("boot")) || MName.Contains(TEXT("sneaker"));
+                    const FLinearColor& SlotColor = bMatIsShoes ? FLinearColor(0.08f, 0.07f, 0.06f, 1.0f) : (bMatIsBottom ? PantCol : ShirtCol);
+                    const FLinearColor TrimColor = SlotColor * 0.72f;
+                    if (UMaterialInstanceDynamic* Dmi = Part->CreateDynamicMaterialInstance(Slot, BaseMat))
+                    {
+                        Dmi->SetVectorParameterValue(TEXT("diffuse_color_1"), SlotColor);
+                        Dmi->SetVectorParameterValue(TEXT("diffuse_color_2"), TrimColor);
+                        Dmi->SetVectorParameterValue(TEXT("B_diffuse_color_1"), SlotColor);
+                        Dmi->SetVectorParameterValue(TEXT("C_color"), TrimColor);
+                        static const FName FallbackParams[] = {
+                            TEXT("Color_Main"), TEXT("BaseColor"), TEXT("Base Color"), TEXT("Tint"),
+                            TEXT("PrimaryColor"), TEXT("ClothColor"), TEXT("MainColor"), TEXT("DiffuseColor"),
+                            TEXT("Color"), TEXT("AlbedoTint"), TEXT("BaseColorFactor"),
+                        };
+                        for (const FName& Param : FallbackParams)
+                        {
+                            Dmi->SetVectorParameterValue(Param, SlotColor);
+                        }
+                    }
+                }
+            }
+        }
     }
     return Body != nullptr;
 }

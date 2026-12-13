@@ -86,6 +86,17 @@
       ]
     },
     {
+      "x": -3,
+      "z": 3,
+      "center_xz": [
+        -250.0,
+        350.0
+      ],
+      "sections": [
+        "props"
+      ]
+    },
+    {
       "x": -2,
       "z": -7,
       "center_xz": [
@@ -96,7 +107,9 @@
         "architecture",
         "collision",
         "far",
-        "near"
+        "near",
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -112,7 +125,8 @@
         "far",
         "ground",
         "near",
-        "props"
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -145,7 +159,8 @@
         "far",
         "ground",
         "near",
-        "props"
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -177,7 +192,9 @@
         "collision",
         "far",
         "ground",
-        "near"
+        "near",
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -240,6 +257,17 @@
       "sections": [
         "collision",
         "ground"
+      ]
+    },
+    {
+      "x": -2,
+      "z": 3,
+      "center_xz": [
+        -150.0,
+        350.0
+      ],
+      "sections": [
+        "props"
       ]
     },
     {
@@ -435,7 +463,9 @@
         "collision",
         "far",
         "ground",
-        "near"
+        "near",
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -629,6 +659,7 @@
         "far",
         "ground",
         "near",
+        "props",
         "vegetation"
       ]
     },
@@ -645,7 +676,8 @@
         "far",
         "ground",
         "near",
-        "props"
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -791,7 +823,8 @@
       "sections": [
         "architecture",
         "collision",
-        "ground"
+        "ground",
+        "props"
       ]
     },
     {
@@ -865,7 +898,8 @@
         "far",
         "ground",
         "near",
-        "props"
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -964,7 +998,9 @@
         "collision",
         "far",
         "ground",
-        "near"
+        "near",
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -991,7 +1027,8 @@
       "sections": [
         "architecture",
         "collision",
-        "ground"
+        "ground",
+        "props"
       ]
     },
     {
@@ -1031,7 +1068,8 @@
         "collision",
         "far",
         "ground",
-        "near"
+        "near",
+        "props"
       ]
     },
     {
@@ -1062,6 +1100,7 @@
         "architecture",
         "collision",
         "ground",
+        "near",
         "props",
         "vegetation"
       ]
@@ -1079,7 +1118,8 @@
         "far",
         "ground",
         "near",
-        "props"
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -1184,7 +1224,8 @@
       ],
       "sections": [
         "architecture",
-        "ground"
+        "ground",
+        "props"
       ]
     },
     {
@@ -1280,6 +1321,17 @@
     },
     {
       "x": 4,
+      "z": 3,
+      "center_xz": [
+        450.0,
+        350.0
+      ],
+      "sections": [
+        "props"
+      ]
+    },
+    {
+      "x": 4,
       "z": 4,
       "center_xz": [
         450.0,
@@ -1352,6 +1404,17 @@
         "architecture",
         "collision",
         "ground"
+      ]
+    },
+    {
+      "x": 5,
+      "z": 3,
+      "center_xz": [
+        550.0,
+        350.0
+      ],
+      "sections": [
+        "props"
       ]
     },
     {
@@ -10411,7 +10474,7 @@
         81.95
       ],
       "arm_dir": [
-        -0.0,
+        0.0,
         -1.0
       ],
       "street": "St. Paul Road"
@@ -10804,21 +10867,21 @@
   "site_insets_xz": {
     "kit_st_peters_hall_": [
       0.0,
-      -0.0
+      0.0
     ],
     "kit_st_peters_frontage_": [
       0.0,
-      -0.0
+      0.0
     ]
   },
   "site_access_insets_xz": {
     "kit_st_peters_hall": [
       0.0,
-      -0.0
+      0.0
     ],
     "st_peters_frontage": [
       0.0,
-      -0.0
+      0.0
     ],
     "1227731049": [
       1.42,
@@ -10863,6 +10926,5 @@
       "source": "kit"
     }
   ],
-  "asset_sha256": "c0b67da97f4b4e08981be99247296ebc2d82672a63463a30530512b1a7d588f4",
-  "source_blend_sha256": "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
+  "asset_sha256": "af7b0a514b365b6958be89c67c9e2cd6343e1ce2b8e9c8f3ea5e3e227d4326cc"
 }

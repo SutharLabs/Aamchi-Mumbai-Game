@@ -1,0 +1,13 @@
+{
+  "triangles": 21148,
+  "check": {
+    "open": 0,
+    "non_manifold": 0,
+    "extra": 0
+  },
+  "buried_removed": 0,
+  "triangles_with_cc0_plants": 42088,
+  "cc0_components": [
+    "polyhaven:potted_plant_02 (Syngonium x3, decimated)"
+  ]
+}

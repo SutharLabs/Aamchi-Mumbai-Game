@@ -4,9 +4,21 @@ Updated 20 November 2026. This document describes the **implemented** model-gene
 
 ## Product boundary
 
-**Aamchi Mumbai Game** is an original, stylized open-world game grounded in real Mumbai. The user requires actual local buildings, landmarks and vehicle families, plus Indian/Maharashtrian character/clothing and chawl research. Stylization reduces rendering cost; it does not establish that generic geometry represents a particular real building or garment.
+**Aamchi Mumbai Game** is an original, realistic open-world game grounded in present-day Mumbai (Bandra West — Hill Road, Ranwar, Waroda Road, B.J. Road / Bandstand).
 
-The current overnight batch addresses reference gaps with original procedural static studies. It is a geometry/export prototype, not a full asset factory or a playable game. These studies must pass reference review and later production gates before placement in a release. The selected district, reference observation date and surveyed or documented source example remain prerequisites for location-specific final art; see [PROJECT_BRIEF.md](PROJECT_BRIEF.md) and [PROJECT_RECORD.md](PROJECT_RECORD.md).
+### Piece-by-Piece Realistic 3D Hero & Vetted CC0 Workflow (Active Production Standard)
+All reusable Bandra street furniture, road dividers, heritage shrines, and architectural modules now follow our **Piece-by-Piece 3D & CC0 Intake Workflow** (see `GameDevWorkflow/docs/workflows/PIECE_BY_PIECE_3D_WORKFLOW.md` and `.agents/skills/piece-by-piece-3d/SKILL.md`), adapted from Arthur P L S Santos's MIT `blender-object-bundle` methodology:
+- **Toolkit:** [tools/modeling/mumbai_3d_workshop.py](../tools/modeling/mumbai_3d_workshop.py) (`MumbaiWorkshop`: `stack`, `chamfer_box`, `lathe`, `tube`, `carved_panel_box`, `check_manifold`, `render_4view_studio_sheet`) + [tools/modeling/generate_hero_weathered_textures.py](../tools/modeling/generate_hero_weathered_textures.py).
+- **CC0 Library Intake:** [tools/modeling/fetch_cc0_mumbai_library.py](../tools/modeling/fetch_cc0_mumbai_library.py) & [tools/modeling/review_cc0_library.py](../tools/modeling/review_cc0_library.py) (*Powered by Poly Haven*, CC0-1.0 commercial-safe). Every standalone CC0 model is studio-rendered and dual-reviewed (`APPROVE_DIRECT`, `APPROVE_UE5_NANITE`, or `REJECT`) before game use.
+- **Mandatory Gates:** Watertight manifold (`open=0, non_manifold=0, extra=0`), flat beveled masonry (`smooth=False` + PBR normal relief), explicit collision mesh (walkable plinths `ECB_Yes`), 2×2 Cycles studio proof card, and dual independent high-effort visual sign-off (`claude-opus-5.5` + `gpt-6-astra`) prior to world integration.
+
+The overnight batch described below remains as historical reference for early procedural blockout studies. The selected district, reference observation date and surveyed or documented source example remain prerequisites for location-specific final art; see [PROJECT_BRIEF.md](PROJECT_BRIEF.md) and [PROJECT_RECORD.md](PROJECT_RECORD.md).
+
+### Reference-led vehicles and articulated models
+
+Use the shared [reference-led 3D asset workflow](../../GameDevWorkflow/docs/workflows/REFERENCE_LED_3D_ASSETS.md) to select one documented variant, align common review cameras, validate the assembled parts and test the exported rig. Inspect the fixed and moving surfaces against each other at rest and through their intended travel. Record the exact model revision and export hash in the review.
+
+The [Premier Padmini taxi](../assets/generated/mumbai-premier-padmini-taxi/README.md) and [Honda Activa 6G](../assets/generated/mumbai-honda-activa-6g/README.md) illustrate the two output contracts. Each stable game ID has an editable rig, exchange files, material maps, and an independently verified closed-pose `-Parked.glb`. The [parked exporter](../tools/modeling/export_parked_vehicle.py) bakes and reduces that pose to a single ground-origin mesh. The Ranwar authoring kit consumes the static derivative. Rebuild or patch the existing tile placements in a candidate pack, verify that unrelated render sections and collision data are preserved, and stage the matching GLB and area manifest as a pair. The active drivable vehicle assets have their own controller and part contracts.
 
 ## Implemented architecture
 

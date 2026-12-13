@@ -1,0 +1,15 @@
+{
+  "animated_sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
+  "parked_sha256": "77644f2006c861f48f67e94b7bacb31fe4eda4c989e47e7b53c3c49fc8d14bec",
+  "rig_bones": 6,
+  "parked_triangles": 10514,
+  "ride_distance_m": 3.799999952316284,
+  "wheel_roll_distances_m": {
+    "FrontWheel": 3.799999895264976,
+    "RearWheel": 3.799999682054206
+  },
+  "max_degrees": {
+    "Steering": 30.000010751762513,
+    "Underseat": 56.9999979242345
+  }
+}

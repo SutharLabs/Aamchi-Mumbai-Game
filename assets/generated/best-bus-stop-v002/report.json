@@ -1,0 +1,20 @@
+{
+  "visual": {
+    "triangles": 7852,
+    "check": {
+      "open": 0,
+      "non_manifold": 0,
+      "extra": 0
+    },
+    "buried_removed": 680
+  },
+  "collision": {
+    "triangles": 120,
+    "check": {
+      "open": 0,
+      "non_manifold": 0,
+      "extra": 0
+    },
+    "buried_removed": 0
+  }
+}

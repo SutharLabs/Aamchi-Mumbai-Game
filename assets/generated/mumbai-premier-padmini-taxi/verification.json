@@ -1,0 +1,1683 @@
+{
+  "failures": [],
+  "observations": [],
+  "blender": "5.3.0",
+  "previews_px": {
+    "preview/01-hero.png": [
+      1000,
+      680
+    ],
+    "preview/02-front.png": [
+      1000,
+      680
+    ],
+    "preview/03-left-pillar.png": [
+      1000,
+      680
+    ],
+    "preview/04-right-pillar.png": [
+      1000,
+      680
+    ],
+    "preview/05-door-reveal.png": [
+      1000,
+      680
+    ],
+    "preview/pillar-comparison.png": [
+      1510,
+      640
+    ]
+  },
+  "artifact_sha256": {
+    "MumbaiPremierPadminiTaxi.blend": "3d0267c54488092a9daaaed77070e91b2cdc4989759d9de0e41e20c132c8ecd3",
+    "MumbaiPremierPadminiTaxi.glb": "4054ae45d9a6c1b4eb01bc03267dc73e15ba7187687e6c5de5f7d3f4c7c4e823",
+    "MumbaiPremierPadminiTaxi.fbx": "d94c28bbf3e7cd63ca877463cc07da310d37c353a9930638418eeba8ab480761",
+    "metadata.json": "7d3eeb73b3504bf433e07fb0255f2be410a540abb47942af0dfbff85813e7c55"
+  },
+  "metadata_fields": [
+    "asset",
+    "clips",
+    "drive_contact",
+    "files",
+    "mesh_groups",
+    "native_axes",
+    "overall_bounds_blender_m",
+    "parents",
+    "pivots_blender_m",
+    "reference_body_m",
+    "topology",
+    "triangles",
+    "units",
+    "wheel_radius_m"
+  ],
+  "glb_file": {
+    "size_bytes": 16297696,
+    "bound_mesh_nodes": 27,
+    "mesh_count": 27,
+    "materials": 27,
+    "embedded_images": 18,
+    "material_map_bindings": {
+      "normalTexture": 8,
+      "baseColorTexture": 8,
+      "metallicRoughnessTexture": 8
+    },
+    "pivots_m": {
+      "Body": [
+        0.0,
+        0.39,
+        0.0
+      ],
+      "Boot": [
+        -0.998,
+        0.903,
+        0.0
+      ],
+      "Door_FL": [
+        0.645,
+        0.637,
+        -0.682
+      ],
+      "Door_FR": [
+        0.645,
+        0.637,
+        0.682
+      ],
+      "Door_RL": [
+        -0.181,
+        0.637,
+        -0.682
+      ],
+      "Door_RR": [
+        -0.181,
+        0.637,
+        0.682
+      ],
+      "Hood": [
+        0.717,
+        0.895,
+        0.0
+      ],
+      "Root": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Steer_FL": [
+        1.17,
+        0.296,
+        -0.616
+      ],
+      "Steer_FR": [
+        1.17,
+        0.296,
+        0.616
+      ],
+      "SteeringWheel": [
+        0.267,
+        0.83,
+        0.351
+      ],
+      "Suspension_FL": [
+        1.17,
+        0.296,
+        -0.616
+      ],
+      "Suspension_FR": [
+        1.17,
+        0.296,
+        0.616
+      ],
+      "Suspension_RL": [
+        -1.17,
+        0.296,
+        -0.6075
+      ],
+      "Suspension_RR": [
+        -1.17,
+        0.296,
+        0.6075
+      ],
+      "Wheel_FL": [
+        1.17,
+        0.296,
+        -0.616
+      ],
+      "Wheel_FR": [
+        1.17,
+        0.296,
+        0.616
+      ],
+      "Wheel_RL": [
+        -1.17,
+        0.296,
+        -0.6075
+      ],
+      "Wheel_RR": [
+        -1.17,
+        0.296,
+        0.6075
+      ],
+      "Wiper_L": [
+        0.671,
+        0.932,
+        -0.323
+      ],
+      "Wiper_R": [
+        0.673,
+        0.939,
+        0.241
+      ]
+    },
+    "measured_chassis": {
+      "wheelbase_m": 2.34,
+      "front_track_m": 1.232,
+      "rear_track_m": 1.215
+    },
+    "animations": {
+      "Drive": {
+        "duration_s": 5.8,
+        "rotation_tracks": {
+          "Root": {
+            "rotation_range_deg": 20.037,
+            "rotation_arc_deg": 40.617,
+            "return_to_start_deg": 0.333,
+            "keyframes": 175
+          },
+          "Body": {
+            "rotation_range_deg": 1.572,
+            "rotation_arc_deg": 8.046,
+            "return_to_start_deg": 0.0,
+            "keyframes": 175
+          },
+          "Boot": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "BootStayRod": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "BootStaySleeve": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Door_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Door_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Door_RL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Door_RR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Hood": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "HoodProp": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "SteeringWheel": {
+            "rotation_range_deg": 179.006,
+            "rotation_arc_deg": 1229.961,
+            "return_to_start_deg": 0.0,
+            "keyframes": 175
+          },
+          "Wiper_L": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "WiperBlade_L": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wiper_R": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "WiperBlade_R": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "RearAxle": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_RL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_RL": {
+            "rotation_range_deg": 178.226,
+            "rotation_arc_deg": 1251.65,
+            "return_to_start_deg": 171.751,
+            "keyframes": 175
+          },
+          "Suspension_RR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_RR": {
+            "rotation_range_deg": 178.273,
+            "rotation_arc_deg": 1253.014,
+            "return_to_start_deg": 173.12,
+            "keyframes": 175
+          },
+          "Suspension_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Steer_FL": {
+            "rotation_range_deg": 23.123,
+            "rotation_arc_deg": 82.884,
+            "return_to_start_deg": 0.0,
+            "keyframes": 175
+          },
+          "Wheel_FL": {
+            "rotation_range_deg": 178.923,
+            "rotation_arc_deg": 1302.419,
+            "return_to_start_deg": 137.524,
+            "keyframes": 175
+          },
+          "Suspension_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Steer_FR": {
+            "rotation_range_deg": 21.927,
+            "rotation_arc_deg": 82.104,
+            "return_to_start_deg": 0.0,
+            "keyframes": 175
+          },
+          "Wheel_FR": {
+            "rotation_range_deg": 179.918,
+            "rotation_arc_deg": 1303.382,
+            "return_to_start_deg": 136.556,
+            "keyframes": 175
+          }
+        },
+        "translation_range_m": {
+          "Root": 6.42061,
+          "Body": 0.00802,
+          "Boot": 0.0,
+          "BootStayRod": 0.0,
+          "BootStaySleeve": 0.0,
+          "Door_FL": 0.0,
+          "Door_FR": 0.0,
+          "Door_RL": 0.0,
+          "Door_RR": 0.0,
+          "Hood": 0.0,
+          "HoodProp": 0.0,
+          "SteeringWheel": 0.0,
+          "Wiper_L": 0.0,
+          "WiperBlade_L": 0.0,
+          "Wiper_R": 0.0,
+          "WiperBlade_R": 0.0,
+          "RearAxle": 0.0,
+          "Suspension_RL": 0.0,
+          "Wheel_RL": 0.0,
+          "Suspension_RR": 0.0,
+          "Wheel_RR": 0.0,
+          "Suspension_FL": 0.0,
+          "Steer_FL": 0.0,
+          "Wheel_FL": 0.0,
+          "Suspension_FR": 0.0,
+          "Steer_FR": 0.0,
+          "Wheel_FR": 0.0
+        },
+        "translation_travel_m": {
+          "Root": 6.53647,
+          "Body": 0.03185,
+          "Boot": 0.0,
+          "BootStayRod": 0.0,
+          "BootStaySleeve": 0.0,
+          "Door_FL": 0.0,
+          "Door_FR": 0.0,
+          "Door_RL": 0.0,
+          "Door_RR": 0.0,
+          "Hood": 0.0,
+          "HoodProp": 0.0,
+          "SteeringWheel": 0.0,
+          "Wiper_L": 0.0,
+          "WiperBlade_L": 0.0,
+          "Wiper_R": 0.0,
+          "WiperBlade_R": 0.0,
+          "RearAxle": 0.0,
+          "Suspension_RL": 0.0,
+          "Wheel_RL": 0.0,
+          "Suspension_RR": 0.0,
+          "Wheel_RR": 0.0,
+          "Suspension_FL": 0.0,
+          "Steer_FL": 0.0,
+          "Wheel_FL": 0.0,
+          "Suspension_FR": 0.0,
+          "Steer_FR": 0.0,
+          "Wheel_FR": 0.0
+        }
+      },
+      "Access": {
+        "duration_s": 4.0,
+        "rotation_tracks": {
+          "Root": {
+            "rotation_range_deg": 0.04,
+            "rotation_arc_deg": 0.04,
+            "return_to_start_deg": 0.04,
+            "keyframes": 2
+          },
+          "Body": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Boot": {
+            "rotation_range_deg": 53.0,
+            "rotation_arc_deg": 105.994,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "BootStayRod": {
+            "rotation_range_deg": 12.362,
+            "rotation_arc_deg": 24.856,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "BootStaySleeve": {
+            "rotation_range_deg": 12.362,
+            "rotation_arc_deg": 24.856,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "Door_FL": {
+            "rotation_range_deg": 56.0,
+            "rotation_arc_deg": 112.435,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "Door_FR": {
+            "rotation_range_deg": 62.0,
+            "rotation_arc_deg": 125.232,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "Door_RL": {
+            "rotation_range_deg": 48.0,
+            "rotation_arc_deg": 95.997,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "Door_RR": {
+            "rotation_range_deg": 52.0,
+            "rotation_arc_deg": 103.998,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "Hood": {
+            "rotation_range_deg": 56.0,
+            "rotation_arc_deg": 113.289,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "HoodProp": {
+            "rotation_range_deg": 104.958,
+            "rotation_arc_deg": 209.916,
+            "return_to_start_deg": 0.0,
+            "keyframes": 121
+          },
+          "SteeringWheel": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wiper_L": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "WiperBlade_L": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wiper_R": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "WiperBlade_R": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "RearAxle": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_RL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_RL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_RR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_RR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Steer_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Steer_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          }
+        },
+        "translation_range_m": {
+          "Root": 0.0,
+          "Body": 0.0,
+          "Boot": 0.0,
+          "BootStayRod": 0.26743,
+          "BootStaySleeve": 0.0,
+          "Door_FL": 0.0,
+          "Door_FR": 0.0,
+          "Door_RL": 0.0,
+          "Door_RR": 0.0,
+          "Hood": 0.0,
+          "HoodProp": 0.0,
+          "SteeringWheel": 0.0,
+          "Wiper_L": 0.0,
+          "WiperBlade_L": 0.0,
+          "Wiper_R": 0.0,
+          "WiperBlade_R": 0.0,
+          "RearAxle": 0.0,
+          "Suspension_RL": 0.0,
+          "Wheel_RL": 0.0,
+          "Suspension_RR": 0.0,
+          "Wheel_RR": 0.0,
+          "Suspension_FL": 0.0,
+          "Steer_FL": 0.0,
+          "Wheel_FL": 0.0,
+          "Suspension_FR": 0.0,
+          "Steer_FR": 0.0,
+          "Wheel_FR": 0.0
+        },
+        "translation_travel_m": {
+          "Root": 0.0,
+          "Body": 0.0,
+          "Boot": 0.0,
+          "BootStayRod": 0.55427,
+          "BootStaySleeve": 0.0,
+          "Door_FL": 0.0,
+          "Door_FR": 0.0,
+          "Door_RL": 0.0,
+          "Door_RR": 0.0,
+          "Hood": 0.0,
+          "HoodProp": 0.0,
+          "SteeringWheel": 0.0,
+          "Wiper_L": 0.0,
+          "WiperBlade_L": 0.0,
+          "Wiper_R": 0.0,
+          "WiperBlade_R": 0.0,
+          "RearAxle": 0.0,
+          "Suspension_RL": 0.0,
+          "Wheel_RL": 0.0,
+          "Suspension_RR": 0.0,
+          "Wheel_RR": 0.0,
+          "Suspension_FL": 0.0,
+          "Steer_FL": 0.0,
+          "Wheel_FL": 0.0,
+          "Suspension_FR": 0.0,
+          "Steer_FR": 0.0,
+          "Wheel_FR": 0.0
+        }
+      },
+      "Wipers": {
+        "duration_s": 2.5,
+        "rotation_tracks": {
+          "Root": {
+            "rotation_range_deg": 0.04,
+            "rotation_arc_deg": 0.04,
+            "return_to_start_deg": 0.04,
+            "keyframes": 2
+          },
+          "Body": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Boot": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "BootStayRod": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "BootStaySleeve": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Door_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Door_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Door_RL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Door_RR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Hood": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "HoodProp": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "SteeringWheel": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wiper_L": {
+            "rotation_range_deg": 58.0,
+            "rotation_arc_deg": 231.994,
+            "return_to_start_deg": 0.0,
+            "keyframes": 76
+          },
+          "WiperBlade_L": {
+            "rotation_range_deg": 0.753,
+            "rotation_arc_deg": 5.301,
+            "return_to_start_deg": 0.0,
+            "keyframes": 76
+          },
+          "Wiper_R": {
+            "rotation_range_deg": 54.52,
+            "rotation_arc_deg": 218.076,
+            "return_to_start_deg": 0.0,
+            "keyframes": 76
+          },
+          "WiperBlade_R": {
+            "rotation_range_deg": 4.334,
+            "rotation_arc_deg": 17.458,
+            "return_to_start_deg": 0.0,
+            "keyframes": 76
+          },
+          "RearAxle": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_RL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_RL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_RR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_RR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Steer_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_FL": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Suspension_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Steer_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          },
+          "Wheel_FR": {
+            "rotation_range_deg": 0.0,
+            "rotation_arc_deg": 0.0,
+            "return_to_start_deg": 0.0,
+            "keyframes": 2
+          }
+        },
+        "translation_range_m": {
+          "Root": 0.0,
+          "Body": 0.0,
+          "Boot": 0.0,
+          "BootStayRod": 0.0,
+          "BootStaySleeve": 0.0,
+          "Door_FL": 0.0,
+          "Door_FR": 0.0,
+          "Door_RL": 0.0,
+          "Door_RR": 0.0,
+          "Hood": 0.0,
+          "HoodProp": 0.0,
+          "SteeringWheel": 0.0,
+          "Wiper_L": 0.0,
+          "WiperBlade_L": 0.01041,
+          "Wiper_R": 0.0,
+          "WiperBlade_R": 0.01373,
+          "RearAxle": 0.0,
+          "Suspension_RL": 0.0,
+          "Wheel_RL": 0.0,
+          "Suspension_RR": 0.0,
+          "Wheel_RR": 0.0,
+          "Suspension_FL": 0.0,
+          "Steer_FL": 0.0,
+          "Wheel_FL": 0.0,
+          "Suspension_FR": 0.0,
+          "Steer_FR": 0.0,
+          "Wheel_FR": 0.0
+        },
+        "translation_travel_m": {
+          "Root": 0.0,
+          "Body": 0.0,
+          "Boot": 0.0,
+          "BootStayRod": 0.0,
+          "BootStaySleeve": 0.0,
+          "Door_FL": 0.0,
+          "Door_FR": 0.0,
+          "Door_RL": 0.0,
+          "Door_RR": 0.0,
+          "Hood": 0.0,
+          "HoodProp": 0.0,
+          "SteeringWheel": 0.0,
+          "Wiper_L": 0.0,
+          "WiperBlade_L": 0.04233,
+          "Wiper_R": 0.0,
+          "WiperBlade_R": 0.05614,
+          "RearAxle": 0.0,
+          "Suspension_RL": 0.0,
+          "Wheel_RL": 0.0,
+          "Suspension_RR": 0.0,
+          "Wheel_RR": 0.0,
+          "Suspension_FL": 0.0,
+          "Steer_FL": 0.0,
+          "Wheel_FL": 0.0,
+          "Suspension_FR": 0.0,
+          "Steer_FR": 0.0,
+          "Wheel_FR": 0.0
+        }
+      }
+    }
+  },
+  "glb_blender_round_trip": {
+    "armature": "PadminiTaxi_Rig",
+    "bone_count": 27,
+    "pivots_m": {
+      "Body": [
+        0.0,
+        0.0,
+        0.39
+      ],
+      "Boot": [
+        -0.998,
+        0.0,
+        0.903
+      ],
+      "BootStayRod": [
+        -1.295,
+        -0.472,
+        0.863
+      ],
+      "BootStaySleeve": [
+        -1.63,
+        -0.472,
+        0.591
+      ],
+      "Door_FL": [
+        0.645,
+        0.682,
+        0.637
+      ],
+      "Door_FR": [
+        0.645,
+        -0.682,
+        0.637
+      ],
+      "Door_RL": [
+        -0.181,
+        0.682,
+        0.637
+      ],
+      "Door_RR": [
+        -0.181,
+        -0.682,
+        0.637
+      ],
+      "Hood": [
+        0.717,
+        0.0,
+        0.895
+      ],
+      "HoodProp": [
+        1.23,
+        0.477,
+        0.764
+      ],
+      "RearAxle": [
+        -1.17,
+        0.0,
+        0.296
+      ],
+      "Root": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Steer_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Steer_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "SteeringWheel": [
+        0.267,
+        -0.351,
+        0.83
+      ],
+      "Suspension_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Suspension_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "Suspension_RL": [
+        -1.17,
+        0.6075,
+        0.296
+      ],
+      "Suspension_RR": [
+        -1.17,
+        -0.6075,
+        0.296
+      ],
+      "Wheel_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Wheel_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "Wheel_RL": [
+        -1.17,
+        0.6075,
+        0.296
+      ],
+      "Wheel_RR": [
+        -1.17,
+        -0.6075,
+        0.296
+      ],
+      "WiperBlade_L": [
+        0.640011,
+        0.15,
+        0.987836
+      ],
+      "WiperBlade_R": [
+        0.612882,
+        -0.414,
+        0.994836
+      ],
+      "Wiper_L": [
+        0.671,
+        0.323,
+        0.932
+      ],
+      "Wiper_R": [
+        0.673,
+        -0.241,
+        0.939
+      ]
+    },
+    "measured_chassis": {
+      "wheelbase_m": 2.34,
+      "front_track_m": 1.232,
+      "rear_track_m": 1.215
+    },
+    "geometry": {
+      "meshes": 27,
+      "triangles": 120558,
+      "bounds_min_m": [
+        -1.974,
+        -0.8595,
+        -0.0
+      ],
+      "bounds_max_m": [
+        1.974,
+        0.761177,
+        1.58066
+      ],
+      "dimensions_m": [
+        3.948,
+        1.620677,
+        1.58066
+      ],
+      "materials": [
+        "Brightwork | polished chrome",
+        "Brightwork | satin windshield bead",
+        "Brushed and stamped steel",
+        "Bumpers | aged chrome plating",
+        "Cabin | charcoal mat",
+        "Cabin | molded bakelite",
+        "Cabin | tobacco pebble vinyl",
+        "Cabin | woven headliner",
+        "Carrier | weathered zinc",
+        "Commercial yellow registration",
+        "Exterior | taxi yellow enamel",
+        "Exterior | upper black enamel",
+        "Exterior | weathered black enamel",
+        "Glazing | dark window seals",
+        "Glazing | slightly cool safety glass",
+        "Grille | dark plated steel",
+        "Instrument graphics",
+        "Interior | dark welt and thread",
+        "Lamps | amber indicator lens",
+        "Lamps | ruby rear lens",
+        "Optics | formed lamp reflector",
+        "Optics | prismatic ribs",
+        "Optics | unlit clear fluted glass",
+        "Tires | road-worn sidewall rubber",
+        "Tires | tread rubber",
+        "Trim | charcoal molded rubber",
+        "Wheel | gray baked steel"
+      ],
+      "images": [
+        "01_black_enamel_basecolor",
+        "01_black_enamel_mr",
+        "01_black_enamel_normal",
+        "02_yellow_enamel_basecolor",
+        "02_yellow_enamel_mr",
+        "02_yellow_enamel_normal",
+        "03_rubber_basecolor",
+        "03_rubber_mr",
+        "03_rubber_normal",
+        "04_vinyl_basecolor",
+        "04_vinyl_mr",
+        "04_vinyl_normal",
+        "05_woven_liner_basecolor",
+        "05_woven_liner_mr",
+        "05_woven_liner_normal",
+        "06_upper_enamel_basecolor",
+        "06_upper_enamel_mr",
+        "06_upper_enamel_normal"
+      ],
+      "rigid_vertices_by_bone": {
+        "Body": 71814,
+        "Boot": 2839,
+        "BootStayRod": 41,
+        "BootStaySleeve": 82,
+        "Door_FL": 3302,
+        "Door_FR": 3937,
+        "Door_RL": 3538,
+        "Door_RR": 3537,
+        "Hood": 830,
+        "HoodProp": 41,
+        "RearAxle": 549,
+        "Steer_FL": 172,
+        "Steer_FR": 172,
+        "SteeringWheel": 706,
+        "Wheel_FL": 5910,
+        "Wheel_FR": 5919,
+        "Wheel_RL": 5789,
+        "Wheel_RR": 5797,
+        "WiperBlade_L": 356,
+        "WiperBlade_R": 345,
+        "Wiper_L": 32,
+        "Wiper_R": 32
+      }
+    },
+    "actions": {
+      "Drive": {
+        "frame_range": [
+          0.0,
+          139.200012
+        ],
+        "rotation_ranges_deg": {
+          "Wheel_FL": 175.786,
+          "Wheel_FR": 174.704,
+          "Wheel_RL": 178.765,
+          "Wheel_RR": 178.585,
+          "Steer_FL": 23.123,
+          "Steer_FR": 21.927
+        }
+      },
+      "Access": {
+        "frame_range": [
+          0.0,
+          96.0
+        ],
+        "rotation_ranges_deg": {
+          "Door_FL": 56.0,
+          "Door_FR": 62.0,
+          "Door_RL": 48.0,
+          "Door_RR": 52.0,
+          "Hood": 56.0,
+          "Boot": 53.0
+        }
+      },
+      "Wipers": {
+        "frame_range": [
+          0.0,
+          60.0
+        ],
+        "rotation_ranges_deg": {
+          "Wiper_L": 58.0,
+          "Wiper_R": 54.52
+        }
+      }
+    }
+  },
+  "blend_file": {
+    "armature": "PadminiTaxi_Rig",
+    "bone_count": 27,
+    "pivots_m": {
+      "Body": [
+        0.0,
+        0.0,
+        0.39
+      ],
+      "Boot": [
+        -0.998,
+        0.0,
+        0.903
+      ],
+      "BootStayRod": [
+        -1.295,
+        -0.472,
+        0.863
+      ],
+      "BootStaySleeve": [
+        -1.63,
+        -0.472,
+        0.591
+      ],
+      "Door_FL": [
+        0.645,
+        0.682,
+        0.637
+      ],
+      "Door_FR": [
+        0.645,
+        -0.682,
+        0.637
+      ],
+      "Door_RL": [
+        -0.181,
+        0.682,
+        0.637
+      ],
+      "Door_RR": [
+        -0.181,
+        -0.682,
+        0.637
+      ],
+      "Hood": [
+        0.717,
+        0.0,
+        0.895
+      ],
+      "HoodProp": [
+        1.23,
+        0.477,
+        0.764
+      ],
+      "RearAxle": [
+        -1.17,
+        0.0,
+        0.296
+      ],
+      "Root": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Steer_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Steer_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "SteeringWheel": [
+        0.267,
+        -0.351,
+        0.83
+      ],
+      "Suspension_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Suspension_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "Suspension_RL": [
+        -1.17,
+        0.6075,
+        0.296
+      ],
+      "Suspension_RR": [
+        -1.17,
+        -0.6075,
+        0.296
+      ],
+      "Wheel_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Wheel_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "Wheel_RL": [
+        -1.17,
+        0.6075,
+        0.296
+      ],
+      "Wheel_RR": [
+        -1.17,
+        -0.6075,
+        0.296
+      ],
+      "WiperBlade_L": [
+        0.640011,
+        0.15,
+        0.987836
+      ],
+      "WiperBlade_R": [
+        0.612882,
+        -0.414,
+        0.994836
+      ],
+      "Wiper_L": [
+        0.671,
+        0.323,
+        0.932
+      ],
+      "Wiper_R": [
+        0.673,
+        -0.241,
+        0.939
+      ]
+    },
+    "measured_chassis": {
+      "wheelbase_m": 2.34,
+      "front_track_m": 1.232,
+      "rear_track_m": 1.215
+    },
+    "geometry": {
+      "meshes": 27,
+      "triangles": 120558,
+      "bounds_min_m": [
+        -1.974,
+        -0.8595,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.974,
+        0.761177,
+        1.58066
+      ],
+      "dimensions_m": [
+        3.948,
+        1.620677,
+        1.58066
+      ],
+      "materials": [
+        "Brightwork | polished chrome",
+        "Brightwork | satin windshield bead",
+        "Brushed and stamped steel",
+        "Bumpers | aged chrome plating",
+        "Cabin | charcoal mat",
+        "Cabin | molded bakelite",
+        "Cabin | tobacco pebble vinyl",
+        "Cabin | woven headliner",
+        "Carrier | weathered zinc",
+        "Commercial yellow registration",
+        "Exterior | taxi yellow enamel",
+        "Exterior | upper black enamel",
+        "Exterior | weathered black enamel",
+        "Glazing | dark window seals",
+        "Glazing | slightly cool safety glass",
+        "Grille | dark plated steel",
+        "Instrument graphics",
+        "Interior | dark welt and thread",
+        "Lamps | amber indicator lens",
+        "Lamps | ruby rear lens",
+        "Optics | formed lamp reflector",
+        "Optics | prismatic ribs",
+        "Optics | unlit clear fluted glass",
+        "Tires | road-worn sidewall rubber",
+        "Tires | tread rubber",
+        "Trim | charcoal molded rubber",
+        "Wheel | gray baked steel"
+      ],
+      "images": [
+        "01_black_enamel_basecolor.png",
+        "01_black_enamel_mr.png",
+        "01_black_enamel_normal.png",
+        "02_yellow_enamel_basecolor.png",
+        "02_yellow_enamel_mr.png",
+        "02_yellow_enamel_normal.png",
+        "03_rubber_basecolor.png",
+        "03_rubber_mr.png",
+        "03_rubber_normal.png",
+        "04_vinyl_basecolor.png",
+        "04_vinyl_mr.png",
+        "04_vinyl_normal.png",
+        "05_woven_liner_basecolor.png",
+        "05_woven_liner_mr.png",
+        "05_woven_liner_normal.png",
+        "06_upper_enamel_basecolor.png",
+        "06_upper_enamel_mr.png",
+        "06_upper_enamel_normal.png"
+      ],
+      "rigid_vertices_by_bone": {
+        "Body": 36250,
+        "Boot": 1298,
+        "BootStayRod": 20,
+        "BootStaySleeve": 40,
+        "Door_FL": 1690,
+        "Door_FR": 1904,
+        "Door_RL": 1908,
+        "Door_RR": 1908,
+        "Hood": 536,
+        "HoodProp": 20,
+        "RearAxle": 288,
+        "Steer_FL": 86,
+        "Steer_FR": 86,
+        "SteeringWheel": 516,
+        "Wheel_FL": 3712,
+        "Wheel_FR": 3712,
+        "Wheel_RL": 3712,
+        "Wheel_RR": 3712,
+        "WiperBlade_L": 132,
+        "WiperBlade_R": 132,
+        "Wiper_L": 18,
+        "Wiper_R": 18
+      }
+    },
+    "actions": {
+      "Drive": {
+        "frame_range": [
+          1.0,
+          175.0
+        ],
+        "rotation_ranges_deg": {
+          "Wheel_FL": 175.786,
+          "Wheel_FR": 174.704,
+          "Wheel_RL": 178.765,
+          "Wheel_RR": 178.585,
+          "Steer_FL": 23.123,
+          "Steer_FR": 21.927
+        }
+      },
+      "Access": {
+        "frame_range": [
+          1.0,
+          121.0
+        ],
+        "rotation_ranges_deg": {
+          "Door_FL": 56.0,
+          "Door_FR": 62.0,
+          "Door_RL": 48.0,
+          "Door_RR": 52.0,
+          "Hood": 56.0,
+          "Boot": 53.0
+        }
+      },
+      "Wipers": {
+        "frame_range": [
+          1.0,
+          76.0
+        ],
+        "rotation_ranges_deg": {
+          "Wiper_L": 58.0,
+          "Wiper_R": 54.52
+        }
+      }
+    }
+  },
+  "fbx_blender_round_trip": {
+    "armature": "PadminiTaxi_Rig",
+    "bone_count": 27,
+    "pivots_m": {
+      "Body": [
+        0.0,
+        0.0,
+        0.39
+      ],
+      "Boot": [
+        -0.998,
+        0.0,
+        0.903
+      ],
+      "BootStayRod": [
+        -1.295,
+        -0.472,
+        0.863
+      ],
+      "BootStaySleeve": [
+        -1.63,
+        -0.472,
+        0.591
+      ],
+      "Door_FL": [
+        0.645,
+        0.682,
+        0.637
+      ],
+      "Door_FR": [
+        0.645,
+        -0.682,
+        0.637
+      ],
+      "Door_RL": [
+        -0.181,
+        0.682,
+        0.637
+      ],
+      "Door_RR": [
+        -0.181,
+        -0.682,
+        0.637
+      ],
+      "Hood": [
+        0.717,
+        -0.0,
+        0.895
+      ],
+      "HoodProp": [
+        1.23,
+        0.477,
+        0.764
+      ],
+      "RearAxle": [
+        -1.17,
+        0.0,
+        0.296
+      ],
+      "Root": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Steer_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Steer_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "SteeringWheel": [
+        0.267,
+        -0.351,
+        0.83
+      ],
+      "Suspension_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Suspension_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "Suspension_RL": [
+        -1.17,
+        0.6075,
+        0.296
+      ],
+      "Suspension_RR": [
+        -1.17,
+        -0.6075,
+        0.296
+      ],
+      "Wheel_FL": [
+        1.17,
+        0.616,
+        0.296
+      ],
+      "Wheel_FR": [
+        1.17,
+        -0.616,
+        0.296
+      ],
+      "Wheel_RL": [
+        -1.17,
+        0.6075,
+        0.296
+      ],
+      "Wheel_RR": [
+        -1.17,
+        -0.6075,
+        0.296
+      ],
+      "WiperBlade_L": [
+        0.640011,
+        0.15,
+        0.987836
+      ],
+      "WiperBlade_R": [
+        0.612882,
+        -0.414,
+        0.994836
+      ],
+      "Wiper_L": [
+        0.671,
+        0.323,
+        0.932
+      ],
+      "Wiper_R": [
+        0.673,
+        -0.241,
+        0.939
+      ]
+    },
+    "measured_chassis": {
+      "wheelbase_m": 2.34,
+      "front_track_m": 1.232,
+      "rear_track_m": 1.215
+    },
+    "geometry": {
+      "meshes": 27,
+      "triangles": 120558,
+      "bounds_min_m": [
+        -1.974,
+        -0.8595,
+        0.0
+      ],
+      "bounds_max_m": [
+        1.974,
+        0.761177,
+        1.58066
+      ],
+      "dimensions_m": [
+        3.948,
+        1.620677,
+        1.58066
+      ],
+      "materials": [
+        "Brightwork | polished chrome",
+        "Brightwork | satin windshield bead",
+        "Brushed and stamped steel",
+        "Bumpers | aged chrome plating",
+        "Cabin | charcoal mat",
+        "Cabin | molded bakelite",
+        "Cabin | tobacco pebble vinyl",
+        "Cabin | woven headliner",
+        "Carrier | weathered zinc",
+        "Commercial yellow registration",
+        "Exterior | taxi yellow enamel",
+        "Exterior | upper black enamel",
+        "Exterior | weathered black enamel",
+        "Glazing | dark window seals",
+        "Glazing | slightly cool safety glass",
+        "Grille | dark plated steel",
+        "Instrument graphics",
+        "Interior | dark welt and thread",
+        "Lamps | amber indicator lens",
+        "Lamps | ruby rear lens",
+        "Optics | formed lamp reflector",
+        "Optics | prismatic ribs",
+        "Optics | unlit clear fluted glass",
+        "Tires | road-worn sidewall rubber",
+        "Tires | tread rubber",
+        "Trim | charcoal molded rubber",
+        "Wheel | gray baked steel"
+      ],
+      "images": [
+        "01_black_enamel_basecolor.png",
+        "01_black_enamel_normal.png",
+        "02_yellow_enamel_basecolor.png",
+        "02_yellow_enamel_normal.png",
+        "03_rubber_basecolor.png",
+        "03_rubber_normal.png",
+        "04_vinyl_basecolor.png",
+        "04_vinyl_normal.png",
+        "05_woven_liner_basecolor.png",
+        "05_woven_liner_normal.png",
+        "06_upper_enamel_basecolor.png",
+        "06_upper_enamel_normal.png"
+      ],
+      "rigid_vertices_by_bone": {
+        "Body": 36250,
+        "Boot": 1298,
+        "BootStayRod": 20,
+        "BootStaySleeve": 40,
+        "Door_FL": 1690,
+        "Door_FR": 1904,
+        "Door_RL": 1908,
+        "Door_RR": 1908,
+        "Hood": 536,
+        "HoodProp": 20,
+        "RearAxle": 288,
+        "Steer_FL": 86,
+        "Steer_FR": 86,
+        "SteeringWheel": 516,
+        "Wheel_FL": 3712,
+        "Wheel_FR": 3712,
+        "Wheel_RL": 3712,
+        "Wheel_RR": 3712,
+        "WiperBlade_L": 132,
+        "WiperBlade_R": 132,
+        "Wiper_L": 18,
+        "Wiper_R": 18
+      }
+    },
+    "actions": {
+      "PadminiTaxi_Rig|Drive": {
+        "frame_range": [
+          1.0,
+          175.0
+        ],
+        "rotation_ranges_deg": {
+          "Wheel_FL": 175.786,
+          "Wheel_FR": 174.704,
+          "Wheel_RL": 178.765,
+          "Wheel_RR": 178.585,
+          "Steer_FL": 23.123,
+          "Steer_FR": 21.927
+        }
+      },
+      "PadminiTaxi_Rig|Access": {
+        "frame_range": [
+          1.0,
+          121.0
+        ],
+        "rotation_ranges_deg": {
+          "Door_FL": 56.0,
+          "Door_FR": 62.0,
+          "Door_RL": 48.0,
+          "Door_RR": 52.0,
+          "Hood": 56.0,
+          "Boot": 53.0
+        }
+      },
+      "PadminiTaxi_Rig|Wipers": {
+        "frame_range": [
+          1.0,
+          76.0
+        ],
+        "rotation_ranges_deg": {
+          "Wiper_L": 58.0,
+          "Wiper_R": 54.52
+        }
+      }
+    }
+  },
+  "status": "passed"
+}

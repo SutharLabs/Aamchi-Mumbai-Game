@@ -96,7 +96,7 @@ The remote node runs one heavy model job at a time using its shared heavy-work l
 
 A minimal status-and-review prompt is sufficient when the workspace records are intact:
 
-> Open C:\Suresh\Software\Aamchi-Mumbai-Game. Read AGENTS.md and docs/OVERNIGHT_HANDOFF.md, then use the runbook to query and collect the remote night queue. Review completed models against their specs and A0-A5 gates. Preserve state and historical receipts. Report concrete defects and update the handoff; do not deploy changes before inspecting the running worker.
+> Open C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game. Read AGENTS.md and docs/OVERNIGHT_HANDOFF.md, then use the runbook to query and collect the remote night queue. Review completed models against their specs and A0-A5 gates. Preserve state and historical receipts. Report concrete defects and update the handoff; do not deploy changes before inspecting the running worker.
 
 The agent should then:
 

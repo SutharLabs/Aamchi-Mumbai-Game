@@ -8,8 +8,10 @@ class ADirectionalLight;
 class AExponentialHeightFog;
 class ALight;
 class APostProcessVolume;
+class ASkyAtmosphere;
 class ASkyLight;
 class AStaticMeshActor;
+class AVolumetricCloud;
 class UInstancedStaticMeshComponent;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
@@ -28,6 +30,11 @@ public:
     double GetTimeMinutes() const { return Minutes; }
     FDateTime GetCalendarDate() const { return StartDate + FTimespan::FromDays(DaysPassed); }
     float GetNightLightWeight() const { return NightLightWeight; }
+    const TArray<FVector>& GetCoastShoreline() const { return CoastShoreline; }
+    UProceduralMeshComponent* GetCoastalWaterComponent() const { return CoastalWater; }
+    UProceduralMeshComponent* GetSeawallBarrierComponent() const { return SeawallBarrier; }
+    double GetSeaLevelZ() const { return CoastShoreline.Num() > 0 ? CoastShoreline[0].Z : -95.0; }
+    double GetSignedShorelineDistance(const FVector& WorldPos) const;
     void SetTimeMinutes(double Value);
     void SetCalendarDate(FDateTime Value);
 
@@ -38,6 +45,7 @@ protected:
 private:
     void ApplyEnvironment();
     void BuildCoastalWater();
+    void BuildSeawallBarrier();
 
     UPROPERTY(EditAnywhere, Category = "Ranwar sky")
     TObjectPtr<ADirectionalLight> Sun;
@@ -50,6 +58,12 @@ private:
 
     UPROPERTY(EditAnywhere, Category = "Ranwar sky")
     TObjectPtr<AExponentialHeightFog> Haze;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar sky")
+    TObjectPtr<ASkyAtmosphere> Atmosphere;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar sky")
+    TObjectPtr<AVolumetricCloud> VolumetricCloud;
 
     UPROPERTY(Transient)
     TObjectPtr<APostProcessVolume> Exposure;
@@ -87,6 +101,9 @@ private:
     UPROPERTY(VisibleAnywhere, Category = "Ranwar coast")
     TObjectPtr<UProceduralMeshComponent> CoastalWater;
 
+    UPROPERTY(VisibleAnywhere, Category = "Ranwar coast")
+    TObjectPtr<UProceduralMeshComponent> SeawallBarrier;
+
     UPROPERTY(EditAnywhere, Category = "Ranwar coast")
     TArray<FVector> CoastShoreline;
 
@@ -104,6 +121,7 @@ private:
     int32 DaysPassed = 0;
     double Minutes = 630.0;
     float NightLightWeight = 0.0f;
+    float LastSkyCaptureDay = -1.0f;
     bool bAdvanceClock = true;
 #if WITH_DEV_AUTOMATION_TESTS
     TOptional<float> PreviewRoadWetness;

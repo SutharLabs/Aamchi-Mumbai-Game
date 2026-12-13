@@ -1,0 +1,182 @@
+{
+  "coast_rocks_01": {
+    "index": 1,
+    "grid_pos": "row 1, col 1",
+    "triangles": 679936,
+    "size_m": [
+      59.507,
+      42.52,
+      3.289
+    ],
+    "purpose": "Bandstand Arabian Sea volcanic coastal rocks (primary cluster)",
+    "license": "CC0-1.0"
+  },
+  "coast_rocks_02": {
+    "index": 2,
+    "grid_pos": "row 1, col 2",
+    "triangles": 1260423,
+    "size_m": [
+      45.965,
+      49.465,
+      3.171
+    ],
+    "purpose": "Bandstand Arabian Sea volcanic coastal rocks (secondary cluster)",
+    "license": "CC0-1.0"
+  },
+  "boulder_01": {
+    "index": 3,
+    "grid_pos": "row 1, col 3",
+    "triangles": 66122,
+    "size_m": [
+      1.272,
+      1.83,
+      1.004
+    ],
+    "purpose": "Coastal volcanic basalt boulder",
+    "license": "CC0-1.0"
+  },
+  "exterior_aircon_unit": {
+    "index": 4,
+    "grid_pos": "row 1, col 4",
+    "triangles": 18986,
+    "size_m": [
+      1.8,
+      0.374,
+      0.928
+    ],
+    "purpose": "Bandra building facade / balcony split-AC outdoor condenser unit",
+    "license": "CC0-1.0"
+  },
+  "utility_box_01": {
+    "index": 5,
+    "grid_pos": "row 1, col 5",
+    "triangles": 4404,
+    "size_m": [
+      0.52,
+      0.432,
+      1.12
+    ],
+    "purpose": "Street-side BEST/Adani electric feeder utility cabinet",
+    "license": "CC0-1.0"
+  },
+  "water_manhole_cover": {
+    "index": 6,
+    "grid_pos": "row 2, col 1",
+    "triangles": 6301,
+    "size_m": [
+      0.691,
+      0.691,
+      0.068
+    ],
+    "purpose": "BMC cast-iron stormwater/water manhole cover on Bandra roads",
+    "license": "CC0-1.0"
+  },
+  "street_lamp_01": {
+    "index": 7,
+    "grid_pos": "row 2, col 2",
+    "triangles": 30610,
+    "size_m": [
+      0.704,
+      0.386,
+      3.871
+    ],
+    "purpose": "Urban Bandra street lamp post",
+    "license": "CC0-1.0"
+  },
+  "concrete_road_barrier": {
+    "index": 8,
+    "grid_pos": "row 2, col 3",
+    "triangles": 60928,
+    "size_m": [
+      1.545,
+      0.639,
+      0.831
+    ],
+    "purpose": "BMC precast concrete road safety Jersey barrier",
+    "license": "CC0-1.0"
+  },
+  "potted_plant_01": {
+    "index": 9,
+    "grid_pos": "row 2, col 4",
+    "triangles": 176226,
+    "size_m": [
+      0.587,
+      0.634,
+      1.35
+    ],
+    "purpose": "Bandra verandah / balcony / shop-otla terracotta potted tropical plant",
+    "license": "CC0-1.0"
+  },
+  "potted_plant_02": {
+    "index": 10,
+    "grid_pos": "row 2, col 5",
+    "triangles": 69806,
+    "size_m": [
+      0.701,
+      0.657,
+      0.841
+    ],
+    "purpose": "Bandra verandah / balcony potted greenery variant",
+    "license": "CC0-1.0"
+  },
+  "brass_diya_lantern": {
+    "index": 11,
+    "grid_pos": "row 3, col 1",
+    "triangles": 12742,
+    "size_m": [
+      0.123,
+      0.123,
+      0.381
+    ],
+    "purpose": "Authentic Indian brass diya lantern for Bandra shrines & Diwali props",
+    "license": "CC0-1.0"
+  },
+  "brass_pot_01": {
+    "index": 12,
+    "grid_pos": "row 3, col 2",
+    "triangles": 3760,
+    "size_m": [
+      0.302,
+      0.302,
+      0.291
+    ],
+    "purpose": "Authentic Indian brass handi pot for Bandra chaat/snack stalls",
+    "license": "CC0-1.0"
+  },
+  "plastic_crate_03": {
+    "index": 13,
+    "grid_pos": "row 3, col 3",
+    "triangles": 21740,
+    "size_m": [
+      0.481,
+      0.265,
+      0.266
+    ],
+    "purpose": "Bandra kirana / dairy / fruit vendor stackable plastic crate",
+    "license": "CC0-1.0"
+  },
+  "island_tree_01": {
+    "index": 14,
+    "grid_pos": "row 3, col 4",
+    "triangles": 1599403,
+    "size_m": [
+      4.755,
+      4.818,
+      5.027
+    ],
+    "purpose": "Tropical Bandra roadside / coastal shade tree",
+    "license": "CC0-1.0"
+  },
+  "jacaranda_tree": {
+    "index": 15,
+    "grid_pos": "row 3, col 5",
+    "triangles": 3863832,
+    "size_m": [
+      24.417,
+      19.155,
+      19.469
+    ],
+    "purpose": "Bandra flowering heritage lane tree (Ranwar/Waroda Road)",
+    "license": "CC0-1.0"
+  }
+}

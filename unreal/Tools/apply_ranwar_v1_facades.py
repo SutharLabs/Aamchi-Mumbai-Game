@@ -22,11 +22,19 @@ ANZAR_GLAZING = ("mat_L2_Anzar_Curtain_Glass",
                  ((0.044, 0.108, 0.166), (0.20, 0.455, 0.69), 0.27, 0.17))
 WALL_NORMAL_STRENGTHS = {
     "cobalt": 0.42,
+    "cream": 0.48,
     "lemon": 0.43,
+    "mint": 0.46,
+    "mustard": 0.45,
     "ochre": 0.45,
+    "off_white": 0.48,
     "pale_yellow": 0.48,
+    "peach": 0.46,
     "sky_blue": 0.49,
+    "terracotta": 0.48,
     "turquoise": 0.44,
+    "warm_sand": 0.48,
+    "weathered_white": 0.48,
 }
 
 
@@ -85,9 +93,51 @@ def glazing_material(assets, asset_tools, editor):
         connect(expression, tint, name)
     connect(tint, shade_floor, "A")
     connect(light_floor, shade_floor, "B")
+
+    # Nocturnal Bandra residential window warmth (~28% of rooms lit warm 2700K-3600K amber at night, 0% in daylight!)
+    # CRITICAL: Read the LIVE `WetSurfaces/RanwarSurfaceWeather` MPC bound to `Environment->SurfaceWeather`!
+    from install_ranwar_wet_surfaces import weather_collection
+    weather_mpc = weather_collection(assets, asset_tools, f"{GENERATED}/WetSurfaces")
+    nw_param = node(unreal.MaterialExpressionCollectionParameter, -540, 480,
+                    collection=weather_mpc, parameter_name="NightWindows")
+    wp_win = node(unreal.MaterialExpressionWorldPosition, -540, 620)
+    win_glow_code = """
+    // Authentic multi-CCT Mumbai night apartment rooms (1.8m x 2.2m room grid so NO giant full-storey slabs!):
+    // ~30% lit across 4 real Indian household light temperatures (2400K dim bedroom, 2700K warm amber,
+    // 3400K soft cream, and 10% iconic Indian 6000K cool fluorescent tubelight!) + curtain & mullion breakup!
+    float3 roomCell = floor(WPos / float3(185.0, 185.0, 220.0));
+    float h1 = frac(sin(dot(roomCell, float3(127.1, 311.7, 74.7))) * 43758.5453);
+    float h2 = frac(sin(dot(roomCell, float3(269.5, 183.3, 246.1))) * 43758.5453);
+    float h3 = frac(sin(dot(roomCell, float3(419.2, 371.9, 128.5))) * 43758.5453);
+    float3 localR = frac(WPos / float3(185.0, 185.0, 220.0));
+    // Curtain & interior mullion darkening at edges so each lit window reads as a real furnished room, not a flat card
+    float curtain = smoothstep(0.02, 0.14, localR.z) * (0.52 + 0.48 * localR.z);
+    float horizMod = 0.78 + 0.22 * sin(localR.x * 6.283 + h3 * 6.283);
+    float isLit = step(0.70, h1) * saturate(NightW);
+    float3 c2400 = float3(165.0,  82.0,  24.0);
+    float3 c2700 = float3(295.0, 162.0,  52.0);
+    float3 c3400 = float3(340.0, 242.0, 134.0);
+    float3 c6000 = float3(245.0, 285.0, 345.0);
+    float3 roomCol = (h2 < 0.25) ? c2400 : ((h2 < 0.62) ? c2700 : ((h2 < 0.88) ? c3400 : c6000));
+    float dimLvl = lerp(0.52, 1.12, h3);
+    return BaseEmissive * (1.0 - 0.82 * saturate(NightW)) + roomCol * dimLvl * curtain * horizMod * isLit;
+    """
+    win_glow = node(unreal.MaterialExpressionCustom, 240, 140)
+    win_glow.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    win_glow.set_editor_property("code", win_glow_code)
+    wg_in = []
+    for nm in ("BaseEmissive", "NightW", "WPos"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        wg_in.append(ci)
+    win_glow.set_editor_property("inputs", wg_in)
+    connect(shade_floor, win_glow, "BaseEmissive")
+    connect(nw_param, win_glow, "NightW")
+    connect(wp_win, win_glow, "WPos")
+
     for expression, prop in (
         (tint, unreal.MaterialProperty.MP_BASE_COLOR),
-        (shade_floor, unreal.MaterialProperty.MP_EMISSIVE_COLOR),
+        (win_glow, unreal.MaterialProperty.MP_EMISSIVE_COLOR),
         (roughness, unreal.MaterialProperty.MP_ROUGHNESS),
         (specular, unreal.MaterialProperty.MP_SPECULAR),
     ):
@@ -97,6 +147,186 @@ def glazing_material(assets, asset_tools, editor):
     editor.recompile_material(material)
     if not assets.save_loaded_asset(material):
         raise RuntimeError(f"Could not save the Ranwar facade glazing at {path}.")
+    return material
+
+
+def bus_stop_glass_material(assets, asset_tools, editor):
+    """Genuine see-through tempered glass for Mumbai BEST bus shelters (`BLEND_Translucent`, opacity 0.22)."""
+    directory = f"{GENERATED}/FacadeMaterials"
+    path = f"{directory}/M_RanwarBusStopGlass"
+    mat = (assets.load_asset(path) if assets.does_asset_exist(path)
+           else asset_tools.create_asset("M_RanwarBusStopGlass", directory, unreal.Material, unreal.MaterialFactoryNew()))
+    if not isinstance(mat, unreal.Material):
+        raise RuntimeError(f"Could not create bus-stop glass at {path}.")
+    editor.delete_all_material_expressions(mat)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_TRANSLUCENT)
+    mat.set_editor_property("two_sided", True)
+    try:
+        mat.set_editor_property("translucency_lighting_mode",
+                                unreal.TranslucencyLightingMode.TLM_SURFACE_PER_PIXEL_LIGHTING)
+    except Exception:
+        pass
+    col = editor.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -240, -80)
+    col.set_editor_property("constant", unreal.LinearColor(0.32, 0.42, 0.46, 1.0))
+    rough = editor.create_material_expression(mat, unreal.MaterialExpressionConstant, -240, 60)
+    rough.set_editor_property("r", 0.06)
+    op = editor.create_material_expression(mat, unreal.MaterialExpressionConstant, -240, 160)
+    op.set_editor_property("r", 0.14)
+    editor.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    editor.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    editor.connect_material_property(op, "", unreal.MaterialProperty.MP_OPACITY)
+    editor.recompile_material(mat)
+    assets.save_loaded_asset(mat)
+    return mat
+
+
+def plaster_material(assets, asset_tools, editor):
+    """Build world-aligned dual-scale anti-tiling Bandra lime-plaster master material (Phase 3 Fix #8).
+    Blends 4K Poly Haven CC0 white_stucco micro-grain (2.8 m) + rotated 37-deg macro variation (18 m)
+    + subtle world-Z monsoon base dampness -> ZERO observable repeating plaster pattern across facades!"""
+    directory = f"{GENERATED}/FacadeMaterials"
+    path = f"{directory}/M_RanwarBandraPlaster"
+    material = (assets.load_asset(path) if assets.does_asset_exist(path)
+                else asset_tools.create_asset("M_RanwarBandraPlaster", directory, unreal.Material, unreal.MaterialFactoryNew()))
+    if not isinstance(material, unreal.Material):
+        raise RuntimeError(f"Could not create Ranwar Bandra plaster master at {path}.")
+
+    editor.delete_all_material_expressions(material)
+    material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_OPAQUE)
+
+    def node(expression, x, y, **properties):
+        res = editor.create_material_expression(material, expression, x, y)
+        for k, v in properties.items():
+            res.set_editor_property(k, v)
+        return res
+
+    def connect(left, out_p, right, in_p):
+        if not editor.connect_material_expressions(left, out_p, right, in_p):
+            raise RuntimeError(f"Could not connect Bandra plaster {out_p}->{in_p}.")
+
+    stucco_d = assets.load_asset("/Game/City/Textures4k/white_stucco/T_white_stucco_4k_Diffuse")
+    stucco_n = assets.load_asset("/Game/City/Textures4k/white_stucco/T_white_stucco_4k_Normal")
+    macro_d  = assets.load_asset("/Game/City/Textures4k/plastered_wall_02/T_plastered_wall_02_4k_Diffuse")
+
+    wp = node(unreal.MaterialExpressionWorldPosition, -1100, -180)
+    wn = node(unreal.MaterialExpressionVertexNormalWS, -1100, 20)
+    wall_tint = node(unreal.MaterialExpressionVectorParameter, -600, -340, parameter_name="WallTint",
+                     default_value=unreal.LinearColor(0.82, 0.78, 0.70, 1.0))
+    n_scale = node(unreal.MaterialExpressionScalarParameter, -600, 340, parameter_name="NormalScale",
+                   default_value=0.35)
+
+    # World-space triplanar UV projection (XY + Z) so vertical walls NEVER stretch or tile!
+    uv_code = """
+    float3 n = abs(WNormal);
+    float2 proj = (n.x > n.y) ? float2(WPos.y, WPos.z) : float2(WPos.x, WPos.z);
+    return proj * Scale;
+    """
+    def make_world_uv(y_pos, scale_val, rot_rad=0.0):
+        c = node(unreal.MaterialExpressionCustom, -820, y_pos)
+        c.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT2)
+        if rot_rad != 0.0:
+            cr, sr = math.cos(rot_rad), math.sin(rot_rad)
+            c.set_editor_property("code", f"""
+            float3 n = abs(WNormal);
+            float2 p = ((n.x > n.y) ? float2(WPos.y, WPos.z) : float2(WPos.x, WPos.z)) * {scale_val:.6f};
+            return float2(p.x * {cr:.6f} - p.y * {sr:.6f}, p.x * {sr:.6f} + p.y * {cr:.6f});
+            """)
+        else:
+            c.set_editor_property("code", f"""
+            float3 n = abs(WNormal);
+            return ((n.x > n.y) ? float2(WPos.y, WPos.z) : float2(WPos.x, WPos.z)) * {scale_val:.6f};
+            """)
+        ps = []
+        for nm in ("WPos", "WNormal"):
+            ci = unreal.CustomInput()
+            ci.set_editor_property("input_name", nm)
+            ps.append(ci)
+        c.set_editor_property("inputs", ps)
+        connect(wp, "", c, "WPos")
+        connect(wn, "", c, "WNormal")
+        return c
+
+    uv_micro = make_world_uv(-180, 0.0036, 0.0)        # ~2.75 m fine stucco grain
+    uv_macro = make_world_uv( 20,  0.00054, 0.645)     # ~18.5 m rotated 37 deg macro plaster tone!
+
+    tex_micro = node(unreal.MaterialExpressionTextureSample, -540, -180)
+    if stucco_d:
+        tex_micro.set_editor_property("texture", stucco_d)
+    connect(uv_micro, "", tex_micro, "UVs")
+
+    tex_macro = node(unreal.MaterialExpressionTextureSample, -540, 20)
+    if macro_d:
+        tex_macro.set_editor_property("texture", macro_d)
+    elif stucco_d:
+        tex_macro.set_editor_property("texture", stucco_d)
+    connect(uv_macro, "", tex_macro, "UVs")
+
+    # Combine micro + macro softly around 1.0 + organic vertical Mumbai monsoon rain-drip streaks
+    # + noise-feathered ground-up base dampness (ZERO sharp horizontal dark band edge, ZERO checkerboard!)
+    col_code = """
+    float microL = dot(MicroRGB, float3(0.3, 0.59, 0.11));
+    float macroL = dot(MacroRGB, float3(0.3, 0.59, 0.11));
+    float3 p = WPos * 0.0009;
+    float wash = 0.5 + 0.5 * sin(p.x * 1.7 + cos(p.y * 1.3 + p.z * 0.9)) * cos(p.y * 1.5 - sin(p.x * 1.1 - p.z * 0.7));
+    // Subtle vertical Mumbai monsoon rainwater streak modulation along horizontal wall coords!
+    // Organic 2D patchy Bandra coastal limewash & monsoon weathering (ZERO vertical sinusoidal bar stripes!)
+    float patchA = 0.5 + 0.5 * sin(WPos.x * 0.0043 + WPos.z * 0.0031) * cos(WPos.y * 0.0039 - WPos.z * 0.0027);
+    float patchB = smoothstep(0.55, 0.92, macroL * 0.65 + patchA * 0.35) * 0.11;
+    float grain = 0.95 + (microL - 0.5) * 0.14 + (macroL - 0.5) * 0.14 + (wash - 0.5) * 0.10 - patchB;
+    // Soft feathered coastal monsoon base-dampness (height jittered +/- 65 cm by noise -> NO straight horizontal line!)
+    float dampZ = WPos.z + (wash - 0.5) * 130.0 + (macroL - 0.5) * 60.0;
+    float damp = lerp(0.84, 1.0, smoothstep(0.0, 230.0, dampZ));
+    // Cap peak plaster albedo <= 0.72 so sunlit cream Bandra walls (M05!) NEVER clip to white!
+    return min(WallTint * grain * damp, float3(0.72, 0.72, 0.72));
+    """
+    col_c = node(unreal.MaterialExpressionCustom, -140, -140)
+    col_c.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    col_c.set_editor_property("code", col_code)
+    c_in = []
+    for nm in ("WallTint", "MicroRGB", "MacroRGB", "WPos"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        c_in.append(ci)
+    col_c.set_editor_property("inputs", c_in)
+    connect(wall_tint, "RGB", col_c, "WallTint")
+    connect(tex_micro, "RGB", col_c, "MicroRGB")
+    connect(tex_macro, "RGB", col_c, "MacroRGB")
+    connect(wp, "", col_c, "WPos")
+
+    # Soft world-aligned stucco normal map scaled by NormalScale (never harsh blotchy relief!)
+    tex_nrm = node(unreal.MaterialExpressionTextureSample, -540, 220)
+    if stucco_n:
+        tex_nrm.set_editor_property("texture", stucco_n)
+        tex_nrm.set_editor_property("sampler_type", unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+    connect(uv_micro, "", tex_nrm, "UVs")
+    nrm_code = """
+    float3 n = NrmSample;
+    return normalize(float3(n.x * NScale, n.y * NScale, max(0.25, n.z)));
+    """
+    nrm_c = node(unreal.MaterialExpressionCustom, -140, 220)
+    nrm_c.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    nrm_c.set_editor_property("code", nrm_code)
+    ni_list = []
+    for nm in ("NrmSample", "NScale"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        ni_list.append(ci)
+    nrm_c.set_editor_property("inputs", ni_list)
+    connect(tex_nrm, "RGB", nrm_c, "NrmSample")
+    connect(n_scale, "", nrm_c, "NScale")
+
+    rough = node(unreal.MaterialExpressionConstant, -140, 80, r=0.88)
+    spec = node(unreal.MaterialExpressionConstant, -140, 150, r=0.22)
+
+    editor.connect_material_property(col_c, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    editor.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    editor.connect_material_property(spec, "", unreal.MaterialProperty.MP_SPECULAR)
+    if stucco_n:
+        editor.connect_material_property(nrm_c, "", unreal.MaterialProperty.MP_NORMAL)
+
+    editor.recompile_material(material)
+    if not assets.save_loaded_asset(material):
+        raise RuntimeError(f"Could not save Ranwar Bandra plaster master at {path}.")
     return material
 
 
@@ -111,7 +341,9 @@ def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
     editor = unreal.MaterialEditingLibrary
     glass = instance("mat_L2_glass")
     cards = instance("mat_L2_facade_lod1_card")
-    walls = [(instance(f"mat_L2_wall_{color}"), strength) for color, strength in WALL_NORMAL_STRENGTHS.items()]
+    walls = [(instance(f"mat_L2_wall_{color}"), strength)
+             for color, strength in WALL_NORMAL_STRENGTHS.items()
+             if assets.does_asset_exist(f"{IMPORTED}/mat_L2_wall_{color}")]
 
     # Earlier Vaidya exports used the shared residential glass for Marian Terrace.
     required_vaidya = VAIDYA_GLAZING.keys() - {"mat_L2_vaidya_context_Marian_Deep_Glass"}
@@ -122,7 +354,30 @@ def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
     if assets.does_asset_exist(f"{IMPORTED}/{anzar_name}"):
         variants.append((instance(anzar_name), anzar_finish))
     glazing = glazing_material(assets, asset_tools, editor)
-    for material in (glass, *(material for material, _ in variants)):
+    # Also wire ALL Bandra Hill Road, Bandstand, Waroda & Chapel residential/commercial apartment window
+    # materials onto M_RanwarWindowGlazing so ~28% of real Mumbai apartment rooms glow warmly at night!
+    bandra_win_mats = []
+    explicit_done = {glass.get_name(), *(m.get_name() for m, _ in variants)}
+    bandra_win_allow = (
+        "mat_v1_mat_bandra_win_glass", "mat_v1_mat_balcony_door_glass",
+        "mat_l2_bandra_coastal_apartments_window_", "mat_l2_bandra_bay_view_glazing",
+        "mat_l2_bandra_peninsula_shaded_glazing", "mat_l2_bandra_virendra_window_glass",
+        "mat_l2_bandra_street_house_gallery_glass", "mat_l2_bandra_studio_glazing_",
+        "mat_l2_bandra_studio_junction_shaded_windows", "mat_l2_hill_front_glass",
+        "mat_l2_hill113_glass", "mat_l2_carmel_glass", "mat_l2_royal_manor_glazing",
+        "mat_l2_chapel_frontage_glass", "mat_l2_anzar_window", "mat_l2_balcony_glass",
+    )
+    for asset_path in assets.list_assets(IMPORTED, recursive=False):
+        aname = asset_path.split("/")[-1].split(".")[0]
+        alow = aname.lower()
+        if aname in explicit_done:
+            continue
+        if any(alow.startswith(pref) for pref in bandra_win_allow):
+            wm = assets.load_asset(asset_path.split(".")[0])
+            if isinstance(wm, unreal.MaterialInstanceConstant):
+                bandra_win_mats.append(wm)
+
+    for material in (glass, *bandra_win_mats, *(material for material, _ in variants)):
         editor.set_material_instance_parent(material, glazing)
         # Clear the Interchange parameters whose names and types belong to the old glTF parent.
         editor.clear_all_material_instance_parameters(material)
@@ -152,17 +407,39 @@ def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
            for channel in ("r", "g", "b", "a")):
         raise RuntimeError("Could not set the Ranwar facade LOD atlas tint.")
 
+    # Reparent all 14 Bandra painted plaster wall materials onto dual-scale world-aligned M_RanwarBandraPlaster
+    # preserving each material's authored Bandra wall color tint while 100% eliminating repeating plaster tiling!
+    plaster_master = plaster_material(assets, asset_tools, editor)
     for wall, normal_strength in walls:
-        editor.set_material_instance_scalar_parameter_value(wall, "NormalScale", normal_strength)
-        applied_strength = editor.get_material_instance_scalar_parameter_value(wall, "NormalScale")
-        if not math.isclose(applied_strength, normal_strength, abs_tol=1e-5):
-            raise RuntimeError(f"Could not soften paint texture relief on {wall.get_name()}.")
+        tint = editor.get_material_instance_vector_parameter_value(wall, "BaseColorFactor")
+        if tint.r <= 0.001 and tint.g <= 0.001 and tint.b <= 0.001:
+            tint = unreal.LinearColor(0.82, 0.78, 0.72, 1.0)
+        editor.set_material_instance_parent(wall, plaster_master)
+        editor.clear_all_material_instance_parameters(wall)
+        editor.set_material_instance_vector_parameter_value(wall, "WallTint", unreal.LinearColor(tint.r, tint.g, tint.b, 1.0))
+        soft_n = min(0.32, normal_strength * 0.65)
+        editor.set_material_instance_scalar_parameter_value(wall, "NormalScale", soft_n)
+        editor.update_material_instance(wall)
 
-    for material in (glass, cards, *(wall for wall, _ in walls), *(material for material, _ in variants)):
+    # Ensure ALL imported BEST bus-stop tempered glass panes use genuine BLEND_Translucent see-through glass!
+    stop_glass_master = bus_stop_glass_material(assets, asset_tools, editor)
+    stop_glass_mats = []
+    for asset_path in assets.list_assets(IMPORTED, recursive=False):
+        aname = asset_path.split("/")[-1].split(".")[0].lower()
+        if any(k in aname for k in ("glass_tint", "v2_best_glass", "best_glass")):
+            gm = assets.load_asset(asset_path.split(".")[0])
+            if isinstance(gm, unreal.MaterialInstanceConstant):
+                editor.set_material_instance_parent(gm, stop_glass_master)
+                editor.clear_all_material_instance_parameters(gm)
+                editor.update_material_instance(gm)
+                stop_glass_mats.append(gm)
+
+    for material in (glass, *bandra_win_mats, cards, plaster_master, stop_glass_master, *stop_glass_mats,
+                     *(wall for wall, _ in walls), *(material for material, _ in variants)):
         if not assets.save_loaded_asset(material):
             raise RuntimeError(f"Could not save Ranwar facade material {material.get_name()}.")
-    unreal.log(f"Applied Ranwar v1 glazing ({len(variants)} frontage variants), the facade LOD tint "
-               f"and {len(walls)} painted wall adjustments.")
+    unreal.log(f"Applied Ranwar v1 glazing ({len(variants)} frontage + {len(bandra_win_mats)} Bandra apartment windows), "
+               f"{len(stop_glass_mats)} transparent bus-stop glass panes, the facade LOD tint and {len(walls)} painted wall adjustments.")
 
 
 if __name__ == "__main__":

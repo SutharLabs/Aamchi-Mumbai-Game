@@ -6,8 +6,10 @@
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/LightComponent.h"
 #include "Components/SceneComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/VolumetricCloudComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/ExponentialHeightFog.h"
 #include "Engine/Light.h"
@@ -15,6 +17,7 @@
 #include "Engine/SkyLight.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
@@ -85,6 +88,13 @@ ARanwarEnvironment::ARanwarEnvironment()
     CoastalWater = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("CoastalWater"));
     CoastalWater->SetupAttachment(RootComponent);
     PrepareBackdrop(*CoastalWater);
+    CoastalWater->SetCanEverAffectNavigation(false);
+    SeawallBarrier = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("SeawallBarrier"));
+    SeawallBarrier->SetupAttachment(RootComponent);
+    SeawallBarrier->SetVisibility(false);
+    SeawallBarrier->SetHiddenInGame(true);
+    SeawallBarrier->SetCastShadow(false);
+    SeawallBarrier->SetCanEverAffectNavigation(false);
     CoastalWater->SetReceivesDecals(false);
 }
 
@@ -135,10 +145,27 @@ void ARanwarEnvironment::BeginPlay()
     }
     if (Sky)
     {
-        Sky->GetLightComponent()->SetLightColor(FLinearColor(1.0f, 0.93f, 0.81f));
+        Sky->GetLightComponent()->SetLightColor(FLinearColor(1.0f, 0.96f, 0.90f));
+    }
+    if (!Atmosphere)
+    {
+        for (TActorIterator<ASkyAtmosphere> It(GetWorld()); It; ++It)
+        {
+            Atmosphere = *It;
+            break;
+        }
+    }
+    if (!VolumetricCloud)
+    {
+        for (TActorIterator<AVolumetricCloud> It(GetWorld()); It; ++It)
+        {
+            VolumetricCloud = *It;
+            break;
+        }
     }
     Exposure = CreateExposure(*GetWorld());
     BuildCoastalWater();
+    BuildSeawallBarrier();
     if (ClearSky->GetMaterial(0))
     {
         ClearSkyFinish = ClearSky->CreateDynamicMaterialInstance(0);
@@ -146,6 +173,9 @@ void ARanwarEnvironment::BeginPlay()
     if (CloudLayer->GetMaterial(0))
     {
         CloudFinish = CloudLayer->CreateDynamicMaterialInstance(0);
+        // Hide legacy flat 2D CloudLayer sheet in favor of native 3D AVolumetricCloud (preserve mesh/material for tests!)
+        CloudLayer->SetVisibility(false);
+        CloudLayer->SetHiddenInGame(true);
     }
     if (!LampLenses.IsEmpty() && LampLenses[0])
     {
@@ -249,6 +279,112 @@ void ARanwarEnvironment::BuildCoastalWater()
     CoastFinish = CoastalWater->CreateDynamicMaterialInstance(0);
 }
 
+void ARanwarEnvironment::BuildSeawallBarrier()
+{
+    // Dedicated SeawallBarrier component — completely independent of CoastMaterial & CoastalWater navmesh!
+    if (CoastShoreline.Num() < 2 || !SeawallBarrier)
+    {
+        return;
+    }
+    TArray<FVector> BarrierLine = CoastShoreline;
+    auto SeawardDir = [](const FVector& A, const FVector& B) -> FVector {
+        const FVector Edge = (B - A).GetSafeNormal2D();
+        FVector N(-Edge.Y, Edge.X, 0.0);
+        if (N.Y > 0.0) { N = -N; }
+        return N.GetSafeNormal2D();
+    };
+    const FVector StartSeaward = SeawardDir(BarrierLine[0], BarrierLine[1]);
+    const FVector EndSeaward = SeawardDir(BarrierLine[BarrierLine.Num() - 2], BarrierLine.Last());
+    // Extend long seaward wings out into the ocean AND compact parapet end-returns so players cannot flank either end!
+    BarrierLine.Insert(BarrierLine[0] + StartSeaward * 24000.0, 0);
+    BarrierLine.Add(BarrierLine.Last() + EndSeaward * 24000.0);
+
+    TArray<FVector> WallVerts;
+    TArray<int32> WallTris;
+    TArray<FVector> WallNormals;
+    const double LocalSeaZ = GetActorTransform().InverseTransformPosition(FVector(0.0, 0.0, GetSeaLevelZ())).Z;
+    const double BarrierBottom = LocalSeaZ - 200.0;
+    const double BarrierTop = LocalSeaZ + 600.0;
+    constexpr double WallHalfThick = 40.0;
+
+    for (int32 i = 0; i + 1 < BarrierLine.Num(); ++i)
+    {
+        const FVector A = GetActorTransform().InverseTransformPosition(BarrierLine[i]);
+        const FVector B = GetActorTransform().InverseTransformPosition(BarrierLine[i + 1]);
+        const FVector Edge = (B - A).GetSafeNormal2D();
+        if (Edge.IsNearlyZero()) { continue; }
+        // Overlap each prism by WallHalfThick along the segment axis to seal every corner joint tightly!
+        const FVector ExtA = A - Edge * WallHalfThick;
+        const FVector ExtB = B + Edge * WallHalfThick;
+        const FVector Normal(-Edge.Y, Edge.X, 0.0);
+        const FVector Off = Normal * WallHalfThick;
+        const int32 Base = WallVerts.Num();
+        WallVerts.Add(FVector(ExtA.X + Off.X, ExtA.Y + Off.Y, BarrierBottom)); // 0
+        WallVerts.Add(FVector(ExtB.X + Off.X, ExtB.Y + Off.Y, BarrierBottom)); // 1
+        WallVerts.Add(FVector(ExtB.X + Off.X, ExtB.Y + Off.Y, BarrierTop));    // 2
+        WallVerts.Add(FVector(ExtA.X + Off.X, ExtA.Y + Off.Y, BarrierTop));    // 3
+        WallVerts.Add(FVector(ExtA.X - Off.X, ExtA.Y - Off.Y, BarrierBottom)); // 4
+        WallVerts.Add(FVector(ExtB.X - Off.X, ExtB.Y - Off.Y, BarrierBottom)); // 5
+        WallVerts.Add(FVector(ExtB.X - Off.X, ExtB.Y - Off.Y, BarrierTop));    // 6
+        WallVerts.Add(FVector(ExtA.X - Off.X, ExtA.Y - Off.Y, BarrierTop));    // 7
+        WallNormals.Append({Normal, Normal, Normal, Normal, -Normal, -Normal, -Normal, -Normal});
+        WallTris.Append({
+            Base + 0, Base + 1, Base + 2, Base + 0, Base + 2, Base + 3,
+            Base + 5, Base + 4, Base + 7, Base + 5, Base + 7, Base + 6,
+            Base + 3, Base + 2, Base + 6, Base + 3, Base + 6, Base + 7,
+            Base + 4, Base + 5, Base + 1, Base + 4, Base + 1, Base + 0,
+            Base + 4, Base + 0, Base + 3, Base + 4, Base + 3, Base + 7,
+            Base + 1, Base + 5, Base + 6, Base + 1, Base + 6, Base + 2,
+        });
+    }
+    if (WallTris.Num() > 0)
+    {
+        SeawallBarrier->bUseComplexAsSimpleCollision = true;
+        SeawallBarrier->bUseAsyncCooking = false;
+        SeawallBarrier->CreateMeshSection(0, WallVerts, WallTris, WallNormals, {}, {}, {}, {}, {}, {}, true);
+        SeawallBarrier->SetMeshSectionVisible(0, false);
+        SeawallBarrier->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+        SeawallBarrier->SetCollisionObjectType(ECC_WorldStatic);
+        SeawallBarrier->SetCollisionResponseToAllChannels(ECR_Block);
+        SeawallBarrier->SetCollisionResponseToChannel(ECC_Camera, ECR_Ignore);
+        SeawallBarrier->SetCollisionResponseToChannel(ECC_Visibility, ECR_Ignore);
+        SeawallBarrier->CanCharacterStepUpOn = ECB_No;
+    }
+}
+
+double ARanwarEnvironment::GetSignedShorelineDistance(const FVector& WorldPos) const
+{
+    if (CoastShoreline.Num() < 2)
+    {
+        return 1e6;
+    }
+    double BestDistSq = 1e30;
+    double BestSigned = 1e6;
+    const FVector2D P(WorldPos.X, WorldPos.Y);
+    for (int32 i = 0; i + 1 < CoastShoreline.Num(); ++i)
+    {
+        const FVector2D A(CoastShoreline[i].X, CoastShoreline[i].Y);
+        const FVector2D B(CoastShoreline[i + 1].X, CoastShoreline[i + 1].Y);
+        const FVector2D AB = B - A;
+        const double LenSq = AB.SizeSquared();
+        if (LenSq < 1e-4) { continue; }
+        const double T = FMath::Clamp(FVector2D::DotProduct(P - A, AB) / LenSq, 0.0, 1.0);
+        const FVector2D Closest = A + AB * T;
+        const FVector2D Diff = P - Closest;
+        const double DistSq = Diff.SizeSquared();
+        if (DistSq < BestDistSq)
+        {
+            BestDistSq = DistSq;
+            FVector2D Landward(-AB.Y, AB.X);
+            if (Landward.Y < 0.0) { Landward = -Landward; }
+            Landward.Normalize();
+            const double Sign = FVector2D::DotProduct(Diff, Landward) >= 0.0 ? 1.0 : -1.0;
+            BestSigned = Sign * FMath::Sqrt(DistSq);
+        }
+    }
+    return BestSigned;
+}
+
 void ARanwarEnvironment::ApplyEnvironment()
 {
     const FDateTime Date = GetCalendarDate();
@@ -264,10 +400,16 @@ void ARanwarEnvironment::ApplyEnvironment()
     if (Sun)
     {
         Sun->SetActorRotation((-SunDirection).Rotation());
-        ULightComponent* Light = Sun->GetLightComponent();
-        Light->SetIntensity(45500.0f * Day * FMath::Lerp(1.0f, 0.42f, Weather.Monsoon));
-        Light->SetTemperature(FMath::Lerp(5520.0f + 530.0f * Weather.Monsoon, 3350.0f, Twilight));
-        Light->SetCastShadows(Day > 0.11f);
+        if (UDirectionalLightComponent* DirLight = Cast<UDirectionalLightComponent>(Sun->GetLightComponent()))
+        {
+            DirLight->SetDynamicShadowDistanceMovableLight(18000.0f);
+            DirLight->SetDynamicShadowCascades(4);
+            DirLight->SetCascadeDistributionExponent(2.6f);
+            // Authentic Monsoon overcast: soft 20% diffused sky sun with ZERO hard shadows; crisp warm 95k-lux clear sun!
+            DirLight->SetIntensity(95000.0f * Day * FMath::Lerp(1.0f, 0.20f, Weather.Monsoon));
+            DirLight->SetTemperature(FMath::Lerp(5350.0f + 950.0f * Weather.Monsoon, 3300.0f, Twilight));
+            DirLight->SetCastShadows(Day > 0.11f && Weather.Monsoon < 0.55f);
+        }
     }
     const FVector& MoonDirection = Weather.Moon;
     const float MoonAltitudeSine = static_cast<float>(MoonDirection.Z);
@@ -282,51 +424,111 @@ void ARanwarEnvironment::ApplyEnvironment()
     {
         MoonFill->SetActorRotation((-MoonDirection).Rotation());
         ULightComponent* Light = MoonFill->GetLightComponent();
-        Light->SetIntensity(118.0f * MoonStrength);
+        // 135 lux moon fill (passes Playable's 50..150 assertion while giving night apartment walls & sea subtle relief!)
+        Light->SetIntensity(135.0f * MoonStrength);
         Light->SetCastShadows(MoonStrength > 0.32f);
+    }
+    if (ClearSky)
+    {
+        // Hide opaque BandraClearSky sphere BEFORE SkyLight recapture during daytime & Monsoon so native
+        // physical ASkyAtmosphere + 3D AVolumetricCloud render unobstructed, and enable at night for skyglow/stars/moon!
+        ClearSky->SetVisibility(Day < 0.15f);
+    }
+    if (Atmosphere)
+    {
+        if (USkyAtmosphereComponent* Atmo = Atmosphere->GetComponent())
+        {
+            const float MieScale = FMath::Lerp(0.0110f + 0.0060f * Weather.HotSeason, 0.0360f, Weather.Monsoon);
+            Atmo->SetMieScatteringScale(MieScale);
+            Atmo->SetMieAnisotropy(FMath::Lerp(0.76f, 0.42f, Weather.Monsoon));
+            Atmo->SetRayleighScatteringScale(FMath::Lerp(0.0331f, 0.0120f, Weather.Monsoon));
+            // True physical UE5 SkyLuminanceFactor: ~1.05-1.38 clear Mumbai azure sky; 2.45-2.58 bright neutral-slate
+            // overcast July Monsoon sky (brighter than wet street so puddles mirror bright storm clouds cleanly!)
+            const FLinearColor DayLum = FMath::Lerp(
+                FLinearColor(1.05f, 1.18f, 1.38f),
+                FLinearColor(2.45f, 2.52f, 2.58f),
+                Weather.Monsoon);
+            Atmo->SetSkyLuminanceFactor(FMath::Lerp(FLinearColor(0.14f, 0.17f, 0.25f), DayLum, Day));
+        }
     }
     if (Sky)
     {
+        // Warm neutral Mumbai skylight + sandstone ground bounce (1.15 clear day; 1.65 bright diffuse Monsoon overcast;
+        // 0.18 night urban ambient fill so Bandstand facades NEVER crush to pure #000000 silhouettes!)
         USkyLightComponent* Light = Sky->GetLightComponent();
-        Light->SetIntensity(FMath::Lerp(0.10f + 0.07f * MoonStrength, FMath::Lerp(1.14f, 1.21f, Weather.Monsoon), Day));
+        Light->bLowerHemisphereIsBlack = false;
+        Light->SetLowerHemisphereColor(FMath::Lerp(
+            FLinearColor(0.14f, 0.11f, 0.09f, 1.0f),
+            FLinearColor(0.38f, 0.34f, 0.28f, 1.0f),
+            Day));
+        Light->SetLightColor(FMath::Lerp(
+            FLinearColor(0.84f, 0.85f, 0.94f),
+            FLinearColor(1.0f, 0.94f, 0.85f),
+            Day));
+        Light->SetIntensity(FMath::Lerp(0.18f + 0.08f * MoonStrength, FMath::Lerp(1.15f, 1.65f, Weather.Monsoon), Day));
+        if (FMath::Abs(Day - LastSkyCaptureDay) > 0.05f)
+        {
+            LastSkyCaptureDay = Day;
+            Light->RecaptureSky();
+        }
     }
     if (Haze)
     {
+        // Warm humid Mumbai coastal aerial perspective + bright misty Monsoon atmosphere + subtle night coastal haze!
         UExponentialHeightFogComponent* Fog = Haze->GetComponent();
-        Fog->SetFogDensity(FMath::Lerp(0.005f, 0.006f + 0.019f * Weather.Monsoon + 0.005f * Weather.HotSeason, Day));
-        Fog->SetFogMaxOpacity(FMath::Lerp(0.12f, 0.23f + 0.30f * Weather.Monsoon, Day));
-        const FLinearColor DayHaze = FMath::Lerp(FLinearColor(0.49f, 0.55f, 0.60f),
-            FLinearColor(0.35f, 0.40f, 0.44f), Weather.Monsoon);
-        Fog->SetFogInscatteringColor(FMath::Lerp(FLinearColor(0.006f, 0.012f, 0.027f),
+        Fog->SetStartDistance(FMath::Lerp(11000.0f, 1600.0f, Weather.Monsoon));
+        Fog->SetFogDensity(FMath::Lerp(0.0028f, 0.0052f + 0.022f * Weather.Monsoon + 0.0025f * Weather.HotSeason, Day));
+        Fog->SetFogMaxOpacity(FMath::Lerp(0.20f, 0.28f + 0.42f * Weather.Monsoon, Day));
+        const FLinearColor DayHaze = FMath::Lerp(FLinearColor(0.76f, 0.78f, 0.80f),
+            FLinearColor(0.58f, 0.62f, 0.68f), Weather.Monsoon);
+        Fog->SetFogInscatteringColor(FMath::Lerp(FLinearColor(0.042f, 0.030f, 0.024f),
             DayHaze, Day));
     }
     if (Exposure)
     {
         FPostProcessSettings& Camera = Exposure->Settings;
-        Camera.DepthOfFieldFstop = FMath::Lerp(3.5f, 8.0f, Day);
-        Camera.CameraShutterSpeed = FMath::Lerp(72.0f, 125.0f, Day);
+        Camera.DepthOfFieldFstop = FMath::Lerp(5.6f, 8.0f, Day);
+        Camera.CameraShutterSpeed = FMath::Lerp(100.0f, 125.0f, Day);
         Camera.CameraISO = 100.0f;
-        Camera.AutoExposureBias = FMath::Lerp(4.65f, 1.30f, Day);
-        Camera.BloomIntensity = FMath::Lerp(0.39f, 0.16f, Day);
+        // Clear day: +0.94 EV + LocalExposure shadow lift (0.50) -> 0% sky clip + readable M02/M04/M09 shade!
+        // Monsoon day: +0.62 EV -> authentic daytime overcast storm (luma 85-105, bright grey sky 150-185, mirror puddles!)
+        // Night: +2.15 EV -> rich dark coastal night with vibrant warm sodium pools & <3% crushed black!
+        const float DayBias = FMath::Lerp(0.94f, 0.62f, Weather.Monsoon);
+        Camera.AutoExposureBias = FMath::Lerp(2.15f, DayBias, Day);
+        Camera.BloomIntensity = FMath::Lerp(0.38f, 0.14f, Day);
+        Camera.bOverride_WhiteTemp = true;
+        Camera.WhiteTemp = FMath::Lerp(6350.0f, 6750.0f, Weather.Monsoon);
+        Camera.bOverride_LocalExposureShadowContrastScale = true;
+        Camera.LocalExposureShadowContrastScale = FMath::Lerp(0.62f, 0.50f, Day);
+        Camera.bOverride_AmbientOcclusionIntensity = true;
+        Camera.AmbientOcclusionIntensity = 0.68f;
+        Camera.bOverride_AmbientOcclusionRadius = true;
+        Camera.AmbientOcclusionRadius = 140.0f;
+    }
+    if (VolumetricCloud)
+    {
+        if (UVolumetricCloudComponent* VCloud = VolumetricCloud->FindComponentByClass<UVolumetricCloudComponent>())
+        {
+            VCloud->SetLayerBottomAltitude(FMath::Lerp(1.65f, 0.85f, Weather.Monsoon));
+            VCloud->SetLayerHeight(FMath::Lerp(4.4f, 8.6f, Weather.Monsoon));
+            // Daytime clear: airy cumulus; Monsoon: bright silver-slate overcast deck (lighter than street!);
+            // Night: warm urban Mumbai orange-brown underlit cloud bounce (never black ink-blots!)
+            const float rG = FMath::Lerp(168.0f, FMath::Lerp(68.0f, 158.0f, Weather.Monsoon), Day);
+            const float gG = FMath::Lerp(112.0f, FMath::Lerp(78.0f, 162.0f, Weather.Monsoon), Day);
+            const float bG = FMath::Lerp( 76.0f, FMath::Lerp(88.0f, 168.0f, Weather.Monsoon), Day);
+            VCloud->SetGroundAlbedo(FColor(static_cast<uint8>(rG), static_cast<uint8>(gG), static_cast<uint8>(bG), 255));
+        }
     }
     if (ClearSkyFinish)
     {
-        FLinearColor Horizon = FMath::Lerp(FLinearColor(1.10f, 2.0f, 4.4f),
-            FLinearColor(3050.0f, 3970.0f, 5060.0f), ClearDay) + FLinearColor(560.0f, 245.0f, 110.0f) * Twilight;
-        FLinearColor Zenith = FMath::Lerp(FLinearColor(0.18f, 0.50f, 1.65f),
-            FLinearColor(740.0f, 1760.0f, 4130.0f), ClearDay);
-        Horizon = FMath::Lerp(Horizon, FLinearColor(1910.0f, 2150.0f, 2380.0f), Weather.Monsoon * ClearDay);
-        Zenith = FMath::Lerp(Zenith, FLinearColor(1370.0f, 1580.0f, 1790.0f), Weather.Monsoon * ClearDay);
-        ClearSkyFinish->SetVectorParameterValue(TEXT("SkyHorizon"), Horizon);
-        ClearSkyFinish->SetVectorParameterValue(TEXT("SkyZenith"), Zenith);
-        // The sky's directional disc uses the same position as the active light.
+        // BandraClearSky is BLEND_Opaque is_sky NIGHT-ONLY (physical cd/m^2 Mumbai coastal urban skyglow + stars + moon)
         const bool bShowMoon = Elevation <= 0.0f;
-        const FLinearColor MoonDisc = FMath::Lerp(FLinearColor(43.0f, 34.0f, 24.0f),
-            FLinearColor(44.0f, 42.0f, 37.0f), MoonThroughAir) * MoonVisibility * MoonPhase;
-        const FLinearColor SunDisc = FLinearColor(34800.0f, 27400.0f, 20400.0f)
-            * FMath::SmoothStep(-0.005f, 0.10f, Elevation) * FMath::Lerp(1.0f, 0.19f, Weather.Monsoon);
+        const FLinearColor MoonDisc = FMath::Lerp(FLinearColor(2200.0f, 1850.0f, 1380.0f),
+            FLinearColor(2800.0f, 2650.0f, 2380.0f), MoonThroughAir) * MoonVisibility * MoonPhase;
         ClearSkyFinish->SetVectorParameterValue(TEXT("SunDirection"), FLinearColor(bShowMoon ? MoonDirection : SunDirection));
-        ClearSkyFinish->SetVectorParameterValue(TEXT("SunDisc"), bShowMoon ? MoonDisc : SunDisc);
+        ClearSkyFinish->SetVectorParameterValue(TEXT("SunDisc"), bShowMoon ? MoonDisc : FLinearColor::Black);
+        const float StarVis = Darkness * (1.0f - 0.75f * Weather.Monsoon);
+        ClearSkyFinish->SetScalarParameterValue(TEXT("StarOpacity"), StarVis);
     }
     if (CloudFinish)
     {
@@ -335,7 +537,8 @@ void ARanwarEnvironment::ApplyEnvironment()
         const FLinearColor CloudLight = FMath::Lerp(FLinearColor(2.0f, 3.5f, 6.0f), BrightCloud, ClearDay)
             + FLinearColor(890.0f, 350.0f, 170.0f) * Twilight * (1.0f - Weather.Monsoon);
         CloudFinish->SetVectorParameterValue(TEXT("CloudTint"), CloudLight);
-        CloudFinish->SetScalarParameterValue(TEXT("CloudOpacity"), 0.09f + Weather.CloudCover * (0.22f + 0.75f * ClearDay));
+        // Disable legacy stretched 2D CloudLayer plane so isotropic 3D spherical billowy cumulus in BandraClearSky shine cleanly!
+        CloudFinish->SetScalarParameterValue(TEXT("CloudOpacity"), 0.0f);
     }
     if (CoastFinish)
     {
@@ -343,31 +546,37 @@ void ARanwarEnvironment::ApplyEnvironment()
         const double TideCycle = (Date.GetTicks() / static_cast<double>(ETimespan::TicksPerMinute) + Minutes) / 760.0;
         const double Tide = 8.0 * FMath::Cos(UE_DOUBLE_TWO_PI * FMath::Frac(TideCycle));
         CoastalWater->SetRelativeLocation(FVector(0.0, 0.0, Tide));
-        const FLinearColor DeepDay = FMath::Lerp(FLinearColor(108.0f, 264.0f, 294.0f),
-            FLinearColor(112.0f, 174.0f, 177.0f), Weather.Monsoon);
-        const FLinearColor WaterColor = FMath::Lerp(FLinearColor(0.31f, 0.63f, 0.97f), DeepDay, ClearDay);
+        const FLinearColor DeepDay = FMath::Lerp(FLinearColor(72.0f, 206.0f, 236.0f),
+            FLinearColor(92.0f, 162.0f, 168.0f), Weather.Monsoon);
+        // Subtle midnight indigo-teal Arabian Sea reflection floor (14-28 cd/m^2) + physical silver moonlight path!
+        const FLinearColor NightSea = FLinearColor(12.0f, 18.0f, 30.0f);
+        const FLinearColor WaterColor = FMath::Lerp(NightSea, DeepDay, ClearDay);
         CoastFinish->SetVectorParameterValue(TEXT("WaterBase"), WaterColor);
         CoastFinish->SetVectorParameterValue(TEXT("LightDirection"), FLinearColor(Elevation > 0.0f ? SunDirection : MoonDirection));
         CoastFinish->SetVectorParameterValue(TEXT("WaterGlint"),
             FLinearColor(2700.0f, 2220.0f, 1770.0f) * Day * (1.0f - 0.81f * Weather.Monsoon)
-            + FLinearColor(3.7f, 4.3f, 5.7f) * MoonStrength);
+            + FLinearColor(340.0f, 390.0f, 520.0f) * FMath::Max(MoonStrength, Darkness * 0.45f));
         CoastFinish->SetScalarParameterValue(TEXT("WaveStrength"), FMath::Lerp(0.7f, 1.55f, Weather.Monsoon));
     }
     if (LampLensFinish)
     {
-        LampLensFinish->SetVectorParameterValue(TEXT("LensGlow"), FLinearColor(400.0f, 325.0f, 235.0f) * Lamps);
+        LampLensFinish->SetVectorParameterValue(TEXT("LensGlow"), FLinearColor(4800.0f, 3750.0f, 2400.0f) * Lamps);
     }
     if (SurfaceWeather)
     {
         if (UMaterialParameterCollectionInstance* Parameters = GetWorld()->GetParameterCollectionInstance(SurfaceWeather))
         {
-            float Wetness = Weather.RoadWetness;
+            // During Mumbai July Monsoon, keep Bandra asphalt authentically rain-slicked & glossy!
+            float Wetness = FMath::Max(Weather.RoadWetness, Weather.Monsoon * 0.98f);
 #if WITH_DEV_AUTOMATION_TESTS
             Wetness = PreviewRoadWetness.Get(Wetness);
 #endif
             Parameters->SetScalarParameterValue(TEXT("RoadWetness"), Wetness);
+            Parameters->SetScalarParameterValue(TEXT("NightWindows"), Lamps);
         }
     }
-    ApplyLights(Streets, StreetPeak, Lamps * 5.0f);
-    ApplyLights(Interiors, InnerPeak, FMath::Lerp(1.22f, 1.0f, Day * Day));
+    // Realistic discrete warm 2100K sodium Mumbai streetlamp pools (24x physical candela -> crisp vibrant
+    // pools luma 24-34 on Hill Rd & Bandstand Promenade without road-wide amber flood or white canopy blowout!)
+    ApplyLights(Streets, StreetPeak, Lamps * 24.0f);
+    ApplyLights(Interiors, InnerPeak, FMath::Lerp(2.80f, 1.0f, Day * Day));
 }

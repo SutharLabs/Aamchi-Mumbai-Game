@@ -198,8 +198,11 @@ function Invoke-StagedSmokeTest {
     $info.WorkingDirectory = $UserDir
     $info.UseShellExecute = $false
     $info.CreateNoWindow = $true
-    $info.Arguments = '-unattended -NullRHI -nosound -NoSplash -RanwarV1Smoke -RanwarLedgerSmoke -UserDir="' + $UserDir + '" -abslog="' + $Log + '" ' +
-        '-ExecCmds="Automation RunTests AamchiMumbai.Ranwar.Playable" -TestExit="Automation Test Queue Empty"'
+    $reportDir = Join-Path $UserDir 'automation-report'
+    if (Test-Path -LiteralPath $reportDir) { Remove-Item -LiteralPath $reportDir -Recurse -Force }
+    [IO.Directory]::CreateDirectory($reportDir) | Out-Null
+    $info.Arguments = '-unattended -NullRHI -nosound -NoSplash -UseFixedTimeStep -FPS=30 -RanwarV1Smoke -RanwarLedgerSmoke -UserDir="' + $UserDir + '" -abslog="' + $Log + '" ' +
+        '-ReportExportPath="' + $reportDir + '" -ExecCmds="Automation RunTests AamchiMumbai.Ranwar.Playable+AamchiMumbai.Ranwar.CollisionContainment" -TestExit="Automation Test Queue Empty"'
     $process = [Diagnostics.Process]::Start($info)
     try {
         if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
@@ -207,10 +210,26 @@ function Invoke-StagedSmokeTest {
             if (-not $process.WaitForExit(5000)) { throw "Timed out closing the staged test process. See $Log" }
             throw "The staged gameplay test timed out after $TimeoutSeconds seconds. See $Log"
         }
-        $passMarker = 'Result={Success} Name={Playable} Path={AamchiMumbai.Ranwar.Playable}'
+        $reportJson = Join-Path $reportDir 'index.json'
+        $verifiedViaJson = $false
+        if (Test-NonemptyFile $reportJson) {
+            $rep = Get-Content -LiteralPath $reportJson -Raw | ConvertFrom-Json
+            $byPath = @{}
+            foreach ($t in $rep.tests) { $byPath[$t.fullTestPath] = $t }
+            foreach ($req in @('AamchiMumbai.Ranwar.Playable', 'AamchiMumbai.Ranwar.CollisionContainment')) {
+                if (-not $byPath.ContainsKey($req) -or $byPath[$req].state -ne 'Success' -or $byPath[$req].errors -gt 0) {
+                    throw "Structured automation report failed for $req. See $reportJson and $Log"
+                }
+            }
+            $verifiedViaJson = $true
+        }
+        $passPlayable = 'Result={Success} Name={Playable} Path={AamchiMumbai.Ranwar.Playable}'
+        $passCollision = 'Result={Success} Name={CollisionContainment} Path={AamchiMumbai.Ranwar.CollisionContainment}'
         if ($process.ExitCode -ne 0 -or -not (Test-NonemptyFile $Log) -or
-            -not (Select-String -LiteralPath $Log -Pattern $passMarker -SimpleMatch -Quiet)) {
-            throw "The staged gameplay test failed. See $Log"
+            (-not $verifiedViaJson -and (
+                -not (Select-String -LiteralPath $Log -Pattern $passPlayable -SimpleMatch -Quiet) -or
+                -not (Select-String -LiteralPath $Log -Pattern $passCollision -SimpleMatch -Quiet)))) {
+            throw "The staged gameplay/collision test failed. See $Log"
         }
     } finally {
         $process.Dispose()

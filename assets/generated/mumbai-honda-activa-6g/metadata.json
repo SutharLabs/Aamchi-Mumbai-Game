@@ -1,0 +1,115 @@
+{
+  "asset": "mumbai-honda-activa-6g",
+  "variant": "2020 Indian SCV110 II ID Activa 6G DLX, Matte Axis Grey Metallic",
+  "units": "m",
+  "axes": {
+    "forward": "+X",
+    "right": "-Y",
+    "up": "+Z"
+  },
+  "reference_dimensions_m": [
+    1.833,
+    0.697,
+    1.156
+  ],
+  "wheelbase_m": 1.26,
+  "rolling_radius_m": {
+    "FrontWheel": 0.2334,
+    "RearWheel": 0.217
+  },
+  "caster_deg": 27.5,
+  "trail_m": 0.072,
+  "steering_axis_blender": [
+    -0.4617486132350339,
+    0,
+    0.8870108331782217
+  ],
+  "triangles": 120812,
+  "topology": {
+    "closed_parts": 437,
+    "open_glass_edges": 0,
+    "other_open_edges": 0,
+    "non_manifold_edges": 0,
+    "opaque_boundary_edge_sources": {}
+  },
+  "pivots_blender_m": {
+    "Root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Body": [
+      0.0,
+      0.0,
+      0.3100000023841858
+    ],
+    "Steer": [
+      0.2465038299560547,
+      0.0,
+      0.875
+    ],
+    "FrontWheel": [
+      0.6299999952316284,
+      0.0,
+      0.23340000212192535
+    ],
+    "RearWheel": [
+      -0.6299999952316284,
+      0.0,
+      0.21699999272823334
+    ],
+    "Seat": [
+      0.006000000052154064,
+      0.0,
+      0.7049999833106995
+    ]
+  },
+  "editable_mesh_parts": {
+    "Chassis and running gear": 67,
+    "Floorboard and sill": 29,
+    "Fork and front mudguard": 18,
+    "Front apron and knee shield": 36,
+    "FrontWheel": 76,
+    "Rear body, lamp and storage": 48,
+    "RearWheel": 76,
+    "Seat": 15,
+    "Steering head and cockpit": 72
+  },
+  "paint_atlas": {
+    "size_px": 2048,
+    "zones": 16,
+    "layer_channels": {
+      "red": "shade",
+      "green": "polish",
+      "blue": "road dust"
+    }
+  },
+  "parents": {
+    "Root": null,
+    "Body": "Root",
+    "Steer": "Body",
+    "FrontWheel": "Steer",
+    "RearWheel": "Body",
+    "Seat": "Body"
+  },
+  "clips": [
+    {
+      "name": "Ride",
+      "scene_start": 1,
+      "frames": 111,
+      "fps": 30
+    },
+    {
+      "name": "Steering",
+      "scene_start": 121,
+      "frames": 90,
+      "fps": 30
+    },
+    {
+      "name": "Underseat",
+      "scene_start": 227,
+      "frames": 91,
+      "fps": 30
+    }
+  ]
+}

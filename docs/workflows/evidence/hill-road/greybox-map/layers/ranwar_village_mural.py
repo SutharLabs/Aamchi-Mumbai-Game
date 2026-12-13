@@ -12,12 +12,11 @@ PAINT_BOTTOM = 0.20
 PAINT_TOP = 5.57
 PAINT_DEPTH = 0.014
 RETURN_LENGTH = 3.50
-# The door remains on the registered access axis. The narrow grilles use the
-# recessed openings of the street reference as a scale and rhythm guide.
-DOOR = (7.10, 8.10, PAINT_BOTTOM, 2.34)
-WINDOWS = ((0.88, 1.98, 1.21, 2.31), (3.51, 4.79, 2.88, 4.04),
-           (8.65, 9.63, 3.02, 4.21))
-RETURN_WINDOW = (1.64, 2.61, 1.43, 2.54)
+# Iter-29 Clean Mural Canvas: shift the single service doorway cleanly to the far right margin
+# outside the painted portrait face, and remove the barred grilles that sliced through the portrait!
+DOOR = (8.62, 9.48, PAINT_BOTTOM, 2.34)
+WINDOWS = ()
+RETURN_WINDOW = None
 
 
 def wall_vectors(edges):
@@ -104,15 +103,17 @@ def build(collection, scene):
     front_miter = offset / np.dot(front.t, side.n)
     side_miter = offset / np.dot(side.t, front.n)
     paint(front, painting, width, (0.014, width + front_miter), (0.0, split), (*WINDOWS, DOOR))
-    paint(side, painting, RETURN_LENGTH, (side_miter, RETURN_LENGTH - 0.014), (split, 1.0), (RETURN_WINDOW,))
+    paint(side, painting, RETURN_LENGTH, (side_miter, RETURN_LENGTH - 0.014), (split, 1.0),
+          (RETURN_WINDOW,) if RETURN_WINDOW is not None else ())
     for hole in WINDOWS:
         barred_window(front, dark, trim, steel, hole)
-    barred_window(side, dark, trim, steel, RETURN_WINDOW)
+    if RETURN_WINDOW is not None:
+        barred_window(side, dark, trim, steel, RETURN_WINDOW)
     a, b, low, high = DOOR
     front.box(trim, a - 0.043, b + 0.043, low - 0.02, high + 0.066, 0.009, 0.045)
     front.quad(door, a + 0.016, b - 0.016, low + 0.018, high - 0.027, 0.055)
     front.box(steel, a + 0.15, a + 0.265, 1.03, 1.056, 0.054, 0.115)
-    result = [bucket.build(collection) for bucket in (painting, dark, trim, steel, door)]
+    result = [obj for bucket in (painting, dark, trim, steel, door) if (obj := bucket.build(collection)) is not None]
     for obj in result:
         obj["village_section"] = "architecture"
     return result

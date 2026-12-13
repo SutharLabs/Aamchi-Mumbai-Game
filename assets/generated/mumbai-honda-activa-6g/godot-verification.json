@@ -1,0 +1,39 @@
+{
+  "bone_parents": {
+    "Body": "Root",
+    "FrontWheel": "Steer",
+    "RearWheel": "Body",
+    "Root": "",
+    "Seat": "Body",
+    "Steer": "Body"
+  },
+  "clips": {
+    "Ride": [
+      3.66666674613953,
+      3
+    ],
+    "Steering": [
+      2.96666669845581,
+      1
+    ],
+    "Underseat": [
+      3.0,
+      1
+    ]
+  },
+  "max_angular_delta_deg": {
+    "Ride": {
+      "FrontWheel": 177.758596470547,
+      "RearWheel": 179.248779822903
+    },
+    "Steering": {
+      "Steer": 30.0000076650152
+    },
+    "Underseat": {
+      "Seat": 56.9999947559803
+    }
+  },
+  "meshes": 5,
+  "sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
+  "engine": "Godot 4.7.2 stable headless"
+}

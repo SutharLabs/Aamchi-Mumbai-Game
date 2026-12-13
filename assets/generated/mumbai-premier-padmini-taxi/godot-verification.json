@@ -1,0 +1,168 @@
+{
+  "animations": {
+    "Access": {
+      "actual_pose_changes": [
+        "PadminiTaxi_Rig/Skeleton3D:Door_FL",
+        "PadminiTaxi_Rig/Skeleton3D:Door_FR",
+        "PadminiTaxi_Rig/Skeleton3D:Door_RL",
+        "PadminiTaxi_Rig/Skeleton3D:Door_RR",
+        "PadminiTaxi_Rig/Skeleton3D:Boot",
+        "PadminiTaxi_Rig/Skeleton3D:BootStayRod",
+        "PadminiTaxi_Rig/Skeleton3D:BootStaySleeve",
+        "PadminiTaxi_Rig/Skeleton3D:Hood",
+        "PadminiTaxi_Rig/Skeleton3D:HoodProp"
+      ],
+      "duration": 4.0,
+      "loop_mode": 0,
+      "sampled_moving_targets": [
+        "PadminiTaxi_Rig/Skeleton3D:Door_FL",
+        "PadminiTaxi_Rig/Skeleton3D:Door_FR",
+        "PadminiTaxi_Rig/Skeleton3D:Door_RL",
+        "PadminiTaxi_Rig/Skeleton3D:Door_RR",
+        "PadminiTaxi_Rig/Skeleton3D:Boot",
+        "PadminiTaxi_Rig/Skeleton3D:BootStayRod",
+        "PadminiTaxi_Rig/Skeleton3D:BootStaySleeve",
+        "PadminiTaxi_Rig/Skeleton3D:Hood",
+        "PadminiTaxi_Rig/Skeleton3D:HoodProp"
+      ],
+      "tracks": 10
+    },
+    "Drive": {
+      "actual_pose_changes": [
+        "PadminiTaxi_Rig/Skeleton3D:Root",
+        "PadminiTaxi_Rig/Skeleton3D:Body",
+        "PadminiTaxi_Rig/Skeleton3D:SteeringWheel",
+        "PadminiTaxi_Rig/Skeleton3D:Wheel_RL",
+        "PadminiTaxi_Rig/Skeleton3D:Wheel_RR",
+        "PadminiTaxi_Rig/Skeleton3D:Steer_FL",
+        "PadminiTaxi_Rig/Skeleton3D:Wheel_FL",
+        "PadminiTaxi_Rig/Skeleton3D:Steer_FR",
+        "PadminiTaxi_Rig/Skeleton3D:Wheel_FR"
+      ],
+      "duration": 5.80000019073486,
+      "loop_mode": 0,
+      "sampled_moving_targets": [
+        "PadminiTaxi_Rig/Skeleton3D:Root",
+        "PadminiTaxi_Rig/Skeleton3D:Body",
+        "PadminiTaxi_Rig/Skeleton3D:SteeringWheel",
+        "PadminiTaxi_Rig/Skeleton3D:Wheel_RL",
+        "PadminiTaxi_Rig/Skeleton3D:Wheel_RR",
+        "PadminiTaxi_Rig/Skeleton3D:Steer_FL",
+        "PadminiTaxi_Rig/Skeleton3D:Wheel_FL",
+        "PadminiTaxi_Rig/Skeleton3D:Steer_FR",
+        "PadminiTaxi_Rig/Skeleton3D:Wheel_FR"
+      ],
+      "tracks": 11
+    },
+    "Wipers": {
+      "actual_pose_changes": [
+        "PadminiTaxi_Rig/Skeleton3D:Wiper_L",
+        "PadminiTaxi_Rig/Skeleton3D:WiperBlade_L",
+        "PadminiTaxi_Rig/Skeleton3D:Wiper_R",
+        "PadminiTaxi_Rig/Skeleton3D:WiperBlade_R"
+      ],
+      "duration": 2.5,
+      "loop_mode": 0,
+      "sampled_moving_targets": [
+        "PadminiTaxi_Rig/Skeleton3D:Wiper_L",
+        "PadminiTaxi_Rig/Skeleton3D:WiperBlade_L",
+        "PadminiTaxi_Rig/Skeleton3D:Wiper_R",
+        "PadminiTaxi_Rig/Skeleton3D:WiperBlade_R"
+      ],
+      "tracks": 6
+    }
+  },
+  "bounds_m": [
+    3.94799995422363,
+    1.58066034317017,
+    1.62067699432373
+  ],
+  "draw_surfaces": 111,
+  "file": "MumbaiPremierPadminiTaxi.glb",
+  "material_names": [
+    "Glazing | slightly cool safety glass",
+    "Exterior | weathered black enamel",
+    "Trim | charcoal molded rubber",
+    "Brightwork | polished chrome",
+    "Brushed and stamped steel",
+    "Exterior | taxi yellow enamel",
+    "Exterior | upper black enamel",
+    "Glazing | dark window seals",
+    "Brightwork | satin windshield bead",
+    "Cabin | woven headliner",
+    "Cabin | charcoal mat",
+    "Cabin | tobacco pebble vinyl",
+    "Interior | dark welt and thread",
+    "Cabin | molded bakelite",
+    "Instrument graphics",
+    "Lamps | ruby rear lens",
+    "Bumpers | aged chrome plating",
+    "Tires | road-worn sidewall rubber",
+    "Carrier | weathered zinc",
+    "Grille | dark plated steel",
+    "Optics | formed lamp reflector",
+    "Optics | unlit clear fluted glass",
+    "Optics | prismatic ribs",
+    "Lamps | amber indicator lens",
+    "Commercial yellow registration",
+    "Tires | tread rubber",
+    "Wheel | gray baked steel"
+  ],
+  "meshes": 27,
+  "skeleton_bones": [
+    27
+  ],
+  "textured_materials": {
+    "Cabin | charcoal mat": [
+      "basecolor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "Cabin | tobacco pebble vinyl": [
+      "basecolor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "Cabin | woven headliner": [
+      "basecolor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "Exterior | taxi yellow enamel": [
+      "basecolor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "Exterior | upper black enamel": [
+      "basecolor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "Exterior | weathered black enamel": [
+      "basecolor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "Tires | road-worn sidewall rubber": [
+      "basecolor",
+      "roughness",
+      "metallic",
+      "normal"
+    ],
+    "Tires | tread rubber": [
+      "basecolor",
+      "roughness",
+      "metallic",
+      "normal"
+    ]
+  },
+  "triangles": 120558,
+  "sha256": "4054ae45d9a6c1b4eb01bc03267dc73e15ba7187687e6c5de5f7d3f4c7c4e823",
+  "status": "pass"
+}

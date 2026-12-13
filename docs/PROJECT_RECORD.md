@@ -18,7 +18,7 @@ Two separate smoke studies have already exported and rendered successfully in re
 
 | Location | Purpose and boundary |
 |---|---|
-| `C:\Suresh\Software\Aamchi-Mumbai-Game` | Active GitHub-based worktree (`phase-1/prototype`), product, research, modeling tools, and playable prototype. |
+| `C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game` | Active GitHub-based worktree for the game, research, modeling tools, and playable prototype. See [workspace setup](workspace_setup_guide.md). |
 | `C:\Suresh\Software\MumbaiStreetGame` | Source for the archived 20 November Phase 0 snapshot and former title. |
 | `C:\Suresh\Software\GameDevelopmentResearch` | Earlier independent research workspace for GTA/comparable open-world development processes. Its [README](../../GameDevelopmentResearch/README.md) describes case-study questions and planned deliverables; that is not evidence those studies or a game have been completed. |
 | `C:\Suresh\Software\MotionGraphics` | Separate video workspace. The game queue uses an existing remote Blender installation and heavy-work lock; the video project's scripts and services were not modified for this work. |

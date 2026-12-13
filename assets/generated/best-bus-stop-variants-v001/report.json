@@ -1,0 +1,62 @@
+{
+  "heritage_red": {
+    "visual": {
+      "triangles": 6128,
+      "check": {
+        "open": 0,
+        "non_manifold": 0,
+        "extra": 0
+      },
+      "buried_removed": 0
+    },
+    "collision": {
+      "triangles": 84,
+      "check": {
+        "open": 0,
+        "non_manifold": 0,
+        "extra": 0
+      },
+      "buried_removed": 0
+    }
+  },
+  "compact_pole": {
+    "visual": {
+      "triangles": 1668,
+      "check": {
+        "open": 0,
+        "non_manifold": 0,
+        "extra": 0
+      },
+      "buried_removed": 0
+    },
+    "collision": {
+      "triangles": 36,
+      "check": {
+        "open": 0,
+        "non_manifold": 0,
+        "extra": 0
+      },
+      "buried_removed": 0
+    }
+  },
+  "smart_digital": {
+    "visual": {
+      "triangles": 4076,
+      "check": {
+        "open": 0,
+        "non_manifold": 0,
+        "extra": 0
+      },
+      "buried_removed": 0
+    },
+    "collision": {
+      "triangles": 84,
+      "check": {
+        "open": 0,
+        "non_manifold": 0,
+        "extra": 0
+      },
+      "buried_removed": 0
+    }
+  }
+}

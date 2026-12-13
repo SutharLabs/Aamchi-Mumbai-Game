@@ -1,0 +1,3815 @@
+{
+  "schema_version": 2,
+  "source": "Calibrated weathered Bandra architectural profiles (Iteration 2) from 2026-12-11 Ranwar V1 visual audit.",
+  "building_count": 476,
+  "buildings": {
+    "237025763": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "school_gate"
+    },
+    "479425377": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "garden_gate"
+    },
+    "152632013": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "school_gate"
+    },
+    "255362234": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed / extension)",
+      "type_code": "playground_gate"
+    },
+    "1222825328": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T3"
+    },
+    "636625095": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "792086716": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T1"
+    },
+    "360291634": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Manuel Gonsalves Road",
+      "type_code": "T9"
+    },
+    "792086715": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T1"
+    },
+    "255362069": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Hill Road (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "553178708": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed / extension)",
+      "type_code": "playground_gate"
+    },
+    "357472356": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T3"
+    },
+    "192598445": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "cemetery_gate"
+    },
+    "553178707": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "playground_gate"
+    },
+    "255362025": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T9"
+    },
+    "360448435": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "356284757": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "1367986695": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T3"
+    },
+    "360448431": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "(unnamed residential)",
+      "type_code": "T2"
+    },
+    "356295171": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T2"
+    },
+    "1222825329": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "Hill Road",
+      "type_code": "T3"
+    },
+    "792086720": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "255363741": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T6"
+    },
+    "255363751": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "255363746": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Hill Road",
+      "type_code": "T6"
+    },
+    "255362065": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Manuel Gonsalves Road (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "360448408": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T3"
+    },
+    "913464162": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "440047125": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Veronica Road",
+      "type_code": "T1"
+    },
+    "1423339101": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "545708743": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "St. Paul Road",
+      "type_code": "T4"
+    },
+    "545339675": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T1"
+    },
+    "1423339100": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "1421889468": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T1"
+    },
+    "913464139": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T1"
+    },
+    "356425948": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "356414933": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T10"
+    },
+    "1421889471": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "237025762": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed / extension)",
+      "type_code": "playground_gate"
+    },
+    "1421601975": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed footway)",
+      "type_code": "T4"
+    },
+    "1225441926": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "garden_gate"
+    },
+    "792086686": {
+      "wall_material": "mat_L2_wall_mint",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "1013670601": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Church Street",
+      "type_code": "T2"
+    },
+    "357472367": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "356426006": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "1421601969": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "357472313": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T6"
+    },
+    "792086739": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street)",
+      "type_code": "T2"
+    },
+    "356426018": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "792086719": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "913464142": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "357472059": {
+      "wall_material": "mat_L2_wall_mint",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 2,
+      "street": "(unnamed service)",
+      "type_code": "T6"
+    },
+    "899160203": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Hill Road",
+      "type_code": "T9"
+    },
+    "1421889459": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T2"
+    },
+    "1421889460": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "913464153": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T3"
+    },
+    "255365492": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 2,
+      "street": "9th Road",
+      "type_code": "T10"
+    },
+    "792086683": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "356425996": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "Veronica Road",
+      "type_code": "T3"
+    },
+    "255363774": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "255363720": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 3,
+      "street": "Hill Road",
+      "type_code": "T6"
+    },
+    "792086730": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T1"
+    },
+    "360448444": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "913464160": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "545339671": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "913464158": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "255362205": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Hill Road (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "255362144": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "Manuel Gonsalves Road",
+      "type_code": "T3"
+    },
+    "636625091": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "357472155": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "541760152": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Mount Carmel Road",
+      "type_code": "T3"
+    },
+    "792086691": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "792086688": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "255363739": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Somnath Lane",
+      "type_code": "T3"
+    },
+    "1421889469": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T1"
+    },
+    "356295168": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "255362235": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 1,
+      "street": "(unnamed / extension)",
+      "type_code": "playground_gate"
+    },
+    "792086709": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T1"
+    },
+    "255363737": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T6"
+    },
+    "792086731": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "360291657": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T6"
+    },
+    "544807227": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "St Roque Road",
+      "type_code": "T3"
+    },
+    "511064344": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T9"
+    },
+    "431727537": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "Rebello Road",
+      "type_code": "T1"
+    },
+    "1253873349": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T2"
+    },
+    "357472330": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "792086717": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "255363743": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "545339676": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "St Peter's Road",
+      "type_code": "T2"
+    },
+    "553178709": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "playground_gate"
+    },
+    "356425997": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T3"
+    },
+    "255363764": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "357472113": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary) (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "237025767": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "356446036": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "255363740": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T3"
+    },
+    "356414949": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed / extension)",
+      "type_code": "society_gate"
+    },
+    "913464141": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "357472272": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Chimbai Road",
+      "type_code": "T3"
+    },
+    "543967762": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 3,
+      "street": "Hill Road",
+      "type_code": "T6"
+    },
+    "792086740": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street)",
+      "type_code": "T2"
+    },
+    "360291670": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "545621118": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Hill Road",
+      "type_code": "T6"
+    },
+    "792086687": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "356284830": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "356425998": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "356425979": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "1422164506": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "792086692": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T6"
+    },
+    "360448438": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "636625081": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Chapel Road",
+      "type_code": "T6"
+    },
+    "792086750": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "792086744": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "1019695968": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "Veronica Street (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "360448436": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary)",
+      "type_code": "T2"
+    },
+    "913464152": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "255362199": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential) (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "783730704": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Veronica Street",
+      "type_code": "T3"
+    },
+    "511074894": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "service_gate"
+    },
+    "636625085": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "792086708": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T1"
+    },
+    "357472181": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T6"
+    },
+    "255362119": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "10th Road",
+      "type_code": "T4"
+    },
+    "792086745": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "1019698316": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "792086712": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T1"
+    },
+    "913464145": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "357472126": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "360448420": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T1"
+    },
+    "1414978143": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "360448405": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "255362056": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T3"
+    },
+    "913464171": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "356425942": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "544807218": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T3"
+    },
+    "255362222": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St. Andrews Road",
+      "type_code": "T4"
+    },
+    "1382543527": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "campus_gate"
+    },
+    "792086732": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "360291638": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "(unnamed residential)",
+      "type_code": "T5"
+    },
+    "792086707": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "792086690": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T1"
+    },
+    "356425987": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T3"
+    },
+    "1421889467": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "255362155": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "St. Andrews Road",
+      "type_code": "T4"
+    },
+    "356295169": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "360448427": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "1019698313": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Veronica Street (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "356426000": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "192598442": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "church_gate"
+    },
+    "437261538": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "1414318015": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T1"
+    },
+    "1119898198": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed footway)",
+      "type_code": "T4"
+    },
+    "1119898195": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "357472304": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "St. Paul Road",
+      "type_code": "T1"
+    },
+    "255363750": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Somnath Lane",
+      "type_code": "T4"
+    },
+    "356467205": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "9th Road",
+      "type_code": "T4"
+    },
+    "357472385": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "356425949": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "357472044": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "(unnamed service)",
+      "type_code": "T6"
+    },
+    "237027564": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "scheduled_bank_door"
+    },
+    "255362217": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "St. Paul Road",
+      "type_code": "T4"
+    },
+    "356425983": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential) (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "1222612280": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "541428940": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "1421601973": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T8"
+    },
+    "544807221": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T2"
+    },
+    "792086734": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Veronica Street (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "511068768": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 1,
+      "street": "(unnamed / extension)",
+      "type_code": "cemetery_gate"
+    },
+    "255362228": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St. Andrews Road",
+      "type_code": "T4"
+    },
+    "356425992": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "1019698309": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "Veronica Street",
+      "type_code": "T2"
+    },
+    "357472406": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary) (no clear ray: inner plot)",
+      "type_code": "T1"
+    },
+    "192598440": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "school_gate"
+    },
+    "357472468": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed footway)",
+      "type_code": "T4"
+    },
+    "356426009": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St Peter's Road",
+      "type_code": "T4"
+    },
+    "255362016": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T9"
+    },
+    "1019698305": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Veronica Street",
+      "type_code": "T2"
+    },
+    "1309612147": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "General Arun Kumar Vaidya Marg",
+      "type_code": "T6"
+    },
+    "356426016": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "357472278": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T1"
+    },
+    "1019698308": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Veronica Street",
+      "type_code": "T4"
+    },
+    "356295186": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "357472185": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "792086689": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "356425952": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T4"
+    },
+    "357472426": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "913464144": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T1"
+    },
+    "913464159": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "913464161": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Church Street",
+      "type_code": "T2"
+    },
+    "356425995": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "357472169": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "357472206": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "792086728": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "792086729": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "913464138": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "1422164509": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T4"
+    },
+    "255362071": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "360291660": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "1253873347": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T1"
+    },
+    "356284761": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed tertiary)",
+      "type_code": "T4"
+    },
+    "357472168": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "545339674": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "31213763": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "campus_gate"
+    },
+    "356446044": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "360291651": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "913464157": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed footway)",
+      "type_code": "T1"
+    },
+    "1421889457": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "1414318017": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Veronica Road",
+      "type_code": "T3"
+    },
+    "792086718": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "1421889452": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Church Street",
+      "type_code": "T4"
+    },
+    "1423339103": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Somnath Lane",
+      "type_code": "T4"
+    },
+    "792086723": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "792086737": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street)",
+      "type_code": "T2"
+    },
+    "913464173": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "1227731050": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Nagrana Lane",
+      "type_code": "T3"
+    },
+    "356425988": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "792086725": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "1421889464": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "356425977": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "792086753": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T1"
+    },
+    "1571449437": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T6"
+    },
+    "792086713": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "357472353": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "357472177": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "356426011": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "356295176": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "St Roque Road (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "913464166": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T1"
+    },
+    "356425951": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "357472241": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "792086684": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "913464147": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "255363765": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Hill Road",
+      "type_code": "T2"
+    },
+    "1019698314": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Veronica Street",
+      "type_code": "T2"
+    },
+    "356425990": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary)",
+      "type_code": "T1"
+    },
+    "792086694": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "792086742": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "913464172": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "913464163": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "792086743": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "39903050": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "playground_gate"
+    },
+    "1422164507": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T6"
+    },
+    "356426017": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential) (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "913464168": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "792086751": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "356425989": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "636625088": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "356425978": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Bazar Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "792086695": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Bazar Road (no clear ray: inner plot)",
+      "type_code": "T7"
+    },
+    "1422164523": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "792086722": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "356425960": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472425": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "1421889456": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "636625097": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "360291671": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472071": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "1253873348": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T3"
+    },
+    "356425941": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "541742743": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "792086727": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T1"
+    },
+    "544807231": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T3"
+    },
+    "1326239083": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "792086714": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "255362148": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "792086736": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary)",
+      "type_code": "T3"
+    },
+    "553215524": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 1,
+      "street": "(unnamed / extension)",
+      "type_code": "playground_gate"
+    },
+    "357472184": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "1421889470": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T8"
+    },
+    "913464167": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "255365484": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "9th Road",
+      "type_code": "T4"
+    },
+    "357472050": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "255363761": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Somnath Lane (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "1421889463": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "357472248": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "360448416": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "1422164511": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "913464151": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Church Street",
+      "type_code": "T2"
+    },
+    "1119898193": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T4"
+    },
+    "792086733": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Veronica Street",
+      "type_code": "T1"
+    },
+    "356426007": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "356425965": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "792086755": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "1422164508": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "356426015": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472255": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "356426012": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "1317387800": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T9"
+    },
+    "913464143": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "913464148": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "1326192536": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T3"
+    },
+    "255362027": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Manuel Gonsalves Road",
+      "type_code": "T4"
+    },
+    "1225441923": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "440051795": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "scheduled_bank_door"
+    },
+    "545339673": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "913464176": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "792086754": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "360448414": {
+      "wall_material": "mat_L2_wall_mint",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "545339672": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "St Peter's Road",
+      "type_code": "T6"
+    },
+    "1019698310": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Veronica Street",
+      "type_code": "T4"
+    },
+    "356425970": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Veronica Street",
+      "type_code": "T4"
+    },
+    "360448418": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary)",
+      "type_code": "T2"
+    },
+    "360448411": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary)",
+      "type_code": "T4"
+    },
+    "39903051": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "service_gate"
+    },
+    "237025766": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "St. Andrews Road",
+      "type_code": "T4"
+    },
+    "792086748": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "356446043": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "544807233": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Veronica Street",
+      "type_code": "T2"
+    },
+    "1019698311": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "356425958": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "913464156": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T1"
+    },
+    "792086741": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "255362193": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "Hill Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "1422164512": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T8"
+    },
+    "255365606": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "1421889454": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Church Street",
+      "type_code": "T7"
+    },
+    "356446069": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "255362227": {
+      "wall_material": "mat_L2_wall_mint",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "St. Paul Road",
+      "type_code": "T4"
+    },
+    "255362044": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "St. Paul Road (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "1019698312": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Veronica Street",
+      "type_code": "T2"
+    },
+    "202919075": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "school_gate"
+    },
+    "255362224": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "255362022": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "255362178": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Somnath Lane",
+      "type_code": "T4"
+    },
+    "356425976": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "356426014": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "1019698317": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "792086746": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T6"
+    },
+    "357472165": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "356284818": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "544807224": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "356295170": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "255362189": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Somnath Lane",
+      "type_code": "T4"
+    },
+    "255362057": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "840493790": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Waroda Road",
+      "type_code": "T3"
+    },
+    "792086697": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "356446062": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "255362104": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T5"
+    },
+    "356425961": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "357472069": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "360291667": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T5"
+    },
+    "237025768": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Somnath Lane",
+      "type_code": "T4"
+    },
+    "1119898199": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "360291662": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T5"
+    },
+    "913464154": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "792086706": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "440047253": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "541742745": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472376": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed tertiary)",
+      "type_code": "T3"
+    },
+    "913464146": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "792086701": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "357472170": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "356284907": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "360291661": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "356295174": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "357472090": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T6"
+    },
+    "356426003": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "356425981": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "1019698307": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Veronica Street",
+      "type_code": "T1"
+    },
+    "255365526": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "792086699": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "227896982": {
+      "wall_material": "mat_L2_wall_mint",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T5"
+    },
+    "255365522": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "356284870": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "356425973": {
+      "wall_material": "mat_L2_wall_mustard",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "792086685": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "357472384": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "1412316693": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 2,
+      "street": "(unnamed / extension)",
+      "type_code": "society_gate"
+    },
+    "1421889466": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T4"
+    },
+    "360448422": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "(unnamed tertiary)",
+      "type_code": "T2"
+    },
+    "356425966": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472219": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T1"
+    },
+    "792086710": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "913464149": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "356295181": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "255362053": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Somnath Lane",
+      "type_code": "T4"
+    },
+    "1423339104": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T2"
+    },
+    "1421889450": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T2"
+    },
+    "356425968": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "791877643": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T4"
+    },
+    "356414956": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "356414976": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T10"
+    },
+    "356425993": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "358887794": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 3,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "1423339105": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T2"
+    },
+    "1423339106": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 3,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "356425982": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "1225441922": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T4"
+    },
+    "357472087": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T1"
+    },
+    "356426010": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "792086696": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T4"
+    },
+    "437261262": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Rebello Road",
+      "type_code": "T4"
+    },
+    "1421601976": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "1421889455": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "356425980": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T1"
+    },
+    "792086693": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "356425985": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed living_street) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "1222612279": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "1414318018": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "356414957": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472277": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472447": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T5"
+    },
+    "255362231": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "356284804": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "792086724": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service)",
+      "type_code": "T2"
+    },
+    "356284992": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T4"
+    },
+    "357472120": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "356446048": {
+      "wall_material": "mat_L2_wall_sky_blue",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T4"
+    },
+    "1421889453": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "1414978142": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "1019696442": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Veronica Street",
+      "type_code": "T3"
+    },
+    "792086721": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Veronica Street (no clear ray: inner plot)",
+      "type_code": "T1"
+    },
+    "357472197": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "357472369": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T3"
+    },
+    "357472409": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "792086726": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "792086698": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T4"
+    },
+    "356446033": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "356425963": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Veronica Road",
+      "type_code": "T4"
+    },
+    "356426001": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "1019698315": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Veronica Street",
+      "type_code": "T6"
+    },
+    "792086738": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed living_street)",
+      "type_code": "T4"
+    },
+    "544807237": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary)",
+      "type_code": "T2"
+    },
+    "1225441925": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T9"
+    },
+    "255363763": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "360291654": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T4"
+    },
+    "544807234": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed tertiary)",
+      "type_code": "T4"
+    },
+    "357472398": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "356284735": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "1421889458": {
+      "wall_material": "mat_L2_wall_mint",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "1225441924": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "1421889461": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "1019698306": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "792086703": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "543770894": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T3"
+    },
+    "792086735": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 1,
+      "street": "Veronica Street (no clear ray: inner plot)",
+      "type_code": "T1"
+    },
+    "1227731049": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "1422164510": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T2"
+    },
+    "357472309": {
+      "wall_material": "mat_L2_wall_peach",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472154": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "792086700": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T7"
+    },
+    "356446067": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "792086752": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service)",
+      "type_code": "T3"
+    },
+    "255362038": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "1421889451": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Church Street",
+      "type_code": "T4"
+    },
+    "545621116": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "792086711": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T2"
+    },
+    "913464140": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Waroda Road",
+      "type_code": "T2"
+    },
+    "360448447": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed / extension)",
+      "type_code": "scheduled_bank_door"
+    },
+    "1222612281": {
+      "wall_material": "mat_L2_wall_ochre",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 1,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "913464170": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "255363747": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "St Roque Road",
+      "type_code": "T4"
+    },
+    "1421889462": {
+      "wall_material": "mat_L2_wall_pale_yellow",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T7"
+    },
+    "356425957": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Chapel Road",
+      "type_code": "T4"
+    },
+    "358887812": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Hill Road",
+      "type_code": "T5"
+    },
+    "1414318019": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Waroda Road",
+      "type_code": "T4"
+    },
+    "792086747": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T6"
+    },
+    "792086749": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "356446026": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Bazar Road",
+      "type_code": "T4"
+    },
+    "792086702": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Bazar Road (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "360291672": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "792086705": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "636625093": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "none",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T7"
+    },
+    "792086704": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed footway) (no clear ray: inner plot)",
+      "type_code": "T2"
+    },
+    "913464155": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": true,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T1"
+    },
+    "913464169": {
+      "wall_material": "mat_L2_wall_terracotta",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "357472441": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "356414958": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed residential)",
+      "type_code": "T4"
+    },
+    "357472275": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "(unnamed footway)",
+      "type_code": "T6"
+    },
+    "255363773": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 2,
+      "street": "Somnath Lane",
+      "type_code": "T3"
+    },
+    "360291637": {
+      "wall_material": "mat_L2_wall_off_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 2,
+      "street": "9th Road",
+      "type_code": "T4"
+    },
+    "1236536844": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 0,
+      "street": "(unnamed service)",
+      "type_code": "T4"
+    },
+    "913464174": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "913464175": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "(unnamed service) (no clear ray: inner plot)",
+      "type_code": "T3"
+    },
+    "357472189": {
+      "wall_material": "mat_L2_wall_weathered_white",
+      "pitched_clay_roof": false,
+      "facade_kit": "shopfront_awning",
+      "compound_trees": 0,
+      "street": "Chapel Road",
+      "type_code": "T2"
+    },
+    "840493791": {
+      "wall_material": "mat_L2_wall_warm_sand",
+      "pitched_clay_roof": false,
+      "facade_kit": "chs_balcony_trim",
+      "compound_trees": 1,
+      "street": "Hill Road",
+      "type_code": "T4"
+    },
+    "1421889446": {
+      "wall_material": "mat_L2_wall_cream",
+      "pitched_clay_roof": false,
+      "facade_kit": "heritage_bandra",
+      "compound_trees": 0,
+      "street": "Veronica Road",
+      "type_code": "T3"
+    }
+  }
+}

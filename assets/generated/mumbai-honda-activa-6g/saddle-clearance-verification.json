@@ -1,0 +1,140 @@
+{
+  "status": "pass",
+  "method": "Blender BVHTree triangle intersections using evaluated modifier meshes before export consolidation",
+  "units": "metres and degrees",
+  "rotation_origin_blender_m": [
+    0.006,
+    0,
+    0.705
+  ],
+  "rotation_axis_blender": [
+    0,
+    1,
+    0
+  ],
+  "range_deg": [
+    0,
+    57
+  ],
+  "sample_interval_deg": 1,
+  "open_positions_sampled": 57,
+  "moving_meshes": [
+    "Saddle | sculpted black vinyl over foam",
+    "Saddle | piping along bound upholstery edge",
+    "Saddle | piping along bound upholstery edge.001",
+    "Saddle | injection-molded underside carrier",
+    "Saddle carrier | molded transverse brace",
+    "Saddle carrier | molded transverse brace.001",
+    "Saddle carrier | molded transverse brace.002",
+    "Saddle carrier | molded transverse brace.003",
+    "Saddle carrier | molded transverse brace.004",
+    "Saddle carrier | rubber bump stop",
+    "Saddle carrier | rubber bump stop.001",
+    "Saddle carrier | rubber bump stop.002",
+    "Saddle carrier | rubber bump stop.003",
+    "Saddle | aft latch striker"
+  ],
+  "fixed_meshes": [
+    "Tail | flowing pressed steel service panel",
+    "Tail | flowing pressed steel service panel.001",
+    "Tail | rear deck",
+    "Tail | saddle opening flange",
+    "Tail | saddle nose deck",
+    "Tail | rear deck.001",
+    "Tail | saddle opening flange.001",
+    "Tail | saddle nose deck.001",
+    "Pillion footrest | hinge fastener",
+    "Pillion footrest | hinge fastener.001",
+    "Body | front saddle hinge spindle",
+    "Underseat | one-piece molded helmet bin",
+    "Underseat | molded storage tub upper flange",
+    "Tail | cast aluminum pillion grab loop",
+    "Tail | covered grab-loop anchor shoe",
+    "Tail | covered grab-loop anchor shoe.001",
+    "Rear mudguard | molded plate carrier and lower flap"
+  ],
+  "scope": "Seat shell, piping, carrier, ribs, damper stops and striker checked against side shell, decks, bin/flange, grab loop, mounts, rear mudguard and the fixed hinge. The moving hinge itself is designed to mate with the fixed pin and was excluded.",
+  "closed_position_exception": "The aft saddle and striker seat against the closed rear deck. The molded bin, grab loop and shell show no intersection at open positions from 1 to 57 degrees inclusive.",
+  "intersections_by_part": [
+    {
+      "seat_part": "Saddle | aft latch striker",
+      "fixed_part": "Tail | rear deck",
+      "samples": [
+        {
+          "degrees": 0,
+          "triangle_pairs": 44
+        }
+      ]
+    },
+    {
+      "seat_part": "Saddle | aft latch striker",
+      "fixed_part": "Tail | rear deck.001",
+      "samples": [
+        {
+          "degrees": 0,
+          "triangle_pairs": 48
+        }
+      ]
+    },
+    {
+      "seat_part": "Saddle | injection-molded underside carrier",
+      "fixed_part": "Tail | rear deck",
+      "samples": [
+        {
+          "degrees": 0,
+          "triangle_pairs": 30
+        }
+      ]
+    },
+    {
+      "seat_part": "Saddle | injection-molded underside carrier",
+      "fixed_part": "Tail | rear deck.001",
+      "samples": [
+        {
+          "degrees": 0,
+          "triangle_pairs": 30
+        }
+      ]
+    },
+    {
+      "seat_part": "Saddle | sculpted black vinyl over foam",
+      "fixed_part": "Tail | rear deck",
+      "samples": [
+        {
+          "degrees": 0,
+          "triangle_pairs": 30
+        }
+      ]
+    },
+    {
+      "seat_part": "Saddle | sculpted black vinyl over foam",
+      "fixed_part": "Tail | rear deck.001",
+      "samples": [
+        {
+          "degrees": 0,
+          "triangle_pairs": 30
+        }
+      ]
+    }
+  ],
+  "geometry_source": "tools/modeling/honda_activa_6g_geometry.py",
+  "geometry_source_sha256": "2a6a032e35486188c5db84352c30c8f30e6f6302d7494d5451b507f1717eea34",
+  "builder_source": "tools/modeling/build_mumbai_honda_activa_6g.py",
+  "builder_source_sha256": "25cfec7574ac75e06cc4dd7785a40ee5a6f38ed34ee4d23b93757f2e1cdd4b85",
+  "candidate_glb": "MumbaiHondaActiva6G.glb",
+  "candidate_glb_sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
+  "exported_clip": {
+    "name": "Underseat",
+    "node": "Seat",
+    "rotations_sampled": 91,
+    "maximum_angle_deg": 57.0,
+    "end_angle_deg": 0.0
+  },
+  "export_build_topology": {
+    "closed_parts": 437,
+    "open_glass_edges": 0,
+    "other_open_edges": 0,
+    "non_manifold_edges": 0,
+    "opaque_boundary_edge_sources": {}
+  }
+}

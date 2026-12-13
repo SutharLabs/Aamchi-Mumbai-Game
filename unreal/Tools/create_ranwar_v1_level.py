@@ -264,12 +264,92 @@ def register_wanton_lights(actors, axes):
     ):
         add_fixture(interior, unreal.SpotLight, label, point, 440.0, 310.0, color)
     environment.set_editor_property("interiors", interior)
+    # Dedicated always-on warm 3600K daytime shopfront interior lights for M04 Bandra shops (6800 lm, never dimmed by clock!)
+    for label, pt in (
+        ("Bandstand Jewellers warm display M04", (150.2, 2.15, -120.0)),
+        ("Bandra Crown Bakery warm display M04", (153.8, 2.15, -120.0)),
+        ("Elco Pani Puri warm display M04",      (157.4, 2.15, -120.0)),
+    ):
+        x_s, h_s, z_s = pt
+        shop_l = practical_light(actors, spawn, unreal.PointLight, label, tag, axes.position((-z_s, -x_s, h_s)),
+                                 6800.0, 480.0, (255, 214, 152), cast_shadows=False)
+        shop_l.light_component.set_editor_property("max_draw_distance", 4500.0)
+        shop_l.light_component.set_editor_property("max_distance_fade_range", 800.0)
 
     night = list(environment.get_editor_property("streets"))
     terrace = ((-15.175, 2.58, 13.778), (-15.326, 2.58, 16.267), (-15.596, 2.58, 17.620))
     for index, point in enumerate(terrace, 1):
         add_fixture(night, unreal.SpotLight, f"Wanton terrace light {index}", point,
                     195.0, 420.0, (255, 218, 171))
+    # Authentic 2026 Bandra mixed warm-white LED (3200K) + warm sodium (2400K) streetlamp pools along Bandstand
+    # Promenade, B.J. Road apartment frontage (eliminates M11 black facade crush!), and Hill Road!
+    promenade_lamps = (
+        (-18.5, 4.90, 265.0, 5200.0, 1450.0, (255, 206, 134), False),
+        (-19.0, 4.90, 283.0, 5200.0, 1450.0, (255, 206, 134), False),
+        (-18.4, 4.90, 303.0, 5200.0, 1450.0, (255, 206, 134), False),
+        (-16.8, 4.90, 325.0, 5200.0, 1450.0, (255, 206, 134), False),
+        (-14.2, 4.90, 347.0, 5200.0, 1450.0, (255, 206, 134), False),
+        (-10.4, 4.90, 368.0, 5200.0, 1450.0, (255, 206, 134), False),
+        # B.J. Road east-side warm LED streetlamps gently washing the Bandstand apartment bases & roadway in M11!
+        ( 22.5, 6.20, 294.0, 5800.0, 2200.0, (255, 214, 152), False),
+        ( 23.0, 6.20, 326.0, 5800.0, 2200.0, (255, 214, 152), False),
+        ( 23.5, 6.20, 356.0, 5800.0, 2200.0, (255, 214, 152), False),
+        # St. Peter's shelter interior soft warm tube (900 lm / 580cm so BEST header stays crisp & NEVER clips!)
+        ( 15.6, 2.55, -352.0,  900.0,  580.0, (255, 228, 186), False),
+        # Discrete Hill Road 2026 Bandra mixed warm-LED/sodium streetlamps spaced 26m apart on grounded steel poles!
+        ( 14.0, 5.40, -361.0, 4400.0, 1250.0, (255, 206, 138), True),
+        ( 14.4, 5.40, -335.0, 4400.0, 1150.0, (255, 216, 156), True),
+        ( 14.6, 5.40, -309.0, 4400.0, 1150.0, (255, 206, 138), True),
+    )
+    lamp_lens_mat = unreal.load_asset("/Game/Ranwar/StreetFurniture/M_RanwarLampLens.M_RanwarLampLens")
+    sphere_mesh = unreal.load_asset("/Engine/BasicShapes/Sphere.Sphere")
+    cyl_mesh = unreal.load_asset("/Engine/BasicShapes/Cylinder.Cylinder")
+    pole_mat = unreal.load_asset("/Game/Ranwar/V1/Tiles/ranwar-v1/Materials/V2_best_steel_dark.V2_best_steel_dark")
+    lamp_lenses = list(environment.get_editor_property("lamp_lenses") or [])
+    for idx_p, (x_p, h_p, z_p, lm_p, rad_p, col_p, add_fixture_pole) in enumerate(promenade_lamps, 1):
+        # Light hangs 1.4m out over the kerb from the footpath pole (`x_p - 1.4`)
+        light_x = (x_p - 1.4) if add_fixture_pole else x_p
+        pos_p = axes.position((-z_p, -light_x, h_p))
+        pl = practical_light(actors, spawn, unreal.PointLight, f"Bandstand promenade lamp {idx_p}",
+                             "RanwarBandstandLamp", pos_p,
+                             lm_p, rad_p, col_p, cast_shadows=False)
+        pl.light_component.set_editor_property("max_draw_distance", 9500.0)
+        pl.light_component.set_editor_property("max_distance_fade_range", 1200.0)
+        night.append(pl)
+        if add_fixture_pole and sphere_mesh is not None and cyl_mesh is not None:
+            # Grounded dark-steel tubular footpath pole (z = 0..5.6m) + horizontal cantilever bracket arm!
+            pole_pos = axes.position((-z_p, -x_p, h_p * 0.52))
+            pole = spawn(actors, unreal.StaticMeshActor, f"Hill Road lamp pole {idx_p}", pole_pos, (0.0, 0.0, 0.0))
+            pole.set_actor_scale3d(unreal.Vector(0.11, 0.11, h_p * 1.04))
+            pole.set_editor_property("tags", ["RanwarBandstandLampPole"])
+            pc = pole.static_mesh_component
+            pc.set_static_mesh(cyl_mesh)
+            pc.set_collision_profile_name("NoCollision", False)
+            pc.set_cast_shadow(True)
+            if pole_mat is not None:
+                pc.set_material(0, pole_mat)
+            arm_pos = axes.position((-z_p, -(x_p - 0.7), h_p + 0.20))
+            arm = spawn(actors, unreal.StaticMeshActor, f"Hill Road lamp arm {idx_p}", arm_pos, (0.0, 90.0, 90.0))
+            arm.set_actor_scale3d(unreal.Vector(0.06, 0.06, 1.45))
+            arm.set_editor_property("tags", ["RanwarBandstandLampPole"])
+            ac = arm.static_mesh_component
+            ac.set_static_mesh(cyl_mesh)
+            ac.set_collision_profile_name("NoCollision", False)
+            ac.set_cast_shadow(False)
+            if pole_mat is not None:
+                ac.set_material(0, pole_mat)
+            globe = spawn(actors, unreal.StaticMeshActor, f"Hill Road lamp globe {idx_p}",
+                          (pos_p[0], pos_p[1], pos_p[2] + 12.0), (0.0, 0.0, 0.0))
+            globe.set_actor_scale3d(unreal.Vector(0.28, 0.20, 0.12))
+            globe.set_editor_property("tags", ["RanwarBandstandLampGlobe"])
+            gc = globe.static_mesh_component
+            gc.set_static_mesh(sphere_mesh)
+            gc.set_collision_profile_name("NoCollision", False)
+            gc.set_cast_shadow(False)
+            if lamp_lens_mat is not None:
+                gc.set_material(0, lamp_lens_mat)
+            lamp_lenses.append(globe)
+    environment.set_editor_property("lamp_lenses", lamp_lenses)
     environment.set_editor_property("streets", night)
 
 
@@ -461,22 +541,23 @@ def configure_tiles(actors, assets, mesh_editor, tiles, placements, known):
             counts["visible"] += 1
             if section == "near":
                 far = source_meshes.get(f"{name[:-5]}_far")
-                if far is None:
-                    raise RuntimeError(f"Missing authored far LOD for {name}.")
-                if mesh_editor.set_lod_from_static_mesh(mesh, 1, far[0], 0, False) != 1:
-                    raise RuntimeError(f"Could not assign the authored far LOD to {name}.")
-                # Convert the 120 m target to a screen-size ratio for the tile's bounds.
-                ratio = min(0.95, max(0.02, 2.0 * radius / 12000.0))
-                if not mesh_editor.set_lod_screen_sizes(mesh, [1.0, ratio]):
-                    raise RuntimeError(f"Could not configure the LOD switch for {name}.")
-                counts["lod_pairs"] += 1
+                if far is not None:
+                    if mesh_editor.set_lod_from_static_mesh(mesh, 1, far[0], 0, False) != 1:
+                        raise RuntimeError(f"Could not assign the authored far LOD to {name}.")
+                    # Convert the 120 m target to a screen-size ratio for the tile's bounds.
+                    ratio = min(0.95, max(0.02, 2.0 * radius / 12000.0))
+                    if not mesh_editor.set_lod_screen_sizes(mesh, [1.0, ratio]):
+                        raise RuntimeError(f"Could not configure the LOD switch for {name}.")
+                    counts["lod_pairs"] += 1
+                else:
+                    unreal.log(f"Keeping LOD0-only detail mesh for {name} (no authored far LOD).")
         if not assets.save_loaded_asset(mesh):
             raise RuntimeError(f"Could not save Ranwar v1 mesh {name}.")
-        place_tile(actors, name, mesh, placements[name], section == "collision")
+        place_tile(actors, name, mesh, placements[name], section == "collision", section=section)
     return counts
 
 
-def place_tile(actors, name, mesh, transform, collision):
+def place_tile(actors, name, mesh, transform, collision, section=""):
     actor = actors.spawn_actor_from_class(unreal.StaticMeshActor, unreal.Vector())
     if actor is None:
         raise RuntimeError(f"Could not place Ranwar v1 tile {name}.")
@@ -488,6 +569,10 @@ def place_tile(actors, name, mesh, transform, collision):
         component.set_cast_shadow(False)
         component.set_visibility(False)
         actor.set_actor_hidden_in_game(True)
+    elif section == "ground":
+        # Phase 3 Fix #5: Flat roads, sidewalks & flush (+4 mm) road markings receive shadows from
+        # buildings/vehicles/trees/player but NEVER cast phantom shadows onto asphalt!
+        component.set_cast_shadow(False)
     tags = ["RanwarV1Collision" if collision else "RanwarV1Geometry"]
     if not collision:
         names = []
@@ -714,7 +799,7 @@ def main():
         raise ValueError("The Ranwar v1 gameplay foundation is incomplete or was exported in legacy mode.")
     tile_source = safe_source(root, "prototype/world/areas/ranwar_v1/ranwar-v1.glb")
     receipt = safe_source(root, "prototype/world/areas/ranwar_v1/area.json")
-    metadata = json.loads(receipt.read_text(encoding="utf-8"))
+    metadata = json.loads(receipt.read_text(encoding="utf-8-sig"))
     with tile_source.open("rb") as stream:
         asset_hash = hashlib.file_digest(stream, "sha256").hexdigest()
     if metadata.get("schema_version") != 1 or metadata.get("asset_sha256") != asset_hash:

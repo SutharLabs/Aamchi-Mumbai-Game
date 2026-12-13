@@ -1,0 +1,192 @@
+{
+  "scope": "Exported low-speed kinematics and shape contact against the rest road plane. This is not a road-force or suspension simulation.",
+  "assets": [
+    {
+      "revision": "mumbai-premier-padmini-taxi-v004",
+      "file": "PadminiTaxi.glb",
+      "sha256": "52cb6d548f1defb0e9b0d6f4e0ab3bb339956ad31ddc8193145eb8f0a4750620",
+      "mesh_count": 27,
+      "triangle_count": 120318,
+      "joint_count": 27,
+      "clips": [
+        "Drive",
+        "Access",
+        "Wipers"
+      ],
+      "duration_s": 5.8,
+      "samples": 175,
+      "root_path_m": 6.536473,
+      "peak_rear_speed_m_s": 1.780006,
+      "start_and_end_rear_speed_m_s": [
+        0.0,
+        9e-06
+      ],
+      "floor_rest_plane_m": 0.0,
+      "wheelbase_m": 2.34,
+      "max_front_angle_split_deg": 3.90289,
+      "max_ackermann_error_deg_above_0_30_m_s": 0.046818,
+      "mean_front_steer_extrema_deg": [
+        -20.150207,
+        21.17175
+      ],
+      "handwheel_direction_frames_evaluated": 93,
+      "handwheel_direction_frames_wrong": 0,
+      "wheels": {
+        "FL": {
+          "max_lateral_m_s": 0.00128,
+          "max_roll_error_m_s": 0.00014,
+          "roll_error_absolute_m": 9.8e-05,
+          "path_forward_m": 6.728732,
+          "signed_roll_m": 6.728821,
+          "floor_min_m": 0.0,
+          "floor_max_m": 0.000351,
+          "radius_m": 0.296,
+          "tire_shape_points": 1792
+        },
+        "FR": {
+          "max_lateral_m_s": 0.001379,
+          "max_roll_error_m_s": 0.000183,
+          "roll_error_absolute_m": 9.8e-05,
+          "path_forward_m": 6.733733,
+          "signed_roll_m": 6.733823,
+          "floor_min_m": -0.0,
+          "floor_max_m": 0.000356,
+          "radius_m": 0.296,
+          "tire_shape_points": 1792
+        },
+        "RL": {
+          "max_lateral_m_s": 0.000158,
+          "max_roll_error_m_s": 2.7e-05,
+          "roll_error_absolute_m": 2.9e-05,
+          "path_forward_m": 6.466751,
+          "signed_roll_m": 6.466766,
+          "floor_min_m": 0.0,
+          "floor_max_m": 0.00035,
+          "radius_m": 0.296,
+          "tire_shape_points": 1792
+        },
+        "RR": {
+          "max_lateral_m_s": 0.000158,
+          "max_roll_error_m_s": 2.1e-05,
+          "roll_error_absolute_m": 3.1e-05,
+          "path_forward_m": 6.473822,
+          "signed_roll_m": 6.473837,
+          "floor_min_m": 0.0,
+          "floor_max_m": 0.000353,
+          "radius_m": 0.296,
+          "tire_shape_points": 1792
+        }
+      },
+      "wiper_surface_clearance": {
+        "L": {
+          "frames": 76,
+          "rubber_surface_vertices": 18,
+          "outside_windshield_samples": 0,
+          "clearance_min_m": 0.000339,
+          "clearance_max_m": 0.008552
+        },
+        "R": {
+          "frames": 76,
+          "rubber_surface_vertices": 18,
+          "outside_windshield_samples": 0,
+          "clearance_min_m": 0.000284,
+          "clearance_max_m": 0.00879
+        }
+      }
+    },
+    {
+      "revision": "mumbai-premier-padmini-taxi-v005",
+      "file": "PadminiTaxi.glb",
+      "sha256": "4054ae45d9a6c1b4eb01bc03267dc73e15ba7187687e6c5de5f7d3f4c7c4e823",
+      "mesh_count": 27,
+      "triangle_count": 120558,
+      "joint_count": 27,
+      "clips": [
+        "Drive",
+        "Access",
+        "Wipers"
+      ],
+      "duration_s": 5.8,
+      "samples": 175,
+      "root_path_m": 6.536473,
+      "peak_rear_speed_m_s": 1.780006,
+      "start_and_end_rear_speed_m_s": [
+        0.0,
+        9e-06
+      ],
+      "floor_rest_plane_m": 0.0,
+      "wheelbase_m": 2.34,
+      "max_front_angle_split_deg": 3.90289,
+      "max_ackermann_error_deg_above_0_30_m_s": 0.046818,
+      "mean_front_steer_extrema_deg": [
+        -20.150207,
+        21.17175
+      ],
+      "handwheel_direction_frames_evaluated": 93,
+      "handwheel_direction_frames_wrong": 0,
+      "wheels": {
+        "FL": {
+          "max_lateral_m_s": 0.00128,
+          "max_roll_error_m_s": 0.00014,
+          "roll_error_absolute_m": 9.8e-05,
+          "path_forward_m": 6.728732,
+          "signed_roll_m": 6.728821,
+          "floor_min_m": 0.0,
+          "floor_max_m": 0.000351,
+          "radius_m": 0.296,
+          "tire_shape_points": 1792
+        },
+        "FR": {
+          "max_lateral_m_s": 0.001379,
+          "max_roll_error_m_s": 0.000183,
+          "roll_error_absolute_m": 9.8e-05,
+          "path_forward_m": 6.733733,
+          "signed_roll_m": 6.733823,
+          "floor_min_m": -0.0,
+          "floor_max_m": 0.000356,
+          "radius_m": 0.296,
+          "tire_shape_points": 1792
+        },
+        "RL": {
+          "max_lateral_m_s": 0.000158,
+          "max_roll_error_m_s": 2.7e-05,
+          "roll_error_absolute_m": 2.9e-05,
+          "path_forward_m": 6.466751,
+          "signed_roll_m": 6.466766,
+          "floor_min_m": 0.0,
+          "floor_max_m": 0.00035,
+          "radius_m": 0.296,
+          "tire_shape_points": 1792
+        },
+        "RR": {
+          "max_lateral_m_s": 0.000158,
+          "max_roll_error_m_s": 2.1e-05,
+          "roll_error_absolute_m": 3.1e-05,
+          "path_forward_m": 6.473822,
+          "signed_roll_m": 6.473837,
+          "floor_min_m": 0.0,
+          "floor_max_m": 0.000353,
+          "radius_m": 0.296,
+          "tire_shape_points": 1792
+        }
+      },
+      "wiper_surface_clearance": {
+        "L": {
+          "frames": 76,
+          "rubber_surface_vertices": 18,
+          "outside_windshield_samples": 0,
+          "clearance_min_m": 0.000339,
+          "clearance_max_m": 0.008552
+        },
+        "R": {
+          "frames": 76,
+          "rubber_surface_vertices": 18,
+          "outside_windshield_samples": 0,
+          "clearance_min_m": 0.000284,
+          "clearance_max_m": 0.00879
+        }
+      }
+    }
+  ],
+  "final_failures": []
+}

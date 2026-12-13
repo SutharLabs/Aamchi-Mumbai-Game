@@ -55,6 +55,7 @@ from ranwar_east_retail_frontages import (
     MISU_WAY, build as build_east_retail, facade_mask as east_retail_facade_mask, prepare_public_interiors,
 )
 from ranwar_junction_shop_signs import build_junction_shop_signs
+from ranwar_mural_sites import build as build_mural_sites, facade_mask as mural_sites_facade_mask
 from ranwar_square_cottage import WAY_IDS as SQUARE_COTTAGE_WAYS, build as build_square_cottage, facade_mask as square_cottage_facade_mask
 from ranwar_village_frontage import WAY_IDS as VILLAGE_WAYS, build as build_village_frontage, facade_mask as village_facade_mask
 from ranwar_village_lanes import build as build_village_lanes
@@ -580,9 +581,14 @@ def is_waroda_school_service_gate(obj):
 
 def collision_source(obj):
     name = obj.name
+    if name == "L2_gate_kit_vaidya_ground_leaves":
+        return False
     return bool(
-        obj.get("bank_frontage") or obj.get("vaidya_collision") or obj.get("ranwar_square_collision") or obj.get("carmel_collision") or obj.get("osm_way")
-        or name in {"L2_gate_walls", CARMEL_WALL} or is_waroda_school_service_gate(obj)
+        obj.get("bandra_collision")
+        or obj.get("bank_frontage") or obj.get("vaidya_collision") or obj.get("ranwar_square_collision") or obj.get("carmel_collision") or obj.get("osm_way")
+        or name in {"L2_gate_walls", "boundary_walls_and_fences", "L2_st_andrews_gate", CARMEL_WALL}
+        or is_waroda_school_service_gate(obj)
+        or name.startswith("L2_gate_")
         or INSET_ST_PETERS and name.startswith("kit_st_peters_frontage_")
         or name.startswith(("L3_site_fence_", "kit_st_andrews_church_", "kit_st_peters_church_",
                             "kit_st_peters_hall_", "kit_st_andrews_gate_and_wall_", "L2_kit_vaidya_ground_wall"))
@@ -690,7 +696,7 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
     tile_position = np.clip(fixture[0][fixture[1]] if fixture else xz, bounds[:2], bounds[2:])
     tile_indices = np.floor(tile_position / SIZE).astype(int)
 
-    if obj.name == "ground":
+    if obj.name == "ground" or obj.get("bandra_section"):
         kept = np.ones(len(faces), dtype=bool)
     elif planted_tree:
         # Branches above roadway clearance can shade the road. Discard the
@@ -735,7 +741,7 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
             obsolete |= school_facade_mask(facade_vertices, triangles[:, :, 2], LANDMARK_LAYOUT)
             for facade_mask in (hill113_facade_mask, old_street_facade_mask, chapel_facade_mask,
                                 waroda_junction_facade_mask, anzar_facade_mask, village_facade_mask,
-                                village_mural_facade_mask,
+                                village_mural_facade_mask, mural_sites_facade_mask,
                                 square_cottage_facade_mask, hearsch_facade_mask, east_retail_facade_mask,
                                 royal_manor_facade_mask):
                 obsolete |= facade_mask(facade_vertices, triangles[:, :, 2])
@@ -754,8 +760,8 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
         paving_clearance = ground_clearances.get("open_")
     if obj.get("bandra_section"):
         # This layer is laid out and checked against the junction's own lanes.
-        render_kept = np.ones(len(faces), dtype=bool)
-        collision_kept = render_kept.copy() if obj.get("bandra_collision") else np.zeros(len(faces), dtype=bool)
+        render_kept = np.zeros(len(faces), dtype=bool) if section == "collision" else np.ones(len(faces), dtype=bool)
+        collision_kept = np.ones(len(faces), dtype=bool) if obj.get("bandra_collision") else np.zeros(len(faces), dtype=bool)
     elif obj.get("st_paul_boundary"):
         render_kept = np.ones(len(faces), dtype=bool)
         collision_kept = render_kept.copy() if obj["st_paul_boundary"] == "solid" else np.zeros(len(faces), dtype=bool)
@@ -793,17 +799,16 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
         partial = {face: masks for face, masks in partial.items() if not obsolete[face]}
         render_kept = ~wholly_inside & ~obsolete
         render_kept[list(partial)] = False
-        if obj.name == "L2_gate_walls":
-            # The broad route mask dropped these visible walls from collision.
-            # Reuse the more precise road and gate cuts for this frontage.
-            school_wall = np.zeros(len(faces), dtype=bool)
-            for run in WARODA_SCHOOL_WALLS:
-                points = np.asarray(run)
-                for a, b in zip(points, points[1:]):
-                    school_wall[KeepOut.segment_mask(xz, a, b, 0.25)] = True
-            collision_kept[school_wall] = render_kept[school_wall]
-            collision_partial = {face: masks for face, masks in collision_partial.items() if not school_wall[face]}
-            collision_partial.update((face, masks) for face, masks in partial.items() if school_wall[face])
+        if obj.name in {"L2_gate_walls", "boundary_walls_and_fences", "L2_st_andrews_gate"} or (
+            obj.name.startswith("L2_gate_") and obj.name != "L2_gate_kit_vaidya_ground_leaves"
+        ):
+            # Phase 3 Fix #4: Broad route KeepOut dropped visible boundary walls & gates from collision!
+            # Keep exact 1:1 collision on every visible rendered wall/gate face (open gate_clearances
+            # apertures are already cut out of render_kept, while preserve_collision walls keep theirs).
+            collision_kept |= render_kept
+            for face, masks in partial.items():
+                if face not in collision_partial:
+                    collision_partial[face] = masks
         if (section == "architecture" and obj.get("osm_way") and re.match(r"^T\d+_\d+", obj.name)
                 or is_waroda_school_service_gate(obj)):
             collision_kept = render_kept.copy()
@@ -1004,6 +1009,7 @@ def main():
         originals.extend(build_village_lanes(result, scene))
         originals.extend(build_village_square(result))
         originals.extend(build_village_mural(result, scene))
+        originals.extend(build_mural_sites(result, scene))
         frontage_count = sum(obj.name.startswith("V1_RoadEdge_") for obj in originals)
         new_frontages, facade_appearance = enhance_frontages(originals, scene, keep_out, visual_clearance, result)
         originals.extend(new_frontages)
@@ -1030,6 +1036,24 @@ def main():
     parking = [tuple(item[:2]) for item in parking_layout["roadside"]]
     parking.extend(tuple(parking_layout[key][:2]) for key in ("job_board", "recovery"))
     trees = roadside_trees(scene, keep_out, access, result, SEED, parking)
+    if INSET_ST_PETERS:
+        from bandra_realism_kit import apply_bandra_realism_kit, load_profiles
+        from bandra_roads_and_shoreline_kit import apply_roads_and_shoreline_kit
+        from bandra_mural_and_alley_kit import build_bandra_murals_and_alleys
+        from bandra_shopfront_3d_kit import build_3d_shopfronts_and_reused_assets
+        from best_bus_stop_kit import build_all_best_bus_stops
+        profiles = load_profiles()
+        road_shore_objs, _ = apply_roads_and_shoreline_kit(originals, scene, keep_out, bandra_junction, result)
+        originals.extend(road_shore_objs)
+        realism_objs, compound_trees, _ = apply_bandra_realism_kit(originals, scene, keep_out, access, result, trees)
+        originals.extend(realism_objs)
+        trees.extend(compound_trees)
+        shop3d_objs, _ = build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, access, result)
+        originals.extend(shop3d_objs)
+        bus_stop_objs = build_all_best_bus_stops(result, keep_out)
+        originals.extend(bus_stop_objs)
+        mural_alley_objs, _ = build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access, result)
+        originals.extend(mural_alley_objs)
     bpy.context.view_layer.update()
     batches = defaultdict(Batch)
     excluded = Counter()

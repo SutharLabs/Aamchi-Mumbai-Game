@@ -1,0 +1,118 @@
+{
+  "source": "Poly Haven Public API (CC0-1.0)",
+  "models": {
+    "coast_rocks_01": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\coast_rocks_01\\coast_rocks_01_2k.gltf",
+      "purpose": "Bandstand Arabian Sea volcanic coastal rocks (primary cluster)",
+      "license": "CC0-1.0"
+    },
+    "coast_rocks_02": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\coast_rocks_02\\coast_rocks_02_2k.gltf",
+      "purpose": "Bandstand Arabian Sea volcanic coastal rocks (secondary cluster)",
+      "license": "CC0-1.0"
+    },
+    "boulder_01": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\boulder_01\\boulder_01_1k.gltf",
+      "purpose": "Coastal volcanic basalt boulder",
+      "license": "CC0-1.0"
+    },
+    "exterior_aircon_unit": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\exterior_aircon_unit\\exterior_aircon_unit_1k.gltf",
+      "purpose": "Bandra building facade / balcony split-AC outdoor condenser unit",
+      "license": "CC0-1.0"
+    },
+    "utility_box_01": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\utility_box_01\\utility_box_01_1k.gltf",
+      "purpose": "Street-side BEST/Adani electric feeder utility cabinet",
+      "license": "CC0-1.0"
+    },
+    "water_manhole_cover": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\water_manhole_cover\\water_manhole_cover_1k.gltf",
+      "purpose": "BMC cast-iron stormwater/water manhole cover on Bandra roads",
+      "license": "CC0-1.0"
+    },
+    "street_lamp_01": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\street_lamp_01\\street_lamp_01_1k.gltf",
+      "purpose": "Urban Bandra street lamp post",
+      "license": "CC0-1.0"
+    },
+    "concrete_road_barrier": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\concrete_road_barrier\\concrete_road_barrier_1k.gltf",
+      "purpose": "BMC precast concrete road safety Jersey barrier",
+      "license": "CC0-1.0"
+    },
+    "potted_plant_01": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\potted_plant_01\\potted_plant_01_1k.gltf",
+      "purpose": "Bandra verandah / balcony / shop-otla terracotta potted tropical plant",
+      "license": "CC0-1.0"
+    },
+    "potted_plant_02": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\potted_plant_02\\potted_plant_02_1k.gltf",
+      "purpose": "Bandra verandah / balcony potted greenery variant",
+      "license": "CC0-1.0"
+    },
+    "brass_diya_lantern": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\brass_diya_lantern\\brass_diya_lantern_1k.gltf",
+      "purpose": "Authentic Indian brass diya lantern for Bandra shrines & Diwali props",
+      "license": "CC0-1.0"
+    },
+    "brass_pot_01": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\brass_pot_01\\brass_pot_01_1k.gltf",
+      "purpose": "Authentic Indian brass handi pot for Bandra chaat/snack stalls",
+      "license": "CC0-1.0"
+    },
+    "plastic_crate_03": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\plastic_crate_03\\plastic_crate_03_1k.gltf",
+      "purpose": "Bandra kirana / dairy / fruit vendor stackable plastic crate",
+      "license": "CC0-1.0"
+    },
+    "island_tree_01": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\island_tree_01\\island_tree_01_2k.gltf",
+      "purpose": "Tropical Bandra roadside / coastal shade tree",
+      "license": "CC0-1.0"
+    },
+    "jacaranda_tree": {
+      "gltf": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\models\\jacaranda_tree\\jacaranda_tree_2k.gltf",
+      "purpose": "Bandra flowering heritage lane tree (Ranwar/Waroda Road)",
+      "license": "CC0-1.0"
+    }
+  },
+  "textures": {
+    "beige_wall_001": {
+      "maps": {
+        "Diffuse": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\beige_wall_001\\beige_wall_001_diff_2k.jpg",
+        "nor_gl": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\beige_wall_001\\beige_wall_001_nor_gl_2k.jpg",
+        "Rough": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\beige_wall_001\\beige_wall_001_rough_2k.jpg"
+      },
+      "purpose": "Seamless non-repeating warm Bandra lime-plaster stucco (2K PBR)",
+      "license": "CC0-1.0"
+    },
+    "clay_plaster": {
+      "maps": {
+        "Diffuse": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\clay_plaster\\clay_plaster_diff_2k.jpg",
+        "nor_gl": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\clay_plaster\\clay_plaster_nor_gl_2k.jpg",
+        "Rough": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\clay_plaster\\clay_plaster_rough_2k.jpg"
+      },
+      "purpose": "Seamless weathered Bandra monsoon plaster finish (2K PBR)",
+      "license": "CC0-1.0"
+    },
+    "chipped_concrete": {
+      "maps": {
+        "Diffuse": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\chipped_concrete\\chipped_concrete_diff_2k.jpg",
+        "nor_gl": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\chipped_concrete\\chipped_concrete_nor_gl_2k.jpg",
+        "Rough": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\chipped_concrete\\chipped_concrete_rough_2k.jpg"
+      },
+      "purpose": "Weathered coastal Mumbai concrete for seawall/kerbs/dividers (2K PBR)",
+      "license": "CC0-1.0"
+    },
+    "asphalt_04": {
+      "maps": {
+        "Diffuse": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\asphalt_04\\asphalt_04_diff_2k.jpg",
+        "nor_gl": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\asphalt_04\\asphalt_04_nor_gl_2k.jpg",
+        "Rough": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\thirdparty_cc0\\polyhaven\\textures\\asphalt_04\\asphalt_04_rough_2k.jpg"
+      },
+      "purpose": "Realistic patched Mumbai urban asphalt carriageway (2K PBR)",
+      "license": "CC0-1.0"
+    }
+  }
+}

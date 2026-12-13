@@ -137,6 +137,13 @@ private:
     bool bRightFootNext = false;
     FTransform StartTransform;
     FTransform SafeGroundTransform;
+    TArray<FTransform> SafeGroundHistory;
+    double LastSafeSampleTime = -1.0;
+    int32 OceanGuardRescueCount = 0;
+    TWeakObjectPtr<class ARanwarEnvironment> CachedEnvironment;
+
+public:
+    int32 GetOceanGuardRescueCount() const { return OceanGuardRescueCount; }
 };
 
 UCLASS()

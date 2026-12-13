@@ -7,32 +7,48 @@ import unreal
 WATER = """
 float2 xy = WaterXY;
 float3 view = normalize(ViewDirection);
-float a = dot(xy, float2(0.13, 0.52)) - TimeSeconds * 0.92;
-float b = dot(xy, float2(-0.29, 0.78)) - TimeSeconds * 1.22;
-float c = dot(xy, float2(0.71, 1.65)) - TimeSeconds * 1.85;
-float d = dot(xy, float2(-2.84, 3.26)) - TimeSeconds * 2.60;
-float fine = 1.0 - smoothstep(0.025, 0.30, length(fwidth(xy)));
-float slope = 0.19 * cos(a) + 0.10 * cos(b) + fine * (0.06 * cos(c) + 0.021 * cos(d));
-float3 normal = normalize(float3(-WaveStrength * (0.065 * cos(b) + fine * 0.04 * cos(c)),
-                                -WaveStrength * slope, 1.0));
+// Cross-angled 0 deg / 57 deg / 118 deg multi-scale Arabian Sea swell & ripple normals (ZERO parallel banding!)
+float2 pA = xy;
+float2 pB = float2(0.5446 * xy.x - 0.8387 * xy.y, 0.8387 * xy.x + 0.5446 * xy.y);   // 57 deg rotated
+float2 pC = float2(-0.4695 * xy.x - 0.8829 * xy.y, 0.8829 * xy.x - 0.4695 * xy.y); // 118 deg rotated
+float w1 = dot(pA, float2(0.18, 0.37)) - TimeSeconds * 0.78;
+float w2 = dot(pB, float2(0.29, 0.51)) - TimeSeconds * 1.13;
+float w3 = dot(pC, float2(0.64, 0.88)) - TimeSeconds * 1.59;
+float w4 = dot(pA, float2(1.72, -1.45)) - TimeSeconds * 2.27;
+float w5 = dot(pB, float2(-2.85, 2.41)) - TimeSeconds * 2.91;
+float fine = 1.0 - smoothstep(0.02, 0.36, length(fwidth(xy)));
+float sx = -WaveStrength * (0.11 * cos(w1) + 0.09 * cos(w2) - 0.07 * cos(w3) + fine * (0.06 * cos(w4) - 0.04 * cos(w5)));
+float sy = -WaveStrength * (0.14 * cos(w1) - 0.10 * cos(w2) + 0.08 * cos(w3) + fine * (-0.05 * cos(w4) + 0.04 * cos(w5)));
+float3 normal = normalize(float3(sx, sy, 1.0));
 float3 reflected = reflect(-view, normal);
-float glint = pow(saturate(dot(reflected, normalize(LightDirection))), lerp(95.0, 49.0, saturate(WaveStrength - 0.55)));
-float shore = 1.0 - smoothstep(3.0, 24.0, UV.x);
-float phase = 0.52 * sin(a) + 0.30 * sin(b) + 0.11 * sin(c);
-float fracture = smoothstep(-0.42, 0.39, sin(0.36 * xy.x + 0.25 * xy.y) + 0.27 * sin(c));
-float breaker = sin(0.91 * UV.x + 0.082 * xy.x + 0.41 * sin(0.13 * xy.x) + TimeSeconds * 1.25);
-float crest = smoothstep(0.72, 0.94, breaker + 0.13 * phase);
-float breakingBand = 1.0 - smoothstep(2.0, 14.0, UV.x);
-float foam = saturate(breakingBand * crest * fracture * WaveStrength * lerp(0.46, 1.0, fine));
-float fresnel = 0.02 + 0.98 * pow(1.0 - saturate(dot(view, normal)), 5.0);
-float3 deep = WaterBase * (0.79 + 0.11 * phase);
-float3 reflectedSky = WaterBase * float3(1.29, 1.53, 1.69);
-float3 offshoreColor = lerp(deep, reflectedSky, fresnel);
-float3 shallow = WaterBase * float3(1.18, 1.17, 0.92);
-float3 sea = lerp(offshoreColor, shallow, shore * (0.53 - 0.24 * fresnel));
+float glint = pow(saturate(dot(reflected, normalize(LightDirection))), lerp(96.0, 44.0, saturate(WaveStrength - 0.45)));
+
+// Non-periodic domain-warped organic coastal whitewater surf visibly wrapping outer tetrapods & basalt (0..28m!)
+float warp = 3.20 * sin(0.08 * pA.x + 0.05 * pA.y + TimeSeconds * 0.32)
+           + 1.85 * sin(0.21 * pB.x - 0.16 * pB.y - TimeSeconds * 0.44);
+float shoreDist = max(0.0, UV.x + warp);
+float shore = 1.0 - smoothstep(2.0, 38.0, shoreDist);
+float phase = 0.42 * sin(w1) + 0.30 * sin(w2) + 0.18 * sin(w3) + 0.10 * sin(w4);
+float cellA = saturate(0.5 + 0.36 * sin(0.54 * pA.x + 0.48 * pA.y + w3) + 0.34 * sin(0.98 * pB.x - 0.82 * pB.y + w4));
+float cellB = saturate(0.5 + 0.38 * sin(1.65 * pC.x + 1.32 * pC.y - w4) + 0.30 * sin(-2.15 * pA.x + 1.75 * pA.y + w5));
+float lace = pow(smoothstep(0.42, 0.82, cellA * 0.56 + cellB * 0.44 + 0.14 * phase), 2.15);
+float innerWash = (1.0 - smoothstep(0.0, 15.0, shoreDist)) * (0.24 + 0.76 * lace);
+float splashZone = (1.0 - smoothstep(3.0, 24.0, shoreDist)) * pow(smoothstep(0.46, 0.82, lace + 0.18 * phase), 1.6);
+float foam = saturate(max(innerWash * 0.88, splashZone * 0.72) * lerp(0.58, 1.0, fine));
+
+// Rich deep coastal Mumbai Arabian Sea teal + seamless atmospheric horizon sky blend (ZERO hard grey line!)
+float fresnel = 0.04 + 0.96 * pow(1.0 - saturate(dot(view, normal)), 4.2);
+float3 deep = WaterBase * float3(0.32, 0.64, 0.78) * (0.88 + 0.12 * phase);
+float3 reflectedSky = WaterBase * float3(1.06, 1.30, 1.48);
+float3 offshoreColor = lerp(deep, reflectedSky, fresnel * 0.74);
+float3 shallow = WaterBase * float3(0.48, 0.84, 0.80);
+float3 sea = lerp(offshoreColor, shallow, shore * (0.56 - 0.22 * fresnel));
+float horizonFade = smoothstep(220.0, 1550.0, UV.x);
+float3 horizonMist = float3(1320.0, 2040.0, 3180.0) * saturate(WaterBase.b / 236.0);
+sea = lerp(sea, horizonMist, horizonFade * 0.92);
 float foamLight = dot(WaterBase, float3(0.2126, 0.7152, 0.0722));
-return sea + WaterGlint * glint * lerp(0.37, 1.0, fresnel)
-           + foamLight * float3(2.40, 2.52, 2.44) * foam;
+return sea + WaterGlint * glint * lerp(0.45, 1.0, fresnel) * (1.0 - horizonFade * 0.85)
+           + foamLight * float3(6.80, 7.20, 7.00) * foam;
 """
 
 

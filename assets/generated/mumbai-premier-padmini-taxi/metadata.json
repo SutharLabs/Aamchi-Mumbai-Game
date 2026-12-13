@@ -1,0 +1,229 @@
+{
+  "asset": "mumbai-premier-padmini-taxi",
+  "units": "m",
+  "native_axes": {
+    "forward": "+X",
+    "right": "-Y",
+    "up": "+Z"
+  },
+  "overall_bounds_blender_m": {
+    "min": [
+      -1.974,
+      -0.8595,
+      0.0
+    ],
+    "max": [
+      1.974,
+      0.76118,
+      1.58066
+    ]
+  },
+  "reference_body_m": {
+    "length": 3.93,
+    "width": 1.46,
+    "height": 1.468,
+    "wheelbase": 2.34
+  },
+  "wheel_radius_m": 0.296,
+  "mesh_groups": 27,
+  "triangles": 120558,
+  "topology": {
+    "closed_parts": 701,
+    "open_glass_edges": 174,
+    "other_open_edges": 0,
+    "non_manifold_edges": 0,
+    "opaque_boundary_edge_sources": {}
+  },
+  "pivots_blender_m": {
+    "Root": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "Body": [
+      0.0,
+      0.0,
+      0.38999998569488525
+    ],
+    "Hood": [
+      0.7170000076293945,
+      0.0,
+      0.8949999809265137
+    ],
+    "Boot": [
+      -0.9980000257492065,
+      0.0,
+      0.902999997138977
+    ],
+    "SteeringWheel": [
+      0.2669999897480011,
+      -0.35100001096725464,
+      0.8299999833106995
+    ],
+    "RearAxle": [
+      -1.1699999570846558,
+      0.0,
+      0.29600000381469727
+    ],
+    "Suspension_FL": [
+      1.1699999570846558,
+      0.6159999966621399,
+      0.29600000381469727
+    ],
+    "Steer_FL": [
+      1.1699999570846558,
+      0.6159999966621399,
+      0.29600000381469727
+    ],
+    "Wheel_FL": [
+      1.1699999570846558,
+      0.6159999966621399,
+      0.29600000381469727
+    ],
+    "Door_FL": [
+      0.6449999809265137,
+      0.6819999814033508,
+      0.6370000243186951
+    ],
+    "Suspension_FR": [
+      1.1699999570846558,
+      -0.6159999966621399,
+      0.29600000381469727
+    ],
+    "Steer_FR": [
+      1.1699999570846558,
+      -0.6159999966621399,
+      0.29600000381469727
+    ],
+    "Wheel_FR": [
+      1.1699999570846558,
+      -0.6159999966621399,
+      0.29600000381469727
+    ],
+    "Door_FR": [
+      0.6449999809265137,
+      -0.6819999814033508,
+      0.6370000243186951
+    ],
+    "Suspension_RL": [
+      -1.1699999570846558,
+      0.6075000166893005,
+      0.29600000381469727
+    ],
+    "Wheel_RL": [
+      -1.1699999570846558,
+      0.6075000166893005,
+      0.29600000381469727
+    ],
+    "Door_RL": [
+      -0.1809999942779541,
+      0.6819999814033508,
+      0.6370000243186951
+    ],
+    "Suspension_RR": [
+      -1.1699999570846558,
+      -0.6075000166893005,
+      0.29600000381469727
+    ],
+    "Wheel_RR": [
+      -1.1699999570846558,
+      -0.6075000166893005,
+      0.29600000381469727
+    ],
+    "Door_RR": [
+      -0.1809999942779541,
+      -0.6819999814033508,
+      0.6370000243186951
+    ],
+    "Wiper_L": [
+      0.6710000038146973,
+      0.3230000138282776,
+      0.9319999814033508
+    ],
+    "Wiper_R": [
+      0.6729999780654907,
+      -0.2409999966621399,
+      0.9390000104904175
+    ],
+    "HoodProp": [
+      1.2300000190734863,
+      0.47699999809265137,
+      0.7639999985694885
+    ],
+    "BootStaySleeve": [
+      -1.6299999952316284,
+      -0.47200000286102295,
+      0.5910000205039978
+    ],
+    "BootStayRod": [
+      -1.2949999570846558,
+      -0.47200000286102295,
+      0.8629999756813049
+    ],
+    "WiperBlade_L": [
+      0.6400111317634583,
+      0.15000000596046448,
+      0.9878360033035278
+    ],
+    "WiperBlade_R": [
+      0.6128820776939392,
+      -0.414000004529953,
+      0.9948359727859497
+    ]
+  },
+  "parents": {
+    "Root": null,
+    "Body": "Root",
+    "Hood": "Body",
+    "Boot": "Body",
+    "SteeringWheel": "Body",
+    "RearAxle": "Root",
+    "Suspension_FL": "Root",
+    "Steer_FL": "Suspension_FL",
+    "Wheel_FL": "Steer_FL",
+    "Door_FL": "Body",
+    "Suspension_FR": "Root",
+    "Steer_FR": "Suspension_FR",
+    "Wheel_FR": "Steer_FR",
+    "Door_FR": "Body",
+    "Suspension_RL": "RearAxle",
+    "Wheel_RL": "Suspension_RL",
+    "Door_RL": "Body",
+    "Suspension_RR": "RearAxle",
+    "Wheel_RR": "Suspension_RR",
+    "Door_RR": "Body",
+    "Wiper_L": "Body",
+    "Wiper_R": "Body",
+    "HoodProp": "Body",
+    "BootStaySleeve": "Body",
+    "BootStayRod": "Body",
+    "WiperBlade_L": "Wiper_L",
+    "WiperBlade_R": "Wiper_R"
+  },
+  "clips": [
+    {
+      "name": "Drive",
+      "scene_start": 1,
+      "frames": 175,
+      "fps": 30
+    },
+    {
+      "name": "Access",
+      "scene_start": 190,
+      "frames": 121,
+      "fps": 30
+    },
+    {
+      "name": "Wipers",
+      "scene_start": 325,
+      "frames": 76,
+      "fps": 30
+    }
+  ],
+  "drive_contact": "rigid_flat_road",
+  "files": {
+    "blend": "MumbaiPremierPadminiTaxi.blend",
+    "glb": "MumbaiPremierPadminiTaxi.glb",
+    "fbx": "MumbaiPremierPadminiTaxi.fbx"
+  }
+}
