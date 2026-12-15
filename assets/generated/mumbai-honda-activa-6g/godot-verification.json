@@ -34,6 +34,6 @@
     }
   },
   "meshes": 5,
-  "sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
+  "sha256": "daadd7f3564f4694932ad7b5735fc50367fc4eec0a2061ac82a9da84f440a631",
   "engine": "Godot 4.7.2 stable headless"
 }

@@ -16,7 +16,7 @@ var avatar_options: Dictionary = {}:
 var _driver := DriverBody.new()
 
 
-func _init() -> void:
+func _init(prepared: LicensedVehicleVisual = null) -> void:
 	super()
 	name = "Phase1Rickshaw"
 	vehicle_label = "Auto-rickshaw"
@@ -33,8 +33,12 @@ func _init() -> void:
 	high_speed_steering_factor = 0.40
 	visual_steering_angle = 0.54
 	wheel_radius = 0.25
-	_build_collision(Vector3(1.30, 1.65, 2.70), Vector3(0.0, 0.325, 0.0))
-	_build_bodywork()
+	if prepared == null:
+		_build_collision(Vector3(1.30, 1.65, 2.70), Vector3(0.0, 0.325, 0.0))
+		_build_bodywork()
+	else:
+		_mount_licensed_visual(prepared, self)
+		_build_collision(prepared.dimensions, Vector3.UP * (prepared.dimensions.y * 0.5 - 0.50))
 	_driver.name = "SeatedDriver"
 	_driver.wears_dhotar = true
 	_driver.scale = Vector3.ONE * DRIVER_SCALE

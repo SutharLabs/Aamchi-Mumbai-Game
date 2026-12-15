@@ -1,11 +1,19 @@
 {
   "status": "pass",
-  "method": "Blender BVHTree triangle intersections using evaluated modifier meshes before export consolidation",
-  "units": "metres and degrees",
+  "method": "BVH intersections of actual retained fitted-part meshes from the staged Blender file. All audited coordinates matched exact exported GLB positions.",
+  "candidate_glb": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\builds\\local\\honda-activa-front-fit\\asset\\MumbaiHondaActiva6G.glb",
+  "candidate_glb_sha256": "daadd7f3564f4694932ad7b5735fc50367fc4eec0a2061ac82a9da84f440a631",
+  "blender_source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\builds\\local\\honda-activa-front-fit\\asset\\MumbaiHondaActiva6G.blend",
+  "blender_source_sha256": "4d387070faa2a7d6038bb1a83be1b46697ae5228976d3fbc0403685e15a8032e",
+  "provenance": {
+    "prior_scope_receipt": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\mumbai-honda-activa-6g\\saddle-clearance-verification.json",
+    "prior_scope_glb_sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
+    "note": "Same named-part coverage as the previous seat sweep. Current artifact geometry and clip were independently measured."
+  },
   "rotation_origin_blender_m": [
-    0.006,
-    0,
-    0.705
+    0.006000000052154064,
+    0.0,
+    0.7049999833106995
   ],
   "rotation_axis_blender": [
     0,
@@ -53,7 +61,18 @@
     "Tail | covered grab-loop anchor shoe.001",
     "Rear mudguard | molded plate carrier and lower flap"
   ],
-  "scope": "Seat shell, piping, carrier, ribs, damper stops and striker checked against side shell, decks, bin/flange, grab loop, mounts, rear mudguard and the fixed hinge. The moving hinge itself is designed to mate with the fixed pin and was excluded.",
+  "packed_match": {
+    "fixed_rear": {
+      "parts": 17,
+      "vertices": 5388,
+      "max_packed_coordinate_error_m": 0.0
+    },
+    "moving_saddle": {
+      "parts": 14,
+      "vertices": 3304,
+      "max_packed_coordinate_error_m": 0.0
+    }
+  },
   "closed_position_exception": "The aft saddle and striker seat against the closed rear deck. The molded bin, grab loop and shell show no intersection at open positions from 1 to 57 degrees inclusive.",
   "intersections_by_part": [
     {
@@ -117,12 +136,6 @@
       ]
     }
   ],
-  "geometry_source": "tools/modeling/honda_activa_6g_geometry.py",
-  "geometry_source_sha256": "2a6a032e35486188c5db84352c30c8f30e6f6302d7494d5451b507f1717eea34",
-  "builder_source": "tools/modeling/build_mumbai_honda_activa_6g.py",
-  "builder_source_sha256": "25cfec7574ac75e06cc4dd7785a40ee5a6f38ed34ee4d23b93757f2e1cdd4b85",
-  "candidate_glb": "MumbaiHondaActiva6G.glb",
-  "candidate_glb_sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
   "exported_clip": {
     "name": "Underseat",
     "node": "Seat",

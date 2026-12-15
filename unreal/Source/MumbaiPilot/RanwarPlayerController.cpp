@@ -3,6 +3,7 @@
 #include "AudioDevice.h"
 #include "Brushes/SlateColorBrush.h"
 #include "Components/InputComponent.h"
+#include "ContentStreaming.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
 #include "Engine/Texture2D.h"
@@ -163,6 +164,7 @@ namespace
         if (Key == EKeys::Gamepad_LeftThumbstick) { return LOCTEXT("PadLeftStickClick", "Left stick click"); }
         if (Key == EKeys::Gamepad_DPad_Down) { return LOCTEXT("PadDown", "D-pad Down"); }
         if (Key == EKeys::Gamepad_DPad_Up) { return LOCTEXT("PadUp", "D-pad Up"); }
+        if (Key == EKeys::Gamepad_DPad_Right) { return LOCTEXT("PadRight", "D-pad Right"); }
         if (Key == EKeys::Gamepad_Special_Left) { return LOCTEXT("PadView", "View"); }
         if (Key == EKeys::Gamepad_Special_Right) { return LOCTEXT("PadMenu", "Menu"); }
         if (Key == EKeys::Escape) { return LOCTEXT("Esc", "Esc"); }
@@ -249,6 +251,8 @@ namespace
                 {LOCTEXT("JumpAction", "Jump"), Action(TEXT("Jump")), LOCTEXT("JumpUsage", "Press to clear a low obstacle.")},
                 {LOCTEXT("InteractAction", "Interact"), Action(TEXT("Interact")),
                     LOCTEXT("InteractUsage", "Follow the prompt to talk, collect a parcel, or board a vehicle.")},
+                {LOCTEXT("FleetAction", "Change parked model"), Action(TEXT("CycleParkedVehicle")),
+                    LOCTEXT("FleetUsage", "Switch vehicles at a roadside bay when the prompt appears.")},
                 {LOCTEXT("CargoTransferAction", "Load / unload cargo"), Action(TEXT("CargoTransfer")),
                     LOCTEXT("CargoTransferUsage", "Stand behind the parked cargo rickshaw and open its tailgate first.")},
             };
@@ -526,6 +530,31 @@ void ARanwarPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
     RemoveMenuWidget();
     Super::EndPlay(EndPlayReason);
+}
+
+void ARanwarPlayerController::UpdateCameraManager(float DeltaSeconds)
+{
+    Super::UpdateCameraManager(DeltaSeconds);
+
+    const APawn* ControlledPawn = GetPawn();
+    if (!ControlledPawn || GetViewTarget() != ControlledPawn || !GetLocalPlayer() || !FApp::CanEverRender() || IsMenuOpen())
+    {
+        return;
+    }
+
+    constexpr double MinPrefetchSpeedCmPerSecond = 280.0;
+    constexpr double LookAheadSeconds = 1.35;
+    constexpr double MaxLookAheadCm = 2200.0;
+    FVector DirectionOfTravel = ControlledPawn->GetVelocity();
+    DirectionOfTravel.Z = 0.0;
+    if (DirectionOfTravel.SizeSquared() < FMath::Square(MinPrefetchSpeedCmPerSecond))
+    {
+        return;
+    }
+
+    // Add a lower-priority view for this frame alongside the actual gameplay camera.
+    const FVector Ahead = (DirectionOfTravel * LookAheadSeconds).GetClampedToMaxSize(MaxLookAheadCm);
+    IStreamingManager::Get().AddViewLocation(ControlledPawn->GetActorLocation() + Ahead, 0.8f);
 }
 
 void ARanwarPlayerController::SetupInputComponent()
@@ -1024,7 +1053,9 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
         AddText(LOCTEXT("CreditsUnrealTrademark", "Aamchi Mumbai Game uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere."), 16, Ivory);
         AddText(LOCTEXT("CreditsUnrealCopyright", "Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved."), 16, Ivory);
         AddText(LOCTEXT("CreditsMap", "Map data: OpenStreetMap contributors, ODbL 1.0."), 17, Ivory);
-        AddText(LOCTEXT("CreditsSources", "See the Notices folder for model, sound, motion and other source credits."), 17, Muted);
+        AddText(LOCTEXT("CreditsVehicles", "Drivable CC BY 4.0 vehicles: Hindustan Ambassador (rSquare), Tata Nano (BumpkinCZ), Mahindra Thar 4x4 (MB_Mahesh), Bajaj Pulsar 135 LS (e-restrepo1114), Royal Enfield Classic 350 (Mansoor), Yamaha RX100 (Kamesh.Hamare), Vintage Bicycle (VladNeko), Auto-Rickshaw (Bhushan). Adapted for scale, wheel/fork pivots and driving."), 15, Ivory);
+        AddText(LOCTEXT("CreditsOriginalVehicles", "Original SutharLabs vehicles: Premier Padmini Taxi, WagonR Taxi, Bajaj RE v1 & Deluxe v2, Cargo Auto-Rickshaw, Honda Activa 6G, Tata Ace Gold, Maruti Ertiga Tour M, BEST Classic, Double-Decker & Electric AC Buses."), 15, Ivory);
+        AddText(LOCTEXT("CreditsSources", "See the Notices folder for full model, sound, motion and license texts."), 16, Muted);
     }
     if (Page != EMenuPage::Main && Page != EMenuPage::ConfirmNewGame && Page != EMenuPage::Settings && Page != EMenuPage::Help)
     {

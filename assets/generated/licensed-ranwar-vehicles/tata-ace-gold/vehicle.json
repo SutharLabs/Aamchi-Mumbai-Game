@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "id": "tata-ace-gold",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "sutharlabs-tata-ace-gold-v001",
+  "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "creator": "SutharLabs",
+  "license": "Original project asset",
+  "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "source_sha256": "bcf9dff87d8858cd72ee50fa02f7c8ae109e8f047416e9da875ea3d70ba39bb5",
+  "bounds_m": {
+    "min": [
+      -1.9,
+      -0.000755,
+      -0.883391
+    ],
+    "max": [
+      1.9,
+      1.845,
+      0.883391
+    ]
+  },
+  "dimensions_m": {
+    "length": 3.8,
+    "width": 1.766782,
+    "height": 1.845755,
+    "body_width": 1.5
+  },
+  "wheelbase_m": 2.1,
+  "driver_hip_unreal_cm": [
+    92.0,
+    35.0,
+    80.0
+  ],
+  "parts": {
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "b917141afeb59f7b62e4ecfdb79a183286e1b11662ec735070722822ad558fee",
+      "bytes": 5699796,
+      "triangles": 90691,
+      "parent": null,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontLeftWheel": {
+      "file": "FrontLeftWheel.glb",
+      "sha256": "d1f3c3e8cde7a2867724a59e48dc5616e6532dac0b9701c2ab15439c6a9507e6",
+      "bytes": 73660,
+      "triangles": 3132,
+      "parent": "Body",
+      "pivot_unreal_cm": [
+        92.0,
+        -65.0,
+        29.2
+      ],
+      "pivot_gltf_m": [
+        0.92,
+        0.292,
+        -0.65
+      ],
+      "radius_m": 0.292,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "FrontRightWheel": {
+      "file": "FrontRightWheel.glb",
+      "sha256": "6e5f763fffa66112c1b4c09959dbd93ee56b00c7af01d69c4be3c7de38701bfe",
+      "bytes": 73660,
+      "triangles": 3132,
+      "parent": "Body",
+      "pivot_unreal_cm": [
+        92.0,
+        65.0,
+        29.2
+      ],
+      "pivot_gltf_m": [
+        0.92,
+        0.292,
+        0.65
+      ],
+      "radius_m": 0.292,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearLeftWheel": {
+      "file": "RearLeftWheel.glb",
+      "sha256": "896aa7aea62d1763b040ef203cb25b9b768ae2e4da3bb57f0f268ea7bf4c89f4",
+      "bytes": 73664,
+      "triangles": 3132,
+      "parent": "Body",
+      "pivot_unreal_cm": [
+        -118.0,
+        -66.0,
+        29.2
+      ],
+      "pivot_gltf_m": [
+        -1.18,
+        0.292,
+        -0.66
+      ],
+      "radius_m": 0.292,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearRightWheel": {
+      "file": "RearRightWheel.glb",
+      "sha256": "ca7c7cc1a9f3722be20aa56f34789a38c2736d44fdba0f605c1e8fa696d68f16",
+      "bytes": 73660,
+      "triangles": 3132,
+      "parent": "Body",
+      "pivot_unreal_cm": [
+        -118.0,
+        66.0,
+        29.2
+      ],
+      "pivot_gltf_m": [
+        -1.18,
+        0.292,
+        0.66
+      ],
+      "radius_m": 0.292,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "notes": [
+    "Original SutharLabs TataAceGold staged with four independent wheels for player driving."
+  ]
+}

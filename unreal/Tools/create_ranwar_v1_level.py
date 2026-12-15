@@ -165,6 +165,52 @@ def register_wanton_cargo_rickshaw(route, axes, root):
     unreal.log(f"Ranwar v1 registered the Wanton House cargo rickshaw bay at {location}.")
 
 
+def register_bandra_curbside_fleet(route, axes, assets):
+    """Register all newly staged CC BY 4.0 and original SutharLabs vehicles as solid drivable curbside actors."""
+    base = "/Game/Ranwar/Vehicles/Licensed"
+    # (profile_asset_path_or_None, fallback_kind, game_x, game_z, godot_yaw_deg)
+    curbside_specs = (
+        (f"{base}/best_electric_ac_bus/Profile.Profile",        "BEST_BUS",   26.2,  299.6, 178.0),
+        (f"{base}/premier_padmini_taxi/Profile.Profile",        "HATCHBACK",  14.2, -365.5,   3.5),
+        (f"{base}/premier_padmini_taxi/Profile.Profile",        "HATCHBACK",  27.4,  283.0, 178.0),
+        (f"{base}/bajaj_re_v2/Profile.Profile",                 "RICKSHAW",   13.8, -359.5,   3.5),
+        (f"{base}/bajaj_re_v2/Profile.Profile",                 "RICKSHAW",   28.2,  274.0, 178.0),
+        (f"{base}/bajaj_re_v2/Profile.Profile",                 "RICKSHAW",   79.5, -166.5,  10.0),
+        (f"{base}/mahindra_thar/Profile.Profile",               "HATCHBACK",  19.2, -252.0,   3.5),
+        (f"{base}/mahindra_thar/Profile.Profile",               "HATCHBACK",  31.0,  248.0, 178.0),
+        (f"{base}/yamaha_rx100/Profile.Profile",                "MOTORCYCLE", 123.5, -145.5,  65.0),
+        (f"{base}/yamaha_rx100/Profile.Profile",                "MOTORCYCLE", 76.8, -164.0,   5.0),
+        (f"{base}/indian_bicycle/Profile.Profile",              "BICYCLE",    126.8, -144.8,  70.0),
+        (f"{base}/indian_bicycle/Profile.Profile",              "BICYCLE",    311.5, -227.5,  60.0),
+        (f"{base}/tata_ace_gold/Profile.Profile",               "HATCHBACK",  29.8,  264.0, 178.0),
+        (f"{base}/ertiga_tour_m/Profile.Profile",               "HATCHBACK",   4.8, -128.0, 180.0),
+        (f"{base}/hindustan_ambassador/Profile.Profile",        "HATCHBACK",  19.4, -238.0,   2.0),
+        (f"{base}/tata_nano/Profile.Profile",                   "HATCHBACK",  71.5,  -81.0,  82.0),
+        (f"{base}/royal_enfield_classic_350/Profile.Profile",   "MOTORCYCLE", 234.0, -264.0,  55.0),
+        (f"{base}/pulsar_135_ls_2/Profile.Profile",             "MOTORCYCLE", 14.9, -354.5,   3.5),
+        (f"{base}/bhushan_rickshaw/Profile.Profile",            "RICKSHAW",   94.8, -256.2, 175.0),
+        ("/Game/Ranwar/Vehicles/Activa6GProfile.Activa6GProfile", "SCOOTER",  29.2,  289.0, 178.0),
+        ("/Game/Ranwar/Vehicles/Activa6GProfile.Activa6GProfile", "SCOOTER",  15.2, -362.0,   3.5),
+    )
+    entries = []
+    for pkg, kind_name, gx, gz, godot_yaw in curbside_specs:
+        profile = assets.load_asset(pkg) if assets.does_asset_exist(pkg.split(".")[0]) else None
+        if profile is None:
+            unreal.log_warning(f"Curbside vehicle profile missing (skipping): {pkg}")
+            continue
+        angle = math.radians(godot_yaw)
+        dx, dy, _ = axes.position((math.cos(angle), math.sin(angle), 0.0))
+        rotation = unreal.Rotator(yaw=math.degrees(math.atan2(dy, dx)))
+        location = unreal.Vector(*axes.position((-gz, -gx, 0.55)))
+        spec = unreal.RanwarCurbsideVehicleSpec()
+        spec.set_editor_property("kind", getattr(unreal.RanwarVehicleKind, kind_name))
+        spec.set_editor_property("bay", unreal.Transform(location=location, rotation=rotation))
+        spec.set_editor_property("profile", profile)
+        entries.append(spec)
+    route.set_editor_property("curbside_vehicles", entries)
+    unreal.log(f"Ranwar v1 registered {len(entries)} solid drivable Bandra curbside fleet vehicles.")
+
+
 def place_eastbound_pedestrians(actors, eastbound, westbound, half_width):
     """Move the inherited north-side cast and patrols onto the restored road's outer pavement."""
     by_label = {actor.get_actor_label(): actor for actor in actors.get_all_level_actors()}
@@ -226,7 +272,7 @@ def remove_eastbound_legacy_lamps(actors, eastbound, half_width):
     unreal.log(f"Ranwar v1 removed eastbound lamp assemblies {', '.join(sorted(conflicting))}.")
 
 
-def register_wanton_lights(actors, axes):
+def register_wanton_lights(actors, axes, root):
     from create_ranwar_environment import practical_light
     from create_ranwar_level import spawn
 
@@ -276,81 +322,128 @@ def register_wanton_lights(actors, axes):
         shop_l.light_component.set_editor_property("max_draw_distance", 4500.0)
         shop_l.light_component.set_editor_property("max_distance_fade_range", 800.0)
 
+    # FIX #9 & #10: Remove legacy floating St. Peter's shelter light housing/lens/spot inherited from RanwarStreet
+    # (the duplicate legacy StPetersStop shelter is omitted from v1-foundation; our single authentic 3D BEST shelter
+    # at (16.4, -352.0) has its own tucked interior tube light!) AND NEVER spawn duplicate primitive BasicShape
+    # Hill Road lamp poles/arms/globes (which floated poleless next to real grounded MumbaiStreetlight poles!).
+    legacy_shelter_labels = {"BEST shelter light housing", "BEST shelter light lens", "BEST shelter light"}
+    obsolete_shelter_lights = [a for a in actors.get_all_level_actors() if a.get_actor_label() in legacy_shelter_labels]
+    if obsolete_shelter_lights:
+        for prop_n in ("streets", "lamp_lenses"):
+            cur_list = list(environment.get_editor_property(prop_n) or [])
+            environment.set_editor_property(prop_n, [a for a in cur_list if a not in obsolete_shelter_lights])
+        actors.destroy_actors(obsolete_shelter_lights)
+        unreal.log(f"Ranwar v1 removed {len(obsolete_shelter_lights)} legacy floating BEST shelter light actor(s).")
+
     night = list(environment.get_editor_property("streets"))
+    # Broad cool coastal bounce across the Bandstand road below the promenade.
+    coast_fill = practical_light(actors, spawn, unreal.PointLight, "Bandstand coastal sky fill",
+                                 "RanwarCoastalSkyFill", axes.position((-283.0, 5.0, 31.0)),
+                                 640000.0, 9000.0, (140, 181, 241))
+    coast_fill.light_component.set_editor_property("source_radius", 1800.0)
+    coast_fill.light_component.set_editor_property("specular_scale", 0.0)
+    coast_fill.light_component.set_editor_property("max_draw_distance", 11500.0)
+    coast_fill.light_component.set_editor_property("volumetric_scattering_intensity", 0.0)
+    environment.set_editor_property("coastal_night_fill", coast_fill)
     terrace = ((-15.175, 2.58, 13.778), (-15.326, 2.58, 16.267), (-15.596, 2.58, 17.620))
     for index, point in enumerate(terrace, 1):
         add_fixture(night, unreal.SpotLight, f"Wanton terrace light {index}", point,
                     195.0, 420.0, (255, 218, 171))
-    # Authentic 2026 Bandra mixed warm-white LED (3200K) + warm sodium (2400K) streetlamp pools along Bandstand
-    # Promenade, B.J. Road apartment frontage (eliminates M11 black facade crush!), and Hill Road!
-    promenade_lamps = (
-        (-18.5, 4.90, 265.0, 5200.0, 1450.0, (255, 206, 134), False),
-        (-19.0, 4.90, 283.0, 5200.0, 1450.0, (255, 206, 134), False),
-        (-18.4, 4.90, 303.0, 5200.0, 1450.0, (255, 206, 134), False),
-        (-16.8, 4.90, 325.0, 5200.0, 1450.0, (255, 206, 134), False),
-        (-14.2, 4.90, 347.0, 5200.0, 1450.0, (255, 206, 134), False),
-        (-10.4, 4.90, 368.0, 5200.0, 1450.0, (255, 206, 134), False),
-        # B.J. Road east-side warm LED streetlamps gently washing the Bandstand apartment bases & roadway in M11!
-        ( 22.5, 6.20, 294.0, 5800.0, 2200.0, (255, 214, 152), False),
-        ( 23.0, 6.20, 326.0, 5800.0, 2200.0, (255, 214, 152), False),
-        ( 23.5, 6.20, 356.0, 5800.0, 2200.0, (255, 214, 152), False),
-        # St. Peter's shelter interior soft warm tube (900 lm / 580cm so BEST header stays crisp & NEVER clips!)
-        ( 15.6, 2.55, -352.0,  900.0,  580.0, (255, 228, 186), False),
-        # Discrete Hill Road 2026 Bandra mixed warm-LED/sodium streetlamps spaced 26m apart on grounded steel poles!
-        ( 14.0, 5.40, -361.0, 4400.0, 1250.0, (255, 206, 138), True),
-        ( 14.4, 5.40, -335.0, 4400.0, 1150.0, (255, 216, 156), True),
-        ( 14.6, 5.40, -309.0, 4400.0, 1150.0, (255, 206, 138), True),
+
+    # Authentic 2026 Bandra mixed warm-white LED (3200K) + warm sodium (2400K) pools aligned strictly to
+    # REAL grounded promenade lamps (built into V1_BandraShorelineKit) & REAL 3D BEST shelter roof canopies!
+    promenade_and_shelter_lamps = (
+        (-18.5, 4.90, 265.0, 5200.0, 1450.0, (255, 206, 134)),
+        (-19.0, 4.90, 283.0, 5200.0, 1450.0, (255, 206, 134)),
+        (-18.4, 4.90, 303.0, 5200.0, 1450.0, (255, 206, 134)),
+        (-16.8, 4.90, 325.0, 5200.0, 1450.0, (255, 206, 134)),
+        (-14.2, 4.90, 347.0, 5200.0, 1450.0, (255, 206, 134)),
+        (-10.4, 4.90, 368.0, 5200.0, 1450.0, (255, 206, 134)),
+        # B.J. Road east-side warm LED streetlamp pools gently washing Bandstand apartment bases & roadway
+        ( 22.5, 6.20, 294.0, 5800.0, 2200.0, (255, 214, 152)),
+        ( 23.0, 6.20, 326.0, 5800.0, 2200.0, (255, 214, 152)),
+        ( 23.5, 6.20, 356.0, 5800.0, 2200.0, (255, 214, 152)),
+        # Tucked interior warm tube lights strictly inside each of our 4 real 3D BEST Bus Shelter canopies!
+        ( 15.8, 2.55, -352.0, 1100.0, 620.0, (255, 228, 186)),  # St. Peter's Church shelter
+        (-13.4, 2.55,   28.8, 1100.0, 620.0, (255, 228, 186)),  # Wanton House / Holy Family Hospital shelter
+        ( 30.8, 2.55,  294.0, 1100.0, 620.0, (255, 228, 186)),  # Bandstand SmartDigital shelter
+        ( 14.4, 2.55,  -42.0, 1050.0, 600.0, (255, 224, 178)),  # Mehboob Heritage Red shelter
     )
-    lamp_lens_mat = unreal.load_asset("/Game/Ranwar/StreetFurniture/M_RanwarLampLens.M_RanwarLampLens")
-    sphere_mesh = unreal.load_asset("/Engine/BasicShapes/Sphere.Sphere")
-    cyl_mesh = unreal.load_asset("/Engine/BasicShapes/Cylinder.Cylinder")
-    pole_mat = unreal.load_asset("/Game/Ranwar/V1/Tiles/ranwar-v1/Materials/V2_best_steel_dark.V2_best_steel_dark")
-    lamp_lenses = list(environment.get_editor_property("lamp_lenses") or [])
-    for idx_p, (x_p, h_p, z_p, lm_p, rad_p, col_p, add_fixture_pole) in enumerate(promenade_lamps, 1):
-        # Light hangs 1.4m out over the kerb from the footpath pole (`x_p - 1.4`)
-        light_x = (x_p - 1.4) if add_fixture_pole else x_p
-        pos_p = axes.position((-z_p, -light_x, h_p))
+    for idx_p, (x_p, h_p, z_p, lm_p, rad_p, col_p) in enumerate(promenade_and_shelter_lamps, 1):
+        pos_p = axes.position((-z_p, -x_p, h_p))
         pl = practical_light(actors, spawn, unreal.PointLight, f"Bandstand promenade lamp {idx_p}",
                              "RanwarBandstandLamp", pos_p,
                              lm_p, rad_p, col_p, cast_shadows=False)
         pl.light_component.set_editor_property("max_draw_distance", 9500.0)
         pl.light_component.set_editor_property("max_distance_fade_range", 1200.0)
         night.append(pl)
-        if add_fixture_pole and sphere_mesh is not None and cyl_mesh is not None:
-            # Grounded dark-steel tubular footpath pole (z = 0..5.6m) + horizontal cantilever bracket arm!
-            pole_pos = axes.position((-z_p, -x_p, h_p * 0.52))
-            pole = spawn(actors, unreal.StaticMeshActor, f"Hill Road lamp pole {idx_p}", pole_pos, (0.0, 0.0, 0.0))
-            pole.set_actor_scale3d(unreal.Vector(0.11, 0.11, h_p * 1.04))
-            pole.set_editor_property("tags", ["RanwarBandstandLampPole"])
-            pc = pole.static_mesh_component
-            pc.set_static_mesh(cyl_mesh)
-            pc.set_collision_profile_name("NoCollision", False)
-            pc.set_cast_shadow(True)
-            if pole_mat is not None:
-                pc.set_material(0, pole_mat)
-            arm_pos = axes.position((-z_p, -(x_p - 0.7), h_p + 0.20))
-            arm = spawn(actors, unreal.StaticMeshActor, f"Hill Road lamp arm {idx_p}", arm_pos, (0.0, 90.0, 90.0))
-            arm.set_actor_scale3d(unreal.Vector(0.06, 0.06, 1.45))
-            arm.set_editor_property("tags", ["RanwarBandstandLampPole"])
-            ac = arm.static_mesh_component
-            ac.set_static_mesh(cyl_mesh)
-            ac.set_collision_profile_name("NoCollision", False)
-            ac.set_cast_shadow(False)
-            if pole_mat is not None:
-                ac.set_material(0, pole_mat)
-            globe = spawn(actors, unreal.StaticMeshActor, f"Hill Road lamp globe {idx_p}",
-                          (pos_p[0], pos_p[1], pos_p[2] + 12.0), (0.0, 0.0, 0.0))
-            globe.set_actor_scale3d(unreal.Vector(0.28, 0.20, 0.12))
-            globe.set_editor_property("tags", ["RanwarBandstandLampGlobe"])
-            gc = globe.static_mesh_component
-            gc.set_static_mesh(sphere_mesh)
-            gc.set_collision_profile_name("NoCollision", False)
-            gc.set_cast_shadow(False)
-            if lamp_lens_mat is not None:
-                gc.set_material(0, lamp_lens_mat)
-            lamp_lenses.append(globe)
-    environment.set_editor_property("lamp_lenses", lamp_lenses)
+
+    # FIX #6 (Physically Modeled 3D Compound Lights): Load exact 1:1 physical globe/lantern coordinates
+    # exported by `bandra_compound_lights_kit.py` (`compound_light_anchors.json`) so EVERY compound
+    # PointLight emits directly from its real 3D gate-pillar globe, cast-iron garden lamp post, or lobby sconce!
+    compound_anchor_file = root / "docs/workflows/evidence/hill-road/greybox-map/layers/out/compound_light_anchors.json"
+    compound_count = 0
+    if compound_anchor_file.is_file():
+        cdata = json.loads(compound_anchor_file.read_text(encoding="utf-8"))
+        for cf in cdata.get("fixtures", ()):
+            cx, cz = cf["xz"]
+            ch = float(cf["z"])
+            clm = float(cf.get("candela", 6800.0))
+            crad = float(cf.get("radius_cm", 2100.0))
+            ccol = tuple(int(v) for v in cf.get("rgb", (255, 214, 154)))
+            cpos = axes.position((-cz, -cx, ch))
+            cl = practical_light(actors, spawn, unreal.PointLight, cf["label"], "RanwarCompoundLamp",
+                                 cpos, clm, crad, ccol, cast_shadows=False)
+            cl.light_component.set_editor_property("max_draw_distance", 8000.0)
+            cl.light_component.set_editor_property("max_distance_fade_range", 1200.0)
+            night.append(cl)
+            compound_count += 1
+    else:
+        unreal.log_warning("compound_light_anchors.json missing — no 3D compound light anchors loaded.")
+
+    # FIX #7 (Physically Paired 3D Shopboard Floodlight Down-Wash Pools):
+    # Read real exported 3D signboard floodlight anchors (`shopfront_3d_anchors.json`) and place
+    # clustered downward-aimed warm SpotLights directly below the 3D gooseneck LED floodlight heads
+    # (well-spaced >= 8.5 m so shop rows & footpaths glow warmly with crisp falloff and clean perf!).
+    shop_anchor_file = root / "docs/workflows/evidence/hill-road/greybox-map/layers/out/shopfront_3d_anchors.json"
+    placed_shop_washes = []
+    if shop_anchor_file.is_file():
+        sdata = json.loads(shop_anchor_file.read_text(encoding="utf-8"))
+        for idx_s, sa in enumerate(sdata, 1):
+            sx, sz = float(sa["center_xz"][0]), float(sa["center_xz"][1])
+            nx_s, nz_s = float(sa["normal_xz"][0]), float(sa["normal_xz"][1])
+            tx_s, tz_s = -nz_s, nx_s
+            bw_s = float(sa.get("width_m", 3.2))
+            z_lamp = float(sa.get("z_top", 3.18)) - 0.24
+            in_hero_row = ((-492.0 <= sz <= -462.0) or (-130.0 <= sz <= -104.0) or (12.0 <= sz <= 64.0) or (272.0 <= sz <= 304.0))
+            min_gap = 2.6 if in_hero_row else 9.0
+            if any(math.hypot(sx - px, sz - pz) < min_gap for px, pz in placed_shop_washes):
+                continue
+            # On hero shop rows, mount TWO narrow 48-deg spotlights directly at the 1/4 and 3/4 3D gooseneck
+            # floodlight heads (d = 0.90m) so twin scalloped pools & curved arms shine clearly!
+            offsets = (-0.25 * bw_s, 0.25 * bw_s) if in_hero_row else (0.0,)
+            in_ux, in_uy, _ = axes.position((nz_s, nx_s, 0.0))
+            aim_yaw = math.degrees(math.atan2(in_uy, in_ux))
+            for sub_i, along_off in enumerate(offsets, 1):
+                lx = sx + tx_s * along_off + nx_s * 0.94
+                lz = sz + tz_s * along_off + nz_s * 0.94
+                spos = axes.position((-lz, -lx, z_lamp - 0.06))
+                # Controlled 145 cd downward-pitched wash illuminates the board & pavement without white overhang hotspots!
+                sl = practical_light(actors, spawn, unreal.SpotLight, f"Shopboard 3D floodlight {idx_s}_{sub_i}",
+                                     "RanwarShopSignWash", spos, 145.0 if in_hero_row else 550.0, 560.0, (255, 224, 176), cast_shadows=False)
+                sl.set_actor_rotation(unreal.Rotator(pitch=-26.0 if in_hero_row else -28.0, yaw=aim_yaw), False)
+                sl.light_component.set_editor_property("inner_cone_angle", 36.0 if in_hero_row else 42.0)
+                sl.light_component.set_editor_property("outer_cone_angle", 64.0 if in_hero_row else 74.0)
+                sl.light_component.set_editor_property("max_draw_distance", 6500.0)
+                sl.light_component.set_editor_property("max_distance_fade_range", 900.0)
+                night.append(sl)
+            placed_shop_washes.append((sx, sz))
+            if len(placed_shop_washes) >= 44:
+                break
+
     environment.set_editor_property("streets", night)
+    unreal.log(f"Ranwar v1 night practicals: {len(promenade_and_shelter_lamps)} promenade/shelter, "
+               f"{compound_count} 3D-paired compound fixtures, {len(placed_shop_washes)} 3D-paired shopboard floodlights.")
 
 
 def register_v1_routes(actors, route, traffic, axes, manifest, ground_position):
@@ -784,6 +877,7 @@ def main():
     from install_ranwar_banks import install_ranwar_banks
     from install_ranwar_clear_sky import install_clear_sky
     from install_ranwar_headlamp_optics import install_ranwar_headlamp_optics
+    from install_ranwar_sea_link_lighting import install as install_sea_link_lighting
     from install_ranwar_street_furniture import install_street_furniture
     from install_ranwar_wet_surfaces import install_wet_surfaces
 
@@ -830,6 +924,7 @@ def main():
     parking_source = safe_source(root, "prototype/world/areas/ranwar_v1/parking.json")
     register_v1_parking(route, axes, json.loads(parking_source.read_text(encoding="utf-8")))
     register_wanton_cargo_rickshaw(route, axes, root)
+    register_bandra_curbside_fleet(route, axes, assets)
     import_feeder_pillar(root, mesh_editor)
     if import_detailed_vehicles(root, library_only=True, models=("ErtigaTourM",)) != 1:
         raise RuntimeError("The Ertiga model library import did not produce its driving body and wipers.")
@@ -848,9 +943,10 @@ def main():
     install_clear_sky(actors, CONTENT)
     install_bandra_water(actors, axes, metadata, CONTENT)
     install_ranwar_headlamp_optics()
+    install_sea_link_lighting()
     enable_wagonr_impact_geometry(assets)
     install_street_furniture(actors, axes, root, manifest, metadata)
-    register_wanton_lights(actors, axes)
+    register_wanton_lights(actors, axes, root)
     install_ranwar_banks(actors, axes, root)
 
     if not assets.save_directory(CONTENT, only_if_is_dirty=True, recursive=True) or not editor.save_map(world, LEVEL):

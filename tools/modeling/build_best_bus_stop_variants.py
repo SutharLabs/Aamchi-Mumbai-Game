@@ -54,8 +54,10 @@ def _common_mats(prefix, header_tex="best_stop_header_hill_road.png", advert_tex
         ("glass_tint",  make_pbr_material(f"{prefix}_glass_tint", "#CFE4F0", roughness=0.08, metallic=0.04, alpha=0.20)),
         ("rust_grime",  make_pbr_material(f"{prefix}_rust_grime", "#4A2C1D", roughness=0.90, metallic=0.25)),
         ("wood_teak",   make_pbr_material(f"{prefix}_wood_teak",  "#5D3A22", roughness=0.74, tex_path=TEX_DIR / "timber.jpg")),
-        ("plinth_conc", make_pbr_material(f"{prefix}_plinth", (1.0, 1.0, 1.0), roughness=0.90,
-                                          tex_path=TEX_DIR / "bmc_interlock_pavers.jpg", normal_path=conc_nrm, normal_strength=0.65, uv_scale=(1.4, 1.4))),
+        ("plinth_conc", make_pbr_material(f"{prefix}_plinth", (1.0, 0.80, 0.65), roughness=0.86,
+                                          tex_path=TEX_DIR / "hill_road_pavers.jpg", normal_path=TEX_DIR / "hill_road_pavers_normal.png", normal_strength=0.52, uv_scale=(1.2, 1.2))),
+        ("kerb_stone",  make_pbr_material(f"{prefix}_kerb_stone", (0.72, 0.69, 0.64), roughness=0.88,
+                                          tex_path=TEX_DIR / "concrete.jpg", normal_path=conc_nrm, normal_strength=0.65)),
         ("bmc_yellow",  make_pbr_material(f"{prefix}_yellow", (1.0, 1.0, 1.0), roughness=0.88,
                                           tex_path=TEX_DIR / "bmc_divider_yellow_weathered.jpg", normal_path=conc_nrm, normal_strength=0.75)),
         ("bmc_black",   make_pbr_material(f"{prefix}_black",  (1.0, 1.0, 1.0), roughness=0.92,
@@ -78,14 +80,15 @@ def _common_mats(prefix, header_tex="best_stop_header_hill_road.png", advert_tex
 
 
 def _append_walkable_plinth(ws, wc, w=6.0, d=2.05, h=0.14):
-    """Add interlocking BMC concrete paver plinth + wheelchair end ramps + weathered yellow/black kerb
+    """Add seamless Bandra interlocking-paver shelter floor + wide feathered end & rear transition
+    aprons blending smoothly into the surrounding sidewalk + flush integrated kerbstone headers
     + exact walkable solid collision mesh."""
-    ws.stack([(-0.02, w, 0.02, d), (h, w - 0.04, 0.025, d - 0.04)], "plinth_conc", uv_scale=0.65)
-    for x_hi, x_lo in ((-w * 0.5, -w * 0.5 - 0.72), (w * 0.5, w * 0.5 + 0.72)):
-        pts = ((x_lo, -0.02), (x_hi, -0.02), (x_hi, h), (x_lo, 0.015))
+    ws.stack([(-0.02, w + 0.16, 0.02, d + 0.16), (h + 0.002, w - 0.02, 0.018, d - 0.02)], "plinth_conc", uv_scale=0.55)
+    for x_hi, x_lo in ((-w * 0.5, -w * 0.5 - 1.10), (w * 0.5, w * 0.5 + 1.10)):
+        pts = ((x_lo, -0.02), (x_hi, -0.02), (x_hi, h + 0.002), (x_lo, 0.102))
         for target, mname in ((ws, "plinth_conc"), (wc, "col")):
             m = target.mark()
-            y0, y1 = -d * 0.5, d * 0.5
+            y0, y1 = -d * 0.5 - 0.04, d * 0.5 + 0.04
             vf = [target.bm.verts.new((px, y0, pz)) for px, pz in pts]
             vb = [target.bm.verts.new((px, y1, pz)) for px, pz in pts]
             if x_lo > x_hi:
@@ -95,18 +98,29 @@ def _append_walkable_plinth(ws, wc, w=6.0, d=2.05, h=0.14):
             target.bm.faces.new(list(reversed(vf)))
             target.bm.faces.new(vb)
             _, fs_r = target.since(m)
-            target._paint(fs_r, mname, uv_scale=0.65)
-    # Tactile blister strip + weathered BMC kerbstone blocks
-    ws.chamfer_box((0.0, -d * 0.5 + 0.24, h + 0.005), (w - 0.8, 0.26, 0.010), "bmc_yellow", chamfer=0.003)
+            target._paint(fs_r, mname, uv_scale=0.55)
+    # Gentle rear transition skirt blending seamlessly into rear Bandra footpath!
+    m_rear = ws.mark()
+    pts_rear = ((d * 0.5, -0.02), (d * 0.5 + 0.52, -0.02), (d * 0.5 + 0.52, 0.105), (d * 0.5, h + 0.002))
+    vl = [ws.bm.verts.new((-w * 0.52, py, pz)) for py, pz in pts_rear]
+    vr = [ws.bm.verts.new(( w * 0.52, py, pz)) for py, pz in pts_rear]
+    for k in range(4):
+        ws.bm.faces.new((vl[k], vr[k], vr[(k + 1) % 4], vl[(k + 1) % 4]))
+    ws.bm.faces.new(list(reversed(vl)))
+    ws.bm.faces.new(vr)
+    _, fs_rear = ws.since(m_rear)
+    ws._paint(fs_rear, "plinth_conc", uv_scale=0.55)
+    # Flush tactile blister strip + integrated kerbstone headers along front edge
+    ws.chamfer_box((0.0, -d * 0.5 + 0.24, h + 0.003), (w - 0.8, 0.26, 0.006), "bmc_yellow", chamfer=0.002)
     n_kerb = int((w + 1.44) / 0.72)
     x_k0 = -(n_kerb * 0.72) * 0.5 + 0.36
     for ki in range(n_kerb):
         kx = x_k0 + ki * 0.72
-        kmat = "bmc_yellow" if (ki % 2 == 0) else "bmc_black"
-        kh = 0.085 if ki in (0, n_kerb - 1) else 0.145
-        ws.stack([(-0.02, 0.70, 0.012, 0.18), (kh, 0.69, 0.016, 0.14)], kmat, center=(kx, -d * 0.5 - 0.10))
+        kmat = "kerb_stone" if ki in (0, n_kerb - 1) else ("bmc_yellow" if (ki % 2 == 0) else "bmc_black")
+        kh = 0.125 if ki in (0, n_kerb - 1) else (h + 0.003)
+        ws.stack([(-0.02, 0.71, 0.010, 0.14), (kh, 0.70, 0.014, 0.115)], kmat, center=(kx, -d * 0.5 - 0.07))
     # Walkable solid plinth collision
-    wc.chamfer_box((0.0, 0.0, h * 0.5), (w - 0.04, d - 0.04, h), "col")
+    wc.chamfer_box((0.0, 0.0, h * 0.5), (w - 0.02, d - 0.02, h), "col")
 
 
 def build_variant_heritage_red(collection=None, header_tex="best_stop_header_mehboob.png", advert_tex="best_stop_advert_mehboob.png"):

@@ -1,18 +1,18 @@
 {
-  "sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
+  "sha256": "daadd7f3564f4694932ad7b5735fc50367fc4eec0a2061ac82a9da84f440a631",
   "textures_met_expected_atlas_tile": {
     "Matte Axis Grey panels": {
-      "vertices": 14490,
+      "vertices": 16260,
       "wrong_vertices": 0,
       "incorrect_tiles": []
     },
     "Knees": {
-      "vertices": 16963,
+      "vertices": 18282,
       "wrong_vertices": 0,
       "incorrect_tiles": []
     },
     "Rubber trim": {
-      "vertices": 29488,
+      "vertices": 30377,
       "wrong_vertices": 0,
       "incorrect_tiles": []
     },
@@ -22,7 +22,7 @@
       "incorrect_tiles": []
     },
     "Brightwork": {
-      "vertices": 3063,
+      "vertices": 3071,
       "wrong_vertices": 0,
       "incorrect_tiles": []
     },
@@ -77,5 +77,6 @@
       "incorrect_tiles": []
     }
   },
-  "status": "pass"
+  "status": "pass",
+  "candidate_glb": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\builds\\local\\honda-activa-front-fit\\asset\\MumbaiHondaActiva6G.glb"
 }

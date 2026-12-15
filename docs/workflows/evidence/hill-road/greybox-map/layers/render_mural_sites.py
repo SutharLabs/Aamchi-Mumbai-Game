@@ -78,11 +78,38 @@ def world(scene):
     sky.sun_elevation = math.radians(52.0)
     sky.sun_rotation = math.radians(118.0)
     sky.air_density = 0.9
-    background.inputs["Strength"].default_value = 0.3
-    links.new(sky.outputs["Color"], background.inputs["Color"])
+    sky.sun_disc = False
+    background.inputs["Strength"].default_value = 0.32
+    # The photographs are warm, sunlit Mumbai afternoons; a neutral-warm sky keeps blue skylight from greying the walls.
+    warm = nodes.new("ShaderNodeMix")
+    warm.data_type = "RGBA"
+    warm.blend_type = "MULTIPLY"
+    warm.inputs[0].default_value = 1.0
+    warm.inputs[7].default_value = (1.0, 0.9, 0.78, 1.0)
+    links.new(sky.outputs["Color"], warm.inputs[6])
+    links.new(warm.outputs[2], background.inputs["Color"])
     links.new(background.outputs["Background"], out.inputs["Surface"])
     scene.view_settings.view_transform = "AgX"
-    scene.view_settings.exposure = -0.7
+    scene.view_settings.exposure = -0.35
+    lamp = bpy.data.lights.new("MuralReviewSun", "SUN")
+    lamp.energy = 4.6
+    lamp.color = (1.0, 0.95, 0.87)
+    lamp.angle = math.radians(0.6)
+    sun = bpy.data.objects.new("MuralReviewSun", lamp)
+    scene.collection.objects.link(sun)
+    return sun
+
+
+def aim_sun(sun, site, faces):
+    """Light the photographed face the way the reference photos were lit: sun in front, high and to one side."""
+    spec = site.get("sun", {})
+    face = faces[spec.get("face", 0)]
+    elevation = math.radians(spec.get("elevation", 50.0))
+    offset = math.radians(spec.get("azimuth_offset", 30.0))
+    n = Vector((face.normal[0], -face.normal[1], 0.0))
+    t = Vector((face.tangent[0], -face.tangent[1], 0.0))
+    to_sun = (n * math.cos(offset) + t * math.sin(offset)) * math.cos(elevation) + Vector((0, 0, math.sin(elevation)))
+    sun.rotation_euler = (-to_sun).to_track_quat("-Z", "Y").to_euler()
 
 
 def isolate(eye, radius):
@@ -122,7 +149,7 @@ def main():
     scene.cycles.max_bounces = 5
     scene.render.resolution_x, scene.render.resolution_y = args.width, args.height
     scene.render.image_settings.file_format = "PNG"
-    world(scene)
+    sun = world(scene)
     camera_data = bpy.data.cameras.new("MuralReviewCam")
     camera = bpy.data.objects.new("MuralReviewCam", camera_data)
     scene.collection.objects.link(camera)
@@ -133,13 +160,24 @@ def main():
     for site in data["sites"]:
         if args.sites and site["id"] not in args.sites:
             continue
+        if site.get("context_of"):
+            continue
         faces = sites.resolve_faces(site, sites.load_scene())
+        aim_sun(sun, site, faces)
         bottom, top = site["canvas"]["bottom"], site["canvas"]["top"]
         views = site.get("cameras") or ([dict(site["camera"], name="street")] if site.get("camera") else [])
         for view in views:
+            if "face" in view:
+                face = faces[view["face"]]
+                ex, ez = face.point(view["eye"][0], view["eye"][1])
+                ax, az = face.point(view["aim"][0], view["aim"][1])
+                view = dict(view, eye=[ex, ez, view["eye"][2]], aim=[ax, az, view["aim"][2]])
             camera_data.type = "PERSP"
+            camera_data.clip_start = 0.05
             camera_data.lens_unit = "FOV"
             camera_data.angle_x = math.radians(view.get("fov", 70.0))
+            width, height = view.get("res", (args.width, args.height))
+            scene.render.resolution_x, scene.render.resolution_y = width, height
             eye = Vector((view["eye"][0], -view["eye"][1], view["eye"][2]))
             aim = Vector((view["aim"][0], -view["aim"][1], view["aim"][2]))
             camera.location = eye
@@ -148,6 +186,7 @@ def main():
             scene.render.filepath = str(out / f"{site['id']}_{view['name']}.png")
             bpy.ops.render.render(write_still=True)
         # Straight-on elevation of each canvas face.
+        scene.render.resolution_x, scene.render.resolution_y = args.width, args.height
         for index, face in enumerate(faces):
             mid = (face.span[0] + face.span[1]) / 2
             x, z = face.point(mid, 7.5)
@@ -155,6 +194,7 @@ def main():
             target_x, target_z = face.point(mid, 0.0)
             aim = Vector((target_x, -target_z, (bottom + top) / 2))
             camera_data.type = "ORTHO"
+            camera_data.clip_start = 7.5 - 1.6
             width = face.painted_length + 0.6
             height = top - bottom + 0.6
             aspect = args.width / args.height

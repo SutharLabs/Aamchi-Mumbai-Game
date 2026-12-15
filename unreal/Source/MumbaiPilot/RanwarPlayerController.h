@@ -33,6 +33,7 @@ protected:
     void BeginPlay() override;
     void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
     void SetupInputComponent() override;
+    void UpdateCameraManager(float DeltaSeconds) override;
 
 private:
     enum class EMenuPage : uint8

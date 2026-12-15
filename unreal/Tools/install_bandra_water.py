@@ -21,7 +21,9 @@ float sx = -WaveStrength * (0.11 * cos(w1) + 0.09 * cos(w2) - 0.07 * cos(w3) + f
 float sy = -WaveStrength * (0.14 * cos(w1) - 0.10 * cos(w2) + 0.08 * cos(w3) + fine * (-0.05 * cos(w4) + 0.04 * cos(w5)));
 float3 normal = normalize(float3(sx, sy, 1.0));
 float3 reflected = reflect(-view, normal);
-float glint = pow(saturate(dot(reflected, normalize(LightDirection))), lerp(96.0, 44.0, saturate(WaveStrength - 0.45)));
+float glintPower = lerp(96.0, 44.0, saturate(WaveStrength - 0.45));
+float sunGlint = pow(saturate(dot(reflected, normalize(LightDirection))), glintPower);
+float moonGlint = pow(saturate(dot(reflected, normalize(MoonDirection))), glintPower);
 
 // Non-periodic domain-warped organic coastal whitewater surf visibly wrapping outer tetrapods & basalt (0..28m!)
 float warp = 3.20 * sin(0.08 * pA.x + 0.05 * pA.y + TimeSeconds * 0.32)
@@ -44,11 +46,15 @@ float3 offshoreColor = lerp(deep, reflectedSky, fresnel * 0.74);
 float3 shallow = WaterBase * float3(0.48, 0.84, 0.80);
 float3 sea = lerp(offshoreColor, shallow, shore * (0.56 - 0.22 * fresnel));
 float horizonFade = smoothstep(220.0, 1550.0, UV.x);
-float3 horizonMist = float3(1320.0, 2040.0, 3180.0) * saturate(WaterBase.b / 236.0);
+// Control haze with available sky light independently of the water's pigment.
+float3 horizonMist = lerp(float3(1.8, 2.3, 3.1) + Moonlight * float3(0.4, 0.55, 0.8),
+    float3(1320.0, 2040.0, 3180.0) * DayHazeStrength, ReflectedDaylight * ReflectedDaylight);
 sea = lerp(sea, horizonMist, horizonFade * 0.92);
-float foamLight = dot(WaterBase, float3(0.2126, 0.7152, 0.0722));
-return sea + WaterGlint * glint * lerp(0.45, 1.0, fresnel) * (1.0 - horizonFade * 0.85)
-           + foamLight * float3(6.80, 7.20, 7.00) * foam;
+float3 dayFoam = dot(WaterBase, float3(0.2126, 0.7152, 0.0722)) * float3(6.80, 7.20, 7.00);
+float3 nightFoam = float3(2.7, 3.0, 3.3) + Moonlight * float3(3.0, 3.4, 4.0);
+float3 litFoam = lerp(max(nightFoam - sea, 0.0), dayFoam, ReflectedDaylight);
+return sea + (WaterGlint * sunGlint + MoonGlint * moonGlint) * lerp(0.45, 1.0, fresnel) * (1.0 - horizonFade * 0.85)
+           + litFoam * foam;
 """
 
 
@@ -65,20 +71,9 @@ def register_bandra_shoreline(environment, axes, coast):
     return points
 
 
-def install_bandra_water(actors, axes, metadata, asset_directory):
-    coast = metadata.get("bandra_junction", {}).get("coast")
-    if not coast:
-        return
-    shoreline = coast["shoreline_xz"]
-    if len(shoreline) < 2:
-        raise ValueError("Bandstand shoreline requires at least two mapped points.")
-    environment = next(actor for actor in actors.get_all_level_actors()
-                       if isinstance(actor, unreal.RanwarEnvironment))
+def build_bandra_water_material(material):
     editor = unreal.MaterialEditingLibrary
-    material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
-        "BandraOpenWater", asset_directory, unreal.Material, unreal.MaterialFactoryNew())
-    if not material:
-        raise RuntimeError("Could not create the Bandstand water material.")
+    editor.delete_all_material_expressions(material)
     material.set_editor_property("shading_model", unreal.MaterialShadingModel.MSM_UNLIT)
     material.set_editor_property("two_sided", True)
 
@@ -108,6 +103,11 @@ def install_bandra_water(actors, axes, metadata, asset_directory):
         parameter("LightDirection", (0.0, -1.0, 0.5), 285),
         parameter("WaterGlint", (2700.0, 2220.0, 1770.0), 410),
         parameter("WaveStrength", 0.7, 535),
+        parameter("MoonDirection", (0.0, 0.0, 1.0), 660),
+        parameter("MoonGlint", (0.0, 0.0, 0.0), 785),
+        parameter("ReflectedDaylight", 1.0, 910),
+        parameter("DayHazeStrength", 1.0, 1035),
+        parameter("Moonlight", 0.0, 1160),
     ]
     expression = editor.create_material_expression(material, unreal.MaterialExpressionCustom, -60, -90)
     expression.set_editor_property("description", "Bandstand swell, shallow crests and reflected light")
@@ -127,5 +127,29 @@ def install_bandra_water(actors, axes, metadata, asset_directory):
     editor.recompile_material(material)
     if not unreal.get_editor_subsystem(unreal.EditorAssetSubsystem).save_loaded_asset(material):
         raise RuntimeError("Could not save the Bandstand water material.")
+
+
+def install_bandra_water(actors, axes, metadata, asset_directory):
+    coast = metadata.get("bandra_junction", {}).get("coast")
+    if not coast:
+        return
+    shoreline = coast["shoreline_xz"]
+    if len(shoreline) < 2:
+        raise ValueError("Bandstand shoreline requires at least two mapped points.")
+    environment = next(actor for actor in actors.get_all_level_actors()
+                       if isinstance(actor, unreal.RanwarEnvironment))
+    material = unreal.AssetToolsHelpers.get_asset_tools().create_asset(
+        "BandraOpenWater", asset_directory, unreal.Material, unreal.MaterialFactoryNew())
+    if not material:
+        raise RuntimeError("Could not create the Bandstand water material.")
+    build_bandra_water_material(material)
     register_bandra_shoreline(environment, axes, coast)
     environment.set_editor_property("coast_material", material)
+
+
+if __name__ == "__main__":
+    material = unreal.load_asset("/Game/Ranwar/V1/BandraOpenWater")
+    if not material:
+        raise RuntimeError("Build the Ranwar map before refreshing its water material.")
+    build_bandra_water_material(material)
+    unreal.log("Saved the Bandstand open-water material.")

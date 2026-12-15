@@ -9,7 +9,7 @@ const Car := preload("res://vehicle/phase1_car.gd")
 const CarDriver := preload("res://vehicle/phase1_car_driver.gd")
 const Rickshaw := preload("res://vehicle/phase1_rickshaw.gd")
 const Motorcycle := preload("res://vehicle/phase1_motorcycle.gd")
-const Scooter := preload("res://vehicle/phase1_scooter.gd")
+const Scooter := preload("res://vehicle/activa_6g.gd")
 const TwoWheeler := preload("res://vehicle/phase1_two_wheeler.gd")
 const Fleet := preload("res://vehicle/ranwar_fleet.gd")
 const Walker := preload("res://player.gd")
@@ -45,8 +45,8 @@ var ambient_traffic_enabled := true
 var player := Walker.new()
 var car := Car.new()
 var rickshaw := Rickshaw.new()
-var motorcycle := Motorcycle.new()
-var scooter := Scooter.new()
+var motorcycle: TwoWheeler = Motorcycle.new()
+var scooter: TwoWheeler = Scooter.new()
 var camera := Camera3D.new()
 var hud := Hud.new()
 var dialogue := Dialogue.new()
@@ -66,6 +66,7 @@ var _arrival_intro: ArrivalIntro
 var _arrival_guided := false
 var _player_car_driver: CarDriver
 var _parking_poses: Dictionary[Vehicle, Transform3D] = {}
+var _selectable_bays: Dictionary[Vehicle, Dictionary] = {}
 var _vehicle_keys: Dictionary[Vehicle, bool] = {}
 var _entered_vehicles: Dictionary[Vehicle, bool] = {}
 var _claimed_traffic: Array[Vehicle] = []
@@ -80,6 +81,7 @@ var _pitch := 0.32
 var _camera_target_height := 0.0
 var _manual_look_time := 0.0
 var _interact_requested := false
+var _cycle_requested := false
 var _reset_requested := false
 var _message := ""
 var _message_time := 0.0
@@ -118,6 +120,10 @@ func _ready() -> void:
 	_add_practice_vehicle(rickshaw, "PracticeRickshaw", parking[1])
 	_add_practice_vehicle(motorcycle, "PracticeMotorcycle", parking[2])
 	_add_practice_vehicle(scooter, "PracticeScooter", parking[3])
+	_register_selectable_bay(car, &"hatch")
+	_register_selectable_bay(rickshaw, &"rickshaw")
+	_register_selectable_bay(motorcycle, &"commuter")
+	_register_selectable_bay(scooter, &"scooter")
 	if career != null:
 		_populate_streets(parking)
 		traffic.civilian_limit = 3 if OS.has_feature("mobile") else 4
@@ -155,6 +161,7 @@ func _ready() -> void:
 			local_facilities.append(facility["position"])
 	hud.set_map_geometry(world.map_road_geometry(), world._gully, local_facilities)
 	hud.interact_pressed.connect(_request_interact)
+	hud.vehicle_cycle_pressed.connect(func() -> void: _cycle_requested = true)
 	hud.jump_pressed.connect(player.request_jump)
 	hud.reset_pressed.connect(_request_reset)
 	hud.pause_pressed.connect(func() -> void: pause_requested.emit())
@@ -283,10 +290,14 @@ func _physics_process(delta: float) -> void:
 	if _arrival_intro != null:
 		_update_arrival_intro(delta)
 		return
-	if not _resolve_recovery(delta) and (_interact_requested or Input.is_action_just_pressed(&"interact")):
-		_try_interact()
+	if not _resolve_recovery(delta):
+		if _interact_requested or Input.is_action_just_pressed(&"interact"):
+			_try_interact()
+		elif not driving and (_cycle_requested or Input.is_action_just_pressed(&"cycle_parked_vehicle")):
+			_cycle_parked_vehicle()
 	_reset_requested = false
 	_interact_requested = false
+	_cycle_requested = false
 	var intent := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	if hud.move_axis.length_squared() > intent.length_squared():
 		intent = hud.move_axis
@@ -305,6 +316,7 @@ func _physics_process(delta: float) -> void:
 	var speed := 0.0
 	var vehicle_label := ""
 	var can_interact := false
+	var can_cycle := false
 	if driving:
 		speed = active_vehicle.get_speed_mps()
 		vehicle_label = active_vehicle.vehicle_label
@@ -323,10 +335,14 @@ func _physics_process(delta: float) -> void:
 					prompt = "Ask Anjali about work"
 			elif nearby is Vehicle:
 				prompt = _entry_prompt(nearby)
+				can_cycle = _can_cycle_parked_vehicle(nearby)
+				if can_cycle and not hud.touch_enabled:
+					prompt += " · %s changes model" % hud.vehicle_cycle_hint()
 		can_interact = not prompt.is_empty()
 	if _message_time > 0.0 and not _message_is_dialogue:
 		prompt = _message
 		can_interact = false
+	hud.set_vehicle_cycle_available(can_cycle)
 	var objective := delivery.objective(_actor_position()) if delivery != null else ""
 	if objective.is_empty() and _first_arrival and delivery.flow.state == Delivery.OFFER and delivery.target().is_finite():
 		objective = "Find work at the Hill Road job board · %d m" % roundi(_actor_position().distance_to(delivery.target()))
@@ -496,6 +512,69 @@ func _nearby_vehicle() -> Vehicle:
 			best = candidate
 			distance_limit = distance
 	return best
+
+
+func _register_selectable_bay(vehicle: Vehicle, kind: StringName) -> void:
+	var options: Array[StringName] = []
+	for candidate: StringName in Fleet.PARKED_VARIANTS[kind]:
+		if Fleet.LicensedVisual.exists_for(candidate):
+			options.append(candidate)
+	if not options.is_empty():
+		_selectable_bays[vehicle] = {"kind": kind, "options": options, "index": 0}
+
+
+func _can_cycle_parked_vehicle(vehicle: Vehicle) -> bool:
+	return is_instance_valid(vehicle) and _selectable_bays.has(vehicle) \
+		and vehicle.global_position.distance_squared_to(_parking_poses[vehicle].origin) < 0.65
+
+
+func _cycle_parked_vehicle() -> void:
+	if not player.can_interact():
+		return
+	var current := _nearby_vehicle()
+	if not _can_cycle_parked_vehicle(current) or not _can_reach(current, Vector3.UP * 0.3):
+		return
+	var bay: Dictionary = _selectable_bays[current]
+	var options: Array = bay["options"]
+	var index := (int(bay["index"]) + 1) % (options.size() + 1)
+	var next := Fleet.create(bay["kind"]) if index == 0 else Fleet.create_licensed(options[index - 1])
+	if next == null:
+		_show_message("This model is unavailable")
+		return
+	var pose := _parking_poses[current]
+	if not _bay_fits(next, current, pose):
+		next.free()
+		_show_message("Move away from the parking bay first")
+		return
+	var node_name := String(current.name)
+	var with_key := bool(_vehicle_keys[current])
+	_parking_poses.erase(current)
+	_vehicle_keys.erase(current)
+	_entered_vehicles.erase(current)
+	_selectable_bays.erase(current)
+	remove_child(current)
+	current.queue_free()
+	_add_practice_vehicle(next, node_name, pose, with_key)
+	bay["index"] = index
+	_selectable_bays[next] = bay
+	match bay["kind"]:
+		&"hatch": car = next as Car
+		&"rickshaw": rickshaw = next as Rickshaw
+		&"commuter": motorcycle = next as TwoWheeler
+		&"scooter": scooter = next as TwoWheeler
+	_show_message(next.vehicle_label)
+
+
+func _bay_fits(next: Vehicle, current: Vehicle, pose: Transform3D) -> bool:
+	var collider := next.get_node("ChassisCollision") as CollisionShape3D
+	var shape := collider.shape.duplicate() as BoxShape3D
+	shape.size.y -= 0.10
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = shape
+	query.transform = pose * collider.transform.translated_local(Vector3.UP * 0.05)
+	query.collision_mask = STREET_SOLIDS
+	query.exclude = [current.get_rid()]
+	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
 func _entry_prompt(vehicle: Vehicle) -> String:
@@ -684,6 +763,7 @@ func _seat_player_in_car(vehicle: Car) -> void:
 		vehicle.add_child(_player_car_driver)
 	else:
 		_player_car_driver.reparent(vehicle, false)
+	_player_car_driver.fit(vehicle.licensed_visual)
 	_player_car_driver.show()
 
 

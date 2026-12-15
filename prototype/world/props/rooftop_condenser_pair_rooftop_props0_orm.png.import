@@ -2,13 +2,10 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfdxbypt6vgdm"
+uid="uid://ddvagsox7qael"
 path="res://.godot/imported/rooftop_condenser_pair_rooftop_props0_orm.png-71bb6d6de672ec44d6935e56396b7efc.ctex"
 metadata={
 "vram_texture": false
-}
-generator_parameters={
-"md5": "d31b4454cd6376655f640cf52f1429f9"
 }
 
 [deps]
@@ -26,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

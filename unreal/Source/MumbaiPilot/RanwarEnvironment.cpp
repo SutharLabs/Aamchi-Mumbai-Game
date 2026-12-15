@@ -18,6 +18,8 @@
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "GameFramework/Pawn.h"
+#include "GameFramework/PlayerController.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialParameterCollection.h"
 #include "Materials/MaterialParameterCollectionInstance.h"
@@ -28,6 +30,9 @@
 namespace
 {
     constexpr double MinutesPerDay = 1440.0;
+    constexpr double PracticalLookAheadSeconds = 1.6;
+    constexpr double MaxPracticalLookAhead = 4500.0;
+
     void PrepareBackdrop(UPrimitiveComponent& Component)
     {
         Component.SetCollisionEnabled(ECollisionEnabled::NoCollision);
@@ -35,45 +40,12 @@ namespace
         Component.SetCastShadow(false);
     }
 
-    void CaptureIntensities(const TArray<TObjectPtr<ALight>>& Lights, TArray<float>& Intensities)
-    {
-        for (ALight* Light : Lights)
-        {
-            ULightComponent* Component = IsValid(Light) ? Light->GetLightComponent() : nullptr;
-            Intensities.Add(Component ? Component->Intensity : 0.0f);
-            if (Component && (Light->ActorHasTag(TEXT("RanwarStreetLight"))
-                || Light->ActorHasTag(TEXT("RanwarShopLight")) || Light->ActorHasTag(TEXT("RanwarWantonPractical"))))
-            {
-                FLinearColor Color = Component->GetLightColor();
-                // Older Unreal Python imports serialized these warm lamps with red and blue exchanged.
-                if (Color.B > Color.R)
-                {
-                    Swap(Color.R, Color.B);
-                    Component->SetLightColor(Color);
-                }
-            }
-        }
-    }
-
-    void ApplyLights(const TArray<TObjectPtr<ALight>>& Lights, const TArray<float>& Intensities, float Weight)
-    {
-        for (int32 Index = 0; Index < Lights.Num(); ++Index)
-        {
-            if (ALight* Light = Lights[Index]; IsValid(Light) && Light->GetLightComponent())
-            {
-                ULightComponent* Component = Light->GetLightComponent();
-                const float Intensity = Intensities[Index] * Weight;
-                Component->SetVisibility(Intensity > 3.0f);
-                Component->SetIntensity(Intensity);
-            }
-        }
-    }
 }
 
 ARanwarEnvironment::ARanwarEnvironment()
 {
     PrimaryActorTick.bCanEverTick = true;
-    PrimaryActorTick.TickInterval = 0.25f;
+    PrimaryActorTick.TickInterval = 0.10f;
     RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("EnvironmentOrigin"));
     ClearSky = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ClearSky"));
     ClearSky->SetupAttachment(RootComponent);
@@ -134,14 +106,29 @@ APostProcessVolume* ARanwarEnvironment::CreateExposure(UWorld& World)
 void ARanwarEnvironment::BeginPlay()
 {
     Super::BeginPlay();
-    CaptureIntensities(Streets, StreetPeak);
-    CaptureIntensities(Interiors, InnerPeak);
+    RegisterPracticalLights(Streets, true);
+    RegisterPracticalLights(Interiors, false);
+    if (Sun)
+    {
+        auto* Light = CastChecked<UDirectionalLightComponent>(Sun->GetLightComponent());
+        Light->SetDynamicShadowDistanceMovableLight(18000.0f);
+        Light->SetDynamicShadowCascades(4);
+        Light->SetCascadeDistributionExponent(2.6f);
+        Light->SetShadowDistanceFadeoutFraction(0.22f);
+    }
+    if (CoastalNightFill)
+    {
+        ULightComponent* Light = CoastalNightFill->GetLightComponent();
+        CoastalNightPeak = Light->Intensity;
+        Light->SetLightColor(FLinearColor(0.27f, 0.42f, 1.0f), true);
+    }
     if (MoonFill)
     {
         auto* Light = CastChecked<UDirectionalLightComponent>(MoonFill->GetLightComponent());
         Light->SetLightColor(FLinearColor::FromSRGBColor(FColor(181, 196, 222)));
         Light->SetDynamicShadowDistanceMovableLight(5200.0f);
         Light->SetDynamicShadowCascades(2);
+        Light->SetShadowDistanceFadeoutFraction(0.24f);
     }
     if (Sky)
     {
@@ -205,8 +192,7 @@ void ARanwarEnvironment::BeginPlay()
     double Preview = 0.0;
     if (FParse::Value(FCommandLine::Get(), TEXT("RanwarTime="), Preview) && FMath::IsFinite(Preview))
     {
-        bAdvanceClock = false;
-        SetActorTickEnabled(false);
+        PauseClock();
         SetTimeMinutes(Preview);
         return;
     }
@@ -219,9 +205,85 @@ void ARanwarEnvironment::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     if (bAdvanceClock)
     {
-        const double Next = Minutes + DeltaSeconds;
-        DaysPassed += FMath::FloorToInt(Next / MinutesPerDay);
-        SetTimeMinutes(Next);
+        ClockElapsed += DeltaSeconds;
+        if (ClockElapsed >= 0.25f)
+        {
+            const double Next = Minutes + ClockElapsed;
+            ClockElapsed = 0.0f;
+            DaysPassed += FMath::FloorToInt(Next / MinutesPerDay);
+            SetTimeMinutes(Next);
+            return;
+        }
+    }
+    UpdatePracticalLights();
+}
+
+void ARanwarEnvironment::RegisterPracticalLights(const TArray<TObjectPtr<ALight>>& Lights, bool bStreet)
+{
+    for (ALight* Light : Lights)
+    {
+        ULightComponent* Component = IsValid(Light) ? Light->GetLightComponent() : nullptr;
+        if (!Component)
+        {
+            continue;
+        }
+        if (Light->ActorHasTag(TEXT("RanwarStreetLight")) || Light->ActorHasTag(TEXT("RanwarShopLight"))
+            || Light->ActorHasTag(TEXT("RanwarWantonPractical")))
+        {
+            FLinearColor Color = Component->GetLightColor();
+            // Older Unreal Python imports serialized these warm lamps with red and blue exchanged.
+            if (Color.B > Color.R)
+            {
+                Swap(Color.R, Color.B);
+                Component->SetLightColor(Color);
+            }
+        }
+
+        // Large exterior floods already have longer ranges than small shop accents.
+        const float AuthoredDistance = Component->MaxDrawDistance;
+        const float FadeStart = FMath::Max(bStreet ? 8200.0f : 3600.0f, AuthoredDistance + 1800.0f);
+        const float FadeEnd = FadeStart + (bStreet ? 5600.0f : 3300.0f);
+        PracticalLights.Add({Component, Component->Intensity, FadeStart, FadeEnd, bStreet});
+        // Keep a renderer-side limit beyond the furthest look-ahead and chase-camera allowance.
+        Component->SetMaxDrawDistance(FadeEnd + MaxPracticalLookAhead + 2500.0);
+        Component->SetMaxDistanceFadeRange(2200.0f);
+    }
+}
+
+void ARanwarEnvironment::UpdatePracticalLights()
+{
+    const APlayerController* Controller = GetWorld()->GetFirstPlayerController();
+    FVector Eye = FVector::ZeroVector;
+    FRotator ViewRotation;
+    if (Controller)
+    {
+        Controller->GetPlayerViewPoint(Eye, ViewRotation);
+    }
+    // A detached view (for example a scripted camera) follows its own visible area.
+    const APawn* Pawn = Controller && Controller->GetViewTarget() == Controller->GetPawn()
+        ? Controller->GetPawn() : nullptr;
+    const FVector Start = Pawn ? Pawn->GetActorLocation() : Eye;
+    const FVector LookAhead = Pawn
+        ? (Pawn->GetVelocity() * PracticalLookAheadSeconds).GetClampedToMaxSize2D(MaxPracticalLookAhead)
+        : FVector::ZeroVector;
+    const FVector End = Start + LookAhead;
+
+    for (const FPracticalLight& Light : PracticalLights)
+    {
+        ULightComponent* Component = Light.Component.Get();
+        if (!Component)
+        {
+            continue;
+        }
+        const FVector Location = Component->GetComponentLocation();
+        const double Distance = FMath::Min(FVector::Dist(Location, Eye),
+            FVector::Dist(Location, FMath::ClosestPointOnSegment(Location, Start, End)));
+        const float Fade = 1.0f - FMath::SmoothStep(Light.FadeStart, Light.FadeEnd, static_cast<float>(Distance));
+        const float Weight = Light.bStreet ? NightLightWeight * 24.0f : InteriorLightWeight;
+        const float Intensity = Light.PeakIntensity * Weight * Fade;
+        // Keep a light registered through the fade. Only detach its render proxy near zero.
+        Component->SetVisibility(Intensity > 1.0f);
+        Component->SetIntensity(Intensity);
     }
 }
 
@@ -239,6 +301,14 @@ void ARanwarEnvironment::SetCalendarDate(FDateTime Value)
     StartDate = Value.GetDate();
     DaysPassed = 0;
     ApplyEnvironment();
+}
+
+void ARanwarEnvironment::RecaptureSkyNow()
+{
+    if (Sky && Sky->GetLightComponent())
+    {
+        Sky->GetLightComponent()->RecaptureSky();
+    }
 }
 
 void ARanwarEnvironment::BuildCoastalWater()
@@ -402,13 +472,10 @@ void ARanwarEnvironment::ApplyEnvironment()
         Sun->SetActorRotation((-SunDirection).Rotation());
         if (UDirectionalLightComponent* DirLight = Cast<UDirectionalLightComponent>(Sun->GetLightComponent()))
         {
-            DirLight->SetDynamicShadowDistanceMovableLight(18000.0f);
-            DirLight->SetDynamicShadowCascades(4);
-            DirLight->SetCascadeDistributionExponent(2.6f);
             // Authentic Monsoon overcast: soft 20% diffused sky sun with ZERO hard shadows; crisp warm 95k-lux clear sun!
             DirLight->SetIntensity(95000.0f * Day * FMath::Lerp(1.0f, 0.20f, Weather.Monsoon));
-            DirLight->SetTemperature(FMath::Lerp(5350.0f + 950.0f * Weather.Monsoon, 3300.0f, Twilight));
-            DirLight->SetCastShadows(Day > 0.11f && Weather.Monsoon < 0.55f);
+            DirLight->SetTemperature(FMath::Lerp(5350.0f + 950.0f * Weather.Monsoon, 3900.0f, Twilight));
+            DirLight->SetCastShadows(Day > 0.0f && Weather.Monsoon < 0.55f);
         }
     }
     const FVector& MoonDirection = Weather.Moon;
@@ -428,11 +495,12 @@ void ARanwarEnvironment::ApplyEnvironment()
         Light->SetIntensity(135.0f * MoonStrength);
         Light->SetCastShadows(MoonStrength > 0.32f);
     }
-    if (ClearSky)
+    if (CoastalNightFill)
     {
-        // Hide opaque BandraClearSky sphere BEFORE SkyLight recapture during daytime & Monsoon so native
-        // physical ASkyAtmosphere + 3D AVolumetricCloud render unobstructed, and enable at night for skyglow/stars/moon!
-        ClearSky->SetVisibility(Day < 0.15f);
+        const float CoastalNight = (1.0f - FMath::SmoothStep(-0.14f, 0.13f, Elevation))
+            * FMath::Lerp(1.0f, 0.6f, Weather.Monsoon);
+        CoastalNightFill->GetLightComponent()->SetIntensity(
+            CoastalNightPeak * CoastalNight * FMath::Lerp(0.80f, 1.20f, MoonStrength));
     }
     if (Atmosphere)
     {
@@ -458,19 +526,14 @@ void ARanwarEnvironment::ApplyEnvironment()
         USkyLightComponent* Light = Sky->GetLightComponent();
         Light->bLowerHemisphereIsBlack = false;
         Light->SetLowerHemisphereColor(FMath::Lerp(
-            FLinearColor(0.14f, 0.11f, 0.09f, 1.0f),
+            FLinearColor(0.08f, 0.11f, 0.17f, 1.0f),
             FLinearColor(0.38f, 0.34f, 0.28f, 1.0f),
             Day));
         Light->SetLightColor(FMath::Lerp(
-            FLinearColor(0.84f, 0.85f, 0.94f),
+            FLinearColor(0.76f, 0.84f, 1.00f),
             FLinearColor(1.0f, 0.94f, 0.85f),
             Day));
-        Light->SetIntensity(FMath::Lerp(0.18f + 0.08f * MoonStrength, FMath::Lerp(1.15f, 1.65f, Weather.Monsoon), Day));
-        if (FMath::Abs(Day - LastSkyCaptureDay) > 0.05f)
-        {
-            LastSkyCaptureDay = Day;
-            Light->RecaptureSky();
-        }
+        Light->SetIntensity(FMath::Lerp(0.30f + 0.12f * MoonStrength, FMath::Lerp(1.15f, 1.65f, Weather.Monsoon), Day));
     }
     if (Haze)
     {
@@ -481,7 +544,7 @@ void ARanwarEnvironment::ApplyEnvironment()
         Fog->SetFogMaxOpacity(FMath::Lerp(0.20f, 0.28f + 0.42f * Weather.Monsoon, Day));
         const FLinearColor DayHaze = FMath::Lerp(FLinearColor(0.76f, 0.78f, 0.80f),
             FLinearColor(0.58f, 0.62f, 0.68f), Weather.Monsoon);
-        Fog->SetFogInscatteringColor(FMath::Lerp(FLinearColor(0.042f, 0.030f, 0.024f),
+        Fog->SetFogInscatteringColor(FMath::Lerp(FLinearColor(0.028f, 0.033f, 0.048f),
             DayHaze, Day));
     }
     if (Exposure)
@@ -494,8 +557,14 @@ void ARanwarEnvironment::ApplyEnvironment()
         // Monsoon day: +0.62 EV -> authentic daytime overcast storm (luma 85-105, bright grey sky 150-185, mirror puddles!)
         // Night: +2.15 EV -> rich dark coastal night with vibrant warm sodium pools & <3% crushed black!
         const float DayBias = FMath::Lerp(0.94f, 0.62f, Weather.Monsoon);
-        Camera.AutoExposureBias = FMath::Lerp(2.15f, DayBias, Day);
-        Camera.BloomIntensity = FMath::Lerp(0.38f, 0.14f, Day);
+        Camera.AutoExposureBias = FMath::Lerp(2.15f, DayBias, Day) + 0.11f * Darkness;
+        Camera.BloomIntensity = FMath::Lerp(0.38f, 0.14f, Day) - 0.06f * Darkness;
+        // Lift and cool the lowest tones as evening progresses. Fixture highlights keep their authored color.
+        Camera.bOverride_ColorGammaShadows = true;
+        Camera.ColorGammaShadows = FVector4(1.0f + 0.05f * Darkness, 1.0f + 0.08f * Darkness,
+            1.0f + 0.20f * Darkness, 1.0f);
+        Camera.bOverride_ColorSaturationShadows = true;
+        Camera.ColorSaturationShadows = FVector4(1.0f, 1.0f, 1.0f, 1.0f - 0.18f * Darkness);
         Camera.bOverride_WhiteTemp = true;
         Camera.WhiteTemp = FMath::Lerp(6350.0f, 6750.0f, Weather.Monsoon);
         Camera.bOverride_LocalExposureShadowContrastScale = true;
@@ -521,13 +590,15 @@ void ARanwarEnvironment::ApplyEnvironment()
     }
     if (ClearSkyFinish)
     {
-        // BandraClearSky is BLEND_Opaque is_sky NIGHT-ONLY (physical cd/m^2 Mumbai coastal urban skyglow + stars + moon)
-        const bool bShowMoon = Elevation <= 0.0f;
+        // One sky pass draws the atmosphere throughout the day. Each celestial contribution fades independently.
         const FLinearColor MoonDisc = FMath::Lerp(FLinearColor(2200.0f, 1850.0f, 1380.0f),
             FLinearColor(2800.0f, 2650.0f, 2380.0f), MoonThroughAir) * MoonVisibility * MoonPhase;
-        ClearSkyFinish->SetVectorParameterValue(TEXT("SunDirection"), FLinearColor(bShowMoon ? MoonDirection : SunDirection));
-        ClearSkyFinish->SetVectorParameterValue(TEXT("SunDisc"), bShowMoon ? MoonDisc : FLinearColor::Black);
-        const float StarVis = Darkness * (1.0f - 0.75f * Weather.Monsoon);
+        ClearSkyFinish->SetVectorParameterValue(TEXT("SunDirection"), FLinearColor(SunDirection));
+        ClearSkyFinish->SetVectorParameterValue(TEXT("MoonDirection"), FLinearColor(MoonDirection));
+        ClearSkyFinish->SetVectorParameterValue(TEXT("MoonDisc"), MoonDisc);
+        const float WeatherVisibility = 1.0f - 0.75f * Weather.Monsoon;
+        const float StarVis = (1.0f - FMath::SmoothStep(-0.19f, -0.045f, Elevation)) * WeatherVisibility;
+        ClearSkyFinish->SetScalarParameterValue(TEXT("SkyglowOpacity"), Darkness * WeatherVisibility);
         ClearSkyFinish->SetScalarParameterValue(TEXT("StarOpacity"), StarVis);
     }
     if (CloudFinish)
@@ -548,14 +619,18 @@ void ARanwarEnvironment::ApplyEnvironment()
         CoastalWater->SetRelativeLocation(FVector(0.0, 0.0, Tide));
         const FLinearColor DeepDay = FMath::Lerp(FLinearColor(72.0f, 206.0f, 236.0f),
             FLinearColor(92.0f, 162.0f, 168.0f), Weather.Monsoon);
-        // Subtle midnight indigo-teal Arabian Sea reflection floor (14-28 cd/m^2) + physical silver moonlight path!
-        const FLinearColor NightSea = FLinearColor(12.0f, 18.0f, 30.0f);
+        const FLinearColor NightSea = FLinearColor(1.4f, 2.0f, 3.2f);
         const FLinearColor WaterColor = FMath::Lerp(NightSea, DeepDay, ClearDay);
         CoastFinish->SetVectorParameterValue(TEXT("WaterBase"), WaterColor);
-        CoastFinish->SetVectorParameterValue(TEXT("LightDirection"), FLinearColor(Elevation > 0.0f ? SunDirection : MoonDirection));
+        CoastFinish->SetScalarParameterValue(TEXT("ReflectedDaylight"), ClearDay);
+        CoastFinish->SetScalarParameterValue(TEXT("DayHazeStrength"), DeepDay.B / 236.0f);
+        CoastFinish->SetScalarParameterValue(TEXT("Moonlight"), MoonStrength);
+        CoastFinish->SetVectorParameterValue(TEXT("LightDirection"), FLinearColor(SunDirection));
+        CoastFinish->SetVectorParameterValue(TEXT("MoonDirection"), FLinearColor(MoonDirection));
         CoastFinish->SetVectorParameterValue(TEXT("WaterGlint"),
-            FLinearColor(2700.0f, 2220.0f, 1770.0f) * Day * (1.0f - 0.81f * Weather.Monsoon)
-            + FLinearColor(340.0f, 390.0f, 520.0f) * FMath::Max(MoonStrength, Darkness * 0.45f));
+            FLinearColor(2700.0f, 2220.0f, 1770.0f) * Day * (1.0f - 0.81f * Weather.Monsoon));
+        CoastFinish->SetVectorParameterValue(TEXT("MoonGlint"),
+            FLinearColor(82.0f, 94.0f, 115.0f) * MoonVisibility * MoonPhase);
         CoastFinish->SetScalarParameterValue(TEXT("WaveStrength"), FMath::Lerp(0.7f, 1.55f, Weather.Monsoon));
     }
     if (LampLensFinish)
@@ -575,8 +650,16 @@ void ARanwarEnvironment::ApplyEnvironment()
             Parameters->SetScalarParameterValue(TEXT("NightWindows"), Lamps);
         }
     }
-    // Realistic discrete warm 2100K sodium Mumbai streetlamp pools (24x physical candela -> crisp vibrant
-    // pools luma 24-34 on Hill Rd & Bandstand Promenade without road-wide amber flood or white canopy blowout!)
-    ApplyLights(Streets, StreetPeak, Lamps * 24.0f);
-    ApplyLights(Interiors, InnerPeak, FMath::Lerp(2.80f, 1.0f, Day * Day));
+    InteriorLightWeight = FMath::Lerp(2.80f, 1.0f, Day * Day);
+    UpdatePracticalLights();
+    if (Sky)
+    {
+        USkyLightComponent* Light = Sky->GetLightComponent();
+        // The movable gameplay sky uses time-sliced capture. Keep a fallback for maps with it disabled.
+        if (!Light->IsRealTimeCaptureEnabled() && FMath::Abs(Day - LastSkyCaptureDay) > 0.05f)
+        {
+            LastSkyCaptureDay = Day;
+            Light->RecaptureSky();
+        }
+    }
 }

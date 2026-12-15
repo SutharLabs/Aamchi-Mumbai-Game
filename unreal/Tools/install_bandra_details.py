@@ -124,10 +124,15 @@ def install_bandra_details(actors, axes):
             mesh_editor = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
             simple_shapes = max(0, mesh_editor.get_simple_collision_count(mesh))
             simple_shapes += max(0, mesh_editor.get_convex_collision_count(mesh))
-            complexity = mesh_editor.get_collision_complexity(mesh)
-            if simple_shapes > 0 and complexity != unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE:
-                detail.static_mesh_component.set_collision_profile_name("BlockAll")
-                unreal.log(f"{label}: enabled {simple_shapes} existing simple collision shapes.")
+            if simple_shapes == 0:
+                mesh_editor.add_simple_collisions(mesh, unreal.ScriptingCollisionShapeType.BOX)
+                body = mesh.get_editor_property("body_setup")
+                if body is not None:
+                    body.set_editor_property("collision_trace_flag", unreal.CollisionTraceFlag.CTF_USE_DEFAULT)
+                assets.save_loaded_asset(mesh)
+                simple_shapes = max(1, mesh_editor.get_simple_collision_count(mesh))
+            detail.static_mesh_component.set_collision_profile_name("BlockAll")
+            unreal.log(f"{label}: enforced solid BlockAll collision ({simple_shapes} simple shape(s)).")
         detail.set_editor_property("tags", ["RanwarBandraDetail"])
         installed.append(detail)
         unreal.log(f"Bandra detail: {label}, {mesh.get_name()}, scale {scale:.2f}, grounded at {support[0]}.")

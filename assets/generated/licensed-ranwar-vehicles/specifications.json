@@ -1,0 +1,328 @@
+{
+  "schema_version": 1,
+  "vehicles": {
+    "hindustan-ambassador": {
+      "label": "Hindustan Ambassador",
+      "family": "Hatchback",
+      "dimensions_m": [
+        4.325,
+        1.662,
+        1.593
+      ],
+      "mass_kg": 1200,
+      "wheelbase_m": 2.464,
+      "wheel_radii_m": [
+        0.3225,
+        0.3225
+      ],
+      "speed_kph": 118,
+      "reverse_kph": 16,
+      "launch_mps2": 2.3,
+      "brake_mps2": 6.5,
+      "grip": 0.8,
+      "steer_degrees": 33,
+      "reference": "https://sb952effb4c14a0dc.jimcontent.com/download/version/1700345579/module/9690882382/name/Hindustan%20Ambassador%20Specs.pdf",
+      "note": "Classic diesel dimensions and kerb mass. Speed and acceleration are gameplay calibration."
+    },
+    "tata-nano": {
+      "label": "Tata Nano",
+      "family": "Hatchback",
+      "dimensions_m": [
+        3.099,
+        1.495,
+        1.652
+      ],
+      "mass_kg": 635,
+      "wheelbase_m": 2.23,
+      "wheel_radii_m": [
+        0.2469,
+        0.25315
+      ],
+      "speed_kph": 105,
+      "reverse_kph": 14,
+      "launch_mps2": 2.15,
+      "brake_mps2": 6,
+      "grip": 0.78,
+      "steer_degrees": 34,
+      "reference": "https://manualzz.com/doc/23245433/tata-nano-car-owner-s-manual",
+      "note": "635 kg trim, road speed and original staggered 12-inch tires from the Tata manual. Launch, braking and grip are tuned."
+    },
+    "mahindra-thar": {
+      "label": "Mahindra Thar 4×4",
+      "family": "Hatchback",
+      "dimensions_m": [
+        3.985,
+        1.855,
+        1.844
+      ],
+      "mass_kg": 1760,
+      "wheelbase_m": 2.45,
+      "wheel_radii_m": [
+        0.39435,
+        0.39435
+      ],
+      "speed_kph": 148,
+      "reverse_kph": 20,
+      "launch_mps2": 3.25,
+      "brake_mps2": 7,
+      "grip": 0.84,
+      "steer_degrees": 34,
+      "reference": "https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dwa8e64060/brochure/Thar%20Brochure.pdf",
+      "note": "LX wheelbase and 255/65 R18 tires from the brochure. Mass and performance represent a tuned diesel 4WD approximation."
+    },
+    "tvs-jupiter-grande": {
+      "label": "TVS Jupiter Grande",
+      "family": "Scooter",
+      "dimensions_m": [
+        1.834,
+        0.65,
+        1.115
+      ],
+      "mass_kg": 108,
+      "wheelbase_m": 1.275,
+      "wheel_radii_m": [
+        0.2334,
+        0.2334
+      ],
+      "speed_kph": 78,
+      "reverse_kph": 5,
+      "launch_mps2": 2.3,
+      "brake_mps2": 5.7,
+      "grip": 0.79,
+      "steer_degrees": 29,
+      "reference": "https://www.tvsmotor.com/-/media/Feature/Owners/User-Manual/OM_Jupiter-Grande-New_BSIV_Rev-0_SBT.pdf?hash=8164F90D4FDC2407167C7CF7B8C33895&la=en",
+      "note": "Grande BS-IV manufacturer manual gives 108 kg, 1275 mm and about 78 km/h. Reverse is low-speed foot paddling."
+    },
+    "yamaha-rx100": {
+      "label": "Yamaha RX100",
+      "family": "Motorcycle",
+      "dimensions_m": [
+        1.975,
+        0.745,
+        1.08
+      ],
+      "mass_kg": 103,
+      "wheelbase_m": 1.24,
+      "wheel_radii_m": [
+        0.2921,
+        0.29845
+      ],
+      "speed_kph": 104,
+      "reverse_kph": 5,
+      "launch_mps2": 3.15,
+      "brake_mps2": 5.4,
+      "grip": 0.79,
+      "steer_degrees": 28,
+      "reference": "https://www.manualslib.com/manual/4061043/Yamaha-Rx100.html",
+      "note": "Indian handbook wheel and chassis dimensions. Dry-to-wet mass and performance are estimates. Reverse is low-speed foot paddling."
+    },
+    "pulsar-135-ls-2": {
+      "label": "Bajaj Pulsar 135 LS",
+      "family": "Motorcycle",
+      "dimensions_m": [
+        1.995,
+        0.765,
+        1.045
+      ],
+      "mass_kg": 122,
+      "wheelbase_m": 1.325,
+      "wheel_radii_m": [
+        0.28575,
+        0.3059
+      ],
+      "speed_kph": 112,
+      "reverse_kph": 5,
+      "launch_mps2": 3.25,
+      "brake_mps2": 6.4,
+      "grip": 0.83,
+      "steer_degrees": 29,
+      "reference": "https://www.bajajauto.com/pdf/pulsar_135.pdf",
+      "note": "Bajaj BS IV manual mass, wheelbase and tire dimensions. 112 km/h is a dealer-reported figure. Launch and traction are gameplay calibration."
+    },
+    "royal-enfield-classic-350": {
+      "label": "Royal Enfield Classic 350",
+      "family": "Motorcycle",
+      "dimensions_m": [
+        2.145,
+        0.785,
+        1.09
+      ],
+      "mass_kg": 195,
+      "wheelbase_m": 1.39,
+      "wheel_radii_m": [
+        0.3313,
+        0.3246
+      ],
+      "speed_kph": 115,
+      "reverse_kph": 5,
+      "launch_mps2": 2.8,
+      "brake_mps2": 6.6,
+      "grip": 0.84,
+      "steer_degrees": 29,
+      "reference": "https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-classic-350-technical-specifications-india-eng.pdf",
+      "note": "J-series road geometry and running mass. Speed and launch are calibrated gameplay targets."
+    },
+    "bhushan-rickshaw": {
+      "label": "Mumbai Black-and-Yellow Auto Rickshaw",
+      "family": "Rickshaw",
+      "dimensions_m": [
+        2.635,
+        1.3,
+        1.7
+      ],
+      "mass_kg": 398,
+      "wheelbase_m": 2,
+      "wheel_radii_m": [
+        0.2032,
+        0.2032
+      ],
+      "speed_kph": 65,
+      "reverse_kph": 12,
+      "launch_mps2": 1.85,
+      "brake_mps2": 5.6,
+      "grip": 0.72,
+      "steer_degrees": 37,
+      "reference": "https://www.bajajauto.com/three-wheelers/re/specifications",
+      "note": "Bajaj RE CNG geometry and kerb mass used as a comparison for the reference model. Speed, acceleration and grip are tuned for city driving."
+    },
+    "indian-bicycle": {
+      "label": "Utility Roadster Bicycle",
+      "family": "Bicycle",
+      "dimensions_m": [
+        1.85,
+        0.58,
+        1.08
+      ],
+      "mass_kg": 18.2,
+      "wheelbase_m": 1.083,
+      "wheel_radii_m": [
+        0.343,
+        0.343
+      ],
+      "speed_kph": 26,
+      "reverse_kph": 4,
+      "launch_mps2": 1.15,
+      "brake_mps2": 3.9,
+      "grip": 0.68,
+      "steer_degrees": 34,
+      "pedal": true,
+      "reference": "https://5.imimg.com/data5/SW/TT/MY-4134064/hero-jet-ss-gold-28t-city-cycle.pdf",
+      "note": "Steel 28-inch utility roadster comparison. Rider-limited speed and pedal acceleration are simulation targets."
+    },
+    "premier-padmini-taxi": {
+      "label": "Premier Padmini Kaali-Peeli Taxi",
+      "family": "Hatchback",
+      "dimensions_m": [
+        3.95,
+        1.46,
+        1.58
+      ],
+      "mass_kg": 895,
+      "wheelbase_m": 2.34,
+      "wheel_radii_m": [
+        0.296,
+        0.296
+      ],
+      "speed_kph": 115,
+      "reverse_kph": 16,
+      "launch_mps2": 2.45,
+      "brake_mps2": 6.4,
+      "grip": 0.80,
+      "steer_degrees": 35,
+      "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "note": "Original SutharLabs Mumbai Premier Padmini Kaali-Peeli taxi model with four independent wheels."
+    },
+    "bajaj-re-v2": {
+      "label": "Bajaj RE Auto-Rickshaw (Deluxe)",
+      "family": "Rickshaw",
+      "dimensions_m": [
+        2.64,
+        1.30,
+        1.72
+      ],
+      "mass_kg": 378,
+      "wheelbase_m": 2.00,
+      "wheel_radii_m": [
+        0.212,
+        0.212
+      ],
+      "speed_kph": 65,
+      "reverse_kph": 12,
+      "launch_mps2": 1.95,
+      "brake_mps2": 5.7,
+      "grip": 0.74,
+      "steer_degrees": 38,
+      "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "note": "Original SutharLabs Mumbai Bajaj RE Auto-Rickshaw v2 with articulated front fork and three wheels."
+    },
+    "tata-ace-gold": {
+      "label": "Tata Ace Gold Mini-Truck",
+      "family": "Hatchback",
+      "dimensions_m": [
+        3.80,
+        1.50,
+        1.85
+      ],
+      "mass_kg": 1510,
+      "wheelbase_m": 2.10,
+      "wheel_radii_m": [
+        0.292,
+        0.292
+      ],
+      "speed_kph": 78,
+      "reverse_kph": 14,
+      "launch_mps2": 2.05,
+      "brake_mps2": 6.0,
+      "grip": 0.78,
+      "steer_degrees": 36,
+      "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "note": "Original SutharLabs Tata Ace Gold commercial mini-truck staged for player driving."
+    },
+    "ertiga-tour-m": {
+      "label": "Maruti Ertiga Tour M Cab",
+      "family": "Hatchback",
+      "dimensions_m": [
+        4.435,
+        1.735,
+        1.69
+      ],
+      "mass_kg": 1190,
+      "wheelbase_m": 2.74,
+      "wheel_radii_m": [
+        0.313,
+        0.313
+      ],
+      "speed_kph": 135,
+      "reverse_kph": 18,
+      "launch_mps2": 2.85,
+      "brake_mps2": 6.8,
+      "grip": 0.83,
+      "steer_degrees": 34,
+      "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "note": "Original SutharLabs Maruti Ertiga Tour M fleet cab staged for player driving."
+    },
+    "best-electric-ac-bus": {
+      "label": "BEST Electric AC Bus (A-211)",
+      "family": "BestBus",
+      "dimensions_m": [
+        9.25,
+        2.55,
+        3.05
+      ],
+      "mass_kg": 10600,
+      "wheelbase_m": 5.21,
+      "wheel_radii_m": [
+        0.47,
+        0.47
+      ],
+      "speed_kph": 62,
+      "reverse_kph": 12,
+      "launch_mps2": 2.10,
+      "brake_mps2": 5.2,
+      "grip": 0.75,
+      "steer_degrees": 32,
+      "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "note": "Original SutharLabs BEST Electric AC Low-Floor Bus (Route A-211 Bandra Stn W) staged as a standalone drivable coach."
+    }
+  }
+}

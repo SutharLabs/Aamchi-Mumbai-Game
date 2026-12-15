@@ -1,0 +1,188 @@
+{
+  "schema": 1,
+  "vehicles": {
+    "bhushan-rickshaw": {
+      "spec": {
+        "label": "Mumbai Black-and-Yellow Auto Rickshaw",
+        "family": "Rickshaw",
+        "dimensions_m": [
+          2.635,
+          1.3,
+          1.7
+        ],
+        "mass_kg": 398,
+        "wheelbase_m": 2,
+        "wheel_radii_m": [
+          0.2032,
+          0.2032
+        ],
+        "speed_kph": 65,
+        "reverse_kph": 12,
+        "launch_mps2": 1.85,
+        "brake_mps2": 5.6,
+        "grip": 0.72,
+        "steer_degrees": 37,
+        "reference": "https://www.bajajauto.com/three-wheelers/re/specifications",
+        "note": "Bajaj RE CNG geometry and kerb mass used as a comparison for the reference model. Speed, acceleration and grip are tuned for city driving."
+      },
+      "source": "https://sketchfab.com/3d-models/auto-rickshaw-3d-model-243d47a9453740fb9c2da8caa347267e",
+      "creator": "Bhushan",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "assembly_sha256": "843b3e8e857310e4a4e53f6bcd27cfb29dd21c9030a9b1143e8aa0e0c6a04502",
+      "source_sha256": "e32cd302f00f1e74328d677f4a88e9f17aa13ab1aa6fcbb279d611267c6318a0",
+      "changes": [
+        "The original display turntable was omitted. The three creator-authored wheel sets use complete islands and were simplified to 4,200 triangles each.",
+        "The source shell is narrowed transversely to 1.30 m for the Bajaj RE class envelope. Front-to-rear geometry, tire radius and the open cabin remain intact.",
+        "Mumbai livery changes only paint factors on the untextured charcoal main shell, yellow secondary panels and yellow front mudguard."
+      ]
+    },
+    "hindustan-ambassador": {
+      "spec": {
+        "label": "Hindustan Ambassador",
+        "family": "Hatchback",
+        "dimensions_m": [
+          4.325,
+          1.662,
+          1.593
+        ],
+        "mass_kg": 1200,
+        "wheelbase_m": 2.464,
+        "wheel_radii_m": [
+          0.3225,
+          0.3225
+        ],
+        "speed_kph": 118,
+        "reverse_kph": 16,
+        "launch_mps2": 2.3,
+        "brake_mps2": 6.5,
+        "grip": 0.8,
+        "steer_degrees": 33,
+        "reference": "https://sb952effb4c14a0dc.jimcontent.com/download/version/1700345579/module/9690882382/name/Hindustan%20Ambassador%20Specs.pdf",
+        "note": "Classic diesel dimensions and kerb mass. Speed and acceleration are gameplay calibration."
+      },
+      "source": "https://sketchfab.com/3d-models/hindustan-ambassador-a84ef7126b2b43adb7b4b28a4d42e5fb",
+      "creator": "rSquare",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "assembly_sha256": "37fc356d15243e757015a3e8cd3e394d0a7bdb50b05d565303757a777e6d938d",
+      "source_sha256": "d079508c3950990ab84d11977adfd9e96562ebddf0513907b2819d6117662362",
+      "changes": [
+        "Uniformly scaled to a 4.32 m overall length. Original separately authored wheels, chassis and glazing preserved."
+      ]
+    },
+    "pulsar-135-ls-2": {
+      "spec": {
+        "label": "Bajaj Pulsar 135 LS",
+        "family": "Motorcycle",
+        "dimensions_m": [
+          1.995,
+          0.765,
+          1.045
+        ],
+        "mass_kg": 122,
+        "wheelbase_m": 1.325,
+        "wheel_radii_m": [
+          0.28575,
+          0.3059
+        ],
+        "speed_kph": 112,
+        "reverse_kph": 5,
+        "launch_mps2": 3.25,
+        "brake_mps2": 6.4,
+        "grip": 0.83,
+        "steer_degrees": 29,
+        "reference": "https://www.bajajauto.com/pdf/pulsar_135.pdf",
+        "note": "Bajaj BS IV manual mass, wheelbase and tire dimensions. 112 km/h is a dealer-reported figure. Launch and traction are gameplay calibration."
+      },
+      "source": "https://sketchfab.com/3d-models/pulsar-135-ls-2-accbf2048c9344718791588b70d2ebf8",
+      "creator": "e-restrepo1114",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "assembly_sha256": "11b5b6517696f12ab2fa9beefa146673cde4ce268d3aa25c5fae790d50ac5681",
+      "source_sha256": "ce543a1bce8842cb39b49f8204a40f0b50ceb16b289e6396052fbefddcd7822c",
+      "changes": [
+        "A Pulsar 135 LS, so keep its model name distinct from a Pulsar 150.",
+        "The front wheel and rear wheel use complete source tire and hub islands. The original fork, steering bars and headlight assembly turn together.",
+        "Rigid pitch correction brings the motorcycle's two tire contact patches onto the same plane."
+      ]
+    },
+    "royal-enfield-classic-350": {
+      "spec": {
+        "label": "Royal Enfield Classic 350",
+        "family": "Motorcycle",
+        "dimensions_m": [
+          2.145,
+          0.785,
+          1.09
+        ],
+        "mass_kg": 195,
+        "wheelbase_m": 1.39,
+        "wheel_radii_m": [
+          0.3313,
+          0.3246
+        ],
+        "speed_kph": 115,
+        "reverse_kph": 5,
+        "launch_mps2": 2.8,
+        "brake_mps2": 6.6,
+        "grip": 0.84,
+        "steer_degrees": 29,
+        "reference": "https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-classic-350-technical-specifications-india-eng.pdf",
+        "note": "J-series road geometry and running mass. Speed and launch are calibrated gameplay targets."
+      },
+      "source": "https://sketchfab.com/3d-models/royal-enfield-classic-350-f6495bfbffe443e89c499a2ba8766c88",
+      "creator": "Mansoor",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "assembly_sha256": "c53b763970d1dc72a88c4d294a022c21b89e433925f714511d78e6dd05a471a4",
+      "source_sha256": "04781076994978cd767b38500fd7b1b13e74a5d2fdc01c4b3853246d1f12ac97",
+      "changes": [
+        "The original tires, rims, spokes and brake disks form complete independent front and rear wheels. The entire original moving front assembly is grouped under its steering pivot.",
+        "The authored high-poly mesh is reduced by part to a 40,500-triangle ceiling while keeping the existing textures and shape bounds.",
+        "Rigid pitch correction levels the tires. The profile targets the Classic 350 manufacturer length and validates reconstructed wheelbase."
+      ]
+    },
+    "tata-nano": {
+      "spec": {
+        "label": "Tata Nano",
+        "family": "Hatchback",
+        "dimensions_m": [
+          3.099,
+          1.495,
+          1.652
+        ],
+        "mass_kg": 635,
+        "wheelbase_m": 2.23,
+        "wheel_radii_m": [
+          0.2469,
+          0.25315
+        ],
+        "speed_kph": 105,
+        "reverse_kph": 14,
+        "launch_mps2": 2.15,
+        "brake_mps2": 6,
+        "grip": 0.78,
+        "steer_degrees": 34,
+        "reference": "https://manualzz.com/doc/23245433/tata-nano-car-owner-s-manual",
+        "note": "635 kg trim, road speed and original staggered 12-inch tires from the Tata manual. Launch, braking and grip are tuned."
+      },
+      "source": "https://sketchfab.com/3d-models/tata-nano-b40695a12723449dbdc5976700c8f1b6",
+      "creator": "BumpkinCZ",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "assembly_sha256": "feb308ed0005febb38dbc922768d99799e3802f859620b2c531c49ad3ee04e71",
+      "source_sha256": "1665bc9c5efd1356a5e1db7e612c425290838e6b88332e300e79eaaaa9169534",
+      "changes": [
+        "Four original wheel assemblies are separated by complete rim, logo and tire islands. Each wheel was simplified to 3,000 triangles.",
+        "The steering wheel, column and emblem islands were moved from the original left-hand driver position to the matching right-hand seat. The central instrument panel, original steering logo orientation, exterior, glass and paired seats remain intact.",
+        "The driver hip point is an initial game pose anchor derived from the source cabin. Full seated fit and any pedal animation need a gameplay check. Overall source width includes mirrors."
+      ],
+      "driver_hip_unreal_cm": [
+        10.8849,
+        39.596729,
+        69.646408
+      ]
+    }
+  }
+}

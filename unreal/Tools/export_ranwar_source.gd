@@ -154,8 +154,15 @@ func _roadside_position(world: Node3D, position: Vector3) -> Vector3:
 
 
 func _capture(node: Node) -> void:
-	# Native v1 places the reusable fixture at the exported paired luminaire anchors.
-	if _foundation_only and str(node.name).begins_with("HillRoadMedianLight"):
+	# Native v1 places the reusable fixture at the exported paired luminaire anchors
+	# and replaces the legacy primitive St. Peter's shelter with ONE single 3D BEST Bus Shelter (Fix #9).
+	var node_name := str(node.name)
+	if _foundation_only and (
+		node_name.begins_with("HillRoadMedianLight")
+		or node_name.begins_with("StPetersStop")
+		or node_name.begins_with("RanwarStopDressing")
+		or node_name.begins_with("StPetersCurbDetail")
+	):
 		return
 	if node is MeshInstance3D:
 		_capture_mesh(node)

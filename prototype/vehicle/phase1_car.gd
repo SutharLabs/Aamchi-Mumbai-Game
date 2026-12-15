@@ -35,7 +35,7 @@ var _body_style: BodyStyle
 var _has_taxi_body := false
 
 
-func _init(patrol: bool = false, body_style: BodyStyle = BodyStyle.HATCH) -> void:
+func _init(patrol: bool = false, body_style: BodyStyle = BodyStyle.HATCH, prepared: LicensedVehicleVisual = null) -> void:
 	super()
 	name = "Phase1Car"
 	_body_style = body_style
@@ -45,9 +45,15 @@ func _init(patrol: bool = false, body_style: BodyStyle = BodyStyle.HATCH) -> voi
 	exit_side_offset = 1.48
 	preferred_exit_side = 1.0
 	follow_distance = 6.9
-	_build_collision(CHASSIS_SIZE, CHASSIS_CENTER)
+	if prepared == null:
+		_build_collision(CHASSIS_SIZE, CHASSIS_CENTER)
+		_build_bodywork(patrol)
+	else:
+		_mount_licensed_visual(prepared, self)
+		var dimensions := Vector3(prepared.dimensions.x, minf(prepared.dimensions.y, 1.32), prepared.dimensions.z)
+		_build_collision(dimensions, Vector3.UP * (dimensions.y * 0.5 - 0.50))
+		exit_side_offset = dimensions.x * 0.5 + 0.63
 	_chassis = get_node("ChassisCollision")
-	_build_bodywork(patrol)
 
 
 func _build_bodywork(patrol: bool) -> void:
@@ -455,8 +461,9 @@ func _damage_bodywork(severity: float, point: Vector3, normal: Vector3) -> void:
 	_panel_damage[zone] = updated
 	if zone < DamageZone.LEFT and updated >= 0.46:
 		_broken_lamps[zone * 2 + (1 if location > 0.0 else 0)] = 1
-	_rebuild_damaged_panels()
-	_update_crumpled_collision()
+	if licensed_visual == null:
+		_rebuild_damaged_panels()
+		_update_crumpled_collision()
 
 
 func _damage_steering_pull() -> float:
@@ -467,6 +474,8 @@ func _restore_bodywork() -> void:
 	_panel_damage.fill(0.0)
 	_panel_centers.fill(0.0)
 	_broken_lamps.fill(0)
+	if licensed_visual != null:
+		return
 	for panel: MeshInstance3D in _stock_meshes:
 		panel.mesh = _stock_meshes[panel]
 		panel.show()

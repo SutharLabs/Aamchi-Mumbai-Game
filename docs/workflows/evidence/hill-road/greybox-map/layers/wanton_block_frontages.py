@@ -216,12 +216,16 @@ def shop_row(collection, frame, way):
         frame.box(buckets["iron"], at - 0.27, at + 0.27, 0.56, 1.12, -1.16, -1.09)
     for a in (left + 0.30, right - 0.34):
         pocket_planter(frame, buckets, a, 0.65)
-    # Meet the high side of the mapped sidewalk, behind the stop, without widening the road curb.
-    inside_start = frame.p(fries[0] - 0.07, 0.15, 0.061)
-    inside_end = frame.p(salon[1], 0.15, 0.061)
-    apron = [inside_start, inside_end, (-13.43, -34.06, 0.151), (-13.22, -18.39, 0.151)]
-    buckets["stone"].face(apron, (0.0, 0.0, 1.0))
-    return finish(collection, "Hill113_Shops", buckets, {"stone"}, way)
+    # Meet the mapped Bandra brick-paver sidewalk seamlessly beneath the Wanton House BEST shelter (z=0.136m)
+    # using matching interlocking Bandra footpath pavers -> ZERO flat grey slab or hard diagonal edge in M14!
+    paver_apron_mat = M("hill_front_paver_apron", (1.0, 0.80, 0.65), 0.86,
+                        tex="hill_road_pavers.jpg", normal="hill_road_pavers_normal.png", normal_strength=0.50)
+    buckets["paver_apron"] = Bucket("Hill113_Shops_paver_apron", paver_apron_mat, uv=1.15)
+    inside_start = frame.p(fries[0] - 0.07, 0.136, 0.061)
+    inside_end = frame.p(salon[1], 0.136, 0.061)
+    apron = [inside_start, inside_end, (-13.43, -34.06, 0.136), (-13.22, -18.39, 0.136)]
+    buckets["paver_apron"].face(apron, (0.0, 0.0, 1.0))
+    return finish(collection, "Hill113_Shops", buckets, {"stone", "paver_apron"}, way)
 
 
 def tiled_roof(frame, buckets, length, depth):
@@ -273,6 +277,13 @@ def landing_rail(frame, buckets, left, right, floor, depth):
     for index in range(bars + 1):
         a = left + (right - left) * index / bars
         frame.box(buckets["green"], a - 0.016, a + 0.016, floor + 0.10, floor + 0.94, depth - 0.059, depth - 0.013)
+    # Close both side ends of the landing railing back into the building facade wall
+    for end_a in (left + 0.025, right - 0.025):
+        for y in (floor + 0.10, floor + 0.92):
+            frame.box(buckets["green"], end_a - 0.028, end_a + 0.028, y, y + 0.057, 0.0, depth + 0.005)
+        for sd in (0.22, 0.46, 0.70):
+            if sd < depth - 0.08:
+                frame.box(buckets["green"], end_a - 0.016, end_a + 0.016, floor + 0.10, floor + 0.94, sd - 0.018, sd + 0.018)
 
 
 def spiral_stairs(frame, buckets, center, depth):
@@ -572,24 +583,27 @@ def fern_mansion(collection):
 
 
 def best_stop(collection):
-    buckets = materials("Hill113_BEST_Stop")
-    stop, width = facade_edge((-12.51, 24.66), (-12.97, 32.87))
-    steel, backing = buckets["steel"], buckets["warm_white"]
-    for at in (0.12, 2.77, 5.42, width - 0.12):
-        stop.box(steel, at - 0.042, at + 0.042, 0.12, 3.12, -0.046, 0.046, faces="FLRTBK")
-        stop.box(steel, at - 0.10, at + 0.10, 0.141, 0.188, -0.11, 0.085, faces="FLRTBK")
-    for index in range(3):
-        a0, a1 = 0.16 + index * 2.65, 2.73 + index * 2.65
-        stop.box(steel, a0, a1, 0.28, 1.03, -0.046, 0.046, faces="FLRTBK")
-        stop.box(backing, a0 + 0.035, a1 - 0.032, 0.338, 0.972, 0.048, 0.054, faces="FLRTB")
-        center = (a0 + a1) / 2
-        write_sign(stop, buckets["rose"], "BEST", center, 0.57, 0.060, 0.85, 0.22)
-        stop.box(buckets["wood"], a0 + 0.16, a1 - 0.13, 0.55, 0.61, -0.48, -0.055, faces="FLRTBK")
-        for leg in (a0 + 0.33, a1 - 0.29):
-            stop.box(steel, leg - 0.023, leg + 0.023, 0.145, 0.55, -0.394, -0.347, faces="FLRTBK")
-    stop.box(steel, 0.07, width - 0.04, 2.19, 3.35, -0.081, 0.133, faces="FLRTBK")
-    stop.box(buckets["rose"], 0.132, width - 0.098, 2.24, 3.298, 0.134, 0.148, faces="FTBLR")
-    write_sign(stop, buckets["black"], "HILL ROAD", width / 2, 2.65, 0.155, 4.25, 0.39)
-    write_sign(stop, backing, "BEST  BUS STOP", width / 2, 2.40, 0.155, 2.25, 0.145)
-    return finish(collection, "Hill113_BEST_Stop", buckets, {"steel", "wood"})
+    """Replace legacy roofless 2D Hill113 box with the dual-approved true-3D Mumbai BEST
+    Modern Curved-Canopy shelter outside 98 Hill Road (Wanton House / Holy Family Hospital).
+    Seated cleanly on the surveyed eastbound curb (-12.51, 24.66)..(-12.97, 32.87) facing +X,
+    leaving >= 4 m clear to the Wanton House cargo rickshaw (-11.10, 21.70) and full shopfront
+    walkway behind."""
+    from best_bus_stop_kit import build_best_bus_stop
+
+    cfg = {
+        "slug": "wanton_house",
+        "variant": "modern_canopy",
+        "name_en": "Holy Family Hospital",
+        "routes": ["A-211", "A-214", "A-215", "C-86"],
+        "header_tex": "best_stop_header_wanton_house.png",
+        "routes_tex": "best_stop_routes_wanton_house.png",
+        "advert_tex": "best_stop_advert_wanton_house.png",
+        # Curb edge runs (-12.51, 24.66) -> (-12.97, 32.87); center x=-13.85 puts front plinth flush at curb
+        # and back posts ~1.8m clear of the Sham's Palace shopfronts while yaw=+93.2 deg opens cleanly onto Hill Rd (+X).
+        "game_xz": (-13.85, 28.76),
+        "yaw_deg": 93.2,
+        "bay_z": 0.032,
+        "skip_bay_markings": True,
+    }
+    return build_best_bus_stop(collection, cfg)
 

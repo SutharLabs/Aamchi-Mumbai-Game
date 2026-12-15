@@ -810,6 +810,7 @@
         "architecture",
         "collision",
         "ground",
+        "props",
         "vegetation"
       ]
     },
@@ -915,7 +916,8 @@
         "far",
         "ground",
         "near",
-        "props"
+        "props",
+        "vegetation"
       ]
     },
     {
@@ -1014,6 +1016,7 @@
         "architecture",
         "collision",
         "ground",
+        "props",
         "vegetation"
       ]
     },
@@ -9942,6 +9945,17 @@
     },
     {
       "xz": [
+        17.83,
+        -326.51
+      ],
+      "arm_dir": [
+        -1.0,
+        0.06
+      ],
+      "street": "Hill Road"
+    },
+    {
+      "xz": [
         19.61,
         -296.57
       ],
@@ -10474,7 +10488,7 @@
         81.95
       ],
       "arm_dir": [
-        0.0,
+        -0.0,
         -1.0
       ],
       "street": "St. Paul Road"
@@ -10867,21 +10881,21 @@
   "site_insets_xz": {
     "kit_st_peters_hall_": [
       0.0,
-      0.0
+      -0.0
     ],
     "kit_st_peters_frontage_": [
       0.0,
-      0.0
+      -0.0
     ]
   },
   "site_access_insets_xz": {
     "kit_st_peters_hall": [
       0.0,
-      0.0
+      -0.0
     ],
     "st_peters_frontage": [
       0.0,
-      0.0
+      -0.0
     ],
     "1227731049": [
       1.42,
@@ -10926,5 +10940,6 @@
       "source": "kit"
     }
   ],
-  "asset_sha256": "af7b0a514b365b6958be89c67c9e2cd6343e1ce2b8e9c8f3ea5e3e227d4326cc"
+  "asset_sha256": "df99f3f3d2e71c87f20cf905e966d7e8ce523f2e2cc6b25b0f86fa79e8df03b1",
+  "source_blend_sha256": "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
 }

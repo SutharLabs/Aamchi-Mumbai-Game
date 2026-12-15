@@ -1,6 +1,23 @@
 # Phase 1 arcade vehicles
 
-`phase1_car.gd`, `phase1_rickshaw.gd`, `phase1_motorcycle.gd`, and `phase1_scooter.gd` each construct a vehicle with an original procedural body and collision shape. They share movement, reset and input through `phase1_vehicle.gd`. The motorcycle and scooter also share rider geometry and visual lean through `phase1_two_wheeler.gd`.
+## Drivable Honda Activa 6G DLX
+
+The petrol scooter in Ranwar’s practice bay and fleet uses the corrected 2020 Honda Activa 6G. Approach it on foot and use the normal Interact control. The walking, driving, brake, dismount, and recovery controls are shared with the rest of the fleet. [Activa model and rig](../../assets/generated/mumbai-honda-activa-6g/README.md)
+
+The paired Godot and Unreal drivetrains use the 107 kg scooter with a nominal 75 kg rider, 1,260 mm wheelbase, 8.79 N·m at 5,250 rpm, and 5.73 kW at 8,000 rpm. The dry-road calibration targets the DLX road-test acceleration and braking distances. The 85 km/h ceiling is a gameplay target based on period performance and later published model data. The slow reverse input is a foot-paddling assist for parking. [Honda launch brochure](https://deccanhonda.in/wp-content/uploads/2021/01/573-Activa-6G.pdf#page=9) · [Honda owner’s manual drivetrain ratios](https://s3-ap-southeast-1.amazonaws.com/assetsin.izmocars.com/userfiles/104202/Manual/Manual%20pdf/Activa_6G__K0PA__English.pdf#page=98) · [ZigWheels DLX road test](https://www.zigwheels.com/reviews-advice/reviews/honda-activa-6g-road-test-review-fuel-efficiency-comfort-features-and-more/45996/) · [BikeWale speed listing](https://www.bikewale.com/honda-bikes/activa-6g/)
+
+Front and rear wheels roll from their own contact travel and use the 233.4 mm and 217 mm authored rolling radii. The steering rig uses the 27.5° caster and the vetted ±30° motion range. The chassis follows the road on its upright collision proxy. Steering, pace, available tyre grip, and braking determine sideslip and visible lean. A low grip surface can be tested with the `tire_grip` collider metadata in Godot or the Activa grip setting on the Unreal pawn. Normal impact speed, the relative vehicle mass, and the hit direction drive the recoil and condition loss. Hard impacts can tip the scooter into a short slide, and the stop-and-release recovery restores its riding pose. Godot projects local body scuffs. Unreal can deform the side panel after a severe strike. These are game handling and damage calibrations. [Godot Activa controller](activa_6g.gd) · [Native Activa drivetrain](../../unreal/Source/MumbaiPilot/RanwarActivaDynamics.h)
+
+Run the focused Godot check from the repository root. The matching Unreal development automation is `AamchiMumbai.Ranwar.ActivaGameplay`. It uses the Ranwar v1 game map with `Activa6GProfile` imported.
+
+```powershell
+$editor = '.toolchain/godot-4.7.2-stable/Godot_v4.7.2-stable_win64_console.exe'
+& $editor --headless --path prototype --fixed-fps 60 --script res://tests/activa_gameplay_smoke.gd
+```
+
+## Shared Phase 1 controller
+
+`phase1_car.gd`, `phase1_rickshaw.gd`, `phase1_motorcycle.gd`, and `phase1_scooter.gd` construct the procedural fleet bodies and collision shapes. They share movement, reset and input through `phase1_vehicle.gd`. The motorcycle, Activa and electric scooter share rider geometry and posing through `phase1_two_wheeler.gd`.
 
 The vehicles face local **−Z**. A spawn origin around **y = 0.55 m** places the chassis just above a flat road at y = 0. The car uses a 1.64 × 0.92 × 3.80 m collider centered at local y = −0.04 m. The roof and other fine details use separate render geometry.
 
@@ -31,7 +48,7 @@ The regression route crosses the existing 14 cm Hill Road curb and returns to gr
 
 Hard contacts use the component of relative velocity closing along the collision normal. A hit can reduce acceleration, maximum speed and steering authority. When a moving car hits another vehicle, the controller gives the struck chassis a short, mass-weighted push. Normal curb steps and parking-speed contacts keep the vehicle's condition intact.
 
-The hatchback has independently deformable front, rear and side panels. An impact can dent the body, leave scuffs, or knock out the lamp nearest a heavily crumpled end. Front and rear crumpling also shorten the solid hull at that end. Side damage can pull the steering. The damage lasts until recovery, which restores the body, lamps, collision shape and handling. The other three vehicle families share the condition and handling model. Their exterior meshes use their stock geometry.
+The hatchback has independently deformable front, rear and side panels. An impact can dent the body, leave scuffs, or knock out the lamp nearest a heavily crumpled end. Front and rear crumpling also shorten the solid hull at that end. Side damage can pull the steering. The damage lasts until recovery, which restores the body, lamps, collision shape and handling. The rickshaw and motorcycle share the base condition model and retain rigid exterior geometry. The Honda uses the direction-dependent impact, fall, and scuff behavior described above.
 
 The controller remains an upright, low-cost simulation with a boxed hull and bounded impact motion. It uses the engine's collision point and normal to choose a response. [Godot collision data](https://docs.godotengine.org/en/stable/classes/class_kinematiccollision3d.html)
 
@@ -104,9 +121,9 @@ All three scripts pass Godot 4.7.2 `--check-only`. The existing standalone car c
 
 The auto contract passes at fixed 30 and 60 rendering cadences with identical results: 180 forward ticks reach z=-24.5392 m at 13.0 m/s; braking stops in 6.9333 m; reverse caps at 3.5 m/s; right steering moves toward +X. A parked car at z=-12 blocks the auto at z=-8.74955 without moving the parked car. Three-wheel/one-steered-wheel count, upright reset, finite-control rejection, fall recovery, and parking pass. Temporary harness: `.toolchain/rickshaw_contract_check.gd`. Integrated route/ramp/entry-exit tests and actual Windows/Android device performance are separate evidence.
 
-## Contemporary motorcycle and scooter
+## Original contemporary motorcycle and scooter controllers
 
-Both new vehicles face local −Z and spawn at y = 0.55 m. The shared controller handles steering and wheel rotation. The visible body and rider lean into the turn while the collision body stays upright. Both vehicles have a slow backward maneuver for parking.
+These baseline vehicles face local −Z and spawn at y = 0.55 m. The shared controller handles steering and wheel rotation. The visible body and rider lean into the turn while the collision body stays upright. Both vehicles have a slow backward maneuver for parking.
 
 | Vehicle | Collider width × height × length (center Y) | Forward / reverse limit | Acceleration / braking | Visual lean cap | Exit / camera distance |
 |---|---|---|---|---|---|
@@ -131,3 +148,15 @@ All three new scripts pass Godot 4.7.2 parse checks. An isolated constructor/tre
 The standalone movement and presentation checks passed at fixed 30 and 60 frame cadences. The motorcycle reached 20.0 m/s, stopped in 13.17 m and showed 21.60° of lean during the steering check. The scooter reached 14.0 m/s, stopped in 7.42 m and showed 15.71° of lean. The tests also covered front steering, wheel roll, parking assist, rider visibility, upright collision, reset and rejection of non-finite inputs. The local harness is `.toolchain/two_wheeler_contract_check.gd`.
 
 Front and side renders on the Iris Xe development PC showed both riders facing forward with their hands on the controls and legs in their intended poses. The local captures are in `.toolchain/two-wheeler-preview/`. Minimum-device frame pacing, Android hardware testing and production rider animation remain open.
+
+## Licensed vehicle variants
+
+At an eligible parked car, auto-rickshaw, motorcycle, or scooter bay, use **Y**, **D-pad Right**, or the touch **Next model** button. The usual interact control enters the selected vehicle. Parked bays keep their position and loan key when switching. The game checks space around the bay before placing another vehicle.
+
+To update prepared variants, run the staging script from the game root with the latest approved exchange directories in priority order.
+
+    python -B prototype/vehicle/stage_licensed_fleet.py builds/local/licensed-vehicle-exchange-localized builds/local/licensed-vehicle-exchange-v2
+
+Godot imports the staged assemblies under `vehicle/models/licensed`. The associated `fleet.json` records specifications, author, attribution, and the verified assembly digest for each enabled vehicle. The staging script uses exchanges marked `rig_ready`. It checks each assembly against its receipt before copying. Use the normal editor asset import after staging.
+
+The prepared controller reads the vehicle`s chassis mass, speed, brake force, grip, wheelbase, and wheel radii. Steering and braking share available tire grip, and wheel rotation follows actual road travel. Tire grip can be authored on a supporting collision body`s `tire_grip` metadata, where 1.0 is dry pavement. Existing bays and missions keep their normal vehicles until a player switches a bay.

@@ -33,10 +33,18 @@ namespace
     constexpr int32 DabbaSaveVersion = 2;
     constexpr int32 NewGameSaveVersion = 3;
     constexpr int32 LedgerSaveVersion = 4;
+    constexpr double RoadsideSwapRadius = 210.0;
     constexpr ERanwarVehicleKind YardKinds[] = {
         ERanwarVehicleKind::Hatchback, ERanwarVehicleKind::Rickshaw,
         ERanwarVehicleKind::Motorcycle, ERanwarVehicleKind::Scooter,
     };
+
+    bool FitsLicensedBay(const URanwarVehicleVisualProfile* Profile, ERanwarVehicleKind Family)
+    {
+        return Profile && Profile->HasValidGeometry()
+            && (Profile->Family == Family ||
+                (Profile->Family == ERanwarVehicleKind::Bicycle && Family == ERanwarVehicleKind::Motorcycle));
+    }
 
     FString SaveSlot(int32 Revision, int32 Profile)
     {
@@ -57,6 +65,8 @@ void ARanwarRoute::BeginPlay()
     TArray<FString> Profiles;
     ActiveProfile = RanwarProfiles::Load(Profiles);
     LoadProgress();
+    LicensedFleet = LoadObject<URanwarLicensedFleet>(nullptr,
+        TEXT("/Game/Ranwar/Vehicles/Licensed/VehicleFleet.VehicleFleet"));
     SpawnVehicles();
     if (Stage == ERanwarJobStage::Arrival)
     {
@@ -205,31 +215,65 @@ bool ARanwarRoute::SaveProgress(ERanwarJobStage NextStage, ERanwarDabbaStage Nex
     return true;
 }
 
+ARanwarVehicle* ARanwarRoute::SpawnParkedVehicle(ERanwarVehicleKind Kind, const FTransform& Bay,
+    URanwarVehicleVisualProfile* Profile, bool bAllowBayAdjustment)
+{
+    const FVector Spot = Bay.GetLocation();
+    const FRotator Heading(0.0, Bay.Rotator().Yaw, 0.0);
+    FActorSpawnParameters Parameters;
+    Parameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+    ARanwarVehicle* Vehicle = GetWorld()->SpawnActor<ARanwarVehicle>(Spot + FVector(0.0, 0.0, 300.0), Heading, Parameters);
+    if (Vehicle)
+    {
+        Vehicle->SetVehicleKind(Kind, Profile);
+        if (Vehicle->PlaceOnGround(Spot, Heading))
+        {
+            return Vehicle;
+        }
+        if (bAllowBayAdjustment)
+        {
+            const FVector AlongBay = Heading.Vector();
+            for (const double Offset : {45.0, -45.0, 90.0, -90.0})
+            {
+                if (Vehicle->PlaceOnGround(Spot + AlongBay * Offset, Heading))
+                {
+                    return Vehicle;
+                }
+            }
+        }
+        Vehicle->Destroy();
+    }
+    return nullptr;
+}
+
+bool ARanwarRoute::CanFitRoadsideFleet(ERanwarVehicleKind Kind, const FTransform& Bay)
+{
+    if (!LicensedFleet)
+    {
+        return true;
+    }
+    for (URanwarVehicleVisualProfile* Profile : LicensedFleet->Profiles)
+    {
+        if (!FitsLicensedBay(Profile, Kind))
+        {
+            continue;
+        }
+        ARanwarVehicle* Probe = SpawnParkedVehicle(Profile->Family, Bay, Profile, true);
+        if (!Probe)
+        {
+            return false;
+        }
+        Probe->SetActorEnableCollision(false);
+        Probe->Destroy();
+    }
+    return true;
+}
+
 void ARanwarRoute::SpawnVehicles()
 {
-    auto SpawnParked = [this](ERanwarVehicleKind Kind, const FVector& Spot, double Yaw,
-        URanwarVehicleVisualProfile* Visual = nullptr) -> ARanwarVehicle*
-    {
-        const FRotator Heading(0.0, Yaw, 0.0);
-        FActorSpawnParameters Parameters;
-        Parameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-        ARanwarVehicle* Vehicle = GetWorld()->SpawnActor<ARanwarVehicle>(Spot + FVector(0.0, 0.0, 300.0), Heading, Parameters);
-        if (Vehicle)
-        {
-            Vehicle->SetVehicleKind(Kind, Visual);
-            if (Vehicle->PlaceOnGround(Spot, Heading))
-            {
-                return Vehicle;
-            }
-            Vehicle->Destroy();
-        }
-        return nullptr;
-    };
-
     if (CargoRickshawVisual && CargoRickshawVisual->HasValidGeometry())
     {
-        if (!SpawnParked(ERanwarVehicleKind::CargoRickshaw, CargoRickshawBay.GetLocation(),
-            CargoRickshawBay.Rotator().Yaw, CargoRickshawVisual))
+        if (!SpawnParkedVehicle(ERanwarVehicleKind::CargoRickshaw, CargoRickshawBay, CargoRickshawVisual))
         {
             UE_LOG(LogTemp, Warning, TEXT("Cargo rickshaw could not locate clear ground at its Wanton House bay."));
         }
@@ -246,17 +290,43 @@ void ARanwarRoute::SpawnVehicles()
     }
     for (int32 KindIndex = 0; KindIndex < UE_ARRAY_COUNT(YardKinds) && !Parking.IsEmpty(); ++KindIndex)
     {
+        const ERanwarVehicleKind Kind = YardKinds[KindIndex];
+        TArray<FTransform> Deferred;
+        bool bParked = false;
         while (!Parking.IsEmpty())
         {
             const int32 Index = FMath::RandHelper(Parking.Num());
             const FTransform Spot = Parking[Index];
             Parking.RemoveAtSwap(Index);
             const double Heading = Spot.Rotator().Yaw + (FMath::RandBool() ? 180.0 : 0.0);
-            if (SpawnParked(YardKinds[KindIndex], Spot.GetLocation(), Heading))
+            const FTransform Bay(FRotator(0.0, Heading, 0.0), Spot.GetLocation());
+            if (!CanFitRoadsideFleet(Kind, Bay))
             {
+                Deferred.Add(Bay);
+                continue;
+            }
+            if (ARanwarVehicle* Vehicle = SpawnParkedVehicle(Kind, Bay))
+            {
+                RoadsideVehicles.Add({Vehicle, Bay, KindIndex, INDEX_NONE});
+                bParked = true;
                 break;
             }
+            Deferred.Add(Bay);
         }
+        // If all compatible bays are obstructed, retain a stock vehicle where it can park.
+        if (!bParked)
+        {
+            for (int32 Index = 0; Index < Deferred.Num(); ++Index)
+            {
+                if (ARanwarVehicle* Vehicle = SpawnParkedVehicle(Kind, Deferred[Index]))
+                {
+                    RoadsideVehicles.Add({Vehicle, Deferred[Index], KindIndex, INDEX_NONE});
+                    Deferred.RemoveAtSwap(Index);
+                    break;
+                }
+            }
+        }
+        Parking.Append(Deferred);
     }
     TArray<FVector> Bays = LoanBays;
     while (!Bays.IsEmpty())
@@ -264,12 +334,95 @@ void ARanwarRoute::SpawnVehicles()
         const int32 Index = FMath::RandHelper(Bays.Num());
         const FVector Spot = Bays[Index];
         Bays.RemoveAtSwap(Index);
-        if (ARanwarVehicle* Bike = SpawnParked(ERanwarVehicleKind::Motorcycle, Spot, RoadHeading))
+        if (ARanwarVehicle* Bike = SpawnParkedVehicle(ERanwarVehicleKind::Motorcycle,
+            FTransform(FRotator(0.0, RoadHeading, 0.0), Spot)))
         {
             LoanVehicle = Bike;
             break;
         }
     }
+
+    int32 CurbsideSpawned = 0;
+    for (const FRanwarCurbsideVehicleSpec& Spec : CurbsideVehicles)
+    {
+        URanwarVehicleVisualProfile* Profile = Spec.Profile.Get();
+        if (Profile && !Profile->HasValidGeometry())
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Skipped invalid curbside vehicle profile %s."), *Profile->GetName());
+            continue;
+        }
+        if (ARanwarVehicle* Curbside = SpawnParkedVehicle(Spec.Kind, Spec.Bay, Profile, true))
+        {
+            Curbside->Tags.Add(TEXT("RanwarCurbsideFleet"));
+            ++CurbsideSpawned;
+        }
+        else
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Curbside vehicle (%s) could not find clear ground at %s."),
+                Profile ? *Profile->DisplayName.ToString() : TEXT("stock"),
+                *Spec.Bay.GetLocation().ToCompactString());
+        }
+    }
+    if (!CurbsideVehicles.IsEmpty())
+    {
+        UE_LOG(LogTemp, Display, TEXT("Ranwar spawned %d / %d solid drivable curbside fleet vehicles."),
+            CurbsideSpawned, CurbsideVehicles.Num());
+    }
+}
+
+bool ARanwarRoute::CanCycleParkedVehicle(const ARanwarVehicle& Vehicle) const
+{
+    if (!LicensedFleet || Vehicle.HasDriver())
+    {
+        return false;
+    }
+    const FRoadsideVehicle* Slot = RoadsideVehicles.FindByPredicate(
+        [&Vehicle](const FRoadsideVehicle& Entry) { return Entry.Vehicle.Get() == &Vehicle; });
+    if (!Slot || FVector::DistSquared2D(Vehicle.GetActorLocation(), Slot->Bay.GetLocation()) > FMath::Square(RoadsideSwapRadius))
+    {
+        return false;
+    }
+    const ERanwarVehicleKind Family = YardKinds[Slot->KindIndex];
+    return LicensedFleet->Profiles.ContainsByPredicate([Family](const URanwarVehicleVisualProfile* Profile)
+    {
+        return FitsLicensedBay(Profile, Family);
+    });
+}
+
+bool ARanwarRoute::CycleParkedVehicle(ARanwarCharacter& Player, ARanwarVehicle& Vehicle)
+{
+    if (!Vehicle.CanEnter(&Player) || !CanCycleParkedVehicle(Vehicle))
+    {
+        return false;
+    }
+    FRoadsideVehicle* Slot = RoadsideVehicles.FindByPredicate(
+        [&Vehicle](const FRoadsideVehicle& Entry) { return Entry.Vehicle.Get() == &Vehicle; });
+    const ERanwarVehicleKind Family = YardKinds[Slot->KindIndex];
+    int32 Selection = INDEX_NONE;
+    for (int32 Index = Slot->Selection + 1; Index < LicensedFleet->Profiles.Num(); ++Index)
+    {
+        const URanwarVehicleVisualProfile* Profile = LicensedFleet->Profiles[Index];
+        if (FitsLicensedBay(Profile, Family))
+        {
+            Selection = Index;
+            break;
+        }
+    }
+    URanwarVehicleVisualProfile* Profile = Selection == INDEX_NONE ? nullptr : LicensedFleet->Profiles[Selection].Get();
+    const bool bCollisionEnabled = Vehicle.GetActorEnableCollision();
+    Vehicle.SetActorEnableCollision(false);
+    ARanwarVehicle* Replacement = SpawnParkedVehicle(Profile ? Profile->Family : Family, Slot->Bay, Profile, true);
+    if (!Replacement)
+    {
+        Vehicle.SetActorEnableCollision(bCollisionEnabled);
+        SetNotice(LOCTEXT("FleetBayBlocked", "Clear the space around the parking bay to change vehicles."));
+        return false;
+    }
+    Slot->Vehicle = Replacement;
+    Slot->Selection = Selection;
+    Vehicle.Destroy();
+    SetNotice(FText::Format(LOCTEXT("FleetVehicleSelected", "{0} is ready to drive."), Replacement->GetVehicleName()));
+    return true;
 }
 
 bool ARanwarRoute::GetWaypoint(FVector& Point) const

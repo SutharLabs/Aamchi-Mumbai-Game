@@ -7,7 +7,9 @@
 #include "CollisionQueryParams.h"
 #include "CollisionShape.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
+#include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -17,6 +19,8 @@
 #include "HAL/PlatformTime.h"
 #include "Misc/App.h"
 #include "Misc/AutomationTest.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Misc/Paths.h"
 #include "ProceduralMeshComponent.h"
 #include "RanwarBusStop.h"
@@ -301,6 +305,33 @@ namespace
                     FString::Printf(TEXT("Omkar stepped smoothly from Hill Road asphalt onto St. Peter's curb/sidewalk (Advance=%.1fcm)"), CurbAdvance),
                     CurbAdvance >= 80.0);
 
+                // Phase 2b: Verify Bandstand seaside promenade benches & SM_Bench apron bench have solid collision (NOT hollow!)
+                int32 SolidBenchHits = 0;
+                const FCollisionQueryParams BenchQuery(SCENE_QUERY_STAT(RanwarBenchCollision), false);
+                // Probe across Bandstand promenade bench strip (1.5 m inland of COAST parapet, height 0.55 m)
+                const FVector PromSweepStart = GameMetresToUnreal(-22.5, 255.0, 0.55);
+                const FVector PromSweepEnd   = GameMetresToUnreal(-28.5, 345.0, 0.55);
+                TArray<FHitResult> BenchHits;
+                if (World->SweepMultiByChannel(BenchHits, PromSweepStart, PromSweepEnd, FQuat::Identity,
+                        ECC_Pawn, FCollisionShape::MakeBox(FVector(450.0, 450.0, 35.0)), BenchQuery))
+                {
+                    SolidBenchHits = BenchHits.Num();
+                }
+                Test.TestTrue(FString::Printf(TEXT("Bandstand promenade benches provide solid blocking geometry (%d hits)"), SolidBenchHits),
+                    SolidBenchHits > 0);
+                // Check any placed SM_Bench actor explicitly has BlockAll (not NoCollision)
+                for (TActorIterator<AStaticMeshActor> It(World); It; ++It)
+                {
+                    UStaticMeshComponent* SMC = It->GetStaticMeshComponent();
+                    const FString MeshName = (SMC && SMC->GetStaticMesh()) ? SMC->GetStaticMesh()->GetName() : FString();
+                    if (MeshName.Contains(TEXT("Bench"), ESearchCase::IgnoreCase))
+                    {
+                        Test.TestNotEqual(
+                            FString::Printf(TEXT("Bench mesh %s has solid collision enabled"), *MeshName),
+                            SMC->GetCollisionEnabled(), ECollisionEnabled::NoCollision);
+                    }
+                }
+
                 // Restore Omkar cleanly
                 Walker->GetCharacterMovement()->StopMovementImmediately();
                 Walker->SetActorTransform(SavedTransform, false, nullptr, ETeleportType::TeleportPhysics);
@@ -329,6 +360,33 @@ namespace
         explicit FCaptureRanwarShowcase(FAutomationTestBase& InTest)
             : Test(InTest), Deadline(FPlatformTime::Seconds() + 60.0)
         {
+            const FShowcaseView BandstandNight = {
+                TEXT("UE_M11_night_sky_bandstand"), { -15.5, 270.0, 2.50 }, { 24.0, 330.0, 10.50 }, 84.0f, 1290.0, 12
+            };
+            const TCHAR* CommandLine = FCommandLine::Get();
+            FString ShotList;
+            const bool bHasShotList = FParse::Value(CommandLine, TEXT("RanwarShowcaseShots="), ShotList, false);
+            if (FParse::Param(CommandLine, TEXT("RanwarDuskSequence")))
+            {
+                if (bHasShotList)
+                {
+                    Test.AddError(TEXT("Use either -RanwarDuskSequence or -RanwarShowcaseShots, in separate runs."));
+                    return;
+                }
+                // Sample both the former dome cutoff near 17:39 and sunset near 18:00 from the fixed M11 camera.
+                constexpr int32 SampleMinutes[] = {
+                    1030, 1050, 1057, 1058, 1059, 1060, 1065, 1073, 1076, 1078, 1079, 1080,
+                    1081, 1082, 1085, 1090, 1100, 1110, 1130, 1140
+                };
+                for (const int32 SampleMinute : SampleMinutes)
+                {
+                    FShowcaseView& View = Views.Add_GetRef(BandstandNight);
+                    View.Name = FString::Printf(TEXT("UE_Dusk_Bandstand_%02d%02d"), SampleMinute / 60, SampleMinute % 60);
+                    View.TimeMinutes = SampleMinute;
+                }
+                return;
+            }
+
             // 12-Stop Phase-3 Showcase Matrix covering Daytime, Nighttime (9:30 PM — ZERO LED clouds!),
             // Monsoon (July 15), Opposite Wanton House gully, B.J. Road undivided ocean boulevard,
             // anti-tiling plaster, balconies + access doors, unique shops & approved 3D hero models!
@@ -337,20 +395,73 @@ namespace
                 { TEXT("UE_M02_bus_stop_bandstand"),      {  21.8,  287.0, 1.82 }, {  30.8,  295.0, 2.00 }, 74.0f,  630.0, 12 },
                 { TEXT("UE_M03_hill_unified_divider"),    {   8.5, -108.0, 1.72 }, {  12.0, -148.0, 1.45 }, 72.0f,  630.0, 12 },
                 { TEXT("UE_M04_3d_shopfronts_logos"),     {  -2.2, -478.2, 1.72 }, {   7.5, -475.5, 2.25 }, 76.0f,  630.0, 12 },
-                { TEXT("UE_M05_realistic_murals_chapel"), { 315.5, -228.5, 1.68 }, { 317.0, -218.0, 2.85 }, 74.0f,  630.0, 12 },
+                { TEXT("UE_M05_realistic_murals_chapel"), { 303.24, -225.11, 1.75 }, { 310.37, -216.16, 3.30 }, 76.0f,  630.0, 12 },
                 { TEXT("UE_M06_ranwar_cross_alley"),      { 116.8, -149.2, 1.65 }, { 125.0, -148.5, 2.05 }, 74.0f,  630.0, 12 },
                 { TEXT("UE_M07_bandstand_prom_shore"),    { -17.5,  290.0, 2.15 }, { -34.0,  330.0, 0.35 }, 80.0f,  630.0, 12 },
+                { TEXT("UE_M07B_night_bandstand_water"), { -17.5,  290.0, 2.15 }, { -34.0,  330.0, 0.35 }, 80.0f, 1290.0, 12 },
+                { TEXT("UE_M07C_sea_link_at_night"),     { -17.5,  290.0, 2.15 }, { -260.0, 1150.0, 48.0 }, 68.0f, 1290.0, 12 },
+                { TEXT("UE_M07D_sea_link_in_daylight"),  { -17.5,  290.0, 2.15 }, { -260.0, 1150.0, 48.0 }, 68.0f,  630.0, 12 },
                 { TEXT("UE_M08_bandstand_bj_road"),       {  18.0,  265.0, 1.68 }, {  12.0,  302.0, 2.20 }, 78.0f,  630.0, 12 },
                 { TEXT("UE_M09_wanton_opposite_gully"),   {  -3.0,   14.5, 1.72 }, {  14.0,   15.5, 2.20 }, 74.0f,  630.0, 12 },
                 { TEXT("UE_M10_plaster_balconies"),       {   5.5, -215.0, 2.20 }, {  24.0, -215.0, 5.50 }, 74.0f,  630.0, 12 },
-                { TEXT("UE_M11_night_sky_bandstand"),     { -15.5,  270.0, 2.50 }, { +24.0,  330.0, 10.50 }, 84.0f, 1290.0, 12 },
+                BandstandNight,
                 { TEXT("UE_M12_monsoon_sky_hill_rd"),     {   8.5, -108.0, 1.90 }, {  12.0, -148.0, 8.50 }, 76.0f,  630.0,  7 },
                 { TEXT("UE_M13_night_hill_road_lamps"),   {   7.0, -361.5, 1.72 }, {  15.6, -350.5, 1.85 }, 72.0f, 1290.0, 12 },
+                // 14-Point Audit & 9-Point Upgrade Verification Views (M14..M22):
+                { TEXT("UE_M14_wanton_house_bus_stop"),   {  -3.5,   36.5, 1.75 }, { -14.0,   28.5, 1.80 }, 72.0f,  630.0, 12 },
+                { TEXT("UE_M15_promenade_wall_cutout"),   {  15.5,  286.0, 1.72 }, {  10.0,  302.0, 0.90 }, 74.0f,  630.0, 12 },
+                { TEXT("UE_M16_night_shopboards_lit"),    {   2.55, -483.2, 1.90 }, {  7.35, -474.2, 2.45 }, 58.0f, 1290.0, 12 },
+                { TEXT("UE_M17_night_compounds_lit"),     {   3.5, -380.0, 2.35 }, {  24.0, -372.0, 2.85 }, 78.0f, 1290.0, 12 },
+                { TEXT("UE_M18_balconies_sidewalls"),     {   5.5, -210.0, 2.80 }, {  22.0, -218.0, 7.60 }, 78.0f,  630.0, 12 },
+                { TEXT("UE_M19_waroda_manoville_mural"),  { 148.68, -378.40, 1.75 }, { 156.66, -377.88, 3.20 }, 76.0f, 630.0, 12 },
+                { TEXT("UE_M20_stpeters_straight_road"),  {  10.5, -305.0, 4.20 }, {  16.0, -342.0, 1.40 }, 74.0f,  630.0, 12 },
+                { TEXT("UE_M21_slanted_roof_gables"),     { 272.2, -180.4, 5.45 }, { 270.4, -168.5, 4.10 }, 66.0f,  630.0, 12 },
+                { TEXT("UE_M22_drivable_curbside_fleet"), {   8.5, -372.0, 1.85 }, {  15.5, -356.0, 1.35 }, 74.0f,  630.0, 12 },
+                { TEXT("UE_M23_stpeters_curb_ramp"),      {  14.2, -285.0, 1.85 }, {  19.0, -296.0, 0.45 }, 72.0f,  630.0, 12 },
+                { TEXT("UE_M24_stpeters_single_wall"),    {  -7.5, -376.0, 21.5 }, {  24.0, -310.0, 1.50 }, 80.0f,  630.0, 12 },
+                { TEXT("UE_M25_wanton_upper_railing"),    {  -5.5,    9.5, 4.20 }, { -17.5,   17.5, 7.20 }, 74.0f,  630.0, 12 },
+                { TEXT("UE_M26_roof_tiles_eaves_closeup"),{ 277.8, -175.8, 6.10 }, { 272.2, -163.5, 4.25 }, 58.0f,  630.0, 12 },
+                { TEXT("UE_M27_chapel_louver_reveal"),    { 307.9, -221.2, 1.60 }, { 310.7, -217.0, 1.55 }, 42.0f,  630.0, 12 },
+                // View Tibbs and Jimme's from beyond the sidewalk lamp, at the same time as M16.
+                { TEXT("UE_M16B_night_shopboards_closeup"), { 2.75, -468.80, 1.92 }, { 7.33, -472.15, 2.28 }, 66.0f, 1290.0, 12 },
             };
+
+            if (!bHasShotList)
+            {
+                return;
+            }
+
+            TArray<FString> ShotTokens;
+            ShotList.ParseIntoArray(ShotTokens, TEXT(","), false);
+            TSet<FString> RequestedIds;
+            for (FString& Token : ShotTokens)
+            {
+                Token.TrimStartAndEndInline();
+                Token.ToUpperInline();
+                RequestedIds.Add(MoveTemp(Token));
+            }
+
+            TArray<FShowcaseView> SelectedViews;
+            for (const FShowcaseView& View : Views)
+            {
+                const int32 IdEnd = View.Name.Find(TEXT("_"), ESearchCase::CaseSensitive, ESearchDir::FromStart, 3);
+                if (RequestedIds.Remove(View.Name.Mid(3, IdEnd - 3)) != 0)
+                {
+                    SelectedViews.Add(View);
+                }
+            }
+            if (!RequestedIds.IsEmpty() || SelectedViews.IsEmpty())
+            {
+                Test.AddError(FString::Printf(TEXT("Expected a comma-separated list of showcase shot IDs, got '%s'."), *ShotList));
+                Views.Reset();
+                return;
+            }
+            Views = MoveTemp(SelectedViews);
         }
 
         bool Update() override
         {
+            if (Views.IsEmpty()) { return true; }
             UWorld* World = FindActiveRanwarWorld();
             APlayerController* PC = World ? World->GetFirstPlayerController() : nullptr;
             if (!World || !PC)
@@ -372,10 +483,10 @@ namespace
                 {
                     Hud->bShowHUD = false;
                 }
-                // Freeze clock at warm late-morning Mumbai sun (10:30 AM) so all 8 native UE captures match consistently!
+                // Freeze the clock while allowing player-centred lighting to follow each camera cut.
                 for (TActorIterator<ARanwarEnvironment> EnvIt(World); EnvIt; ++EnvIt)
                 {
-                    EnvIt->SetActorTickEnabled(false);
+                    EnvIt->PauseClock();
                     EnvIt->SetTimeMinutes(630.0);
                     break;
                 }
@@ -388,7 +499,6 @@ namespace
                     return true;
                 }
                 PC->SetViewTarget(CamActor.Get());
-                WarmupFrames = 35;
                 bCutCamera = true;
                 return false;
             }
@@ -430,6 +540,16 @@ namespace
             }
             if (WarmupFrames > 0)
             {
+                // Recapture SkyLight AFTER ClearSky & SkyAtmosphere have rendered 12 frames in the new
+                // time-of-day state so night/moonlight ambient fill on M11/M13/M16 is 100% deterministic!
+                if (WarmupFrames == 36)
+                {
+                    for (TActorIterator<ARanwarEnvironment> EnvIt(World); EnvIt; ++EnvIt)
+                    {
+                        EnvIt->RecaptureSkyNow();
+                        break;
+                    }
+                }
                 --WarmupFrames;
                 return false;
             }
@@ -451,12 +571,14 @@ namespace
                 FileBytes > 150000);
             ++CurrentIdx;
             bShotRequested = false;
-            WarmupFrames = 30;
+            WarmupFrames = CaptureWarmupFrames;
             bCutCamera = true;
             return false;
         }
 
     private:
+        static constexpr int32 CaptureWarmupFrames = 48;
+
         struct FShowcaseView
         {
             FString Name;
@@ -471,7 +593,7 @@ namespace
         TArray<FShowcaseView> Views;
         TWeakObjectPtr<ACameraActor> CamActor;
         int32 CurrentIdx = 0;
-        int32 WarmupFrames = 35;
+        int32 WarmupFrames = CaptureWarmupFrames;
         int32 PostWaitFrames = 0;
         bool bShotRequested = false;
         bool bCutCamera = true;

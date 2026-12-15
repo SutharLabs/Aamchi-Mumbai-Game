@@ -122,7 +122,7 @@ def install_lights(actors, axes, root, manifest, metadata, environment):
             continue
         placed_curbs += 1
         place_light(actors, fixtures["curb_single"], finish, profile, f"{site['street']} curb luminaire {placed_curbs}",
-                    ground, world_vector(axes, aim_x, aim_z), lights, lenses, 1350.0)
+                    ground, world_vector(axes, aim_x, aim_z), lights, lenses, 2200.0)
     if placed_curbs < 20:
         raise RuntimeError(f"Only {placed_curbs} road lights had a grounded sidewalk placement.")
     for index, (left, right) in enumerate(zip(paired[::2], paired[1::2], strict=True), 1):
@@ -132,7 +132,7 @@ def install_lights(actors, axes, root, manifest, metadata, environment):
         if ground is None:
             raise RuntimeError(f"No median footing below Hill Road luminaire {index}.")
         place_light(actors, fixtures["median_twin"], finish, profile, f"Hill Road twin median luminaire {index}",
-                    ground, heads[0] - heads[1], lights, lenses, 1450.0)
+                    ground, heads[0] - heads[1], lights, lenses, 2400.0)
     island = contact(environment, world_vector(axes, 36.45, 175.0, 0.18))
     if island is None:
         raise RuntimeError("The I Love Bandra mast requires its grounded island.")

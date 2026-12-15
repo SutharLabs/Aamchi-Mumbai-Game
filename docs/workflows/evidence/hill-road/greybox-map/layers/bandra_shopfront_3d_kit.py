@@ -54,10 +54,89 @@ def _add_box(bm, uv, p0, p1, n_out, z0, z1, d0, d1, mat_idx):
     _add_quad(bm, uv, ((b1[0], b1[1], z0), (b0[0], b0[1], z0), (b0[0], b0[1], z1), (b1[0], b1[1], z1)), mat_idx)
 
 
+def _append_3d_shopboard_floodlight(bm, uv, a_xz, tx, tz, n_b, sc, z_mount, frame_idx, lamp_idx, arm_idx=None):
+    """Build a true 3D Mumbai Bandra under-canopy shopboard gooseneck LED floodlight assembly:
+      - Mounted strictly BELOW the z=3.22m concrete chajja canopy (ZERO canopy clipping!)
+      - Bolted brushed-steel flange plate on upper signboard bezel (z = z_mount - 0.04)
+      - Sweeping 3D curved brushed-steel gooseneck conduit arm projecting +0.58m cleanly out in open air
+        in front of the signboard (d = 0.32 -> 0.90m, z = z_mount - 0.02 -> z_mount - 0.22)
+      - Tilted 45-deg die-cast matte-black aluminum LED floodlight housing with 3 cooling fins +
+        recessed downward/inward glowing warm-white LED diffuser lens aiming squarely onto the board!
+    """
+    nx, ny = n_b
+    arm_mat = frame_idx if arm_idx is None else arm_idx
+
+    def pt_local(along_off, depth, z_val):
+        gx = a_xz[0] + tx * (sc + along_off)
+        gy = -(a_xz[1] + tz * (sc + along_off))
+        return (gx + nx * depth, gy + ny * depth, z_val)
+
+    # 1. Bolted brushed-steel mounting flange tucked cleanly BELOW the z=3.22m canopy slab!
+    z_fl = z_mount - 0.04
+    fa = (a_xz[0] + tx * (sc - 0.055), -(a_xz[1] + tz * (sc - 0.055)))
+    fb = (a_xz[0] + tx * (sc + 0.055), -(a_xz[1] + tz * (sc + 0.055)))
+    _add_box(bm, uv, fa, fb, n_b, z_fl - 0.045, z_fl + 0.045, 0.28, 0.35, arm_mat)
+
+    # 2. Prominent 3D curved brushed-steel gooseneck conduit arm sweeping OUT +0.58m in open air
+    #    completely underneath the z=3.22m canopy slab so the entire arm & head silhouette clearly day & night!
+    arm_pts = (
+        (0.33, z_fl + 0.005),
+        (0.48, z_fl + 0.028),
+        (0.66, z_fl + 0.005),
+        (0.81, z_fl - 0.065),
+        (0.90, z_fl - 0.165),
+    )
+    r_arm = 0.024
+    for (d0, z0_a), (d1, z1_a) in zip(arm_pts, arm_pts[1:]):
+        dd, dz = d1 - d0, z1_a - z0_a
+        dl = max(math.hypot(dd, dz), 1e-4)
+        pd, pz = -dz / dl * r_arm, dd / dl * r_arm
+        c0 = [
+            pt_local(-r_arm, d0 - pd, z0_a - pz), pt_local( r_arm, d0 - pd, z0_a - pz),
+            pt_local( r_arm, d0 + pd, z0_a + pz), pt_local(-r_arm, d0 + pd, z0_a + pz),
+        ]
+        c1 = [
+            pt_local(-r_arm, d1 - pd, z1_a - pz), pt_local( r_arm, d1 - pd, z1_a - pz),
+            pt_local( r_arm, d1 + pd, z1_a + pz), pt_local(-r_arm, d1 + pd, z1_a + pz),
+        ]
+        for k in range(4):
+            kn = (k + 1) % 4
+            _add_quad(bm, uv, (c0[k], c0[kn], c1[kn], c1[k]), arm_mat)
+
+    # 3. Tilted 45-deg die-cast matte-black aluminum LED floodlight housing hanging cleanly in front of board!
+    hc_d, hc_z = 0.90, z_fl - 0.185
+    tilt = math.radians(45.0)
+    ln_d, ln_z = -math.cos(tilt), -math.sin(tilt)
+    ft_d, ft_z =  math.sin(tilt), -math.cos(tilt)
+    hw, hh, ht = 0.135, 0.082, 0.032
+
+    def hpt(u_w, u_h, u_t):
+        return pt_local(u_w, hc_d + ft_d * u_h + ln_d * u_t, hc_z + ft_z * u_h + ln_z * u_t)
+
+    # Back/outer dark aluminum casing + 4 chamfered side bezel walls
+    b00, b10, b11, b01 = hpt(-hw, -hh, -ht), hpt(hw, -hh, -ht), hpt(hw, hh, -ht), hpt(-hw, hh, -ht)
+    f00, f10, f11, f01 = hpt(-hw, -hh,  ht), hpt(hw, -hh,  ht), hpt(hw, hh,  ht), hpt(-hw, hh,  ht)
+    _add_quad(bm, uv, (b00, b01, b11, b10), frame_idx)
+    _add_quad(bm, uv, (b00, b10, f10, f00), frame_idx)
+    _add_quad(bm, uv, (b10, b11, f11, f10), frame_idx)
+    _add_quad(bm, uv, (b11, b01, f01, f11), frame_idx)
+    _add_quad(bm, uv, (b01, b00, f00, f01), frame_idx)
+    # 3 raised cooling heatsink ribs on outer back of die-cast floodlight casing
+    for rib_w in (-0.062, 0.0, 0.062):
+        r0 = hpt(rib_w - 0.009, -hh * 0.85, -ht)
+        r1 = hpt(rib_w + 0.009, -hh * 0.85, -ht - 0.018)
+        r2 = hpt(rib_w + 0.009,  hh * 0.85, -ht - 0.018)
+        r3 = hpt(rib_w - 0.009,  hh * 0.85, -ht)
+        _add_quad(bm, uv, (r0, r1, r2, r3), frame_idx)
+    # Recessed downward-facing glowing LED diffuser lens inset inside dark bezel!
+    l00, l10, l11, l01 = hpt(-hw * 0.84, -hh * 0.80, ht + 0.003), hpt(hw * 0.84, -hh * 0.80, ht + 0.003), hpt(hw * 0.84, hh * 0.80, ht + 0.003), hpt(-hw * 0.84, hh * 0.80, ht + 0.003)
+    _add_quad(bm, uv, (l00, l10, l11, l01), lamp_idx)
+
+
 def append_3d_signboard_cabinet(bm, uv, a_xz, tx, tz, n_b, s0, s1, z0, z1, frame_idx, sign_idx, lamp_idx):
     """Build a true 3D aluminum-framed illuminated Mumbai shop signboard cabinet seated directly
-    on the shutter-header zone (z=2.50..3.21m, d=0.04..0.30m) — 100% covering blank L2_shop_fascias
-    and tucked cleanly UNDER the z=3.23..3.47m concrete canopy/chajja (ZERO roof-edge clipping!)."""
+    on the shutter-header zone (z=2.50..3.21m, d=0.04..0.30m) with curved 3D gooseneck arms and
+    downward-angled die-cast LED floodlight fixtures aiming cleanly onto the signboard face!"""
     pa = (a_xz[0] + tx * s0, -(a_xz[1] + tz * s0))
     pb = (a_xz[0] + tx * s1, -(a_xz[1] + tz * s1))
     # Extruded aluminum cabinet box seated flush to wall and proud past L2_shop_fascias (d = 0.0 .. 0.30m)
@@ -80,16 +159,11 @@ def append_3d_signboard_cabinet(bm, uv, a_xz, tx, tz, n_b, s0, s1, z0, z1, frame
         (pb_i[0] + nx * 0.308, pb_i[1] + ny * 0.308, z1 - 0.045),
         (pa_i[0] + nx * 0.308, pa_i[1] + ny * 0.308, z1 - 0.045),
     ), sign_idx)
-    # Slim horizontal LED downlight hood tucked cleanly flush at top lip of cabinet (NEVER pokes above z1 into canopy!)
+    # Exactly 2 true-3D under-canopy curved gooseneck floodlights per signboard at 1/4 and 3/4 width
+    # matching the twin scalloped pools in M_RanwarLitShopSign and paired hero SpotLights in Unreal!
     span = s1 - s0
-    for frac in (0.28, 0.72):
-        sc = s0 + span * frac
-        la = (a_xz[0] + tx * (sc - 0.022), -(a_xz[1] + tz * (sc - 0.022)))
-        lb = (a_xz[0] + tx * (sc + 0.022), -(a_xz[1] + tz * (sc + 0.022)))
-        _add_box(bm, uv, la, lb, n_b, z1 - 0.045, z1 - 0.005, 0.30, 0.56, frame_idx)
-        ha = (a_xz[0] + tx * (sc - 0.08), -(a_xz[1] + tz * (sc - 0.08)))
-        hb = (a_xz[0] + tx * (sc + 0.08), -(a_xz[1] + tz * (sc + 0.08)))
-        _add_box(bm, uv, ha, hb, n_b, z1 - 0.075, z1 - 0.010, 0.50, 0.62, lamp_idx)
+    for frac in (0.25, 0.75):
+        _append_3d_shopboard_floodlight(bm, uv, a_xz, tx, tz, n_b, s0 + span * frac, z1, frame_idx, lamp_idx, arm_idx=20)
 
 
 def append_3d_open_shop_interior(bm, uv, a_xz, tx, tz, n_b, s0, s1, z0, z1, frame_idx, slat_idx, lit_idx, wood_idx, step_idx, paver_idx=None):
@@ -202,9 +276,474 @@ def _import_glb_template(glb_path, before_set, decimate_ratio=None):
     return mesh_data
 
 
-def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, access, collection):
+def repair_all_balconies_geometry(originals, scene, profiles, collection):
+    """Spatial slab-anchored geometric repair pass on `L2_frames_and_balconies_*` & paired
+    `L2_grilles_and_railings_*` baked in `ranwar-L5.blend` (Fix #14):
+      1. Detects every protruding balcony from its horizontal top-slab quad (`area >= 0.45 m²`,
+         `wn.z > 0.85`, `d_max >= 0.72 m`, `bw >= 1.15 m`) in host-wall local frame `(along, depth, z)`.
+      2. Lifts low first-floor balconies (`slab_z < 3.55 m`) above ground-floor shopfronts cleanly
+         to `slab_z = 3.68 m` — moving BOTH masonry (`L2_frames_and_balconies_*`) AND iron railings
+         (`L2_grilles_and_railings_*`) together so ZERO balconies clip or cross shop signboards!
+         (Omits colliding balconies on short buildings with `eave_z < 5.75 m`.)
+      3. Detects EVERY open-sided balcony (from `L2_facades.py`'s `solid=False` branch that omitted
+         side walls & side balusters) and appends matching Bandra masonry side return dwarf walls
+         (`0.01..0.36 m`) + 3 vertical dark-iron side balusters (`0.36..0.98 m`) + top side rail
+         on BOTH left and right sides back to the host building wall.
+    """
+    shop_streets = {"Hill Road", "Waroda Road", "Chapel Road", "Bazar Road", "Veronica Street", "Veronica Road"}
+    wall_index = []
+    # Pre-index ALL actual ground-floor L2 shop fascia / shutter polygons so ZERO shop buildings are missed!
+    shop_mesh_pts = []
+    for o in originals:
+        if o.type == "MESH" and (o.name.startswith("L2_shop_fascias_") or o.name.startswith("L2_rolling_shutters_")):
+            mw_s = o.matrix_world
+            for p_s in o.data.polygons:
+                c_s = mw_s @ p_s.center
+                if c_s.z < 4.5:
+                    shop_mesh_pts.append((c_s.x, -c_s.y))
+    shop_mesh_arr = np.asarray(shop_mesh_pts, dtype=np.float32) if shop_mesh_pts else np.zeros((0, 2), dtype=np.float32)
+
+    # Pre-index building AABBs to detect balconies that clip into opposing buildings (< 1.25 m clearance)
+    bldg_polys = []
+    for b in scene.get("buildings", []):
+        fp = b.get("fp")
+        if fp and len(fp) >= 3:
+            arr = np.asarray(fp, dtype=np.float32)
+            bldg_polys.append((str(b["way"]), float(arr[:, 0].min()), float(arr[:, 0].max()),
+                               float(arr[:, 1].min()), float(arr[:, 1].max()), fp))
+
+    def _pt_in_poly(px, pz, poly):
+        inside = False
+        n_p = len(poly)
+        j = n_p - 1
+        for i_p in range(n_p):
+            xi, zi = poly[i_p][0], poly[i_p][1]
+            xj, zj = poly[j][0], poly[j][1]
+            if ((zi > pz) != (zj > pz)) and (px < (xj - xi) * (pz - zi) / (zj - zi + 1e-9) + xi):
+                inside = not inside
+            j = i_p
+        return inside
+
+    def balcony_hits_neighbor(own_way, ax, az, tx, tz, nx, nz, a0, a1, d_max):
+        for frac in (0.2, 0.5, 0.8):
+            al = a0 + (a1 - a0) * frac
+            for dd in (0.65, min(d_max + 0.10, 1.25)):
+                px = ax + tx * al + nx * dd
+                pz = az + tz * al + nz * dd
+                for wid, x0, x1, z0, z1, poly in bldg_polys:
+                    if wid == own_way:
+                        continue
+                    if x0 - 0.1 <= px <= x1 + 0.1 and z0 - 0.1 <= pz <= z1 + 0.1 and _pt_in_poly(px, pz, poly):
+                        return True
+        return False
+
+    from ranwar_mural_sites import host_ways as mural_site_ways
+    mural_ways = {str(w) for w in mural_site_ways()}
+    # Also exclude bespoke replaced landmark buildings (e.g. Sham's Palace / Hill 113, Ferns Mansion,
+    # Old Street, Chapel, Waroda Junction, Anzar Villa, Hearsch, Royal Manor) whose legacy L2 balconies
+    # are later masked out by build_game_area.py — prevents orphaned V1_BandraBalconySideWalls bars!
+    replaced_ways = set(mural_ways) | {str(w) for w in PROTECTED_WAYS}
+    for mod_name, attr_name in (
+        ("hill113_frontage", "WAY_IDS"),
+        ("old_street_frontage", "WAY_IDS"),
+        ("chapel_frontages", "WAY_IDS"),
+        ("waroda_junction_frontages", "WAY_IDS"),
+        ("anzar_villa_frontage", "WAY_ID"),
+        ("ranwar_village_frontage", "WAY_IDS"),
+        ("ranwar_square_cottage", "WAY_ID"),
+        ("hearsch_frontage", "WAY_IDS"),
+        ("hill_east_retail", "WAY_IDS"),
+        ("royal_manor", "WAY_ID"),
+    ):
+        try:
+            mod_x = __import__(mod_name)
+            val_x = getattr(mod_x, attr_name, None)
+            if isinstance(val_x, (set, list, tuple)):
+                replaced_ways.update(str(w) for w in val_x)
+            elif val_x is not None:
+                replaced_ways.add(str(val_x))
+        except Exception:
+            pass
+
+    for b in scene.get("buildings", []):
+        fp = b.get("fp")
+        if not fp or len(fp) < 3:
+            continue
+        way_str = str(b["way"])
+        prof = profiles.get(way_str, {})
+        street = prof.get("street", "")
+        b_type = b.get("type") or b.get("t") or ""
+        is_shop_bldg = (
+            prof.get("facade_kit") == "shopfront_awning"
+            or (street in shop_streets and prof.get("type_code") in ("T6", "T4", "T2"))
+            or b_type in ("T4", "T6")
+        )
+        eave_z = float(b.get("h") or 6.0)
+        s_area = 0.5 * sum(fp[i][0] * fp[(i + 1) % len(fp)][1] - fp[(i + 1) % len(fp)][0] * fp[i][1] for i in range(len(fp)))
+        sign = 1.0 if s_area > 0 else -1.0
+        for i in range(len(fp)):
+            a, c = fp[i], fp[(i + 1) % len(fp)]
+            dx, dz = c[0] - a[0], c[1] - a[1]
+            length = math.hypot(dx, dz)
+            if length < 1.8:
+                continue
+            tx, tz = dx / length, dz / length
+            nx, nz = sign * tz, -sign * tx
+            wall_has_shop = is_shop_bldg
+            if not wall_has_shop and len(shop_mesh_arr) > 0:
+                rx_s = shop_mesh_arr[:, 0] - a[0]
+                rz_s = shop_mesh_arr[:, 1] - a[1]
+                al_s = rx_s * tx + rz_s * tz
+                dp_s = rx_s * nx + rz_s * nz
+                if np.any((al_s >= -0.2) & (al_s <= length + 0.2) & (dp_s >= -0.3) & (dp_s <= 0.85)):
+                    wall_has_shop = True
+            lo_x, hi_x = min(a[0], c[0]) - 2.2, max(a[0], c[0]) + 2.2
+            lo_z, hi_z = min(a[1], c[1]) - 2.2, max(a[1], c[1]) + 2.2
+            wall_index.append((lo_x, hi_x, lo_z, hi_z, a[0], a[1], tx, tz, nx, nz, length, eave_z, wall_has_shop, way_str))
+
+    # Propagate real L2 shop status to ALL walls of a building that has shop shutters/fascias
+    shop_ways = {w[13] for w in wall_index if w[12]}
+    wall_index = [(*w[:12], (w[12] or w[13] in shop_ways), w[13]) for w in wall_index]
+
+    def find_host_wall(gx, gz, zc):
+        best = None
+        best_score = 999.0
+        for w in wall_index:
+            if not (w[0] <= gx <= w[1] and w[2] <= gz <= w[3]):
+                continue
+            if zc > w[11] - 0.35:
+                continue
+            rx, rz = gx - w[4], gz - w[5]
+            along = rx * w[6] + rz * w[7]
+            if along < -0.5 or along > w[10] + 0.5:
+                continue
+            out_d = rx * w[8] + rz * w[9]
+            if -0.15 <= out_d <= 1.95:
+                # Prefer closer outward match & walls with ample headroom above slab
+                score = abs(out_d - 0.55) + (0.0 if zc <= w[11] - 0.85 else 0.6)
+                if score < best_score:
+                    best_score = score
+                    best = w
+        return best
+
+    plaster_mat = bpy.data.materials.get("mat_L2_wall_off_white") or pbr("V1_mat_balcony_side_plaster", (0.78, 0.75, 0.69), 0.86, tex="plaster.jpg")
+    iron_mat = bpy.data.materials.get("mat_L2_iron") or pbr("V1_mat_balcony_side_iron", (0.10, 0.11, 0.12), 0.55, metal=0.65)
+    bm_sides = bmesh.new()
+    uv_sides = bm_sides.loops.layers.uv.new("UVMap")
+
+    by_name = {o.name: o for o in originals if o.type == "MESH"}
+    lifted_cnt = 0
+    removed_cnt = 0
+    sidewalls_added = 0
+    balconies_seen = 0
+    walls_uniformly_shifted = 0
+
+    def _mesh_arrays(obj_x):
+        if obj_x is None or len(obj_x.data.polygons) == 0:
+            return None, None, None, None
+        m_x = obj_x.data
+        nv = len(m_x.vertices)
+        co = np.empty(nv * 3, dtype=np.float32)
+        m_x.vertices.foreach_get("co", co)
+        co = co.reshape(nv, 3)
+        loc = obj_x.matrix_world.translation
+        wco = co + np.array([loc.x, loc.y, loc.z], dtype=np.float32)
+        np_x = len(m_x.polygons)
+        pc = np.empty((np_x, 3), dtype=np.float32)
+        for pi_x, poly_x in enumerate(m_x.polygons):
+            v0i = poly_x.vertices[0]
+            v2i = poly_x.vertices[min(2, len(poly_x.vertices) - 1)]
+            pc[pi_x] = 0.5 * (wco[v0i] + wco[v2i])
+        return m_x, co, wco, pc
+
+    for o in originals:
+        if o.type != "MESH" or not o.name.startswith("L2_frames_and_balconies_"):
+            continue
+        sfx = o.name[len("L2_frames_and_balconies_"):]
+        iron_o = by_name.get(f"L2_grilles_and_railings_{sfx}")
+        glass_o = by_name.get(f"L2_window_glass_{sfx}")
+        chajja_o = by_name.get(f"L2_sills_and_chajjas_{sfx}")
+        shutter_o = by_name.get(f"L2_wooden_shutters_{sfx}")
+
+        mw = o.matrix_world
+        rot3 = mw.to_3x3()
+        me = o.data
+
+        # 1. Detect every balcony slab top face in this tile!
+        tile_balconies = []
+        for poly in me.polygons:
+            if poly.area < 0.45:
+                continue
+            wn = (rot3 @ poly.normal).normalized()
+            if wn.z <= 0.85:
+                continue
+            wpts = [mw @ me.vertices[vi].co for vi in poly.vertices]
+            zc = sum(p.z for p in wpts) / len(wpts)
+            if not (2.20 <= zc <= 24.0):
+                continue
+            gx_c = sum(p.x for p in wpts) / len(wpts)
+            gz_c = -sum(p.y for p in wpts) / len(wpts)
+            host = find_host_wall(gx_c, gz_c, zc)
+            if host is None:
+                continue
+            _, _, _, _, ax, az, tx, tz, nx, nz, _wlen, eave_z, is_shop_bldg, own_way = host
+            alongs = [(p.x - ax) * tx + (-p.y - az) * tz for p in wpts]
+            depths = [(p.x - ax) * nx + (-p.y - az) * nz for p in wpts]
+            a0, a1 = min(alongs), max(alongs)
+            d0, d1 = min(depths), max(depths)
+            bw = a1 - a0
+            if bw < 1.15 or d1 < 0.72 or d1 > 2.05 or d0 > 0.35:
+                continue
+            if any(abs(a0 - tb[0]) < 0.25 and abs(a1 - tb[1]) < 0.25 and abs(zc - tb[3]) < 0.25 and tb[4] is host for tb in tile_balconies):
+                continue
+            tile_balconies.append([a0, a1, d1, zc, host, is_shop_bldg, eave_z, own_way])
+
+        if not tile_balconies:
+            continue
+        balconies_seen += len(tile_balconies)
+
+        me, co_b, wco_b, pc_b = _mesh_arrays(o)
+        loc_b = mw.translation
+        iron_me, co_i, wco_i, pc_i = _mesh_arrays(iron_o)
+        glass_me, co_g, wco_g, pc_g = _mesh_arrays(glass_o)
+        chajja_me, co_c, wco_c, pc_c = _mesh_arrays(chajja_o)
+        shutter_me, co_s, wco_s, pc_s = _mesh_arrays(shutter_o)
+
+        del_faces_b = set()
+        del_faces_i = set()
+        del_faces_c = set()
+        modified_b = False
+        modified_i = False
+        modified_g = False
+        modified_c = False
+        modified_s = False
+
+        # Compute uniform per-host-wall upper-facade lift on ALL real shopfront walls so floor 1..N
+        # balconies, balcony doors, top balcony chajjas, adjacent upper windows, grilles, and shutters
+        # lift TOGETHER as one coherent architectural facade datum!
+        host_dz = {}
+        host_by_id = {}
+        for tb in tile_balconies:
+            _, _, _, sz0, h_w, is_sh, ev_z, _ = tb
+            if is_sh and ev_z >= 5.75:
+                hid = id(h_w)
+                host_by_id[hid] = h_w
+                if sz0 < 3.55:
+                    dz_cand = 3.74 - sz0
+                    if hid not in host_dz or dz_cand > host_dz[hid]:
+                        host_dz[hid] = dz_cand
+                elif hid not in host_dz:
+                    host_dz[hid] = 0.68
+
+        # 2a-WALL: Uniformly lift ALL upper-floor (z >= 2.72 m) facade details across every shopfront host wall
+        # (including adjacent upper windows, window chajjas, top-floor balcony roof chajjas, shutters & grilles!)
+        def _lift_wall_mesh(m_x, co_x, wco_x, pc_x, obj_x, ax, az, tx, tz, nx, nz, wlen, ev_z, dz_val):
+            if pc_x is None or m_x is None:
+                return False
+            rx_x = pc_x[:, 0] - ax
+            rz_x = -pc_x[:, 1] - az
+            al_x = rx_x * tx + rz_x * tz
+            dp_x = rx_x * nx + rz_x * nz
+            mask_x = (
+                (al_x >= -0.18) & (al_x <= wlen + 0.18)
+                & (dp_x >= -0.10) & (dp_x <= 1.65)
+                & (pc_x[:, 2] >= 2.72) & (pc_x[:, 2] <= ev_z - 0.35)
+            )
+            if not np.any(mask_x):
+                return False
+            v_set = set()
+            for pi_x in np.flatnonzero(mask_x):
+                for vi_x in m_x.polygons[int(pi_x)].vertices:
+                    v_set.add(int(vi_x))
+            if not v_set:
+                return False
+            idx_x = np.fromiter(v_set, dtype=np.int32)
+            loc_z = obj_x.matrix_world.translation.z
+            z_cap = ev_z - 0.16
+            # Only lift vertices belonging to upper-floor elements (z >= 2.65m), never ground-floor trim!
+            upper_v = idx_x[wco_x[idx_x, 2] >= 2.65]
+            if len(upper_v) == 0:
+                return False
+            co_x[upper_v, 2] = np.minimum(co_x[upper_v, 2] + dz_val, z_cap - loc_z)
+            wco_x[upper_v, 2] = np.minimum(wco_x[upper_v, 2] + dz_val, z_cap)
+            pc_x[mask_x, 2] = np.minimum(pc_x[mask_x, 2] + dz_val, z_cap)
+            return True
+
+        shifted_hosts = set()
+        for hid, dz_val in host_dz.items():
+            if dz_val <= 0.04:
+                continue
+            h_w = host_by_id[hid]
+            _, _, _, _, ax, az, tx, tz, nx, nz, wlen, ev_z, _, _ = h_w
+            did_any = False
+            if _lift_wall_mesh(me, co_b, wco_b, pc_b, o, ax, az, tx, tz, nx, nz, wlen, ev_z, dz_val):
+                modified_b = True
+                did_any = True
+            if _lift_wall_mesh(iron_me, co_i, wco_i, pc_i, iron_o, ax, az, tx, tz, nx, nz, wlen, ev_z, dz_val):
+                modified_i = True
+                did_any = True
+            if _lift_wall_mesh(glass_me, co_g, wco_g, pc_g, glass_o, ax, az, tx, tz, nx, nz, wlen, ev_z, dz_val):
+                modified_g = True
+                did_any = True
+            if _lift_wall_mesh(chajja_me, co_c, wco_c, pc_c, chajja_o, ax, az, tx, tz, nx, nz, wlen, ev_z, dz_val):
+                modified_c = True
+                did_any = True
+            if _lift_wall_mesh(shutter_me, co_s, wco_s, pc_s, shutter_o, ax, az, tx, tz, nx, nz, wlen, ev_z, dz_val):
+                modified_s = True
+                did_any = True
+            if did_any:
+                shifted_hosts.add(hid)
+                walls_uniformly_shifted += 1
+
+        # Now process every balcony slab: track lifted count, remove low/neighbor-clipping balconies, close open side walls!
+        tile_balconies.sort(key=lambda tb: -tb[3])
+        for tb in tile_balconies:
+            a0, a1, d_max, slab_z, host, is_shop_bldg, eave_z, own_way = tb
+            _, _, _, _, ax, az, tx, tz, nx, nz, _wlen, _, _, _ = host
+            hid = id(host)
+            if hid in shifted_hosts:
+                slab_z = min(slab_z + host_dz[hid], eave_z - 0.16)
+                lifted_cnt += 1
+
+            rx = pc_b[:, 0] - ax
+            rz = -pc_b[:, 1] - az
+            al_b = rx * tx + rz * tz
+            dp_b = rx * nx + rz * nz
+            in_balc_b = (
+                (al_b >= a0 - 0.10) & (al_b <= a1 + 0.10)
+                & (dp_b >= 0.03) & (dp_b <= d_max + 0.12)
+                & (pc_b[:, 2] >= slab_z - 0.24) & (pc_b[:, 2] <= slab_z + 1.15)
+            )
+
+            # Remove balconies on surveyed remassed mural sites (e.g. 62A Chapel Rd), bespoke replaced
+            # landmark buildings (e.g. Sham's Palace 255362038), short 1-storey shop buildings, OR
+            # balconies clipping an opposing building!
+            must_remove = (
+                own_way in replaced_ways
+                or (is_shop_bldg and slab_z < 3.55 and eave_z < 5.75)
+                or balcony_hits_neighbor(own_way, ax, az, tx, tz, nx, nz, a0, a1, d_max)
+            )
+            if must_remove:
+                for pi in np.flatnonzero(in_balc_b):
+                    del_faces_b.add(int(pi))
+                if pc_i is not None:
+                    rxi = pc_i[:, 0] - ax
+                    rzi = -pc_i[:, 1] - az
+                    ali = rxi * tx + rzi * tz
+                    dpi = rxi * nx + rzi * nz
+                    in_balc_i = (
+                        (ali >= a0 - 0.10) & (ali <= a1 + 0.10)
+                        & (dpi >= 0.03) & (dpi <= d_max + 0.12)
+                        & (pc_i[:, 2] >= slab_z - 0.20) & (pc_i[:, 2] <= slab_z + 1.20)
+                    )
+                    for pi in np.flatnonzero(in_balc_i):
+                        del_faces_i.add(int(pi))
+                if pc_c is not None:
+                    rxc = pc_c[:, 0] - ax
+                    rzc = -pc_c[:, 1] - az
+                    alc = rxc * tx + rzc * tz
+                    dpc = rxc * nx + rzc * nz
+                    in_balc_c = (
+                        (alc >= a0 - 0.16) & (alc <= a1 + 0.16)
+                        & (dpc >= 0.03) & (dpc <= d_max + 0.18)
+                        & (pc_c[:, 2] >= slab_z + 2.20) & (pc_c[:, 2] <= slab_z + 3.20)
+                    )
+                    for pi in np.flatnonzero(in_balc_c):
+                        del_faces_c.add(int(pi))
+                removed_cnt += 1
+                continue
+
+            # 2b. Check left (a0..a0+0.10) & right (a1-0.10..a1) side masonry return walls + iron side rails!
+            n_b = (nx, -nz)
+            for side_a0, side_a1 in ((a0, a0 + 0.10), (a1 - 0.10, a1)):
+                side_mask = (
+                    in_balc_b
+                    & (al_b >= side_a0 - 0.06) & (al_b <= side_a1 + 0.06)
+                    & (dp_b >= 0.14) & (dp_b <= d_max - 0.16)
+                    & (pc_b[:, 2] >= slab_z + 0.06) & (pc_b[:, 2] <= slab_z + 0.92)
+                )
+                if int(np.count_nonzero(side_mask)) < 2:
+                    pa = (ax + tx * side_a0, -(az + tz * side_a0))
+                    pb = (ax + tx * side_a1, -(az + tz * side_a1))
+                    _add_box(bm_sides, uv_sides, pa, pb, n_b, slab_z + 0.01, slab_z + 0.36, 0.0, d_max - 0.04, 0)
+                    pa_r = (ax + tx * (side_a0 + 0.025), -(az + tz * (side_a0 + 0.025)))
+                    pb_r = (ax + tx * (side_a1 - 0.025), -(az + tz * (side_a1 - 0.025)))
+                    _add_box(bm_sides, uv_sides, pa_r, pb_r, n_b, slab_z + 0.96, slab_z + 1.02, 0.0, d_max - 0.03, 1)
+                    for frac_d in (0.24, 0.50, 0.76):
+                        dc = frac_d * (d_max - 0.08)
+                        _add_box(bm_sides, uv_sides, pa_r, pb_r, n_b, slab_z + 0.36, slab_z + 0.96, dc - 0.018, dc + 0.018, 1)
+                    sidewalls_added += 1
+
+        if modified_b:
+            me.vertices.foreach_set("co", co_b.ravel())
+            me.update()
+        if del_faces_b:
+            bm_d = bmesh.new()
+            bm_d.from_mesh(me)
+            bm_d.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm_d, geom=[bm_d.faces[i] for i in del_faces_b if i < len(bm_d.faces)], context="FACES")
+            bm_d.to_mesh(me)
+            bm_d.free()
+            me.update()
+        if modified_i and iron_me is not None:
+            iron_me.vertices.foreach_set("co", co_i.ravel())
+            iron_me.update()
+        if modified_g and glass_me is not None:
+            glass_me.vertices.foreach_set("co", co_g.ravel())
+            glass_me.update()
+        if modified_c and chajja_me is not None:
+            chajja_me.vertices.foreach_set("co", co_c.ravel())
+            chajja_me.update()
+        if modified_s and shutter_me is not None:
+            shutter_me.vertices.foreach_set("co", co_s.ravel())
+            shutter_me.update()
+        if del_faces_i and iron_me is not None:
+            bm_di = bmesh.new()
+            bm_di.from_mesh(iron_me)
+            bm_di.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm_di, geom=[bm_di.faces[i] for i in del_faces_i if i < len(bm_di.faces)], context="FACES")
+            bm_di.to_mesh(iron_me)
+            bm_di.free()
+            iron_me.update()
+        if del_faces_c and chajja_me is not None:
+            bm_dc = bmesh.new()
+            bm_dc.from_mesh(chajja_me)
+            bm_dc.faces.ensure_lookup_table()
+            bmesh.ops.delete(bm_dc, geom=[bm_dc.faces[i] for i in del_faces_c if i < len(bm_dc.faces)], context="FACES")
+            bm_dc.to_mesh(chajja_me)
+            bm_dc.free()
+            chajja_me.update()
+
+    out_side = []
+    if sidewalls_added > 0:
+        sm = bpy.data.meshes.new("V1_BandraBalconySideWalls")
+        bm_sides.to_mesh(sm)
+        bm_sides.free()
+        sm.materials.append(plaster_mat)
+        sm.materials.append(iron_mat)
+        so = bpy.data.objects.new("V1_BandraBalconySideWalls", sm)
+        so["bandra_section"] = "near"
+        collection.objects.link(so)
+        out_side.append(so)
+    else:
+        bm_sides.free()
+    print(f"[BalconyRepair] balconies_seen={balconies_seen}, walls_shifted={walls_uniformly_shifted}, lifted_above_shops={lifted_cnt}, removed_clipping={removed_cnt}, side_walls_closed={sidewalls_added}", flush=True)
+    return out_side, {"seen": balconies_seen, "walls_shifted": walls_uniformly_shifted, "lifted": lifted_cnt, "removed": removed_cnt, "side_walls_closed": sidewalls_added}
+
+
+def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, access, collection, all_roads=None):
     """Build true 3D Mumbai shopfront signboards/shutters + place existing GameDevAssets/repo props."""
     from bandra_realism_kit import collect_existing_opening_xy, wall_has_existing_openings
+
+    if all_roads is None:
+        from all_roads_clearance import AllRoadsClearance
+        all_roads = AllRoadsClearance(scene, keep_out)
+
+    # Balcony repair already ran BEFORE enhance_frontages in build_game_area.py; only run here if not yet built!
+    if any(o.name == "V1_BandraBalconySideWalls" for o in originals):
+        balcony_side_objs = []
+    else:
+        balcony_side_objs, _ = repair_all_balconies_geometry(originals, scene, profiles, collection)
 
     frame_mat = pbr("V1_mat_shop3d_alum", (0.24, 0.26, 0.28), 0.38, metal=0.72)
     slat_mat = pbr("V1_mat_shop3d_shutter", (0.44, 0.47, 0.50), 0.52, metal=0.42, tex="gen_L2_shutter.png")
@@ -448,9 +987,7 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         way = obj.get("osm_way")
         if not way or int(way) in PROTECTED_WAYS:
             continue
-        prof = profiles.get(str(way))
-        if not prof:
-            continue
+        prof = profiles.get(str(way)) or {}
         street = prof.get("street", "")
         binfo = b_by_way.get(str(way))
         if not binfo or len(binfo.get("fp", [])) < 3:
@@ -464,8 +1001,8 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         sign = 1.0 if s_area > 0 else -1.0
         way_int = int(way)
 
-        # First: place recessed 3D French balcony access doors behind any real upper-floor balcony slabs on this building!
-        if len(balc_arr) > 0 and balcony_doors_built < 520:
+        # First: place recessed 3D French balcony access doors behind EVERY real upper-floor balcony slab!
+        if len(balc_arr) > 0:
             for i in range(len(fp)):
                 a_xz, b_xz = fp[i], fp[(i + 1) % len(fp)]
                 if reserved_wall(a_xz, b_xz):
@@ -493,9 +1030,9 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
                     append_balcony_access_door(a_xz, tx, tz, n_b, float(sc_b), float(zb_b), variant=way_int + i)
                     placed_here.append((sc_b, zb_b))
                     balcony_doors_built += 1
-                    if balcony_doors_built >= 520:
-                        break
 
+        if not prof:
+            continue
         is_shop = (prof.get("facade_kit") == "shopfront_awning") or (street in shop_streets and prof.get("type_code") in ("T6", "T4", "T2"))
         if not is_shop:
             continue
@@ -587,6 +1124,8 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
                 "way": way_int, "street": street, "sign_idx": sign_id,
                 "center_xz": [round(bay_gx, 2), round(bay_gz, 2)],
                 "normal_xz": [round(nx_g, 3), round(nz_g, 3)],
+                "z_top": round(float(z_top), 3),
+                "width_m": round(float(s1 - s0), 2),
             })
             sh0 = s0 + 0.06
             sh1 = min(s1 - 0.06, sh0 + 3.10)
@@ -599,9 +1138,9 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
                     append_3d_corrugated_shutter(bm, uv, a_xz, tx, tz, n_b, sh0, sh1, 0.24, sh_top, 0, 1, step_idx=4)
                     shutters_3d += 1
 
-    (Path(__file__).with_name("out") / "shopfront_3d_anchors.json").write_text(json.dumps(sign_anchors[:60], indent=2), encoding="utf-8")
+    (Path(__file__).with_name("out") / "shopfront_3d_anchors.json").write_text(json.dumps(sign_anchors, indent=2), encoding="utf-8")
 
-    out_objs = []
+    out_objs = [*balcony_side_objs]
     if signs_built > 0:
         s_mesh = bpy.data.meshes.new("V1_BandraShopfronts3D")
         bm.to_mesh(s_mesh)
@@ -676,13 +1215,23 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
     cc0_util_gltf = cc0_root / "utility_box_01/utility_box_01_1k.gltf"
     util_tpl = _import_glb_template(cc0_util_gltf, {o.name for o in bpy.data.objects}) if cc0_util_gltf.is_file() else None
     if feeder_tpl is not None or util_tpl is not None:
+        # Verified sidewalk-setback feeder pillar & utility-box spots (STRICTLY clear of B.J. Road,
+        # Hill Road, Waroda Road, Chapel Road & all OSM carriageways -> ZERO boxes on roads!)
         feeder_spots = [
             (11.0, -92.0, 1.57), (14.5, -240.0, 1.57), (64.0, -96.0, 0.4),
-            (132.0, -146.0, 0.2), (186.0, -412.0, 1.2), (29.0, 260.0, 1.5),
-            (15.2, -165.0, 1.57), (15.8, -310.0, 1.57), (28.5, 220.0, 1.5),
+            (132.0, -146.0, 0.2), (186.0, -412.0, 1.2), (33.6, 260.0, 1.5),
+            (15.2, -165.0, 1.57), (15.8, -310.0, 1.57), (34.4, 220.0, 1.5),
         ]
         for idx_f, (fx, fz, fyaw) in enumerate(feeder_spots):
-            if keep_out.mask(np.array([[fx, fz], [fx+0.6, fz], [fx-0.6, fz], [fx, fz+0.6], [fx, fz-0.6]])).any():
+            # Push cleanly onto verified sidewalk (>= 0.85 m outside EVERY active & OSM road!)
+            pushed = all_roads.push_outside_road(fx, fz, min_margin=0.85, max_shift=5.0)
+            if pushed is None:
+                continue
+            fx, fz = pushed
+            if keep_out.mask(np.array([[fx, fz], [fx+0.65, fz], [fx-0.65, fz], [fx, fz+0.65], [fx, fz-0.65]])).any():
+                continue
+            if any(x0 - 0.55 <= fx <= x1 + 0.55 and z0 - 0.55 <= fz <= z1 + 0.55 and point_in_poly_xz(fx, fz, poly)
+                   for _, x0, x1, z0, z1, poly in all_bldg_boxes):
                 continue
             tpl_u = util_tpl if (idx_f % 2 == 1 and util_tpl is not None) else feeder_tpl
             if tpl_u is None:
@@ -706,10 +1255,13 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         for anc in sign_anchors[:32]:
             ax, az = anc["center_xz"]
             nx_a, nz_a = anc["normal_xz"]
+            # Offset horizontally onto solid masonry pier between bays (tangent = (-nz_a, nx_a)) at z=3.36m
+            # so AC condensers NEVER cover upper-floor window glass!
+            tx_a, tz_a = -nz_a, nx_a
             ac_o = bpy.data.objects.new(f"V1_CC0_Aircon_{ac_placed:02d}", ac_tpl)
-            ac_o.location = (ax + nx_a * 0.28, -(az + nz_a * 0.28), 3.65)
+            ac_o.location = (ax + tx_a * 1.45 + nx_a * 0.26, -(az + tz_a * 1.45 + nz_a * 0.26), 3.36)
             ac_o.rotation_euler.z = math.atan2(-nz_a, nx_a) + math.pi * 0.5
-            ac_o.scale = (0.58, 0.65, 0.65)
+            ac_o.scale = (0.54, 0.60, 0.60)
             ac_o["bandra_section"] = "props"
             collection.objects.link(ac_o)
             out_objs.append(ac_o)

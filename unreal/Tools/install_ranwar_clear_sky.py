@@ -3,8 +3,7 @@
   2. Real 3D ray-marched `AVolumetricCloud` using UE 5.8's built-in physically lit
      `/Engine/EngineSky/VolumetricClouds/m_SimpleVolumetricCloud_Inst` (ZERO emissive, physically lit
      ONLY by Sun & MoonFill -> ZERO glowing LED clouds at night!)
-  3. Night-only `BLEND_Additive` `BandraClearSky` dome (outputs `float3(0,0,0)` in daylight so native
-     `ASkyAtmosphere` + 3D `AVolumetricCloud` render unobstructed, revealing crisp coastal stars + moon at night!)
+  3. A persistent sky dome sampling the atmosphere, with independently weighted sun, moon and stars.
 """
 
 import unreal
@@ -88,20 +87,21 @@ def install_clear_sky(actors, asset_directory):
     sky_direction.set_editor_property("const_b", -1.0)
     connect(camera, "", sky_direction, "A")
     atmo_view = node(unreal.MaterialExpressionSkyAtmosphereViewLuminance, -700, -320)
+    sun_disk = node(unreal.MaterialExpressionSkyAtmosphereLightDiskLuminance, -700, -240)
 
     # Combines physical ASkyAtmosphereViewLuminance with night-only calibrated physical cd/m^2 Mumbai coastal
     # urban horizon skyglow + deep indigo zenith + stars + crisp full moon disc (compiles 100% cleanly SM5/SM6!).
     sky_code = """
     float3 dir = normalize(SkyDir);
     float inc = saturate(dir.z);
-    float3 nightOut = float3(0.0, 0.0, 0.0);
-    if (StarOpacity > 0.001)
+    float3 horizonGlow = float3(82.0, 52.0, 34.0);
+    float3 midSky      = float3(22.0, 26.0, 44.0);
+    float3 zenithSky   = float3(12.0, 16.0, 30.0);
+    float3 cityGlow = lerp(horizonGlow, midSky, smoothstep(0.0, 0.24, inc));
+    cityGlow = lerp(cityGlow, zenithSky, smoothstep(0.24, 0.72, inc));
+    float3 starLight = float3(0.0, 0.0, 0.0);
+    if (StarOpacity > 0.0)
     {
-        float3 horizonGlow = float3(82.0, 52.0, 34.0);
-        float3 midSky      = float3(22.0, 26.0, 44.0);
-        float3 zenithSky   = float3(12.0, 16.0, 30.0);
-        float3 cityGlow = lerp(horizonGlow, midSky, smoothstep(0.0, 0.24, inc));
-        cityGlow = lerp(cityGlow, zenithSky, smoothstep(0.24, 0.72, inc));
         float3 cell = floor(dir * 260.0);
         float3 localP = frac(dir * 260.0) - 0.5;
         float h = frac(sin(dot(cell, float3(127.1, 311.7, 74.7))) * 43758.5453);
@@ -110,12 +110,15 @@ def install_clear_sky(actors, asset_directory):
         float star = step(0.992, h) * smoothstep(0.32, 0.04, dist) * (0.45 + 0.55 * h2);
         float3 tint = lerp(float3(0.84, 0.90, 1.00), float3(1.00, 0.94, 0.80), h2);
         float horFade = smoothstep(0.08, 0.32, inc);
-        nightOut = (cityGlow + tint * star * horFade * 540.0) * StarOpacity;
+        starLight = tint * star * horFade * 540.0 * StarOpacity;
     }
     float sunAlign = saturate(dot(dir, normalize(SunDir)));
-    float disc = pow(sunAlign, 8200.0);
-    float halo = pow(sunAlign, 64.0) * 0.065;
-    return AtmoLum + nightOut + SunDisc * (disc + halo);
+    float solarDisc = smoothstep(0.999986, 0.999991, sunAlign) * smoothstep(-0.010, 0.012, SunDir.z);
+    float moonAlign = saturate(dot(dir, normalize(MoonDir)));
+    float moonDisc = pow(moonAlign, 8200.0);
+    float moonHalo = pow(moonAlign, 64.0) * 0.065;
+    return AtmoLum + cityGlow * SkyglowOpacity + starLight
+           + SunLum * solarDisc + MoonDisc * (moonDisc + moonHalo);
     """
     sky_custom = node(unreal.MaterialExpressionCustom, 40, 0)
     sky_custom.set_editor_property("description", "Physical SkyAtmosphereViewLuminance + Mumbai coastal night skyglow, stars & moon")
@@ -123,10 +126,13 @@ def install_clear_sky(actors, asset_directory):
     sky_custom.set_editor_property("code", sky_code)
     sky_inputs = [
         ("AtmoLum", atmo_view, ""),
+        ("SunLum", sun_disk, ""),
         ("SkyDir", sky_direction, ""),
         ("SunDir", vector("SunDirection", (0.0, 0.0, 1.0, 1.0), 120), "RGB"),
-        ("SunDisc", vector("SunDisc", (0.0, 0.0, 0.0, 1.0), 280), "RGB"),
-        ("StarOpacity", scalar("StarOpacity", 0.0, 420), ""),
+        ("MoonDir", vector("MoonDirection", (0.0, 0.0, 1.0, 1.0), 280), "RGB"),
+        ("MoonDisc", vector("MoonDisc", (0.0, 0.0, 0.0, 1.0), 420), "RGB"),
+        ("StarOpacity", scalar("StarOpacity", 0.0, 560), ""),
+        ("SkyglowOpacity", scalar("SkyglowOpacity", 0.0, 700), ""),
     ]
     ports = []
     for pname, _, _ in sky_inputs:
@@ -151,4 +157,4 @@ def install_clear_sky(actors, asset_directory):
     cloud.set_material(0, build_cloud_sheet(mask, asset_directory))
     cloud.set_visibility(False)
     cloud.set_hidden_in_game(True)
-    unreal.log("Ranwar installed native 3D physical SkyAtmosphere + VolumetricCloud + night-only stars (zero LED clouds!).")
+    unreal.log("Ranwar installed a continuous atmospheric sky with independent daylight, moonlight and stars.")

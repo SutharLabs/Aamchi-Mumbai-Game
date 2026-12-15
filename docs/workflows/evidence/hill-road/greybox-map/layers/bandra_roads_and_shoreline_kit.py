@@ -236,9 +236,10 @@ def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection)
                 hits += 1
         return hits
 
-    # 1. Flush road markings in `bm_paint` (`ground`, CastShadow=False in UE5 -> ZERO floating shadows!)
-    #    z=0.013 sits 1 mm cleanly above native Hill Rd & B.J. Rd asphalt overlays so every dashed line & zebra reads crisply!
-    PAINT_Z = 0.013
+    # 1. Z-fighting-free road markings in `bm_paint` (`ground`, CastShadow=False in UE5 -> ZERO floating shadows!)
+    #    Match each carriageway's exact asphalt surface elevation (+17..20 mm clearance -> ZERO flickering!):
+    #      - Native foundation roads (Hill Rd z < 138, St. Peter's, Waroda): asphalt top = 0.015 m -> paint_z = 0.032 m
+    #      - Bandra Junction / B.J. Road (z >= 138 or is_bj): ROAD_LEVEL = 0.047 m -> paint_z = 0.067 m
     placed_crossings = []
     bj_road_offset = sum(1 for n, _, _ in arterials if not (("B.J." in n) or ("BJ" in n) or ("Bandstand" in n)))
     for art_i, (name, pts, hw) in enumerate(arterials):
@@ -249,6 +250,7 @@ def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection)
         for p0, p1, (tx, tz), (nx, nz), idx in sample_polyline(pts, 0.98):
             mid_c = (0.5 * (p0[0] + p1[0]), 0.5 * (p0[1] + p1[1]))
             in_ilb_junction = (138.0 <= mid_c[1] <= 205.0)
+            paint_z = 0.067 if (is_bj or mid_c[1] >= 138.0) else 0.032
             if is_major and not is_hill and not in_ilb_junction:
                 mat_i = (5 if idx % 2 == 0 else 6) if is_bj else (0 if idx % 2 == 0 else 1)
                 for side in (-1.0, 1.0):
@@ -274,18 +276,20 @@ def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection)
                     add_box_world(bm_curb, uv_curb, b0, b1, nb, 0.095, 0.140, -0.085, 0.10, mat_i)
                     curb_blocks += 1
 
-                    # Flush (+4 mm) road-edge line ONLY where inside carriageway & shadow-free!
-                    e_off = hw - 0.24
-                    e0_g = (p0[0] + side * nx * e_off, p0[1] + side * nz * e_off)
-                    e1_g = (p1[0] + side * nx * e_off, p1[1] + side * nz * e_off)
-                    e0 = (e0_g[0], -e0_g[1])
-                    e1 = (e1_g[0], -e1_g[1])
-                    add_quad(bm_paint, uv_paint, (
-                        (e0[0] - nb[0] * 0.055, e0[1] - nb[1] * 0.055, PAINT_Z),
-                        (e1[0] - nb[0] * 0.055, e1[1] - nb[1] * 0.055, PAINT_Z),
-                        (e1[0] + nb[0] * 0.055, e1[1] + nb[1] * 0.055, PAINT_Z),
-                        (e0[0] + nb[0] * 0.055, e0[1] + nb[1] * 0.055, PAINT_Z),
-                    ), 2 if is_bj else 3)
+                    # Flush road-edge line ONLY where inside carriageway, non-overlapping & shadow-free!
+                    # Skip duplicating edge paint on B.J. Road where bandra_junction coastal_marking already paints!
+                    if not is_bj:
+                        e_off = hw - 0.24
+                        e0_g = (p0[0] + side * nx * e_off, p0[1] + side * nz * e_off)
+                        e1_g = (p1[0] + side * nx * e_off, p1[1] + side * nz * e_off)
+                        e0 = (e0_g[0], -e0_g[1])
+                        e1 = (e1_g[0], -e1_g[1])
+                        add_quad(bm_paint, uv_paint, (
+                            (e0[0] - nb[0] * 0.055, e0[1] - nb[1] * 0.055, paint_z),
+                            (e1[0] - nb[0] * 0.055, e1[1] - nb[1] * 0.055, paint_z),
+                            (e1[0] + nb[0] * 0.055, e1[1] + nb[1] * 0.055, paint_z),
+                            (e0[0] + nb[0] * 0.055, e0[1] + nb[1] * 0.055, paint_z),
+                        ), 3)
 
             # Flush cast-iron BMC manhole covers neatly along road shoulder
             in_stp_frame = (-366.0 <= mid_c[1] <= -342.0)
@@ -294,27 +298,28 @@ def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection)
                 tb = (tx, -tz)
                 mp = (mid_c[0] + nx * (hw * 0.62), -(mid_c[1] + nz * (hw * 0.62)))
                 add_quad(bm_paint, uv_paint, (
-                    (mp[0] - tb[0]*0.30 - nb[0]*0.30, mp[1] - tb[1]*0.30 - nb[1]*0.30, PAINT_Z + 0.001),
-                    (mp[0] + tb[0]*0.30 - nb[0]*0.30, mp[1] + tb[1]*0.30 - nb[1]*0.30, PAINT_Z + 0.001),
-                    (mp[0] + tb[0]*0.30 + nb[0]*0.30, mp[1] + tb[1]*0.30 + nb[1]*0.30, PAINT_Z + 0.001),
-                    (mp[0] - tb[0]*0.30 + nb[0]*0.30, mp[1] - tb[1]*0.30 + nb[1]*0.30, PAINT_Z + 0.001),
+                    (mp[0] - tb[0]*0.30 - nb[0]*0.30, mp[1] - tb[1]*0.30 - nb[1]*0.30, paint_z + 0.002),
+                    (mp[0] + tb[0]*0.30 - nb[0]*0.30, mp[1] + tb[1]*0.30 - nb[1]*0.30, paint_z + 0.002),
+                    (mp[0] + tb[0]*0.30 + nb[0]*0.30, mp[1] + tb[1]*0.30 + nb[1]*0.30, paint_z + 0.002),
+                    (mp[0] - tb[0]*0.30 + nb[0]*0.30, mp[1] - tb[1]*0.30 + nb[1]*0.30, paint_z + 0.002),
                 ), 4)
 
-            # Flush white dashed centerline divider (skip inside multi-lane intersections & St. Peter's bus bay!)
+            # Flush white dashed centerline divider (skip inside multi-lane intersections, St. Peter's bus bay,
+            # AND skip B.J. Road where bandra_junction coastal_marking already provides authored lane lines -> ZERO flicker!)
             in_stpeters_bay = (-358.5 <= mid_c[1] <= -344.5 and mid_c[0] > 9.5)
-            if idx % 6 in (0, 1, 2) and not in_ilb_junction and not in_stpeters_bay and inside_any_bj_lane(mid_c[0], mid_c[1], pad=-0.3) <= 1:
+            if not is_bj and idx % 6 in (0, 1, 2) and not in_ilb_junction and not in_stpeters_bay and inside_any_bj_lane(mid_c[0], mid_c[1], pad=-0.3) <= 1:
                 b0 = (p0[0], -p0[1])
                 b1 = (p1[0], -p1[1])
                 nb = (nx, -nz)
                 add_quad(bm_paint, uv_paint, (
-                    (b0[0] - nb[0] * 0.070, b0[1] - nb[1] * 0.070, PAINT_Z + 0.001),
-                    (b1[0] - nb[0] * 0.070, b1[1] - nb[1] * 0.070, PAINT_Z + 0.001),
-                    (b1[0] + nb[0] * 0.070, b1[1] + nb[1] * 0.070, PAINT_Z + 0.001),
-                    (b0[0] + nb[0] * 0.070, b0[1] + nb[1] * 0.070, PAINT_Z + 0.001),
+                    (b0[0] - nb[0] * 0.070, b0[1] - nb[1] * 0.070, paint_z + 0.001),
+                    (b1[0] - nb[0] * 0.070, b1[1] - nb[1] * 0.070, paint_z + 0.001),
+                    (b1[0] + nb[0] * 0.070, b1[1] + nb[1] * 0.070, paint_z + 0.001),
+                    (b0[0] + nb[0] * 0.070, b0[1] + nb[1] * 0.070, paint_z + 0.001),
                 ), 2)
                 lane_dashes += 1
 
-        # 2. Deduplicated Paper-Flush Zebra Crossings (REMOVED floating z=0.14m yellow tactile strips!)
+        # 2. Deduplicated Z-Fighting-Free Zebra Crossings (REMOVED floating z=0.14m yellow tactile strips!)
         if is_major and len(pts) >= 2:
             for seg_i in range(len(pts) - 1):
                 a, b = pts[seg_i], pts[seg_i + 1]
@@ -328,6 +333,7 @@ def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection)
                 if (120.0 <= cz <= 225.0) or any(math.hypot(cx - px, cz - pz) < 65.0 for px, pz in placed_crossings):
                     continue
                 placed_crossings.append((cx, cz))
+                z_cross = 0.069 if (is_bj or cz >= 138.0) else 0.034
                 nb = (nx, -nz)
                 tb = (tx, -tz)
                 n_bars = max(6, int((hw * 1.94) / 0.72))
@@ -336,20 +342,20 @@ def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection)
                     bx = cx + nx * lat
                     bz = cz + nz * lat
                     p_mid = (bx, -bz)
-                    c0 = (p_mid[0] - tb[0] * 1.55 - nb[0] * 0.22, p_mid[1] - tb[1] * 1.55 - nb[1] * 0.22, PAINT_Z + 0.002)
-                    c1 = (p_mid[0] + tb[0] * 1.55 - nb[0] * 0.22, p_mid[1] + tb[1] * 1.55 - nb[1] * 0.22, PAINT_Z + 0.002)
-                    c2 = (p_mid[0] + tb[0] * 1.55 + nb[0] * 0.22, p_mid[1] + tb[1] * 1.55 + nb[1] * 0.22, PAINT_Z + 0.002)
-                    c3 = (p_mid[0] - tb[0] * 1.55 + nb[0] * 0.22, p_mid[1] - tb[1] * 1.55 + nb[1] * 0.22, PAINT_Z + 0.002)
+                    c0 = (p_mid[0] - tb[0] * 1.55 - nb[0] * 0.22, p_mid[1] - tb[1] * 1.55 - nb[1] * 0.22, z_cross)
+                    c1 = (p_mid[0] + tb[0] * 1.55 - nb[0] * 0.22, p_mid[1] + tb[1] * 1.55 - nb[1] * 0.22, z_cross)
+                    c2 = (p_mid[0] + tb[0] * 1.55 + nb[0] * 0.22, p_mid[1] + tb[1] * 1.55 + nb[1] * 0.22, z_cross)
+                    c3 = (p_mid[0] - tb[0] * 1.55 + nb[0] * 0.22, p_mid[1] - tb[1] * 1.55 + nb[1] * 0.22, z_cross)
                     add_quad(bm_paint, uv_paint, (c0, c1, c2, c3), 2)
                 for sgn in (-2.6, 2.6):
                     sx = cx + tx * sgn
                     sz = cz + tz * sgn
                     sp = (sx, -sz)
                     add_quad(bm_paint, uv_paint, (
-                        (sp[0] - nb[0] * hw * 0.95 - tb[0] * 0.20, sp[1] - nb[1] * hw * 0.95 - tb[1] * 0.20, PAINT_Z + 0.002),
-                        (sp[0] + nb[0] * hw * 0.95 - tb[0] * 0.20, sp[1] + nb[1] * hw * 0.95 - tb[1] * 0.20, PAINT_Z + 0.002),
-                        (sp[0] + nb[0] * hw * 0.95 + tb[0] * 0.20, sp[1] + nb[1] * hw * 0.95 + tb[1] * 0.20, PAINT_Z + 0.002),
-                        (sp[0] - nb[0] * hw * 0.95 + tb[0] * 0.20, sp[1] - nb[1] * hw * 0.95 + tb[1] * 0.20, PAINT_Z + 0.002),
+                        (sp[0] - nb[0] * hw * 0.95 - tb[0] * 0.20, sp[1] - nb[1] * hw * 0.95 - tb[1] * 0.20, z_cross),
+                        (sp[0] + nb[0] * hw * 0.95 - tb[0] * 0.20, sp[1] + nb[1] * hw * 0.95 - tb[1] * 0.20, z_cross),
+                        (sp[0] + nb[0] * hw * 0.95 + tb[0] * 0.20, sp[1] + nb[1] * hw * 0.95 + tb[1] * 0.20, z_cross),
+                        (sp[0] - nb[0] * hw * 0.95 + tb[0] * 0.20, sp[1] - nb[1] * hw * 0.95 + tb[1] * 0.20, z_cross),
                     ), 2)
                 crossings += 1
 
@@ -733,6 +739,7 @@ def build_bandstand_shoreline_kit(mats, collection):
     boulder_count = 0
     lamp_count = 0
     bench_count = 0
+    bench_placements = []
     boug_count = 0
 
     # 1a. Continuous mitered Bandstand Promenade paver walkway + landward stone planter curb (ZERO black wedge slits!)
@@ -808,7 +815,9 @@ def build_bandstand_shoreline_kit(mats, collection):
         add_box_world(bm, uv, (r0[0] - tb[0] * 0.025, r0[1] - tb[1] * 0.025), (r0[0] + tb[0] * 0.025, r0[1] + tb[1] * 0.025), sb, GROUND + 0.74, GROUND + 1.11, -0.025, 0.025, 5)
 
         if idx % 6 == 3:
-            append_promenade_bench(bm, uv, (mx_b - sb[0] * 1.5, my_b - sb[1] * 1.5), tb, sb, 7, 5)
+            b_center = (mx_b - sb[0] * 1.5, my_b - sb[1] * 1.5)
+            append_promenade_bench(bm, uv, b_center, tb, sb, 7, 5)
+            bench_placements.append((b_center, tb, sb))
             bench_count += 1
 
         if idx % 8 == 1:
@@ -855,28 +864,45 @@ def build_bandstand_shoreline_kit(mats, collection):
         # Shoreline wave-break surf is driven dynamically by Unreal's Bandra coastal water shader
         # (removing opaque Cycles alpha-card strips eliminates dark shadow slab artifacts between tetrapods!)
 
-    # 2. Along Bandstand Promenade WALL: True RGBA Alpha-Mask Botanical Shrubs & Bougainvillea Vines!
-    for p0, p1, (tx, tz), (nx, nz), idx in sample_polyline(WALL, 2.2):
-        sx_g, sz_g = (nx, nz) if nx < 0 else (-nx, -nz)
-        sb = (sx_g, -sz_g)
-        b0 = (p0[0], -p0[1])
-        b1 = (p1[0], -p1[1])
-        mx_b = 0.5 * (b0[0] + b1[0])
-        my_b = 0.5 * (b0[1] + b1[1])
+    # 2. Along Bandstand Promenade cutout-respecting WALL runs (from bandra-junction.json promenade.walls!):
+    #    FIX #5: NEVER draw a duplicate un-cut coping slab across the walkway cutouts (`bandra_promenade.py`
+    #    already builds the authoritative cutout-respecting rubble wall + solid concrete coping + collision!),
+    #    and place shrubs/bougainvillea/lamps strictly along cutout-respecting wall runs!
+    wall_runs = None
+    bj_plan_path = Path(__file__).with_name("out") / "bandra-junction.json"
+    if bj_plan_path.is_file():
+        try:
+            import json as _json
+            _bj_plan = _json.loads(bj_plan_path.read_text(encoding="utf-8"))
+            wall_runs = _bj_plan.get("promenade", {}).get("walls")
+        except Exception:
+            wall_runs = None
+    if not wall_runs:
+        wall_runs = [WALL]
 
-        add_box_world(bm, uv, b0, b1, sb, 0.56, 0.66, -0.24, 0.24, 9)
+    wall_idx = 0
+    for run in wall_runs:
+        for p0, p1, (tx, tz), (nx, nz), _sub in sample_polyline(run, 2.2):
+            idx = wall_idx
+            wall_idx += 1
+            sx_g, sz_g = (nx, nz) if nx < 0 else (-nx, -nz)
+            sb = (sx_g, -sz_g)
+            b0 = (p0[0], -p0[1])
+            b1 = (p1[0], -p1[1])
+            mx_b = 0.5 * (b0[0] + b1[0])
+            my_b = 0.5 * (b0[1] + b1[1])
 
-        for sub_i in range(2):
-            ox = mx_b + sb[0] * rng.uniform(0.75, 1.85) + rng.uniform(-0.55, 0.55)
-            oy = my_b + sb[1] * rng.uniform(0.75, 1.85) + rng.uniform(-0.55, 0.55)
-            append_foliage_card_shrub(bm, uv, (ox, oy, GROUND + 0.42), rng.uniform(0.85, 1.35), rng.uniform(1.25, 1.95), 5000 + idx * 10 + sub_i, 10, card_count=4)
-            if (idx + sub_i) % 2 == 0:
-                append_foliage_card_shrub(bm, uv, (ox, oy, GROUND + 0.65), rng.uniform(0.75, 1.15), rng.uniform(1.10, 1.65), 7000 + idx * 10 + sub_i, 11, card_count=3)
-                boug_count += 1
+            for sub_i in range(2):
+                ox = mx_b + sb[0] * rng.uniform(0.75, 1.85) + rng.uniform(-0.55, 0.55)
+                oy = my_b + sb[1] * rng.uniform(0.75, 1.85) + rng.uniform(-0.55, 0.55)
+                append_foliage_card_shrub(bm, uv, (ox, oy, GROUND + 0.42), rng.uniform(0.85, 1.35), rng.uniform(1.25, 1.95), 5000 + idx * 10 + sub_i, 10, card_count=4)
+                if (idx + sub_i) % 2 == 0:
+                    append_foliage_card_shrub(bm, uv, (ox, oy, GROUND + 0.65), rng.uniform(0.75, 1.15), rng.uniform(1.10, 1.65), 7000 + idx * 10 + sub_i, 11, card_count=3)
+                    boug_count += 1
 
-        if idx % 9 == 3:
-            append_promenade_lamp(bm, uv, (mx_b + sb[0] * 0.42, my_b + sb[1] * 0.42), sb, 5, 6)
-            lamp_count += 1
+            if idx % 9 == 3:
+                append_promenade_lamp(bm, uv, (mx_b + sb[0] * 0.42, my_b + sb[1] * 0.42), sb, 5, 6)
+                lamp_count += 1
 
     # 3. Hero Bandra Heritage Wayside Crosses — replaced with our unanimously 11/12 dual-approved
     #    piece-by-piece 3D BandraWaysideCross v004 (3D 4-post canopy, engraved plaques, multi-petal
@@ -934,14 +960,25 @@ def build_bandstand_shoreline_kit(mats, collection):
     obj["bandra_section"] = "props"
     collection.objects.link(obj)
 
-    # Dedicated SOLID collision barrier directly along the Bandstand COAST parapet wall (plus SHORELINE backup)
-    # so the player is physically stopped right at the promenade railing and can NEVER hop onto the tetrapods or sea!
+    # Dedicated SOLID collision barrier directly along the Bandstand COAST parapet wall AND
+    # cutout-respecting inner promenade `wall_runs` so the player can NEVER walk through the wall
+    # or hop onto the tetrapods/sea while passing cleanly through every real pedestrian cutout!
     bm_sc = bmesh.new()
     uv_sc = bm_sc.loops.layers.uv.new("UVMap")
     for p0, p1, _, (nx, nz), _ in sample_polyline(COAST, 2.5):
         sx_g, sz_g = (nx, nz) if nx < 0 else (-nx, -nz)
         sb = (sx_g, -sz_g)
         add_box_world(bm_sc, uv_sc, (p0[0], -p0[1]), (p1[0], -p1[1]), sb, GROUND - 1.5, GROUND + 3.2, -0.28, 0.34, 0)
+    for run in wall_runs:
+        for p0, p1, _, (nx, nz), _ in sample_polyline(run, 2.2):
+            sx_g, sz_g = (nx, nz) if nx < 0 else (-nx, -nz)
+            sb = (sx_g, -sz_g)
+            add_box_world(bm_sc, uv_sc, (p0[0], -p0[1]), (p1[0], -p1[1]), sb, -0.15, 1.35, -0.26, 0.26, 0)
+    # Solid collision for EVERY sea-facing Bandstand promenade bench (prevents walking through benches!)
+    for (bcx, bcy), (btx, bty), (bsx, bsy) in bench_placements:
+        ba = (bcx - btx * 0.98, bcy - bty * 0.98)
+        bb = (bcx + btx * 0.98, bcy + bty * 0.98)
+        add_box_world(bm_sc, uv_sc, ba, bb, (bsx, bsy), GROUND - 0.05, GROUND + 0.94, -0.34, 0.34, 0)
     # Solid collision for Ranwar Hero Cross & Waroda Wayside Cross enclosure pedestals (2.4 m x 2.4 m)
     for cx_c, cy_c in ((124.5, 148.5), (6.2, 5.5)):
         add_box_world(bm_sc, uv_sc, (cx_c - 1.22, cy_c), (cx_c + 1.22, cy_c), (0, 1), 0.0, 4.4, -1.22, 1.22, 0)

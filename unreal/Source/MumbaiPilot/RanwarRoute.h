@@ -1,17 +1,27 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Engine/DataAsset.h"
 #include "Engine/TimerHandle.h"
 #include "GameFramework/Actor.h"
 #include "GameFramework/SaveGame.h"
+#include "RanwarVehicle.h"
 #include "RanwarRoute.generated.h"
 
 class ARanwarCharacter;
 class ARanwarBus;
 class ARanwarParcelContact;
-class ARanwarVehicle;
-class URanwarVehicleVisualProfile;
 class UAudioComponent;
+
+UCLASS()
+class MUMBAIPILOT_API URanwarLicensedFleet : public UDataAsset
+{
+    GENERATED_BODY()
+
+public:
+    UPROPERTY(EditAnywhere, Category = "Vehicles")
+    TArray<TObjectPtr<URanwarVehicleVisualProfile>> Profiles;
+};
 
 UENUM()
 enum class ERanwarJobStage : uint8
@@ -64,6 +74,21 @@ public:
     ERanwarLedgerStage LedgerStage = ERanwarLedgerStage::Collect;
 };
 
+USTRUCT(BlueprintType)
+struct FRanwarCurbsideVehicleSpec
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    ERanwarVehicleKind Kind = ERanwarVehicleKind::Hatchback;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    FTransform Bay = FTransform::Identity;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    TObjectPtr<URanwarVehicleVisualProfile> Profile;
+};
+
 UCLASS()
 class MUMBAIPILOT_API ARanwarRoute : public AActor
 {
@@ -80,6 +105,8 @@ public:
     bool GetWaypoint(FVector& Point) const;
     bool UsesParcelGroundHint() const { return Stage == ERanwarJobStage::Pickup || Stage == ERanwarJobStage::Dropoff; }
     bool Interact(ARanwarCharacter& Player);
+    bool CanCycleParkedVehicle(const ARanwarVehicle& Vehicle) const;
+    bool CycleParkedVehicle(ARanwarCharacter& Player, ARanwarVehicle& Vehicle);
     void OnVehicleEntry(const ARanwarVehicle& Vehicle);
     int32 GetCash() const;
     int32 GetPoliceAlert() const;
@@ -97,6 +124,14 @@ protected:
 private:
     enum class ESideJob : uint8 { None, Dabba, Ledger };
 
+    struct FRoadsideVehicle
+    {
+        TWeakObjectPtr<ARanwarVehicle> Vehicle;
+        FTransform Bay;
+        int32 KindIndex = 0;
+        int32 Selection = INDEX_NONE;
+    };
+
     FText GetJobPrompt(const ARanwarCharacter& Player) const;
     bool InteractWithJob(const ARanwarCharacter& Player);
     bool CanReach(const ARanwarCharacter& Player, const FVector& Point) const;
@@ -112,6 +147,9 @@ private:
         ERanwarLedgerStage NextLedgerStage);
     void LoadProgress();
     void SpawnVehicles();
+    bool CanFitRoadsideFleet(ERanwarVehicleKind Kind, const FTransform& Bay);
+    ARanwarVehicle* SpawnParkedVehicle(ERanwarVehicleKind Kind, const FTransform& Bay,
+        URanwarVehicleVisualProfile* Profile = nullptr, bool bAllowBayAdjustment = false);
     void AdvanceDabbaDelivery();
     void AdvanceLedger();
     bool IsWarodaDabbaDropoff() const;
@@ -154,6 +192,14 @@ private:
 
     UPROPERTY(EditAnywhere, Category = "Ranwar")
     TObjectPtr<URanwarVehicleVisualProfile> CargoRickshawVisual;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    TArray<FRanwarCurbsideVehicleSpec> CurbsideVehicles;
+
+    UPROPERTY()
+    TObjectPtr<URanwarLicensedFleet> LicensedFleet;
+
+    TArray<FRoadsideVehicle> RoadsideVehicles;
 
     UPROPERTY(EditAnywhere, Category = "Ranwar")
     TArray<FVector> LoanBays;

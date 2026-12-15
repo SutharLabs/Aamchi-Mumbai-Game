@@ -165,7 +165,11 @@ def _front_garnish(v, side, shell_at):
     label = "LH" if side < 0 else "RH"
 
     def fit(points, offset):
-        return [shell_at(side * y, z, offset) for y, z in points]
+        fitted = []
+        for y, z in points:
+            lift = _smoothstep((z - .619) / .168)
+            fitted.append(shell_at(side * (y + .006 * lift), z + .052 * lift, offset))
+        return fitted
 
     border = ((.046, .609), (.059, .651), (.085, .703), (.111, .747), (.146, .787),
               (.143, .756), (.133, .720), (.113, .675), (.085, .639))
@@ -194,10 +198,13 @@ def _apron(v):
         (.655, .642, .178, .097, .170, .177),
         (.713, .624, .179, .091, .162, .175),
         (.763, .587, .173, .080, .147, .164),
-        (.808, .550, .159, .062, .128, .146),
-        (.850, .507, .140, .047, .115, .130),
-        (.875, .464, .114, .033, .090, .106),
-        (.884, .395, .068, .017, .058, .065),
+        (.808, .552, .167, .063, .131, .153),
+        (.850, .523, .166, .053, .132, .153),
+        (.881, .492, .163, .046, .131, .148),
+        (.903, .461, .155, .039, .109, .135),
+        (.921, .435, .138, .031, .090, .117),
+        (.932, .414, .120, .023, .079, .101),
+        (.937, .390, .103, .017, .060, .088),
     )
     sections = _samples(stations, 5)
 
@@ -217,11 +224,15 @@ def _apron(v):
             level = arch + (.613 - arch) * (station - .253) / (.613 - .253)
         z, crown, half, _, depth, inner_half = _section_at(sections, level)
         height = z - .006 * span * span * _smoothstep((z - .26) / .16)
+        # The center rises into the cowl silhouette. The outer wings roll
+        # down sooner and the rear return stays in front of the steering boot.
+        side_drop = .012 * span * span * _smoothstep((z - .850) / .087)
         if liner:
             relief = .050 * _smoothstep((.678 - height) / .115) * (
                 1 - _smoothstep((abs(span) - .47) / .40))
-            return (crown - depth + relief + .017 * span * span, inner_half * span, height)
-        return shell_at(half * span, height, offset)
+            return (crown - depth + relief + .017 * span * span, inner_half * span, height - side_drop)
+        x, y, _ = shell_at(half * span, height, offset)
+        return (x, y, height - side_drop)
 
     def joint(height):
         return .18 + .70 * _smoothstep((height - .48) / .36)
@@ -259,7 +270,7 @@ def _apron(v):
         v.tube(f"Apron | {label} liner seam", inside_edge, "trim", .0015)
         _front_garnish(v, side, shell_at)
 
-    top_outer = [surface(.884, span) for span in cross_spans]
+    top_outer = [surface(rows[-1], span) for span in cross_spans]
     grid(v, "Apron | fixed molded upper return", [top_outer, inner[-1]], "paint", reverse=True)
 
     knee = _inner_leg_shield(v, inner)
@@ -282,18 +293,20 @@ def _apron(v):
                   for y, x, z in [_section_at(inner_top, offset)]]
     grid(v, "Apron | stationary steering-head shoulder cover",
          [[_knee_fitting(knee, y, .872) for y in neck_width],
-          [(.270, y, .882) for y in neck_width], neck_front], "plastic")
+          [(.270, y, .881) for y in neck_width],
+          [(.307, y, .884) for y in neck_width], neck_front], "plastic")
 
-    plate_x, _, _ = shell_at(0, .835, .010)
+    plate_height = .884
+    plate_x, _, _ = shell_at(0, plate_height, .012)
     for y in (-.074, .074):
         v.tube("Apron | front registration plate support",
-               [shell_at(y, .835, -.001), (plate_x, y, .835)], "trim", .005)
-    v.box("Apron | front registration plate holder", (plate_x, 0, .835),
+               [shell_at(y, plate_height, -.001), (plate_x, y, plate_height)], "trim", .005)
+    v.box("Apron | front registration plate holder", (plate_x, 0, plate_height),
           (.010, .222, .039), "trim", .004, tilt=-.39)
-    v.box("Apron | private Maharashtra front plate", (plate_x + .006, 0, .837),
+    v.box("Apron | private Maharashtra front plate", (plate_x + .006, 0, plate_height + .002),
           (.005, .218, .035), "plate", .003, tilt=-.39)
-    _front_mark(v, "MH 02 EG 6482", (plate_x + .010, 0, .837), .022, "trim", -.39)
-    _front_mark(v, "HONDA", shell_at(0, .866, .007), .015, "ink", -.72)
+    _front_mark(v, "MH 02 EG 6482", (plate_x + .010, 0, plate_height + .002), .022, "trim", -.39)
+    _front_mark(v, "HONDA", shell_at(0, .915, .007), .015, "ink", -.72)
 
 
 def build_front_mudguard(v, center):

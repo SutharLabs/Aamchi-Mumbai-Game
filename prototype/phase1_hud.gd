@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 signal interact_pressed
+signal vehicle_cycle_pressed
 signal jump_pressed
 signal reset_pressed
 signal pause_pressed
@@ -38,6 +39,7 @@ var _look_finger := -1
 var _brake_finger := -1
 var _stick_radius := 67.0
 var _touch_driving := false
+var _vehicle_cycle_available := false
 var _canvas: Control
 var _navigation_dock: VBoxContainer
 var _live_map := MapView.new()
@@ -276,6 +278,17 @@ func clear_touch_input() -> void:
 		_touch_surface.queue_redraw()
 
 
+func vehicle_cycle_hint() -> String:
+	return Controls.label("cycle_parked_vehicle", Controls.GAMEPAD if _using_gamepad else Controls.KEYBOARD)
+
+
+func set_vehicle_cycle_available(available: bool) -> void:
+	if _vehicle_cycle_available != available:
+		_vehicle_cycle_available = available
+		if is_instance_valid(_touch_surface):
+			_touch_surface.queue_redraw()
+
+
 func _touch_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
@@ -309,6 +322,8 @@ func _start_touch(index: int, point: Vector2) -> void:
 			jump_pressed.emit()
 	elif _button_rect(2).has_point(point):
 		reset_pressed.emit()
+	elif _vehicle_cycle_available and _button_rect(3).has_point(point):
+		vehicle_cycle_pressed.emit()
 	elif point.x > _touch_surface.size.x * 0.45 and _look_finger < 0:
 		_look_finger = index
 
@@ -359,6 +374,8 @@ func _draw_touch() -> void:
 	_touch_surface.draw_arc(center, _stick_radius, 0.0, TAU, 36, rim, 3.0 if run_held else 2.0, true)
 	_touch_surface.draw_circle(center + move_axis * (_stick_radius - 16.0), 22.0, Color("6dc1cdeb"))
 	var button_text := ["Interact", "Brake" if _touch_driving else "Jump", "Reset"]
+	if _vehicle_cycle_available:
+		button_text.append("Next model")
 	for index in range(button_text.size()):
 		var color := Color("466c70db") if index == 1 and brake_held else Color("14283ae0")
 		_draw_touch_button(_button_rect(index), button_text[index], color)

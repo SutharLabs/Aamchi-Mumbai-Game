@@ -224,8 +224,10 @@ func _check_street_curbs() -> void:
 		await _frames(10)
 		var road_height: float = vehicle.global_position.y
 		var peak_height := road_height
-		vehicle.set_controls(0.24, 0.0, false)
-		for tick in range(275):
+		# The Activa's throttle sets CVT force. The legacy controller uses this input as a speed fraction.
+		var is_activa: bool = vehicle == game.scooter
+		vehicle.set_controls(0.55 if is_activa else 0.24, 0.0, false)
+		for tick in range(540 if is_activa else 275):
 			await physics_frame
 			peak_height = maxf(peak_height, vehicle.global_position.y)
 			if (vehicle.global_position - road_center).dot(west) > 12.0:
@@ -330,7 +332,7 @@ func _check_two_wheeler(vehicle: Node3D, label: String) -> void:
 	var quiet_start := Vector3(yard.global_position.x + 10.0, parked.y, yard.global_position.z + 24.0)
 	vehicle.reset_to(Transform3D(Basis.IDENTITY, quiet_start))
 	await _frames(6)
-	await _hold(&"move_forward", 90)
+	await _hold(&"move_forward", 190 if vehicle == game.scooter else 90)
 	_expect(vehicle.position.z < quiet_start.z - 3.0 and vehicle.get_speed_mps() > 2.0, "%s accelerates along the handling lane" % label)
 	var heading: float = vehicle.rotation.y
 	Input.action_press(&"move_forward")
@@ -338,7 +340,7 @@ func _check_two_wheeler(vehicle: Node3D, label: String) -> void:
 	Input.action_release(&"move_forward")
 	_expect(absf(angle_difference(heading, vehicle.rotation.y)) > 0.10, "%s steers while moving" % label)
 	var lean: float = absf(vehicle.lean_visual.rotation.z)
-	_expect(lean > 0.03 and lean <= deg_to_rad(23.0) and vehicle.global_basis.y.dot(Vector3.UP) > 0.999, "%s leans visually while its collision chassis stays upright" % label)
+	_expect(lean > 0.03 and lean <= vehicle.max_lean_radians + 0.01 and vehicle.global_basis.y.dot(Vector3.UP) > 0.999, "%s leans visually while its collision chassis stays upright" % label)
 	await _tap(&"interact")
 	_expect(game.active_vehicle == vehicle and vehicle.rider.visible, "moving %s cannot be dismounted" % label)
 	await _hold(&"brake", 80)
@@ -442,7 +444,7 @@ func _check_touch_two_wheeler(vehicle: Node3D, label: String) -> void:
 	_expect(game.active_vehicle == vehicle and vehicle.rider.visible, "touch Interact mounts %s with a visible rider" % label)
 	var stick: Vector2 = game.hud._stick_center() - Vector2(0, 52)
 	_touch(surface, 8, stick, true)
-	await _frames(50)
+	await _frames(105 if vehicle == game.scooter else 50)
 	_expect(vehicle.position.z < parked.z - 1.0 and vehicle.get_speed_mps() > 1.0, "touch stick accelerates %s" % label)
 	var brake: Vector2 = game.hud._button_rect(1).get_center()
 	_touch(surface, 9, brake, true)

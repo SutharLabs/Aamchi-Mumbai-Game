@@ -458,8 +458,8 @@ def build(collection):
     for item, name, level in ((ground, "ground", -0.018), (context, "context", -0.018), (asphalt, "asphalt", ROAD_LEVEL),
                               (sidewalk, "walk", WALK_LEVEL), (apron, "frontage_aprons", 0.026),
                               (plot_ground, "frontage_plots", -0.028),
-                              (marking, "yellow_box", ROAD_LEVEL + 0.003),
-                              (white_marking, "coastal_marking", ROAD_LEVEL + 0.003),
+                              (marking, "yellow_box", ROAD_LEVEL + 0.018),
+                              (white_marking, "coastal_marking", ROAD_LEVEL + 0.018),
                               (grass, "island_turf", ISLAND_TURF_LEVEL),
                               (median_planting, "hill_median", HILL_PLANTER_LEVEL)):
         surface(item, name, level)

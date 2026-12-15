@@ -24,6 +24,12 @@ The first Unreal study uses the 600 m Bandra channel section of the Bandra–Wor
 
 The span uses the operator's 50 + 250 + 250 + 50 m arrangement, twin four-lane carriageways and a 20 m navigation clearance. The engineering paper informed the paired pylons and stay cables. The model treats the deck as straight and level, uses authored finish details, and omits the connecting approach roads. The walking route is a closed pilot environment. [MSRDC bridge summary](https://msrdc.in/Site/Common/ProjectListDetails.aspx?ID=66&MainId=18) · [MSRDC RFP Schedule A](https://msrdc.in/Site/Upload/GR/3_RGSL%20RFP%20Vol%20III%20-%20Schedule%20-18-10-2013%20R8.pdf) · [Bandra cable-stayed bridge engineering paper](https://doi.org/10.2749/222137813808627587)
 
+## Ranwar roadside vehicles
+
+Walk up to a parked vehicle and use **Y** or **D-pad Right** to choose another model from that bay. Use the drive prompt (**E** or **B**) to enter the selected vehicle. Car, motorcycle and auto-rickshaw bays cycle through their own compatible models. The original choice returns at the end of the cycle.
+
+`Tools/make-dev.ps1` checks the reviewed GLB parts and generates the native Unreal profiles on import. The [vehicle specifications](../assets/generated/licensed-ranwar-vehicles/specifications.json) record the measured reference data and the acceleration, braking and grip settings used for gameplay. The [third-party notices](../docs/THIRD_PARTY.md#drivable-roadside-vehicle-models) credit each source model.
+
 ## Source and exchange files
 
 - `AamchiMumbaiUnreal.uproject` and `Source/` own the Unreal pilot. The project targets the UE 5.8 family and the 5.8.4 stable hotfix for the initial test. [Epic hotfix announcement](https://forums.unrealengine.com/t/5-8-4-hotfix-released/2842775)

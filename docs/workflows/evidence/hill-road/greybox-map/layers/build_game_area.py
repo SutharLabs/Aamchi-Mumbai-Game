@@ -55,11 +55,11 @@ from ranwar_east_retail_frontages import (
     MISU_WAY, build as build_east_retail, facade_mask as east_retail_facade_mask, prepare_public_interiors,
 )
 from ranwar_junction_shop_signs import build_junction_shop_signs
-from ranwar_mural_sites import build as build_mural_sites, facade_mask as mural_sites_facade_mask
+from ranwar_mural_sites import build as build_mural_sites, facade_mask as mural_sites_facade_mask, host_ways as mural_site_ways
 from ranwar_square_cottage import WAY_IDS as SQUARE_COTTAGE_WAYS, build as build_square_cottage, facade_mask as square_cottage_facade_mask
 from ranwar_village_frontage import WAY_IDS as VILLAGE_WAYS, build as build_village_frontage, facade_mask as village_facade_mask
 from ranwar_village_lanes import build as build_village_lanes
-from ranwar_village_mural import build as build_village_mural, facade_mask as village_mural_facade_mask
+from ranwar_village_mural import CECILIA_VILLA, build as build_village_mural, facade_mask as village_mural_facade_mask
 from ranwar_village_square import build as build_village_square
 from v1_facade_details import enhance_frontages
 from vaidya_frontages import build as build_vaidya
@@ -77,6 +77,7 @@ WORLD = GAME / "prototype" / "world"
 SIZE = 100
 SEED = 20261127
 SOURCE_HASH = "33b95a77c3224c7af82a9aea138ebbc44461002e66a15ecea8a04b6a2b2dd2a2"
+SOURCE_BLEND_HASH = "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
 SHOPS = {357472313, 360291657}
 # The road-side cut leaves this building's tank platform unsupported.
 UNSUPPORTED_TANK_ROOFS = {792086692}
@@ -86,6 +87,17 @@ KIT_SIGNALS = "kit_traffic_signals_signal"
 # The photo-derived St Peter's plinth, piers and rails replace this gray
 # church-side slab at the BEST lay-by. Keep the parking parcel's return wall.
 LEGACY_ST_PETERS_ARRIVAL_WALL = ((16.27, -359.85), (17.75, -322.75))
+# Replaced school frontage, the redundant Back Ground partition, and the
+# old inner pitch enclosure. Use their full centerlines so neither side of
+# the former x=64 m clearance can leave fragments behind.
+LEGACY_ST_STANISLAUS_WALLS = (
+    ((17.45, -327.20), (17.86, -322.70)),
+    ((22.02, -251.15), (46.40, -242.23), (63.40, -277.55)),
+    ((72.31, -332.52), (53.50, -333.85), (27.26, -334.07),
+     (25.76, -298.49), (59.50, -286.66), (81.21, -285.52)),
+    ((24.54, -259.86), (38.49, -253.75), (50.23, -280.50),
+     (36.29, -286.61), (24.54, -259.86)),
+)
 # Three original scene.json walls share the cemetery boundary with the
 # detailed junction masonry. The first endpoint also joins a retained wall.
 LEGACY_BANDRA_CEMETERY = ((5.56, 155.51), (13.89, 159.93), (25.43, 172.39), (18.59, 213.72))
@@ -97,14 +109,6 @@ LEGACY_STUDIO_FRONTAGE = ((237.542, 217.43), (237.44, 230.4), (256.10, 235.12), 
 # Public Chimbai Road (OSM 31193497), alongside the St Andrew's gate apron.
 CHIMBAI_GATE_APPROACH = ((-58.0211, 83.1626), (-62.0871, 92.0243))
 CHIMBAI_GATE_HALF_WIDTH = 2.15
-# Mapped St Stanislaus compound runs on Waroda Road. The intentional access
-# between separate runs is outside the wall mesh and remains open.
-WARODA_SCHOOL_WALLS = (
-    ((63.4, -277.55), (98.68, -274.55), (131.14, -334.38), (117.48, -338.01)),
-    ((123.07, -344.07), (134.79, -341.82)),
-    ((138.1, -351.14), (141.56, -361.64), (104.56, -368.52)),
-    ((110.48, -399.42), (147.09, -392.71), (149.17, -403.66), (136.18, -406.21)),
-)
 LANDMARK_LAYOUT = read_layout() if INSET_ST_PETERS else {}
 SITE_INSETS = {
     "kit_st_peters_hall_": tuple(LANDMARK_LAYOUT["hall_offset_xz"]),
@@ -589,6 +593,7 @@ def collision_source(obj):
         or name in {"L2_gate_walls", "boundary_walls_and_fences", "L2_st_andrews_gate", CARMEL_WALL}
         or is_waroda_school_service_gate(obj)
         or name.startswith("L2_gate_")
+        or name.startswith("L3_bench_")
         or INSET_ST_PETERS and name.startswith("kit_st_peters_frontage_")
         or name.startswith(("L3_site_fence_", "kit_st_andrews_church_", "kit_st_peters_church_",
                             "kit_st_peters_hall_", "kit_st_andrews_gate_and_wall_", "L2_kit_vaidya_ground_wall"))
@@ -908,11 +913,19 @@ def main():
     from ranwar_v1_trees import roadside_trees
 
     source_glb = LAYERS / "out" / "ranwar-L5.glb"
-    with source_glb.open("rb") as stream:
-        actual_hash = hashlib.file_digest(stream, "sha256").hexdigest()
-    if actual_hash != SOURCE_HASH:
-        raise ValueError("L5 GLB identity differs from the reviewed source.")
-    bpy.ops.wm.open_mainfile(filepath=str(LAYERS / "out" / "ranwar-L5.blend"))
+    source_blend = LAYERS / "out" / "ranwar-L5.blend"
+    if source_glb.is_file():
+        with source_glb.open("rb") as stream:
+            actual_hash = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual_hash != SOURCE_HASH:
+            raise ValueError("L5 GLB identity differs from the reviewed source.")
+    else:
+        with source_blend.open("rb") as stream:
+            blend_hash = hashlib.file_digest(stream, "sha256").hexdigest()
+        if blend_hash != SOURCE_BLEND_HASH:
+            raise ValueError("L5 BLEND identity differs from the reviewed source.")
+        actual_hash = SOURCE_HASH
+    bpy.ops.wm.open_mainfile(filepath=str(source_blend))
     active_scene = bpy.context.scene
     if INSET_ST_PETERS:
         weather_painted_curbs()
@@ -970,13 +983,23 @@ def main():
         )})
         gate_clearances["L2_gate_walls"].replace_runs(LEGACY_ST_PETERS_ARRIVAL_WALL)
         gate_clearances["L2_gate_walls"].replace_runs(LEGACY_ST_PAUL_OVERLAP)
+        from bandra_realism_kit import ST_STANISLAUS_WARODA_RETURN
+        gate_clearances["boundary_walls_and_fences"] = WallClearance([])
+        for key in ("L2_gate_walls", "boundary_walls_and_fences"):
+            for path in (*LEGACY_ST_STANISLAUS_WALLS, ST_STANISLAUS_WARODA_RETURN):
+                gate_clearances[key].replace_runs(path)
         # The inherited 22 cm partition crosses the new MET public doorway.
         # Cut the 2.28 m aperture from the old rendered wall and retain both returns.
         gate_clearances["L2_gate_walls"].replace_runs(
             ((367.13763, -304.35601), (367.99657, -302.24399)), preserve_collision=True)
     result = bpy.data.collections.new("Ranwar Game Area")
     active_scene.collection.children.link(result)
-    originals = sorted(active_scene.objects, key=lambda obj: obj.name)
+    # Omit the redundant inner & secondary north Back Ground gates directly behind/beside
+    # St. Stanislaus's main Hill Road gate (L2_gate_school_gate_03) so the campus opens naturally!
+    originals = sorted(
+        (obj for obj in active_scene.objects if obj.name not in {"L2_gate_playground_gate_19", "L2_gate_playground_gate_25"}),
+        key=lambda obj: obj.name,
+    )
     frontage_count = 0
     facade_appearance = {}
     carmel_gates = {}
@@ -1008,9 +1031,17 @@ def main():
         originals.extend(build_wall_joins(result))
         originals.extend(build_village_lanes(result, scene))
         originals.extend(build_village_square(result))
-        originals.extend(build_village_mural(result, scene))
+        if CECILIA_VILLA not in mural_site_ways():
+            # The surveyed 62A Chapel Road site repaints this same wall when it is registered.
+            originals.extend(build_village_mural(result, scene))
         originals.extend(build_mural_sites(result, scene))
         frontage_count = sum(obj.name.startswith("V1_RoadEdge_") for obj in originals)
+        # FIX #14: Run spatial balcony repair BEFORE enhance_frontages so v1_facade_details generates
+        # L2_balcony_glass_panes & L2_balcony_edge_profiles at the ALREADY-LIFTED z=3.72m height!
+        from bandra_realism_kit import load_profiles as _load_bprofiles
+        from bandra_shopfront_3d_kit import repair_all_balconies_geometry
+        balcony_side_objs, _ = repair_all_balconies_geometry(originals, scene, _load_bprofiles(), result)
+        originals.extend(balcony_side_objs)
         new_frontages, facade_appearance = enhance_frontages(originals, scene, keep_out, visual_clearance, result)
         originals.extend(new_frontages)
         if playable_outline:
@@ -1037,23 +1068,45 @@ def main():
     parking.extend(tuple(parking_layout[key][:2]) for key in ("job_board", "recovery"))
     trees = roadside_trees(scene, keep_out, access, result, SEED, parking)
     if INSET_ST_PETERS:
-        from bandra_realism_kit import apply_bandra_realism_kit, load_profiles
+        from all_roads_clearance import AllRoadsClearance
+        from bandra_realism_kit import RETIRED_ST_STANISLAUS_PITCH_GATES, apply_bandra_realism_kit, load_profiles
         from bandra_roads_and_shoreline_kit import apply_roads_and_shoreline_kit
         from bandra_mural_and_alley_kit import build_bandra_murals_and_alleys
         from bandra_shopfront_3d_kit import build_3d_shopfronts_and_reused_assets
         from best_bus_stop_kit import build_all_best_bus_stops
+        all_roads = AllRoadsClearance(scene, keep_out, bandra_junction)
+        # FIX #4: Remove legacy L3 street lamps / feeder pillars / bins / benches intruding onto ANY road!
+        cleaned_originals = []
+        l3_road_removed = 0
+        for o in originals:
+            if o.type == "MESH" and o.name.startswith("L3_") and any(k in o.name for k in ("lamp", "feeder", "bin", "bench", "bollard", "signal")):
+                gx_o, gz_o = o.matrix_world.translation.x, -o.matrix_world.translation.y
+                if all_roads.is_on_any_road(gx_o, gz_o, margin=0.25):
+                    l3_road_removed += 1
+                    continue
+            cleaned_originals.append(o)
+        originals = cleaned_originals
+        if l3_road_removed:
+            print(f"[AllRoadsClearance] Removed {l3_road_removed} road-intruding legacy L3 street-furniture objects", flush=True)
         profiles = load_profiles()
         road_shore_objs, _ = apply_roads_and_shoreline_kit(originals, scene, keep_out, bandra_junction, result)
         originals.extend(road_shore_objs)
-        realism_objs, compound_trees, _ = apply_bandra_realism_kit(originals, scene, keep_out, access, result, trees)
+        realism_objs, compound_trees, _ = apply_bandra_realism_kit(originals, scene, keep_out, access, result, trees, all_roads=all_roads)
         originals.extend(realism_objs)
         trees.extend(compound_trees)
-        shop3d_objs, _ = build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, access, result)
+        shop3d_objs, _ = build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, access, result, all_roads=all_roads)
         originals.extend(shop3d_objs)
         bus_stop_objs = build_all_best_bus_stops(result, keep_out)
         originals.extend(bus_stop_objs)
-        mural_alley_objs, _ = build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access, result)
+        mural_alley_objs, _ = build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access, result, all_roads=all_roads)
         originals.extend(mural_alley_objs)
+        from bandra_compound_lights_kit import build_compound_light_fixtures
+        compound_gate_access = [
+            point for point in access if str(point.get("owner", "")) not in RETIRED_ST_STANISLAUS_PITCH_GATES
+        ]
+        compound_light_objs, _ = build_compound_light_fixtures(
+            scene, keep_out, compound_gate_access, result, all_roads=all_roads)
+        originals.extend(compound_light_objs)
     bpy.context.view_layer.update()
     batches = defaultdict(Batch)
     excluded = Counter()

@@ -21,6 +21,40 @@ CC BY content needs its actual creator/source/license/change record; see [CC BY 
 
 The Ranwar playtest ships the Godot runtime and uses the map data, 100STYLE animation excerpts and startup font below. Credits are available from the title and pause screens. [Credits research](../research/STARTUP_AND_CREDITS.md) · [Engine and component selections](../research/TECH_STACK_SELECTION.md)
 
+## Drivable roadside vehicle models
+
+### Third-party CC BY 4.0 drivable vehicles
+
+These vehicle models are used under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). The game adapts their scale, orientation and moving-part pivots for solid collision and player driving. The [vehicle specifications](../assets/generated/licensed-ranwar-vehicles/specifications.json) record the reference dimensions and gameplay tuning.
+
+| Model | Creator and source | Additional changes |
+|---|---|---|
+| Hindustan Ambassador | [rSquare](https://sketchfab.com/3d-models/hindustan-ambassador-a84ef7126b2b43adb7b4b28a4d42e5fb) | Separated the four road wheels and retained the original paint materials and textures. |
+| Tata Nano | [BumpkinCZ](https://sketchfab.com/3d-models/tata-nano-b40695a12723449dbdc5976700c8f1b6) | Moved the original steering assembly to the right and simplified the wheel meshes. |
+| Mahindra Thar 4×4 | [MB_Mahesh](https://sketchfab.com/3d-models/thar-4x4-66ee970b18014c98a1750064b65657b0) | Normalized three-door 3.985 m scale, separated all four road wheels (preserving rear-mounted spare tire on body) and reduced mesh density for DX11 driving. |
+| Bajaj Pulsar 135 LS | [e-restrepo1114](https://sketchfab.com/3d-models/pulsar-135-ls-2-accbf2048c9344718791588b70d2ebf8) | Rigged both wheels, fork and handlebars. |
+| Royal Enfield Classic 350 | [Mansoor](https://sketchfab.com/3d-models/royal-enfield-classic-350-f6495bfbffe443e89c499a2ba8766c88) | Simplified the mesh for runtime and rigged both wheels, fork and handlebars. |
+| Yamaha RX100 | [Kamesh.Hamare](https://sketchfab.com/3d-models/yamaha-rx100-7615fba3db6e4e1ebd0d11eac80a0050) | Separated independent front and rear wheels with steering front wheel pivot and normalized dimensions to the Indian RX100 handbook. |
+| Utility Roadster Bicycle (Vintage Bicycle) | [VladNeko](https://sketchfab.com/3d-models/vintage-bicycle-1795f6e907634afda88fdaf45f67b279) | Separated independent front and rear road wheels and scaled to a 1.82 m utility roadster frame. |
+| Mumbai auto-rickshaw | [Bhushan](https://sketchfab.com/3d-models/auto-rickshaw-3d-model-243d47a9453740fb9c2da8caa347267e) | Rescaled the body width, adapted the black-and-yellow paint and rigged the front fork and all three wheels. |
+| Street Motorcycle (base motorcycle & scooter chassis reference) | [Vinish.dev](https://sketchfab.com/) (CC BY 4.0 intake) | Separated body, articulated fork, and front/rear road wheels for player riding. |
+
+### Original SutharLabs project-authored drivable vehicles
+
+All models below are authored in-project under SutharLabs with independent rolling/steered wheels and solid collision:
+- **Maruti WagonR Tour H3 Kaali-Peeli Taxi** (`assets/generated/wagonr-taxi-v001`)
+- **Premier Padmini Kaali-Peeli Taxi** (`assets/generated/mumbai-premier-padmini-taxi`)
+- **Bajaj RE Auto-Rickshaw v1 & Deluxe v2** (`assets/generated/mumbai-bajaj-re-v001`, `assets/generated/mumbai-bajaj-re-v002`)
+- **Mumbai Cargo Auto-Rickshaw** (`assets/generated/mumbai-cargo-rickshaw-v001`)
+- **Honda Activa 6G Scooter** (`assets/generated/mumbai-honda-activa-6g`)
+- **Tata Ace Gold Mini-Truck** (`assets/generated/tata-ace-gold-v001`)
+- **Maruti Ertiga Tour M Cab** (`assets/generated/ertiga-tour-m-v001`)
+- **BEST Classic Single-Decker Bus** (`assets/generated/best-bus-classic-v001`)
+- **BEST Classic Double-Decker Bus** (`assets/generated/best-double-decker-v001`)
+- **BEST Electric AC Low-Floor Bus (Route A-211)** (`assets/generated/best-bus-electric-ac-v001`)
+
+## Other third-party components
+
 | Item / file | Source URL | Version / commit | Code license | Asset license | Obligations | Changes | Adopted? |
 |---|---|---|---|---|---|---|---|
 | Godot Engine runtime | [Godot license](https://godotengine.org/license/) | 4.7.2 standard | MIT and bundled dependency notices | Engine runtime | Distribute the engine copyright, license and applicable dependency notices. Both playtest ZIPs include Godot-NOTICES.txt | Official export templates | Windows and Android development builds |

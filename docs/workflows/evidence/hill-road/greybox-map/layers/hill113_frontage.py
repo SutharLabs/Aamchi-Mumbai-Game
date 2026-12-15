@@ -156,6 +156,13 @@ def tall_grille(frame, metal, start, end, floor, depth):
         at = start + (end - start) * i / count
         frame.box(metal, at - 0.014, at + 0.014, floor + 1.08, floor + 2.45,
                   depth - 0.022, depth + 0.025, faces="FKLR")
+    # Close left and right side returns of the upper safety grille solidly back to the host wall!
+    for end_a in (start, end):
+        frame.box(metal, end_a - 0.024, end_a + 0.024, floor + 1.06, floor + 1.13, 0.0, depth + 0.04)
+        frame.box(metal, end_a - 0.024, end_a + 0.024, floor + 2.44, floor + 2.50, 0.0, depth + 0.04)
+        for sd in (0.18, 0.38):
+            frame.box(metal, end_a - 0.014, end_a + 0.014, floor + 1.08, floor + 2.45,
+                      sd - 0.016, sd + 0.016, faces="FKLR")
 
 
 def main_balconies(frame, east, buckets):
@@ -209,6 +216,13 @@ def podium(frame, east, buckets, street_length):
                 if pos < length - 0.50:
                     edge.box(cream, pos - 0.042, pos + 0.042, level - 0.01, level + 0.74, 0.52, 0.62,
                              faces="FLRK")
+            # Proper side closure & return balusters connecting both railing ends back into the facade wall!
+            for end_a in (0.24, length - 0.56):
+                edge.box(cream, end_a - 0.06, end_a + 0.06, level + 0.72, level + 0.81, 0.0, 0.66, faces="FLRTBK")
+                edge.box(cream, end_a - 0.055, end_a + 0.055, level - 0.01, level + 0.18, 0.0, 0.64, faces="FLRTBK")
+                for sd in (0.16, 0.34, 0.50):
+                    edge.box(cream, end_a - 0.042, end_a + 0.042, level + 0.16, level + 0.74, sd - 0.042, sd + 0.042,
+                             faces="FLRK")
 
     for floor in (0.0, *LOWER_LEVELS):
         centers = (2.07, 5.40, 8.55, 14.57, 18.51, 21.89) if floor else ()
@@ -228,6 +242,9 @@ def quieter_elevations(east, west, rear, buckets):
         for start, end in ((8.10, 13.90), (16.38, 20.52), (24.30, 31.07)):
             east.box(buckets["recess"], start, end, floor - 0.20, floor, 0.0, 0.77)
             east.box(buckets["wall"], start + 0.04, end - 0.04, floor, floor + 0.82, 0.60, 0.77)
+            # Side masonry parapet returns closing each east balcony back into the wall
+            east.box(buckets["wall"], start + 0.04, start + 0.18, floor, floor + 0.82, 0.0, 0.62)
+            east.box(buckets["wall"], end - 0.18, end - 0.04, floor, floor + 0.82, 0.0, 0.62)
         for edge, centers in ((west, (3.8, 7.6, 11.4, 15.2, 19.0, 22.8, 26.6, 30.4, 34.2)),
                               (rear, (2.75, 6.15, 9.55, 12.95, 16.35, 19.75))):
             for center in centers:

@@ -651,6 +651,7 @@ func _show_help() -> void:
 			Controls.label("brake", keys): "Jump",
 			"Mouse": "Look around",
 			Controls.label("interact", keys): "Talk, enter or mount",
+			Controls.label("cycle_parked_vehicle", keys): "Change the model at a parking bay",
 		})
 		_control_group("Driving", {
 			movement: "Steer and control speed",
@@ -666,6 +667,7 @@ func _show_help() -> void:
 			Controls.direction_label(Controls.LOOK_ACTIONS, pad): "Look around",
 			Controls.label("run", pad): "Run while moving",
 			Controls.label("interact", pad): "Talk, enter, mount or exit",
+			Controls.label("cycle_parked_vehicle", pad): "Change the model at a parking bay",
 			Controls.label("brake", pad): "Jump on foot / brake while driving",
 			Controls.label("recover", pad): "Return to the start",
 			Controls.label("pause_game", pad): "Pause",

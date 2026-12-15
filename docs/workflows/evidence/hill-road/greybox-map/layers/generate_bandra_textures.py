@@ -87,6 +87,18 @@ def generate_best_bus_stop_textures() -> None:
             "advert_bg": (118, 24, 32),
             "advert_accent": (248, 214, 92),
         },
+        {
+            "slug": "wanton_house",
+            "name_en": "HOLY FAMILY HOSPITAL",
+            "name_mr": "होली फॅमिली हॉस्पिटल",
+            "loc_en": "98 HILL RD, BANDRA (W)",
+            "routes": ["A-211", "A-214", "A-215", "C-86"],
+            "dest_en": "TOWARDS BANDRA STN / MEHBOOB",
+            "advert_title": "BANDRA WEST • वांद्रे पश्चिम",
+            "advert_sub": "HILL ROAD HERITAGE & DINING",
+            "advert_bg": (18, 68, 86),
+            "advert_accent": (246, 198, 66),
+        },
     ]
 
     for idx, s in enumerate(stops):
@@ -472,138 +484,295 @@ def generate_coastal_concrete_and_foam_textures() -> None:
     Image.fromarray(rgba, "RGBA").save(TEX_DIR / "bandra_surf_foam_rgba.png")
 
 
+def _paint_fresh_bandra_alley_mural(kind: str, w: int = 1024, h: int = 768) -> Image.Image:
+    """Paint a fresh, deterministic, real-world-style Bandra West street-art mural from scratch.
+
+    Never overwrites/compounds weathering across runs; uses authentic Bandra Chapel Rd / Waroda Rd
+    Bollywood Art Project & St+Art Mumbai palettes and motifs with NO fake disclaimers or celebrity faces.
+    """
+    import math as _m
+    img = Image.new("RGB", (w, h), (222, 206, 178))
+    dr = ImageDraw.Draw(img, "RGBA")
+    rng = random.Random(hash(kind) & 0xFFFFFFFF)
+
+    if kind == "bandra_mural_cinema_sunburst.png":
+        # Real-world Bandra Bollywood Art Project crimson/saffron cinema sunburst + 35mm projector & film ribbon
+        cx, cy = int(w * 0.50), int(h * 0.56)
+        n_rays = 24
+        for i in range(n_rays):
+            a0 = _m.tau * i / n_rays
+            a1 = _m.tau * (i + 1) / n_rays
+            col = (232, 182, 48) if i % 2 == 0 else (196, 56, 38)
+            r = int(_m.hypot(w, h))
+            dr.polygon([(cx, cy), (cx + int(_m.cos(a0) * r), cy + int(_m.sin(a0) * r)),
+                        (cx + int(_m.cos(a1) * r), cy + int(_m.sin(a1) * r))], fill=col)
+        # Vintage cinema marquee arch border
+        dr.rectangle([28, 28, w - 28, h - 28], outline=(34, 26, 24), width=14)
+        dr.rectangle([48, 48, w - 48, h - 48], outline=(244, 212, 128), width=4)
+        # Central vintage 35mm cinema reels + curling film strip
+        for rx, ry, rr in ((int(w * 0.34), int(h * 0.42), 145), (int(w * 0.66), int(h * 0.44), 128)):
+            dr.ellipse([rx - rr, ry - rr, rx + rr, ry + rr], fill=(38, 34, 32), outline=(238, 218, 172), width=10)
+            dr.ellipse([rx - int(rr * 0.78), ry - int(rr * 0.78), rx + int(rr * 0.78), ry + int(rr * 0.78)],
+                       fill=(226, 202, 148), outline=(56, 44, 34), width=5)
+            for k in range(5):
+                ang = _m.tau * k / 5 + 0.3
+                hx, hy = rx + int(_m.cos(ang) * rr * 0.42), ry + int(_m.sin(ang) * rr * 0.42)
+                hr = int(rr * 0.19)
+                dr.ellipse([hx - hr, hy - hr, hx + hr, hy + hr], fill=(34, 48, 56))
+            dr.ellipse([rx - 22, ry - 22, rx + 22, ry + 22], fill=(42, 34, 28))
+        # Sweeping 35mm film ribbon with sprocket perforations across lower wall
+        pts_top, pts_bot = [], []
+        for s in range(44):
+            u = s / 43.0
+            px = int(w * (0.06 + 0.88 * u))
+            py = int(h * (0.72 + 0.08 * _m.sin(u * _m.tau * 1.1)))
+            pts_top.append((px, py - 42))
+            pts_bot.append((px, py + 42))
+        dr.polygon(pts_top + list(reversed(pts_bot)), fill=(28, 30, 34), outline=(232, 220, 192), width=3)
+        for s in range(2, 41, 3):
+            x0, y0 = pts_top[s]
+            x1, y1 = pts_top[min(s + 2, 43)]
+            dr.polygon([(x0, y0 + 14), (x1, y1 + 14), (x1, y1 + 70), (x0, y0 + 70)],
+                       fill=(212, 168, 72) if (s // 3) % 2 == 0 else (66, 134, 142))
+            dr.rectangle([x0 + 4, y0 + 3, x0 + 16, y0 + 10], fill=(238, 228, 204))
+            dr.rectangle([x0 + 4, y0 + 74, x0 + 16, y0 + 81], fill=(238, 228, 204))
+
+    elif kind == "bandra_mural_pop_portrait.png":
+        # Chapel Road polychrome geometric pop-art mural with original non-celebrity Indian dancer silhouette & textile tiles
+        dr.rectangle([0, 0, w, h], fill=(34, 118, 124))
+        tile_cols = [(222, 164, 42), (198, 62, 74), (44, 92, 138), (236, 204, 136), (38, 138, 122)]
+        step = 128
+        for gy in range(0, h, step):
+            for gx in range(0, w, step):
+                c1 = tile_cols[(gx // step + gy // step) % len(tile_cols)]
+                c2 = tile_cols[(gx // step + gy // step + 2) % len(tile_cols)]
+                dr.rectangle([gx, gy, gx + step, gy + step], fill=c1)
+                dr.polygon([(gx, gy + step), (gx + step, gy), (gx + step, gy + step)], fill=(*c2, 175))
+                dr.ellipse([gx + 24, gy + 24, gx + step - 24, gy + step - 24], outline=(244, 228, 186, 140), width=4)
+        # Radiant golden halo behind original stylized Kathak/East-Indian silhouette portrait (non-celebrity)
+        cx, cy = int(w * 0.50), int(h * 0.44)
+        dr.ellipse([cx - 210, cy - 210, cx + 210, cy + 210], fill=(242, 198, 78), outline=(196, 56, 44), width=12)
+        dr.ellipse([cx - 178, cy - 178, cx + 178, cy + 178], outline=(252, 236, 184), width=4)
+        # Draped emerald & gold saree shoulders + graceful side-profile portrait
+        dr.polygon([(cx - 260, h), (cx - 190, cy + 125), (cx - 60, cy + 85), (cx + 75, cy + 95),
+                    (cx + 210, cy + 150), (cx + 275, h)], fill=(26, 98, 92))
+        dr.polygon([(cx - 165, cy + 115), (cx - 55, cy + 90), (cx + 150, h), (cx + 10, h)], fill=(214, 154, 38))
+        dr.line([(cx - 155, cy + 120), (cx + 125, h)], fill=(178, 38, 46), width=22)
+        # Neck, sculpted profile head, bun & marigold gajra
+        dr.polygon([(cx - 42, cy + 105), (cx + 46, cy + 105), (cx + 38, cy + 15), (cx - 34, cy + 15)], fill=(176, 112, 76))
+        dr.ellipse([cx - 150, cy - 55, cx - 35, cy + 55], fill=(26, 22, 24))
+        for k in range(7):
+            ang = -0.9 + k * 0.34
+            fx, fy = cx - 64 + int(_m.cos(ang) * 44), cy - 8 + int(_m.sin(ang) * 44)
+            dr.ellipse([fx - 13, fy - 13, fx + 13, fy + 13], fill=(248, 238, 214))
+            dr.ellipse([fx - 5, fy - 5, fx + 5, fy + 5], fill=(238, 168, 42))
+        dr.ellipse([cx - 88, cy - 118, cx + 82, cy + 68], fill=(198, 134, 94))
+        dr.polygon([(cx + 68, cy - 32), (cx + 106, cy + 6), (cx + 72, cy + 18)], fill=(198, 134, 94))
+        dr.polygon([(cx - 98, cy - 22), (cx - 88, cy - 114), (cx - 10, cy - 134), (cx + 74, cy - 96),
+                    (cx + 82, cy - 46), (cx + 14, cy - 72), (cx - 48, cy - 52), (cx - 64, cy + 18)], fill=(24, 22, 24))
+        dr.ellipse([cx + 26, cy - 26, cx + 62, cy - 10], fill=(244, 238, 226))
+        dr.ellipse([cx + 42, cy - 24, cx + 56, cy - 10], fill=(38, 24, 18))
+        dr.line([(cx + 18, cy - 42), (cx + 46, cy - 48), (cx + 68, cy - 36)], fill=(26, 20, 18), width=7)
+        dr.polygon([(cx + 48, cy + 28), (cx + 78, cy + 26), (cx + 66, cy + 40)], fill=(154, 58, 52))
+        dr.ellipse([cx - 48, cy + 6, cx - 22, cy + 32], outline=(238, 186, 62), width=6)
+
+    elif kind == "bandra_mural_graffiti_gallery.png":
+        # Real Bandra coastal mural: Arabian Sea sunset, Bandra-Worli Sea Link cable pylon & Koli fishing boats
+        for y in range(h):
+            t = y / float(h)
+            if t < 0.56:
+                u = t / 0.56
+                r = int(238 * (1 - u) + 216 * u)
+                g = int(162 * (1 - u) + 92 * u)
+                b = int(78 * (1 - u) + 84 * u)
+            else:
+                u = (t - 0.56) / 0.44
+                r = int(34 * (1 - u) + 18 * u)
+                g = int(104 * (1 - u) + 56 * u)
+                b = int(124 * (1 - u) + 82 * u)
+            dr.line([(0, y), (w, y)], fill=(r, g, b))
+        # Glowing coastal sun & reflections
+        dr.ellipse([int(w * 0.56), int(h * 0.16), int(w * 0.78), int(h * 0.46)], fill=(252, 224, 128))
+        # Iconic Bandra-Worli Sea Link cable-stayed towers & fan cables
+        hor = int(h * 0.56)
+        dr.rectangle([0, hor - 14, w, hor + 4], fill=(42, 46, 56))
+        for px in (int(w * 0.30), int(w * 0.68)):
+            top_y = int(h * 0.14)
+            dr.polygon([(px - 22, hor), (px - 8, top_y), (px + 8, top_y), (px + 22, hor)], fill=(232, 226, 214))
+            for k in range(1, 9):
+                dr.line([(px, top_y + 16 + k * 14), (px - k * 34, hor - 10)], fill=(244, 236, 216, 210), width=3)
+                dr.line([(px, top_y + 16 + k * 14), (px + k * 34, hor - 10)], fill=(244, 236, 216, 210), width=3)
+        # Painterly Arabian Sea wave crests & colorful Koli fishing boat
+        for wi in range(6):
+            wy = hor + 38 + wi * 48
+            pts = [(x, wy + int(14 * _m.sin(x * 0.025 + wi))) for x in range(0, w + 32, 24)]
+            dr.line(pts, fill=(138, 198, 206, 175) if wi % 2 == 0 else (244, 198, 114, 145), width=7)
+        bx, by = int(w * 0.24), int(h * 0.74)
+        dr.polygon([(bx - 120, by), (bx + 128, by - 8), (bx + 92, by + 56), (bx - 96, by + 56)], fill=(196, 56, 42))
+        dr.rectangle([bx - 42, by - 46, bx + 32, by], fill=(236, 224, 192), outline=(34, 72, 112), width=5)
+        dr.line([(bx + 48, by - 12), (bx + 48, by - 125)], fill=(54, 38, 28), width=6)
+        dr.polygon([(bx + 50, by - 122), (bx + 105, by - 104), (bx + 50, by - 88)], fill=(238, 178, 42))
+
+    elif kind == "bandra_mural_east_indian_village.png":
+        # Authentic Ranwar Village East Indian heritage cottage + verandah + wayside cross + bougainvillea
+        dr.rectangle([0, 0, w, int(h * 0.62)], fill=(134, 186, 196))
+        dr.rectangle([0, int(h * 0.62), w, h], fill=(162, 146, 122))
+        # Warm yellow & pastel blue pitched-roof Bandra cottages
+        for x0, x1, y0, col_w, col_r in (
+            (55, 420, 290, (238, 204, 98), (174, 68, 44)),
+            (410, 740, 320, (124, 174, 202), (156, 58, 38)),
+            (725, 975, 280, (226, 142, 118), (168, 64, 42)),
+        ):
+            dr.rectangle([x0, y0, x1, int(h * 0.78)], fill=col_w, outline=(72, 56, 44), width=5)
+            dr.polygon([(x0 - 24, y0 + 8), ((x0 + x1) // 2, y0 - 135), (x1 + 24, y0 + 8)],
+                       fill=col_r, outline=(62, 34, 24), width=6)
+            # Arched Bandra timber verandah windows & louvered shutters
+            n_win = 3 if (x1 - x0) > 280 else 2
+            for wi in range(n_win):
+                wx = x0 + 48 + wi * ((x1 - x0 - 96) // max(1, n_win - 1) if n_win > 1 else 0)
+                dr.rectangle([wx - 28, y0 + 52, wx + 28, y0 + 165], fill=(42, 92, 86), outline=(242, 234, 214), width=5)
+                dr.arc([wx - 28, y0 + 28, wx + 28, y0 + 80], 180, 360, fill=(242, 234, 214), width=5)
+        # Swaying coconut palms & vibrant magenta bougainvillea canopy across upper corners
+        for px in (110, 895):
+            dr.line([(px, int(h * 0.78)), (px + (35 if px < 500 else -35), 145)], fill=(96, 72, 52), width=16)
+            tx = px + (35 if px < 500 else -35)
+            for ang_d in (-155, -120, -75, -30, 10, 45):
+                ang = _m.radians(ang_d)
+                dr.line([(tx, 145), (tx + int(_m.cos(ang) * 145), 145 + int(_m.sin(ang) * 95))], fill=(46, 118, 56), width=14)
+        for _ in range(130):
+            bx = rng.choice([rng.randint(15, 290), rng.randint(730, w - 15)])
+            by = rng.randint(25, 260)
+            rr = rng.randint(12, 26)
+            dr.ellipse([bx - rr, by - rr, bx + rr, by + rr],
+                       fill=rng.choice([(198, 42, 104, 225), (222, 68, 128, 220), (44, 112, 54, 210)]))
+
+    elif kind == "bandra_mural_floral_shutter.png":
+        # Waroda Road / Chapel Road botanical marigold, hibiscus & tropical monstera mural on ochre-teal wall
+        dr.rectangle([0, 0, w, h], fill=(32, 88, 92))
+        dr.rectangle([0, int(h * 0.56), w, h], fill=(214, 166, 68))
+        # Large lush monstera & banana fronds
+        for lx, ly, ang, sc in ((180, 460, -0.5, 1.1), (840, 440, 0.55, 1.15), (510, 520, 0.05, 1.25),
+                                (290, 260, -0.8, 0.9), (740, 240, 0.8, 0.95)):
+            for k in range(7):
+                a = ang + (k - 3) * 0.24
+                dr.polygon([(lx, ly), (lx + int(_m.cos(a - 0.16) * 140 * sc), ly + int(_m.sin(a - 0.16) * 140 * sc)),
+                            (lx + int(_m.cos(a) * 210 * sc), ly + int(_m.sin(a) * 210 * sc)),
+                            (lx + int(_m.cos(a + 0.16) * 140 * sc), ly + int(_m.sin(a + 0.16) * 140 * sc))],
+                           fill=(36, 126, 74) if k % 2 == 0 else (26, 98, 62))
+        # Vibrant hand-painted hibiscus & marigold blossoms
+        flowers = [
+            (220, 220, 92, (214, 58, 66), (248, 206, 76)),
+            (520, 290, 118, (238, 134, 34), (252, 224, 112)),
+            (810, 230, 96, (206, 48, 92), (248, 212, 92)),
+            (360, 560, 88, (232, 108, 38), (250, 218, 96)),
+            (685, 575, 92, (218, 64, 72), (248, 204, 84)),
+        ]
+        for fx, fy, fr, pcol, ccol in flowers:
+            for p_i in range(10):
+                ang = _m.tau * p_i / 10
+                px, py = fx + int(_m.cos(ang) * fr * 0.56), fy + int(_m.sin(ang) * fr * 0.56)
+                dr.ellipse([px - int(fr * 0.44), py - int(fr * 0.44), px + int(fr * 0.44), py + int(fr * 0.44)],
+                           fill=pcol, outline=(132, 32, 28), width=3)
+            dr.ellipse([fx - int(fr * 0.30), fy - int(fr * 0.30), fx + int(fr * 0.30), fy + int(fr * 0.30)], fill=ccol)
+
+    else:
+        # bandra_mural_typography_cafe.png: Warm Bandra Art Deco geometric & botanical café-lane wall mural
+        dr.rectangle([0, 0, w, h], fill=(232, 212, 174))
+        # Bold Art Deco stepped arches & sunburst fan panels (authentic Bandra Pali/Veronica café lane art!)
+        cols = [(186, 68, 48), (38, 104, 106), (222, 166, 52), (48, 68, 108)]
+        for i, col in enumerate(cols):
+            x0 = 40 + i * 240
+            dr.rectangle([x0, 180, x0 + 210, h - 40], fill=col)
+            dr.pieslice([x0, 75, x0 + 210, 285], 180, 360, fill=col)
+            dr.arc([x0 + 24, 105, x0 + 186, 265], 180, 360, fill=(244, 232, 198), width=6)
+            for r_i in range(5):
+                ang = _m.pi + _m.pi * (r_i + 1) / 6.0
+                cx_a, cy_a = x0 + 105, 200
+                dr.line([(cx_a, cy_a), (cx_a + int(_m.cos(ang) * 90), cy_a + int(_m.sin(ang) * 90))],
+                        fill=(244, 232, 198), width=4)
+            # Stylized terracotta coffee pot / botanical leaf emblem per arch
+            cx_a, cy_a = x0 + 105, int(h * 0.56)
+            dr.ellipse([cx_a - 56, cy_a - 56, cx_a + 56, cy_a + 56], fill=(242, 224, 182), outline=(38, 30, 26), width=5)
+            dr.ellipse([cx_a - 28, cy_a - 28, cx_a + 28, cy_a + 28], fill=cols[(i + 2) % len(cols)])
+
+    return img
+
+
 def generate_photorealistic_mural_weathering_and_foliage() -> None:
-    """1) Deeply weather Chapel Road & Bandra street-art murals with real masonry crack/brick bleed-through,
-       hand-sprayed Mumbai street tags, spray drips, torn wheatpaste posters & monsoon damp.
+    """1) Generate fresh deterministic real-world-style Bandra murals with single-pass authentic plaster grain
+       and subtle monsoon weathering (NEVER compounding in-place or stamping fake disclaimers!).
        2) Upgrade shrub & bougainvillea alpha sprites to dense, fine botanical multi-leaflet twig clusters."""
     plaster_p = TEX_DIR / "plaster.jpg"
     plaster = Image.open(plaster_p).convert("RGB") if plaster_p.is_file() else None
     orig_chapel = TEX_DIR / "chapel_mural_wrapped.orig.png"
     target_chapel = TEX_DIR / "chapel_mural_wrapped.png"
-    mural_targets = [target_chapel] + sorted(TEX_DIR.glob("bandra_mural_*.png"))
 
-    f_tag = load_font(54, bold=True, devanagari=False)
-    f_tag_mr = load_font(44, bold=True, devanagari=True)
+    alley_names = [
+        "bandra_mural_cinema_sunburst.png",
+        "bandra_mural_pop_portrait.png",
+        "bandra_mural_graffiti_gallery.png",
+        "bandra_mural_east_indian_village.png",
+        "bandra_mural_floral_shutter.png",
+        "bandra_mural_typography_cafe.png",
+    ]
+    mural_jobs = []
+    if orig_chapel.is_file():
+        mural_jobs.append((target_chapel, Image.open(orig_chapel).convert("RGB"), True))
+    for name in alley_names:
+        mural_jobs.append((TEX_DIR / name, _paint_fresh_bandra_alley_mural(name), False))
 
-    for mi, mp in enumerate(mural_targets):
-        if not mp.is_file():
-            continue
-        src_p = orig_chapel if (mp == target_chapel and orig_chapel.is_file()) else mp
-        base_img = Image.open(src_p).convert("RGB")
+    for mi, (mp, base_img, is_chapel) in enumerate(mural_jobs):
         w, h = base_img.size
         arr = np.asarray(base_img, dtype=np.float32)
         rng = np.random.default_rng(1800 + mi)
 
-        # Multiply subtle real plaster grain & micro-cracks right through the mural paint
+        # Single-pass real Bandra lime-plaster grain through the paint
         if plaster is not None:
             pl_r = np.asarray(plaster.resize((w, h), Image.Resampling.BILINEAR), dtype=np.float32)
             pl_luma = (0.299 * pl_r[:, :, 0] + 0.587 * pl_r[:, :, 1] + 0.114 * pl_r[:, :, 2]) / 255.0
-            arr = arr * (0.76 + 0.38 * pl_luma[:, :, None])
+            arr = arr * (0.86 + 0.24 * pl_luma[:, :, None])
 
-        # Photorealistic fractal noise-thresholded plaster spalling exposing recessed coursed red brick (ZERO cartoon ovals!)
-        g1 = rng.normal(0.0, 1.0, (max(8, h // 20), max(8, w // 20))).astype(np.float32)
-        g2 = rng.normal(0.0, 1.0, (max(8, h // 6), max(8, w // 6))).astype(np.float32)
+        g1 = rng.normal(0.0, 1.0, (max(8, h // 22), max(8, w // 22))).astype(np.float32)
         p1 = np.asarray(Image.fromarray(np.clip((g1 * 0.30 + 0.5) * 255, 0, 255).astype(np.uint8)).resize((w, h), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
-        p2 = np.asarray(Image.fromarray(np.clip((g2 * 0.30 + 0.5) * 255, 0, 255).astype(np.uint8)).resize((w, h), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
-        # Build a realistic textured coursed brick background layer with staggered mortar joints & brick color variation
-        brick_layer = np.full((h, w, 3), [168.0, 156.0, 140.0], dtype=np.float32)  # lime mortar base
-        bh_px, bw_px = max(14, h // 38), max(32, w // 24)
-        for ry in range(0, h, bh_px + 3):
-            r_idx = ry // (bh_px + 3)
-            x_shift = (bw_px // 2) if (r_idx % 2 == 1) else 0
-            for rx in range(-x_shift, w, bw_px + 3):
-                rx0, rx1 = max(0, rx), min(w, rx + bw_px)
-                ry1 = min(h, ry + bh_px)
-                if rx1 > rx0 and ry1 > ry:
-                    bc = np.array([rng.uniform(118, 152), rng.uniform(58, 78), rng.uniform(44, 60)], dtype=np.float32)
-                    brick_layer[ry:ry1, rx0:rx1] = bc * (0.85 + 0.30 * p2[ry:ry1, rx0:rx1, None])
-        # Clean weathered Bandra plaster on the right-hand return face (x > 0.72) of Cecilia Villa so M05 has ZERO duplicate mural copy!
-        if mp == target_chapel:
+        yy = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
+
+        # Clean weathered Bandra plaster on the right-hand return face (x > 0.72) of Cecilia Villa
+        if is_chapel:
             x_cut = int(w * 0.72)
             plain_col = np.array([196.0, 184.0, 162.0], dtype=np.float32)
             fade_w = max(16, int(w * 0.03))
             blend_x = np.clip((np.arange(w, dtype=np.float32)[None, :] - x_cut) / float(fade_w), 0.0, 1.0)
-            pl_col = plain_col[None, None, :] * (0.86 + 0.24 * p1[:, :, None])
+            pl_col = plain_col[None, None, :] * (0.88 + 0.20 * p1[:, :, None])
             arr = arr * (1.0 - blend_x[:, :, None]) + pl_col * blend_x[:, :, None]
 
-        # 1 localized jagged organic plaster-falloff scar on the main front wall ONLY (x ~ 0.16, ZERO right-side duplicate!)
-        xx = np.linspace(0.0, 1.0, w, dtype=np.float32)[None, :]
-        yy = np.linspace(0.0, 1.0, h, dtype=np.float32)[:, None]
-        scar_a = np.exp(-(((xx - 0.16) / 0.085) ** 2 + ((yy - 0.66) / 0.11) ** 2))
-        spall_field = scar_a * (0.45 + 0.85 * p1) + 0.25 * p2 - 0.56
-        spall_mask = np.clip(spall_field * 10.0, 0.0, 1.0)
-        # Recessed parallax inner shadow rim along top-left edge of peeled plaster!
-        spall_shift = np.roll(np.roll(spall_mask, 4, axis=0), 4, axis=1)
-        inner_shadow = np.clip(spall_mask - spall_shift, 0.0, 1.0)
-        outer_rim = np.clip(spall_shift - spall_mask, 0.0, 1.0)
-        arr = arr * (1.0 - spall_mask[:, :, None]) + brick_layer * spall_mask[:, :, None]
-        arr = arr * (1.0 - inner_shadow[:, :, None] * 0.55) + outer_rim[:, :, None] * 26.0
+        # Subtle Mumbai monsoon damp along bottom 16% plinth & delicate top-eave rainwater drip patina
+        damp = np.clip((yy - 0.80) / 0.20, 0.0, 1.0) ** 1.3 * (0.35 + 0.55 * p1)
+        damp = np.clip(damp, 0.0, 0.55)
+        arr[:, :, 0] = arr[:, :, 0] * (1.0 - damp * 0.55) + 46.0 * damp
+        arr[:, :, 1] = arr[:, :, 1] * (1.0 - damp * 0.42) + 56.0 * damp
+        arr[:, :, 2] = arr[:, :, 2] * (1.0 - damp * 0.54) + 40.0 * damp
 
-        # Heavy Mumbai monsoon damp, salt efflorescence & green-charcoal moss creeping organically up the bottom 24%
-        damp = np.clip((yy - 0.72) / 0.28, 0.0, 1.0) ** 1.15 * (0.50 + 0.80 * p1)
-        damp = np.clip(damp, 0.0, 0.90)
-        arr[:, :, 0] = arr[:, :, 0] * (1.0 - damp * 0.68) + 36.0 * damp
-        arr[:, :, 1] = arr[:, :, 1] * (1.0 - damp * 0.50) + 52.0 * damp
-        arr[:, :, 2] = arr[:, :, 2] * (1.0 - damp * 0.66) + 32.0 * damp
+        streak = rng.normal(0.0, 1.0, (max(4, h // 96), max(16, w // 8))).astype(np.float32)
+        st_a = np.asarray(Image.fromarray(np.clip((streak * 0.28 + 0.5) * 255, 0, 255).astype(np.uint8)).resize((w, h), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
+        top_drip = np.exp(-yy * 5.2) * np.clip((st_a - 0.52) * 2.2, 0.0, 1.0)
+        arr = arr * (1.0 - top_drip[:, :, None] * 0.30)
 
-        # Sun-bleached dust & top-eave rainwater drip streaks
-        streak = rng.normal(0.0, 1.0, (max(4, h // 96), max(16, w // 6))).astype(np.float32)
-        st_a = np.asarray(Image.fromarray(np.clip((streak * 0.3 + 0.5) * 255, 0, 255).astype(np.uint8)).resize((w, h), Image.Resampling.BILINEAR), dtype=np.float32) / 255.0
-        top_drip = np.exp(-yy * 4.5) * np.clip((st_a - 0.46) * 2.9, 0.0, 1.0)
-        arr = arr * (1.0 - top_drip[:, :, None] * 0.50)
-
+        # Gentle sun-baked matte wall paint tone (preserving rich vibrant real Bandra mural colors!)
         luma = (0.299 * arr[:, :, 0] + 0.587 * arr[:, :, 1] + 0.114 * arr[:, :, 2])[:, :, None]
-        arr = arr * 0.80 + luma * 0.20
-        weathered = Image.fromarray(np.clip(arr, 12, 240).astype(np.uint8), "RGB")
+        arr = arr * 0.90 + luma * 0.10
+        weathered = Image.fromarray(np.clip(arr, 14, 242).astype(np.uint8), "RGB")
 
-        # Naturalistic soft hairline stucco cracks on separate slightly blurred layer (NEVER harsh black vector lines!)
+        # Subtle hairline stucco age cracks (soft, never loud black lines)
         crack_l = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         cd = ImageDraw.Draw(crack_l)
-        for cx_f, cy_f in ((0.14, 0.26), (0.38, 0.56), (0.62, 0.24), (0.82, 0.44)):
+        for cx_f, cy_f in ((0.18, 0.28), (0.76, 0.36)):
             cx_k, cy_k = int(w * cx_f), int(h * cy_f)
-            for _ in range(16):
-                nx_k = cx_k + int(rng.integers(-18, 20))
-                ny_k = cy_k + int(rng.integers(6, 22))
-                cd.line([(cx_k, cy_k), (nx_k, ny_k)], fill=(54, 42, 34, 145), width=2)
-                cd.line([(cx_k + 2, cy_k + 1), (nx_k + 2, ny_k + 1)], fill=(214, 202, 182, 95), width=1)
+            for _ in range(10):
+                nx_k = cx_k + int(rng.integers(-14, 16))
+                ny_k = cy_k + int(rng.integers(5, 18))
+                cd.line([(cx_k, cy_k), (nx_k, ny_k)], fill=(62, 50, 42, 82), width=1)
                 cx_k, cy_k = nx_k, ny_k
-        weathered = Image.alpha_composite(weathered.convert("RGBA"), crack_l.filter(ImageFilter.GaussianBlur(radius=0.8))).convert("RGB")
-
-        # Vintage torn Mumbai Bandra Fest wheatpaste poster with real typography & folded curled corner!
-        wd = ImageDraw.Draw(weathered, "RGBA")
-        f_post = load_font(22, bold=True, devanagari=True)
-        for px_f, py_f in ((0.40, 0.56),):
-            px0, py0 = int(w * px_f), int(h * py_f)
-            pw, ph = max(124, w // 8), max(148, h // 6)
-            curl = 36
-            wd.polygon([(px0 + pw - curl - 4, py0 + ph), (px0 + pw + 8, py0 + ph - curl - 4), (px0 + pw + 10, py0 + ph + 10)],
-                       fill=(16, 12, 10, 185))
-            # Genuinely ragged torn paper edges along left, top & bottom + curled lower-right dog-ear!
-            wd.polygon([
-                (px0 + 6, py0 + 2), (px0 + pw // 3, py0 + 10), (px0 + pw * 2 // 3, py0 + 1), (px0 + pw - 2, py0 + 8),
-                (px0 + pw - 6, py0 + ph // 2), (px0 + pw - 2, py0 + ph - curl),
-                (px0 + pw - curl, py0 + ph), (px0 + pw // 2, py0 + ph - 6), (px0 + 14, py0 + ph + 4),
-                (px0 + 2, py0 + ph * 3 // 4), (px0 + 14, py0 + ph // 2), (px0 + 3, py0 + ph // 4),
-            ], fill=(232, 218, 184, 240), outline=(92, 74, 56, 215))
-            wd.rectangle([px0 + 12, py0 + 14, px0 + pw - 16, py0 + 54], fill=(176, 36, 32, 225))
-            wd.text((px0 + 18, py0 + 20), "BANDRA", fill=(252, 238, 198, 240), font=f_post)
-            wd.text((px0 + 18, py0 + 66), "वांद्रे फेस्ट", fill=(32, 54, 88, 230), font=f_post)
-            wd.text((px0 + 18, py0 + 98), "DEC 2026", fill=(140, 42, 34, 220), font=f_post)
-            wd.polygon([
-                (px0 + pw - 2, py0 + ph - curl),
-                (px0 + pw - curl, py0 + ph),
-                (px0 + pw - curl - 10, py0 + ph - curl - 6),
-            ], fill=(248, 242, 228, 248), outline=(140, 126, 106, 215))
-
-        # Single crisp unobstructed soft-edged St+art spraypaint stencil tag (ZERO duplicate panel text!)
-        spray = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-        spd = ImageDraw.Draw(spray)
-        tx_p, ty_p = int(w * 0.16), int(h * 0.78)
-        spd.text((tx_p + 2, ty_p + 2), "ST+ART BANDRA", fill=(18, 14, 14, 210), font=f_tag)
-        spd.text((tx_p, ty_p), "ST+ART BANDRA", fill=(248, 232, 192, 235), font=f_tag)
-        spd.text((tx_p + 8, int(h * 0.86)), "वांद्रे कला • MUMBAI", fill=(250, 206, 108, 235), font=f_tag_mr)
-        spray_blur = spray.filter(ImageFilter.GaussianBlur(radius=0.8))
-        weathered = Image.alpha_composite(weathered.convert("RGBA"), spray_blur).convert("RGB")
+        weathered = Image.alpha_composite(weathered.convert("RGBA"), crack_l.filter(ImageFilter.GaussianBlur(radius=0.7))).convert("RGB")
         weathered.save(mp)
 
     # 2. High-Density Fine Botanical Multi-Leaflet Shrub & Bougainvillea RGBA Sprites (512 x 512)

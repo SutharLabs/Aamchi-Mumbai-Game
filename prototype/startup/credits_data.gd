@@ -47,6 +47,21 @@ const SECTIONS: Array[Dictionary] = [
 		],
 	},
 	{
+		"title": "Drivable roadside vehicles (CC BY 4.0)",
+		"body": "Hindustan Ambassador by rSquare; Tata Nano by BumpkinCZ; Mahindra Thar 4x4 by MB_Mahesh; Bajaj Pulsar 135 LS by e-restrepo1114; Royal Enfield Classic 350 by Mansoor; Yamaha RX100 by Kamesh.Hamare; Vintage Bicycle by VladNeko; Mumbai Auto-Rickshaw by Bhushan. Adapted for scale, wheel/fork pivots, solid collision and player driving under CC BY 4.0.",
+		"links": [
+			{"label": "Hindustan Ambassador (rSquare)", "url": "https://sketchfab.com/3d-models/hindustan-ambassador-a84ef7126b2b43adb7b4b28a4d42e5fb"},
+			{"label": "Tata Nano (BumpkinCZ)", "url": "https://sketchfab.com/3d-models/tata-nano-b40695a12723449dbdc5976700c8f1b6"},
+			{"label": "Mahindra Thar 4x4 (MB_Mahesh)", "url": "https://sketchfab.com/3d-models/thar-4x4-66ee970b18014c98a1750064b65657b0"},
+			{"label": "Bajaj Pulsar 135 LS (e-restrepo1114)", "url": "https://sketchfab.com/3d-models/pulsar-135-ls-2-accbf2048c9344718791588b70d2ebf8"},
+			{"label": "Royal Enfield Classic 350 (Mansoor)", "url": "https://sketchfab.com/3d-models/royal-enfield-classic-350-f6495bfbffe443e89c499a2ba8766c88"},
+			{"label": "Yamaha RX100 (Kamesh.Hamare)", "url": "https://sketchfab.com/3d-models/yamaha-rx100-7615fba3db6e4e1ebd0d11eac80a0050"},
+			{"label": "Vintage Bicycle (VladNeko)", "url": "https://sketchfab.com/3d-models/vintage-bicycle-1795f6e907634afda88fdaf45f67b279"},
+			{"label": "Auto-Rickshaw (Bhushan)", "url": "https://sketchfab.com/3d-models/auto-rickshaw-3d-model-243d47a9453740fb9c2da8caa347267e"},
+			{"label": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
+		],
+	},
+	{
 		"title": "Street kiosk",
 		"body": "Indian street shop by nayan pachori, CC BY 4.0. Aamchi Mumbai Game adapted its scale, placement and collision for a fictional Ranwar kiosk.",
 		"links": [

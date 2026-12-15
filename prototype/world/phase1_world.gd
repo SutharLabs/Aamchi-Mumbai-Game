@@ -642,30 +642,72 @@ func _build_arrival_stop(v1_foundation: bool) -> void:
 			segment = index
 	var church_side := Vector3(-along.z, 0.0, along.x)
 	var curb_edge := ROAD_WIDTHS[0] * 0.5
-	if v1_foundation:
-		# Retain the curb under the bus and the facing storefront's approach.
-		var start := hill_road[segment]
-		var length := start.distance_to(hill_road[segment + 1])
-		var at := start.distance_to(center)
-		var first := maxf(SIDEWALK_END_GAP, at - V1_HILL_STOP_BEFORE)
-		var last := minf(length - SIDEWALK_END_GAP, at + V1_HILL_STOP_AFTER)
-		if last > first:
-			var stop_start := start + along * first
-			var stop_end := start + along * last
-			var offset := church_side * (curb_edge + SIDEWALK_WIDTH * 0.5)
-			_strip("Sidewalk", stop_start + offset, stop_end + offset, SIDEWALK_WIDTH,
-				SIDEWALK_HEIGHT, SIDEWALK_HEIGHT, "paving", true)
-			var curb := church_side * (curb_edge + 0.12)
-			_strip("Curb", stop_start + curb, stop_end + curb, 0.22, 0.14, 0.14, "curb", true)
-	HillRoadGround.add_to(self, hill_road[segment], hill_road[segment + 1], center, curb_edge, _materials, v1_foundation)
-	# Set the curbside structure west of the bend to meet the continuous pavement.
+	# Preserve legacy arrival position/yaw so RanwarStreet -> RanwarV1 gameplay anchors remain exact.
 	var shelter := center + church_side * (curb_edge + SIDEWALK_WIDTH + 1.05) - along * 3.9
 	var shelter_yaw := atan2(-church_side.x, -church_side.z)
 	var west := -along
-	# Start on the clear pavement next to the shelter, facing toward the district.
 	_arrival_position = center + church_side * (curb_edge + SIDEWALK_WIDTH * 0.5) - along * 1.1
 	_arrival_position.y = SIDEWALK_HEIGHT + 0.35
 	_arrival_yaw = atan2(-west.x, -west.z)
+
+	if v1_foundation:
+		# Align St. Peter's curb and continuous broad church-side pavement flush with the true
+		# straight OSM Hill Road westbound carriageway (no artificial 3.8 m asphalt bulge!).
+		var wb_pts: PackedVector3Array = hill_road_points(hill_road_layout["westbound"])
+		var wb_seg := 0
+		var wb_center := wb_pts[0]
+		for i in range(wb_pts.size() - 1):
+			var q := Geometry3D.get_closest_point_to_segment(anchor, wb_pts[i], wb_pts[i + 1])
+			if q.distance_squared_to(anchor) < wb_center.distance_squared_to(anchor):
+				wb_center = q
+				wb_seg = i
+		var wb_start := wb_pts[wb_seg]
+		var wb_end := wb_pts[wb_seg + 1]
+		var wb_along := (wb_end - wb_start).normalized()
+		var wb_church := Vector3(-wb_along.z, 0.0, wb_along.x)
+		if wb_church.dot(church_side) < 0.0:
+			wb_along = -wb_along
+			wb_church = -wb_church
+			var tmp := wb_start
+			wb_start = wb_end
+			wb_end = tmp
+		var wb_curb_edge := float(hill_road_layout["width_m"]) * 0.5
+		var wb_len := wb_start.distance_to(wb_end)
+		var wb_at := wb_start.distance_to(wb_center)
+		var wb_first := maxf(4.0, wb_at - 44.0)
+		var wb_last := minf(wb_len - 4.0, wb_at + 46.0)
+		if wb_last > wb_first:
+			var stop_start := wb_start + wb_along * wb_first
+			var stop_end := wb_start + wb_along * wb_last
+			var v1_walk_w := 6.6
+			var offset := wb_church * (wb_curb_edge + v1_walk_w * 0.5)
+			_strip("Sidewalk", stop_start + offset, stop_end + offset, v1_walk_w,
+				SIDEWALK_HEIGHT, SIDEWALK_HEIGHT, "paving", true)
+			var curb := wb_church * (wb_curb_edge + 0.12)
+			_strip("Curb", stop_start + curb, stop_end + curb, 0.22, 0.14, 0.14, "curb", true)
+			# Smooth single-bevel sloped end ramps feathering flush from SIDEWALK_HEIGHT down to road level (zero double lip!)
+			var ramp_len := 3.2
+			var ramp_pitch := atan2(SIDEWALK_HEIGHT, ramp_len)
+			var ramp_diag := sqrt(ramp_len * ramp_len + SIDEWALK_HEIGHT * SIDEWALK_HEIGHT)
+			var ramp_thick := 0.04
+			for ramp_dir: float in [-1.0, 1.0]:
+				var r0 := stop_start if ramp_dir < 0.0 else stop_end
+				var r1 := r0 + wb_along * (ramp_dir * ramp_len)
+				var r_delta := r1 - r0
+				var r_yaw := atan2(r_delta.x, r_delta.z)
+				var r_mid := (r0 + r1) * 0.5 + offset
+				r_mid.y = SIDEWALK_HEIGHT * 0.5 - ramp_thick * 0.5
+				var r_slab := _box("SidewalkRamp", r_mid, Vector3(v1_walk_w, ramp_thick, ramp_diag), "paving", true, r_yaw)
+				r_slab.rotation.x = ramp_pitch
+				var rc_mid := (r0 + r1) * 0.5 + curb
+				rc_mid.y = SIDEWALK_HEIGHT * 0.5 - ramp_thick * 0.5
+				var rc_slab := _box("CurbRamp", rc_mid, Vector3(0.22, ramp_thick, ramp_diag), "curb", true, r_yaw)
+				rc_slab.rotation.x = ramp_pitch
+		HillRoadGround.add_to(self, wb_start, wb_end, wb_center, wb_curb_edge, _materials, true)
+		RanwarArrivalGreenery.add_to(self, shelter, along, church_side, _materials["frontage_kit"])
+		return
+
+	HillRoadGround.add_to(self, hill_road[segment], hill_road[segment + 1], center, curb_edge, _materials, false)
 	var deck_top := SIDEWALK_HEIGHT
 	_box("StPetersStopPlatform", shelter + Vector3.UP * (deck_top * 0.5), Vector3(5.0, deck_top, 2.30), "paving", true, shelter_yaw)
 	var bench := shelter + church_side * 0.49

@@ -174,6 +174,7 @@ class FaceSpec:
         self.shadow_tint = hexrgb(kw.get("shadow_tint", "#5b2f2a"))
         self.eyes_closed = kw.get("eyes_closed", False)
         self.gaze = kw.get("gaze", (0.0, 0.0))
+        self.neck = kw.get("neck", True)
 
 
 def _x(spec, x, y=0.0):
@@ -185,169 +186,228 @@ def _x(spec, x, y=0.0):
 
 
 def head_outline(spec):
-    jaw = 0.30 + 0.06 * spec.jaw
-    chin = 0.11 if spec.female else 0.14 + 0.04 * spec.jaw
-    pts = [(0.0, -0.66), (0.30, -0.6), (0.38, -0.38), (0.39, -0.12), (0.37, 0.08), (jaw, 0.27),
-           (chin + 0.06, 0.44), (0.0, 0.52 if not spec.female else 0.5), (-chin - 0.06, 0.44), (-jaw, 0.27),
-           (-0.37, 0.08), (-0.39, -0.12), (-0.38, -0.38), (-0.30, -0.6)]
+    """Anatomically proportional human cranium, temples, cheekbones, jaw & chin (not a narrow egg)."""
+    jaw = 0.33 + 0.055 * spec.jaw
+    chin = 0.12 if spec.female else 0.165 + 0.035 * spec.jaw
+    cheek = 0.415 if not spec.female else 0.395
+    pts = [
+        (0.0, -0.64), (0.31, -0.58), (0.42, -0.36), (0.43, -0.14), (cheek, 0.06),
+        (jaw, 0.28), (chin + 0.05, 0.45), (0.0, 0.51 if not spec.female else 0.49),
+        (-chin - 0.05, 0.45), (-jaw, 0.28), (-cheek, 0.06), (-0.43, -0.14),
+        (-0.42, -0.36), (-0.31, -0.58),
+    ]
     return [_x(spec, x, y) for x, y in pts]
 
 
 def paint_face(p, spec):
-    """Head, features and hair in local units (head centred on origin)."""
-    skin, light, dark = spec.skin, shade(spec.skin, 0.18), mix(shade(spec.skin, -0.38), spec.shadow_tint, 0.35)
-    deep = mix(shade(spec.skin, -0.58), spec.shadow_tint, 0.45)
+    """Painterly Bollywood cinema-hoarding portrait head with soft directional chiaroscuro & natural anatomy."""
+    skin = spec.skin
+    light = mix(shade(skin, 0.24), spec.light, 0.28)
+    mid_warm = mix(skin, (0.85, 0.46, 0.30), 0.16)
+    dark = mix(shade(skin, -0.34), spec.shadow_tint, 0.38)
+    deep = mix(shade(skin, -0.56), spec.shadow_tint, 0.50)
     t = spec.turn
     outline = head_outline(spec)
+    shadow_side = 1 if t >= 0 else -1
 
-    # Back hair mass and ears.
+    # Back hair mass and sculpted ears
     if spec.hair_style in ("long", "bun", "open"):
-        hair_back = [(_x(spec, x, y)) for x, y in ((0.0, -0.78), (0.5, -0.62), (0.6, -0.1), (0.58, 0.55),
-                                                     (0.42, 0.9) if spec.hair_style == "open" else (0.45, 0.3),
-                                                     (-0.42, 0.9) if spec.hair_style == "open" else (-0.45, 0.3),
-                                                     (-0.58, 0.55), (-0.6, -0.1), (-0.5, -0.62))]
+        hair_back = [_x(spec, x, y) for x, y in (
+            (0.0, -0.78), (0.44, -0.62), (0.50, -0.18), (0.46, 0.22),
+            (0.38, 0.56) if spec.hair_style == "open" else (0.34, 0.24),
+            (-0.38, 0.56) if spec.hair_style == "open" else (-0.34, 0.24),
+            (-0.46, 0.22), (-0.50, -0.18), (-0.44, -0.62),
+        )]
         p.fill(hair_back, shade(spec.hair, -0.1))
     if spec.hair_style == "bun":
-        bx = -0.46 if t >= 0 else 0.46
+        bx = -0.48 if t >= 0 else 0.48
         p.ellipse(*_x(spec, bx, -0.22), 0.24, 0.22, shade(spec.hair, -0.05))
         p.strokes([(bx - 0.24, -0.44), (bx + 0.24, -0.44), (bx + 0.24, 0.0), (bx - 0.24, 0.0)],
-                  shade(spec.hair, 0.2), 160, 0.12, 0.012, lambda x, y: math.atan2(y + 0.22, x - bx) + math.pi / 2,
-                  jitter=0.04)
+                  shade(spec.hair, 0.2), 180, 0.12, 0.012,
+                  lambda x, y: math.atan2(y + 0.22, x - bx) + math.pi / 2, jitter=0.04)
     for side in (-1, 1):
-        if side * t > 0.12:
+        if side * t > 0.14:
             continue
-        ex, ey = _x(spec, side * 0.39, -0.06)
-        ear = [(ex, ey - 0.12), (ex + side * 0.07, ey - 0.1), (ex + side * 0.08, ey + 0.04), (ex + side * 0.03, ey + 0.13), (ex, ey + 0.1)]
-        p.fill(ear, mix(skin, dark, 0.4))
-        p.line([(ex + side * 0.02, ey - 0.07), (ex + side * 0.055, ey - 0.02), (ex + side * 0.035, ey + 0.06)], deep, 0.012, 0.7)
+        ex, ey = _x(spec, side * 0.42, -0.03)
+        ear = [(ex, ey - 0.13), (ex + side * 0.075, ey - 0.11), (ex + side * 0.085, ey + 0.03),
+               (ex + side * 0.035, ey + 0.14), (ex, ey + 0.11)]
+        p.fill(ear, mix(skin, dark, 0.35))
+        p.soft_fill([(ex + side * 0.015, ey - 0.06), (ex + side * 0.055, ey - 0.02), (ex + side * 0.035, ey + 0.07)],
+                    deep, 0.55, grow=0.18)
         if spec.earrings:
             p.ellipse(ex + side * 0.035, ey + 0.17, 0.035, 0.045, hexrgb(spec.earrings))
             p.ellipse(ex + side * 0.02, ey + 0.155, 0.012, 0.012, (1, 0.95, 0.7), 0.9)
 
-    # Neck.
-    neck = [_x(spec, -0.17, 0.3), _x(spec, 0.17, 0.3), _x(spec, 0.2, 0.86), _x(spec, -0.2, 0.86)]
-    p.fill(neck, mix(skin, dark, 0.35), tension=0.2)
-    p.fill([_x(spec, -0.17, 0.35), _x(spec, 0.17, 0.35), _x(spec, 0.18, 0.6), _x(spec, -0.18, 0.55)], dark, 0.75, tension=0.3)
+    # Anatomical neck + sternocleidomastoid shading
+    if spec.neck:
+        neck = [_x(spec, -0.20, 0.32), _x(spec, 0.20, 0.32), _x(spec, 0.26, 0.90), _x(spec, -0.26, 0.90)]
+        p.gradient(neck, [(0.0, mix(skin, light, 0.2), 1.0), (0.52, mix(skin, dark, 0.25), 1.0), (1.0, dark, 1.0)],
+                   _x(spec, -0.24 * shadow_side, 0.55), _x(spec, 0.26 * shadow_side, 0.55), tension=0.25)
+        p.soft_fill([_x(spec, -0.20, 0.36), _x(spec, 0.20, 0.36), _x(spec, 0.21, 0.62), _x(spec, -0.18, 0.56)],
+                    deep, 0.62, grow=0.18, steps=6)
 
-    # Face planes: base, warm lit side and shadow side.
-    p.fill(outline, skin)
-    shadow_side = 1 if t >= 0 else -1
-    lit = [_x(spec, x * -shadow_side, y) for x, y in ((0.05, -0.62), (0.32, -0.55), (0.37, -0.15), (0.33, 0.18),
-                                                     (0.18, 0.4), (0.04, 0.46), (0.02, 0.25), (0.1, 0.05), (0.06, -0.3))]
-    p.fill(lit, light, 0.55)
-    shadow = [_x(spec, x * shadow_side, y) for x, y in ((0.18, -0.62), (0.34, -0.5), (0.39, -0.12), (0.36, 0.12),
-                                                       (0.29, 0.3), (0.12, 0.47), (0.05, 0.47), (0.17, 0.3),
-                                                       (0.24, 0.12), (0.22, -0.05), (0.27, -0.3))]
-    p.fill(shadow, dark, 0.78)
-    # Cheekbone and temple accents.
+    # Smooth painterly chiaroscuro base across face (NO hard vertical cartoon stripe!)
+    p.gradient(
+        outline,
+        [
+            (0.0, light, 1.0),
+            (0.42, skin, 1.0),
+            (0.72, mid_warm, 1.0),
+            (0.92, dark, 1.0),
+            (1.0, mix(dark, deep, 0.45), 1.0),
+        ],
+        _x(spec, -0.38 * shadow_side, -0.20),
+        _x(spec, 0.42 * shadow_side, 0.15),
+    )
+    # Soft feathered cheekbone warmth & brow-ridge key highlight
+    p.soft_fill([_x(spec, -shadow_side * x, y) for x, y in ((0.08, -0.46), (0.28, -0.42), (0.30, -0.22), (0.10, -0.22))],
+                light, 0.28, grow=0.42, steps=8)
+    p.soft_fill([_x(spec, -shadow_side * x, y) for x, y in ((0.12, 0.02), (0.32, -0.02), (0.33, 0.16), (0.16, 0.20))],
+                light, 0.26, grow=0.42, steps=8)
+    p.soft_fill([_x(spec, shadow_side * x, y) for x, y in ((0.26, -0.48), (0.41, -0.28), (0.41, 0.10), (0.32, 0.34), (0.22, 0.38), (0.28, 0.05))],
+                dark, 0.28, grow=0.38, steps=8)
     for side in (-1, 1):
-        cx, cy = _x(spec, side * 0.22, 0.1)
-        p.ellipse(cx, cy, 0.08, 0.05, mix(skin, spec.lips, 0.25), 0.25)
-    p.strokes(outline, skin, 420, 0.07, 0.011, lambda x, y: math.atan2(y, x) + math.pi / 2, jitter=0.05, alpha=(0.12, 0.3))
+        cx, cy = _x(spec, side * 0.23, 0.11)
+        p.ellipse(cx, cy, 0.09, 0.055, mix(skin, spec.lips, 0.24), 0.18)
+    # Rich multi-tone cinema-hoarding directional oil brushwork
+    p.strokes(outline, skin, 460, 0.085, 0.013, lambda x, y: math.atan2(y, x) + math.pi / 2, jitter=0.045, alpha=(0.14, 0.32))
+    p.strokes(outline, light, 140, 0.075, 0.012, lambda x, y: -0.35 if shadow_side > 0 else 0.35, jitter=0.03, alpha=(0.08, 0.18),
+              bounds=(-0.44 if shadow_side > 0 else 0.0, 0.06 if shadow_side > 0 else 0.44, -0.55, 0.42))
     if spec.stubble:
-        jaw = [_x(spec, x, y) for x, y in ((-0.33, 0.12), (-0.2, 0.33), (0.0, 0.5), (0.2, 0.33), (0.33, 0.12), (0.18, 0.26), (0.0, 0.36), (-0.18, 0.26))]
-        p.fill(jaw, shade(spec.hair, 0.15), spec.stubble * 0.45)
+        jaw = [_x(spec, x, y) for x, y in ((-0.35, 0.12), (-0.22, 0.34), (0.0, 0.50), (0.22, 0.34), (0.35, 0.12), (0.20, 0.25), (0.0, 0.34), (-0.20, 0.25))]
+        p.soft_fill(jaw, shade(spec.hair, 0.16), spec.stubble * 0.34, grow=0.16, steps=5)
 
-    # Eyes.
+    # Natural anatomically proportional almond eyes (NO staring cartoon circles!)
     for side in (-1, 1):
-        cx, cy = _x(spec, side * 0.155, -0.04)
+        cx, cy = _x(spec, side * 0.165, -0.055)
         far = side * t > 0
-        w = 0.095 * (1 - 0.35 * abs(t) if far else 1.0)
-        h = 0.038 if not spec.female else 0.045
-        socket = [(cx - w * 1.3, cy - h * 0.2), (cx, cy - h * 2.6), (cx + w * 1.3, cy - h * 0.2), (cx + w, cy + h * 1.6), (cx - w, cy + h * 1.6)]
-        p.fill(socket, dark, 0.35)
+        w = 0.078 * (1 - 0.28 * abs(t) if far else 1.0)
+        h = 0.028 if not spec.female else 0.033
+        socket = [(cx - w * 1.35, cy - h * 0.3), (cx, cy - h * 2.8), (cx + w * 1.35, cy - h * 0.3), (cx + w * 1.05, cy + h * 1.7), (cx - w * 1.05, cy + h * 1.7)]
+        p.soft_fill(socket, dark, 0.34 if side == shadow_side else 0.22, grow=0.25, steps=5)
         if spec.eyes_closed:
-            p.line([(cx - w, cy), (cx, cy + h * 0.6), (cx + w, cy)], deep, 0.018)
+            p.line([(cx - w, cy), (cx, cy + h * 0.55), (cx + w, cy)], deep, 0.014)
         else:
-            white = [(cx - w, cy), (cx - w * 0.4, cy - h), (cx + w * 0.5, cy - h * 0.95), (cx + w, cy + h * 0.05),
-                     (cx + w * 0.3, cy + h * 0.75), (cx - w * 0.5, cy + h * 0.6)]
-            p.fill(white, (0.93, 0.9, 0.85))
+            white = [(cx - w, cy + h * 0.12), (cx - w * 0.42, cy - h * 0.95), (cx + w * 0.48, cy - h * 0.88),
+                     (cx + w, cy + h * 0.08), (cx + w * 0.32, cy + h * 0.72), (cx - w * 0.45, cy + h * 0.62)]
+            p.fill(white, (0.88, 0.84, 0.79))
             gx, gy = spec.gaze
             p.ctx.save()
             p.path(white)
             p.ctx.clip()
-            p.ellipse(cx + gx * w * 0.5 + t * 0.012, cy + gy * h, h * 1.05, h * 1.12, spec.iris)
-            p.ellipse(cx + gx * w * 0.5 + t * 0.012, cy + gy * h, h * 0.48, h * 0.5, (0.04, 0.03, 0.03))
-            p.ellipse(cx + gx * w * 0.5 - h * 0.35, cy + gy * h - h * 0.4, h * 0.22, h * 0.2, (1, 1, 1), 0.85)
-            p.fill([(cx - w * 1.1, cy - h * 1.3), (cx + w * 1.1, cy - h * 1.3), (cx + w * 1.1, cy - h * 0.55), (cx - w * 1.1, cy - h * 0.55)], deep, 0.35)
+            ix = cx + gx * w * 0.42 + t * 0.010
+            iy = cy + gy * h * 0.6
+            p.ellipse(ix, iy, h * 1.08, h * 1.10, spec.iris)
+            p.ellipse(ix, iy, h * 0.50, h * 0.52, (0.04, 0.03, 0.03))
+            p.ellipse(ix - h * 0.32, iy - h * 0.34, h * 0.24, h * 0.20, (0.98, 0.96, 0.90), 0.88)
+            # Soft upper eyelid cast shadow over top 35% of eyeball (crucial for realistic gaze!)
+            p.fill([(cx - w * 1.2, cy - h * 1.4), (cx + w * 1.2, cy - h * 1.4),
+                    (cx + w * 1.2, cy - h * 0.35), (cx - w * 1.2, cy - h * 0.35)], deep, 0.45)
             p.ctx.restore()
-            lid = 0.024 if spec.female else 0.016
-            p.line([(cx - w * 1.08, cy + h * 0.1), (cx - w * 0.45, cy - h * 1.05), (cx + w * 0.5, cy - h), (cx + w * 1.12, cy - h * 0.05)],
-                   (0.07, 0.05, 0.05), lid)
+            lid = 0.019 if spec.female else 0.014
+            p.line([(cx - w * 1.04, cy + h * 0.14), (cx - w * 0.42, cy - h * 1.02),
+                    (cx + w * 0.48, cy - h * 0.92), (cx + w * 1.06, cy + h * 0.02)], (0.09, 0.06, 0.05), lid, 0.92)
             if spec.female:
-                p.line([(cx + side * w * 0.95, cy - h * 0.2), (cx + side * w * 1.35, cy - h * 0.6)], (0.07, 0.05, 0.05), 0.016)
-            p.line([(cx - w * 0.8, cy + h * 0.85), (cx + w * 0.7, cy + h * 0.8)], deep, 0.008, 0.55)
-            p.line([(cx - w * 0.9, cy - h * 2.0), (cx + w * 0.8, cy - h * 2.1)], deep, 0.008, 0.45)
-        # Brows.
-        arch = 0.035 + 0.02 * spec.brow
-        thick = 0.02 if spec.female else 0.032
-        p.line([(cx - w * 1.15, cy - 0.085 + side * 0.004), (cx - w * 0.2, cy - 0.085 - arch), (cx + w * 1.15, cy - 0.075)],
-               shade(spec.hair, 0.05), thick)
+                p.line([(cx + side * w * 0.92, cy - h * 0.15), (cx + side * w * 1.32, cy - h * 0.52)], (0.09, 0.06, 0.05), 0.013)
+            p.line([(cx - w * 0.78, cy + h * 0.85), (cx + w * 0.68, cy + h * 0.78)], deep, 0.007, 0.42)
+            p.line([(cx - w * 0.88, cy - h * 1.95), (cx + w * 0.78, cy - h * 2.05)], deep, 0.008, 0.45)
+        # Painterly tapered natural eyebrows (gentle horizontal cinema-portrait curve)
+        arch = 0.012 + 0.010 * spec.brow
+        bw_h = 0.012 if spec.female else 0.017
+        b_pts = [
+            (cx - w * 1.12, cy - 0.062 + side * 0.004),
+            (cx - w * 0.22, cy - 0.070 - arch - bw_h * 0.45),
+            (cx + w * 0.50, cy - 0.068 - arch * 0.55),
+            (cx + w * 1.12, cy - 0.054),
+            (cx + w * 0.48, cy - 0.056 - arch * 0.20 + bw_h * 0.45),
+            (cx - w * 0.22, cy - 0.058 - arch * 0.25 + bw_h * 0.55),
+            (cx - w * 1.08, cy - 0.052 + side * 0.004),
+        ]
+        p.soft_fill(b_pts, shade(spec.hair, 0.08), 0.78, grow=0.14, steps=5)
 
-    # Nose.
-    nx, ny = _x(spec, 0.0, 0.17)
-    side = 1 if t >= 0 else -1
-    p.fill([(nx + side * 0.01, ny - 0.26), (nx + side * 0.06, ny - 0.05), (nx + side * 0.08, ny + 0.03),
-            (nx + side * 0.02, ny + 0.035), (nx + side * 0.03, ny - 0.12)], dark, 0.6)
-    p.fill([(nx - 0.075, ny + 0.005), (nx - 0.035, ny - 0.035), (nx + 0.04, ny - 0.035), (nx + 0.08, ny + 0.005),
-            (nx + 0.05, ny + 0.04), (nx - 0.05, ny + 0.04)], dark, 0.45)
+    # Sculpted nose bridge, tip & subtle nostril wings
+    nx, ny = _x(spec, 0.0, 0.16)
+    side = shadow_side
+    p.soft_fill([(nx + side * 0.008, ny - 0.24), (nx + side * 0.065, ny - 0.04),
+                 (nx + side * 0.078, ny + 0.032), (nx + side * 0.015, ny + 0.038), (nx + side * 0.025, ny - 0.12)],
+                dark, 0.52, grow=0.22, steps=5)
+    p.soft_fill([(nx - 0.072, ny + 0.006), (nx - 0.032, ny - 0.028), (nx + 0.036, ny - 0.028),
+                 (nx + 0.075, ny + 0.006), (nx + 0.048, ny + 0.042), (nx - 0.048, ny + 0.042)],
+                dark, 0.36, grow=0.24, steps=5)
     for s in (-1, 1):
-        p.ellipse(nx + s * 0.035, ny + 0.02, 0.018, 0.01, deep, 0.85, angle=s * 0.4)
-    p.line([(nx - side * 0.012, ny - 0.22), (nx - side * 0.02, ny - 0.03)], light, 0.016, 0.6)
-    p.ellipse(nx - side * 0.01, ny - 0.01, 0.022, 0.016, shade(light, 0.25), 0.7)
+        p.ellipse(nx + s * 0.036, ny + 0.022, 0.017, 0.009, deep, 0.80, angle=s * 0.35)
+    p.line([(nx - side * 0.014, ny - 0.21), (nx - side * 0.022, ny - 0.02)], light, 0.015, 0.58)
+    p.ellipse(nx - side * 0.012, ny - 0.008, 0.024, 0.017, shade(light, 0.20), 0.62)
     if spec.nose_ring:
         p.ctx.save()
         p.ctx.new_path()
-        p.ctx.arc(nx - side * 0.06, ny + 0.04, 0.04, -0.5, 2.6)
+        p.ctx.arc(nx - side * 0.06, ny + 0.04, 0.038, -0.5, 2.6)
         p.ctx.set_source_rgb(*hexrgb("#d9a53a"))
-        p.ctx.set_line_width(0.009)
+        p.ctx.set_line_width(0.008)
         p.ctx.stroke()
         p.ctx.restore()
 
-    # Mouth.
-    mx, my = _x(spec, 0.0, 0.33)
-    w = 0.12 if spec.female else 0.13
+    # Natural mouth with warm muted skin-blended lip tones (NOT cartoon maroon lipstick!)
+    mx, my = _x(spec, 0.0, 0.31)
+    w = 0.115 if spec.female else 0.125
     s = spec.smile
+    lip_base = spec.lips if spec.female else mix(skin, spec.lips, 0.42)
     if spec.moustache:
-        p.fill([(mx - w * 1.15, my - 0.012), (mx - w * 0.5, my - 0.07), (mx, my - 0.06), (mx + w * 0.5, my - 0.07),
-                (mx + w * 1.15, my - 0.012), (mx + w * 0.6, my - 0.03), (mx, my - 0.035), (mx - w * 0.6, my - 0.03)],
-               shade(spec.hair, 0.05))
-    upper = [(mx - w, my - s * 0.03), (mx - w * 0.45, my - 0.04), (mx, my - 0.028), (mx + w * 0.45, my - 0.04),
-             (mx + w, my - s * 0.03), (mx + w * 0.4, my + 0.006), (mx - w * 0.4, my + 0.006)]
-    lower = [(mx - w * 0.92, my - s * 0.025), (mx - w * 0.4, my + 0.012), (mx + w * 0.4, my + 0.012),
-             (mx + w * 0.92, my - s * 0.025), (mx + w * 0.5, my + 0.07), (mx - w * 0.5, my + 0.07)]
-    p.fill(lower, spec.lips)
-    p.fill(upper, shade(spec.lips, -0.25))
-    if s > 0.35:
-        p.fill([(mx - w * 0.75, my - 0.004), (mx + w * 0.75, my - 0.004), (mx + w * 0.55, my + 0.026), (mx - w * 0.55, my + 0.026)],
-               (0.95, 0.93, 0.88))
-    p.line([(mx - w * 1.02, my - s * 0.03), (mx, my + 0.004), (mx + w * 1.02, my - s * 0.03)], (0.18, 0.07, 0.07), 0.011)
-    p.ellipse(mx - w * 0.15, my + 0.04, w * 0.3, 0.012, (1, 0.9, 0.85), 0.45)
-    p.ellipse(mx, my + 0.105, 0.06, 0.02, dark, 0.45)
+        m_pts = [
+            (mx - w * 1.05, my - 0.012), (mx - w * 0.55, my - 0.056), (mx, my - 0.048),
+            (mx + w * 0.55, my - 0.056), (mx + w * 1.05, my - 0.012),
+            (mx + w * 0.62, my - 0.024), (mx, my - 0.026), (mx - w * 0.62, my - 0.024),
+        ]
+        p.soft_fill(m_pts, shade(spec.hair, 0.06), 0.85, grow=0.08, steps=4)
+        p.strokes(m_pts, shade(spec.hair, 0.22), 55, 0.04, 0.006, lambda x, y: 0.25 if x > mx else -0.25, jitter=0.04, alpha=(0.2, 0.5))
+    upper = [(mx - w, my - s * 0.024), (mx - w * 0.42, my - 0.032), (mx, my - 0.022), (mx + w * 0.42, my - 0.032),
+             (mx + w, my - s * 0.024), (mx + w * 0.38, my + 0.005), (mx - w * 0.38, my + 0.005)]
+    lower = [(mx - w * 0.88, my - s * 0.020), (mx - w * 0.38, my + 0.010), (mx + w * 0.38, my + 0.010),
+             (mx + w * 0.88, my - s * 0.020), (mx + w * 0.46, my + 0.056), (mx - w * 0.46, my + 0.056)]
+    p.soft_fill(lower, lip_base, 0.88, grow=0.08, steps=4)
+    p.soft_fill(upper, shade(lip_base, -0.22), 0.88, grow=0.08, steps=4)
+    if s > 0.32:
+        p.fill([(mx - w * 0.68, my - 0.003), (mx + w * 0.68, my - 0.003), (mx + w * 0.48, my + 0.020), (mx - w * 0.48, my + 0.020)],
+               (0.92, 0.89, 0.83), 0.90)
+    p.line([(mx - w * 0.96, my - s * 0.024), (mx, my + 0.004), (mx + w * 0.96, my - s * 0.024)], deep, 0.009, 0.85)
+    p.ellipse(mx - w * 0.14, my + 0.032, w * 0.28, 0.010, light, 0.42)
+    p.soft_fill([(mx - 0.065, my + 0.075), (mx + 0.065, my + 0.075), (mx + 0.045, my + 0.115), (mx - 0.045, my + 0.115)],
+                dark, 0.42, grow=0.25, steps=4)
 
-    # Front hair.
+    # Full expressive Bollywood cinema-style swept hair volume with layered highlights
     hair = spec.hair
     if spec.hair_style == "swept":
-        mass = [_x(spec, x, y) for x, y in ((-0.41, -0.2), (-0.44, -0.52), (-0.22, -0.78), (0.12, -0.82), (0.4, -0.66),
-                                             (0.45, -0.32), (0.4, -0.24), (0.33, -0.44), (0.1, -0.5), (-0.15, -0.44),
-                                             (-0.33, -0.36), (-0.37, -0.16))]
+        mass = [_x(spec, x, y) for x, y in (
+            (-0.44, -0.06), (-0.49, -0.46), (-0.30, -0.78), (0.08, -0.86), (0.42, -0.68),
+            (0.49, -0.32), (0.44, -0.10), (0.37, -0.40), (0.14, -0.50), (-0.14, -0.45),
+            (-0.34, -0.35), (-0.40, -0.10),
+        )]
     elif spec.hair_style == "short":
-        mass = [_x(spec, x, y) for x, y in ((-0.41, -0.22), (-0.42, -0.54), (-0.2, -0.74), (0.15, -0.76), (0.4, -0.6),
-                                             (0.42, -0.26), (0.37, -0.3), (0.3, -0.5), (0.0, -0.56), (-0.3, -0.5), (-0.37, -0.22))]
+        mass = [_x(spec, x, y) for x, y in (
+            (-0.44, -0.14), (-0.46, -0.52), (-0.22, -0.76), (0.15, -0.78), (0.42, -0.60),
+            (0.45, -0.22), (0.39, -0.28), (0.32, -0.48), (0.0, -0.55), (-0.32, -0.48), (-0.39, -0.20),
+        )]
     else:
-        mass = [_x(spec, x, y) for x, y in ((-0.43, 0.05), (-0.46, -0.45), (-0.24, -0.74), (0.1, -0.78), (0.42, -0.6),
-                                             (0.46, -0.2), (0.42, 0.06), (0.36, -0.28), (0.2, -0.5), (0.0, -0.5),
-                                             (-0.2, -0.5), (-0.36, -0.28))]
+        mass = [_x(spec, x, y) for x, y in (
+            (-0.46, 0.08), (-0.49, -0.44), (-0.26, -0.76), (0.10, -0.80), (0.44, -0.62),
+            (0.49, -0.18), (0.45, 0.08), (0.38, -0.26), (0.22, -0.48), (0.0, -0.48),
+            (-0.22, -0.48), (-0.38, -0.26),
+        )]
     p.fill(mass, hair)
-    p.strokes(mass, shade(hair, 0.28), 380, 0.16, 0.012, lambda x, y: math.atan2(y + 0.1, x) + math.pi / 2.2,
-              jitter=0.05, alpha=(0.25, 0.6))
-    sheen = [_x(spec, x, y) for x, y in ((-0.25, -0.62), (0.05, -0.72), (0.25, -0.62), (0.05, -0.6))]
-    p.fill(sheen, shade(hair, 0.45), 0.35)
+    p.strokes(mass, shade(hair, 0.24), 480, 0.18, 0.012,
+              lambda x, y: math.atan2(y + 0.1, x) + math.pi / 2.2, jitter=0.04, alpha=(0.22, 0.55))
+    # Clip crown sheen strictly inside hair mass so it never bleeds over the forehead!
+    p.ctx.save()
+    p.path(mass, True, 0.5)
+    p.ctx.clip()
+    sheen = [_x(spec, x, y) for x, y in ((-0.26, -0.68), (0.04, -0.78), (0.26, -0.68), (0.04, -0.64))]
+    p.soft_fill(sheen, mix(shade(hair, 0.38), (0.48, 0.52, 0.58), 0.30), 0.32, grow=0.22, steps=5)
+    p.ctx.restore()
     if spec.bindi:
         bx, by = _x(spec, 0.0, -0.17)
-        p.ellipse(bx, by, 0.028, 0.03, hexrgb(spec.bindi))
+        p.ellipse(bx, by, 0.026, 0.028, hexrgb(spec.bindi))
     if spec.flowers:
-        fx, fy = _x(spec, -0.42 if t >= 0 else 0.42, -0.42)
+        fx, fy = _x(spec, -0.44 if t >= 0 else 0.44, -0.42)
         for k in range(7):
             a = k / 7 * math.pi * 1.4 - 0.4
             p.ellipse(fx + math.cos(a) * 0.12, fy + math.sin(a) * 0.12 + 0.1, 0.045, 0.045, hexrgb(spec.flowers))
@@ -416,7 +476,185 @@ def paint_sticker_face(p, spec, rim="#f1ece2", base=None):
     paint_face(p, spec)
 
 
-def paint_folded_arms_figure(p, spec, jacket="#4f7aa8", tee="#2f3134", length=4.2):
+def _ring_points(rx, ry, count=28, wobble=0.0, rng=None, notch=None):
+    """A closed outline (ellipse-ish) with optional hand-cut wobble and a torn notch at angle `notch`."""
+    pts = []
+    for k in range(count):
+        a = 2 * math.pi * k / count
+        r = 1.0 + (rng.uniform(-wobble, wobble) if rng is not None and wobble else 0.0)
+        if notch is not None:
+            d = math.atan2(math.sin(a - notch), math.cos(a - notch))
+            if abs(d) < 0.32:
+                r *= 0.8 + 0.2 * abs(d) / 0.32
+        pts.append((rx * r * math.cos(a), ry * r * math.sin(a)))
+    return pts
+
+
+def paste_up(p, outline, ground, motif, rim=(0.94, 0.91, 0.84), rim_shadow=0.35, rim_width=0.035, finish=None):
+    """One wheat-pasted print: printed ground cut along `outline`, the motif clipped inside, a thin paper rim."""
+    p.line(outline + outline[:1], (0.1, 0.08, 0.07), 0.06, rim_shadow * 0.5, tension=0.4)
+    p.fill(outline, ground, tension=0.4)
+    p.ctx.save()
+    p.path(outline, True, 0.4)
+    p.ctx.clip()
+    motif()
+    if finish:
+        finish()
+    p.ctx.restore()
+    p.line(outline + outline[:1], rim, rim_width, 0.95, tension=0.4)
+
+
+def print_overlay(p, style, ink, rng, strength=0.25):
+    """Printing-method texture inside a clipped paste-up: engraved cross-hatching or a halftone screen."""
+    ctx = p.ctx
+    k = hexrgb(ink)
+    if style == "hatch":
+        for angle in (0.7, -0.7):
+            ctx.save()
+            ctx.rotate(angle)
+            for i in range(-22, 23):
+                x = i * 0.055
+                ctx.move_to(x, -1.2)
+                ctx.line_to(x + rng.uniform(-0.02, 0.02), 1.2)
+            ctx.set_source_rgba(*k, strength)
+            ctx.set_line_width(0.012)
+            ctx.stroke()
+            ctx.restore()
+    elif style == "halftone":
+        for i in range(-16, 17):
+            for j in range(-16, 17):
+                x, y = i * 0.07 + (0.035 if j % 2 else 0.0), j * 0.07
+                r = 0.012 + 0.012 * (0.5 + 0.5 * math.sin(x * 4.0 + y * 3.0))
+                ctx.arc(x, y, r, 0, 2 * math.pi)
+                ctx.new_sub_path()
+        ctx.set_source_rgba(*k, strength)
+        ctx.fill()
+    elif style == "fade":
+        p.soft_fill(_ring_points(rng.uniform(0.25, 0.45), rng.uniform(0.2, 0.4)), (0.95, 0.92, 0.85), strength, grow=0.4)
+
+
+def paint_glasses(p, spec, ink="#1c1715"):
+    k = hexrgb(ink)
+    for s in (-1, 1):
+        cx, cy = _x(spec, s * 0.155, -0.02)
+        p.ctx.save()
+        p.ctx.translate(cx, cy)
+        p.ctx.scale(0.12, 0.085)
+        p.ctx.arc(0, 0, 1, 0, 2 * math.pi)
+        p.ctx.restore()
+        p.ctx.set_source_rgba(*k, 0.9)
+        p.ctx.set_line_width(0.022)
+        p.ctx.stroke()
+    a, b = _x(spec, -0.04, -0.03), _x(spec, 0.04, -0.03)
+    p.line([a, b], k, 0.02, 0.9)
+
+
+def paint_headscarf(p, spec, colour="#c84644"):
+    col = hexrgb(colour)
+    scarf = [_x(spec, x, y) for x, y in ((-0.5, 0.25), (-0.52, -0.35), (-0.32, -0.78), (0.05, -0.86), (0.4, -0.74),
+                                           (0.52, -0.3), (0.5, 0.3), (0.62, 0.75), (0.2, 0.9), (0.4, 0.4), (0.3, -0.45),
+                                           (0.0, -0.58), (-0.3, -0.45), (-0.38, 0.1))]
+    p.fill(scarf, col)
+    for k in range(3):
+        p.line([_x(spec, -0.45 + 0.05 * k, 0.1 - 0.25 * k), _x(spec, -0.1, -0.62 + 0.04 * k), _x(spec, 0.35, -0.5 + 0.05 * k)],
+               shade(col, -0.35), 0.02, 0.6)
+
+
+def paint_profile_print(p, ground, ink, hair, facing=1, rng=None):
+    """An original side-view head printed in one dark ink over a flat colour ground."""
+    s = facing
+    p.ctx.save()
+    p.ctx.scale(s, 1)
+    head = [(0.32, -0.62), (0.05, -0.68), (-0.25, -0.55), (-0.36, -0.25), (-0.33, 0.05), (-0.22, 0.28), (-0.08, 0.36),
+            (0.12, 0.5), (0.26, 0.48), (0.28, 0.38), (0.32, 0.3), (0.3, 0.22), (0.36, 0.18), (0.34, 0.1), (0.46, 0.02),
+            (0.38, -0.08), (0.36, -0.22), (0.4, -0.4)]
+    neck = [(-0.22, 0.28), (0.08, 0.42), (0.12, 0.9), (-0.3, 0.9)]
+    p.fill(neck, ink, 0.95, tension=0.3)
+    p.fill(head, ink, 0.95, tension=0.45)
+    p.fill([(0.3, -0.62), (0.05, -0.74), (-0.3, -0.6), (-0.42, -0.3), (-0.4, 0.0), (-0.25, -0.05), (-0.05, -0.38),
+            (0.22, -0.4), (0.38, -0.45)], hair, 0.95, tension=0.45)
+    p.line([(0.24, -0.02), (0.31, -0.04)], ground, 0.035, 0.9)
+    p.line([(0.12, 0.32), (0.27, 0.3)], ground, 0.02, 0.8)
+    for k in range(9):
+        y = -0.5 + k * 0.1
+        p.line([(-0.36, y), (-0.2, y + 0.03)], shade(hair, 0.2), 0.012, 0.6)
+    p.ctx.restore()
+
+
+def paint_folk_mask(p, kind, clay, accent, ink, rng):
+    """Original terracotta folk masks: a petalled sun, a crescent moon face and a leaf spirit."""
+    c, a, k = hexrgb(clay), hexrgb(accent), hexrgb(ink)
+    if kind == "sun":
+        petals = []
+        for i in range(24):
+            ang = 2 * math.pi * i / 24
+            r = 0.62 if i % 2 == 0 else 0.48
+            petals.append((r * math.cos(ang), r * math.sin(ang)))
+        p.fill(petals, a, tension=0.1)
+        p.fill(_ring_points(0.44, 0.46), c)
+        p.soft_fill(_ring_points(0.3, 0.32), shade(c, 0.25), 0.5, grow=0.3)
+        for sx in (-1, 1):
+            p.fill([(sx * 0.26, -0.06), (sx * 0.15, -0.13), (sx * 0.05, -0.06), (sx * 0.15, -0.02)], k, tension=0.5)
+            p.line([(sx * 0.3, -0.2), (sx * 0.15, -0.26), (sx * 0.04, -0.2)], k, 0.025, 0.9)
+        p.line([(0.0, -0.12), (-0.02, 0.1), (0.05, 0.13)], k, 0.022, 0.85)
+        p.line([(-0.14, 0.24), (0.0, 0.29), (0.14, 0.24)], k, 0.03, 0.9)
+        p.ellipse(0.0, -0.32, 0.035, 0.035, a)
+    elif kind == "moon":
+        p.fill(_ring_points(0.5, 0.52), shade(a, -0.15))
+        p.fill([(0.05, -0.5), (0.35, -0.38), (0.48, 0.0), (0.35, 0.38), (0.05, 0.5), (0.22, 0.2), (0.26, -0.15)], c,
+               tension=0.5)
+        p.line([(0.2, -0.12), (0.32, -0.16)], k, 0.03, 0.9)
+        p.line([(0.27, 0.02), (0.36, 0.06), (0.3, 0.1)], k, 0.02, 0.85)
+        p.line([(0.18, 0.2), (0.3, 0.22)], k, 0.025, 0.85)
+        for i in range(6):
+            ang = rng.uniform(0, 2 * math.pi)
+            r = rng.uniform(0.1, 0.38)
+            p.ellipse(-0.15 + r * math.cos(ang) * 0.6, r * math.sin(ang), 0.025, 0.025, shade(a, 0.3), 0.8)
+    else:
+        leaf = [(0.0, -0.62), (0.3, -0.35), (0.38, 0.05), (0.22, 0.4), (0.0, 0.6), (-0.22, 0.4), (-0.38, 0.05), (-0.3, -0.35)]
+        p.fill(leaf, c, tension=0.5)
+        p.line([(0.0, -0.58), (0.0, 0.58)], shade(c, -0.35), 0.02, 0.7)
+        for i in range(5):
+            y = -0.4 + i * 0.18
+            for sx in (-1, 1):
+                p.line([(0.0, y), (sx * 0.16, y - 0.06), (sx * 0.28, y - 0.03)], shade(c, -0.3), 0.012, 0.6)
+        for sx in (-1, 1):
+            p.ellipse(sx * 0.13, -0.08, 0.07, 0.04, hexrgb("#f1ead8"))
+            p.ellipse(sx * 0.13, -0.08, 0.03, 0.03, k)
+        p.line([(-0.1, 0.22), (0.0, 0.18), (0.1, 0.22)], a, 0.035, 0.9)
+
+
+def paint_cutout(p, kind, colour, ink, rng):
+    """Abstract paste-up shapes that fill the gaps between portraits."""
+    col, k = hexrgb(colour), hexrgb(ink)
+    if kind == "hand":
+        palm = [(-0.32, 0.55), (-0.38, 0.05), (-0.5, -0.25), (-0.4, -0.3), (-0.22, -0.05), (-0.22, -0.55), (-0.1, -0.58),
+                (-0.06, -0.12), (-0.02, -0.66), (0.1, -0.64), (0.1, -0.12), (0.18, -0.58), (0.3, -0.55), (0.24, -0.05),
+                (0.34, -0.4), (0.44, -0.36), (0.36, 0.1), (0.3, 0.55)]
+        p.fill(palm, col, tension=0.3)
+        p.ellipse(-0.02, 0.15, 0.13, 0.13, k, 0.85)
+        p.ellipse(-0.02, 0.15, 0.07, 0.07, col)
+    elif kind == "flower":
+        for i in range(8):
+            ang = 2 * math.pi * i / 8
+            p.ellipse(0.3 * math.cos(ang), 0.3 * math.sin(ang), 0.2, 0.12, col, angle=ang)
+        p.ellipse(0.0, 0.0, 0.16, 0.16, k)
+        p.ellipse(0.0, 0.0, 0.07, 0.07, shade(col, 0.4))
+    elif kind == "ticket":
+        p.fill([(-0.55, -0.32), (0.55, -0.32), (0.55, 0.32), (-0.55, 0.32)], col, tension=0.0)
+        for i in range(7):
+            x = -0.45 + i * 0.15
+            p.line([(x, -0.22), (x, 0.22)], k, 0.03, 0.7)
+        p.line([(-0.5, -0.27), (0.5, -0.27)], shade(col, 0.4), 0.02, 0.8)
+    else:
+        for i in range(60):
+            x, y = rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5)
+            r = 0.06 * (1 - (x * x + y * y) ** 0.5)
+            if r > 0.005:
+                p.ellipse(x, y, r, r, k, 0.9)
+
+
+def paint_folded_arms_figure(p, spec, jacket="#4f7aa8", tee="#2f3134", length=4.2, arm_tilt=0.0, folds=None):
     """Original standing hero, arms folded, open collared jacket; light from the upper left.
 
     Units are head units (y down, head centred on the origin); `length` is how far the
@@ -439,8 +677,9 @@ def paint_folded_arms_figure(p, spec, jacket="#4f7aa8", tee="#2f3134", length=4.
     right_front = [(1.3, 1.4), (1.08, 1.0), (0.55, 0.86), (0.3, 0.95), (0.2, 1.9), (0.34, length), (1.36, length)]
     p.fill(left_front, jl, tension=0.3)
     p.fill(right_front, jd, tension=0.3)
-    p.strokes(left_front, jl, 900, 0.34, 0.035, lambda x, y: 1.45 + 0.15 * x, jitter=0.05, alpha=(0.12, 0.3))
-    p.strokes(right_front, jd, 900, 0.34, 0.035, lambda x, y: 1.7 - 0.15 * x, jitter=0.05, alpha=(0.12, 0.3))
+    texture = 160 if folds else 700
+    p.strokes(left_front, jl, texture, 0.34, 0.035, lambda x, y: 1.45 + 0.15 * x, jitter=0.03, alpha=(0.06, 0.16))
+    p.strokes(right_front, jd, texture, 0.34, 0.035, lambda x, y: 1.7 - 0.15 * x, jitter=0.03, alpha=(0.06, 0.16))
     # Light on the near shoulder, core shadow down the far side.
     p.fill([(-1.3, 1.42), (-1.08, 1.02), (-0.6, 0.9), (-0.75, 1.3), (-1.05, 1.9), (-1.32, 2.2)], jh, 0.55, tension=0.4)
     p.fill([(0.75, 1.0), (1.1, 1.05), (1.32, 1.45), (1.38, length), (0.95, length), (1.0, 2.0)], jdd, 0.45, tension=0.4)
@@ -449,6 +688,8 @@ def paint_folded_arms_figure(p, spec, jacket="#4f7aa8", tee="#2f3134", length=4.
     p.fill([(0.62, 0.86), (0.3, 0.55), (0.18, 0.72), (0.28, 1.15), (0.5, 1.3)], jd, tension=0.2)
     p.line([(-0.3, 0.56), (-0.18, 0.74), (-0.28, 1.15)], jdd, 0.025, 0.8)
     p.line([(0.3, 0.56), (0.18, 0.74), (0.28, 1.15)], jdd, 0.025, 0.8)
+    if folds:
+        _denim_folds(p, folds, left_front, right_front, length)
     # Denim seams and stitched pocket flaps.
     for side in (-1, 1):
         p.line([(side * 0.95, 1.55), (side * 0.5, 1.62)], jdd if side > 0 else jd, 0.028, 0.75)
@@ -456,6 +697,10 @@ def paint_folded_arms_figure(p, spec, jacket="#4f7aa8", tee="#2f3134", length=4.
     # Folded arms: far forearm under, near forearm over, a fist gripping the far upper arm.
     p.fill([(1.32, 1.5), (1.42, 2.3), (1.25, 2.75), (0.95, 2.7), (0.98, 2.0)], jd, tension=0.35)
     p.fill([(-1.34, 1.5), (-1.45, 2.3), (-1.3, 2.78), (-0.98, 2.72), (-1.0, 2.0)], jl, tension=0.35)
+    p.ctx.save()
+    p.ctx.translate(0.1, 2.5)
+    p.ctx.rotate(arm_tilt)
+    p.ctx.translate(-0.1, -2.5)
     under = [(1.3, 2.35), (0.4, 2.05), (-0.75, 2.1), (-0.8, 2.45), (0.35, 2.5), (1.25, 2.78)]
     p.fill(under, jd, tension=0.35)
     over = [(-1.34, 2.3), (-0.3, 2.2), (0.85, 2.3), (1.05, 2.62), (-0.2, 2.78), (-1.3, 2.8)]
@@ -473,9 +718,148 @@ def paint_folded_arms_figure(p, spec, jacket="#4f7aa8", tee="#2f3134", length=4.
     for k in range(3):
         y = 2.27 + k * 0.11
         p.line([(1.05, y + 0.02), (1.22, y), (1.33, y + 0.03)], shade(sd, -0.2), 0.012, 0.7)
+    if folds:
+        hi, lo = hexrgb(folds["hi"]), hexrgb(folds["lo"])
+        p.soft_fill([(-1.25, 2.3), (-0.5, 2.22), (0.5, 2.27), (0.45, 2.36), (-0.5, 2.33), (-1.25, 2.4)], hi, 0.55, grow=0.2)
+        for x in (-0.85, -0.2, 0.45):
+            p.soft_fill([(x - 0.12, 2.38), (x + 0.02, 2.42), (x + 0.12, 2.68), (x - 0.02, 2.66)], lo, 0.45, grow=0.25)
+        p.soft_fill([(-1.3, 2.62), (-0.2, 2.6), (0.8, 2.55), (0.9, 2.66), (-0.2, 2.8), (-1.3, 2.82)], lo, 0.5, grow=0.1)
+    p.ctx.restore()
     # Hem and belt line low on the wall.
     p.line([(-1.36, 3.55), (-0.32, 3.62)], jdd, 0.05, 0.6)
     p.line([(0.34, 3.62), (1.34, 3.55)], jdd, 0.05, 0.6)
+
+
+def _denim_folds(p, folds, left_front, right_front, length):
+    """Poster-painting denim: a few broad lit planes and connected shadow masses, then large broken strokes."""
+    hi, lo, deep = hexrgb(folds["hi"]), hexrgb(folds["lo"]), hexrgb(folds.get("deep", "#14171a"))
+    p.soft_fill([(-1.22, 1.45), (-0.85, 1.08), (-0.55, 1.2), (-0.62, 1.72), (-0.98, 1.98), (-1.25, 1.9)], hi, 0.62, grow=0.16)
+    p.soft_fill([(-1.18, 2.95), (-0.75, 3.05), (-0.62, 3.55), (-1.1, 3.75)], hi, 0.35, grow=0.2)
+    p.soft_fill([(1.02, 1.55), (1.24, 1.62), (1.3, 2.45), (1.1, 2.3)], mix(hi, lo, 0.45), 0.4, grow=0.25)
+    masses = [
+        [(-1.28, 1.7), (-0.85, 1.86), (-0.45, 2.06), (-0.5, 2.18), (-0.95, 2.02), (-1.3, 1.86)],
+        [(-1.3, 2.95), (-0.9, 3.1), (-0.5, 3.15), (-0.55, 3.3), (-1.0, 3.25), (-1.32, 3.12)],
+        [(0.55, 1.15), (0.95, 1.25), (1.2, 1.7), (1.0, 2.1), (0.7, 1.7)],
+        [(1.3, 2.9), (0.95, 3.05), (0.6, 3.2), (0.62, 3.4), (1.0, 3.3), (1.33, 3.1)],
+        [(-0.62, 2.9), (-0.3, 3.4), (-0.25, 3.9), (-0.45, 3.85), (-0.7, 3.3)],
+        [(0.28, 2.95), (0.55, 3.5), (0.5, 3.95), (0.32, 3.9), (0.22, 3.4)],
+    ]
+    for mass in masses:
+        p.soft_fill(mass, lo, 0.55, grow=0.22)
+    p.soft_fill([(-0.45, 0.9), (-0.25, 0.95), (-0.22, 1.5), (-0.4, 1.4)], deep, 0.6, grow=0.15)
+    p.soft_fill([(0.25, 0.95), (0.45, 0.9), (0.42, 1.5), (0.22, 1.5)], deep, 0.65, grow=0.15)
+    p.soft_fill([(0.95, 2.45), (1.38, 2.5), (1.4, 2.85), (0.95, 2.8)], deep, 0.45, grow=0.2)
+    p.strokes(left_front, hi, 22, 0.5, 0.065, lambda x, y: 1.25 + 0.2 * x, jitter=0.03, alpha=(0.16, 0.38), spread=0.16)
+    p.strokes(right_front, lo, 18, 0.55, 0.075, lambda x, y: 1.9 - 0.2 * x, jitter=0.03, alpha=(0.2, 0.42), spread=0.16)
+    p.strokes(left_front, lo, 8, 0.45, 0.05, lambda x, y: 1.0, jitter=0.02, alpha=(0.15, 0.3), spread=0.2)
+
+
+def paint_coat_bust(p, spec, coat="#5a3a2c", top="#c8372d", length=4.0, collar=True, widths=(1.0, 1.0), lift=0.0,
+                    folds=None, vee=None):
+    """Original arms-down bust in an open coat over a roll-neck, light from the upper left.
+
+    `widths` stretch the near/far halves of the coat (a wide hoarding figure), `lift` raises the
+    shoulders toward the chin for a shorter neck, `folds` adds painted cloth folds and sheen.
+    """
+    p.ctx.save()
+    p.ctx.translate(0.0, -lift)
+    _coat_bust(p, spec, coat, top, length + lift, collar, widths, folds, vee)
+    p.ctx.restore()
+
+
+def _coat_bust(p, spec, coat, top, length, collar, widths, folds, vee=None):
+    def W(points):
+        return [(x * (widths[0] if x < 0 else widths[1]), y) for x, y in points]
+
+    c = hexrgb(coat)
+    cl, ch, cd, cdd = shade(c, 0.15), shade(c, 0.32), shade(c, -0.35), shade(c, -0.58)
+    if folds:
+        ch, cdd = mix(ch, hexrgb(folds["hi"]), 0.35), mix(cdd, hexrgb(folds["deep"]), 0.45)
+        cl, cd = shade(c, 0.04), shade(c, -0.22)
+    t = hexrgb(top)
+    skin = spec.skin
+    sd = mix(shade(skin, -0.38), spec.shadow_tint, 0.35)
+    p.fill([(-0.2, 0.3), (0.2, 0.3), (0.24, 0.95), (-0.24, 0.95)], mix(skin, sd, 0.3), tension=0.2)
+    p.fill([(0.03, 0.4), (0.2, 0.32), (0.24, 0.95), (0.03, 0.95)], sd, 0.6, tension=0.2)
+    # Roll-neck and the visible top.
+    p.fill([(-0.3, 0.78), (0.3, 0.78), (0.33, 1.0), (-0.33, 1.0)], shade(t, 0.08), tension=0.3)
+    vneck = W([(-0.45, 0.95), (0.45, 0.95), (0.6, length), (-0.6, length)])
+    p.fill(vneck, t, tension=0.25)
+    p.fill(W([(0.05, 1.0), (0.45, 0.95), (0.6, length), (0.15, length)]), shade(t, -0.3), 0.55, tension=0.25)
+    p.strokes(vneck, t, 260, 0.25, 0.03, 1.5, jitter=0.03, alpha=(0.06, 0.18))
+    if folds:
+        p.soft_fill(W([(-0.4, 1.0), (-0.1, 1.05), (-0.15, 1.8), (-0.45, 1.6)]), shade(t, 0.25), 0.5, grow=0.2)
+        for k in range(3):
+            y = 1.25 + k * 0.32
+            p.line(W([(-0.42, y), (-0.1, y + 0.08), (0.3, y + 0.02)]), shade(t, -0.4), 0.03, 0.45)
+    if vee:
+        # The lapels sweep inward and cross, leaving the roll-neck as a compact V.
+        left = W([(-1.42, length), (-1.38, 1.5), (-1.15, 1.02), (-0.55, 0.86), (-0.3, 1.0), (0.04, vee), (0.22, vee + 0.5),
+                  (0.16, length)])
+        right = W([(1.42, length), (1.38, 1.5), (1.15, 1.02), (0.55, 0.86), (0.3, 1.0), (-0.02, vee + 0.08), (-0.12, length)])
+        p.fill(right, cd, tension=0.3)
+        p.fill(left, cl, tension=0.3)
+        p.soft_fill(W([(0.04, vee), (0.22, vee + 0.5), (0.18, vee + 1.2), (0.0, vee + 0.6)]), shade(c, -0.5), 0.5, grow=0.2)
+    else:
+        left = W([(-1.42, length), (-1.38, 1.5), (-1.15, 1.02), (-0.55, 0.86), (-0.3, 1.0), (-0.42, 2.2), (-0.72, length)])
+        right = W([(1.42, length), (1.38, 1.5), (1.15, 1.02), (0.55, 0.86), (0.3, 1.0), (0.42, 2.2), (0.72, length)])
+        p.fill(left, cl, tension=0.3)
+        p.fill(right, cd, tension=0.3)
+    texture = 120 if folds else 600
+    p.strokes(left, cl, texture, 0.36, 0.04, lambda x, y: 1.5 + 0.1 * x, jitter=0.03, alpha=(0.05, 0.14))
+    p.strokes(right, cd, texture, 0.36, 0.04, lambda x, y: 1.65 - 0.1 * x, jitter=0.03, alpha=(0.05, 0.14))
+    p.soft_fill(W([(-1.38, 1.5), (-1.15, 1.02), (-0.7, 0.92), (-0.95, 1.4), (-1.3, 2.4)]), ch, 0.28 if folds else 0.5,
+                grow=0.25)
+    p.fill(W([(0.8, 1.0), (1.15, 1.05), (1.38, 1.5), (1.42, length), (1.05, length), (1.0, 2.2)]), cdd, 0.45, tension=0.4)
+    if folds:
+        hi, deep = hexrgb(folds["hi"]), hexrgb(folds["deep"])
+        sienna = mix(c, (0.64, 0.34, 0.18), 0.48)
+        rim_cream = (0.99, 0.75, 0.32)
+        # Smooth curved oil-painted cloth volume transitions across coat shoulders & lapels (NO vertical grey streaks!)
+        p.soft_fill(W([(-1.26, 1.18), (-0.98, 0.98), (-0.68, 1.06), (-0.82, 1.56), (-1.22, 1.88)]), sienna, 0.52, grow=0.34, steps=9)
+        # Tight warm golden-cream contour rim hugging ONLY the outer curved right-shoulder silhouette (stays warm golden after vignette!)
+        p.soft_fill(W([(1.06, 1.03), (1.24, 1.12), (1.39, 1.48), (1.35, 1.66), (1.20, 1.24)]), rim_cream, 0.64, grow=0.07, steps=7)
+        p.line(W([(1.05, 1.03), (1.23, 1.12), (1.38, 1.47)]), (1.0, 0.82, 0.42), 0.038, 0.72)
+        p.soft_fill(W([(0.22, 1.06), (0.66, 1.18), (0.58, 2.08), (0.16, 1.82)]), sienna, 0.42, grow=0.36, steps=9)
+        masses = [[(-1.35, 1.75), (-1.0, 2.05), (-0.75, 2.6), (-0.9, 2.7), (-1.2, 2.2)],
+                  [(-1.3, 2.75), (-0.9, 3.0), (-0.7, 3.6), (-0.95, 3.7), (-1.3, 3.2)],
+                  [(1.35, 1.7), (1.05, 2.0), (0.8, 2.6), (0.95, 2.75), (1.25, 2.25)],
+                  [(1.3, 2.8), (0.95, 3.1), (0.8, 3.7), (1.05, 3.75), (1.35, 3.25)],
+                  [(-0.6, 1.4), (-0.42, 1.9), (-0.5, 2.6), (-0.65, 2.3)],
+                  [(0.32, 2.05), (0.68, 2.45), (0.58, 3.25), (0.28, 2.95)]]
+        for k, mass in enumerate(masses):
+            p.soft_fill(W(mass), deep if k in (2, 3) else shade(c, -0.42), 0.52, grow=0.32, steps=8)
+        p.strokes(left, sienna, 48, 0.44, 0.048, lambda x, y: 1.38 + 0.16 * x, jitter=0.03, alpha=(0.08, 0.20), spread=0.20)
+        p.strokes(right, deep, 32, 0.50, 0.052, lambda x, y: 1.72 - 0.14 * x, jitter=0.02, alpha=(0.10, 0.22), spread=0.16)
+    if collar:
+        p.fill(W([(-0.55, 0.86), (-0.3, 1.0), (-0.38, 1.7), (-0.75, 1.15)]), mix(ch, cl, 0.55) if folds else ch, 0.9,
+               tension=0.2)
+        p.fill(W([(0.55, 0.86), (0.3, 1.0), (0.38, 1.7), (0.78, 1.15)]), cdd, 0.9, tension=0.2)
+        p.line(W([(-0.3, 1.0), (-0.38, 1.7), (-0.42, 2.2)]), cdd, 0.03, 0.7)
+        p.line(W([(0.3, 1.0), (0.38, 1.7), (0.42, 2.2)]), cdd, 0.03, 0.7)
+    if folds:
+        p.line(W([(-1.18, 2.72), (-0.9, 2.69), (-0.62, 2.72)]), cdd, 0.035, 0.75)
+        p.line(W([(-1.16, 2.76), (-0.62, 2.76)]), ch, 0.012, 0.5)
+    else:
+        p.fill([(-1.15, 2.75), (-0.62, 2.72), (-0.6, 2.82), (-1.15, 2.86)], cdd, 0.7, tension=0.2)
+        p.fill([(-1.02, 2.58), (-0.78, 2.56), (-0.8, 2.72), (-1.0, 2.73)], hexrgb("#f1ede3"), 0.95, tension=0.3)
+    for k in range(3):
+        y = 1.9 + k * 0.55
+        x = -0.38 + 0.02 * k
+        p.ellipse(x * widths[0], y, 0.035, 0.035, shade(c, -0.6), 0.9)
+
+
+def paint_turban(p, spec, colour="#e0742c"):
+    """A wrapped turban over the crown (paste-up portraits)."""
+    col = hexrgb(colour)
+    wrap = [_x(spec, x, y) for x, y in ((-0.46, -0.22), (-0.5, -0.55), (-0.3, -0.86), (0.05, -0.95), (0.38, -0.84),
+                                         (0.5, -0.55), (0.46, -0.22), (0.2, -0.34), (-0.15, -0.36))]
+    p.fill(wrap, col)
+    for k in range(4):
+        y = -0.4 - k * 0.13
+        p.line([_x(spec, -0.44 + k * 0.04, y + 0.1), _x(spec, 0.0, y - 0.04), _x(spec, 0.44 - k * 0.04, y + 0.06)],
+               shade(col, -0.35), 0.022, 0.7)
+    p.fill([_x(spec, x, y) for x, y in ((-0.2, -0.86), (0.15, -0.92), (0.3, -0.75), (-0.1, -0.7))], shade(col, 0.25), 0.6)
 
 
 def paint_hero_face(p, spec):
@@ -492,11 +876,11 @@ def paint_hero_face(p, spec):
         soft([(cx - 0.13, cy - 0.06), (cx, cy - 0.1), (cx + 0.13, cy - 0.06), (cx + 0.1, cy + 0.05), (cx - 0.1, cy + 0.05)],
              sd, 0.35 if s == side else 0.22, grow=0.25)
         soft([(cx - 0.08, cy + 0.05), (cx + 0.08, cy + 0.05), (cx + 0.06, cy + 0.1), (cx - 0.06, cy + 0.1)], sd, 0.2, grow=0.3)
-    # Far-side cheek and temple in shadow; near-side cheekbone and forehead catching the key light.
-    soft([_x(spec, side * x, y) for x, y in ((0.2, -0.5), (0.38, -0.3), (0.4, 0.05), (0.33, 0.25), (0.2, 0.3), (0.24, 0.0), (0.22, -0.3))],
-         sd, 0.45, grow=0.12)
-    soft([_x(spec, -side * x, y) for x, y in ((0.08, -0.55), (0.3, -0.48), (0.32, -0.3), (0.1, -0.3))], hi, 0.5, grow=0.25)
-    soft([_x(spec, -side * x, y) for x, y in ((0.12, 0.02), (0.3, -0.01), (0.33, 0.12), (0.17, 0.16))], hi, 0.45, grow=0.3)
+    # Far-side cheek and temple in soft blended shadow (no harsh vertical stripe); near-side cheekbone catching key light.
+    soft([_x(spec, side * x, y) for x, y in ((0.27, -0.46), (0.41, -0.26), (0.41, 0.08), (0.34, 0.28), (0.24, 0.32), (0.28, 0.02), (0.27, -0.26))],
+         sd, 0.22, grow=0.45, steps=9)
+    soft([_x(spec, -side * x, y) for x, y in ((0.10, -0.52), (0.28, -0.46), (0.30, -0.30), (0.12, -0.30))], hi, 0.32, grow=0.38, steps=8)
+    soft([_x(spec, -side * x, y) for x, y in ((0.14, 0.02), (0.30, -0.01), (0.32, 0.12), (0.18, 0.16))], hi, 0.30, grow=0.40, steps=8)
     # Nose bridge highlight, tip, and the alar shadow on the far side.
     nx, ny = _x(spec, 0.0, 0.17)
     soft([(nx - side * 0.035, ny - 0.27), (nx - side * 0.005, ny - 0.27), (nx - side * 0.0, ny - 0.04), (nx - side * 0.04, ny - 0.04)],
@@ -514,10 +898,10 @@ def paint_hero_face(p, spec):
     soft([_x(spec, x, y) for x, y in ((-0.3, 0.3), (0.0, 0.56), (0.3, 0.3), (0.2, 0.62), (-0.2, 0.62))], sd, 0.55, grow=0.1)
     if spec.stubble:
         rng = p.rng
-        for _ in range(int(900 * spec.stubble)):
+        for _ in range(int(380 * spec.stubble)):
             x = rng.uniform(-0.32, 0.32)
             y = rng.uniform(0.12, 0.52)
             if y < 0.2 + 0.6 * x * x or abs(x) < 0.12 and 0.26 < y < 0.38:
                 continue
             fx, fy = _x(spec, x, y)
-            p.ellipse(fx, fy, 0.006, 0.006, shade(spec.hair, 0.12), 0.35)
+            p.ellipse(fx, fy, 0.0045, 0.0045, shade(spec.hair, 0.12), 0.2)

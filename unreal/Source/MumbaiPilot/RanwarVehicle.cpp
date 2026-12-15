@@ -26,6 +26,7 @@
 #include "ProceduralMeshComponent.h"
 #include "StaticMeshResources.h"
 #include "RanwarBus.h"
+#include "RanwarActivaDynamics.h"
 #include "RanwarEnvironment.h"
 #include "RanwarFareMeterDisplay.h"
 #include "RanwarGame.h"
@@ -44,7 +45,14 @@ namespace
     constexpr float SlowCameraArmScale = 0.90f;
     constexpr float SlowVehicleFieldOfView = 76.0f;
     constexpr float FastVehicleFieldOfView = 81.0f;
-    constexpr double VisualSteeringLimit = 25.0;
+    constexpr double KilometresPerHourToCentimetresPerSecond = 100000.0 / 3600.0;
+    constexpr double GravityCm = 980.665;
+    constexpr double ActivaSteeringLock = UE_PI / 6.0;
+    constexpr double ActivaCaster = 27.5 * UE_PI / 180.0;
+    constexpr double ActivaRoadGrip = 0.79;
+    constexpr double ActivaLeanAccel = 5.8;
+    constexpr double ActivaGravity = 9.81;
+    constexpr double ActivaAxle = RanwarActivaDynamics::WheelbaseM * 50.0;
     constexpr double MetaHumanSoleAllowance = 1.4;
     constexpr double BusSteeringLimit = 35.0;
     constexpr double BusExitSpeed = 12.0;
@@ -53,6 +61,13 @@ namespace
     // MMRTA CNG auto-rickshaw and non-AC black-and-yellow taxi cards, effective 1 September 2026.
     constexpr FRanwarFareTariff MumbaiAutoTariff{1822};
     constexpr FRanwarFareTariff MumbaiTaxiTariff{2190};
+
+    double ActivaWheelRoadAngle(double Steering)
+    {
+        const double Along = FMath::Cos(Steering);
+        return FMath::Atan2(FMath::Cos(ActivaCaster) * FMath::Sin(Steering),
+            Along + FMath::Square(FMath::Sin(ActivaCaster)) * (1.0 - Along));
+    }
 
     double BusSteeringAngle(double SteeringInput, double Speed)
     {
@@ -71,10 +86,14 @@ namespace
         double MaxSpeed;
         double ReverseSpeed;
         double Acceleration;
-        double TurnRate;
         double CameraDistance;
         double WheelRadius;
         int32 WheelCount;
+        double MassKg;
+        double WheelbaseCm;
+        double Braking;
+        double SteeringDegrees;
+        double TireFriction;
     };
 
     const FVehicleSetup& SetupFor(ERanwarVehicleKind Kind, bool bDoubleDecker = false)
@@ -82,37 +101,44 @@ namespace
         static const FVehicleSetup Hatchback{
             TEXT("Hatchback"), NSLOCTEXT("RanwarVehicle", "Hatchback", "Hatchback"),
             FVector(187.0, 82.0, 62.0), FVector(5.0, 35.0, 99.0), 0.72,
-            2200.0, 425.0, 720.0, 92.0, 620.0, 32.0, 4
+            2200.0, 425.0, 345.0, 620.0, 32.0, 4, 880.0, 243.5, 710.0, 34.0, 0.85
         };
         static const FVehicleSetup Rickshaw{
             TEXT("Rickshaw"), NSLOCTEXT("RanwarVehicle", "Rickshaw", "Auto-rickshaw"),
             FVector(134.0, 64.0, 76.0), FVector(18.5, 0.0, 74.5), 0.84,
-            1300.0, 350.0, 580.0, 115.0, 570.0, 25.0, 3
+            1300.0, 350.0, 255.0, 570.0, 25.0, 3, 350.0, 200.0, 525.0, 39.0, 0.73
         };
         static const FVehicleSetup CargoRickshaw{
             TEXT("CargoRickshaw"), NSLOCTEXT("RanwarVehicle", "CargoRickshaw", "Cargo rickshaw"),
             FVector(168.0, 78.0, 131.0), FVector(42.5, 0.0, 88.8), 0.85,
-            1320.0, 280.0, 440.0, 91.0, 645.0, 24.6, 3
+            1320.0, 280.0, 205.0, 645.0, 24.6, 3, 485.0, 212.0, 505.0, 37.0, 0.70
         };
         static const FVehicleSetup Motorcycle{
             TEXT("Motorcycle"), NSLOCTEXT("RanwarVehicle", "Motorcycle", "Motorcycle"),
             FVector(98.0, 37.0, 74.0), FVector(-10.0, 0.0, 86.5), 0.94,
-            2000.0, 200.0, 880.0, 103.0, 530.0, 31.0, 2
+            2440.0, 145.0, 430.0, 530.0, 31.0, 2, 123.0, 131.0, 630.0, 34.0, 0.84
         };
         static const FVehicleSetup Scooter{
-            TEXT("Scooter"), NSLOCTEXT("RanwarVehicle", "Scooter", "Scooter"),
-            FVector(93.0, 35.0, 73.0), FVector(-15.5, 0.0, 89.5), 0.94,
-            1500.0, 180.0, 760.0, 116.0, 510.0, 24.5, 2
+            TEXT("Scooter"), NSLOCTEXT("RanwarVehicle", "Activa6G", "Honda Activa 6G"),
+            FVector(91.6, 34.85, 68.5), FVector(-23.0, 0.0, 84.0), 0.94,
+            RanwarActivaDynamics::MaxSpeedMps * 100.0, RanwarActivaDynamics::PaddleSpeedMps * 100.0,
+            300.0, 510.0, RanwarActivaDynamics::FrontRadiusM * 100.0, 2,
+            RanwarActivaDynamics::KerbMassKg, RanwarActivaDynamics::WheelbaseM * 100.0, 497.0, 30.0, 0.79
         };
         static const FVehicleSetup BestBus{
             TEXT("BestBus"), NSLOCTEXT("RanwarVehicle", "BestBus", "BEST bus"),
             FVector(435.0, 126.0, 153.0), FVector(365.0, 82.0, 155.0), 0.95,
-            1250.0, 250.0, 280.0, 0.0, 1080.0, 47.0, 4
+            1250.0, 250.0, 245.0, 1080.0, 47.0, 4, 10400.0, 505.0, 510.0, BusSteeringLimit, 0.72
         };
         static const FVehicleSetup BestDoubleDecker{
             TEXT("BestDoubleDecker"), NSLOCTEXT("RanwarVehicle", "BestDoubleDecker", "BEST double-decker"),
             FVector(450.0, 126.0, 222.0), FVector(325.0, 61.1, 142.5), 0.95,
-            1120.0, 250.0, 245.0, 0.0, 1240.0, 46.0, 4
+            1120.0, 250.0, 205.0, 1240.0, 46.0, 4, 12300.0, 510.0, 470.0, BusSteeringLimit, 0.70
+        };
+        static const FVehicleSetup Bicycle{
+            TEXT("Bicycle"), NSLOCTEXT("RanwarVehicle", "Bicycle", "Bicycle"),
+            FVector(94.0, 31.0, 68.0), FVector(-22.0, 0.0, 96.0), 0.94,
+            720.0, 90.0, 150.0, 470.0, 34.0, 2, 16.0, 106.0, 440.0, 42.0, 0.69
         };
         switch (Kind)
         {
@@ -121,8 +147,120 @@ namespace
         case ERanwarVehicleKind::Motorcycle: return Motorcycle;
         case ERanwarVehicleKind::Scooter: return Scooter;
         case ERanwarVehicleKind::BestBus: return bDoubleDecker ? BestDoubleDecker : BestBus;
+        case ERanwarVehicleKind::Bicycle: return Bicycle;
         default: return Hatchback;
         }
+    }
+
+    bool IsLeaningVehicle(ERanwarVehicleKind Kind)
+    {
+        return Kind == ERanwarVehicleKind::Scooter || Kind == ERanwarVehicleKind::Motorcycle
+            || Kind == ERanwarVehicleKind::Bicycle;
+    }
+
+    double ProfileValue(double Value, double Default)
+    {
+        return FMath::IsFinite(Value) && Value > 0.0 ? Value : Default;
+    }
+
+    double RoadWheelAngle(double CenterSteering, double Wheelbase, double LateralOffset)
+    {
+        const double Curvature = FMath::Tan(CenterSteering) / Wheelbase;
+        return FMath::Atan2(Wheelbase * Curvature, FMath::Max(0.25, 1.0 - LateralOffset * Curvature));
+    }
+
+    double WheelRotation(double Rotation, double Travel, double Radius)
+    {
+        return FMath::UnwindRadians(Rotation + Travel / Radius);
+    }
+
+    double RoadAcceleration(double Speed, double Throttle, double TopSpeed, double ReverseSpeed,
+        double Launch, double Brake, double Condition, bool bBraking)
+    {
+        const double Magnitude = FMath::Abs(Speed);
+        if (bBraking || Speed * Throttle < 0.0)
+        {
+            return -FMath::Sign(Speed) * Brake;
+        }
+        if (FMath::Abs(Throttle) <= 0.06)
+        {
+            return -FMath::Sign(Speed) * (18.0 + 0.000022 * FMath::Square(Magnitude));
+        }
+        if (Throttle < 0.0)
+        {
+            return Magnitude < ReverseSpeed * -Throttle ? -Launch * 0.58 : Launch * 0.26;
+        }
+        const double AvailableSpeed = TopSpeed * (0.55 + 0.45 * Condition);
+        const double SpeedRatio = FMath::Min(Magnitude / AvailableSpeed, 1.5);
+        const double Drive = Launch * Throttle * (0.37 + 0.63 * Condition) * (1.0 - 0.67 * SpeedRatio);
+        const double Drag = Launch * (0.03 + 0.30 * FMath::Square(SpeedRatio));
+        return Drive - Drag;
+    }
+
+    double GripLimitedYaw(double Speed, double Steering, double Wheelbase, double LateralGrip)
+    {
+        const double Target = Speed * FMath::Tan(Steering) / Wheelbase;
+        const double Limit = LateralGrip / FMath::Max(25.0, FMath::Abs(Speed));
+        return FMath::Clamp(Target, -Limit, Limit);
+    }
+
+    FRanwarVehicleImpact RoadImpact(const FVector& Incoming, const FVector& OtherVelocity,
+        const FVector& Normal, const FVector& ContactOffset, double HalfWidth, double Mass, double OtherMass)
+    {
+        const double MassShare = OtherMass > 0.0 ? OtherMass / (Mass + OtherMass) : 1.0;
+        FRanwarVehicleImpact Result = ResolveRanwarVehicleImpact(Incoming, OtherVelocity, Normal,
+            ContactOffset, HalfWidth, MassShare);
+        if (FMath::Abs(Normal.Z) > 0.65 || Result.ClosingSpeed < 1.0)
+        {
+            return Result;
+        }
+        const FVector Outward = Normal.GetSafeNormal2D();
+        const double Restitution = FMath::GetMappedRangeValueClamped(FVector2D(280.0, 1350.0),
+            FVector2D(0.02, 0.14), Result.ClosingSpeed);
+        const double DeltaSpeed = (1.0 + Restitution) * MassShare * Result.ClosingSpeed;
+        Result.Velocity = Incoming + Outward * DeltaSpeed;
+        if (OtherMass <= 0.0)
+        {
+            Result.Velocity -= FVector::VectorPlaneProject(Incoming, Outward) * 0.10;
+        }
+        // The reduced mass sets the pair's dissipated energy. A light vehicle
+        // receives more of that energy per kilogram when struck by a heavy one.
+        const double SpecificEnergy = 0.5 * (1.0 - FMath::Square(Restitution))
+            * FMath::Square(MassShare * Result.ClosingSpeed * 0.01);
+        Result.ConditionLoss = static_cast<float>(FMath::Clamp((SpecificEnergy - 6.0) * 0.47, 0.0, 48.0));
+        Result.DentDepth = static_cast<float>(FMath::Clamp((SpecificEnergy - 17.0) * 0.39, 0.0, 28.0));
+        return Result;
+    }
+
+    bool CanReadDentLod(const FStaticMeshLODResources& Lod)
+    {
+        const FPositionVertexBuffer& Positions = Lod.VertexBuffers.PositionVertexBuffer;
+        const FStaticMeshVertexBuffer& Attributes = Lod.VertexBuffers.StaticMeshVertexBuffer;
+        if (!Positions.GetVertexData() || !Attributes.GetTangentData() || !Attributes.GetTexCoordData()
+            || Positions.GetNumVertices() != Attributes.GetNumVertices() || Attributes.GetNumTexCoords() == 0)
+        {
+            return false;
+        }
+        const int32 IndexCount = Lod.IndexBuffer.GetArrayView().Num();
+        if (IndexCount <= 0)
+        {
+            return false;
+        }
+        bool bHasTriangles = false;
+        for (const FStaticMeshSection& Section : Lod.Sections)
+        {
+            if (Section.NumTriangles == 0)
+            {
+                continue;
+            }
+            const uint64 SectionEnd = uint64(Section.FirstIndex) + 3 * uint64(Section.NumTriangles);
+            if (SectionEnd > uint64(IndexCount) || Section.MaxVertexIndex >= Positions.GetNumVertices())
+            {
+                return false;
+            }
+            bHasTriangles = true;
+        }
+        return bHasTriangles;
     }
 
     FTransform ToComponentSpace(const FReferenceSkeleton& Reference, const TArray<FTransform>& Pose, int32 Bone)
@@ -373,6 +511,9 @@ namespace
         case ERanwarVehicleKind::CargoRickshaw:
             return { FVector(103.7, 33.8, 101.7), FVector(0.0, -1.0, 0.0), 2.0,
                 FVector(89.0, 26.0, 64.5), 24.0, 0.25, 0.38 };
+        case ERanwarVehicleKind::Bicycle:
+            return {FVector(45.0, 24.0, 101.0), FVector::ZeroVector, 1.5,
+                FVector(-3.0, 11.0, 24.0), 22.0, 0.31, 0.08};
         case ERanwarVehicleKind::Motorcycle:
             return bDetailed
                 ? FDriverContacts{ FVector(29.55, 32.5, 106.91), FVector(0.40, -1.0, 0.025), 1.8,
@@ -409,7 +550,14 @@ namespace
         TArray<FTransform>& Pose = Rider.BoneSpaceTransforms;
         Pose = Reference.GetRefBonePose();
         FDriverContacts Contacts = ContactsFor(Kind, Profile != nullptr, bDoubleDecker);
-        const double CenterY = Cab ? Cab->Hip.Y : SetupFor(Kind, bDoubleDecker).DriverHip.Y;
+        if (Kind == ERanwarVehicleKind::Scooter && Profile && Profile->GetFName() == FName(TEXT("Activa6GProfile")))
+        {
+            // Grip center and diameter come from the authored handlebar. The ankle sits above the flat floorboard.
+            Contacts = {FVector(28.8, 27.9, 102.7), FVector(0.02, -0.119, 0.002), 1.7,
+                FVector(17.0, 13.8, 33.4), 26.0, 0.26, 0.06};
+        }
+        const double CenterY = Cab ? Cab->Hip.Y
+            : Profile && !Profile->DriverHip.IsNearlyZero() ? Profile->DriverHip.Y : SetupFor(Kind, bDoubleDecker).DriverHip.Y;
         if (Cab)
         {
             const double Tilt = FMath::DegreesToRadians(Cab->SteeringTiltDegrees);
@@ -538,11 +686,32 @@ bool RanwarDriverPose::FitAmbient(UPoseableMeshComponent& Rider, USkeletalMesh& 
 
 bool URanwarVehicleVisualProfile::HasValidGeometry() const
 {
-    return Body && Fork && FrontWheel && RearWheel
-        && !ForkPivot.ContainsNaN() && !FrontWheelPivot.ContainsNaN() && !RearWheelPivot.ContainsNaN()
-        && !SteeringAxis.ContainsNaN() && SteeringAxis.IsNormalized() && !DriverHip.ContainsNaN()
-        && FrontWheelRadius >= 10.0 && FrontWheelRadius <= 60.0
-        && RearWheelRadius >= 10.0 && RearWheelRadius <= 60.0;
+    if (!Body || DriverHip.ContainsNaN() || (Fork && (ForkPivot.ContainsNaN() || !SteeringAxis.IsNormalized())))
+    {
+        return false;
+    }
+    const int32 Count = RoadWheelMeshes.Num();
+    if (Count == 0)
+    {
+        return RoadWheelPivots.IsEmpty() && RoadWheelRadii.IsEmpty() && Fork && FrontWheel && RearWheel
+            && !FrontWheelPivot.ContainsNaN() && !RearWheelPivot.ContainsNaN()
+            && FrontWheelRadius >= 10.0 && FrontWheelRadius <= 60.0
+            && RearWheelRadius >= 10.0 && RearWheelRadius <= 60.0;
+    }
+    if (Count < 2 || Count > 8 || RoadWheelPivots.Num() != Count || RoadWheelRadii.Num() != Count
+        || SteeredWheelCount < 1 || SteeredWheelCount >= Count || (Fork && SteeredWheelCount != 1))
+    {
+        return false;
+    }
+    for (int32 Index = 0; Index < Count; ++Index)
+    {
+        if (!RoadWheelMeshes[Index] || RoadWheelPivots[Index].ContainsNaN()
+            || !(RoadWheelRadii[Index] >= 8.0 && RoadWheelRadii[Index] <= 70.0))
+        {
+            return false;
+        }
+    }
+    return true;
 }
 
 ARanwarVehicle::ARanwarVehicle()
@@ -654,8 +823,9 @@ void ARanwarVehicle::SetVehicleKind(ERanwarVehicleKind Kind, URanwarVehicleVisua
     }
     const bool bDoubleDecker = IsDoubleDecker();
     const FVehicleSetup& Spec = SetupFor(Kind, bDoubleDecker);
+    const bool bActiva = Kind == ERanwarVehicleKind::Scooter;
     const bool bKeepAssignedMesh = VehicleKind == Kind && VehicleMesh->GetStaticMesh() != nullptr;
-    if (VehicleKind != Kind)
+    if (VehicleKind != Kind || (AuthoredProfile && AuthoredProfile != VisualProfile.Get()))
     {
         FareMeter.Reset();
         FareClock.Reset();
@@ -671,19 +841,27 @@ void ARanwarVehicle::SetVehicleKind(ERanwarVehicleKind Kind, URanwarVehicleVisua
         LastImpactActor.Reset();
         LastImpactAt = -1.0;
         Condition = 100.0f;
+        ForwardSpeed = RoadSteering = RoadSideSpeed = RoadLean = RoadPitch = 0.0;
+        ActivaSteering = ActivaSideSpeed = ActivaYawRate = ActivaLean = ActivaBump = ActivaRollKick = 0.0;
+        ActivaRoadPitch = ActivaViewPitch = 0.0;
+        ActivaFallHold = 0.0;
+        bActivaDown = false;
+        VehicleMesh->SetRelativeRotation(FRotator::ZeroRotator);
     }
     VehicleKind = Kind;
     Chassis->SetBoxExtent(Spec.ChassisExtent);
     VehicleMesh->SetRelativeLocation(FVector(0.0, 0.0, -RideHeight()));
     Arm->TargetArmLength = static_cast<float>(Spec.CameraDistance) * SlowCameraArmScale;
 
-    if (IsBus())
+    const bool bAttachedBus = IsBus() && !AuthoredProfile;
+    if (bAttachedBus)
     {
         Chassis->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         VehicleMesh->SetStaticMesh(nullptr);
         GlassWipers->Configure(*VehicleMesh);
         FareDisplay->Configure(*VehicleMesh, false);
         SetDetailedVisual(nullptr);
+        ConfigureDriving(nullptr);
         Headlamps->Configure(*VehicleMesh, Kind, Spec.ChassisExtent);
         StandInBody->SetVisibility(false);
         for (UStaticMeshComponent* Wheel : StandInWheels)
@@ -696,11 +874,12 @@ void ARanwarVehicle::SetVehicleKind(ERanwarVehicleKind Kind, URanwarVehicleVisua
         return;
     }
 
-    Arm->SetRelativeLocation(FVector(0.0, 0.0, IsCargoRickshaw() ? 120.0 : 58.0));
-    if (!bKeepAssignedMesh || AuthoredProfile)
+    Chassis->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    Arm->SetRelativeLocation(FVector(0.0, 0.0, IsBus() ? (385.0 - RideHeight()) : (IsCargoRickshaw() ? 120.0 : 58.0)));
+    if (!bKeepAssignedMesh || AuthoredProfile || (bActiva && !VisualProfile))
     {
         const FString Package = FString(TEXT("/Game/Ranwar/Vehicles/")) + Spec.AssetName;
-        const FString ProfileName = FString(Spec.AssetName) + TEXT("VinishProfile");
+        const FString ProfileName = bActiva ? TEXT("Activa6GProfile") : FString(Spec.AssetName) + TEXT("VinishProfile");
         const FString ProfilePackage = FString(TEXT("/Game/Ranwar/Vehicles/")) + ProfileName;
         URanwarVehicleVisualProfile* Detailed = AuthoredProfile;
         if (!Detailed && Spec.WheelCount == 2 && FPackageName::DoesPackageExist(ProfilePackage, nullptr, false))
@@ -716,9 +895,19 @@ void ARanwarVehicle::SetVehicleKind(ERanwarVehicleKind Kind, URanwarVehicleVisua
             VehicleMesh->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
         }
     }
+    ConfigureDriving(VisualProfile.Get());
+    if (VisualProfile)
+    {
+        const FVector Extent = VisualProfile->CollisionHalfExtents;
+        if (!Extent.ContainsNaN() && Extent.GetMin() >= 10.0 && Extent.GetMax() <= 600.0)
+        {
+            Chassis->SetBoxExtent(Extent);
+        }
+    }
+    VehicleMesh->SetRelativeLocation(FVector(0.0, 0.0, -RideHeight()));
     GlassWipers->Configure(*VehicleMesh, VisualProfile ? VisualProfile->WiperProfile.Get() : nullptr);
     FareDisplay->Configure(*VehicleMesh, Kind == ERanwarVehicleKind::Rickshaw);
-    Headlamps->Configure(*VehicleMesh, Kind, Spec.ChassisExtent);
+    Headlamps->Configure(*VehicleMesh, Kind, Chassis->GetUnscaledBoxExtent());
     RefreshFareDisplay();
     const bool bShowStandIn = VehicleMesh->GetStaticMesh() == nullptr;
     StandInBody->SetVisibility(bShowStandIn);
@@ -769,22 +958,103 @@ bool ARanwarVehicle::IsDoubleDecker() const
 
 void ARanwarVehicle::SetDetailedVisual(URanwarVehicleVisualProfile* Profile)
 {
+    for (UStaticMeshComponent* Wheel : VisualRoadWheels)
+    {
+        Wheel->DestroyComponent();
+    }
+    VisualRoadWheels.Reset();
+    RoadWheelRoll.Reset();
     VisualProfile = Profile;
     VisualFork->SetStaticMesh(Profile ? Profile->Fork.Get() : nullptr);
-    VisualFrontWheel->SetStaticMesh(Profile ? Profile->FrontWheel.Get() : nullptr);
-    VisualRearWheel->SetStaticMesh(Profile ? Profile->RearWheel.Get() : nullptr);
+    const bool bRoadWheels = Profile && !Profile->RoadWheelMeshes.IsEmpty();
+    VisualFrontWheel->SetStaticMesh(Profile && !bRoadWheels ? Profile->FrontWheel.Get() : nullptr);
+    VisualRearWheel->SetStaticMesh(Profile && !bRoadWheels ? Profile->RearWheel.Get() : nullptr);
     if (Profile)
     {
         VehicleMesh->SetStaticMesh(Profile->Body.Get());
-        VisualFork->SetRelativeLocationAndRotation(Profile->ForkPivot, FRotator::ZeroRotator);
-        VisualFrontWheel->SetRelativeLocationAndRotation(
-            Profile->FrontWheelPivot - Profile->ForkPivot, FRotator::ZeroRotator);
-        VisualRearWheel->SetRelativeLocationAndRotation(Profile->RearWheelPivot, FRotator::ZeroRotator);
+        if (Profile->Fork)
+        {
+            VisualFork->SetRelativeLocationAndRotation(Profile->ForkPivot, FRotator::ZeroRotator);
+        }
+        if (!bRoadWheels)
+        {
+            VisualFrontWheel->SetRelativeLocationAndRotation(
+                Profile->FrontWheelPivot - Profile->ForkPivot, FRotator::ZeroRotator);
+            VisualRearWheel->SetRelativeLocationAndRotation(Profile->RearWheelPivot, FRotator::ZeroRotator);
+        }
+        for (int32 Index = 0; Index < Profile->RoadWheelMeshes.Num(); ++Index)
+        {
+            const bool bOnFork = Profile->Fork && Index < Profile->SteeredWheelCount;
+            UStaticMeshComponent* Wheel = NewObject<UStaticMeshComponent>(this);
+            Wheel->SetupAttachment(bOnFork ? VisualFork.Get() : VehicleMesh.Get());
+            Wheel->SetRelativeLocation(Profile->RoadWheelPivots[Index] - (bOnFork ? Profile->ForkPivot : FVector::ZeroVector));
+            Wheel->SetStaticMesh(Profile->RoadWheelMeshes[Index].Get());
+            Wheel->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+            Wheel->SetGenerateOverlapEvents(false);
+            Wheel->SetCanEverAffectNavigation(false);
+            Wheel->RegisterComponent();
+            VisualRoadWheels.Add(Wheel);
+        }
+        RoadWheelRoll.Init(0.0, VisualRoadWheels.Num());
     }
     ConfigureCargoRear(Profile);
     VisualSteerAngle = 0.0;
     FrontWheelRoll = 0.0;
     RearWheelRoll = 0.0;
+}
+
+void ARanwarVehicle::ConfigureDriving(const URanwarVehicleVisualProfile* Profile)
+{
+    const FVehicleSetup& Spec = SetupFor(VehicleKind, IsDoubleDecker());
+    DriveMassKg = Spec.MassKg;
+    DriveWheelbaseCm = Spec.WheelbaseCm;
+    DriveFrontAxleCm = Spec.WheelbaseCm * 0.5;
+    DriveRearAxleCm = -DriveFrontAxleCm;
+    DriveMaxSpeed = Spec.MaxSpeed;
+    DriveReverseSpeed = Spec.ReverseSpeed;
+    DriveAcceleration = Spec.Acceleration;
+    DriveBraking = Spec.Braking;
+    DriveSteeringLimit = FMath::DegreesToRadians(Spec.SteeringDegrees);
+    DriveTireFriction = Spec.TireFriction;
+    if (!Profile)
+    {
+        return;
+    }
+    DriveMassKg = FMath::Clamp(ProfileValue(Profile->MassKg, DriveMassKg), 8.0, 28000.0);
+    DriveWheelbaseCm = FMath::Clamp(ProfileValue(Profile->WheelbaseCm, DriveWheelbaseCm), 55.0, 850.0);
+    // Ground probes follow the authored axle centers, including models whose
+    // body pivot sits ahead of or behind the wheelbase midpoint.
+    const bool bRoadWheels = !Profile->RoadWheelPivots.IsEmpty();
+    const double Front = bRoadWheels ? Profile->RoadWheelPivots[0].X : Profile->FrontWheelPivot.X;
+    const double Rear = bRoadWheels ? Profile->RoadWheelPivots.Last().X : Profile->RearWheelPivot.X;
+    if (FMath::IsFinite(Front) && FMath::IsFinite(Rear) && Front - Rear >= 55.0 && Front - Rear <= 850.0
+        && FMath::Abs(Front) <= 500.0 && FMath::Abs(Rear) <= 500.0)
+    {
+        DriveFrontAxleCm = Front;
+        DriveRearAxleCm = Rear;
+    }
+    else
+    {
+        DriveFrontAxleCm = DriveWheelbaseCm * 0.5;
+        DriveRearAxleCm = -DriveFrontAxleCm;
+    }
+    DriveMaxSpeed = FMath::Clamp(ProfileValue(Profile->TopSpeedKmh * KilometresPerHourToCentimetresPerSecond,
+        DriveMaxSpeed), 150.0, 6700.0);
+    DriveReverseSpeed = FMath::Clamp(ProfileValue(Profile->MaxReverseSpeedKmh * KilometresPerHourToCentimetresPerSecond,
+        DriveReverseSpeed), 25.0, 650.0);
+    const double Acceleration = ProfileValue(Profile->ZeroToSixtySeconds, 0.0) > 0.0
+        ? 60.0 * KilometresPerHourToCentimetresPerSecond / Profile->ZeroToSixtySeconds : DriveAcceleration;
+    DriveAcceleration = FMath::Clamp(ProfileValue(Profile->LaunchAccelerationMps2 * 100.0, Acceleration), 45.0, 1100.0);
+    DriveBraking = FMath::Clamp(ProfileValue(Profile->BrakeDecelerationMps2 * 100.0, DriveBraking), 100.0, 1100.0);
+    DriveSteeringLimit = FMath::DegreesToRadians(FMath::Clamp(ProfileValue(Profile->MaxSteeringDegrees,
+        Spec.SteeringDegrees), 15.0, 58.0));
+    DriveTireFriction = FMath::Clamp(ProfileValue(Profile->DryTireFriction, DriveTireFriction), 0.22, 1.25);
+}
+
+bool ARanwarVehicle::UsesActivaDynamics() const
+{
+    return VehicleKind == ERanwarVehicleKind::Scooter
+        && (!VisualProfile || VisualProfile->GetFName() == FName(TEXT("Activa6GProfile")));
 }
 
 void ARanwarVehicle::ConfigureCargoRear(const URanwarVehicleVisualProfile* Profile)
@@ -929,10 +1199,6 @@ void ARanwarVehicle::UpdateCargoTailgate(float DeltaSeconds)
     CargoTailgateMesh->SetRelativeRotation(FQuat(FVector::RightVector, FMath::DegreesToRadians(Angle)));
     CargoTailgateCollision->SetCollisionEnabled(Angle == 0.0
         ? ECollisionEnabled::NoCollision : ECollisionEnabled::QueryOnly);
-    if (CargoTailgateAngle == CargoTailgateTarget)
-    {
-        SetActorTickEnabled(false);
-    }
 }
 
 bool ARanwarVehicle::TryTransferCargo(const ARanwarCharacter& Character)
@@ -946,24 +1212,28 @@ bool ARanwarVehicle::TryTransferCargo(const ARanwarCharacter& Character)
     return true;
 }
 
-void ARanwarVehicle::UpdateDetailedVisual(double Travel, double DeltaSeconds)
+void ARanwarVehicle::UpdateDetailedVisual(double Travel)
 {
     if (!VisualProfile)
     {
         return;
     }
-    const double TargetAngle = Steering * VisualSteeringLimit;
-    const double Angle = FMath::FInterpConstantTo(VisualSteerAngle, TargetAngle, DeltaSeconds, 120.0);
+    const bool bActiva = UsesActivaDynamics();
+    const double Angle = FMath::RadiansToDegrees(bActiva ? ActivaSteering : RoadSteering);
     if (!FMath::IsNearlyEqual(VisualSteerAngle, Angle))
     {
         VisualSteerAngle = Angle;
-        VisualFork->SetRelativeRotation(FQuat(VisualProfile->SteeringAxis, FMath::DegreesToRadians(Angle)));
+        if (VisualProfile->Fork)
+        {
+            VisualFork->SetRelativeRotation(FQuat(VisualProfile->SteeringAxis, FMath::DegreesToRadians(Angle)));
+        }
         if (ARanwarCharacter* Character = Driver.Get())
         {
             if (const USkeletalMesh* Rig = Cast<USkeletalMesh>(SeatedDriver->GetSkinnedAsset()))
             {
                 const bool bMetaHuman = IsValid(Character->GetMetaHumanVisual());
-                FitSeatedPose(*SeatedDriver, *Rig, VehicleKind, bMetaHuman, VisualProfile.Get(), VisualFork.Get(), Angle);
+                FitSeatedPose(*SeatedDriver, *Rig, VehicleKind, bMetaHuman, VisualProfile.Get(),
+                    VisualProfile->Fork ? VisualFork.Get() : nullptr, Angle);
                 if (bMetaHuman)
                 {
                     Character->RefreshMetaHumanRiderPose(*SeatedDriver);
@@ -971,12 +1241,44 @@ void ARanwarVehicle::UpdateDetailedVisual(double Travel, double DeltaSeconds)
             }
         }
     }
-    if (!FMath::IsNearlyZero(Travel))
+    if (!VisualRoadWheels.IsEmpty())
     {
-        FrontWheelRoll = FMath::UnwindRadians(FrontWheelRoll + Travel / VisualProfile->FrontWheelRadius);
-        RearWheelRoll = FMath::UnwindRadians(RearWheelRoll + Travel / VisualProfile->RearWheelRadius);
+        return;
+    }
+    const double FrontTravel = bActiva ? ActivaFrontTravel : Travel;
+    const double RearTravel = bActiva ? ActivaRearTravel : Travel;
+    if (!FMath::IsNearlyZero(FrontTravel) || !FMath::IsNearlyZero(RearTravel))
+    {
+        FrontWheelRoll = WheelRotation(FrontWheelRoll, FrontTravel, VisualProfile->FrontWheelRadius);
+        RearWheelRoll = WheelRotation(RearWheelRoll, RearTravel, VisualProfile->RearWheelRadius);
         VisualFrontWheel->SetRelativeRotation(FQuat(FVector::RightVector, FrontWheelRoll));
         VisualRearWheel->SetRelativeRotation(FQuat(FVector::RightVector, RearWheelRoll));
+    }
+}
+
+void ARanwarVehicle::UpdateRoadWheels(const FVector& Travel, double StartYaw, double EndYaw, bool bLocked)
+{
+    if (VisualRoadWheels.IsEmpty())
+    {
+        return;
+    }
+    const FQuat StartRotation(FVector::UpVector, FMath::DegreesToRadians(StartYaw));
+    const FQuat EndRotation(FVector::UpVector, FMath::DegreesToRadians(EndYaw));
+    const FQuat MidRotation = FQuat::Slerp(StartRotation, EndRotation, 0.5);
+    for (int32 Index = 0; Index < VisualRoadWheels.Num(); ++Index)
+    {
+        const FVector Pivot = VisualProfile->RoadWheelPivots[Index];
+        const bool bSteers = Index < VisualProfile->SteeredWheelCount;
+        const bool bOnFork = bSteers && VisualProfile->Fork;
+        const double SteerAngle = bSteers ? RoadWheelAngle(RoadSteering, DriveWheelbaseCm, Pivot.Y) : 0.0;
+        const FQuat SteeringRotation(bOnFork ? VisualProfile->SteeringAxis : FVector::UpVector, SteerAngle);
+        const FVector WheelTravel = Travel + EndRotation.RotateVector(Pivot) - StartRotation.RotateVector(Pivot);
+        const FVector WheelForward = MidRotation.RotateVector(SteeringRotation.GetForwardVector());
+        const double RollingTravel = FVector::DotProduct(WheelTravel, WheelForward) * (bLocked ? 0.22 : 1.0);
+        double& Roll = RoadWheelRoll[Index];
+        Roll = WheelRotation(Roll, RollingTravel, VisualProfile->RoadWheelRadii[Index]);
+        const FQuat Spin(FVector::RightVector, Roll);
+        VisualRoadWheels[Index]->SetRelativeRotation(bOnFork ? Spin : SteeringRotation * Spin);
     }
 }
 
@@ -1004,7 +1306,7 @@ bool ARanwarVehicle::CanEnter(const ARanwarCharacter* Character) const
     {
         return false;
     }
-    if (IsBus())
+    if (IsBus() && DrivenBus.IsValid())
     {
         const ARanwarBus* Bus = DrivenBus.Get();
         return Bus && Bus->CanTakeDriverSeat(*Character)
@@ -1051,7 +1353,7 @@ bool ARanwarVehicle::TryEnter(ARanwarCharacter* Character)
     Character->GetCharacterMovement()->DisableMovement();
     Character->SetActorEnableCollision(false);
     Character->SetActorHiddenInGame(true);
-    if (IsBus())
+    if (IsBus() && DrivenBus.IsValid())
     {
         Character->SetBase(static_cast<FMovementBaseInterfaceData*>(nullptr));
         Chassis->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
@@ -1068,8 +1370,11 @@ bool ARanwarVehicle::TryEnter(ARanwarCharacter* Character)
         Player->Possess(Character);
         return false;
     }
-    EngineAudio = RanwarAudio::StartVehicleEngine(*this, VehicleKind);
-    Headlamps->SetPowered(true);
+    if (VehicleKind != ERanwarVehicleKind::Bicycle)
+    {
+        EngineAudio = RanwarAudio::StartVehicleEngine(*this, VehicleKind);
+        Headlamps->SetPowered(true);
+    }
     if (ARanwarBus* Bus = DrivenBus.Get())
     {
         Bus->SetDrivingVisuals(true);
@@ -1088,7 +1393,8 @@ bool ARanwarVehicle::ExitDriver()
     ARanwarCharacter* Character = Driver.Get();
     AController* Player = GetController();
     FVector ExitLocation;
-    if (!Character || !Player || FMath::Abs(ForwardSpeed) > (IsBus() ? BusExitSpeed : ExitSpeed)
+    const double TravelSpeed = GetVelocity().Size2D();
+    if (!Character || !Player || TravelSpeed > (IsBus() ? BusExitSpeed : ExitSpeed)
         || !FindExitLocation(*Character, ExitLocation))
     {
         return false;
@@ -1117,7 +1423,7 @@ void ARanwarVehicle::UnPossessed()
         RestoreDriver(*Character, bClear ? &ExitLocation : nullptr);
     }
     Driver.Reset();
-    if (IsBus())
+    if (IsBus() && DrivenBus.IsValid())
     {
         Chassis->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     }
@@ -1126,18 +1432,25 @@ void ARanwarVehicle::UnPossessed()
     Throttle = 0.0;
     Steering = 0.0;
     bBrakePressed = false;
-    SetActorTickEnabled(false);
+    RoadSteering = RoadSideSpeed = ActivaSideSpeed = 0.0;
+    LateralImpactVelocity = FVector::ZeroVector;
+    ActivaSteering = ActivaYawRate = ImpactTurnRate = 0.0;
+    ActivaFrontTravel = ActivaRearTravel = 0.0;
+    UpdateDetailedVisual(0.0);
+    UpdateRoadWheels(FVector::ZeroVector, GetActorRotation().Yaw, GetActorRotation().Yaw, false);
+    SetActorTickEnabled(IsLeaningVehicle(VehicleKind) || CargoTailgateAngle != CargoTailgateTarget);
     Super::UnPossessed();
 }
 
 FText ARanwarVehicle::GetVehicleName() const
 {
-    return SetupFor(VehicleKind, IsDoubleDecker()).Name;
+    return VisualProfile && !VisualProfile->DisplayName.IsEmpty()
+        ? VisualProfile->DisplayName : SetupFor(VehicleKind, IsDoubleDecker()).Name;
 }
 
 double ARanwarVehicle::GetSpeedKph() const
 {
-    return FMath::Abs(ForwardSpeed) * 0.036;
+    return GetVelocity().Size2D() * 0.036;
 }
 
 const ARanwarCharacter* ARanwarVehicle::GetDriver() const
@@ -1152,7 +1465,8 @@ UStaticMeshComponent* ARanwarVehicle::GetVehicleMesh() const
 
 FVector ARanwarVehicle::GetVelocity() const
 {
-    return GetActorForwardVector() * ForwardSpeed + LateralImpactVelocity;
+    const double Lateral = UsesActivaDynamics() ? ActivaSideSpeed : RoadSideSpeed;
+    return GetActorForwardVector() * ForwardSpeed + GetActorRightVector() * Lateral + LateralImpactVelocity;
 }
 
 void ARanwarVehicle::SetupPlayerInputComponent(UInputComponent* Input)
@@ -1252,12 +1566,21 @@ void ARanwarVehicle::RefreshFareDisplay()
 void ARanwarVehicle::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
-    if (!HasDriver())
+    const bool bActiva = UsesActivaDynamics();
+    const bool bDriven = HasDriver();
+    const bool bSettling = !GetVelocity().IsNearlyZero(1.0) || FMath::Abs(ImpactTurnRate) > 1.0
+        || bActivaDown || FMath::Abs(bActiva ? ActivaLean : RoadLean) > 0.004;
+    if (!bDriven)
     {
         UpdateCargoTailgate(DeltaSeconds);
-        return;
+        if (!bSettling)
+        {
+            SetActorTickEnabled(CargoTailgateAngle != CargoTailgateTarget);
+            return;
+        }
     }
     const FVector Start = GetActorLocation();
+    ActivaFrontTravel = ActivaRearTravel = 0.0;
     const bool bMeterRunning = FareMeter.GetState() == ERanwarFareMeterState::Engaged;
     if (bMeterRunning)
     {
@@ -1287,19 +1610,62 @@ void ARanwarVehicle::Tick(float DeltaSeconds)
         RefreshFareDisplay();
     }
     const double Travel = FVector::DotProduct(GetActorLocation() - Start, GetActorForwardVector());
-    UpdateDetailedVisual(Travel, DeltaSeconds);
+    UpdateDetailedVisual(Travel);
+    if (bActiva)
+    {
+        UpdateActivaBalance(DeltaSeconds);
+    }
+    else if (IsLeaningVehicle(VehicleKind))
+    {
+        const double SideAcceleration = FMath::Clamp(FMath::Square(ForwardSpeed) * FMath::Tan(RoadSteering)
+            / DriveWheelbaseCm, -DriveTireFriction * GravityCm, DriveTireFriction * GravityCm);
+        const double Support = bDriven ? FMath::SmoothStep(30.0, 240.0, FMath::Abs(ForwardSpeed)) : 0.0;
+        const double LeanLimit = FMath::DegreesToRadians(VehicleKind == ERanwarVehicleKind::Bicycle ? 24.0 : 34.0);
+        const double TargetLean = FMath::Clamp(-FMath::Atan2(SideAcceleration, GravityCm), -LeanLimit, LeanLimit) * Support;
+        RoadLean = FMath::FInterpTo(RoadLean, TargetLean, static_cast<double>(DeltaSeconds), 8.0);
+        VehicleMesh->SetRelativeRotation(FQuat(FVector::ForwardVector, RoadLean) * FQuat(FVector::RightVector, -RoadPitch));
+    }
+    if (!bDriven)
+    {
+        return;
+    }
     if (ARanwarBus* Bus = DrivenBus.Get())
     {
-        Bus->UpdateWheelMotion(Travel, BusSteeringAngle(Steering, ForwardSpeed));
+        Bus->UpdateWheelMotion(Travel, FMath::RadiansToDegrees(RoadSteering));
     }
     UpdateVehicleLook(DeltaSeconds);
     RanwarAudio::UpdateVehicleEngine(EngineAudio, static_cast<float>(GetSpeedKph()), static_cast<float>(Throttle));
 }
 
+void ARanwarVehicle::UpdateActivaBalance(double DeltaSeconds)
+{
+    const double Support = HasDriver() ? FMath::SmoothStep(25.0, 200.0, FMath::Abs(ForwardSpeed)) : 0.0;
+    const double Corner = (ForwardSpeed * 0.01) * ActivaYawRate;
+    double Target = FMath::Clamp(-FMath::Atan2(Corner, ActivaGravity),
+        -FMath::DegreesToRadians(31.0), FMath::DegreesToRadians(31.0)) * Support + ActivaRollKick;
+    ActivaRollKick = FMath::FInterpConstantTo(ActivaRollKick, 0.0, DeltaSeconds, 0.72);
+    if (bActivaDown)
+    {
+        Target = FMath::DegreesToRadians(66.0) * ActivaFallSide;
+        ActivaFallHold -= DeltaSeconds;
+        if (ActivaFallHold <= 0.0 && GetVelocity().SizeSquared2D() < FMath::Square(32.0)
+            && (!HasDriver() || FMath::Abs(Throttle) < 0.05))
+        {
+            bActivaDown = false;
+        }
+    }
+    const double Blend = 1.0 - FMath::Exp(-8.0 * DeltaSeconds);
+    ActivaLean = FMath::Lerp(ActivaLean, Target, Blend);
+    ActivaBump = FMath::FInterpConstantTo(ActivaBump, 0.0, DeltaSeconds, 0.26);
+    ActivaViewPitch = FMath::Lerp(ActivaViewPitch, ActivaRoadPitch + ActivaBump, Blend);
+    VehicleMesh->SetRelativeRotation(FQuat(FVector::ForwardVector, ActivaLean)
+        * FQuat(FVector::RightVector, -ActivaViewPitch));
+}
+
 void ARanwarVehicle::UseHorn()
 {
     const double Now = GetWorld()->GetTimeSeconds();
-    if (HasDriver() && Now - LastHornAt >= 0.5)
+    if (HasDriver() && VehicleKind != ERanwarVehicleKind::Bicycle && Now - LastHornAt >= 0.5)
     {
         RanwarAudio::PlayHorn(*this, VehicleKind);
         LastHornAt = Now;
@@ -1317,53 +1683,145 @@ void ARanwarVehicle::StopEngineAudio()
 
 void ARanwarVehicle::Advance(double Step)
 {
-    const bool bBus = IsBus();
     const ARanwarBus* Bus = DrivenBus.Get();
-    if (bBus && !Bus)
+    const bool bBus = IsBus() && Bus != nullptr;
+    const bool bActiva = UsesActivaDynamics();
+    if (IsBus() && !Bus && !VisualProfile)
     {
         ForwardSpeed = 0.0;
         return;
     }
     const FVehicleSetup& Spec = SetupFor(VehicleKind, Bus && Bus->IsDoubleDecker());
     const FRanwarCoachAxles Axles = bBus ? Bus->GetAxles() : FRanwarCoachAxles{};
-    const bool bThrottle = FMath::Abs(Throttle) > 0.06 && Condition > 0.0f;
-    const bool bSameDirection = ForwardSpeed * Throttle >= 0.0;
-    const double DriveCondition = 0.55 + static_cast<double>(Condition) * 0.0045;
-    const double Target = bBrakePressed || !bThrottle || !bSameDirection
-        ? 0.0 : Throttle * (Throttle > 0.0 ? Spec.MaxSpeed : Spec.ReverseSpeed) * DriveCondition;
-    const double Rate = bBrakePressed || (bThrottle && !bSameDirection)
-        ? (bBus ? 510.0 : 1700.0) : (!bThrottle ? (bBus ? 155.0 : 300.0) : Spec.Acceleration);
-    ForwardSpeed = FMath::FInterpConstantTo(ForwardSpeed, Target, Step, Rate);
+    const double PreviousSpeed = ForwardSpeed;
+    const FVector PreviousPath = GetActorForwardVector() * PreviousSpeed
+        + GetActorRightVector() * (bActiva ? ActivaSideSpeed : RoadSideSpeed);
+    double ActivaGrip = ActivaRoadGrip * ActivaGravity * FMath::Clamp(ActivaTireGrip, 0.18, 1.20);
+    double ActivaRoadSteer = 0.0;
+    FVector ActivaSlide = FVector::ZeroVector;
+    double RoadYawRate = 0.0;
+    double RoadGrip = GravityCm * DriveTireFriction;
+    bool bWheelLock = false;
+    if (bActiva)
+    {
+        const double SpeedMps = PreviousSpeed * 0.01;
+        const bool bPowered = HasDriver() && !bActivaDown;
+        const bool bStop = bBrakePressed || !bPowered;
+        const double Mass = MovingMassKg();
+        const double NextSpeedMps = RanwarActivaDynamics::StepLongitudinalSpeed(SpeedMps,
+            bPowered ? Throttle : 0.0, bStop, Mass, static_cast<double>(Condition) * 0.01, 1.0, Step);
+        const double TurnLimit = FMath::Min(ActivaSteeringLock, FMath::Atan2(RanwarActivaDynamics::WheelbaseM * ActivaLeanAccel,
+            FMath::Square(SpeedMps)));
+        ActivaSteering = FMath::FInterpConstantTo(ActivaSteering, bPowered ? Steering * TurnLimit : 0.0,
+            Step, FMath::DegreesToRadians(125.0));
+        ActivaRoadSteer = ActivaWheelRoadAngle(ActivaSteering);
+        if (bActivaDown)
+        {
+            ActivaGrip *= 0.49;
+            ActivaSlide = FMath::VInterpConstantTo(PreviousPath, FVector::ZeroVector, Step, ActivaGrip * 100.0);
+        }
+        const double RequestedAccel = (NextSpeedMps - SpeedMps) / Step;
+        const double AppliedAccel = FMath::Clamp(RequestedAccel, -ActivaGrip, ActivaGrip);
+        bWheelLock = bActivaDown || (bStop && FMath::Abs(RequestedAccel) > ActivaGrip + 0.2 && FMath::Abs(SpeedMps) > 0.8);
+        ForwardSpeed += 100.0 * AppliedAccel * Step;
+        ActivaGrip = FMath::Sqrt(FMath::Max(0.0, FMath::Square(ActivaGrip) - FMath::Square(AppliedAccel)));
+        ActivaYawRate = bPowered ? SpeedMps * FMath::Tan(ActivaRoadSteer) / RanwarActivaDynamics::WheelbaseM : 0.0;
+        if (FMath::Abs(ActivaYawRate * SpeedMps) > ActivaGrip && FMath::Abs(SpeedMps) > 0.25)
+        {
+            ActivaYawRate = FMath::Lerp(ActivaYawRate, FMath::Sign(ActivaYawRate) * ActivaGrip / FMath::Abs(SpeedMps), 0.82);
+        }
+    }
+    else
+    {
+        const double EffectiveThrottle = HasDriver() && Condition > 0.0f ? Throttle : 0.0;
+        const bool bOpposing = FMath::Abs(EffectiveThrottle) > 0.06 && PreviousSpeed * EffectiveThrottle < 0.0;
+        const bool bStop = bBrakePressed || bOpposing || !HasDriver();
+        const double Requested = RoadAcceleration(PreviousSpeed, EffectiveThrottle, DriveMaxSpeed,
+            DriveReverseSpeed, DriveAcceleration, DriveBraking, static_cast<double>(Condition) * 0.01, bStop);
+        const double Applied = FMath::Clamp(Requested, -RoadGrip, RoadGrip);
+        const double NextSpeed = PreviousSpeed + Applied * Step;
+        if (bStop || FMath::Abs(EffectiveThrottle) <= 0.06)
+        {
+            ForwardSpeed = PreviousSpeed * NextSpeed > 0.0 ? NextSpeed : 0.0;
+        }
+        else
+        {
+            ForwardSpeed = EffectiveThrottle > 0.0 ? FMath::Clamp(NextSpeed, 0.0, DriveMaxSpeed)
+                : FMath::Clamp(NextSpeed, -DriveReverseSpeed, 0.0);
+        }
+        const double Wheelbase = bBus ? FMath::Max(50.0, Axles.Front - Axles.Rear) : DriveWheelbaseCm;
+        const double Speed = FMath::Abs(ForwardSpeed);
+        const double SteeringLimit = bBus ? FMath::Abs(FMath::DegreesToRadians(BusSteeringAngle(1.0, Speed)))
+            : FMath::Min(DriveSteeringLimit, FMath::Atan2(Wheelbase * RoadGrip * 1.32, FMath::Square(Speed)));
+        RoadSteering = FMath::FInterpConstantTo(RoadSteering, HasDriver() ? Steering * SteeringLimit : 0.0,
+            Step, FMath::DegreesToRadians(bBus ? 78.0 : 128.0));
+        bWheelLock = !bBus && bStop && FMath::Abs(Requested) > RoadGrip + 20.0 && Speed > 80.0;
+        RoadGrip = FMath::Sqrt(FMath::Max(0.0, FMath::Square(RoadGrip) - FMath::Square(Applied)));
+        RoadYawRate = GripLimitedYaw(ForwardSpeed, RoadSteering, Wheelbase, RoadGrip);
+    }
     LateralImpactVelocity = FMath::VInterpConstantTo(LateralImpactVelocity, FVector::ZeroVector, Step, 720.0);
     ImpactTurnRate = FMath::FInterpConstantTo(ImpactTurnRate, 0.0, Step, 140.0);
     if (FMath::IsNearlyZero(ForwardSpeed, 1.0) && LateralImpactVelocity.IsNearlyZero(1.0)
-        && FMath::IsNearlyZero(ImpactTurnRate, 1.0))
+        && FMath::IsNearlyZero(ImpactTurnRate, 1.0)
+        && FMath::IsNearlyZero(bActiva ? ActivaSideSpeed : RoadSideSpeed, 1.0))
     {
+        const double Yaw = GetActorRotation().Yaw;
+        UpdateRoadWheels(FVector::ZeroVector, Yaw, Yaw, false);
         return;
     }
     const FVector Start = GetActorLocation();
     const double StartYaw = GetActorRotation().Yaw;
-    const double Speed = FMath::Abs(ForwardSpeed);
-    const double SteeringGain = FMath::Min(Speed / 225.0, 1.0)
-        * FMath::GetMappedRangeValueClamped(FVector2D(350.0, Spec.MaxSpeed), FVector2D(1.0, 0.42), Speed);
     const double Travel = ForwardSpeed * Step;
-    const double Yaw = bBus ? FMath::RadiansToDegrees(Travel
-        * FMath::Tan(FMath::DegreesToRadians(BusSteeringAngle(Steering, ForwardSpeed))) / (Axles.Front - Axles.Rear))
-        : Steering * Spec.TurnRate * SteeringGain * FMath::Sign(ForwardSpeed) * Step;
+    const double Yaw = FMath::RadiansToDegrees((bActiva ? ActivaYawRate : RoadYawRate) * Step);
     const double TotalYaw = Yaw + ImpactTurnRate * Step;
     FRotator Rotation(0.0, StartYaw + TotalYaw, 0.0);
     if (!FMath::IsNearlyZero(TotalYaw) && !HasChassisClearance(Start, Rotation.Quaternion()))
     {
         Rotation.Yaw = StartYaw;
+        ActivaYawRate = 0.0;
+        RoadYawRate = 0.0;
     }
     const FVector Direction = Rotation.Vector();
     FVector TargetLocation = Start + Direction * Travel + LateralImpactVelocity * Step;
+    const FVector Right = FVector::CrossProduct(FVector::UpVector, Direction);
+    if (bActiva)
+    {
+        if (bActivaDown)
+        {
+            ForwardSpeed = FVector::DotProduct(ActivaSlide, Direction);
+            ActivaSideSpeed = FVector::DotProduct(ActivaSlide, Right);
+            TargetLocation = Start + (ActivaSlide + LateralImpactVelocity) * Step;
+        }
+        else
+        {
+            const double LaidBack = FVector::DotProduct(PreviousPath, Right);
+            const double Neutral = ActivaYawRate * ActivaAxle;
+            const double Metered = FMath::Min(ActivaGrip * 100.0, 8.5 * FMath::Abs(LaidBack - Neutral));
+            ActivaSideSpeed = FMath::FInterpConstantTo(LaidBack, Neutral, Step, Metered);
+            if ((bBrakePressed || !HasDriver()) && FMath::Abs(PreviousSpeed) < 15.0)
+            {
+                ActivaSideSpeed = FMath::FInterpConstantTo(ActivaSideSpeed, 0.0, Step, ActivaRoadGrip * ActivaGravity * 100.0);
+            }
+            TargetLocation += Right * ActivaSideSpeed * Step;
+        }
+    }
     if (bBus)
     {
         // Keep the rear tyres on the driven arc and let the nose swing around them.
         const FVector StartDirection = FRotator(0.0, StartYaw, 0.0).Vector();
         const FVector MidDirection = FRotator(0.0, (StartYaw + Rotation.Yaw) * 0.5, 0.0).Vector();
-        TargetLocation = Start + (StartDirection - Direction) * Axles.Rear + MidDirection * Travel;
+        TargetLocation = Start + (StartDirection - Direction) * Axles.Rear + MidDirection * Travel
+            + LateralImpactVelocity * Step;
+    }
+    else if (!bActiva)
+    {
+        // Conserve sideways movement when the available lateral grip drops under braking.
+        const double InertialSideSpeed = FVector::DotProduct(PreviousPath, Right);
+        const double RollingSideSpeed = RoadYawRate * DriveWheelbaseCm * 0.45;
+        const double SideGrip = FMath::Max(0.18 * DriveTireFriction * GravityCm, RoadGrip);
+        const double Correction = FMath::Min(SideGrip, 11.0 * FMath::Abs(InertialSideSpeed - RollingSideSpeed));
+        RoadSideSpeed = FMath::FInterpConstantTo(InertialSideSpeed, RollingSideSpeed, Step, Correction);
+        TargetLocation += Right * RoadSideSpeed * Step;
     }
     const FVector RoadPlane = TargetLocation - FVector(0.0, 0.0, RideHeight());
     double GroundZ = 0.0;
@@ -1377,16 +1835,45 @@ void ARanwarVehicle::Advance(double Step)
     }
     else
     {
-        const FVector Axle = Direction * (Spec.ChassisExtent.X * 0.62);
+        const double FrontAxle = bActiva ? ActivaAxle : DriveFrontAxleCm;
+        const double RearAxle = bActiva ? -ActivaAxle : DriveRearAxleCm;
+        const double ProbeUp = bActiva ? 20.5 : StepHeight + 3.0;
         double FrontZ = 0.0;
         double RearZ = 0.0;
-        if (!SampleGround(RoadPlane + Axle, StepHeight + 3.0, 82.0, FrontZ)
-            || !SampleGround(RoadPlane - Axle, StepHeight + 3.0, 82.0, RearZ))
+        if (!SampleGround(RoadPlane + Direction * FrontAxle, ProbeUp, 82.0, FrontZ)
+            || !SampleGround(RoadPlane + Direction * RearAxle, ProbeUp, 82.0, RearZ))
         {
             ForwardSpeed = 0.0;
+            RoadSideSpeed = ActivaSideSpeed = 0.0;
+            LateralImpactVelocity = FVector::ZeroVector;
             return;
         }
-        GroundZ = (FrontZ + RearZ) * 0.5;
+        const double AxleDistance = FrontAxle - RearAxle;
+        GroundZ = FMath::Lerp(RearZ, FrontZ, FMath::Clamp(-RearAxle / AxleDistance, 0.0, 1.0));
+        if (bActiva)
+        {
+            const double Grade = (FrontZ - RearZ) / (2.0 * ActivaAxle);
+            ActivaRoadPitch = FMath::Atan(Grade);
+            const double Rise = GroundZ + RideHeight() - Start.Z;
+            if (FMath::Abs(Rise) > 1.8)
+            {
+                ActivaBump = FMath::Clamp(Rise * 0.0035, -0.065, 0.085);
+            }
+            if (FMath::Abs(PreviousSpeed) > 15.0)
+            {
+                ForwardSpeed = FMath::Clamp(ForwardSpeed - 100.0 * ActivaGravity * Grade * Step,
+                    -Spec.ReverseSpeed, Spec.MaxSpeed);
+                if ((bBrakePressed || !HasDriver() || bActivaDown) && PreviousSpeed * ForwardSpeed <= 0.0)
+                {
+                    ForwardSpeed = 0.0;
+                }
+            }
+        }
+        else if (IsLeaningVehicle(VehicleKind))
+        {
+            const double Grade = (FrontZ - RearZ) / AxleDistance;
+            RoadPitch = FMath::FInterpTo(RoadPitch, FMath::Atan(Grade), Step, 8.0);
+        }
     }
     TargetLocation.Z = FMath::FInterpConstantTo(Start.Z, GroundZ + RideHeight(), Step, bBus ? 130.0 : 320.0);
     FHitResult Hit;
@@ -1394,7 +1881,21 @@ void ARanwarVehicle::Advance(double Step)
     if (Hit.bBlockingHit)
     {
         const FVector Incoming = (TargetLocation - Start) / FMath::Max(Step, UE_SMALL_NUMBER);
-        ResolveChassisHit(Hit, FVector(Incoming.X, Incoming.Y, 0.0), Direction, bBus, Spec.ChassisExtent.Y);
+        ResolveChassisHit(Hit, FVector(Incoming.X, Incoming.Y, 0.0), Direction, bBus,
+            Chassis->GetScaledBoxExtent().Y);
+    }
+    if (bActiva)
+    {
+        const FVector Ran = GetActorLocation() - Start;
+        const FVector RoadForward = Direction * FMath::Cos(ActivaRoadPitch) + FVector::UpVector * FMath::Sin(ActivaRoadPitch);
+        const FVector FrontDirection = RoadForward * FMath::Cos(ActivaRoadSteer) + Right * FMath::Sin(ActivaRoadSteer);
+        ActivaFrontTravel += FVector::DotProduct(Ran + Right * (ActivaYawRate * ActivaAxle * Step), FrontDirection)
+            * (bWheelLock ? 0.25 : 1.0);
+        ActivaRearTravel += FVector::DotProduct(Ran, RoadForward) * (bWheelLock ? 0.12 : 1.0);
+    }
+    else
+    {
+        UpdateRoadWheels(GetActorLocation() - Start, StartYaw, GetActorRotation().Yaw, bWheelLock);
     }
 }
 
@@ -1402,11 +1903,28 @@ void ARanwarVehicle::ResolveChassisHit(const FHitResult& Hit, const FVector& Inc
     bool bBus, double HalfWidth)
 {
     AActor* Other = Hit.GetActor();
-    const bool bVehicle = Other && (Other->IsA<ARanwarVehicle>() || Other->IsA<ARanwarTrafficCar>());
+    const FVector OtherVelocity = Other ? Other->GetVelocity() : FVector::ZeroVector;
+    ARanwarVehicle* Struck = Cast<ARanwarVehicle>(Other);
+    if (Struck && !Hit.bStartPenetrating)
+    {
+        Struck->ResolveExternalImpact(*this, Incoming, Hit.ImpactPoint, -Hit.ImpactNormal);
+    }
+    if (UsesActivaDynamics())
+    {
+        ResolveActivaHit(Other, Incoming - OtherVelocity, Hit.ImpactNormal, Hit.ImpactPoint, false);
+        if (Hit.bStartPenetrating)
+        {
+            ForwardSpeed = 0.0;
+            ActivaSideSpeed = 0.0;
+        }
+        return;
+    }
     ARanwarCharacter* Pedestrian = Cast<ARanwarCharacter>(Other);
-    const double MassShare = bVehicle ? (bBus ? 0.22 : 0.57) : Pedestrian ? 0.22 : (bBus ? 0.66 : 1.0);
-    const auto Result = ResolveRanwarVehicleImpact(Incoming, Other ? Other->GetVelocity() : FVector::ZeroVector,
-        Hit.ImpactNormal, Hit.ImpactPoint - GetActorLocation(), HalfWidth, MassShare);
+    const double OtherMass = Struck ? Struck->MovingMassKg()
+        : Pedestrian ? RanwarActivaDynamics::DefaultRiderMassKg : Other && Other->IsA<ARanwarTrafficCar>() ? 1050.0 : 0.0;
+    const auto Result = RoadImpact(Incoming, OtherVelocity, Hit.ImpactNormal, Hit.ImpactPoint - GetActorLocation(),
+        HalfWidth, MovingMassKg(), OtherMass);
+    RoadSideSpeed = 0.0;
     if (Hit.bStartPenetrating || FVector::DotProduct(Result.Velocity, Hit.ImpactNormal) < -10.0)
     {
         ForwardSpeed *= 0.22;
@@ -1420,35 +1938,208 @@ void ARanwarVehicle::ResolveChassisHit(const FHitResult& Hit, const FVector& Inc
         ImpactTurnRate = bBus ? 0.0 : Result.TurnRate;
     }
 
+    const bool bPedestrianHit = Pedestrian && Pedestrian != Driver.Get() && Result.ClosingSpeed > 260.0;
     const double Now = GetWorld()->GetTimeSeconds();
-    if (Result.ConditionLoss > 0.01f && (LastImpactActor.Get() != Other || Now - LastImpactAt >= 0.50))
+    if (!Hit.bStartPenetrating && (Result.ConditionLoss > 0.01f || bPedestrianHit)
+        && (LastImpactActor.Get() != Other || Now - LastImpactAt >= 0.50))
     {
         LastImpactAt = Now;
         LastImpactActor = Other;
         Condition = FMath::Max(0.0f, Condition - Result.ConditionLoss);
-        if (Pedestrian && Pedestrian != Driver.Get())
+        if (bPedestrianHit)
         {
             UGameplayStatics::ApplyDamage(Pedestrian, FMath::Clamp(Result.ClosingSpeed * 0.018, 0.0, 40.0),
                 GetController(), this, nullptr);
         }
-        else if (VehicleKind == ERanwarVehicleKind::Hatchback && Result.DentDepth > 1.0f)
+        else if (Result.DentDepth > 1.0f && !bBus && !IsLeaningVehicle(VehicleKind))
         {
             ApplyBodyDent(Hit, Result.DentDepth);
         }
     }
 }
 
+void ARanwarVehicle::ReceiveTrafficContact(AActor& Traffic, const FVector& IncomingVelocity,
+    const FVector& Point, const FVector& Away)
+{
+    ResolveExternalImpact(Traffic, IncomingVelocity, Point, Away);
+}
+
+double ARanwarVehicle::MovingMassKg() const
+{
+    return DriveMassKg + (HasDriver() ? RanwarActivaDynamics::DefaultRiderMassKg : 0.0)
+        + (IsCargoLoaded() ? 95.0 : 0.0);
+}
+
+void ARanwarVehicle::ResolveExternalImpact(AActor& Other, const FVector& OtherVelocity,
+    const FVector& Point, const FVector& Away)
+{
+    if (UsesActivaDynamics())
+    {
+        ResolveActivaHit(&Other, GetVelocity() - OtherVelocity, Away, Point, true);
+        return;
+    }
+    if ((IsBus() && !HasDriver()) || FMath::Abs(Away.Z) > 0.65)
+    {
+        return;
+    }
+    const double Now = GetWorld()->GetTimeSeconds();
+    if (LastImpactActor.Get() == &Other && Now - LastImpactAt < 0.30)
+    {
+        return;
+    }
+    const ARanwarVehicle* OtherVehicle = Cast<ARanwarVehicle>(&Other);
+    const FVector Offset = Point - GetActorLocation();
+    const auto Result = RoadImpact(GetVelocity(), OtherVelocity, Away, Offset, Chassis->GetScaledBoxExtent().Y,
+        MovingMassKg(), OtherVehicle ? OtherVehicle->MovingMassKg() : 1050.0);
+    if (Result.ClosingSpeed < 45.0)
+    {
+        return;
+    }
+    LastImpactActor = &Other;
+    LastImpactAt = Now;
+    Condition = FMath::Max(0.0f, Condition - Result.ConditionLoss);
+    const FVector Forward = GetActorForwardVector();
+    ForwardSpeed = FMath::Clamp(FVector::DotProduct(Result.Velocity, Forward), -DriveMaxSpeed, DriveMaxSpeed);
+    LateralImpactVelocity = FVector::VectorPlaneProject(Result.Velocity, Forward).GetClampedToMaxSize(335.0);
+    RoadSideSpeed = 0.0;
+    ImpactTurnRate = IsBus() ? 0.0 : Result.TurnRate;
+    if (Result.DentDepth > 1.0f && !IsBus() && !IsLeaningVehicle(VehicleKind))
+    {
+        FHitResult PanelHit;
+        PanelHit.ImpactPoint = Point;
+        PanelHit.ImpactNormal = Away;
+        ApplyBodyDent(PanelHit, Result.DentDepth);
+    }
+    SetActorTickEnabled(true);
+}
+
+void ARanwarVehicle::ResolveActivaHit(AActor* Other, const FVector& Relative, const FVector& Normal,
+    const FVector& Point, bool bStruck)
+{
+    if (FMath::Abs(Normal.Z) >= 0.60)
+    {
+        return;
+    }
+    const FVector Away = Normal.GetSafeNormal2D();
+    const double Closing = -FVector::DotProduct(Relative, Away) * 0.01;
+    if (Closing <= 0.22)
+    {
+        return;
+    }
+    const double Mass = MovingMassKg();
+    ARanwarCharacter* Pedestrian = Cast<ARanwarCharacter>(Other);
+    double OtherMass = Pedestrian ? 75.0 : 0.0;
+    if (const ARanwarVehicle* Vehicle = Cast<ARanwarVehicle>(Other))
+    {
+        OtherMass = Vehicle->MovingMassKg();
+    }
+    else if (Other && Other->IsA<ARanwarTrafficCar>())
+    {
+        OtherMass = 1050.0;
+    }
+    const double DeltaV = Closing * (OtherMass > 0.0 ? OtherMass / (Mass + OtherMass) : 1.0);
+    const FVector Forward = GetActorForwardVector();
+    const FVector Right = GetActorRightVector();
+    const FVector LocalPoint = GetActorTransform().InverseTransformPosition(Point);
+    const double Along = FVector::DotProduct(Away, Forward);
+    const double Side = FVector::DotProduct(Away, Right);
+    const int32 Zone = FMath::Abs(Side) > 0.64 ? (Side > 0.0 ? 2 : 3)
+        : (FMath::Abs(Along) > 0.45 ? (Along < 0.0 ? 0 : 1) : (LocalPoint.X > 0.0 ? 0 : 1));
+    if (!bStruck)
+    {
+        const FVector Before = Forward * ForwardSpeed + Right * ActivaSideSpeed;
+        const FVector After = Before - Away * FMath::Min(0.0, FVector::DotProduct(Before, Away));
+        ForwardSpeed = FVector::DotProduct(After, Forward);
+        ActivaSideSpeed = FVector::DotProduct(After, Right);
+    }
+    const double Now = GetWorld()->GetTimeSeconds();
+    if (LastImpactActor.Get() == Other && LastActivaImpactZone == Zone && Now - LastImpactAt < 0.18)
+    {
+        return;
+    }
+    const double Bounce = bStruck ? FMath::Min(DeltaV * 48.0, 320.0)
+        : FMath::Clamp((DeltaV - 1.0) * 13.0, 0.0, 155.0);
+    LateralImpactVelocity = (LateralImpactVelocity + Away * Bounce).GetClampedToMaxSize(320.0);
+    ImpactTurnRate = FMath::Clamp(ImpactTurnRate + (LocalPoint.X * Side - LocalPoint.Y * Along) * Bounce * 0.006,
+        -72.0, 72.0);
+    const double SideDelta = FMath::Abs(Side) * DeltaV;
+    const double AheadDelta = FMath::Abs(Along) * DeltaV;
+    const double KickSign = SideDelta > 0.35 ? -FMath::Sign(Side) : FMath::Sign(LocalPoint.Y);
+    ActivaRollKick = FMath::Clamp(ActivaRollKick + KickSign * FMath::DegreesToRadians(FMath::Min(34.0,
+        SideDelta * 5.2 + FMath::Min(FMath::Abs(LocalPoint.Y) * AheadDelta * 0.075, 9.0))), -0.33, 0.33);
+    const bool bFalls = SideDelta >= 3.1 || AheadDelta >= (Zone == 0 ? 7.4 : 8.5);
+    if (bFalls && !bActivaDown)
+    {
+        bActivaDown = true;
+        ActivaFallHold = 0.9;
+        ActivaFallSide = KickSign == 0.0 ? (ActivaSteering <= 0.0 ? 1.0 : -1.0) : KickSign;
+    }
+    const double Severity = FMath::Clamp((FMath::Square(DeltaV) - 6.25) / 120.0, 0.0, 0.9);
+    if (Severity >= 0.01 || bFalls)
+    {
+        LastImpactActor = Other;
+        LastImpactAt = Now;
+        LastActivaImpactZone = Zone;
+        if (Pedestrian && Pedestrian != Driver.Get())
+        {
+            UGameplayStatics::ApplyDamage(Pedestrian, FMath::Min(40.0, Closing * 1.8), GetController(), this, nullptr);
+        }
+        else
+        {
+            Condition = FMath::Max(8.0f, Condition - static_cast<float>(70.0 * Severity));
+            if (Zone >= 2 && Severity > 0.12)
+            {
+                FHitResult PanelHit;
+                PanelHit.ImpactPoint = Point;
+                PanelHit.ImpactNormal = Normal;
+                ApplyBodyDent(PanelHit, static_cast<float>(Severity * 5.0));
+            }
+        }
+    }
+    if (!HasDriver() && (bActivaDown || Bounce > 1.0))
+    {
+        SetActorTickEnabled(true);
+    }
+}
+
 void ARanwarVehicle::ApplyBodyDent(const FHitResult& Hit, float Depth)
 {
     UStaticMesh* Body = VehicleMesh->GetStaticMesh();
-    if (!Body || !Body->bAllowCPUAccess || !Body->GetRenderData() || Body->GetNumLODs() < 1)
+    const FStaticMeshRenderData* RenderData = Body && Body->bAllowCPUAccess ? Body->GetRenderData() : nullptr;
+    if (!RenderData)
+    {
+        return;
+    }
+    // Use a resident CPU-readable LOD. Cooked headless runs have no render data,
+    // and a streamed or platform-stripped LOD may still have section metadata.
+    const auto& Lods = RenderData->LODResources;
+    const int32 FirstResident = RenderData->GetCurrentFirstLODIdx(Body->GetMinLODIdx());
+    if (!Lods.IsValidIndex(FirstResident))
+    {
+        return;
+    }
+    int32 LOD = INDEX_NONE;
+    for (int32 Index = FMath::Max(1, FirstResident); Index < Lods.Num(); ++Index)
+    {
+        if (CanReadDentLod(Lods[Index]))
+        {
+            LOD = Index;
+            break;
+        }
+    }
+    if (LOD == INDEX_NONE && FirstResident == 0 && CanReadDentLod(Lods[0]))
+    {
+        LOD = 0;
+    }
+    if (LOD == INDEX_NONE)
     {
         return;
     }
     const FTransform Frame = VehicleMesh->GetComponentTransform();
     FVector Point = Frame.InverseTransformPosition(Hit.ImpactPoint);
     const FBox Bounds = Body->GetBoundingBox();
-    Point.Z = FMath::Clamp(Point.Z, Bounds.Min.Z + 34.0, Bounds.Max.Z - 48.0);
+    const bool bActiva = UsesActivaDynamics();
+    Point.Z = FMath::Clamp(Point.Z, Bounds.Min.Z + (bActiva ? 15.0 : 34.0), Bounds.Max.Z - (bActiva ? 12.0 : 48.0));
     const FVector Inward = Frame.InverseTransformVectorNoScale(Hit.ImpactNormal).GetSafeNormal2D();
     if (Inward.IsNearlyZero())
     {
@@ -1458,7 +2149,7 @@ void ARanwarVehicle::ApplyBodyDent(const FHitResult& Hit, float Depth)
         { return FVector::DistSquared(Dent.Position, Point) < 1600.0 && FVector::DotProduct(Dent.Inward, Inward) > 0.65; });
     if (Match)
     {
-        Match->Depth = FMath::Min(28.0, Match->Depth + Depth * 0.70);
+        Match->Depth = FMath::Min(bActiva ? 5.0 : 28.0, Match->Depth + Depth * 0.70);
     }
     else if (PanelDents.Num() < 4)
     {
@@ -1483,43 +2174,54 @@ void ARanwarVehicle::ApplyBodyDent(const FHitResult& Hit, float Depth)
 
     if (!DamagedBody)
     {
-        DamagedBody = NewObject<UProceduralMeshComponent>(this, TEXT("DeformedTaxiBody"));
+        DamagedBody = NewObject<UProceduralMeshComponent>(this, TEXT("DeformedVehicleBody"));
         DamagedBody->SetupAttachment(VehicleMesh);
         DamagedBody->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         DamagedBody->SetGenerateOverlapEvents(false);
+        DamagedBody->SetCanEverAffectNavigation(false);
         DamagedBody->RegisterComponent();
     }
 
-    const int32 LOD = FMath::Min(1, Body->GetNumLODs() - 1);
-    const auto& Sections = Body->GetRenderData()->LODResources[LOD].Sections;
+    const auto& Sections = Lods[LOD].Sections;
+    DamagedBody->ClearAllMeshSections();
     for (int32 Index = 0; Index < Sections.Num(); ++Index)
     {
+        if (Sections[Index].NumTriangles == 0)
+        {
+            continue;
+        }
         TArray<FVector> Positions;
         TArray<int32> Triangles;
         TArray<FVector> Normals;
         TArray<FVector2D> UVs;
         TArray<FProcMeshTangent> Tangents;
         UKismetProceduralMeshLibrary::GetSectionFromStaticMesh(Body, LOD, Index, Positions, Triangles, Normals, UVs, Tangents);
+        if (Positions.IsEmpty() || Triangles.IsEmpty())
+        {
+            continue;
+        }
         for (FVector& Vertex : Positions)
         {
-            const double LowerBody = FMath::SmoothStep(Bounds.Min.Z + 13.0, Bounds.Min.Z + 34.0, Vertex.Z);
-            const double UpperBody = 1.0 - FMath::SmoothStep(Bounds.Max.Z - 49.0, Bounds.Max.Z - 20.0, Vertex.Z);
+            const double LowerBody = FMath::SmoothStep(Bounds.Min.Z + (bActiva ? 7.0 : 13.0),
+                Bounds.Min.Z + (bActiva ? 15.0 : 34.0), Vertex.Z);
+            const double UpperBody = 1.0 - FMath::SmoothStep(Bounds.Max.Z - (bActiva ? 19.0 : 49.0),
+                Bounds.Max.Z - (bActiva ? 6.0 : 20.0), Vertex.Z);
             Vertex = FMath::Lerp(Vertex, DentRanwarVehiclePanel(Vertex, MakeArrayView(PanelDents)), LowerBody * UpperBody);
         }
         DamagedBody->CreateMeshSection(Index, Positions, Triangles, Normals, UVs, {}, Tangents, false);
         DamagedBody->SetMaterial(Index, VehicleMesh->GetMaterial(Sections[Index].MaterialIndex));
     }
-    VehicleMesh->SetVisibility(false, false);
+    VehicleMesh->SetVisibility(DamagedBody->GetNumSections() == 0, false);
 }
 
 void ARanwarVehicle::SetThrottle(float Value)
 {
-    Throttle = FMath::Clamp(Value, -1.0f, 1.0f);
+    Throttle = FMath::IsFinite(Value) ? FMath::Clamp(Value, -1.0f, 1.0f) : 0.0;
 }
 
 void ARanwarVehicle::SetSteering(float Value)
 {
-    Steering = FMath::Clamp(Value, -1.0f, 1.0f);
+    Steering = FMath::IsFinite(Value) ? FMath::Clamp(Value, -1.0f, 1.0f) : 0.0;
 }
 
 void ARanwarVehicle::Turn(float Value)
@@ -1573,7 +2275,7 @@ void ARanwarVehicle::UpdateVehicleLook(double DeltaSeconds)
     Arm->SetRelativeRotation(FRotator(CameraPitch, CameraYaw, 0.0));
 
     const FVehicleSetup& Spec = SetupFor(VehicleKind, IsDoubleDecker());
-    const double SpeedRatio = FMath::Abs(ForwardSpeed) / Spec.MaxSpeed;
+    const double SpeedRatio = FMath::Abs(ForwardSpeed) / DriveMaxSpeed;
     const float TargetBlend = static_cast<float>(FMath::SmoothStep(0.12, 0.85, SpeedRatio));
     CameraSpeedBlend = FMath::FInterpTo(CameraSpeedBlend, TargetBlend, static_cast<float>(DeltaSeconds), 3.0f);
     Arm->TargetArmLength = static_cast<float>(Spec.CameraDistance) * FMath::Lerp(SlowCameraArmScale, 1.0f, CameraSpeedBlend);
@@ -1602,16 +2304,17 @@ bool ARanwarVehicle::ShowDriver(ARanwarCharacter& Character)
     const FVector Hip = ToComponentSpace(Reference, Reference.GetRefBonePose(), HipIndex).GetLocation();
     SeatedDriver->SetRelativeScale3D(FVector(Spec.DriverScale));
     SeatedDriver->SetRelativeRotation(Orientation);
-    FVector DriverHip = VisualProfile ? VisualProfile->DriverHip : Spec.DriverHip;
-    if (VisualProfile && VehicleKind == ERanwarVehicleKind::Motorcycle)
+    FVector DriverHip = VisualProfile && !VisualProfile->DriverHip.IsNearlyZero() ? VisualProfile->DriverHip : Spec.DriverHip;
+    if (VisualProfile && VehicleKind == ERanwarVehicleKind::Motorcycle
+        && VisualProfile->GetFName() == FName(TEXT("MotorcycleVinishProfile")))
     {
         // Sit on the front half of the detailed saddle so the outer grip stays within reach at full steering lock.
         DriverHip.X += 5.0;
     }
     SeatedDriver->SetRelativeLocation(DriverHip - Orientation.RotateVector(Hip * Spec.DriverScale));
 
-    FitSeatedPose(*SeatedDriver, *Rig, VehicleKind, bMetaHuman, VisualProfile.Get(), VisualFork.Get(), VisualSteerAngle,
-        bDoubleDecker);
+    FitSeatedPose(*SeatedDriver, *Rig, VehicleKind, bMetaHuman, VisualProfile.Get(),
+        VisualProfile && VisualProfile->Fork ? VisualFork.Get() : nullptr, VisualSteerAngle, bDoubleDecker);
     SeatedDriver->SetVisibility(!bMetaHuman);
     return !bMetaHuman || Character.AttachMetaHumanRider(*VehicleMesh, *SeatedDriver);
 }
@@ -1619,14 +2322,11 @@ bool ARanwarVehicle::ShowDriver(ARanwarCharacter& Character)
 void ARanwarVehicle::RestoreDriver(ARanwarCharacter& Character, const FVector* ExitLocation)
 {
     ARanwarBus* Bus = DrivenBus.Get();
-    if (IsBus())
+    if (IsBus() && Bus)
     {
         Chassis->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-        if (Bus)
-        {
-            Bus->UpdateWheelMotion(0.0, 0.0);
-            Bus->SetDrivingVisuals(false);
-        }
+        Bus->UpdateWheelMotion(0.0, 0.0);
+        Bus->SetDrivingVisuals(false);
     }
     if (ExitLocation)
     {
@@ -1646,7 +2346,7 @@ void ARanwarVehicle::RestoreDriver(ARanwarCharacter& Character, const FVector* E
 
 bool ARanwarVehicle::FindExitLocation(const ARanwarCharacter& Character, FVector& ExitLocation) const
 {
-    if (IsBus())
+    if (IsBus() && DrivenBus.IsValid())
     {
         const ARanwarBus* Bus = DrivenBus.Get();
         return Bus && Bus->FindDriverExitLocation(Character, ExitLocation);
@@ -1752,5 +2452,53 @@ bool ARanwarVehicle::HasChassisClearance(const FVector& Location, const FQuat& R
 
 double ARanwarVehicle::RideHeight() const
 {
-    return Chassis->GetScaledBoxExtent().Z + ChassisGroundClearance;
+    const double Clearance = UsesActivaDynamics() ? 17.1 : ChassisGroundClearance;
+    return Chassis->GetScaledBoxExtent().Z + Clearance;
 }
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarRoadDynamicsTest, "AamchiMumbai.Ranwar.VehicleRoadDynamics",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::ClientContext | EAutomationTestFlags::EngineFilter)
+
+bool FRanwarRoadDynamicsTest::RunTest(const FString&)
+{
+    constexpr double TopSpeed = 2400.0;
+    constexpr double ReverseSpeed = 260.0;
+    constexpr double Launch = 420.0;
+    constexpr double Brakes = 680.0;
+    TestTrue(TEXT("Launch accelerates, rolling resistance coasts, brake slows"),
+        RoadAcceleration(0.0, 1.0, TopSpeed, ReverseSpeed, Launch, Brakes, 1.0, false) > 0.0
+        && RoadAcceleration(900.0, 0.0, TopSpeed, ReverseSpeed, Launch, Brakes, 1.0, false) < 0.0
+        && RoadAcceleration(900.0, 1.0, TopSpeed, ReverseSpeed, Launch, Brakes, 1.0, true) == -Brakes);
+    TestTrue(TEXT("Reverse input brakes before reversing"),
+        RoadAcceleration(260.0, -1.0, TopSpeed, ReverseSpeed, Launch, Brakes, 1.0, false) == -Brakes
+        && RoadAcceleration(0.0, -1.0, TopSpeed, ReverseSpeed, Launch, Brakes, 1.0, false) < 0.0);
+    TestTrue(TEXT("Full throttle balances drag at the authored limit"),
+        FMath::Abs(RoadAcceleration(TopSpeed, 1.0, TopSpeed, ReverseSpeed, Launch, Brakes, 1.0, false)) < 0.1);
+
+    const double Steer = FMath::DegreesToRadians(27.0);
+    const double Left = RoadWheelAngle(Steer, 240.0, -67.0);
+    const double Right = RoadWheelAngle(Steer, 240.0, 67.0);
+    TestTrue(TEXT("Inside front wheel turns more than the outside front wheel"), Right > Steer && Steer > Left);
+    TestTrue(TEXT("Reversing reverses yaw and wheel roll"),
+        GripLimitedYaw(340.0, Steer, 240.0, 650.0) > 0.0
+        && GripLimitedYaw(-340.0, Steer, 240.0, 650.0) < 0.0
+        && FMath::IsNearlyZero(WheelRotation(WheelRotation(0.0, 55.0, 32.0), -55.0, 32.0)));
+    TestTrue(TEXT("Cornering cannot consume more than the remaining lateral grip"),
+        FMath::Abs(2000.0 * GripLimitedYaw(2000.0, Steer, 240.0, 150.0)) <= 150.01);
+
+    const FVector Speed(1200.0, 0.0, 0.0);
+    const FVector Away(-1.0, 0.0, 0.0);
+    const FVector Contact(145.0, 45.0, 0.0);
+    const FRanwarVehicleImpact Heavy = RoadImpact(Speed, FVector::ZeroVector, Away, Contact, 80.0, 980.0, 160.0);
+    const FRanwarVehicleImpact Light = RoadImpact(Speed, FVector::ZeroVector, Away, Contact, 38.0, 160.0, 980.0);
+    const FRanwarVehicleImpact Wall = RoadImpact(Speed, FVector::ZeroVector, Away, Contact, 80.0, 980.0, 0.0);
+    TestTrue(TEXT("A lighter vehicle receives a greater speed change and damage"),
+        Heavy.Velocity.X > Light.Velocity.X && Light.ConditionLoss > Heavy.ConditionLoss);
+    TestTrue(TEXT("A solid obstacle rebounds and damages a car at road speed"),
+        Wall.Velocity.X < 0.0 && Wall.ConditionLoss > 15.0f && Wall.DentDepth > 2.0f);
+    return true;
+}
+#endif

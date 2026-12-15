@@ -80,14 +80,15 @@ def build_best_bus_stop(collection, cfg):
     col_obj["bandra_section"] = "collision"
     col_obj["bandra_collision"] = True
 
-    if variant == "compact_pole":
+    if variant == "compact_pole" or cfg.get("skip_bay_markings"):
         return [vis_obj, col_obj]
 
-    # Separate paper-flush (+4 mm) yellow Mumbai BUS STOP road-bay markings in `ground` (shadow-free!)
+    # Separate Z-fighting-free yellow Mumbai BUS STOP road-bay markings in `ground` (shadow-free!)
+    # Elevated +17..19 mm cleanly above local asphalt (0.015 m foundation Hill Rd / 0.047 m B.J. Rd)!
     bm_bay = bmesh.new()
     uv_bay = bm_bay.loops.layers.uv.new("UVMap")
     bay_mat = pbr("V1_mat_best_bay_paint", (0.88, 0.68, 0.08), 0.84)
-    bay_z = 0.004
+    bay_z = float(cfg.get("bay_z", 0.066 if gz > 140.0 else 0.032))
     for qpts in (
         ((-5.20, -4.60, bay_z), (5.00, -4.60, bay_z), (5.00, -4.44, bay_z), (-5.20, -4.44, bay_z)),
         ((-5.20, -4.60, bay_z), (-5.04, -4.60, bay_z), (-5.04, -1.30, bay_z), (-5.20, -1.30, bay_z)),
@@ -120,9 +121,9 @@ DEFAULT_BANDRA_STOPS = (
         "header_tex": "best_stop_header_st_peters.png",
         "routes_tex": "best_stop_routes_st_peters.png",
         "advert_tex": "best_stop_advert_st_peters.png",
-        # Faces directly OUT onto Hill Road westbound (-X)! Cleanly seated on St. Peter's sidewalk!
-        "game_xz": (16.4, -352.0),
-        "yaw_deg": -86.0,
+        # Faces directly OUT onto straight real-world Hill Road westbound (-X)! Flush with St. Peter's sidewalk!
+        "game_xz": (17.2, -351.8),
+        "yaw_deg": -86.6,
     },
     {
         "slug": "bandstand",

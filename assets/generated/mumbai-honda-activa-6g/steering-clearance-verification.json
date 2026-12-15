@@ -1,791 +1,1228 @@
 {
-  "status": "pass",
   "asset": "mumbai-honda-activa-6g",
-  "blender_version": "5.3.0",
-  "method": "BVH overlap on tessellated, modifier-evaluated named parts retained in the rebuilt Blender artifact. Parts were transformed about the exported steering pivot and caster axis at rest suspension.",
+  "status": "pass",
+  "sha256": "daadd7f3564f4694932ad7b5735fc50367fc4eec0a2061ac82a9da84f440a631",
+  "blender_sha256": "4d387070faa2a7d6038bb1a83be1b46697ae5228976d3fbc0403685e15a8032e",
+  "method": "Exact retained source triangles matched to packed GLB coordinates, evaluated at 61 sampled angles at rest suspension.",
   "scope": {
-    "angles_deg": [
-      -30,
-      -29,
-      -28,
-      -27,
-      -26,
-      -25,
-      -24,
-      -23,
-      -22,
-      -21,
-      -20,
-      -19,
-      -18,
-      -17,
-      -16,
-      -15,
-      -14,
-      -13,
-      -12,
-      -11,
-      -10,
-      -9,
-      -8,
-      -7,
-      -6,
-      -5,
-      -4,
-      -3,
-      -2,
-      -1,
-      0,
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14,
-      15,
-      16,
-      17,
-      18,
-      19,
-      20,
-      21,
-      22,
-      23,
-      24,
-      25,
-      26,
-      27,
-      28,
-      29,
-      30
+    "fixed_parts": [
+      "Apron | center nose molded cover",
+      "Apron | recessed dark front wheelhouse liner",
+      "Apron | LH stamped steel shoulder",
+      "Apron | LH center-cover blind shut line",
+      "Apron | LH rolled painted arch hem",
+      "Apron | LH molded inner arch return",
+      "Apron | LH painted rear edge flange",
+      "Apron | LH dark shoulder return",
+      "Apron | LH liner seam",
+      "Apron | LH charcoal garnish pocket",
+      "Apron | LH black garnish vane 1",
+      "Apron | LH black garnish vane 2",
+      "Apron | LH chrome garnish eyebrow",
+      "Apron | RH stamped steel shoulder",
+      "Apron | RH center-cover blind shut line",
+      "Apron | RH rolled painted arch hem",
+      "Apron | RH molded inner arch return",
+      "Apron | RH painted rear edge flange",
+      "Apron | RH dark shoulder return",
+      "Apron | RH liner seam",
+      "Apron | RH charcoal garnish pocket",
+      "Apron | RH black garnish vane 1",
+      "Apron | RH black garnish vane 2",
+      "Apron | RH chrome garnish eyebrow",
+      "Apron | fixed molded upper return",
+      "Apron | rider-facing molded leg shield",
+      "Apron | molded inner leg shield side return",
+      "Apron | recessed inner plastic stiffener",
+      "Apron | molded inner leg shield side return.001",
+      "Apron | recessed inner plastic stiffener.001",
+      "Apron | tapered fixed steering-head collar",
+      "Apron | stationary steering-head shoulder cover",
+      "Apron | front registration plate support",
+      "Apron | front registration plate support.001",
+      "Apron | front registration plate holder",
+      "Apron | private Maharashtra front plate",
+      "Floorboard | bound painted sill shell",
+      "Floorboard | recessed wheel-facing closeout",
+      "Floorboard | painted forward wing closeout",
+      "Floorboard | painted forward wing closeout.001",
+      "Floorboard | black molded rider tread",
+      "Floorboard | moulded raised outer edge",
+      "Floorboard | raised transverse tread",
+      "Floorboard | raised transverse tread.001",
+      "Floorboard | raised transverse tread.002",
+      "Floorboard | raised transverse tread.003",
+      "Floorboard | raised transverse tread.004",
+      "Floorboard | raised transverse tread.005",
+      "Floorboard | raised transverse tread.006",
+      "Floorboard | raised transverse tread.007",
+      "Floorboard | raised transverse tread.008",
+      "Floorboard | raised transverse tread.009",
+      "Floorboard | raised transverse tread.010",
+      "Floorboard | moulded raised outer edge.001",
+      "Floorboard | raised transverse tread.011",
+      "Floorboard | raised transverse tread.012",
+      "Floorboard | raised transverse tread.013",
+      "Floorboard | raised transverse tread.014",
+      "Floorboard | raised transverse tread.015",
+      "Floorboard | raised transverse tread.016",
+      "Floorboard | raised transverse tread.017",
+      "Floorboard | raised transverse tread.018",
+      "Floorboard | raised transverse tread.019",
+      "Floorboard | raised transverse tread.020",
+      "Floorboard | raised transverse tread.021"
     ],
-    "sample_count": 61,
-    "fixed_part_count": 63,
-    "fixed_part_names": [
-      "Apron | center nose molded cover \u00b7 editable",
-      "Apron | recessed dark front wheelhouse liner \u00b7 editable",
-      "Apron | LH stamped steel shoulder \u00b7 editable",
-      "Apron | LH center-cover blind shut line \u00b7 editable",
-      "Apron | LH rolled painted arch hem \u00b7 editable",
-      "Apron | LH molded inner arch return \u00b7 editable",
-      "Apron | LH painted rear edge flange \u00b7 editable",
-      "Apron | LH dark shoulder return \u00b7 editable",
-      "Apron | LH liner seam \u00b7 editable",
-      "Apron | LH charcoal garnish pocket \u00b7 editable",
-      "Apron | LH black garnish vane 1 \u00b7 editable",
-      "Apron | LH black garnish vane 2 \u00b7 editable",
-      "Apron | LH chrome garnish eyebrow \u00b7 editable",
-      "Apron | RH stamped steel shoulder \u00b7 editable",
-      "Apron | RH center-cover blind shut line \u00b7 editable",
-      "Apron | RH rolled painted arch hem \u00b7 editable",
-      "Apron | RH molded inner arch return \u00b7 editable",
-      "Apron | RH painted rear edge flange \u00b7 editable",
-      "Apron | RH dark shoulder return \u00b7 editable",
-      "Apron | RH liner seam \u00b7 editable",
-      "Apron | RH charcoal garnish pocket \u00b7 editable",
-      "Apron | RH black garnish vane 1 \u00b7 editable",
-      "Apron | RH black garnish vane 2 \u00b7 editable",
-      "Apron | RH chrome garnish eyebrow \u00b7 editable",
-      "Apron | fixed molded upper return \u00b7 editable",
-      "Apron | rider-facing molded leg shield \u00b7 editable",
-      "Apron | molded inner leg shield side return \u00b7 editable",
-      "Apron | recessed inner plastic stiffener \u00b7 editable",
-      "Apron | molded inner leg shield side return.001 \u00b7 editable",
-      "Apron | recessed inner plastic stiffener.001 \u00b7 editable",
-      "Apron | front registration plate support \u00b7 editable",
-      "Apron | front registration plate support.001 \u00b7 editable",
-      "Apron | front registration plate holder \u00b7 editable",
-      "Apron | private Maharashtra front plate \u00b7 editable",
-      "Floorboard | bound painted sill shell \u00b7 editable",
-      "Floorboard | recessed wheel-facing closeout \u00b7 editable",
-      "Floorboard | painted forward wing closeout \u00b7 editable",
-      "Floorboard | painted forward wing closeout.001 \u00b7 editable",
-      "Floorboard | black molded rider tread \u00b7 editable",
-      "Floorboard | moulded raised outer edge \u00b7 editable",
-      "Floorboard | raised transverse tread \u00b7 editable",
-      "Floorboard | raised transverse tread.001 \u00b7 editable",
-      "Floorboard | raised transverse tread.002 \u00b7 editable",
-      "Floorboard | raised transverse tread.003 \u00b7 editable",
-      "Floorboard | raised transverse tread.004 \u00b7 editable",
-      "Floorboard | raised transverse tread.005 \u00b7 editable",
-      "Floorboard | raised transverse tread.006 \u00b7 editable",
-      "Floorboard | raised transverse tread.007 \u00b7 editable",
-      "Floorboard | raised transverse tread.008 \u00b7 editable",
-      "Floorboard | raised transverse tread.009 \u00b7 editable",
-      "Floorboard | raised transverse tread.010 \u00b7 editable",
-      "Floorboard | moulded raised outer edge.001 \u00b7 editable",
-      "Floorboard | raised transverse tread.011 \u00b7 editable",
-      "Floorboard | raised transverse tread.012 \u00b7 editable",
-      "Floorboard | raised transverse tread.013 \u00b7 editable",
-      "Floorboard | raised transverse tread.014 \u00b7 editable",
-      "Floorboard | raised transverse tread.015 \u00b7 editable",
-      "Floorboard | raised transverse tread.016 \u00b7 editable",
-      "Floorboard | raised transverse tread.017 \u00b7 editable",
-      "Floorboard | raised transverse tread.018 \u00b7 editable",
-      "Floorboard | raised transverse tread.019 \u00b7 editable",
-      "Floorboard | raised transverse tread.020 \u00b7 editable",
-      "Floorboard | raised transverse tread.021 \u00b7 editable"
-    ],
-    "moving": {
-      "front_wheel": {
-        "part_count": 76,
-        "triangle_count": 9912
-      },
-      "front_fender": {
-        "part_count": 5,
-        "triangle_count": 4556
-      }
+    "moving_parts": {
+      "cowl_and_optics": [
+        "Headlamp | integral center lens and optical reflector",
+        "Headlamp | narrow dark lens surround",
+        "Headlamp | smoked eyebrow dividing the LED chambers",
+        "Headlamp | clear upper running-light prism",
+        "Headlamp | paired silver lower reflector chambers",
+        "Headlamp | engraved clear reflector fluting",
+        "Headlamp | engraved clear reflector fluting.001",
+        "Headlamp | engraved clear reflector fluting.002",
+        "Headlamp | engraved clear reflector fluting.003",
+        "Headlamp | engraved clear reflector fluting.004",
+        "Headlamp | engraved clear reflector fluting.005",
+        "Headlamp | paired silver lower reflector chambers.001",
+        "Headlamp | engraved clear reflector fluting.006",
+        "Headlamp | engraved clear reflector fluting.007",
+        "Headlamp | engraved clear reflector fluting.008",
+        "Headlamp | engraved clear reflector fluting.009",
+        "Headlamp | engraved clear reflector fluting.010",
+        "Headlamp | engraved clear reflector fluting.011",
+        "Handlebar | main molded hood with dipped LED brow",
+        "Handlebar | painted lower lens sill",
+        "Handlebar | rear black cockpit case",
+        "Handlebar | tucked black underside",
+        "Handlebar | short steering neck boot",
+        "Handlebar | closed painted wing return",
+        "Handlebar | closed painted wing return.001",
+        "Handlebar | deep optics mounting tray",
+        "Handlebar | clear swept indicator lens",
+        "Handlebar | compressed indicator seal",
+        "Handlebar | amber reflector behind clear signal lens",
+        "Handlebar | horizontal clear indicator prism",
+        "Handlebar | horizontal clear indicator prism.001",
+        "Handlebar | horizontal clear indicator prism.002",
+        "Handlebar | horizontal clear indicator prism.003",
+        "Handlebar | horizontal clear indicator prism.004",
+        "Handlebar | clear swept indicator lens.001",
+        "Handlebar | compressed indicator seal.001",
+        "Handlebar | amber reflector behind clear signal lens.001",
+        "Handlebar | horizontal clear indicator prism.005",
+        "Handlebar | horizontal clear indicator prism.006",
+        "Handlebar | horizontal clear indicator prism.007",
+        "Handlebar | horizontal clear indicator prism.008",
+        "Handlebar | horizontal clear indicator prism.009",
+        "Handlebar | steel end beneath switchgear",
+        "Handlebar | textured switchgear",
+        "Handlebar | beam or starter thumb switch",
+        "Handlebar | molded rubber hand grip",
+        "Handlebar | grip reinforcement rib",
+        "Handlebar | grip reinforcement rib.001",
+        "Handlebar | grip reinforcement rib.002",
+        "Handlebar | grip reinforcement rib.003",
+        "Handlebar | grip reinforcement rib.004",
+        "Handlebar | grip reinforcement rib.005",
+        "Handlebar | grip reinforcement rib.006",
+        "Handlebar | grip reinforcement rib.007",
+        "Handlebar | sculpted brake lever",
+        "Handlebar | brake lever rounded end",
+        "Mirror | black stalk with a formed outer bend",
+        "Mirror | rubber seating collar",
+        "Mirror | angular ABS shell and formed retention lip",
+        "Mirror | inset reflective glass",
+        "Mirror | black glass retaining seam",
+        "Mirror | molded rear strengthening crease",
+        "Handlebar | steel end beneath switchgear.001",
+        "Handlebar | textured switchgear.001",
+        "Handlebar | beam or starter thumb switch.001",
+        "Handlebar | molded rubber hand grip.001",
+        "Handlebar | grip reinforcement rib.008",
+        "Handlebar | grip reinforcement rib.009",
+        "Handlebar | grip reinforcement rib.010",
+        "Handlebar | grip reinforcement rib.011",
+        "Handlebar | grip reinforcement rib.012",
+        "Handlebar | grip reinforcement rib.013",
+        "Handlebar | grip reinforcement rib.014",
+        "Handlebar | grip reinforcement rib.015",
+        "Handlebar | sculpted brake lever.001",
+        "Handlebar | brake lever rounded end.001",
+        "Mirror | black stalk with a formed outer bend.001",
+        "Mirror | rubber seating collar.001",
+        "Mirror | angular ABS shell and formed retention lip.001",
+        "Mirror | inset reflective glass.001",
+        "Mirror | black glass retaining seam.001",
+        "Mirror | molded rear strengthening crease.001",
+        "Instruments | molded rim around the analog speedometer and fuel dial",
+        "Instruments | black meter-cover gasket",
+        "Instruments | original painted analog dial artwork",
+        "Instruments | resting speedometer needle",
+        "Instruments | fuel-gauge needle",
+        "Instruments | press-fit needle hub",
+        "Instruments | press-fit needle hub.001"
+      ],
+      "front_wheel": [
+        "Rounded scooter tire with a sealed bead and open center",
+        "Pressed steel rim barrel",
+        "Dark wheel pocket behind the pierced face",
+        "Stamped and pierced wheel disc",
+        "Rolled rim flange",
+        "Brake drum hub",
+        "Hub retaining hex head",
+        "Hub retaining hex head.001",
+        "Hub retaining hex head.002",
+        "Dark wheel pocket behind the pierced face.001",
+        "Stamped and pierced wheel disc.001",
+        "Rolled rim flange.001",
+        "Brake drum hub.001",
+        "Hub retaining hex head.003",
+        "Hub retaining hex head.004",
+        "Hub retaining hex head.005",
+        "Directional molded tread sipe",
+        "Directional molded tread sipe.001",
+        "Directional molded tread sipe.002",
+        "Directional molded tread sipe.003",
+        "Directional molded tread sipe.004",
+        "Directional molded tread sipe.005",
+        "Directional molded tread sipe.006",
+        "Directional molded tread sipe.007",
+        "Directional molded tread sipe.008",
+        "Directional molded tread sipe.009",
+        "Directional molded tread sipe.010",
+        "Directional molded tread sipe.011",
+        "Directional molded tread sipe.012",
+        "Directional molded tread sipe.013",
+        "Directional molded tread sipe.014",
+        "Directional molded tread sipe.015",
+        "Directional molded tread sipe.016",
+        "Directional molded tread sipe.017",
+        "Directional molded tread sipe.018",
+        "Directional molded tread sipe.019",
+        "Directional molded tread sipe.020",
+        "Directional molded tread sipe.021",
+        "Directional molded tread sipe.022",
+        "Directional molded tread sipe.023",
+        "Directional molded tread sipe.024",
+        "Directional molded tread sipe.025",
+        "Directional molded tread sipe.026",
+        "Directional molded tread sipe.027",
+        "Directional molded tread sipe.028",
+        "Directional molded tread sipe.029",
+        "Directional molded tread sipe.030",
+        "Directional molded tread sipe.031",
+        "Directional molded tread sipe.032",
+        "Directional molded tread sipe.033",
+        "Directional molded tread sipe.034",
+        "Directional molded tread sipe.035",
+        "Directional molded tread sipe.036",
+        "Directional molded tread sipe.037",
+        "Directional molded tread sipe.038",
+        "Directional molded tread sipe.039",
+        "Directional molded tread sipe.040",
+        "Directional molded tread sipe.041",
+        "Directional molded tread sipe.042",
+        "Directional molded tread sipe.043",
+        "Directional molded tread sipe.044",
+        "Directional molded tread sipe.045",
+        "Directional molded tread sipe.046",
+        "Directional molded tread sipe.047",
+        "Directional molded tread sipe.048",
+        "Directional molded tread sipe.049",
+        "Directional molded tread sipe.050",
+        "Directional molded tread sipe.051",
+        "Directional molded tread sipe.052",
+        "Directional molded tread sipe.053",
+        "Directional molded tread sipe.054",
+        "Directional molded tread sipe.055",
+        "Directional molded tread sipe.056",
+        "Directional molded tread sipe.057",
+        "Directional molded tread sipe.058",
+        "Directional molded tread sipe.059"
+      ],
+      "front_mudguard": [
+        "Mudguard | pressed front fender",
+        "Mudguard | folded edge lip",
+        "Mudguard | front fork fastener",
+        "Mudguard | folded edge lip.001",
+        "Mudguard | front fork fastener.001"
+      ]
     },
-    "included_shell_modifiers": "Same fairing closure, solidify, bevel and mesh evaluation as final export.",
-    "excluded_head_connections": [
-      "Steering shaft/fixed head tube, upper yoke inside the stationary cover, and integral cowl/boot joins form intended mechanical or trim overlaps; excluded from the wheel/fender versus body gate.",
-      "Static steering collar/shoulder enclosure, registration details, and knee fittings lie above the wheel/fender test envelope."
-    ],
-    "limitations": [
-      "Discrete one-degree samples at rest suspension. This receipt does not establish continuous swept solid or production suspension travel.",
-      "Seven supplementary vertex-to-surface distances are sampled clearances, not certified global surface separation."
-    ]
+    "exclusion": "Internal shaft and flexible cable, which can project through the trim at their fitted joins."
   },
+  "steering_axis_blender": [
+    -0.4617486000061035,
+    0.0,
+    0.8870108127593994
+  ],
   "pivot_blender_m": [
     0.2465038299560547,
     0.0,
     0.875
   ],
-  "axis_blender": [
-    -0.4617486000061035,
-    0.0,
-    0.8870108127593994
-  ],
-  "exported_glb": {
-    "file": "MumbaiHondaActiva6G.glb",
-    "bytes": 16492176,
-    "sha256": "b8be6d95ac6c606ad0df67cca80a74af21424b6b4095095323474e7f8913fbbe",
-    "rotation_channels_checked": {
-      "Ride": [
-        "Body",
-        "FrontWheel",
-        "RearWheel",
-        "Root",
-        "Seat",
-        "Steer"
-      ],
-      "Steering": [
-        "Body",
-        "FrontWheel",
-        "RearWheel",
-        "Root",
-        "Seat",
-        "Steer"
-      ]
+  "packed_position_matches": {
+    "fixed_front_body": {
+      "matched_vertices": 23236,
+      "max_error_m": 0.0
     },
-    "steering_pivot_blender_m": [
-      0.2465038299560547,
-      0.0,
-      0.875
-    ]
-  },
-  "editable_blend_source": {
-    "file": "MumbaiHondaActiva6G.blend",
-    "sha256": "6623e6cb7631569def0379f9a36167be7f40f032a2daa30acc354fc13e3d3083"
-  },
-  "packed_render_geometry": {
-    "stationary_apron_and_floorboard": {
-      "glb_mesh": "Body_Mesh",
-      "source_vertices": 19620,
-      "position_matches_max_error_m": 0.0
+    "cowl_and_optics": {
+      "matched_vertices": 9282,
+      "max_error_m": 0.0
+    },
+    "front_mudguard": {
+      "matched_vertices": 2288,
+      "max_error_m": 0.0
     },
     "front_wheel": {
-      "glb_mesh": "FrontWheel_Mesh",
-      "source_vertices": 5072,
-      "position_matches_max_error_m": 0.0
-    },
-    "front_fender": {
-      "glb_mesh": "Steer_Mesh",
-      "source_vertices": 2288,
-      "position_matches_max_error_m": 0.0
+      "matched_vertices": 5072,
+      "max_error_m": 0.0
     }
   },
-  "wheel_against_fender_intersecting_triangle_pairs": 0,
-  "source": [
-    {
-      "file": "build_mumbai_honda_activa_6g.py",
-      "sha256": "25cfec7574ac75e06cc4dd7785a40ee5a6f38ed34ee4d23b93757f2e1cdd4b85"
+  "min_sampled_vertex_to_surface_m": {
+    "cowl_and_optics": 0.009019,
+    "front_wheel": 0.037716,
+    "front_mudguard": 0.012493
+  },
+  "front_profile_dimensions_mm": {
+    "part_bounds": {
+      "painted_apron_crown": {
+        "x_mm": [
+          330.0,
+          403.865
+        ],
+        "width_mm": 206.0,
+        "z_mm": [
+          916.676,
+          937.0
+        ]
+      },
+      "cowl_sill": {
+        "x_mm": [
+          313.384,
+          442.0
+        ],
+        "width_mm": 390.0,
+        "z_mm": [
+          961.0,
+          1009.176
+        ]
+      },
+      "central_lens": {
+        "x_mm": [
+          421.206,
+          449.46
+        ],
+        "width_mm": 201.56,
+        "z_mm": [
+          973.629,
+          1066.108
+        ]
+      }
     },
-    {
-      "file": "honda_activa_6g_geometry.py",
-      "sha256": "2a6a032e35486188c5db84352c30c8f30e6f6302d7494d5451b507f1717eea34"
+    "crown_mm": 937.0,
+    "lens_to_crown_z_difference_mm": 36.629,
+    "sill_to_crown_z_difference_mm": 24.0,
+    "previous": {
+      "crown_mm": 884.0,
+      "painted_return_width_mm": 136.0,
+      "lens_to_crown_z_difference_mm": 89.6,
+      "sill_to_crown_z_difference_mm": 77.0
     }
-  ],
+  },
   "poses": [
     {
-      "steering_deg": -30,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.037716
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.012493
+      "angle_deg": -30,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.037716
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.012493
+        }
       }
     },
     {
-      "steering_deg": -29,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -29,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -28,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -28,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -27,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -27,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -26,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -26,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -25,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -25,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.045993
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.021426
+        }
       }
     },
     {
-      "steering_deg": -24,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -24,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -23,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -23,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -22,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -22,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -21,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -21,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -20,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.054657
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.030049
+      "angle_deg": -20,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.054657
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.030049
+        }
       }
     },
     {
-      "steering_deg": -19,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -19,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -18,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -18,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -17,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -17,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -16,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -16,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -15,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -15,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.059631
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.039183
+        }
       }
     },
     {
-      "steering_deg": -14,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -14,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -13,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -13,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -12,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -12,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -11,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -11,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -10,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.058302
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.048753
+      "angle_deg": -10,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.058302
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.048753
+        }
       }
     },
     {
-      "steering_deg": -9,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -9,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -8,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -8,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -7,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -7,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -6,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -6,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -5,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -5,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.057603
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.049225
+        }
       }
     },
     {
-      "steering_deg": -4,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -4,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -3,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -3,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -2,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -2,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": -1,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": -1,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 0,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.058247
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.049
+      "angle_deg": 0,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.058247
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.049
+        }
       }
     },
     {
-      "steering_deg": 1,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 1,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 2,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 2,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 3,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 3,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 4,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 4,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 5,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 5,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.057603
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.049225
+        }
       }
     },
     {
-      "steering_deg": 6,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 6,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 7,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 7,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 8,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 8,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 9,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 9,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 10,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.058302
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.048753
+      "angle_deg": 10,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.058302
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.048753
+        }
       }
     },
     {
-      "steering_deg": 11,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 11,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 12,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 12,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 13,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 13,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 14,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 14,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 15,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 15,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.059631
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.039183
+        }
       }
     },
     {
-      "steering_deg": 16,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 16,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 17,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 17,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 18,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 18,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 19,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 19,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 20,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.054993
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.030049
+      "angle_deg": 20,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.054993
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.030049
+        }
       }
     },
     {
-      "steering_deg": 21,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 21,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 22,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 22,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 23,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 23,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 24,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 24,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 25,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 25,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.046541
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.021426
+        }
       }
     },
     {
-      "steering_deg": 26,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 26,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 27,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 27,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 28,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 28,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 29,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0
+      "angle_deg": 29,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0
+        },
+        "front_wheel": {
+          "triangle_crossings": 0
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0
+        }
       }
     },
     {
-      "steering_deg": 30,
-      "front_wheel": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.038071
-      },
-      "front_fender": {
-        "intersecting_triangle_pairs": 0,
-        "nearest_vertex_to_surface_sample_m": 0.012493
+      "angle_deg": 30,
+      "parts": {
+        "cowl_and_optics": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.009019
+        },
+        "front_wheel": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.038071
+        },
+        "front_mudguard": {
+          "triangle_crossings": 0,
+          "vertex_to_surface_m": 0.012493
+        }
       }
     }
   ]

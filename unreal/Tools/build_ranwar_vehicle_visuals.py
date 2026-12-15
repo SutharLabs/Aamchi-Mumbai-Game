@@ -9,9 +9,6 @@ import math
 from pathlib import Path
 import struct
 
-from PIL import Image
-
-
 APPROVED = {
     "Scooter": ("scooter.glb", "a52d8983c3ac2ad1a54ff88b762ff32e6b8a14cc95f78fc47b195090aab2675a"),
     "Motorcycle": ("street-motorcycle.glb", "7b36e3aab8a8cc908fad10ae58e3f6e23c5eaeed522a665953c1acfef3245631"),
@@ -24,6 +21,7 @@ PARTS = {
 }
 ATTRIBUTES = {"POSITION": "VEC3", "NORMAL": "VEC3", "TANGENT": "VEC4", "TEXCOORD_0": "VEC2"}
 ACCESSOR_FORMATS = {(5126, "VEC2"): "2f", (5126, "VEC3"): "3f", (5126, "VEC4"): "4f",
+                    (5121, "VEC4"): "4B", (5123, "VEC4"): "4H",
                     (5123, "SCALAR"): "H", (5125, "SCALAR"): "I"}
 IDENTITY = (0.0, 0.0, 0.0, 1.0)
 
@@ -121,6 +119,8 @@ class SourceModel:
                 yield from (self.world(name, point) for point in self.values(primitive["attributes"]["POSITION"]))
 
     def texture(self, index):
+        from PIL import Image
+
         texture = self.content["textures"][index]
         record = self.content["images"][texture["source"]]
         view = self.content["bufferViews"][record["bufferView"]]
@@ -182,7 +182,7 @@ class PartFile:
     def add_geometry(self, material, attributes, triangles):
         primitive = {"attributes": {attribute: self.accessor(attributes[attribute], shape, 34962,
                                                               bounds=attribute == "POSITION")
-                                    for attribute, shape in ATTRIBUTES.items()},
+                                    for attribute, shape in ATTRIBUTES.items() if attribute in attributes},
                      "indices": self.accessor(triangles, "SCALAR", 34963), "material": material, "mode": 4}
         self.document["meshes"][0]["primitives"].append(primitive)
 
@@ -207,6 +207,8 @@ def is_palette_material(material):
 
 
 def make_palette(destination, entries):
+    from PIL import Image
+
     grid = math.ceil(math.sqrt(len(entries)))
     size = 32 if grid <= 4 else 64
     paint = Image.new("RGB", (size, size))

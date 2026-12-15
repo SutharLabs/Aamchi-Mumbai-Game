@@ -66,11 +66,51 @@ def ensure_kit_materials():
         for name, rgba in EXTRA_WALL_TINTS.items():
             clone_tinted_wall(name, base_wall, rgba)
 
+    # Upgrade legacy mat_L2_roof_clay in-place so ALL Bandra pitched clay roofs inherit our photorealistic
+    # Mangalore terracotta tile + monsoon lichen albedo & normal maps!
+    clay_mat = pbr(
+        "V1_mat_bandra_roof_clay", (1.0, 1.0, 1.0), 0.86,
+        tex="bandra_clay_tile.png", normal="bandra_clay_tile_normal.png", normal_strength=0.90,
+    )
+    legacy_clay = bpy.data.materials.get("mat_L2_roof_clay")
+    if legacy_clay and legacy_clay.use_nodes:
+        nt = legacy_clay.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        bsdf.inputs["Roughness"].default_value = 0.86
+        nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+        tex_dir = Path(__file__).with_name("tex")
+        tc = nt.nodes.new("ShaderNodeTexImage")
+        tc.image = bpy.data.images.load(str(tex_dir / "bandra_clay_tile.png"), check_existing=True)
+        nt.links.new(tc.outputs["Color"], bsdf.inputs["Base Color"])
+        tn = nt.nodes.new("ShaderNodeTexImage")
+        tn.image = bpy.data.images.load(str(tex_dir / "bandra_clay_tile_normal.png"), check_existing=True)
+        tn.image.colorspace_settings.name = "Non-Color"
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = 0.90
+        nt.links.new(tn.outputs["Color"], nm.inputs["Color"])
+        nt.links.new(nm.outputs["Normal"], bsdf.inputs["Normal"])
+        clay_mat = legacy_clay
+
     mats = {
-        "roof_clay": bpy.data.materials.get("mat_L2_roof_clay")
-            or pbr("V1_mat_bandra_roof_clay", (0.68, 0.27, 0.17), 0.88),
-        "ridge_clay": pbr("V1_mat_bandra_ridge_clay", (0.52, 0.19, 0.12), 0.86),
-        "eave_wood": pbr("V1_mat_bandra_eave_wood", (0.28, 0.18, 0.12), 0.82),
+        "roof_clay": clay_mat,
+        "ridge_clay": pbr(
+            "V1_mat_bandra_ridge_clay", (0.76, 0.34, 0.22), 0.82,
+            tex="bandra_clay_tile.png", normal="bandra_clay_tile_normal.png", normal_strength=0.75,
+        ),
+        "eave_wood": pbr(
+            "V1_mat_bandra_eave_wood", (1.0, 1.0, 1.0), 0.76,
+            tex="bandra_bargeboard_teak.png", normal="bandra_bargeboard_teak_normal.png", normal_strength=0.85,
+        ),
+        "soffit_wood": pbr(
+            "V1_mat_bandra_soffit_wood", (0.72, 0.64, 0.56), 0.84,
+            tex="bandra_bargeboard_teak.png", normal="bandra_bargeboard_teak_normal.png", normal_strength=0.65,
+        ),
+        "gable_plaster": pbr(
+            "V1_mat_bandra_gable_plaster", (1.0, 1.0, 1.0), 0.90,
+            tex="bandra_gable_plaster.png", normal="bandra_gable_plaster_normal.png", normal_strength=0.85,
+        ),
         "cornice": pbr("V1_mat_bandra_cornice_cream", (0.86, 0.81, 0.71), 0.88),
         "plinth": pbr("V1_mat_bandra_plinth_dark", (0.68, 0.64, 0.58), 0.88),
         "awning_tin": pbr("V1_mat_bandra_awning_tin", (0.48, 0.52, 0.55), 0.58, metal=0.35),
@@ -164,8 +204,9 @@ def add_box(bm, uv_layer, p_a, p_b, n_out, z0, z1, d0, d1, mat_idx):
     b0 = (bx + nx * d0, by + ny * d0)
     a1 = (ax + nx * d1, ay + ny * d1)
     b1 = (bx + nx * d1, by + ny * d1)
-    # Front, top, bottom, left cap, right cap
+    # Front, back, top, bottom, left cap, right cap (all 6 faces closed with outward winding!)
     add_quad_uv(bm, uv_layer, ((a1[0], a1[1], z0), (b1[0], b1[1], z0), (b1[0], b1[1], z1), (a1[0], a1[1], z1)), mat_idx)
+    add_quad_uv(bm, uv_layer, ((b0[0], b0[1], z0), (a0[0], a0[1], z0), (a0[0], a0[1], z1), (b0[0], b0[1], z1)), mat_idx)
     add_quad_uv(bm, uv_layer, ((a0[0], a0[1], z1), (b0[0], b0[1], z1), (b1[0], b1[1], z1), (a1[0], a1[1], z1)), mat_idx)
     add_quad_uv(bm, uv_layer, ((a1[0], a1[1], z0), (b1[0], b1[1], z0), (b0[0], b0[1], z0), (a0[0], a0[1], z0)), mat_idx)
     add_quad_uv(bm, uv_layer, ((a0[0], a0[1], z0), (a1[0], a1[1], z0), (a1[0], a1[1], z1), (a0[0], a0[1], z1)), mat_idx)
@@ -204,6 +245,234 @@ def oriented_bbox_2d(ring_xy):
     cv = 0.5 * (pv.min() + pv.max())
     center = best_u * cu + best_v * cv
     return center, best_u, best_v, 0.5 * (pu.max() - pu.min()), 0.5 * (pv.max() - pv.min())
+
+
+def repair_slanted_roof_sides(originals, mats, collection):
+    """Fix vertical triangular gable-end side faces on L5 pitched-roof shells (35+ Bandra cottages).
+
+    Legacy L5 shells wrongly assigned mat_L2_roof_clay to vertical gable triangles (sideways clay tiles
+    plastered over vertical walls!). Reassign those vertical side faces to rich weathered granular
+    Bandra gable plaster (with normal map & 1.4 m UV tiling), and sculpt crisp mitered 3D Burma-teak
+    overhanging bargeboards with vertical plumb-cut eaves, mitered apex cap & protruding rafter tails!
+    """
+    bm_trim = bmesh.new()
+    uv_trim = bm_trim.loops.layers.uv.new("UVMap")
+    gables_fixed = 0
+    shells_fixed = 0
+    gable_mat = mats["gable_plaster"]
+
+    for obj in originals:
+        if obj.type != "MESH" or not SHELL_RE.match(obj.name):
+            continue
+        me = obj.data
+        mat_names = [m.name if m else "" for m in me.materials]
+        clay_idxs = {i for i, n in enumerate(mat_names) if "roof_clay" in n}
+        if not clay_idxs:
+            continue
+
+        # Append our dedicated granular weathered Bandra gable plaster material slot (with normal map!)
+        if gable_mat.name in mat_names:
+            gable_idx = mat_names.index(gable_mat.name)
+        else:
+            gable_idx = len(me.materials)
+            me.materials.append(gable_mat)
+
+        mw = obj.matrix_world
+        rot3 = mw.to_3x3()
+        uv_layer = me.uv_layers.active or me.uv_layers.new(name="UVMap")
+        fixed_here = 0
+        gable_apexes = []
+        gable_eaves = []
+
+        for poly in me.polygons:
+            if poly.material_index not in clay_idxs:
+                continue
+            wn = (rot3 @ poly.normal).normalized()
+            if abs(wn.z) >= 0.25:
+                # Re-project sloping Mangalore clay-tile roof faces at uniform world-scale 3.6 m x 3.6 m
+                # down-slope UVs so overlapping courses & localized monsoon moss read crisply without tartan tiling!
+                wpts_s = [mw @ me.vertices[vi].co for vi in poly.vertices]
+                t_along = Vector((-wn.y, wn.x, 0.0))
+                if t_along.length > 1e-5:
+                    t_along.normalize()
+                    t_slope = wn.cross(t_along).normalized()
+                    if t_slope.z < 0.0:
+                        t_slope = -t_slope
+                    p0_s = wpts_s[0]
+                    for li_s, wp_s in zip(poly.loop_indices, wpts_s):
+                        rel_s = wp_s - p0_s
+                        uv_layer.data[li_s].uv = (rel_s.dot(t_along) / 3.6, rel_s.dot(t_slope) / 3.6)
+                continue
+            # Vertical gable/side face of a slanted roof -> assign weathered granular Bandra gable plaster!
+            poly.material_index = gable_idx
+            fixed_here += 1
+            gables_fixed += 1
+
+            t_horiz = Vector((-wn.y, wn.x, 0.0))
+            if t_horiz.length < 1e-5:
+                t_horiz = Vector((1.0, 0.0, 0.0))
+            else:
+                t_horiz.normalize()
+            wpts = [mw @ me.vertices[vi].co for vi in poly.vertices]
+            z_min = min(p.z for p in wpts)
+            z_max = max(p.z for p in wpts)
+            z_span = max(z_max - z_min, 0.5)
+            p0 = wpts[0]
+            # Crisp 1.45 m horizontal UV repeat & top-aligned V (so eave monsoon runoff sits right below the bargeboard!)
+            for li, wp in zip(poly.loop_indices, wpts):
+                rel = wp - p0
+                uv_layer.data[li].uv = (rel.dot(t_horiz) / 1.45, 1.0 - (z_max - wp.z) / max(1.6, z_span))
+
+            # Build crisp mitered 3D Burma-teak overhanging bargeboards + plumb-cut eave ends + rafter tails!
+            if len(wpts) == 3:
+                apex_i = max(range(3), key=lambda k: wpts[k].z)
+                apex = wpts[apex_i]
+                base_pts = [wpts[k] for k in range(3) if k != apex_i]
+                if apex.z - min(p.z for p in base_pts) >= 0.45:
+                    n_out = Vector((wn.x, wn.y, 0.0))
+                    if n_out.length > 1e-5:
+                        n_out.normalize()
+                        gable_apexes.append(apex.copy())
+                        gable_eaves.append((base_pts[0].copy(), base_pts[1].copy(), n_out.copy()))
+                        up_z = Vector((0.0, 0.0, 1.0))
+                        bw = 0.12        # 12 cm slim authentic Burma-teak bargeboard fascia height
+                        b_thick = 0.042  # 4.2 cm solid teak plank thickness
+                        ov_out = 0.20    # 20 cm overhanging roof verge proud of plaster gable
+                        # Horizontal plaster tie-beam band along eave base of gable triangle
+                        b_a, b_b = base_pts[0], base_pts[1]
+                        band_p0 = b_a + n_out * 0.055
+                        band_p1 = b_b + n_out * 0.055
+                        add_quad_uv(bm_trim, uv_trim, (
+                            band_p0 - up_z * 0.05, band_p1 - up_z * 0.05,
+                            band_p1 + up_z * 0.04, band_p0 + up_z * 0.04,
+                        ), 1, 0.65, 1.5)
+                        for bp in base_pts:
+                            edge = apex - bp
+                            elen = edge.length
+                            if elen < 0.5:
+                                continue
+                            ed = edge / elen
+                            # Stop bargeboard cleanly with a vertical plumb cut at the eave corner (no dark hanging wedge!)
+                            p_lo = bp - ed * 0.14
+                            p_hi = apex + up_z * 0.02
+                            v_drop = Vector((0.0, 0.0, -bw / max(0.35, math.hypot(ed.x, ed.y))))
+                            f_out0 = p_lo + n_out * ov_out
+                            f_out1 = p_hi + n_out * ov_out
+                            f_out0_b = f_out0 + v_drop
+                            f_out1_b = f_out1 + v_drop
+                            f_in0 = p_lo + n_out * (ov_out - b_thick)
+                            f_in1 = p_hi + n_out * (ov_out - b_thick)
+                            f_in0_b = f_in0 + v_drop
+                            f_in1_b = f_in1 + v_drop
+                            # Keep soffit inner edge anchored at the plaster wall (z clamped >= bp.z - 0.02 -> zero hanging wedge!)
+                            w_in0 = Vector((bp.x, bp.y, max(bp.z - 0.02, f_in0.z))) - n_out * 0.01
+                            w_in1 = p_hi - n_out * 0.01
+                            w_in0_b = Vector((bp.x, bp.y, max(bp.z - 0.06, f_in0_b.z))) - n_out * 0.01
+                            w_in1_b = w_in1 + v_drop * 0.60
+
+                            # Outer teak bargeboard face (grain strictly along slope ed!)
+                            add_quad_uv(bm_trim, uv_trim, (f_out0_b, f_out1_b, f_out1, f_out0), 0, 0.45, 2.2)
+                            # Bottom edge of teak fascia plank
+                            add_quad_uv(bm_trim, uv_trim, (f_in0_b, f_in1_b, f_out1_b, f_out0_b), 0, 0.45, 2.2)
+                            # Inner recessed timber soffit panel back to plaster gable wall
+                            add_quad_uv(bm_trim, uv_trim, (w_in0_b, w_in1_b, f_in1_b, f_in0_b), 1, 0.45, 1.5)
+                            # Clay-tile top verge trim crowning the bargeboard
+                            add_quad_uv(bm_trim, uv_trim, (f_out0, f_out1, w_in1, w_in0), 2, 0.55, 0.55)
+                            # Crisp vertical plumb-cut teak eave cap (uses bright teak material 0, never dark shadow wedge!)
+                            add_quad_uv(bm_trim, uv_trim, (f_in0_b, f_out0_b, f_out0, f_in0), 0, 1.5, 1.5)
+
+                            # Authentic Bandra exposed teak purlin/rafter tails protruding cleanly under the gable verge!
+                            for frac in (0.16, 0.38, 0.60, 0.82):
+                                rp = bp + edge * frac + v_drop * 0.48
+                                r_dir = Vector((-n_out.y, n_out.x, 0.0)).normalized() * 0.042
+                                r_h = up_z * 0.072
+                                r_a = rp - n_out * 0.01
+                                r_b = rp + n_out * (ov_out + 0.045)
+                                add_quad_uv(bm_trim, uv_trim, (r_a - r_dir - r_h, r_b - r_dir - r_h, r_b - r_dir, r_a - r_dir), 0, 1.0, 1.0)
+                                add_quad_uv(bm_trim, uv_trim, (r_b + r_dir - r_h, r_a + r_dir - r_h, r_a + r_dir, r_b + r_dir), 0, 1.0, 1.0)
+                                add_quad_uv(bm_trim, uv_trim, (r_a - r_dir - r_h, r_a + r_dir - r_h, r_b + r_dir - r_h, r_b - r_dir - r_h), 0, 1.0, 1.0)
+                                add_quad_uv(bm_trim, uv_trim, (r_b - r_dir - r_h, r_b + r_dir - r_h, r_b + r_dir, r_b - r_dir), 0, 1.2, 1.2)
+
+                        # Clean triangular teak apex finial keystone tying both bargeboards cleanly at the ridge!
+                        ap_o = apex + n_out * (ov_out + 0.01)
+                        ap_i = apex - n_out * 0.01
+                        h_dir = Vector((-n_out.y, n_out.x, 0.0)).normalized() * 0.065
+                        add_quad_uv(bm_trim, uv_trim, (
+                            ap_o - h_dir - up_z * 0.22, ap_o + h_dir - up_z * 0.22,
+                            ap_o + h_dir + up_z * 0.05, ap_o - h_dir + up_z * 0.05,
+                        ), 0, 1.5, 1.5)
+                        add_quad_uv(bm_trim, uv_trim, (
+                            ap_i - h_dir + up_z * 0.05, ap_i + h_dir + up_z * 0.05,
+                            ap_o + h_dir + up_z * 0.05, ap_o - h_dir + up_z * 0.05,
+                        ), 2, 1.0, 1.0)
+
+        # Build 3D half-round terracotta ridge cap + repeated projecting teak rafter tails along horizontal side eaves!
+        if len(gable_apexes) == 2:
+            up_z = Vector((0.0, 0.0, 1.0))
+            ra, rb = gable_apexes[0], gable_apexes[1]
+            rvec = rb - ra
+            rlen = rvec.length
+            if rlen > 1.0:
+                rdir = rvec / rlen
+                rside = Vector((-rdir.y, rdir.x, 0.0)).normalized()
+                # Extend ridge cap 0.18 m over both gable verges
+                r0 = ra - rdir * 0.18
+                r1 = rb + rdir * 0.18
+                # 4-faceted half-round terracotta ridge cap crowning the roof crest
+                cap_prof = [(-0.14, 0.00), (-0.09, 0.09), (0.00, 0.13), (0.09, 0.09), (0.14, 0.00)]
+                for (sa, za), (sb, zb) in zip(cap_prof, cap_prof[1:]):
+                    add_quad_uv(bm_trim, uv_trim, (
+                        r0 + rside * sa + up_z * za, r1 + rside * sa + up_z * za,
+                        r1 + rside * sb + up_z * zb, r0 + rside * sb + up_z * zb,
+                    ), 2, 0.55, 1.2)
+            # Pair corresponding side eaves between the two gables and add horizontal fascia + repeated rafter tails!
+            if len(gable_eaves) == 2:
+                (e0a, e0b, _), (e1a, e1b, _) = gable_eaves
+                pairs = ((e0a, e1a), (e0b, e1b)) if (e0a - e1a).length <= (e0a - e1b).length else ((e0a, e1b), (e0b, e1a))
+                rmid = 0.5 * (ra + rb)
+                for p_s, p_e in pairs:
+                    ev = p_e - p_s
+                    evlen = ev.length
+                    if evlen < 1.5:
+                        continue
+                    edir = ev / evlen
+                    out_e = Vector((0.5 * (p_s.x + p_e.x) - rmid.x, 0.5 * (p_s.y + p_e.y) - rmid.y, 0.0))
+                    if out_e.length < 0.2:
+                        continue
+                    out_e.normalize()
+                    # Repeated exposed Burma-teak rafter tails every 0.68 m projecting cleanly under the clay tile eaves!
+                    n_rt = max(3, int(evlen / 0.68))
+                    for ri in range(1, n_rt):
+                        rp = p_s + ev * (ri / n_rt)
+                        r_a = rp - out_e * 0.16 - up_z * 0.04
+                        r_b = rp + out_e * 0.22 - up_z * 0.14
+                        rw = edir * 0.038
+                        rh = up_z * 0.075
+                        add_quad_uv(bm_trim, uv_trim, (r_a - rw - rh, r_b - rw - rh, r_b - rw, r_a - rw), 0, 1.0, 1.0)
+                        add_quad_uv(bm_trim, uv_trim, (r_b + rw - rh, r_a + rw - rh, r_a + rw, r_b + rw), 0, 1.0, 1.0)
+                        add_quad_uv(bm_trim, uv_trim, (r_a - rw - rh, r_a + rw - rh, r_b + rw - rh, r_b - rw - rh), 0, 1.0, 1.0)
+                        add_quad_uv(bm_trim, uv_trim, (r_b - rw - rh, r_b + rw - rh, r_b + rw, r_b - rw), 0, 1.2, 1.2)
+
+        if fixed_here > 0:
+            me.update()
+            shells_fixed += 1
+
+    out_objs = []
+    if gables_fixed > 0:
+        tmesh = bpy.data.meshes.new("V1_BandraGableVergeTrim")
+        bm_trim.to_mesh(tmesh)
+        bm_trim.free()
+        tmesh.materials.append(mats["eave_wood"])
+        tmesh.materials.append(mats["soffit_wood"])
+        tmesh.materials.append(mats["ridge_clay"])
+        tobj = bpy.data.objects.new("V1_BandraGableVergeTrim", tmesh)
+        tobj["bandra_section"] = "architecture"
+        collection.objects.link(tobj)
+        out_objs.append(tobj)
+    else:
+        bm_trim.free()
+    print(f"[SlantedRoofSides] fixed_shells={shells_fixed}, vertical_clay_gables_converted_to_plaster={gables_fixed}", flush=True)
+    return out_objs, gables_fixed
 
 
 def build_pitched_clay_roofs(originals, scene, profiles, mats, collection):
@@ -265,14 +534,19 @@ def build_pitched_clay_roofs(originals, scene, profiles, mats, collection):
         c3 = pt(-eu,  ev, eave_z)
         r0 = pt(-ridge_half, 0.0, ridge_z)
         r1 = pt( ridge_half, 0.0, ridge_z)
+        # Inner wall eave ring for solid closed timber soffits underneath overhangs
+        i0 = pt(-hu, -hv, eave_z - 0.16)
+        i1 = pt( hu, -hv, eave_z - 0.16)
+        i2 = pt( hu,  hv, eave_z - 0.16)
+        i3 = pt(-hu,  hv, eave_z - 0.16)
 
-        # 4 hipped clay-tile slopes (mat 0 = roof_clay)
-        add_quad_uv(bm, uv, (c0, c1, r1, r0), 0, 0.45, 0.45)
-        add_quad_uv(bm, uv, (c2, c3, r0, r1), 0, 0.45, 0.45)
-        add_tri_uv(bm, uv, (c1, c2, r1), 0, 0.45, 0.45)
-        add_tri_uv(bm, uv, (c3, c0, r0), 0, 0.45, 0.45)
+        # 4 hipped clay-tile slopes with uniform world-scale orthogonal down-slope tile UVs (mat 0 = roof_clay)
+        add_quad_uv(bm, uv, (c0, c1, r1, r0), 0, 0.52, 0.52)
+        add_quad_uv(bm, uv, (c2, c3, r0, r1), 0, 0.52, 0.52)
+        add_tri_uv(bm, uv, (c1, c2, r1), 0, 0.52, 0.52)
+        add_tri_uv(bm, uv, (c3, c0, r0), 0, 0.52, 0.52)
 
-        # Terracotta ridge cap beam (mat 1 = ridge_clay)
+        # Terracotta main ridge cap + 4 slanted hip-corner ridge tiles (mat 1 = ridge_clay)
         rc0 = pt(-ridge_half - 0.08, -0.14, ridge_z - 0.02)
         rc1 = pt( ridge_half + 0.08, -0.14, ridge_z - 0.02)
         rc2 = pt( ridge_half + 0.08,  0.14, ridge_z - 0.02)
@@ -281,15 +555,20 @@ def build_pitched_clay_roofs(originals, scene, profiles, mats, collection):
         rt1 = pt( ridge_half + 0.08,  0.0,  ridge_z + 0.14)
         add_quad_uv(bm, uv, (rc0, rc1, rt1, rt0), 1, 0.5, 0.5)
         add_quad_uv(bm, uv, (rc2, rc3, rt0, rt1), 1, 0.5, 0.5)
+        for rp, cp in ((r0, c0), (r0, c3), (r1, c1), (r1, c2)):
+            vr, vc = Vector(rp), Vector(cp)
+            hd = (vc - vr).normalized()
+            side = Vector((-hd.y, hd.x, 0.0)).normalized() * 0.09
+            lift = Vector((0.0, 0.0, 0.09))
+            add_quad_uv(bm, uv, (vr - side, vc - side, vc + lift, vr + lift), 1, 0.5, 0.5)
+            add_quad_uv(bm, uv, (vc + side, vr + side, vr + lift, vc + lift), 1, 0.5, 0.5)
 
-        # Wooden eave fascia skirt (mat 2 = eave_wood)
-        for p_a, p_b in ((c0, c1), (c1, c2), (c2, c3), (c3, c0)):
-            add_quad_uv(bm, uv, (
-                (p_a[0], p_a[1], eave_z - 0.16),
-                (p_b[0], p_b[1], eave_z - 0.16),
-                p_b,
-                p_a,
-            ), 2, 0.5, 0.5)
+        # Textured dark-teak eave fascia skirt (mat 2 = eave_wood) + closed timber soffit undersides (mat 3 = soffit_wood)
+        for p_a, p_b, q_a, q_b in ((c0, c1, i0, i1), (c1, c2, i1, i2), (c2, c3, i2, i3), (c3, c0, i3, i0)):
+            b_a = (p_a[0], p_a[1], eave_z - 0.16)
+            b_b = (p_b[0], p_b[1], eave_z - 0.16)
+            add_quad_uv(bm, uv, (b_a, b_b, p_b, p_a), 2, 0.65, 0.65)
+            add_quad_uv(bm, uv, (q_b, q_a, b_a, b_b), 3, 0.65, 0.65)
 
         built += 1
 
@@ -303,6 +582,7 @@ def build_pitched_clay_roofs(originals, scene, profiles, mats, collection):
     mesh.materials.append(mats["roof_clay"])
     mesh.materials.append(mats["ridge_clay"])
     mesh.materials.append(mats["eave_wood"])
+    mesh.materials.append(mats["soffit_wood"])
     roof_obj = bpy.data.objects.new("V1_BandraPitchedRoofs", mesh)
     roof_obj["bandra_section"] = "architecture"
     collection.objects.link(roof_obj)
@@ -355,7 +635,7 @@ def wall_has_existing_openings(existing_xy, a_xz, b_xz, nx_g, nz_g):
     return bool(np.count_nonzero(hits) >= 2)
 
 
-def build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, collection):
+def build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, collection, all_roads=None):
     """Add modular plinths, floor-level cornice ledges, collision-free window+chajja bays, rolling shutters, and clamped awnings."""
     b_by_way = {str(b["way"]): b for b in scene.get("buildings", [])}
     existing_openings_xy = collect_existing_opening_xy(originals)
@@ -425,6 +705,13 @@ def build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, colle
             probe = np.array([[mx + nx_g * 0.65, mz + nz_g * 0.65]])
             if keep_out.mask(probe).item():
                 continue
+            if all_roads is not None and all_roads.any_point_on_road(
+                ((a_xz[0] + nx_g * 0.28, a_xz[1] + nz_g * 0.28),
+                 (mx + nx_g * 0.28, mz + nz_g * 0.28),
+                 (b_xz[0] + nx_g * 0.28, b_xz[1] + nz_g * 0.28)),
+                margin=0.05,
+            ):
+                continue
 
             inset = 0.16
             pa_b = (a_xz[0] + tx * inset, -(a_xz[1] + tz * inset))
@@ -434,11 +721,20 @@ def build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, colle
             # 1. Weathered base plinth band
             add_box(bm, uv, pa_b, pb_b, n_b, 0.0, 0.52, 0.0, 0.055, 0)
 
-            # 2. Floor-level horizontal cornice bands (strictly below eave_z!)
-            z_lvl = 3.15
+            # 2. Floor-level horizontal cornice bands aligned cleanly underneath lifted balconies!
+            #    Shopfront buildings have uniform lifted balcony floors at 3.74, 6.79, 9.84, 12.89 m ->
+            #    align cornice band to 3.58 + 3.05*k so every balcony rests squarely ON its floor band!
+            is_shop_elev = (
+                kit == "shopfront_awning"
+                or (prof.get("street", "") in {"Hill Road", "Waroda Road", "Chapel Road", "Bazar Road", "Veronica Street", "Veronica Road"}
+                    and prof.get("type_code") in ("T6", "T4", "T2"))
+                or binfo.get("t") in ("T4", "T6")
+            )
+            z_lvl = 3.58 if is_shop_elev else 3.15
+            z_step = 3.05 if is_shop_elev else 3.10
             while z_lvl < eave_z - 0.65:
                 add_box(bm, uv, pa_b, pb_b, n_b, z_lvl, z_lvl + 0.14, 0.0, 0.18, 1)
-                z_lvl += 3.1
+                z_lvl += z_step
             if not has_pitched:
                 add_box(bm, uv, pa_b, pb_b, n_b, eave_z - 0.16, eave_z + 0.06, -0.02, 0.11, 1)
 
@@ -507,17 +803,108 @@ def build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, colle
     return [kit_obj], enhanced_buildings, awnings_added, window_bays_added
 
 
-def build_compound_wall_kit(access, keep_out, mats, collection):
-    """Build reusable Bandra masonry compound walls, vertical iron picket fencing & pillared gate portals."""
+RETIRED_ST_STANISLAUS_PITCH_GATES = {"553178707", "553178708"}
+# Two contiguous legs of the pinned OSM 152632013 campus boundary. Both the
+# old wall clearance and the new masonry use these exact centerlines.
+ST_STANISLAUS_WARODA_RETURN = ((63.40, -277.55), (98.68, -274.55), (131.14, -334.38))
+
+
+def build_compound_wall_kit(access, keep_out, mats, collection, all_roads=None):
+    """Build reusable Bandra masonry compound walls, vertical iron picket fencing & pillared gate portals.
+
+    Also builds the SINGLE continuous, properly side-closed real-world Hill Road outer perimeter wall
+    for the St. Stanislaus High School / St. Peter's Jesuit campus (OSM way 152632013) without creating
+    redundant inner "wall behind wall" duplicates at Back Ground (way 553178708).
+    """
     gate_kinds = {"school_gate", "playground_gate", "garden_gate", "cemetery_gate", "campus_gate"}
     bm = bmesh.new()
     uv = bm.loops.layers.uv.new("UVMap")
+    bm_col = bmesh.new()
+    uv_col = bm_col.loops.layers.uv.new("UVMap")
     wall_mats = [mats["compound_wall"], mats["compound_band"], mats["cornice"], mats["iron_rail"], mats["fascia_maroon"]]
     gates_built = 0
     gate_tree_anchors = []
 
+    def _add_perimeter_run(a_xz, b_xz, with_plaque=False, pier_spacing=10.5, skip_start_pier=False,
+                           skip_end_pier=False, wall_half_width=0.16, collision_half_width=0.24):
+        """Add one solid closed Bandra masonry + terracotta-band + iron-picket compound wall run + collision."""
+        ax, az = a_xz
+        bx, bz = b_xz
+        dx, dz = bx - ax, bz - az
+        span = math.hypot(dx, dz)
+        if span < 0.35:
+            return
+        tx, tz = dx / span, dz / span
+        # Outward road-facing normal (left of a->b when running south->north along Hill Rd)
+        nx, nz = tz, -tx
+        wa, wb = (ax, -az), (bx, -bz)
+        n_b = (nx, -nz)
+        band_half_width = wall_half_width + 0.025
+        cap_half_width = wall_half_width + 0.05
+        add_box(bm, uv, wa, wb, n_b, 0.0, 1.92, -wall_half_width, wall_half_width, 0)
+        add_box(bm, uv, wa, wb, n_b, 1.38, 1.74, -band_half_width, band_half_width, 1)
+        add_box(bm, uv, wa, wb, n_b, 1.92, 2.05, -cap_half_width, cap_half_width, 2)
+        if with_plaque and span >= 6.0:
+            add_box(bm, uv, wa, wb, n_b, 0.88, 1.32, -0.20, 0.20, 4)
+        # Top iron rail & vertical iron pickets
+        add_box(bm, uv, wa, wb, n_b, 2.50, 2.57, -0.04, 0.04, 3)
+        n_pk = max(2, int(span / 0.45))
+        for k_p in range(1, n_pk):
+            s_p = span * k_p / n_pk
+            ka = (ax + tx * (s_p - 0.024), -(az + tz * (s_p - 0.024)))
+            kb = (ax + tx * (s_p + 0.024), -(az + tz * (s_p + 0.024)))
+            add_box(bm, uv, ka, kb, n_b, 2.05, 2.53, -0.024, 0.024, 3)
+        # Structural intermediate & end piers every ~pier_spacing m (red band wraps +1.8 cm proud on all 4 sides -> ZERO z-fighting!)
+        n_piers = max(1, int(round(span / pier_spacing)))
+        for k_r in range(n_piers + 1):
+            if k_r == 0 and skip_start_pier:
+                continue
+            if k_r == n_piers and skip_end_pier:
+                continue
+            sr = span * k_r / n_piers
+            pa = (ax + tx * (sr - 0.24), -(az + tz * (sr - 0.24)))
+            pb = (ax + tx * (sr + 0.24), -(az + tz * (sr + 0.24)))
+            pa_r = (ax + tx * (sr - 0.258), -(az + tz * (sr - 0.258)))
+            pb_r = (ax + tx * (sr + 0.258), -(az + tz * (sr + 0.258)))
+            pa_c = (ax + tx * (sr - 0.285), -(az + tz * (sr - 0.285)))
+            pb_c = (ax + tx * (sr + 0.285), -(az + tz * (sr + 0.285)))
+            add_box(bm, uv, pa, pb, n_b, 0.0, 2.66, -0.26, 0.26, 0)
+            add_box(bm, uv, pa_r, pb_r, n_b, 1.56, 2.12, -0.282, 0.282, 1)
+            add_box(bm, uv, pa_c, pb_c, n_b, 2.66, 2.84, -0.32, 0.32, 2)
+        # Watertight solid collision box for the entire perimeter run!
+        add_box(bm_col, uv_col, wa, wb, n_b, -0.10, 2.80, -collision_half_width, collision_half_width, 0)
+
+    # 0. Real-world St. Stanislaus High School / St. Peter's SINGLE continuous closed outer Hill Road perimeter:
+    #    - South join closing kit_st_peters_frontage north pier (18.60,-336.06) cleanly to L2_gate_school_gate_03 south pier (17.36,-333.42)
+    #    - North single continuous outer perimeter tracing smoothly from L2_gate_school_gate_03 north pier (17.62,-326.77) ->
+    #      gentle chamfer (24.50,-320.50) behind Hill Road parking bays -> continuous straight outer wall north
+    #      (25.72,-298.59) -> (26.20,-251.20) (staying 3.2 m behind job_board/roadside parking bays!) ->
+    #      north campus corner (46.40,-242.23) returning to the mapped Waroda perimeter.
+    _add_perimeter_run((18.60, -336.06), (17.36, -333.42), with_plaque=False, pier_spacing=4.0)
+    _add_perimeter_run((17.62, -326.77), (24.50, -320.50), with_plaque=False, pier_spacing=9.5)
+    _add_perimeter_run((24.50, -320.50), (25.72, -298.59), with_plaque=False, pier_spacing=9.5, skip_start_pier=True)
+    _add_perimeter_run((25.72, -298.59), (26.20, -251.20), with_plaque=False, pier_spacing=11.0, skip_start_pier=True)
+    _add_perimeter_run((26.20, -251.20), (46.40, -242.23), with_plaque=False, pier_spacing=11.0, skip_start_pier=True)
+    _add_perimeter_run((46.40, -242.23), ST_STANISLAUS_WARODA_RETURN[0],
+                       pier_spacing=12.0, skip_start_pier=True)
+    # Continue the same finish on the two north-east legs, keeping the old
+    # 22 cm masonry width. One pier at each joint closes both adjoining runs.
+    for a_xz, b_xz in zip(ST_STANISLAUS_WARODA_RETURN, ST_STANISLAUS_WARODA_RETURN[1:]):
+        _add_perimeter_run(a_xz, b_xz, pier_spacing=11.0, skip_start_pier=True,
+                           wall_half_width=0.11, collision_half_width=0.11)
+    # Shade trees tucked naturally behind the continuous school wall along the open Back Ground edge
+    for f_tr in (0.25, 0.65):
+        tx_t = 24.50 + (25.72 - 24.50) * f_tr + 3.4
+        tz_t = -320.50 + (-298.59 - (-320.50)) * f_tr
+        gate_tree_anchors.append((tx_t, tz_t))
+    gates_built += 1
+
+    # The main campus now has a continuous perimeter. The retired interior
+    # gates must not spawn replacement wings on the same compound.
+    skip_owners = {"152632013", *RETIRED_ST_STANISLAUS_PITCH_GATES}
+
     for ap in access:
-        if ap.get("kind") not in gate_kinds:
+        if ap.get("kind") not in gate_kinds or str(ap.get("owner", "")) in skip_owners:
             continue
         gx, gz = float(ap["x"]), float(ap["z"])
         hdg = math.radians(float(ap.get("heading_deg", 0.0)))
@@ -533,6 +920,8 @@ def build_compound_wall_kit(access, keep_out, mats, collection):
             p1_g = (gx + side * tx_g * wing_end, gz + side * tz_g * wing_end)
             mid_g = (0.5 * (p0_g[0] + p1_g[0]), 0.5 * (p0_g[1] + p1_g[1]))
             if keep_out.mask(np.array([p0_g, mid_g, p1_g])).any():
+                continue
+            if all_roads is not None and all_roads.any_point_on_road((p0_g, mid_g, p1_g), margin=0.35):
                 continue
             n_b = (nx_g, -nz_g)
             # Gate pier (2.9m tall with terracotta band & cream cap)
@@ -575,6 +964,7 @@ def build_compound_wall_kit(access, keep_out, mats, collection):
 
     if gates_built == 0:
         bm.free()
+        bm_col.free()
         return [], 0, []
 
     mesh = bpy.data.meshes.new("V1_BandraCompoundWalls")
@@ -586,11 +976,24 @@ def build_compound_wall_kit(access, keep_out, mats, collection):
     wall_obj["bandra_section"] = "architecture"
     wall_obj["bandra_collision"] = True  # SOLID compound walls — player cannot pass through!
     collection.objects.link(wall_obj)
-    return [wall_obj], gates_built, gate_tree_anchors
+    out_w = [wall_obj]
+    if len(bm_col.faces) > 0:
+        cmesh = bpy.data.meshes.new("V1_BandraCompoundWalls_col")
+        bm_col.to_mesh(cmesh)
+        bm_col.free()
+        cobj = bpy.data.objects.new("V1_BandraCompoundWalls_col", cmesh)
+        cobj["bandra_section"] = "collision"
+        cobj["bandra_collision"] = True
+        collection.objects.link(cobj)
+        out_w.append(cobj)
+    else:
+        bm_col.free()
+    return out_w, gates_built, gate_tree_anchors
 
 
-def plant_compound_trees(scene, profiles, keep_out, access, collection, existing_trees, extra_anchors=(), seed=20261211):
-    """Instantiate reusable ranwar_v1_trees templates into vegetation-deficient compound lots & gate perimeters."""
+def plant_compound_trees(scene, profiles, keep_out, access, collection, existing_trees, extra_anchors=(), seed=20261211, all_roads=None):
+    """Instantiate reusable ranwar_v1_trees templates into vegetation-deficient compound lots & gate perimeters.
+    Strictly enforces clearance from ALL active AND OpenStreetMap scenery road carriageways (ZERO trees on roads!)."""
     rng = random.Random(seed)
     footprints = [np.asarray(b["fp"], dtype=float) for b in scene.get("buildings", []) if len(b.get("fp", [])) >= 3]
     fp_boxes = [(r.min(axis=0), r.max(axis=0)) for r in footprints]
@@ -602,8 +1005,11 @@ def plant_compound_trees(scene, profiles, keep_out, access, collection, existing
         pt = np.array([[x, z]])
         if keep_out.mask(pt).item():
             return False
-        # Clear of all 3 BEST bus stops by 9.0 m so no canopy leaves ever clip a shelter roof!
-        for bsx, bsz in ((16.4, -352.0), (31.2, 294.0), (14.8, -42.0)):
+        # FIX #4: Strictly reject ANY candidate inside or within 1.05 m of ANY active or OSM scenery road!
+        if all_roads is not None and all_roads.is_on_any_road(x, z, margin=1.05):
+            return False
+        # Clear of all 4 BEST bus stops (incl. Wanton House!) by 9.0 m so no canopy leaves ever clip a shelter roof!
+        for bsx, bsz in ((16.4, -352.0), (31.2, 294.0), (14.8, -42.0), (-13.85, 28.76)):
             if (x - bsx) ** 2 + (z - bsz) ** 2 < 9.0 ** 2:
                 return False
         # Clear of all doors & gates by 2.8 m
@@ -683,18 +1089,23 @@ def plant_compound_trees(scene, profiles, keep_out, access, collection, existing
     return new_trees
 
 
-def apply_bandra_realism_kit(originals, scene, keep_out, access, collection, existing_trees):
+def apply_bandra_realism_kit(originals, scene, keep_out, access, collection, existing_trees, all_roads=None):
     profiles = load_profiles()
     if not profiles:
         return [], [], {}
+    if all_roads is None:
+        from all_roads_clearance import AllRoadsClearance
+        all_roads = AllRoadsClearance(scene, keep_out)
     mats = ensure_kit_materials()
     recolored = apply_real_life_palettes(originals, profiles)
+    gable_objs, gables_fixed = repair_slanted_roof_sides(originals, mats, collection)
     roof_objs, roofs_built = build_pitched_clay_roofs(originals, scene, profiles, mats, collection)
-    kit_objs, kits_built, awnings_built, windows_built = build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, collection)
-    wall_objs, gates_built, gate_tree_anchors = build_compound_wall_kit(access, keep_out, mats, collection)
-    compound_trees = plant_compound_trees(scene, profiles, keep_out, access, collection, existing_trees, extra_anchors=gate_tree_anchors)
+    kit_objs, kits_built, awnings_built, windows_built = build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, collection, all_roads=all_roads)
+    wall_objs, gates_built, gate_tree_anchors = build_compound_wall_kit(access, keep_out, mats, collection, all_roads=all_roads)
+    compound_trees = plant_compound_trees(scene, profiles, keep_out, access, collection, existing_trees, extra_anchors=gate_tree_anchors, all_roads=all_roads)
     stats = {
         "recolored_shells": recolored,
+        "slanted_roof_gables_fixed": gables_fixed,
         "pitched_clay_roofs": roofs_built,
         "facade_kit_buildings": kits_built,
         "shopfront_awnings": awnings_built,
@@ -703,4 +1114,4 @@ def apply_bandra_realism_kit(originals, scene, keep_out, access, collection, exi
         "compound_trees": len(compound_trees),
     }
     print(f"[BandraRealismKit] {stats}", flush=True)
-    return [*roof_objs, *kit_objs, *wall_objs], compound_trees, stats
+    return [*gable_objs, *roof_objs, *kit_objs, *wall_objs], compound_trees, stats

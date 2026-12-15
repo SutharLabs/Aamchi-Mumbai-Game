@@ -29,6 +29,7 @@
 #include "RanwarAudio.h"
 #include "RanwarBus.h"
 #include "RanwarEnvironment.h"
+#include "RanwarSeaLinkLighting.h"
 #include "RanwarMap.h"
 #include "RanwarPlayerController.h"
 #include "RanwarRoute.h"
@@ -845,6 +846,7 @@ void ARanwarCharacter::SetupPlayerInputComponent(UInputComponent* Input)
     Input->BindAction(TEXT("Run"), IE_Pressed, this, &ARanwarCharacter::StartRunning);
     Input->BindAction(TEXT("Run"), IE_Released, this, &ARanwarCharacter::StopRunning);
     Input->BindAction(TEXT("Interact"), IE_Pressed, this, &ARanwarCharacter::Interact);
+    Input->BindAction(TEXT("CycleParkedVehicle"), IE_Pressed, this, &ARanwarCharacter::CycleParkedVehicle);
     Input->BindAction(TEXT("CargoTransfer"), IE_Pressed, this, &ARanwarCharacter::TransferCargo);
 }
 
@@ -989,6 +991,16 @@ void ARanwarCharacter::TransferCargo()
     }
 }
 
+void ARanwarCharacter::CycleParkedVehicle()
+{
+    ARanwarVehicle* Vehicle = NearbyVehicle.Get();
+    ARanwarRoute* Route = FindRoute(GetWorld());
+    if (Health > 0.0f && Vehicle && Route && Route->CycleParkedVehicle(*this, *Vehicle))
+    {
+        UpdateLandmarkFocus();
+    }
+}
+
 FText ARanwarCharacter::GetInteractionPrompt() const
 {
     if (Health <= 0.0f)
@@ -1021,6 +1033,12 @@ FText ARanwarCharacter::GetInteractionPrompt() const
         if (Vehicle->CanUseCargoRear(*this))
         {
             return Vehicle->GetCargoRearPrompt();
+        }
+        const ARanwarRoute* Route = FindRoute(GetWorld());
+        if (Route && Route->CanCycleParkedVehicle(*Vehicle))
+        {
+            return FText::Format(NSLOCTEXT("Ranwar", "FleetVehiclePrompt",
+                "Drive {0} (E / B)   Change parked model (Y / D-pad Right)"), Vehicle->GetVehicleName());
         }
         return FText::Format(NSLOCTEXT("Ranwar", "VehiclePrompt", "Drive {0} (E / B)"), Vehicle->GetVehicleName());
     }
@@ -1400,14 +1418,18 @@ void ARanwarGameMode::BeginPlay()
         {
             ARanwarEnvironment::CreateExposure(*GetWorld());
         }
-        if (UGameplayStatics::GetCurrentLevelName(this, true) == TEXT("RanwarV1")
-            && FPackageName::DoesPackageExist(TEXT("/Game/ModelLibrary/BestDoubleDecker/BestDoubleDeckerBody")))
+        if (UGameplayStatics::GetCurrentLevelName(this, true) != TEXT("RanwarV1"))
+        {
+            return;
+        }
+        GetWorld()->SpawnActor<ARanwarSeaLinkLighting>();
+        if (FPackageName::DoesPackageExist(TEXT("/Game/ModelLibrary/BestDoubleDecker/BestDoubleDeckerBody")))
         {
             const TActorIterator<ARanwarBus> StopBus(GetWorld());
             if (StopBus)
             {
-                // The forward end of the lay-by keeps the rear boarding path clear of the stop guide.
-                const FVector Berth = StopBus->GetActorTransform().TransformPosition(FVector(1600.0, -25.0, 0.0));
+                // Align cleanly inside the straight westbound lane so the rear platform has clear curb access.
+                const FVector Berth = StopBus->GetActorTransform().TransformPosition(FVector(1600.0, 35.0, 0.0));
                 DoubleDecker = GetWorld()->SpawnActor<ARanwarDoubleDecker>(Berth, StopBus->GetActorRotation());
             }
         }

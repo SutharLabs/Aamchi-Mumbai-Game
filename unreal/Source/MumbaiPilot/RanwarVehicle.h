@@ -32,7 +32,8 @@ enum class ERanwarVehicleKind : uint8
     Motorcycle,
     Scooter,
     BestBus,
-    CargoRickshaw
+    CargoRickshaw,
+    Bicycle
 };
 
 namespace RanwarDriverPose
@@ -58,6 +59,57 @@ class MUMBAIPILOT_API URanwarVehicleVisualProfile : public UDataAsset
 
 public:
     bool HasValidGeometry() const;
+
+    UPROPERTY(EditAnywhere, Category = "Vehicle")
+    ERanwarVehicleKind Family = ERanwarVehicleKind::Hatchback;
+
+    UPROPERTY(EditAnywhere, Category = "Vehicle")
+    FText DisplayName;
+
+    // Parts and collision use +X forward, +Y right and +Z up in centimetres.
+    // Wheel meshes are authored about their own pivots; front steered wheels come first.
+    UPROPERTY(EditAnywhere, Category = "Visual")
+    TArray<TObjectPtr<UStaticMesh>> RoadWheelMeshes;
+
+    UPROPERTY(EditAnywhere, Category = "Visual")
+    TArray<FVector> RoadWheelPivots;
+
+    UPROPERTY(EditAnywhere, Category = "Visual")
+    TArray<double> RoadWheelRadii;
+
+    UPROPERTY(EditAnywhere, Category = "Visual")
+    int32 SteeredWheelCount = 0;
+
+    UPROPERTY(EditAnywhere, Category = "Vehicle")
+    FVector CollisionHalfExtents = FVector::ZeroVector;
+
+    // Zero selects the vehicle family's default.
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double MassKg = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double WheelbaseCm = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double TopSpeedKmh = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double MaxReverseSpeedKmh = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double LaunchAccelerationMps2 = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double ZeroToSixtySeconds = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double BrakeDecelerationMps2 = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double MaxSteeringDegrees = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    double DryTireFriction = 0.0;
 
     UPROPERTY(EditAnywhere, Category = "Visual")
     TObjectPtr<UStaticMesh> Body;
@@ -121,6 +173,7 @@ public:
     bool PlaceOnGround(const FVector& GroundPoint, const FRotator& Heading);
     bool CanEnter(const ARanwarCharacter* Character) const;
     bool TryEnter(ARanwarCharacter* Character);
+    void ReceiveTrafficContact(AActor& Traffic, const FVector& IncomingVelocity, const FVector& Point, const FVector& Away);
     bool IsBus() const { return VehicleKind == ERanwarVehicleKind::BestBus; }
     bool IsCargoRickshaw() const { return VehicleKind == ERanwarVehicleKind::CargoRickshaw; }
     bool CanUseCargoRear(const ARanwarCharacter& Character) const;
@@ -153,6 +206,13 @@ protected:
 private:
     void Advance(double Step);
     void ResolveChassisHit(const FHitResult& Hit, const FVector& Incoming, const FVector& Direction, bool bBus, double HalfWidth);
+    void ResolveActivaHit(AActor* Other, const FVector& Relative, const FVector& Normal, const FVector& Point, bool bStruck);
+    void UpdateActivaBalance(double DeltaSeconds);
+    void UpdateRoadWheels(const FVector& Travel, double StartYaw, double EndYaw, bool bLocked);
+    void ResolveExternalImpact(AActor& Other, const FVector& OtherVelocity, const FVector& Point, const FVector& Away);
+    double MovingMassKg() const;
+    bool UsesActivaDynamics() const;
+    void ConfigureDriving(const URanwarVehicleVisualProfile* Profile);
     void ApplyBodyDent(const FHitResult& Hit, float Depth);
     void SetThrottle(float Value);
     void SetSteering(float Value);
@@ -174,7 +234,7 @@ private:
     void ConfigureCargoRear(const URanwarVehicleVisualProfile* Profile);
     bool IsCargoTailgateClear(double Angle) const;
     void UpdateCargoTailgate(float DeltaSeconds);
-    void UpdateDetailedVisual(double Travel, double DeltaSeconds);
+    void UpdateDetailedVisual(double Travel);
     bool ShowDriver(ARanwarCharacter& Character);
     bool IsDoubleDecker() const;
     void RestoreDriver(ARanwarCharacter& Character, const FVector* ExitLocation);
@@ -208,6 +268,9 @@ private:
 
     UPROPERTY()
     TObjectPtr<UStaticMeshComponent> VisualRearWheel;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UStaticMeshComponent>> VisualRoadWheels;
 
     UPROPERTY(Transient)
     TObjectPtr<URanwarVehicleVisualProfile> VisualProfile;
@@ -245,6 +308,9 @@ private:
     UPROPERTY(EditAnywhere, Category = "Vehicle")
     ERanwarVehicleKind VehicleKind = ERanwarVehicleKind::Hatchback;
 
+    UPROPERTY(EditAnywhere, Category = "Vehicle|Activa", meta = (ClampMin = "0.18", ClampMax = "1.20"))
+    double ActivaTireGrip = 1.0;
+
     TWeakObjectPtr<ARanwarCharacter> Driver;
     TWeakObjectPtr<ARanwarBus> DrivenBus;
     TWeakObjectPtr<ARanwarEnvironment> FareClock;
@@ -255,6 +321,34 @@ private:
     double VisualSteerAngle = 0.0;
     double FrontWheelRoll = 0.0;
     double RearWheelRoll = 0.0;
+    TArray<double> RoadWheelRoll;
+    double RoadSteering = 0.0;
+    double RoadSideSpeed = 0.0;
+    double RoadLean = 0.0;
+    double RoadPitch = 0.0;
+    double DriveMassKg = 1000.0;
+    double DriveWheelbaseCm = 243.0;
+    double DriveFrontAxleCm = 121.5;
+    double DriveRearAxleCm = -121.5;
+    double DriveMaxSpeed = 2200.0;
+    double DriveReverseSpeed = 425.0;
+    double DriveAcceleration = 320.0;
+    double DriveBraking = 680.0;
+    double DriveSteeringLimit = 0.55;
+    double DriveTireFriction = 0.82;
+    double ActivaSteering = 0.0;
+    double ActivaSideSpeed = 0.0;
+    double ActivaYawRate = 0.0;
+    double ActivaLean = 0.0;
+    double ActivaBump = 0.0;
+    double ActivaRoadPitch = 0.0;
+    double ActivaViewPitch = 0.0;
+    double ActivaRollKick = 0.0;
+    double ActivaFrontTravel = 0.0;
+    double ActivaRearTravel = 0.0;
+    double ActivaFallHold = 0.0;
+    double ActivaFallSide = 1.0;
+    bool bActivaDown = false;
     double CameraYaw = 0.0;
     double CameraPitch;
     double CameraLookTime = 0.0;
@@ -263,6 +357,7 @@ private:
     double ImpactTurnRate = 0.0;
     double LastImpactAt = -1.0;
     TWeakObjectPtr<AActor> LastImpactActor;
+    int32 LastActivaImpactZone = INDEX_NONE;
     TArray<FRanwarPanelDent, TInlineAllocator<4>> PanelDents;
     double LastHornAt = -1.0;
     float Condition = 100.0f;

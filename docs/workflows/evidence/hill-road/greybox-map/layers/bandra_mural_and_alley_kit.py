@@ -179,15 +179,112 @@ def append_potted_plant(bm, uv, base_xy, seed_val, pot_idx, leaf_idx, bloom_idx)
         append_foliage_card_shrub(bm, uv, (bx, by, 0.56), rng.uniform(0.26, 0.40), rng.uniform(0.42, 0.68), seed_val + 99, bloom_idx, card_count=3)
 
 
-def build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access, collection):
+def build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access, collection, all_roads=None):
     """Place Bandra street-art murals, overhead alley wires, AC units, downpipes, potted plants & moss skirting."""
     from bandra_realism_kit import collect_existing_opening_xy, wall_has_existing_openings
+
+    if all_roads is None:
+        from all_roads_clearance import AllRoadsClearance
+        all_roads = AllRoadsClearance(scene, keep_out)
 
     pbr_upgraded = upgrade_mumbai_pbr_materials()
     mural_mats, d_mats = ensure_materials()
     b_by_way = {str(b["way"]): b for b in scene.get("buildings", [])}
     existing_openings_xy = collect_existing_opening_xy(originals)
     access_pts = np.asarray([(a["x"], a["z"]) for a in access], dtype=float) if access else np.zeros((0, 2))
+
+    # Pre-index ALL building footprint polygons (scene.json + Bandstand promenade buildings!) for
+    # strict zero-building-clipping overhead wire validation (Fix #13)!
+    from bandra_promenade import BUILDINGS as PROMENADE_BUILDINGS
+    all_wire_bldg_polys = []
+    for b in scene.get("buildings", []):
+        fp_b = b.get("fp")
+        if fp_b and len(fp_b) >= 3:
+            arr_b = np.asarray(fp_b, dtype=float)
+            all_wire_bldg_polys.append((
+                str(b["way"]), float(b.get("h") or 6.0), fp_b,
+                float(arr_b[:, 0].min()), float(arr_b[:, 0].max()),
+                float(arr_b[:, 1].min()), float(arr_b[:, 1].max()),
+            ))
+    for pb in PROMENADE_BUILDINGS:
+        fp_b = pb["ring"]
+        arr_b = np.asarray(fp_b, dtype=float)
+        all_wire_bldg_polys.append((
+            str(pb["id"]), float(pb.get("street_height") or 18.0), fp_b,
+            float(arr_b[:, 0].min()), float(arr_b[:, 0].max()),
+            float(arr_b[:, 1].min()), float(arr_b[:, 1].max()),
+        ))
+
+    def _point_in_poly(px, pz, poly):
+        inside = False
+        n_p = len(poly)
+        j = n_p - 1
+        for i_p in range(n_p):
+            xi, zi = poly[i_p][0], poly[i_p][1]
+            xj, zj = poly[j][0], poly[j][1]
+            if ((zi > pz) != (zj > pz)) and (px < (xj - xi) * (pz - zi) / (zj - zi + 1e-12) + xi):
+                inside = not inside
+            j = i_p
+        return inside
+
+    def _seg_intersects_poly(a, b, poly):
+        def _ccw(p1, p2, p3):
+            return (p3[1] - p1[1]) * (p2[0] - p1[0]) > (p2[1] - p1[1]) * (p3[0] - p1[0])
+        def _si(p1, p2, p3, p4):
+            return _ccw(p1, p3, p4) != _ccw(p2, p3, p4) and _ccw(p1, p2, p3) != _ccw(p1, p2, p4)
+        # Shrink endpoints inward by 0.22 m so wall-anchored ends touching their own host facade pass!
+        dx_s, dz_s = b[0] - a[0], b[1] - a[1]
+        sl = math.hypot(dx_s, dz_s)
+        if sl < 0.8:
+            return True
+        shrink = min(0.24 / sl, 0.12)
+        p0_ = (a[0] + dx_s * shrink, a[1] + dz_s * shrink)
+        p1_ = (b[0] - dx_s * shrink, b[1] - dz_s * shrink)
+        n_p = len(poly)
+        for k in range(n_p):
+            if _si(p0_, p1_, poly[k], poly[(k + 1) % n_p]):
+                return True
+        for frac_m in (0.25, 0.50, 0.75):
+            if _point_in_poly(a[0] + dx_s * frac_m, a[1] + dz_s * frac_m, poly):
+                return True
+        return False
+
+    def wire_span_clear_of_buildings(a_xz, b_xz, hz):
+        """Return True ONLY if the wire segment (a_xz -> b_xz) at height hz clears EVERY building!"""
+        lo_x, hi_x = min(a_xz[0], b_xz[0]) - 0.3, max(a_xz[0], b_xz[0]) + 0.3
+        lo_z, hi_z = min(a_xz[1], b_xz[1]) - 0.3, max(a_xz[1], b_xz[1]) + 0.3
+        for _wid, bh, poly, x0, x1, z0, z1 in all_wire_bldg_polys:
+            if bh + 0.6 < hz - 0.9:
+                continue
+            if hi_x < x0 or lo_x > x1 or hi_z < z0 or lo_z > z1:
+                continue
+            if _seg_intersects_poly(a_xz, b_xz, poly):
+                return False
+        return True
+
+    def nearest_wall_support(gx, gz, hz):
+        """If (gx, gz) is within 0.35 m of a real building wall taller than hz, return snapped point on wall."""
+        best_d = 0.35
+        best_pt = None
+        for _wid, bh, poly, x0, x1, z0, z1 in all_wire_bldg_polys:
+            if bh < hz + 0.15:
+                continue
+            if gx < x0 - 0.4 or gx > x1 + 0.4 or gz < z0 - 0.4 or gz > z1 + 0.4:
+                continue
+            n_p = len(poly)
+            for k in range(n_p):
+                pa, pc = poly[k], poly[(k + 1) % n_p]
+                dx, dz = pc[0] - pa[0], pc[1] - pa[1]
+                l2 = dx * dx + dz * dz
+                if l2 < 1e-6:
+                    continue
+                t = max(0.0, min(1.0, ((gx - pa[0]) * dx + (gz - pa[1]) * dz) / l2))
+                qx, qz = pa[0] + t * dx, pa[1] + t * dz
+                d = math.hypot(gx - qx, gz - qz)
+                if d < best_d:
+                    best_d = d
+                    best_pt = (qx, qz)
+        return best_pt
 
     bm_mural = bmesh.new()
     uv_mural = bm_mural.loops.layers.uv.new("UVMap")
@@ -264,6 +361,8 @@ def build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access,
 
             if keep_out.mask(np.array([[mx + nx_g * 0.50, mz + nz_g * 0.50]])).item():
                 continue
+            if all_roads.any_point_on_road(((a_xz[0], a_xz[1]), (mx, mz), (b_xz[0], b_xz[1])), margin=-0.10):
+                continue
 
             pa_b = (a_xz[0] + tx * 0.20, -(a_xz[1] + tz * 0.20))
             pb_b = (b_xz[0] - tx * 0.20, -(b_xz[1] - tz * 0.20))
@@ -322,139 +421,144 @@ def build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access,
                     append_ac_unit(bm_detail, uv_detail, (ac_x, -ac_z), t_b, n_b, 6.75, 1, 2)
                     ac_count += 1
 
-            # 5. Terracotta potted plants lining narrow village lanes & porch steps (strictly clear of doors & roads)
+            # 5. Terracotta potted plants lining narrow village lanes & porch steps (strictly clear of doors & ALL roads)
             if is_village_lane and length >= 3.8 and (way_int + i) % 2 == 0:
                 for frac in (0.22, 0.78):
                     px_g = a_xz[0] + tx * (length * frac) + nx_g * 0.34
                     pz_g = a_xz[1] + tz * (length * frac) + nz_g * 0.34
-                    if keep_out.mask(np.array([[px_g, pz_g]])).item():
+                    if keep_out.mask(np.array([[px_g, pz_g]])).item() or all_roads.is_on_any_road(px_g, pz_g, margin=0.35):
                         continue
                     if len(access_pts) > 0 and np.any(np.sum((access_pts - np.array([px_g, pz_g])) ** 2, axis=1) < 2.2 ** 2):
                         continue
                     append_potted_plant(bm_detail, uv_detail, (px_g, -pz_g), way_int + i * 31 + int(frac * 100), 4, 5, 6)
                     pot_count += 1
 
-    # 6. Overhead sagging catenary electrical/cable-TV wire bundles across narrow Bandra alleys!
-    used_pairs = set()
-    for i, (ax, az, ah, anx, anz) in enumerate(cable_anchors):
-        if i in used_pairs:
-            continue
-        best_j = None
-        best_d = 14.0
-        for j in range(i + 1, len(cable_anchors)):
-            if j in used_pairs:
-                continue
-            bx, bz, bh, bnx, bnz = cable_anchors[j]
-            d = math.hypot(bx - ax, bz - az)
-            if 3.2 <= d <= best_d:
-                if (anx * bnx + anz * bnz) < -0.15:
-                    best_d = d
-                    best_j = j
-        if best_j is not None and wire_count < 140:
-            bx, bz, bh, _, _ = cable_anchors[best_j]
-            used_pairs.add(i)
-            used_pairs.add(best_j)
-            for off_z, sag in ((0.0, 0.35), (-0.16, 0.50), (-0.30, 0.62)):
-                append_catenary_cable(bm_detail, uv_detail, (ax, -az, ah + off_z), (bx, -bz, bh + off_z), sag, 0.022, 0)
-            wire_count += 1
-
-    # 7. Ranwar Cross Hero v004 now owns its own real CC0 Syngonium planters inside its masonry bed —
-    #    do NOT ring it with 8 identical legacy terracotta pots!
-
-    # 7b. Guaranteed overhead sagging cable webs across all main Bandra village & commercial corridors
-    #     (Hill Rd, Waroda Rd, Veronica St, Nagrana Lane, Chapel Rd — matching real-life Mumbai street silhouettes!)
-    corridor_wire_spans = [
-        # (game_xz_a, game_xz_b, height)
-        ((  -6.5,  -22.0), ( 11.5,  -24.0), 6.2),   # Hill Rd arrival
-        ((  -6.5,  -38.0), ( 11.5,  -40.0), 6.0),   # Hill Rd mid
-        ((   3.0, -346.0), ( 19.5, -349.0), 6.1),   # Hill Rd St. Peter's BEST Bus Stop (M01)
-        ((   3.5, -358.0), ( 19.5, -356.0), 5.9),   # Hill Rd St. Peter's BEST Bus Stop (M01)
-        (( 144.0, -112.0), (162.0, -122.0), 5.8),   # Waroda / Bandra 3D Shopfronts (M04)
-        (( 148.0, -106.0), (164.0, -116.0), 5.6),   # Waroda / Bandra 3D Shopfronts (M04)
-        ((  12.0,  286.0), ( 32.5,  291.0), 6.2),   # Bandstand B.J. Rd Bus Stop (M02/M08)
-        ((  75.0, -166.0), ( 88.5, -168.0), 5.6),   # Waroda Rd West (Stop 03)
-        ((  77.5, -175.0), ( 90.5, -177.0), 5.4),   # Waroda Rd West
-        ((  58.0,  -75.0), ( 71.0,  -72.0), 5.5),   # Veronica's junction (Stop 04)
-        ((  88.0, -252.0), (104.0, -256.0), 5.6),   # Waroda East (Stop 07)
-        ((  92.0, -266.0), (108.0, -270.0), 5.4),   # Waroda East
-        ((  79.0,  -70.0), ( 82.0,  -81.0), 5.3),   # Veronica Street (Stop 09)
-        ((  89.0,  -69.0), ( 92.0,  -79.5), 5.5),   # Veronica Street
-        (( 178.0, -436.0), (188.5, -432.0), 5.4),   # Chapel Rd South (Stop 10)
-        (( 181.0, -422.0), (191.5, -418.0), 5.2),   # Chapel Rd South
-        (( 224.0, -267.0), (235.0, -275.0), 5.3),   # Chapel Rd Mid (Stop 11)
-        (( 236.0, -259.0), (247.0, -267.0), 5.5),   # Chapel Rd Mid
-        (( 312.0, -225.0), (323.0, -221.0), 5.4),   # Chapel Cecilia mural (Stop 12)
-    ]
-    for (ax, az), (bx, bz), hz in corridor_wire_spans:
-        for off_z, sag in ((0.0, 0.36), (-0.16, 0.52), (-0.32, 0.68)):
-            append_catenary_cable(bm_detail, uv_detail, (ax, -az, hz + off_z), (bx, -bz, hz + off_z), sag, 0.026, 0)
-        wire_count += 1
-
-    # 8. Curated + Auto-sampled Curbside Parked Mumbai Auto-Rickshaws, Kaali-Peeli Taxis & BEST Bus
-    #    Positioned cleanly along visible curb edges across all major Bandra corridors (visual-only props!)
-    parked_objs = []
+    # Helper to check building footprint clearance for poles & vehicles
     from pathlib import Path
     from ranwar_v1_trees import edge_distance, points_in_ring
     repo_root = Path(__file__).resolve().parents[6]
     footprints = [np.asarray(b["fp"], dtype=float) for b in scene.get("buildings", []) if len(b.get("fp", [])) >= 3]
     fp_boxes = [(r.min(axis=0), r.max(axis=0)) for r in footprints]
 
-    def clear_of_buildings(gx, gz):
+    def clear_of_buildings(gx, gz, pad=1.10):
         pt = np.array([[gx, gz]])
         for ring, (lo, hi) in zip(footprints, fp_boxes):
-            if lo[0] - 1.2 <= gx <= hi[0] + 1.2 and lo[1] - 1.2 <= gz <= hi[1] + 1.2:
-                if points_in_ring(pt, ring).item() or edge_distance(pt[0], ring) < 1.10:
+            if lo[0] - pad - 0.1 <= gx <= hi[0] + pad + 0.1 and lo[1] - pad - 0.1 <= gz <= hi[1] + pad + 0.1:
+                if points_in_ring(pt, ring).item() or edge_distance(pt[0], ring) < pad:
                     return False
+        for pb in PROMENADE_BUILDINGS:
+            ring = np.asarray(pb["ring"], dtype=float)
+            if points_in_ring(pt, ring).item() or edge_distance(pt[0], ring) < pad:
+                return False
         return True
 
-    # Curated curbside spots along visible Bandra corridors — positioned cleanly INSIDE M01/M02/M06/M08
-    # camera frustums showcasing ALL 4 unanimously dual-approved standalone Mumbai vehicles
-    # (`PremierPadmini`, `BajajRE_v2`, `HondaActiva`, `BestElectricAC`) while keeping existing live
-    # `BestBus` & `DoubleDecker` models 100% untouched! (Replaced ALL legacy `Rickshaw` with `BajajRE_v2`!)
-    curated_vehicles = [
-        ("BajajRE_v2",     (  7.2,  -26.0), 1.57),   # Hill Rd arrival curb
-        ("PremierPadmini", ( -1.8,  -34.0), 1.57),   # Hill Rd classic Kaali-Peeli Padmini
-        # M01 St. Peter's BEST Bus Stop (cam (7,-361.5)->(15.6,-350.5)): Padmini + Activa + BajajRE_v2 ALL clearly visible!
-        ("PremierPadmini", ( 12.2, -354.4), 1.54),   # St. Peter's M01 uncropped kerb-side Kaali-Peeli Padmini!
-        ("BajajRE_v2",     ( 11.4, -348.2), 1.55),   # St. Peter's M01 curbside Bajaj RE v2!
-        ("HondaActiva",    ( 14.2, -357.2), 1.48),   # St. Peter's M01 foreground un-occluded Honda Activa 6G!
-        ("BajajRE_v2",     ( 81.2, -166.0), 1.42),   # Waroda Rd West
-        ("HondaActiva",    ( 76.8, -164.0), 1.48),   # Waroda Rd Compact Pole Bus Stop parked Activa
-        ("PremierPadmini", ( 70.2,  -84.5), 0.15),   # Veronica's junction curb
-        ("BajajRE_v2",     ( 96.5, -256.0), 1.80),   # Waroda East
-        # M06 Ranwar Heritage Cross Square (cam (116.8,-149.2)->(125.0,-148.5)): both vehicles in clean midground
-        # leaving the Heritage Cross AND walking pedestrian 100% unobstructed with ZERO left/right edge cropping!
-        ("HondaActiva",    (122.8, -145.6), 0.45),   # Ranwar Cross M06 mid-ground parked Honda Activa 6G
-        ("BajajRE_v2",     (127.8, -144.2), 0.25),   # Ranwar Cross M06 mid-ground parked Bajaj RE v2 (ZERO occlusion!)
-        ("BajajRE_v2",     ( 83.0,  -74.2), 0.10),   # Veronica Street
-        ("BajajRE_v2",     (182.0, -432.0), 1.30),   # Chapel Road South
-        ("HondaActiva",    (234.0, -264.0), 0.55),   # Chapel Road Mid parked Activa 6G
-        ("BajajRE_v2",     (311.8, -227.2), 0.35),   # Cecilia Villa Mural corner
-        ("PremierPadmini", ( 48.5,  174.0), 1.65),   # I Love Bandra right lane
-        # M02 Bandstand SmartDigital Bus Stop & M08 B.J. Road (cam M02 (21.8,287)->(30.8,295), M08 (18,265)->(12,302)):
-        ("BestElectricAC", ( 24.4,  298.8), 1.54),   # Bandstand SmartDigital M02/M08 BEST Electric AC Bus!
-        ("PremierPadmini", ( 17.8,  289.5), 1.54),   # Bandstand B.J. Rd M08 classic Kaali-Peeli Padmini!
-        ("HondaActiva",    ( 28.4,  289.8), 1.50),   # Bandstand SmartDigital M02 parked Honda Activa 6G!
-        ("BajajRE_v2",     ( 23.2,  279.0), 1.52),   # Bandstand B.J. Rd M08 Bajaj RE v2!
-        ("CargoRickshaw",  (141.2, -114.2), 0.12),   # Waroda delivery cargo auto
-        ("Ertiga",         (  5.2, -128.0), 1.57),   # Hill Rd M03 white Uber/Ola cab
-        ("PremierPadmini", (  5.5, -138.0), 1.57),   # Hill Rd M03 southbound Kaali-Peeli Padmini (livelier traffic!)
-        ("BajajRE_v2",     ( 13.4, -124.0), -1.57),  # Hill Rd M03 northbound Bajaj RE v2!
-        ("Hatchback",      (159.5, -116.2), 0.18),   # Waroda shopfront Kaali-Peeli WagonR
-        ("HondaActiva",    (155.2, -114.0), 0.18),   # Waroda shopfront parked Activa 6G
-        ("TataAce",        ( 28.2,  281.5), 1.54),   # Bandstand B.J. Rd commercial tempo
-    ]
+    # 6. Overhead sagging catenary electrical/cable-TV wire bundles across narrow Bandra alleys!
+    #    FIX #12 & #13: STRICT wall-to-wall anchoring (anchors lie directly on opposing walls!)
+    #    AND strict zero-building-intersection test (`wire_span_clear_of_buildings`)!
+    used_pairs = set()
+    wires_rejected_bldg = 0
+    for i, (ax, az, ah, anx, anz) in enumerate(cable_anchors):
+        if i in used_pairs:
+            continue
+        best_j = None
+        best_d = 13.5
+        for j in range(i + 1, len(cable_anchors)):
+            if j in used_pairs:
+                continue
+            bx, bz, bh, bnx, bnz = cable_anchors[j]
+            d = math.hypot(bx - ax, bz - az)
+            if 3.2 <= d <= best_d and (anx * bnx + anz * bnz) < -0.25:
+                # Verify both walls actually face each other across open air (not back-to-back through buildings!)
+                ux, uz = (bx - ax) / d, (bz - az) / d
+                if (anx * ux + anz * uz) > 0.25 and (bnx * ux + bnz * uz) < -0.25:
+                    if wire_span_clear_of_buildings((ax, az), (bx, bz), min(ah, bh)):
+                        best_d = d
+                        best_j = j
+                    else:
+                        wires_rejected_bldg += 1
+        if best_j is not None and wire_count < 110:
+            bx, bz, bh, _, _ = cable_anchors[best_j]
+            used_pairs.add(i)
+            used_pairs.add(best_j)
+            for off_z, sag in ((0.0, 0.32), (-0.16, 0.46), (-0.30, 0.58)):
+                append_catenary_cable(bm_detail, uv_detail, (ax, -az, ah + off_z), (bx, -bz, bh + off_z), sag, 0.022, 0)
+            wire_count += 1
 
-    # Grounded BMC steel utility poles at the ends of M01/M02/M04 overhead cable spans (ZERO floating wires!)
-    for up_gx, up_gz, up_h in (
-        (19.5, -349.0, 6.6), (19.5, -356.0, 6.4), (3.2, -346.0, 6.5),
-        (144.0, -112.0, 6.2), (162.0, -122.0, 6.2), (32.5, 291.0, 6.6), (12.0, 286.0, 6.6),
-    ):
-        if not keep_out.mask(np.array([[up_gx, up_gz]])).item() and clear_of_buildings(up_gx, up_gz):
-            ub = (up_gx, -up_gz)
-            add_box(bm_detail, uv_detail, (ub[0] - 0.11, ub[1]), (ub[0] + 0.11, ub[1]), (0, 1), 0.0, 0.9, -0.11, 0.11, 0)
-            add_box(bm_detail, uv_detail, (ub[0] - 0.065, ub[1]), (ub[0] + 0.065, ub[1]), (0, 1), 0.9, up_h, -0.065, 0.065, 0)
-            add_box(bm_detail, uv_detail, (ub[0] - 0.45, ub[1]), (ub[0] + 0.45, ub[1]), (0, 1), up_h - 0.25, up_h - 0.16, -0.04, 0.04, 1)
+    # 7. Grounded pole-to-pole overhead corridor spans (FIX #12 & #13):
+    #    EVERY endpoint MUST EITHER snap onto a real building wall taller than `hz` OR get a real
+    #    grounded BMC steel utility pole on verified road-free, building-free sidewalk!
+    #    Any span whose endpoint cannot be supported OR whose line crosses ANY building is DROPPED!
+    placed_poles = []  # (px, pz, height)
+
+    def resolve_support(pt_xz, hz):
+        """Return grounded support `(sx, sz)` via existing pole, real wall, or new sidewalk pole; else None."""
+        gx, gz = pt_xz
+        # Reuse already placed pole within 1.2 m
+        for px, pz, ph in placed_poles:
+            if math.hypot(px - gx, pz - gz) <= 1.2 and ph >= hz + 0.15:
+                return (px, pz), False
+        # Snap to real host building wall if right beside it
+        wall_pt = nearest_wall_support(gx, gz, hz)
+        if wall_pt is not None:
+            return wall_pt, False
+        # Otherwise plant a real grounded BMC steel utility pole strictly OFF every road and OFF every building!
+        cand = all_roads.push_outside_road(gx, gz, min_margin=0.45, max_shift=4.2)
+        if cand is None:
+            return None, False
+        sx, sz = cand
+        if keep_out.mask(np.array([[sx, sz]])).item():
+            return None, False
+        if not clear_of_buildings(sx, sz, pad=0.55):
+            return None, False
+        return (sx, sz), True
+
+    def add_utility_pole(px, pz, pole_h):
+        ub = (px, -pz)
+        add_box(bm_detail, uv_detail, (ub[0] - 0.11, ub[1]), (ub[0] + 0.11, ub[1]), (0, 1), 0.0, 0.9, -0.11, 0.11, 0)
+        add_box(bm_detail, uv_detail, (ub[0] - 0.065, ub[1]), (ub[0] + 0.065, ub[1]), (0, 1), 0.9, pole_h, -0.065, 0.065, 0)
+        add_box(bm_detail, uv_detail, (ub[0] - 0.42, ub[1]), (ub[0] + 0.42, ub[1]), (0, 1), pole_h - 0.25, pole_h - 0.16, -0.04, 0.04, 1)
+        placed_poles.append((px, pz, pole_h))
+
+    # Candidate corridor cross-street spans (every single one validated for grounded poles + zero building clipping!)
+    candidate_corridor_spans = [
+        ((  2.5, -346.5), ( 18.8, -348.5), 6.1),   # Hill Rd St. Peter's (pole-to-pole across westbound)
+        ((  3.0, -358.5), ( 18.8, -356.5), 5.9),   # Hill Rd St. Peter's south
+        (( 14.0,  286.0), ( 32.8,  290.5), 6.2),   # Bandstand B.J. Rd promenade pole to inland pole
+        (( 73.5, -166.5), ( 87.5, -168.5), 5.6),   # Waroda Rd West
+        (( 86.5, -252.0), (103.0, -256.0), 5.6),   # Waroda Rd East
+        ((178.0, -436.0), (189.0, -432.0), 5.4),   # Chapel Rd South
+        ((312.0, -225.0), (323.5, -221.0), 5.4),   # Chapel Rd Cecilia mural approach
+    ]
+    corridor_wires_placed = 0
+    for raw_a, raw_b, hz in candidate_corridor_spans:
+        sup_a, need_pole_a = resolve_support(raw_a, hz)
+        if sup_a is None:
+            continue
+        sup_b, need_pole_b = resolve_support(raw_b, hz)
+        if sup_b is None:
+            continue
+        if math.hypot(sup_b[0] - sup_a[0], sup_b[1] - sup_a[1]) < 3.5:
+            continue
+        if not wire_span_clear_of_buildings(sup_a, sup_b, hz):
+            wires_rejected_bldg += 1
+            continue
+        if need_pole_a:
+            add_utility_pole(sup_a[0], sup_a[1], hz + 0.45)
+        if need_pole_b:
+            add_utility_pole(sup_b[0], sup_b[1], hz + 0.45)
+        for off_z, sag in ((0.0, 0.34), (-0.16, 0.48), (-0.32, 0.62)):
+            append_catenary_cable(bm_detail, uv_detail, (sup_a[0], -sup_a[1], hz + off_z), (sup_b[0], -sup_b[1], hz + off_z), sag, 0.024, 0)
+        wire_count += 1
+        corridor_wires_placed += 1
+    print(f"[OverheadWires] total_valid_spans={wire_count} (corridor={corridor_wires_placed}, grounded_poles={len(placed_poles)}, rejected_bldg_clips={wires_rejected_bldg})", flush=True)
+
+    # 8. Parked Mumbai vehicles are now spawned natively in Unreal by ARanwarRoute::SpawnVehicles()
+    #    as 100% solid (BlockAllDynamic) player-drivable ARanwarVehicle actors (Premier Padmini, Bajaj RE v2,
+    #    BEST Electric AC Bus, Mahindra Thar, Yamaha RX100, Vintage Bicycle, Tata Ace Gold, Ertiga Tour M,
+    #    Hindustan Ambassador, Tata Nano, Royal Enfield Classic 350, Pulsar 135 LS, Bhushan Rickshaw, Activa 6G).
+    #    ZERO static pass-through visual-only vehicle meshes are baked into ranwar-v1.glb!
+    parked_objs = []
+    curated_vehicles = []
 
     curated_pedestrians = []  # Live rigged animated ARanwarAmbientPedestrian actors are spawned natively by Unreal!
 
@@ -527,7 +631,7 @@ def build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access,
             [gx + (dx * ca - dy * sa), gz - (dx * sa + dy * ca)]
             for dx in (-hl_v, hl_v) for dy in (-hw_v, hw_v)
         ]
-        if not keep_out.mask(np.array([[gx, gz], *corners_g])).any():
+        if not keep_out.mask(np.array([[gx, gz], *corners_g])).any() and not all_roads.any_point_on_road([[gx, gz], *corners_g], margin=0.05):
             p0_b = (gx - ca * hl_v, -gz - sa * hl_v)
             p1_b = (gx + ca * hl_v, -gz + sa * hl_v)
             add_box(bm_vc, uv_vc, p0_b, p1_b, (-sa, ca), 0.0, h_v, -hw_v, hw_v, 0)

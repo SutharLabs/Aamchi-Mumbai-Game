@@ -180,6 +180,108 @@ def bus_stop_glass_material(assets, asset_tools, editor):
     return mat
 
 
+def lit_shop_sign_material(assets, asset_tools, editor):
+    """Master material for Bandra shop signboards & backlit BEST shelter headers/adverts (Fix #7).
+    Crisp matte printed signage by day; warm backlit flex-box + top gooseneck falloff at night
+    driven by the LIVE `WetSurfaces/RanwarSurfaceWeather` MPC `NightWindows` scalar!"""
+    directory = f"{GENERATED}/FacadeMaterials"
+    path = f"{directory}/M_RanwarLitShopSign"
+    mat = (assets.load_asset(path) if assets.does_asset_exist(path)
+           else asset_tools.create_asset("M_RanwarLitShopSign", directory, unreal.Material, unreal.MaterialFactoryNew()))
+    if not isinstance(mat, unreal.Material):
+        raise RuntimeError(f"Could not create lit shop signboard master at {path}.")
+    editor.delete_all_material_expressions(mat)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_OPAQUE)
+
+    def node(expr, x, y, **props):
+        res = editor.create_material_expression(mat, expr, x, y)
+        for k, v in props.items():
+            res.set_editor_property(k, v)
+        return res
+
+    from install_ranwar_wet_surfaces import weather_collection
+    weather_mpc = weather_collection(assets, asset_tools, f"{GENERATED}/WetSurfaces")
+    tex_param = node(unreal.MaterialExpressionTextureSampleParameter2D, -620, -120, parameter_name="SignTex")
+    uv_node = node(unreal.MaterialExpressionTextureCoordinate, -620, 140)
+    nw_param = node(unreal.MaterialExpressionCollectionParameter, -620, 260,
+                    collection=weather_mpc, parameter_name="NightWindows")
+    boost_param = node(unreal.MaterialExpressionScalarParameter, -620, 380,
+                       parameter_name="NightBoost", default_value=1.0)
+    rough = node(unreal.MaterialExpressionConstant, -220, 280, r=0.40)
+    spec = node(unreal.MaterialExpressionConstant, -220, 360, r=0.32)
+
+    emit_code = """
+    // Physically motivated twin-gooseneck LED floodlight illumination on Mumbai shop signboards!
+    // Keeps signboard colors rich and saturated with crisp legible white lettering and zero
+    // blown-out pale pools under Unreal's ACES tonemapper.
+    float nw = saturate(NightW);
+    float dy = saturate(UV.y);
+    float spread = lerp(0.145, 0.245, dy);
+    float poolA = exp(-pow((UV.x - 0.25) / spread, 2.0));
+    float poolB = exp(-pow((UV.x - 0.75) / spread, 2.0));
+    float lampPool = 0.44 + 0.44 * max(poolA, poolB);
+    float topGrad = lerp(1.04, 0.58, dy);
+    float3 warmTint = float3(16.5, 14.5, 11.2);
+    return SignRGB * warmTint * topGrad * lampPool * nw * max(0.0, Boost);
+    """
+    emit_c = node(unreal.MaterialExpressionCustom, -180, 60)
+    emit_c.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
+    emit_c.set_editor_property("code", emit_code)
+    ins = []
+    for nm in ("SignRGB", "UV", "NightW", "Boost"):
+        ci = unreal.CustomInput()
+        ci.set_editor_property("input_name", nm)
+        ins.append(ci)
+    emit_c.set_editor_property("inputs", ins)
+    editor.connect_material_expressions(tex_param, "RGB", emit_c, "SignRGB")
+    editor.connect_material_expressions(uv_node, "", emit_c, "UV")
+    editor.connect_material_expressions(nw_param, "", emit_c, "NightW")
+    editor.connect_material_expressions(boost_param, "", emit_c, "Boost")
+
+    editor.connect_material_property(tex_param, "RGB", unreal.MaterialProperty.MP_BASE_COLOR)
+    editor.connect_material_property(emit_c, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    editor.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    editor.connect_material_property(spec, "", unreal.MaterialProperty.MP_SPECULAR)
+    editor.recompile_material(mat)
+    if not assets.save_loaded_asset(mat):
+        raise RuntimeError(f"Could not save lit shop signboard master at {path}.")
+    return mat
+
+
+def shop_sign_lamp_material(assets, asset_tools, editor):
+    """Emissive warm-amber bulb material for 3D shop signboard gooseneck lamps & promenade globes (Fix #7)."""
+    directory = f"{GENERATED}/FacadeMaterials"
+    path = f"{directory}/M_RanwarShopSignLamp"
+    mat = (assets.load_asset(path) if assets.does_asset_exist(path)
+           else asset_tools.create_asset("M_RanwarShopSignLamp", directory, unreal.Material, unreal.MaterialFactoryNew()))
+    if not isinstance(mat, unreal.Material):
+        raise RuntimeError(f"Could not create shop sign lamp master at {path}.")
+    editor.delete_all_material_expressions(mat)
+    mat.set_editor_property("blend_mode", unreal.BlendMode.BLEND_OPAQUE)
+
+    from install_ranwar_wet_surfaces import weather_collection
+    weather_mpc = weather_collection(assets, asset_tools, f"{GENERATED}/WetSurfaces")
+    base_col = editor.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -360, -100)
+    base_col.set_editor_property("constant", unreal.LinearColor(0.95, 0.90, 0.76, 1.0))
+    nw_param = editor.create_material_expression(mat, unreal.MaterialExpressionCollectionParameter, -560, 120)
+    nw_param.set_editor_property("collection", weather_mpc)
+    nw_param.set_editor_property("parameter_name", "NightWindows")
+    glow_col = editor.create_material_expression(mat, unreal.MaterialExpressionConstant3Vector, -560, 260)
+    glow_col.set_editor_property("constant", unreal.LinearColor(720.0, 520.0, 290.0, 1.0))
+    mul = editor.create_material_expression(mat, unreal.MaterialExpressionMultiply, -220, 140)
+    editor.connect_material_expressions(glow_col, "", mul, "A")
+    editor.connect_material_expressions(nw_param, "", mul, "B")
+    rough = editor.create_material_expression(mat, unreal.MaterialExpressionConstant, -220, 280)
+    rough.set_editor_property("r", 0.16)
+    editor.connect_material_property(base_col, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    editor.connect_material_property(mul, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    editor.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    editor.recompile_material(mat)
+    if not assets.save_loaded_asset(mat):
+        raise RuntimeError(f"Could not save shop sign lamp master at {path}.")
+    return mat
+
+
 def plaster_material(assets, asset_tools, editor):
     """Build world-aligned dual-scale anti-tiling Bandra lime-plaster master material (Phase 3 Fix #8).
     Blends 4K Poly Haven CC0 white_stucco micro-grain (2.8 m) + rotated 37-deg macro variation (18 m)
@@ -423,23 +525,85 @@ def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
 
     # Ensure ALL imported BEST bus-stop tempered glass panes use genuine BLEND_Translucent see-through glass!
     stop_glass_master = bus_stop_glass_material(assets, asset_tools, editor)
+    # FIX #7: Wire ALL 3D shop signboards, hero Bandra fascias, BEST backlit headers/adverts & gooseneck bulbs
+    # onto LIVE `WetSurfaces/RanwarSurfaceWeather` `NightWindows` so shop signs glow warmly at night!
+    lit_sign_master = lit_shop_sign_material(assets, asset_tools, editor)
+    sign_lamp_master = shop_sign_lamp_material(assets, asset_tools, editor)
+
     stop_glass_mats = []
+    lit_sign_mats = []
+    sign_lamp_mats = []
+    sign_prefixes = (
+        "mat_v1_mat_shop3d_sign_", "mat_v1_mat_shop3d_interior_",
+        "mat_l2_nostalgia_bilingual_fascia", "mat_l2_yacht_sign",
+        "mat_l2_hearsch_fascia", "mat_l2_old_street_fascia_paint", "mat_l2_vaidya_lilavati_sign",
+        "mat_l2_vaidya_met_sign", "v2_best_header_", "v2_best_advert_", "v2_best_routes_",
+        "v_heritage_header", "v_heritage_advert", "v_smart_header", "v_smart_advert",
+    )
+    lamp_names = (
+        "mat_v1_mat_shop3d_lamp",
+        "mat_v1_mat_prom_lamp_globe",
+        "mat_v1_mat_compound_lamp_glass",
+        "v1_mat_compound_lamp_glass",
+    )
     for asset_path in assets.list_assets(IMPORTED, recursive=False):
-        aname = asset_path.split("/")[-1].split(".")[0].lower()
+        clean_path = asset_path.split(".")[0]
+        aname = clean_path.split("/")[-1].lower()
         if any(k in aname for k in ("glass_tint", "v2_best_glass", "best_glass")):
-            gm = assets.load_asset(asset_path.split(".")[0])
+            gm = assets.load_asset(clean_path)
             if isinstance(gm, unreal.MaterialInstanceConstant):
                 editor.set_material_instance_parent(gm, stop_glass_master)
                 editor.clear_all_material_instance_parameters(gm)
                 editor.update_material_instance(gm)
                 stop_glass_mats.append(gm)
+        elif any(aname.startswith(pref) for pref in sign_prefixes):
+            sm = assets.load_asset(clean_path)
+            if isinstance(sm, unreal.MaterialInstanceConstant):
+                sign_tex = None
+                for pname in ("BaseColorTexture", "BaseColor", "Diffuse", "Texture", "AlbedoTexture"):
+                    try:
+                        cand = editor.get_material_instance_texture_parameter_value(sm, pname)
+                        if cand is not None:
+                            sign_tex = cand
+                            break
+                    except Exception:
+                        pass
+                if sign_tex is None:
+                    # Inspect texture_parameter_values directly on the MaterialInstanceConstant
+                    try:
+                        for tp in sm.get_editor_property("texture_parameter_values"):
+                            val = tp.get_editor_property("parameter_value")
+                            if val is not None:
+                                sign_tex = val
+                                break
+                    except Exception:
+                        pass
+                if sign_tex is not None:
+                    editor.set_material_instance_parent(sm, lit_sign_master)
+                    editor.clear_all_material_instance_parameters(sm)
+                    editor.set_material_instance_texture_parameter_value(sm, "SignTex", sign_tex)
+                    boost = 0.62 if "shop3d_interior" in aname else (
+                        0.72 if ("best_header" in aname or "best_advert" in aname or "best_routes" in aname or "v_smart" in aname or "v_heritage" in aname) else 1.15
+                    )
+                    editor.set_material_instance_scalar_parameter_value(sm, "NightBoost", boost)
+                    editor.update_material_instance(sm)
+                    lit_sign_mats.append(sm)
+        elif aname in lamp_names:
+            lm = assets.load_asset(clean_path)
+            if isinstance(lm, unreal.MaterialInstanceConstant):
+                editor.set_material_instance_parent(lm, sign_lamp_master)
+                editor.clear_all_material_instance_parameters(lm)
+                editor.update_material_instance(lm)
+                sign_lamp_mats.append(lm)
 
     for material in (glass, *bandra_win_mats, cards, plaster_master, stop_glass_master, *stop_glass_mats,
+                     lit_sign_master, *lit_sign_mats, sign_lamp_master, *sign_lamp_mats,
                      *(wall for wall, _ in walls), *(material for material, _ in variants)):
         if not assets.save_loaded_asset(material):
             raise RuntimeError(f"Could not save Ranwar facade material {material.get_name()}.")
     unreal.log(f"Applied Ranwar v1 glazing ({len(variants)} frontage + {len(bandra_win_mats)} Bandra apartment windows), "
-               f"{len(stop_glass_mats)} transparent bus-stop glass panes, the facade LOD tint and {len(walls)} painted wall adjustments.")
+               f"{len(stop_glass_mats)} transparent bus-stop glass panes, {len(lit_sign_mats)} night-lit shop/BEST signboards, "
+               f"{len(sign_lamp_mats)} emissive sign lamps, the facade LOD tint and {len(walls)} painted wall adjustments.")
 
 
 if __name__ == "__main__":

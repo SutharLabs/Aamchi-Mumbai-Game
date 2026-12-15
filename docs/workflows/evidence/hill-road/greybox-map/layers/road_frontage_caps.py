@@ -29,6 +29,7 @@ def clearance_digest(rings):
 def clearance_rings(scene):
     """Load the geometry rules without launching Blender."""
     import numpy as np
+    from ranwar_ground_surfaces import coordinates, foundation_roads, game_xz, side_road_stubs
 
     definitions = {"coordinates", "game_xz", "point_in_ring", "KeepOut", "VisualClearance"}
     tree = ast.parse(BUILDER.read_text(encoding="utf-8"), filename=str(BUILDER))
@@ -45,6 +46,10 @@ def clearance_rings(scene):
         "re": re,
         "json": json,
         "np": np,
+        "coordinates": coordinates,
+        "game_xz": game_xz,
+        "foundation_roads": foundation_roads,
+        "side_road_stubs": side_road_stubs,
     }
     exec(compile(ast.Module(body=body, type_ignores=[]), str(BUILDER), "exec"), scope)
     return scope["VisualClearance"](scope["KeepOut"](scene)).rings

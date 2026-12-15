@@ -699,8 +699,14 @@ def balcony(F, bk, c, bw, fy, fh, solid, top):
     else:
         g = bk["iron"]
         F.box(bk["balc"], a0, a1, fy + 0.02, fy + 0.35, dep - 0.1, dep, "FLRT")
+        # Close left and right side dwarf walls & vertical side balusters back to the building wall!
+        F.box(bk["balc"], a0, a0 + 0.1, fy + 0.02, fy + 0.35, 0.0, dep - 0.1, "LRT")
+        F.box(bk["balc"], a1 - 0.1, a1, fy + 0.02, fy + 0.35, 0.0, dep - 0.1, "LRT")
         F.box(g, a0, a1, fy + 0.98, fy + 1.03, dep - 0.08, dep - 0.03, "FTB")
-        for sx in (a0 + 0.02, a1 - 0.07): F.box(g, sx, sx + 0.05, fy + 0.98, fy + 1.03, 0.0, dep - 0.03, "LRT")
+        for sx in (a0 + 0.02, a1 - 0.07):
+            F.box(g, sx, sx + 0.05, fy + 0.98, fy + 1.03, 0.0, dep - 0.03, "LRT")
+            for sd in (0.28, 0.56, 0.84):
+                F.box(g, sx + 0.01, sx + 0.04, fy + 0.35, fy + 0.98, sd - 0.015, sd + 0.015, "LRFK")
         n = max(3, int(bw / 0.35))
         for q in range(1, n): ax = a0 + bw * q / n; F.box(g, ax - 0.015, ax + 0.015, fy + 0.35, fy + 0.98, dep - 0.07, dep - 0.04, "F")
     if top: F.box(bk["chajja"], a0 - 0.1, a1 + 0.1, fy + fh - 0.3, fy + fh - 0.2, 0.0, dep + 0.1, "FLRTB")

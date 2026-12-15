@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "id": "premier-padmini-taxi",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "sutharlabs-premier-padmini-taxi",
+  "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "creator": "SutharLabs",
+  "license": "Original project asset",
+  "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "source_sha256": "4054ae45d9a6c1b4eb01bc03267dc73e15ba7187687e6c5de5f7d3f4c7c4e823",
+  "bounds_m": {
+    "min": [
+      -1.974,
+      -0.0,
+      -0.761177
+    ],
+    "max": [
+      1.974,
+      1.58066,
+      0.8595
+    ]
+  },
+  "dimensions_m": {
+    "length": 3.948,
+    "width": 1.620677,
+    "height": 1.58066,
+    "body_width": 1.46
+  },
+  "wheelbase_m": 2.34,
+  "driver_hip_unreal_cm": [
+    -16.0,
+    34.0,
+    56.0
+  ],
+  "parts": {
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "5b5452066825729d30a4e728db0bccf572ce73bba24397ec519b34841d2c2081",
+      "bytes": 13123928,
+      "triangles": 91038,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null
+    },
+    "FrontLeftWheel": {
+      "file": "FrontLeftWheel.glb",
+      "sha256": "6f30b2f306a1b82f1f3c9baaf7f900c657eacd0b33fc66f8d6a5bc4b1ef58c86",
+      "bytes": 948328,
+      "triangles": 7380,
+      "pivot_gltf_m": [
+        1.17,
+        0.296,
+        -0.6335
+      ],
+      "pivot_unreal_cm": [
+        116.999996,
+        -63.349998,
+        29.599997
+      ],
+      "parent": "Body",
+      "radius_m": 0.296,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "FrontRightWheel": {
+      "file": "FrontRightWheel.glb",
+      "sha256": "19594fd8a6345af9caa687aecf900a68ecdccbad62485be020b74f50529a0ec2",
+      "bytes": 948356,
+      "triangles": 7380,
+      "pivot_gltf_m": [
+        1.17,
+        0.296,
+        0.6335
+      ],
+      "pivot_unreal_cm": [
+        116.999996,
+        63.349998,
+        29.599994
+      ],
+      "parent": "Body",
+      "radius_m": 0.296,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearLeftWheel": {
+      "file": "RearLeftWheel.glb",
+      "sha256": "cb612f7c184db0b418f3cc6d511d8543572b11d2c27e9c4ea4e75b7e28328eb5",
+      "bytes": 944356,
+      "triangles": 7380,
+      "pivot_gltf_m": [
+        -1.17,
+        0.296,
+        -0.625
+      ],
+      "pivot_unreal_cm": [
+        -116.999996,
+        -62.499994,
+        29.599997
+      ],
+      "parent": "Body",
+      "radius_m": 0.296,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearRightWheel": {
+      "file": "RearRightWheel.glb",
+      "sha256": "333b98358f6179048433782c193ad84d4aec48caf2959e3e51015c4f50ea505e",
+      "bytes": 945120,
+      "triangles": 7380,
+      "pivot_gltf_m": [
+        -1.17,
+        0.296,
+        0.625
+      ],
+      "pivot_unreal_cm": [
+        -116.999996,
+        62.499994,
+        29.599994
+      ],
+      "parent": "Body",
+      "radius_m": 0.296,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "notes": [
+    "Original SutharLabs Mumbai Kaali-Peeli Premier Padmini taxi staged with four independent wheels."
+  ]
+}

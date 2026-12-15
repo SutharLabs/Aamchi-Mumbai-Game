@@ -57,8 +57,10 @@ def ensure_bus_stop_materials(slug="st_peters", header_tex="best_stop_header_st_
         ("best_red",    make_pbr_material("V2_best_red",   "#9E181B", roughness=0.46, metallic=0.10)),
         ("polycarb",    make_pbr_material("V2_best_polycarb", "#667E90", roughness=0.30, metallic=0.14)),
         ("glass_sky",   make_pbr_material("V2_best_glass", "#DCE8F0", roughness=0.22, metallic=0.04, alpha=0.28)),
-        ("plinth_conc", make_pbr_material("V2_best_plinth", (1.0, 1.0, 1.0), roughness=0.90,
-                                          tex_path=TEX_DIR / "bmc_interlock_pavers.jpg", normal_path=conc_nrm, normal_strength=0.65, uv_scale=(1.4, 1.4))),
+        ("plinth_conc", make_pbr_material("V2_best_plinth", (1.0, 0.80, 0.65), roughness=0.86,
+                                          tex_path=TEX_DIR / "hill_road_pavers.jpg", normal_path=TEX_DIR / "hill_road_pavers_normal.png", normal_strength=0.52, uv_scale=(1.2, 1.2))),
+        ("kerb_stone",  make_pbr_material("V2_best_kerb_stone", (0.72, 0.69, 0.64), roughness=0.88,
+                                          tex_path=TEX_DIR / "concrete.jpg", normal_path=conc_nrm, normal_strength=0.65)),
         ("bmc_yellow",  make_pbr_material("V2_best_yellow", (1.0, 1.0, 1.0), roughness=0.86,
                                           tex_path=TEX_DIR / "bmc_divider_yellow_weathered.jpg", normal_path=conc_nrm, normal_strength=0.75)),
         ("bmc_black",   make_pbr_material("V2_best_black",  (1.0, 1.0, 1.0), roughness=0.90,
@@ -86,17 +88,18 @@ def build_best_bus_stop_v2_meshes(slug="st_peters", header_tex="best_stop_header
     mats = ensure_bus_stop_materials(slug, header_tex, routes_tex, advert_tex)
     ws = MumbaiWorkshop(mats, seed=303)
 
-    # 1. Chamfered concrete footpath plinth (z=0..0.14) + true sloped triangular end ramps!
+    # 1. Seamless Bandra footpath paver floor (z=0.142 m, matching surrounding Hill Rd / B.J. Rd sidewalk!)
+    #    with wide feathered transition ramps on BOTH ends (1.15 m) AND gentle rear taper into sidewalk
+    #    so the bus stop blends organically into the pavement instead of sitting like a detached slab!
     ws.stack([
-        (-0.02, PLINTH_W, 0.02, PLINTH_D),
-        (PLINTH_H, PLINTH_W - 0.04, 0.025, PLINTH_D - 0.04),
-    ], "plinth_conc", center=(-0.10, -0.02), uv_scale=0.6)
-    # Sloped wheelchair/pedestrian concrete ramps on both ends (x = -3.40..-4.20 and +3.20..+4.00)
-    for x_hi, x_lo in ((-3.38, -4.18), (3.18, 3.98)):
-        pts_ramp = ((x_lo, -0.02), (x_hi, -0.02), (x_hi, PLINTH_H), (x_lo, 0.015))
-        # Build cleanly as an extruded side-profile prism across Y = [-1.08 .. +1.04]
+        (-0.02, PLINTH_W + 0.16, 0.02, PLINTH_D + 0.16),
+        (PLINTH_H + 0.002, PLINTH_W - 0.02, 0.018, PLINTH_D - 0.02),
+    ], "plinth_conc", center=(-0.10, -0.02), uv_scale=0.55)
+    # Wide feathered sidewalk-blending ramps on BOTH ends (sloping smoothly from 0.142 m -> 0.102 m into sidewalk!)
+    for x_hi, x_lo in ((-3.36, -4.52), (3.16, 4.32)):
+        pts_ramp = ((x_lo, -0.02), (x_hi, -0.02), (x_hi, PLINTH_H + 0.002), (x_lo, 0.102))
         m = ws.mark()
-        y0, y1 = -1.08, 1.04
+        y0, y1 = -1.09, 1.08
         v_f = [ws.bm.verts.new((px, y0, pz)) for px, pz in pts_ramp]
         v_b = [ws.bm.verts.new((px, y1, pz)) for px, pz in pts_ramp]
         if x_lo > x_hi:
@@ -106,24 +109,36 @@ def build_best_bus_stop_v2_meshes(slug="st_peters", header_tex="best_stop_header
         ws.bm.faces.new(list(reversed(v_f)))
         ws.bm.faces.new(v_b)
         _, fs_r = ws.since(m)
-        ws._paint(fs_r, "plinth_conc", uv_scale=0.6)
+        ws._paint(fs_r, "plinth_conc", uv_scale=0.55)
+    # Gentle rear apron skirt blending cleanly into rear footpath (y = +1.05 .. +1.58, z = 0.142 -> 0.105 m)
+    m_rear = ws.mark()
+    x0_r, x1_r = -3.45, 3.25
+    pts_rear = ((1.05, -0.02), (1.58, -0.02), (1.58, 0.105), (1.05, PLINTH_H + 0.002))
+    vl = [ws.bm.verts.new((x0_r, py, pz)) for py, pz in pts_rear]
+    vr = [ws.bm.verts.new((x1_r, py, pz)) for py, pz in pts_rear]
+    for k in range(4):
+        ws.bm.faces.new((vl[k], vr[k], vr[(k + 1) % 4], vl[(k + 1) % 4]))
+    ws.bm.faces.new(list(reversed(vl)))
+    ws.bm.faces.new(vr)
+    _, fs_rear = ws.since(m_rear)
+    ws._paint(fs_rear, "plinth_conc", uv_scale=0.55)
 
-    # Tactile yellow warning blister strip with real raised 3D blister studs along front footpath edge (y = -0.84)
-    ws.chamfer_box((0.0, -0.84, PLINTH_H + 0.005), (5.10, 0.28, 0.010), "bmc_yellow", chamfer=0.003)
+    # Flush recessed (+3 mm) tactile yellow warning blister strip along front boarding edge (y = -0.84)
+    ws.chamfer_box((0.0, -0.84, PLINTH_H + 0.003), (5.10, 0.28, 0.006), "bmc_yellow", chamfer=0.002)
     for tx_i in range(-16, 17):
         for ty in (-0.90, -0.84, -0.78):
-            ws.chamfer_box((tx_i * 0.15, ty, PLINTH_H + 0.013), (0.042, 0.042, 0.008), "bmc_yellow", chamfer=0.004)
+            ws.chamfer_box((tx_i * 0.15, ty, PLINTH_H + 0.008), (0.042, 0.042, 0.005), "bmc_yellow", chamfer=0.002)
 
-    # Alternating chamfered BMC kerbstone blocks lining front road edge (y = -1.19)
+    # Flush weathered granite Bandra kerbstone headers integrated seamlessly along front roadside edge (y = -1.14)
     for ki in range(11):
         kx = -3.70 + ki * 0.72
-        kmat = "bmc_yellow" if (ki % 2 == 0) else "bmc_black"
-        kh = 0.085 if ki in (0, 10) else 0.145
+        kmat = "kerb_stone" if ki in (0, 10) else ("bmc_yellow" if (ki % 2 == 0) else "bmc_black")
+        kh = 0.125 if ki in (0, 10) else 0.143
         ws.stack([
-            (-0.02, 0.705, 0.012, 0.19),
-            (kh * 0.65, 0.705, 0.012, 0.175),
-            (kh, 0.695, 0.016, 0.145),
-        ], kmat, center=(kx, -1.19), uv_scale=1.1)
+            (-0.02, 0.71, 0.010, 0.14),
+            (kh * 0.72, 0.71, 0.010, 0.13),
+            (kh, 0.70, 0.014, 0.115),
+        ], kmat, center=(kx, -1.14), uv_scale=1.1)
 
     # 2. Four cylindrical tubular steel support columns + bolted anchor baseplates + hex bolts + welded gussets!
     for cx in COL_XS:

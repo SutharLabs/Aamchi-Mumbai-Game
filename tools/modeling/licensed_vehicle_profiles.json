@@ -1,0 +1,622 @@
+[
+  {
+    "id": "hindustan-ambassador",
+    "uid": "a84ef7126b2b43adb7b4b28a4d42e5fb",
+    "length_m": 4.32,
+    "wheelbase_m": 2.464,
+    "parts": {
+      "FrontLeftWheel": {
+        "objects": [
+          "FrontWheelL_blinn1_0"
+        ]
+      },
+      "FrontRightWheel": {
+        "objects": [
+          "FrontWheelR_blinn1_0"
+        ]
+      },
+      "RearLeftWheel": {
+        "objects": [
+          "RearWheelL_blinn1_0"
+        ]
+      },
+      "RearRightWheel": {
+        "objects": [
+          "RearWheelR_blinn1_0"
+        ]
+      }
+    },
+    "notes": [
+      "Uniformly scaled to a 4.32 m overall length. Original separately authored wheels, chassis and glazing preserved."
+    ],
+    "source_sha256": "d079508c3950990ab84d11977adfd9e96562ebddf0513907b2819d6117662362"
+  },
+  {
+    "id": "pulsar-135-ls-2",
+    "uid": "accbf2048c9344718791588b70d2ebf8",
+    "source_sha256": "ce543a1bce8842cb39b49f8204a40f0b50ceb16b289e6396052fbefddcd7822c",
+    "length_m": 1.995,
+    "wheelbase_m": 1.325,
+    "level_contacts": true,
+    "fork_pivot": [
+      0,
+      1.913,
+      1.617
+    ],
+    "fork_axis": [
+      0,
+      -0.41,
+      0.912
+    ],
+    "parts": {
+      "FrontWheel": {
+        "objects": [
+          "chasis.010_0",
+          "chasis.010_1"
+        ],
+        "components": {
+          "chasis.009_1": [
+            0
+          ],
+          "chasis.009_2": [
+            0
+          ]
+        }
+      },
+      "RearWheel": {
+        "objects": [
+          "plato_0"
+        ],
+        "components": {
+          "chasis.009_1": [
+            200
+          ],
+          "chasis.009_2": [
+            150
+          ]
+        }
+      },
+      "Fork": {
+        "objects": [
+          "chasis.006_1",
+          "chasis.006_2",
+          "chasis.009_0",
+          "chasis.011_1",
+          "chasis.011_2",
+          "direccionales delanteras_0",
+          "direccionales delanteras.001_0",
+          "orquilla_0",
+          "orquilla_1",
+          "orquilla.001_0",
+          "orquilla.001_1",
+          "orquilla.002_0",
+          "orquilla.004_0",
+          "orquilla.004_1",
+          "orquilla.006_0",
+          "orquilla.006_1",
+          "manillares.001_0",
+          "manillares.001_1",
+          "manillares.001_2",
+          "chasis.014_0",
+          "chasis.014_1",
+          "chasis.014_2",
+          "chasis.014_3",
+          "chasis.026_0",
+          "chasis.026_1",
+          "chasis.027_0",
+          "Circle.002_0",
+          "Circle.002_1",
+          "chasis.030_0"
+        ]
+      }
+    },
+    "notes": [
+      "A Pulsar 135 LS, so keep its model name distinct from a Pulsar 150.",
+      "The front wheel and rear wheel use complete source tire and hub islands. The original fork, steering bars and headlight assembly turn together.",
+      "Rigid pitch correction brings the motorcycle's two tire contact patches onto the same plane."
+    ]
+  },
+  {
+    "id": "tata-nano",
+    "uid": "b40695a12723449dbdc5976700c8f1b6",
+    "source_sha256": "1665bc9c5efd1356a5e1db7e612c425290838e6b88332e300e79eaaaa9169534",
+    "length_m": 3.099,
+    "wheelbase_m": 2.23,
+    "parts": {
+      "FrontLeftWheel": {
+        "components": {
+          "Object_50": [
+            5285,
+            5766
+          ],
+          "Object_52": [
+            588,
+            598
+          ]
+        }
+      },
+      "FrontRightWheel": {
+        "components": {
+          "Object_50": [
+            15855,
+            16336
+          ],
+          "Object_52": [
+            1764,
+            1774
+          ]
+        }
+      },
+      "RearLeftWheel": {
+        "objects": [
+          "Object_9"
+        ],
+        "components": {
+          "Object_50": [
+            0,
+            481
+          ],
+          "Object_52": [
+            0,
+            10
+          ]
+        }
+      },
+      "RearRightWheel": {
+        "components": {
+          "Object_50": [
+            10570,
+            11051
+          ],
+          "Object_52": [
+            1176,
+            1186
+          ]
+        }
+      }
+    },
+    "notes": [
+      "Four original wheel assemblies are separated by complete rim, logo and tire islands. Each wheel was simplified to 3,000 triangles.",
+      "The steering wheel, column and emblem islands were moved from the original left-hand driver position to the matching right-hand seat. The central instrument panel, original steering logo orientation, exterior, glass and paired seats remain intact.",
+      "The driver hip point is an initial game pose anchor derived from the source cabin. Full seated fit and any pedal animation need a gameplay check. Overall source width includes mirrors."
+    ],
+    "body_control_relocations": {
+      "Object_7": {
+        "source_offset": [
+          0,
+          0.634,
+          0
+        ]
+      },
+      "Object_30": {
+        "source_offset": [
+          0,
+          0.634,
+          0
+        ],
+        "islands": [
+          276,
+          327,
+          6363,
+          6463,
+          6469,
+          6479,
+          6489,
+          6499,
+          6519,
+          6523,
+          6533,
+          6539,
+          6705,
+          6709,
+          6721,
+          6731,
+          6761,
+          6769,
+          6845,
+          6989,
+          6998,
+          7013,
+          7046,
+          7145,
+          7497,
+          7545,
+          7553,
+          7571,
+          7577
+        ]
+      },
+      "Object_36": {
+        "source_offset": [
+          0,
+          0.634,
+          0
+        ],
+        "islands": [
+          5158,
+          5175,
+          5180,
+          5193,
+          5211,
+          5230,
+          5304,
+          5306,
+          5322,
+          5338,
+          5416,
+          5418,
+          5423,
+          5424,
+          5428,
+          5453,
+          5455,
+          5460
+        ]
+      },
+      "Object_46": {
+        "source_offset": [
+          0,
+          0.634,
+          0
+        ],
+        "islands": [
+          1728,
+          1731,
+          1750,
+          1751,
+          1753,
+          1779,
+          1787,
+          1788,
+          1804,
+          1826,
+          1872,
+          1890,
+          1984,
+          1987,
+          2000,
+          2072,
+          2118
+        ]
+      },
+      "Object_48": {
+        "source_offset": [
+          0,
+          0.634,
+          0
+        ],
+        "islands": [
+          152,
+          153,
+          154,
+          161,
+          170,
+          172,
+          176,
+          181,
+          193,
+          199,
+          200,
+          212,
+          217,
+          250,
+          256,
+          258,
+          287,
+          288,
+          334,
+          335,
+          388,
+          674,
+          676,
+          682,
+          691,
+          694,
+          698,
+          703,
+          715,
+          719,
+          732,
+          739,
+          771,
+          786,
+          813,
+          859
+        ]
+      }
+    },
+    "driver_hip_source": [
+      -0.185,
+      0.322,
+      0.59
+    ],
+    "triangle_limits": {
+      "FrontLeftWheel": 3000,
+      "FrontRightWheel": 3000,
+      "RearLeftWheel": 3000,
+      "RearRightWheel": 3000
+    }
+  },
+  {
+    "id": "yamaha-rx100",
+    "uid": "7615fba3db6e4e1ebd0d11eac80a0050",
+    "source_sha256": "76ae334a195f0eab0361d6d8a0a81981c31deb0c7e44979cc8a4e5345345a77d",
+    "length_m": 1.965,
+    "wheelbase_m": 1.245,
+    "parts": {
+      "FrontWheel": {
+        "component_halves": {
+          "RX_100_Tyer_lambert1_0": [
+            "Y",
+            0,
+            "lower"
+          ],
+          "RX_100_Tyer_Tyer1_0": [
+            "Y",
+            0,
+            "lower"
+          ]
+        }
+      },
+      "RearWheel": {
+        "component_halves": {
+          "RX_100_Tyer_lambert1_0": [
+            "Y",
+            0,
+            "upper"
+          ],
+          "RX_100_Tyer_Tyer1_0": [
+            "Y",
+            0,
+            "upper"
+          ]
+        }
+      }
+    },
+    "notes": [
+      "The original front and rear tire, rim, hub and spoke groups are complete and can rotate as independent assemblies.",
+      "The fork and bars are part of the unmodified body geometry. This assembly supports stationary use until the steering parts can move together.",
+      "The static kickstand remains attached."
+    ]
+  },
+  {
+    "id": "indian-bicycle",
+    "uid": "1795f6e907634afda88fdaf45f67b279",
+    "source_sha256": "ffde0f6971b8d302adea691468c74c41fbe82d4b05c67eea27a439eaadac37f1",
+    "length_m": 1.82,
+    "wheelbase_m": 1.12,
+    "parts": {
+      "FrontWheel": {
+        "component_halves": {
+          "rama_low_whell_0": [
+            "X",
+            -280,
+            "upper"
+          ]
+        }
+      },
+      "RearWheel": {
+        "component_halves": {
+          "rama_low_whell_0": [
+            "X",
+            -280,
+            "lower"
+          ]
+        }
+      }
+    },
+    "notes": [
+      "A generic vintage step-through bicycle with a rear rack. Playable as an exact local brand requires a separate provenance and appearance check.",
+      "The independently rotating wheels use all authored islands on each side of an empty split plane. The source fork, front brake and bars still belong to the body."
+    ]
+  },
+  {
+    "id": "mahindra-thar",
+    "uid": "66ee970b18014c98a1750064b65657b0",
+    "source_sha256": "a73a6a634a97400f5cdb025061af2071a91aa4147af1fe78be498461426a6b84",
+    "length_m": 3.985,
+    "forward": "-Y",
+    "notes": [
+      "The short-wheelbase Thar exterior and cabin, spare tire and glass preserve the original source geometry and materials. Multiple material groups span the four wheels and chassis. This exchange is intended for parked display until a clean wheel partition can be verified.",
+      "Length normalized to the 3.985 m three-door configuration. Other dimensions retain the author's proportions."
+    ]
+  },
+  {
+    "id": "bhushan-rickshaw",
+    "uid": "243d47a9453740fb9c2da8caa347267e",
+    "source_sha256": "e32cd302f00f1e74328d677f4a88e9f17aa13ab1aa6fcbb279d611267c6318a0",
+    "length_m": 2.635,
+    "wheelbase_m": 2,
+    "omit": [
+      "Object_52",
+      "Object_53"
+    ],
+    "fork_pivot": [
+      -0.899,
+      0,
+      0.85
+    ],
+    "fork_axis": [
+      0.31,
+      0,
+      0.63
+    ],
+    "parts": {
+      "FrontWheel": {
+        "objects": [
+          "Object_49",
+          "Object_50"
+        ]
+      },
+      "RearLeftWheel": {
+        "objects": [
+          "Object_46"
+        ],
+        "component_halves": {
+          "Object_45": [
+            "Y",
+            0,
+            "lower"
+          ],
+          "Object_47": [
+            "Y",
+            0,
+            "lower"
+          ]
+        }
+      },
+      "RearRightWheel": {
+        "objects": [],
+        "component_halves": {
+          "Object_45": [
+            "Y",
+            0,
+            "upper"
+          ],
+          "Object_47": [
+            "Y",
+            0,
+            "upper"
+          ]
+        }
+      },
+      "Fork": {
+        "objects": [
+          "Object_20",
+          "Object_22",
+          "Object_23",
+          "Object_24",
+          "Object_25",
+          "Object_26",
+          "Object_27"
+        ]
+      }
+    },
+    "triangle_limits": {
+      "FrontWheel": 4200,
+      "RearLeftWheel": 4200,
+      "RearRightWheel": 4200
+    },
+    "notes": [
+      "The original display turntable was omitted. The three creator-authored wheel sets use complete islands and were simplified to 4,200 triangles each.",
+      "The source shell is narrowed transversely to 1.30 m for the Bajaj RE class envelope. Front-to-rear geometry, tire radius and the open cabin remain intact.",
+      "Mumbai livery changes only paint factors on the untextured charcoal main shell, yellow secondary panels and yellow front mudguard."
+    ],
+    "untextured_paint_srgb": {
+      "Material.001": "#191A1B",
+      "Material.002": "#E3AF1D",
+      "Material.020": "#E3AF1D"
+    },
+    "body_envelope_ignore": [
+      "Object_35",
+      "Object_36",
+      "Object_37",
+      "Object_38",
+      "Object_39",
+      "Object_40"
+    ],
+    "target_body_width_m": 1.3
+  },
+  {
+    "id": "royal-enfield-classic-350",
+    "uid": "f6495bfbffe443e89c499a2ba8766c88",
+    "source_sha256": "04781076994978cd767b38500fd7b1b13e74a5d2fdc01c4b3853246d1f12ac97",
+    "length_m": 2.145,
+    "wheelbase_m": 1.39,
+    "level_contacts": true,
+    "fork_pivot": [
+      0.082,
+      0.835,
+      0.55
+    ],
+    "fork_axis": [
+      0,
+      -0.471,
+      0.882
+    ],
+    "parts": {
+      "FrontWheel": {
+        "objects": [
+          "RIM_STEEL_0",
+          "NurbsPath.021_STEEL_0",
+          "Plane.008_Disk_0",
+          "Plane.006_SEAT_0",
+          "Plane.006_SEAT_0.001"
+        ]
+      },
+      "RearWheel": {
+        "objects": [
+          "RIM.001_STEEL_0",
+          "NurbsPath.002_STEEL_0",
+          "Plane.005_Disk_0",
+          "Plane.007_STEEL_0",
+          "Plane.009_SEAT_0",
+          "Plane.009_SEAT_0.001"
+        ]
+      },
+      "Fork": {
+        "objects": [
+          "Cylinder.005_body_0",
+          "Cylinder.005_STEEL_0",
+          "Cylinder_STEEL_0",
+          "Circle.006_STEEL_0",
+          "Circle.008_STEEL_0",
+          "Circle.024_body_0",
+          "Cylinder.013_body_0",
+          "Cylinder.014_body_0",
+          "Cylinder.015_body_0",
+          "Cylinder.016_body_0",
+          "Cylinder.011_body_0",
+          "Cylinder.025_body_0",
+          "Cylinder.040_body_0",
+          "Circle_Disk_0",
+          "Circle.023_Disk_0",
+          "Circle.025_Disk_0",
+          "Circle.026_Disk_0",
+          "Circle.027_ENGINE_0",
+          "Circle.028_ENGINE_0",
+          "Circle.029_ENGINE_0",
+          "Circle.030_ENGINE_0",
+          "Circle.032_ENGINE_0",
+          "Circle.033_Disk_0",
+          "Circle.034_ENGINE_0",
+          "Circle.035_Disk_0",
+          "Sphere.001_STEEL_0",
+          "Sphere.005_Material.004_0",
+          "Sphere.006_body_0",
+          "Sphere.004_body_0",
+          "Sphere.004_Material.005_0",
+          "Plane.004_SEAT_0",
+          "Cube.016_STEEL_0",
+          "Circle.016_STEEL_0",
+          "Circle.016_SPEEDOMETER_0",
+          "Circle.013_SEAT_0",
+          "Circle.013_STEEL_0",
+          "Circle.013_SWITCH_0",
+          "Circle.014_SEAT_0",
+          "Circle.014_STEEL_0",
+          "Circle.014_SWITCH_0",
+          "Circle.017_SWITCH_0",
+          "Circle.018_SWITCH_0",
+          "Circle.019_SEAT_0",
+          "Circle.020_SEAT_0",
+          "Cylinder.033_SWITCH_0",
+          "Cylinder.035_SWITCH_0",
+          "NurbsPath.004_SEAT_0",
+          "NurbsPath.006_SEAT_0"
+        ]
+      }
+    },
+    "triangle_limits": {
+      "Body": 22000,
+      "Fork": 6500,
+      "FrontWheel": 6000,
+      "RearWheel": 6000
+    },
+    "notes": [
+      "The original tires, rims, spokes and brake disks form complete independent front and rear wheels. The entire original moving front assembly is grouped under its steering pivot.",
+      "The authored high-poly mesh is reduced by part to a 40,500-triangle ceiling while keeping the existing textures and shape bounds.",
+      "Rigid pitch correction levels the tires. The profile targets the Classic 350 manufacturer length and validates reconstructed wheelbase."
+    ]
+  }
+]

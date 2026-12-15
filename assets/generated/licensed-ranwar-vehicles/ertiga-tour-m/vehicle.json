@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "id": "ertiga-tour-m",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "sutharlabs-ertiga-tour-m-v001",
+  "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "creator": "SutharLabs",
+  "license": "Original project asset",
+  "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "source_sha256": "48fe52728389f47035d8a0de81aa4a94f71453cf82a9682998c20594dc0dd21d",
+  "bounds_m": {
+    "min": [
+      -2.2175,
+      -0.000752,
+      -0.979
+    ],
+    "max": [
+      2.2175,
+      1.932942,
+      0.979
+    ]
+  },
+  "dimensions_m": {
+    "length": 4.435,
+    "width": 1.958,
+    "height": 1.933694,
+    "body_width": 1.735
+  },
+  "wheelbase_m": 2.74,
+  "driver_hip_unreal_cm": [
+    10.0,
+    37.0,
+    72.0
+  ],
+  "parts": {
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "e1dd92d1995698dfa64b214af15a8b61060d432d87245e8488e78a08c852a5b8",
+      "bytes": 5995736,
+      "triangles": 99593,
+      "parent": null,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "FrontLeftWheel": {
+      "file": "FrontLeftWheel.glb",
+      "sha256": "ee7bc0e4c93d9f7bc0e2cfe692791c900d108621ecc590117619d5d8a04103df",
+      "bytes": 74084,
+      "triangles": 3328,
+      "parent": "Body",
+      "pivot_unreal_cm": [
+        135.0,
+        -74.2,
+        31.3
+      ],
+      "pivot_gltf_m": [
+        1.35,
+        0.313,
+        -0.742
+      ],
+      "radius_m": 0.313,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "FrontRightWheel": {
+      "file": "FrontRightWheel.glb",
+      "sha256": "baf989843efdea90cd59fb3bc320ae54db869969438c72def013cc8136edaac0",
+      "bytes": 74096,
+      "triangles": 3328,
+      "parent": "Body",
+      "pivot_unreal_cm": [
+        135.0,
+        74.2,
+        31.3
+      ],
+      "pivot_gltf_m": [
+        1.35,
+        0.313,
+        0.742
+      ],
+      "radius_m": 0.313,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearLeftWheel": {
+      "file": "RearLeftWheel.glb",
+      "sha256": "a17ca069dba5813981b27a88148618a37397bbfd4e0c5f50ca14edef608836d3",
+      "bytes": 74080,
+      "triangles": 3328,
+      "parent": "Body",
+      "pivot_unreal_cm": [
+        -139.0,
+        -74.2,
+        31.3
+      ],
+      "pivot_gltf_m": [
+        -1.39,
+        0.313,
+        -0.742
+      ],
+      "radius_m": 0.313,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearRightWheel": {
+      "file": "RearRightWheel.glb",
+      "sha256": "9cc0bf51bee27eb38565af46ed51f16fd63d77a192d7baef20d8d3a25f19294d",
+      "bytes": 74092,
+      "triangles": 3328,
+      "parent": "Body",
+      "pivot_unreal_cm": [
+        -139.0,
+        74.2,
+        31.3
+      ],
+      "pivot_gltf_m": [
+        -1.39,
+        0.313,
+        0.742
+      ],
+      "radius_m": 0.313,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "notes": [
+    "Original SutharLabs ErtigaTourM staged with four independent wheels for player driving."
+  ]
+}

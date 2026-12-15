@@ -11,6 +11,7 @@ signal impacted(vehicle: CharacterBody3D, collider: Object, closing_speed: float
 @export_range(0.1, 12.0, 0.1) var coast_deceleration: float = 2.8
 @export_range(0.2, 3.0, 0.05) var turn_rate: float = 1.45
 
+const LicensedVisual := preload("res://vehicle/licensed_vehicle_visual.gd")
 const GRAVITY: float = 24.0
 const TERMINAL_FALL_SPEED: float = 35.0
 const FALL_RESET_Y: float = -25.0
@@ -31,6 +32,7 @@ var steering_full_speed: float = 3.0
 var high_speed_steering_factor: float = 0.55
 var visual_steering_angle: float = 0.42
 var chassis_mass: float = 1100.0
+var max_curb_rise: float = MAX_CURB_RISE
 
 var driver_active: bool = false
 var impact_velocity := Vector3.ZERO
@@ -43,6 +45,13 @@ var _steering: float = 0.0
 var _braking: bool = true
 var _signed_speed: float = 0.0
 var _home_transform: Transform3D = Transform3D.IDENTITY
+var licensed_visual: LicensedVisual
+var _profile_grip := 1.0
+var _profile_surface := 1.0
+var _profile_steering := 0.0
+var _profile_lateral_speed := 0.0
+var _profile_supported_acceleration := 0.0
+var _profile_grounded_yaw_rate := 0.0
 var _front_wheels: Array[Node3D] = []
 var _wheel_rolls: Array[Node3D] = []
 var _wheel_angle: float = 0.0
@@ -64,6 +73,20 @@ func _init() -> void:
 	max_slides = 4
 
 
+func _mount_licensed_visual(visual: LicensedVisual, parent: Node3D) -> void:
+	licensed_visual = visual
+	parent.add_child(visual)
+	vehicle_label = visual.profile["label"]
+	chassis_mass = visual.profile["mass_kg"]
+	max_forward_speed = float(visual.profile["speed_kph"]) / 3.6
+	max_reverse_speed = float(visual.profile["reverse_kph"]) / 3.6
+	acceleration = visual.profile["launch_mps2"]
+	brake_deceleration = visual.profile["brake_mps2"]
+	_profile_grip = visual.profile["grip"]
+	visual_steering_angle = visual.steer_limit
+	coast_deceleration = 0.75 if visual.profile.get("pedal", false) else 1.1
+
+
 func _ready() -> void:
 	_home_transform = global_transform
 
@@ -76,6 +99,7 @@ func set_driver_active(active: bool) -> void:
 		_steering = 0.0
 		_braking = true
 		_signed_speed = 0.0
+		_profile_lateral_speed = 0.0
 		velocity.x = 0.0
 		velocity.z = 0.0
 
@@ -133,7 +157,14 @@ func _apply_stationary_pose(pose: Transform3D) -> bool:
 	_steering = 0.0
 	_braking = true
 	_wheel_angle = 0.0
+	_profile_surface = 1.0
+	_profile_lateral_speed = 0.0
+	_profile_steering = 0.0
+	_profile_supported_acceleration = 0.0
+	_profile_grounded_yaw_rate = 0.0
 	_impact_drift = Vector3.ZERO
+	if licensed_visual != null:
+		licensed_visual.reset_motion()
 	_update_wheels(0.0)
 	return true
 
@@ -146,6 +177,7 @@ func _physics_process(delta: float) -> void:
 	var throttle: float = _throttle if driver_active else 0.0
 	var steering := clampf(_steering + _damage_steering_pull(), -1.0, 1.0) if driver_active else 0.0
 	var braking: bool = _braking or not driver_active
+	var speed_before := _signed_speed
 	_update_longitudinal_speed(throttle, braking, delta)
 
 	# Steering increases from rest and softens near top speed. Reversing reverses
@@ -155,7 +187,9 @@ func _physics_process(delta: float) -> void:
 	var speed_softening: float = lerpf(1.0, high_speed_steering_factor, speed_ratio)
 	var travel_sign: float = signf(_signed_speed)
 	var grounded := is_on_floor()
-	if grounded:
+	if licensed_visual != null:
+		_apply_profile_grip(speed_before, steering, grounded, delta)
+	elif grounded:
 		rotate_y(-steering * turn_rate * (1.0 - 0.24 * _damage) * steering_gain * speed_softening * travel_sign * delta)
 
 	var forward: Vector3 = -global_basis.z
@@ -163,7 +197,7 @@ func _physics_process(delta: float) -> void:
 	forward = forward.normalized()
 	_impact_drift = _impact_drift.move_toward(Vector3.ZERO, 7.5 * delta)
 	var drift_at_start := _impact_drift
-	var approach := forward * _signed_speed + drift_at_start
+	var approach := forward * _signed_speed + global_basis.x * _profile_lateral_speed + drift_at_start
 	velocity.x = approach.x
 	velocity.z = approach.z
 	if grounded:
@@ -171,18 +205,80 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.y = maxf(velocity.y - GRAVITY * delta, -TERMINAL_FALL_SPEED)
 
+	var prior_position := global_position
 	if not grounded or not _try_step(velocity * delta):
 		move_and_slide()
 		if approach.length_squared() >= 0.01:
 			_handle_slide_impacts(approach)
+		if licensed_visual != null:
+			_read_profile_surface()
 	# Consume the collision-adjusted speed so a frontal impact does not retain
 	# an invisible high speed that instantly reappears after leaving the wall.
-	_signed_speed = clampf((velocity - drift_at_start).dot(forward), -max_reverse_speed, max_forward_speed)
-	_update_wheels(delta)
+	var travel_velocity := velocity - drift_at_start
+	_signed_speed = clampf(travel_velocity.dot(forward), -max_reverse_speed, max_forward_speed)
+	if licensed_visual == null:
+		_update_wheels(delta)
+	else:
+		_profile_lateral_speed = travel_velocity.dot(global_basis.x)
+		var wheel_travel := (global_position - prior_position).dot(forward) if grounded or is_on_floor() else 0.0
+		var locked := braking and absf(speed_before) >= 0.6 and _profile_grip * _profile_surface * 9.81 < brake_deceleration
+		licensed_visual.set_motion(0.0 if locked else wheel_travel, _profile_steering)
 	if _brake_material != null:
 		_brake_material.emission_energy_multiplier = 1.7 if braking else 0.3
 	if _high_stop_material != null:
 		_high_stop_material.emission_energy_multiplier = 1.7 if braking else 0.0
+
+
+func _apply_profile_grip(speed_before: float, steering: float, grounded: bool, delta: float) -> void:
+	var speed := absf(speed_before)
+	var steer_limit := minf(licensed_visual.steer_limit, atan2(licensed_visual.wheelbase * 6.3, speed * speed))
+	_profile_steering = move_toward(_profile_steering, steering * steer_limit, deg_to_rad(135.0) * delta)
+	_profile_supported_acceleration = 0.0
+	_profile_grounded_yaw_rate = 0.0
+	if not grounded:
+		_signed_speed = speed_before
+		return
+	var momentum := -global_basis.z * speed_before + global_basis.x * _profile_lateral_speed
+	var tire_acceleration := _profile_grip * _profile_surface * 9.81
+	var demanded_acceleration := (_signed_speed - speed_before) / delta
+	var applied_acceleration := clampf(demanded_acceleration, -tire_acceleration, tire_acceleration)
+	_signed_speed = speed_before + applied_acceleration * delta
+	var lateral_grip := sqrt(maxf(0.0, tire_acceleration * tire_acceleration - applied_acceleration * applied_acceleration))
+	var turn := speed_before * tan(_profile_steering) / licensed_visual.wheelbase
+	var supported_turn := lateral_grip / maxf(speed, 0.2)
+	var yaw := clampf(turn, -supported_turn, supported_turn)
+	var next_pose := global_transform.rotated_local(Vector3.UP, -yaw * delta)
+	if not is_zero_approx(yaw) and not _rotation_overlaps_wall(next_pose):
+		rotate_y(-yaw * delta)
+		_profile_supported_acceleration = absf(speed * yaw)
+		_profile_grounded_yaw_rate = yaw
+	_profile_lateral_speed = move_toward(momentum.dot(global_basis.x), 0.0, lateral_grip * delta)
+
+
+func _rotation_overlaps_wall(pose: Transform3D) -> bool:
+	if not test_move(pose, Vector3.ZERO, _step_contact, safe_margin * 0.5, true, 4):
+		return false
+	for index in _step_contact.get_collision_count():
+		if _step_contact.get_normal(index).y < cos(floor_max_angle):
+			return true
+	return false
+
+
+func _read_profile_surface() -> void:
+	if not is_on_floor():
+		return
+	for index in get_slide_collision_count():
+		var contact := get_slide_collision(index)
+		for slot in contact.get_collision_count():
+			if contact.get_normal(slot).y < cos(floor_max_angle):
+				continue
+			_profile_surface = 1.0
+			var surface := contact.get_collider(slot) as Object
+			if is_instance_valid(surface):
+				var grip: Variant = surface.get_meta("tire_grip", 1.0)
+				if (grip is int or grip is float) and is_finite(float(grip)):
+					_profile_surface = clampf(float(grip), 0.18, 1.2)
+			return
 
 
 func _handle_slide_impacts(approach: Vector3) -> void:
@@ -213,13 +309,13 @@ func _handle_slide_impacts(approach: Vector3) -> void:
 	_record_chassis_damage(closing_speed, point, surface_normal)
 	var away := Vector3(surface_normal.x, 0.0, surface_normal.z).normalized()
 	if collider is CharacterBody3D and collider.has_method("_receive_vehicle_hit"):
-		var fraction: float = collider._receive_vehicle_hit(closing_speed, point, -away, chassis_mass)
+		var fraction: float = collider._receive_vehicle_hit(closing_speed, point, -away, chassis_mass, get_instance_id())
 		_add_impact_drift(away * minf(closing_speed * fraction * 0.24, 2.2))
 	elif closing_speed > 8.0:
 		_add_impact_drift(away * minf((closing_speed - 8.0) * 0.15, 1.35))
 
 
-func _receive_vehicle_hit(speed: float, point: Vector3, away: Vector3, other_mass: float) -> float:
+func _receive_vehicle_hit(speed: float, point: Vector3, away: Vector3, other_mass: float, _source_id: int = 0) -> float:
 	var other_share := other_mass / (other_mass + chassis_mass)
 	_record_chassis_damage(speed * lerpf(0.56, 1.0, other_share), point, away)
 	_add_impact_drift(away * minf(speed * other_share * 0.46, 3.2))
@@ -290,7 +386,7 @@ func _try_step(motion: Vector3) -> bool:
 
 	# Sweep the full chassis upward, over the curb and down to support. Each
 	# segment checks overhead clearance and other collision layers as usual.
-	var lift := Vector3.UP * MAX_CURB_RISE
+	var lift := Vector3.UP * max_curb_rise
 	if test_move(start, lift, null, STEP_PROBE_MARGIN, true):
 		return false
 	var raised := start.translated(lift)
@@ -303,7 +399,7 @@ func _try_step(motion: Vector3) -> bool:
 		return false
 	var landing := above_landing.translated(_step_contact.get_travel())
 	var rise := landing.origin.y - start.origin.y
-	if rise <= STEP_PROBE_MARGIN or rise > MAX_CURB_RISE:
+	if rise <= STEP_PROBE_MARGIN or rise > max_curb_rise:
 		return false
 	global_transform = landing
 	return true

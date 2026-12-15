@@ -80,6 +80,7 @@ private:
     void UpdateWalkingCamera(float DeltaSeconds);
     void UpdateLandmarkFocus();
     void Interact();
+    void CycleParkedVehicle();
     void TransferCargo();
     void RecoverAtStop();
 

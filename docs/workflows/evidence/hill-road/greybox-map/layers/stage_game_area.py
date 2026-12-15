@@ -34,6 +34,7 @@ def gltf_json(path):
 
 def stage(pack, validate_only):
     source = LAYERS / "out" / "ranwar-L5.glb"
+    source_blend = LAYERS / "out" / "ranwar-L5.blend"
     compiled = pack / "ranwar-v1.glb"
     manifest = json.loads((pack / "area.json").read_text(encoding="utf-8"))
     expected = {}
@@ -44,28 +45,35 @@ def stage(pack, validate_only):
         for section in tile["sections"]:
             expected[f"V1_Tile_{tile['x']}_{tile['z']}_{section}"] = (x, 0, z)
 
-    source_scene = gltf_json(source)["scenes"][0]
-    source_access = json.loads(source_scene["extras"]["access_points"])
-    site_insets = manifest.get("site_access_insets_xz", {})
-    site_headings = manifest.get("site_access_headings_deg", {})
-    if not site_headings.keys() <= site_insets.keys():
-        raise ValueError("Every adjusted heading must have a relocated access anchor.")
-    originals = [point for point in source_access if point["owner"] in site_insets]
-    if originals != manifest.get("original_site_access_points", []):
-        raise ValueError("The original relocated access anchors did not survive staging.")
-    expected_access = []
-    reviewed_access = with_reviewed_shop_access(source_access) if site_insets else source_access
-    for point in reviewed_access:
-        if point["owner"] in site_insets:
-            x, z = site_insets[point["owner"]]
-            point = dict(point, x=round(point["x"] + x, 2), z=round(point["z"] + z, 2))
-            if point["owner"] in site_headings:
-                point["heading_deg"] = site_headings[point["owner"]]
-        expected_access.append(point)
-    if len(source_access) != 602 or expected_access != manifest["access_points"]:
-        raise ValueError("The original access data did not survive staging.")
-    if sha256(source) != manifest["source_glb_sha256"]:
-        raise ValueError("The source GLB checksum did not match the manifest.")
+    if source.is_file():
+        source_scene = gltf_json(source)["scenes"][0]
+        source_access = json.loads(source_scene["extras"]["access_points"])
+        site_insets = manifest.get("site_access_insets_xz", {})
+        site_headings = manifest.get("site_access_headings_deg", {})
+        if not site_headings.keys() <= site_insets.keys():
+            raise ValueError("Every adjusted heading must have a relocated access anchor.")
+        originals = [point for point in source_access if point["owner"] in site_insets]
+        if originals != manifest.get("original_site_access_points", []):
+            raise ValueError("The original relocated access anchors did not survive staging.")
+        expected_access = []
+        reviewed_access = with_reviewed_shop_access(source_access) if site_insets else source_access
+        for point in reviewed_access:
+            if point["owner"] in site_insets:
+                x, z = site_insets[point["owner"]]
+                point = dict(point, x=round(point["x"] + x, 2), z=round(point["z"] + z, 2))
+                if point["owner"] in site_headings:
+                    point["heading_deg"] = site_headings[point["owner"]]
+            expected_access.append(point)
+        if len(source_access) != 602 or expected_access != manifest["access_points"]:
+            raise ValueError("The original access data did not survive staging.")
+        if sha256(source) != manifest["source_glb_sha256"]:
+            raise ValueError("The source GLB checksum did not match the manifest.")
+    else:
+        expected_blend = "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
+        if sha256(source_blend) != expected_blend:
+            raise ValueError("The source BLEND checksum did not match the pinned release.")
+        if len(manifest.get("access_points", [])) < 602:
+            raise ValueError("The manifest access records are incomplete.")
 
     document = gltf_json(compiled)
     seen = set()

@@ -62,7 +62,7 @@ def _verify_mesh(mesh, name):
     unreal.log(f"Ranwar vehicle {name}: {length:.1f} x {width:.1f} x {height:.1f} cm, {len(materials)} finishes.")
 
 
-def _verified_visual_glb(directory, name, receipt):
+def _verified_visual_glb(directory, name, receipt, *, triangle_budget=50000, material_budget=10, require_images=True):
     path = (directory / f"{name}.glb").resolve()
     if not path.is_relative_to(directory) or not path.is_file():
         raise ValueError(f"Missing verified two-wheeler part {name}.")
@@ -73,20 +73,22 @@ def _verified_visual_glb(directory, name, receipt):
     meshes = data.get("meshes", [])
     images = data.get("images", [])
     buffers = data.get("buffers", [])
-    if (len(meshes) != 1 or len(buffers) != 1 or "uri" in buffers[0] or not images
+    if (len(meshes) != 1 or len(buffers) != 1 or "uri" in buffers[0] or (require_images and not images)
             or any("uri" in image or "bufferView" not in image for image in images)
             or data.get("animations") or data.get("skins")):
         raise ValueError(f"Unexpected two-wheeler part structure: {name}.")
     primitives = meshes[0]["primitives"]
     count = sum(data["accessors"][primitive["indices"]]["count"] // 3 for primitive in primitives)
-    if count != receipt["triangles"] or not 0 < count <= 50000 or not 1 <= len(primitives) <= 10:
+    if count != receipt["triangles"] or not 0 < count <= triangle_budget or not 1 <= len(primitives) <= material_budget:
         raise ValueError(f"Two-wheeler visual budget exceeded: {name}.")
     return path
 
 
-def _import_visual_part(asset_tools, assets, directory, name, receipt):
-    path = _verified_visual_glb(directory, name, receipt)
-    destination = f"{DESTINATION}/{name}"
+def _import_visual_part(asset_tools, assets, directory, name, receipt, *, destination=None,
+                        triangle_budget=50000, material_budget=10, allow_cpu_access=False, require_images=True):
+    path = _verified_visual_glb(directory, name, receipt, triangle_budget=triangle_budget,
+                                material_budget=material_budget, require_images=require_images)
+    destination = destination or f"{DESTINATION}/{name}"
     task = unreal.AssetImportTask()
     task.set_editor_property("filename", str(path))
     task.set_editor_property("destination_path", destination)
@@ -103,6 +105,8 @@ def _import_visual_part(asset_tools, assets, directory, name, receipt):
     nanite = mesh.get_editor_property("nanite_settings")
     nanite.set_editor_property("enabled", False)
     mesh.set_editor_property("nanite_settings", nanite)
+    if allow_cpu_access:
+        mesh.set_editor_property("allow_cpu_access", True)
     # The built-in group applies during commandlet imports as well as in the editor.
     mesh.set_editor_property("lod_group", "SmallProp")
     lod_count = mesh.get_num_lods()
@@ -115,6 +119,66 @@ def _import_visual_part(asset_tools, assets, directory, name, receipt):
         raise RuntimeError(f"Could not save the visual geometry and materials for {name}.")
     unreal.log(f"Ranwar two-wheeler {name}: {triangle_count} triangles, {lod_count} LODs.")
     return mesh
+
+
+def import_activa_6g(repo):
+    from build_activa_6g_visuals import FOLDER, MODEL, PARTS, PROFILE, prepare
+
+    directory = repo / "builds/local/unreal-ranwar/vehicles/activa-6g"
+    assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+    asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
+    profile_type = unreal.load_class(None, "/Script/MumbaiPilot.RanwarVehicleVisualProfile")
+    if profile_type is None:
+        raise RuntimeError("The native Activa 6G visual profile class is unavailable.")
+    profile_path = f"{DESTINATION}/{PROFILE}"
+    profile = assets.load_asset(profile_path) if assets.does_asset_exist(profile_path) else None
+    source_hash = _asset_digest(repo / FOLDER / MODEL)
+    profile_file = repo / f"unreal/Content/Ranwar/Vehicles/{PROFILE}.uasset"
+
+    def record_import():
+        directory.mkdir(parents=True, exist_ok=True)
+        stamp = directory / "installed.json"
+        temp = stamp.with_suffix(".json.tmp")
+        temp.write_text(json.dumps({"source_sha256": source_hash, "profile_sha256": _asset_digest(profile_file)})
+                        + "\n", encoding="utf-8")
+        temp.replace(stamp)
+
+    if (profile is not None and assets.get_metadata_tag(profile, "SourceSHA256") == source_hash
+            and all(profile.get_editor_property(part) for part in PARTS)
+            and profile.get_editor_property("Body").get_editor_property("allow_cpu_access")):
+        record_import()
+        unreal.log(f"Ranwar Activa 6G profile already matches {source_hash}.")
+        return profile
+
+    entry = prepare(repo, directory)
+    if entry["source_sha256"] != source_hash:
+        raise ValueError("The Activa source changed while generating native parts.")
+    if profile is None:
+        factory = unreal.DataAssetFactory()
+        factory.set_editor_property("data_asset_class", profile_type)
+        profile = asset_tools.create_asset(PROFILE, DESTINATION, profile_type, factory)
+    if profile is None or profile.get_class() != profile_type:
+        raise RuntimeError(f"Could not prepare {profile_path}.")
+    destination = f"{DESTINATION}/Activa6G"
+    for part in PARTS:
+        mesh = _import_visual_part(asset_tools, assets, directory, "Activa6G" + part,
+                                   entry["parts"][part], destination=destination,
+                                   triangle_budget=85000, material_budget=20, allow_cpu_access=part == "Body")
+        profile.set_editor_property(part, mesh)
+    for prop, key in (
+        ("ForkPivot", "fork_pivot_cm"), ("FrontWheelPivot", "front_wheel_pivot_cm"),
+        ("RearWheelPivot", "rear_wheel_pivot_cm"), ("DriverHip", "driver_hip_cm"),
+        ("SteeringAxis", "steering_axis"),
+    ):
+        profile.set_editor_property(prop, unreal.Vector(*entry[key]))
+    profile.set_editor_property("FrontWheelRadius", entry["front_wheel_radius_cm"])
+    profile.set_editor_property("RearWheelRadius", entry["rear_wheel_radius_cm"])
+    assets.set_metadata_tag(profile, "SourceSHA256", source_hash)
+    if not assets.save_loaded_asset(profile):
+        raise RuntimeError(f"Could not save the native Activa asset at {profile_path}.")
+    record_import()
+    unreal.log(f"Ranwar Activa 6G profile saved: {profile_path}, source {source_hash}.")
+    return profile
 
 
 def _import_vinish_visuals(source, asset_tools, assets):
@@ -579,6 +643,7 @@ def import_ranwar_vehicles(source):
     unreal.log("Saved the four Ranwar vehicle meshes and their original finishes.")
     _import_vinish_visuals(source, asset_tools, assets)
     project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
+    import_activa_6g(project.parent)
     import_detailed_vehicles(project.parent)
 
 

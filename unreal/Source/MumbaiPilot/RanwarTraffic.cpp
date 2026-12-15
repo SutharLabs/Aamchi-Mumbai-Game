@@ -670,10 +670,16 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
         return;
     }
     FHitResult Hit;
-    Car->SetActorLocationAndRotation(Path.PositionAt(NextDistance) + Rise, Heading, true, &Hit);
-    Car->SetLaneVelocity((Car->GetActorLocation() - Origin) / FMath::Max(DeltaSeconds, UE_SMALL_NUMBER));
+    const FVector TargetLocation = Path.PositionAt(NextDistance) + Rise;
+    const double StepSeconds = FMath::Max(DeltaSeconds, UE_SMALL_NUMBER);
+    Car->SetActorLocationAndRotation(TargetLocation, Heading, true, &Hit);
+    Car->SetLaneVelocity((Car->GetActorLocation() - Origin) / StepSeconds);
     if (Hit.bBlockingHit)
     {
+        if (ARanwarVehicle* Vehicle = Cast<ARanwarVehicle>(Hit.GetActor()); Vehicle && !Hit.bStartPenetrating)
+        {
+            Vehicle->ReceiveTrafficContact(*Car, (TargetLocation - Origin) / StepSeconds, Hit.ImpactPoint, -Hit.ImpactNormal);
+        }
         State.Distance = Path.ResolveDistance(State.Distance + Travel * Hit.Time);
         State.Speed = 0.0;
         State.StoppedSeconds += DeltaSeconds;

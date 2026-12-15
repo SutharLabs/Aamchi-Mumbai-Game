@@ -120,6 +120,130 @@ namespace
         return true;
     }
 
+    class FCheckLicensedRoadside : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckLicensedRoadside(FAutomationTestBase& InTest) : Test(InTest) {}
+
+        bool Update() override
+        {
+            UWorld* World = GetRanwarGameWorld();
+            APlayerController* Player = World ? World->GetFirstPlayerController() : nullptr;
+            ARanwarCharacter* Walker = Player ? Cast<ARanwarCharacter>(Player->GetPawn()) : nullptr;
+            if (!Walker)
+            {
+                if (FPlatformTime::Seconds() - Started < 90.0)
+                {
+                    return false;
+                }
+                Test.AddError(TEXT("The Ranwar player did not spawn."));
+                return true;
+            }
+            ARanwarRoute* Route = nullptr;
+            for (TActorIterator<ARanwarRoute> It(World); It; ++It)
+            {
+                Route = *It;
+                break;
+            }
+            if (!Test.TestNotNull(TEXT("Ranwar route"), Route))
+            {
+                return true;
+            }
+            const URanwarLicensedFleet* Fleet = LoadObject<URanwarLicensedFleet>(nullptr,
+                TEXT("/Game/Ranwar/Vehicles/Licensed/VehicleFleet.VehicleFleet"));
+            if (!Test.TestNotNull(TEXT("Cooked roadside catalog"), Fleet))
+            {
+                return true;
+            }
+
+            TArray<TWeakObjectPtr<ARanwarVehicle>> Bays;
+            for (TActorIterator<ARanwarVehicle> It(World); It; ++It)
+            {
+                if (Route->CanCycleParkedVehicle(**It))
+                {
+                    Bays.Add(*It);
+                }
+            }
+            Test.TestEqual(TEXT("Compatible roadside bays"), Bays.Num(), 3);
+            const FTransform Before = Walker->GetActorTransform();
+            TSet<FString> Available;
+            for (const TWeakObjectPtr<ARanwarVehicle>& Starting : Bays)
+            {
+                ARanwarVehicle* Vehicle = Starting.Get();
+                if (!Vehicle)
+                {
+                    continue;
+                }
+                const FVector Bay = Vehicle->GetActorLocation();
+                const FString Original = Vehicle->GetVehicleName().ToString();
+                for (int32 Choice = 0; Choice <= Fleet->Profiles.Num(); ++Choice)
+                {
+                    if (!SelectNext(*World, *Route, *Walker, Vehicle))
+                    {
+                        Test.AddError(FString::Printf(TEXT("Failed to cycle roadside bay for %s at %s, choice %d."),
+                            *Original, *Bay.ToCompactString(), Choice + 1));
+                        break;
+                    }
+                    Vehicle = nullptr;
+                    for (TActorIterator<ARanwarVehicle> It(World); It; ++It)
+                    {
+                        if (FVector::DistSquared2D(It->GetActorLocation(), Bay) < FMath::Square(110.0)
+                            && Route->CanCycleParkedVehicle(**It))
+                        {
+                            Vehicle = *It;
+                            break;
+                        }
+                    }
+                    if (!Test.TestNotNull(TEXT("Replacement in the same parking bay"), Vehicle))
+                    {
+                        break;
+                    }
+                    const FString Label = Vehicle->GetVehicleName().ToString();
+                    if (Label == Original)
+                    {
+                        break;
+                    }
+                    Test.TestNotNull(TEXT("Replacement has imported body geometry"), Vehicle->GetVehicleMesh());
+                    Available.Add(Label);
+                }
+            }
+            for (const FString& Label : Available)
+            {
+                Test.AddInfo(FString::Printf(TEXT("Selectable roadside vehicle: %s"), *Label));
+            }
+            Walker->SetActorTransform(Before, false, nullptr, ETeleportType::TeleportPhysics);
+            Test.TestEqual(TEXT("All licensed models accessible in Ranwar"), Available.Num(), Fleet->Profiles.Num());
+            return true;
+        }
+
+    private:
+        static bool SelectNext(UWorld& World, ARanwarRoute& Route, ARanwarCharacter& Walker, ARanwarVehicle* Vehicle)
+        {
+            const FVector Center = Vehicle->GetActorLocation();
+            const FVector Right = Vehicle->GetActorRightVector();
+            const FVector Forward = Vehicle->GetActorForwardVector();
+            const FVector Positions[] = { Center + Right * 142.0, Center - Right * 142.0,
+                Center + Right * 172.0, Center - Right * 172.0,
+                Center + Forward * 280.0, Center - Forward * 280.0 };
+            for (const FVector& Position : Positions)
+            {
+                if (!PlaceWalkerOnClearGround(World, Walker, Position))
+                {
+                    continue;
+                }
+                Walker.GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+                if (Route.CycleParkedVehicle(Walker, *Vehicle))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        FAutomationTestBase& Test;
+        const double Started = FPlatformTime::Seconds();
+    };
+
     bool InteractNear(UWorld& World, ARanwarRoute& Route, ARanwarCharacter& Walker, const FVector& Point)
     {
         const FVector Offsets[] = {
@@ -408,7 +532,9 @@ namespace
             { TEXT("MotorcycleVinishBody"), FVector(29.55, 32.5, 106.91), FVector(0.40, -1.0, 0.025), 1.8,
                 FVector(-27.0, 21.0, 39.5), 0.0, true },
             { TEXT("ScooterVinishBody"), FVector(20.88, 28.8, 97.55), FVector(0.31, -1.0, 0.01), 1.8,
-                FVector(-4.0, 14.8, 41.6), 0.0, true }
+                FVector(-4.0, 14.8, 41.6), 0.0, true },
+            { TEXT("Activa6GBody"), FVector(28.8, 27.9, 102.7), FVector(0.02, -0.119, 0.002), 1.7,
+                FVector(17.0, 13.8, 33.4), 0.0, true }
         };
         const FContactFixture* Fixture = nullptr;
         for (const FContactFixture& Candidate : Fixtures)
@@ -526,7 +652,12 @@ namespace
             const auto Steer = [&](float Axis)
             {
                 Steering->AxisDelegate.Execute(Axis);
-                static_cast<AActor&>(Vehicle).Tick(0.24f);
+                const bool bActiva = Mesh == TEXT("Activa6GBody");
+                // The Activa needs five capped ticks to sweep from one lock to the other.
+                for (int32 Step = 0; Step < (bActiva ? 5 : 1); ++Step)
+                {
+                    static_cast<AActor&>(Vehicle).Tick(bActiva ? 0.10f : 0.24f);
+                }
             };
             const FQuat Center = Fork->GetRelativeRotation().Quaternion();
             Steer(0.5f);
@@ -554,7 +685,9 @@ namespace
             ARanwarVehicle* Vehicle = *It;
             const UBoxComponent* Body = Cast<UBoxComponent>(Vehicle->GetRootComponent());
             const UStaticMesh* Mesh = Vehicle->GetVehicleMesh()->GetStaticMesh();
-            if (!Body || !Mesh || Vehicle->IsCargoRickshaw() || CheckedFamilies.Contains(Mesh->GetFName()))
+            if (!Body || !Mesh || Vehicle->IsCargoRickshaw()
+                || Vehicle->ActorHasTag(TEXT("RanwarCurbsideFleet"))
+                || CheckedFamilies.Contains(Mesh->GetFName()))
             {
                 continue;
             }
@@ -603,6 +736,62 @@ namespace
         }
         Walker.SetActorLocation(Original, false, nullptr, ETeleportType::TeleportPhysics);
         Test.TestEqual(TEXT("Omkar boards and exits all four vehicle families"), CheckedFamilies.Num(), 4);
+
+        // Verify all newly added curbside fleet vehicles are 100% solid (no pass-through) and player-drivable!
+        int32 SolidCurbsideCount = 0;
+        int32 DrivableCurbsideTested = 0;
+        TSet<FString> TestedCurbsideNames;
+        for (TActorIterator<ARanwarVehicle> It(&World); It; ++It)
+        {
+            ARanwarVehicle* Vehicle = *It;
+            if (!Vehicle->ActorHasTag(TEXT("RanwarCurbsideFleet")))
+            {
+                continue;
+            }
+            const UBoxComponent* Body = Cast<UBoxComponent>(Vehicle->GetRootComponent());
+            if (Body && Body->GetCollisionEnabled() != ECollisionEnabled::NoCollision
+                && Body->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block
+                && Body->GetCollisionResponseToChannel(ECC_WorldDynamic) == ECR_Block)
+            {
+                ++SolidCurbsideCount;
+            }
+            else
+            {
+                Test.AddError(FString::Printf(TEXT("Curbside vehicle %s lacks solid pawn/vehicle collision!"),
+                    *Vehicle->GetVehicleName().ToString()));
+            }
+            const FString Label = Vehicle->GetVehicleName().ToString();
+            if (Body && !TestedCurbsideNames.Contains(Label))
+            {
+                const double Side = Body->GetScaledBoxExtent().Y + Radius + 45.0;
+                for (const double Direction : {1.0, -1.0})
+                {
+                    const FVector Position = Vehicle->GetActorLocation() + Vehicle->GetActorRightVector() * Side * Direction;
+                    if (!PlaceWalkerOnClearGround(World, Walker, Position) || !Vehicle->CanEnter(&Walker))
+                    {
+                        continue;
+                    }
+                    if (Vehicle->TryEnter(&Walker))
+                    {
+                        Test.TestTrue(FString::Printf(TEXT("Curbside %s possessed by player"), *Label),
+                            Player.GetPawn() == Vehicle && Vehicle->HasDriver());
+                        Test.TestTrue(FString::Printf(TEXT("Curbside %s exits cleanly"), *Label),
+                            Vehicle->ExitDriver());
+                        TestedCurbsideNames.Add(Label);
+                        ++DrivableCurbsideTested;
+                        break;
+                    }
+                }
+            }
+        }
+        Walker.SetActorLocation(Original, false, nullptr, ETeleportType::TeleportPhysics);
+        if (World.GetOutermost()->GetFName() == RanwarV1Map)
+        {
+            Test.TestTrue(FString::Printf(TEXT("At least 18 solid curbside fleet vehicles spawned (%d)"), SolidCurbsideCount),
+                SolidCurbsideCount >= 18);
+            Test.TestTrue(FString::Printf(TEXT("At least 8 distinct newly added curbside models boarded & exited (%d)"),
+                DrivableCurbsideTested), DrivableCurbsideTested >= 8);
+        }
     }
 
     class FCheckRanwarRiderPhoto final : public IAutomationLatentCommand
@@ -814,8 +1003,26 @@ namespace
                     Environment.SetCalendarDate(OriginalDate);
                 }
                 Environment.SetTimeMinutes(1320.0);
-                Test.TestTrue(TEXT("The same streetlights turn on at night"), Algo::AllOf(Lamps,
-                    [](const ULightComponent* Light) { return Light && Light->Intensity > 200.0f; }));
+                const FVector PlayerPosition = World->GetFirstPlayerController()->GetPawn()->GetActorLocation();
+                int32 NearLamps = 0;
+                int32 FarLamps = 0;
+                for (const ULightComponent* Light : Lamps)
+                {
+                    const double Range = FVector::Dist(Light->GetComponentLocation(), PlayerPosition);
+                    if (Range < 8000.0)
+                    {
+                        ++NearLamps;
+                        Test.TestTrue(TEXT("Nearby streetlights already cast their light at night"),
+                            Light->IsVisible() && Light->Intensity > 200.0f);
+                    }
+                    if (Range > 25000.0)
+                    {
+                        ++FarLamps;
+                        Test.TestTrue(TEXT("Faraway road pools are outside the active lighting radius"),
+                            !Light->IsVisible() && Light->Intensity == 0.0f);
+                    }
+                }
+                Test.TestTrue(TEXT("The lamp test samples both near and far poles"), NearLamps > 0 && FarLamps > 0);
                 CheckVehicleBeams(*World, Environment);
                 Environment.SetTimeMinutes(Time);
 
@@ -1240,7 +1447,9 @@ namespace
             }
             for (const TCHAR* Family : {TEXT("Hatchback"), TEXT("Rickshaw"), TEXT("Motorcycle"), TEXT("Scooter")})
             {
-                const FString DetailPrefix = FString(Family) + TEXT("Vinish");
+                const bool bUsesActiva = FCString::Strcmp(Family, TEXT("Scooter")) == 0
+                    && FPackageName::DoesPackageExist(TEXT("/Game/Ranwar/Vehicles/Activa6GProfile"), nullptr, false);
+                const FString DetailPrefix = bUsesActiva ? TEXT("Activa6G") : FString(Family) + TEXT("Vinish");
                 const FString ProfilePath = TEXT("/Game/Ranwar/Vehicles/") + DetailPrefix + TEXT("Profile");
                 const bool bHasDetailProfile = FPackageName::DoesPackageExist(ProfilePath, nullptr, false);
                 const FName ExpectedMesh = bHasDetailProfile ? FName(DetailPrefix + TEXT("Body")) : FName(Family);
@@ -2537,10 +2746,17 @@ namespace
             }
             if (Car->GetCondition() < 99.0f)
             {
-                const auto* DamageMesh = Car->FindComponentByClass<UProceduralMeshComponent>();
-                Test.TestTrue(TEXT("A qualifying crash produces a dent mesh with collision disabled"),
-                    DamageMesh && DamageMesh->GetNumSections() > 0
-                    && DamageMesh->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+                if (FApp::CanEverRender())
+                {
+                    const auto* DamageMesh = Car->FindComponentByClass<UProceduralMeshComponent>();
+                    Test.TestTrue(TEXT("A qualifying crash produces a dent mesh with collision disabled"),
+                        DamageMesh && DamageMesh->GetNumSections() > 0
+                        && DamageMesh->GetCollisionEnabled() == ECollisionEnabled::NoCollision);
+                }
+                else
+                {
+                    Test.AddInfo(TEXT("NullRHI discards cooked static mesh render buffers. Visual denting requires a rendered run."));
+                }
                 Test.TestTrue(TEXT("The taxi stays on the approach side of the barrier and takes a substantial hit"),
                     Car->GetActorLocation().X < Wall->GetActorLocation().X - 180.0 && Car->GetCondition() < 80.0f);
                 Test.AddInfo(FString::Printf(TEXT("Peak approach %.1f km/h, remaining condition %.1f%%."),
@@ -3586,8 +3802,8 @@ namespace
             return false;
         }
 
-        // Game X/Z (16.7,-331), (14.4,-322), and (15.4,-306) in Unreal centimetres.
-        const FVector MergeRoute[3] = {{33100.0, 1670.0, 0.0}, {32200.0, 1440.0, 0.0}, {30600.0, 1540.0, 0.0}};
+        // Game X/Z (10.9,-331), (11.2,-316), and (15.2,-304) in Unreal centimetres: pull cleanly past the straight-aligned double-decker into westbound Hill Road.
+        const FVector MergeRoute[3] = {{33100.0, 1090.0, 0.0}, {31600.0, 1120.0, 0.0}, {30400.0, 1520.0, 0.0}};
         FAutomationTestBase& Test;
         const double Deadline;
         TWeakObjectPtr<ARanwarBus> Bus;
@@ -3715,8 +3931,8 @@ namespace
                 static const FVector Waypoints[] = {
                     {-360.0, -34.0, 78.0}, {-375.0, 62.0, 78.0}, {-270.0, 62.0, 158.0},
                     {-65.0, 62.0, 277.0}, {-65.0, 0.0, 277.0}, {226.0, 0.0, 277.0},
-                    {-65.0, 0.0, 277.0}, {-65.0, 62.0, 277.0}, {-375.0, 62.0, 78.0},
-                    {-375.0, -24.0, 78.0}, {285.0, -24.0, 78.0},
+                    {-65.0, 0.0, 277.0}, {-65.0, 62.0, 277.0}, {-392.0, 62.0, 78.0},
+                    {-392.0, -24.0, 78.0}, {285.0, -24.0, 78.0},
                 };
                 const bool bDriverPoint = Point == UE_ARRAY_COUNT(Waypoints);
                 const FVector Target = bDriverPoint ? Bus->GetDriverStandingPoint() : Frame.TransformPosition(Waypoints[Point]);
@@ -3818,11 +4034,11 @@ namespace
                 break;
             case EStage::Forward:
             {
-                const FVector WorldTarget(30600.0, 1680.0, Frame.GetLocation().Z);
+                const FVector WorldTarget(30600.0, 1520.0, Frame.GetLocation().Z);
                 if (!bMergeStarted)
                 {
                     // Wait in the berth until there is time to enter the westbound lane at coach speed.
-                    const FVector LaneStart(32300.0, 1580.0, Frame.GetLocation().Z);
+                    const FVector LaneStart(32300.0, 1420.0, Frame.GetLocation().Z);
                     const FVector LaneDirection = (WorldTarget - LaneStart).GetSafeNormal2D();
                     TActorIterator<ARanwarTrafficCar> Car(World);
                     for (; Car; ++Car)
@@ -5705,6 +5921,15 @@ bool FRanwarPlayableSmoke::RunTest(const FString&)
         return false;
     }
     ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarPlayable(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarLicensedRoadside, "AamchiMumbai.Ranwar.LicensedRoadside",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarLicensedRoadside::RunTest(const FString&)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckLicensedRoadside(*this));
     return true;
 }
 

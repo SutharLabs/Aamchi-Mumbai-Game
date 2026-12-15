@@ -484,3 +484,17 @@ The clean Windows cook passed the packaged Ranwar gameplay smoke and five DX11 s
 - Shared Ranwar GLB SHA-256 `76410379fbbaaea8c045050285698a76382d44cc3481e682dccbf29cb7c2fb51`
 - Cooked source map SHA-256 `518cef59ac7cedfdbd8c7072c7c2f91c85f569251a53ed4c8383e8dccddcb24c`
 - Windows native executable SHA-256 `89054707d28c7a8d0504c7a645001e83b23934f2e501c7ea37d07f2f20d7c789`
+
+## 13 December 2026 Ranwar street-art walls
+
+Four photographed Ranwar street-art walls are rebuilt on their real OSM walls, with their host buildings and surroundings matched to the photographs: 62A Chapel Road (sunburst wall), the 35 Chapel Road paste-up passage, the Waroda Road house opposite Imbiss, and the Nagrana Lane drip wall, plus an inferred ivy wall and rust-red door beside the Waroda house. Sites, coordinates, the 21-wall research catalogue and the rights policy are in [RANWAR_STREET_ART.md](RANWAR_STREET_ART.md). The paintings are original stand-ins: no celebrity portrait, J_Ace print or mask, logo, signature or caption is reproduced.
+
+`ranwar_mural_sites.json` declares each site; `ranwar_mural_sites.py` builds canvases, openings, fixtures, re-massed hosts, roofs, tarps, planters and the Nagrana compound wall during `build_game_area.py`. Re-massed hosts: Cecilia Villa (62A) 6.2 m eave, Manoville 6.5 m terrace parapet, Shah Villa 3.4 m cottage. The 62A site replaces the earlier `ranwar_village_mural.py` painting on the same wall, which is skipped while 62A is registered. Regenerate the canvases with:
+
+```powershell
+uv run --no-project --with numpy --with pillow --with pycairo python -X utf8 generate_ranwar_mural_textures.py
+```
+
+Three dual-model review rounds (Gemini 4 Neon and GPT-6 Astra, extra-high reasoning) compared review renders from `render_mural_sites.py` with the reference photographs. Third-round overall scores out of 10 (Gemini / Astra), before a last pass on their remaining fixes: 62A 7.2 / 6.9, Chapel Road 35 7.0 / 6.6, Waroda Road 7.2 / 6.8, Nagrana Lane 6.5 / 6.0, up from 4.5 / 5.3, 4.0 / 4.0, 4.7 / 4.2 and 3.8 / 3.5 in the first round. Both reviewers confirmed no protected expression is copied.
+
+The rebuilt `out/game-area-v1-visibility-inset/` pack keeps every road, closure, Nagrana footway and gate-passage result of the previous runtime pack: the clearance audit reports zero corridor overlaps and identical gate-probe results. The Nagrana wall stands 1.1 m from the footway centreline and is solid for gameplay; its rubble crest is visual only.

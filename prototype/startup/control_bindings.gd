@@ -13,6 +13,7 @@ const ACTION_LABELS := {
 	"look_right": "Look right",
 	"run": "Run",
 	"interact": "Interact",
+	"cycle_parked_vehicle": "Change parked model",
 	"brake": "Jump / brake",
 	"recover": "Reset",
 	"pause_game": "Pause",

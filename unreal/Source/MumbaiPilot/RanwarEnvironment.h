@@ -13,6 +13,7 @@ class ASkyLight;
 class AStaticMeshActor;
 class AVolumetricCloud;
 class UInstancedStaticMeshComponent;
+class ULightComponent;
 class UMaterialInstanceDynamic;
 class UMaterialInterface;
 class UMaterialParameterCollection;
@@ -37,6 +38,8 @@ public:
     double GetSignedShorelineDistance(const FVector& WorldPos) const;
     void SetTimeMinutes(double Value);
     void SetCalendarDate(FDateTime Value);
+    void PauseClock() { bAdvanceClock = false; }
+    void RecaptureSkyNow();
 
 protected:
     void BeginPlay() override;
@@ -44,6 +47,8 @@ protected:
 
 private:
     void ApplyEnvironment();
+    void RegisterPracticalLights(const TArray<TObjectPtr<ALight>>& Lights, bool bStreet);
+    void UpdatePracticalLights();
     void BuildCoastalWater();
     void BuildSeawallBarrier();
 
@@ -52,6 +57,9 @@ private:
 
     UPROPERTY(EditAnywhere, Category = "Ranwar sky")
     TObjectPtr<ADirectionalLight> MoonFill;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar coast")
+    TObjectPtr<ALight> CoastalNightFill;
 
     UPROPERTY(EditAnywhere, Category = "Ranwar sky")
     TObjectPtr<ASkyLight> Sky;
@@ -113,15 +121,25 @@ private:
     UPROPERTY(Transient)
     TObjectPtr<UMaterialInstanceDynamic> CoastFinish;
 
-    TArray<float> StreetPeak;
-    TArray<float> InnerPeak;
+    struct FPracticalLight
+    {
+        TWeakObjectPtr<ULightComponent> Component;
+        float PeakIntensity;
+        float FadeStart;
+        float FadeEnd;
+        bool bStreet;
+    };
+    TArray<FPracticalLight> PracticalLights;
     UPROPERTY(EditAnywhere, Category = "Ranwar calendar")
     FDateTime StartDate = FDateTime(2026, 12, 4);
 
     int32 DaysPassed = 0;
     double Minutes = 630.0;
     float NightLightWeight = 0.0f;
+    float InteriorLightWeight = 1.0f;
+    float CoastalNightPeak = 0.0f;
     float LastSkyCaptureDay = -1.0f;
+    float ClockElapsed = 0.0f;
     bool bAdvanceClock = true;
 #if WITH_DEV_AUTOMATION_TESTS
     TOptional<float> PreviewRoadWetness;

@@ -6,6 +6,15 @@ const Car := preload("res://vehicle/phase1_car.gd")
 const Rickshaw := preload("res://vehicle/phase1_rickshaw.gd")
 const Motorcycle := preload("res://vehicle/phase1_motorcycle.gd")
 const Scooter := preload("res://vehicle/phase1_scooter.gd")
+const Activa := preload("res://vehicle/activa_6g.gd")
+const LicensedVisual := preload("res://vehicle/licensed_vehicle_visual.gd")
+const LicensedTwoWheeler := preload("res://vehicle/licensed_two_wheeler.gd")
+const PARKED_VARIANTS := {
+	&"hatch": [&"hindustan-ambassador", &"tata-nano", &"mahindra-thar"],
+	&"rickshaw": [&"bhushan-rickshaw", &"sai-rickshaw"],
+	&"commuter": [&"pulsar-135-ls-2", &"yamaha-rx100", &"royal-enfield-classic-350", &"indian-bicycle"],
+	&"scooter": [&"tvs-jupiter-grande"],
+}
 
 
 static func create(kind: StringName) -> Vehicle:
@@ -29,8 +38,23 @@ static func create(kind: StringName) -> Vehicle:
 		&"scrambler":
 			return Motorcycle.new(Motorcycle.BodyStyle.SCRAMBLER)
 		&"scooter":
-			return Scooter.new()
+			return Activa.new()
 		&"electric_scooter":
 			return Scooter.new(true)
 	push_error("Unknown Ranwar vehicle: %s" % kind)
+	return null
+
+
+static func create_licensed(id: StringName) -> Vehicle:
+	var prepared := LicensedVisual.try_create(id)
+	if prepared == null:
+		return null
+	match prepared.profile.get("family"):
+		"Hatchback":
+			return Car.new(false, Car.BodyStyle.SEDAN, prepared)
+		"Rickshaw":
+			return Rickshaw.new(prepared)
+		"Motorcycle", "Scooter":
+			return LicensedTwoWheeler.new(prepared)
+	prepared.free()
 	return null

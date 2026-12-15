@@ -81,10 +81,14 @@ func _physics_process(delta: float) -> void:
 	var target_lean := 0.0
 	if driver_active and is_on_floor():
 		var lean_speed := clampf(get_speed_mps() / 7.0, 0.0, 1.0)
-		target_lean = -_steering * signf(_signed_speed) * max_lean_radians * lean_speed
+		if licensed_visual == null:
+			target_lean = -_steering * signf(_signed_speed) * max_lean_radians * lean_speed
+		else:
+			target_lean = -signf(_profile_grounded_yaw_rate) * minf(atan(_profile_supported_acceleration / 9.81), max_lean_radians)
 	var smoothing := 1.0 - exp(-lean_response * delta)
 	lean_visual.rotation.z = lerpf(lean_visual.rotation.z, target_lean, smoothing)
-	_update_cockpit(-_steering * visual_steering_angle if driver_active else 0.0)
+	var visual_turn := _steering * visual_steering_angle if licensed_visual == null else _profile_steering
+	_update_cockpit(-visual_turn if driver_active else 0.0)
 
 
 func _update_cockpit(angle: float) -> void:
@@ -113,10 +117,15 @@ func _pose_grip() -> void:
 	rig.set_bone_pose_rotation(rig.find_bone("Spine"), twist * pitch)
 	for i in range(_arm_joints.size()):
 		var side := -1.0 if i == 0 else 1.0
-		var wrist := _cockpit.transform * Vector3(side * _grip_half_width, 0.006, _grip_sweep + 0.042)
-		var facing := _cockpit.basis * Vector3.FORWARD
-		LimbPose.aim(rig, _arm_joints[i], wrist - rider.position, Vector3(side * 0.65, -1.0, 0.2),
+		var grip := _rider_grip(side)
+		var facing := grip.basis * Vector3.FORWARD
+		LimbPose.aim(rig, _arm_joints[i], grip.origin - rider.position, Vector3(side * 0.65, -1.0, 0.2),
 			Quaternion(side * Vector3.RIGHT, facing))
+
+
+func _rider_grip(side: float) -> Transform3D:
+	return _cockpit.transform * Transform3D(Basis.IDENTITY,
+		Vector3(side * _grip_half_width, 0.006, _grip_sweep + 0.042))
 
 
 func _add_helmet() -> void:
