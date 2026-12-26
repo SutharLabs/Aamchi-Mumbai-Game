@@ -1,0 +1,21 @@
+{
+  "run": "04-thar-stance",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\03-thar-rear\\Vehicle.blend",
+  "changes": [
+    {
+      "period_model": "2020 Mahindra Thar LX hard top 4WD",
+      "target_length_m": 3.985,
+      "target_width_m": 1.855,
+      "target_height_m": 1.844,
+      "target_track_m": 1.52,
+      "target_wheelbase_m": 2.45,
+      "tire": "255/65 R18",
+      "retired_inherited_seat_peg_triangles": 320,
+      "saved_new_wheel_origins": true
+    }
+  ],
+  "review_view": "side",
+  "render": "review.png",
+  "duration_seconds": 24.47
+}

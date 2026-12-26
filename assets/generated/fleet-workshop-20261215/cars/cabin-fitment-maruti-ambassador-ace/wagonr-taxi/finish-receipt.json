@@ -1,0 +1,25 @@
+{
+  "dashboard_sections": {
+    "10": {
+      "fixed_faces": 19,
+      "fixed_trim_name": "WagonR | fixed right dashboard side trim 10",
+      "source_trim_name": "DoorFrontRight | Body section - Hatchback_Finish_10"
+    },
+    "06": {
+      "fixed_faces": 35,
+      "fixed_trim_name": "WagonR | fixed right dashboard side trim 06",
+      "source_trim_name": "DoorFrontRight | Body section - Hatchback_Finish_06"
+    }
+  },
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\cars\\pedals-ertiga-wagonr\\reference-fitment\\wagonr-taxi\\Pedals.blend",
+  "source_sha256": "e9c56cb6912a9a8f7ab31f6487078d0e4a3669f07543a25b9e2738a1df094f7b",
+  "output_sha256": "459d3428780e5cd8058fa0cded545be5494228dcdccc79541e23c87453087473",
+  "material_use": {
+    "Interior graphite molded edging": 5,
+    "Cabin toe carpet and seals": 3,
+    "Black molded pedal rubber": 4,
+    "Traction rib and pedal edge": 27,
+    "Satin black pedal lever enamel": 13,
+    "Dull phosphate fasteners": 17
+  }
+}

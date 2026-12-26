@@ -1,0 +1,60 @@
+[
+  {
+    "model": "ertiga-tour-m",
+    "triangles_before": 185315,
+    "triangles_after": 196239,
+    "unchanged_seat_attachment_meshes": 128,
+    "unchanged_motion_tracks": 15,
+    "new_tracks": [
+      "BrakePedal",
+      "ClutchPedal"
+    ],
+    "minimum_clearances_mm": {
+      "Clutch": {
+        "floor": 40.16,
+        "toe_board": 16.48
+      },
+      "Brake": {
+        "floor": 50.69,
+        "toe_board": 42.03
+      },
+      "Accelerator": {
+        "floor": 35.22,
+        "toe_board": 82.46
+      }
+    },
+    "forward_travel_mm": {
+      "Clutch": 82.0,
+      "Brake": 60.41
+    }
+  },
+  {
+    "model": "wagonr-taxi",
+    "triangles_before": 153321,
+    "triangles_after": 165386,
+    "unchanged_seat_attachment_meshes": 60,
+    "unchanged_motion_tracks": 15,
+    "new_tracks": [
+      "BrakePedal",
+      "ClutchPedal"
+    ],
+    "minimum_clearances_mm": {
+      "Clutch": {
+        "floor": 39.45,
+        "toe_board": 45.61
+      },
+      "Brake": {
+        "floor": 48.92,
+        "toe_board": 72.91
+      },
+      "Accelerator": {
+        "floor": 20.59,
+        "toe_board": 98.06
+      }
+    },
+    "forward_travel_mm": {
+      "Clutch": 86.47,
+      "Brake": 61.24
+    }
+  }
+]

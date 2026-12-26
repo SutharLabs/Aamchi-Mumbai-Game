@@ -8,6 +8,7 @@
 class ARanwarTrafficSignal;
 
 class APlayerController;
+class UAudioComponent;
 class UBoxComponent;
 class UPoseableMeshComponent;
 class URanwarVehicleHeadlamps;
@@ -16,6 +17,7 @@ class USkeletalMesh;
 class UStaticMesh;
 class UStaticMeshComponent;
 enum class ERanwarVehicleKind : uint8;
+enum class ERanwarVehicleVoice : uint8;
 namespace RanwarDriverPose { struct FAmbientCab; }
 
 USTRUCT(BlueprintType)
@@ -58,9 +60,16 @@ public:
     ARanwarTrafficCar();
     void Configure(UStaticMesh* Vehicle, TSubclassOf<AActor> NativeDriverClass, USkeletalMesh* FallbackDriver,
         ERanwarVehicleKind Kind, const FVector& Extent, const RanwarDriverPose::FAmbientCab* Cab);
+    void InstallMintTealWheels(UStaticMesh& Wheel);
+    void SetAudioVoice(ERanwarVehicleVoice Voice) { AudioVoice = Voice; }
+    void UpdateAmbientAudio(const FVector* ListenerLocation, float Load);
+    void UpdateWheelMotion(double TravelCm, double LaneCurvature);
+    bool HasRollingWheels() const { return RollingWheels.Num() == 4; }
+    const UStaticMeshComponent* GetBodyMesh() const;
     double GetRideHeight() const;
     virtual FVector GetVelocity() const override { return LaneVelocity; }
     void SetLaneVelocity(const FVector& Velocity) { LaneVelocity = Velocity; }
+    void SetBraking(bool bBraking);
     const AActor* GetNativeDriverVisual() const { return NativeDriverVisual.Get(); }
 
 protected:
@@ -68,6 +77,9 @@ protected:
 
 private:
     FVector LaneVelocity = FVector::ZeroVector;
+    double WheelRotationRadians = 0.0;
+    double NextEngineAudioAttempt = 0.0;
+    ERanwarVehicleVoice AudioVoice{};
 
     bool InstallNativeDriver(TSubclassOf<AActor> DriverClass, ERanwarVehicleKind Kind,
         const RanwarDriverPose::FAmbientCab* Cab);
@@ -87,6 +99,12 @@ private:
 
     UPROPERTY(Transient)
     TObjectPtr<AActor> NativeDriverVisual;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UAudioComponent> EngineAudio;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UStaticMeshComponent>> RollingWheels;
 };
 
 UCLASS()
@@ -209,6 +227,11 @@ private:
     TObjectPtr<UStaticMesh> HatchbackMesh;
 
     UPROPERTY(Transient)
+    TObjectPtr<UStaticMesh> MintTealBody;
+    UPROPERTY(Transient)
+    TObjectPtr<UStaticMesh> MintTealWheel;
+
+    UPROPERTY(Transient)
     TObjectPtr<UStaticMesh> RickshawMesh;
     UPROPERTY(Transient)
     TObjectPtr<UStaticMesh> TataAceGoldMesh;
@@ -227,5 +250,6 @@ private:
     TArray<TWeakObjectPtr<ARanwarTrafficSignal>> Signals;
     double RefreshTime = 0.0;
     int32 SpawnCount = 0;
+    int32 LoopSpawnCount = 0;
     int32 EastboundSpawnCount = 0;
 };

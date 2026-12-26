@@ -1,0 +1,32 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+01:18:01 | INFO: Data are loaded, start creating Blender stuff
+01:18:01 | INFO: Blender create Mesh node Body
+01:18:01 | INFO: Blender create Mesh node Casquette headlamp | smoothly formed fluted lens
+01:18:01 | INFO: Blender create Mesh node Casquette | round mechanical speedometer and chrome bezel
+01:18:01 | INFO: Blender create Mesh node Casquette | seated rubber speedometer isolator
+01:18:01 | INFO: Blender create Mesh node Casquette | separate ignition lock surround
+01:18:01 | INFO: Blender create Mesh node Fork
+01:18:01 | INFO: Blender create Mesh node Cylinder.007
+01:18:01 | INFO: Blender create Mesh node Cylinder.005
+01:18:01 | INFO: Blender create Mesh node Cylinder.006
+01:18:01 | INFO: Blender create Mesh node FrontWheel
+01:18:01 | INFO: Blender create Mesh node Ignition keyway
+01:18:01 | INFO: Blender create Mesh node Cylinder
+01:18:01 | INFO: Blender create Mesh node Cylinder.001
+01:18:01 | INFO: Blender create Mesh node Cylinder.002
+01:18:01 | INFO: Blender create Mesh node Left rear direction lamp | amber fluting
+01:18:01 | INFO: Blender create Mesh node Cylinder.003
+01:18:01 | INFO: Blender create Mesh node Cylinder.004
+01:18:01 | INFO: Blender create Mesh node Cylinder.010
+01:18:01 | INFO: Blender create Mesh node Cylinder.008
+01:18:01 | INFO: Blender create Mesh node Cylinder.009
+01:18:01 | INFO: Blender create Mesh node RearWheel
+01:18:01 | INFO: Blender create Mesh node Right rear direction lamp | amber fluting
+01:18:01 | INFO: Blender create Mesh node Round brake lamp | ruby diffuser
+01:18:01 | INFO: Blender create Mesh node Separate sprung-style passenger saddle | cushion
+01:18:01 | INFO: glTF import finished in 0.21s
+MOVEMENT royal-enfield-classic-350 3 checks passed
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

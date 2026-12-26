@@ -504,18 +504,7 @@
       [-0.250, 124], [-3.049, 109]
     ]
   ],
-  "gates": [
-    {
-      "label": "Eastern Hill Road closure",
-      "center": [-2.4, -544.5],
-      "outside": [-2.462, -545.5]
-    },
-    {
-      "label": "Eastern Hill Road closure",
-      "center": [-9.6741, -544.5],
-      "outside": [-9.7238, -545.5]
-    }
-  ],
+  "gates": [],
   "stop_layby": {
     "points": [
       [14.80, -318.472],

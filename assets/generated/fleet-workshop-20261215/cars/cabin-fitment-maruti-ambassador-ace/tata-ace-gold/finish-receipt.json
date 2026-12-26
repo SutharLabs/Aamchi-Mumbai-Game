@@ -1,0 +1,14 @@
+{
+  "heel_return_floor_contact_mm": 2,
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\cars\\pedals-ambassador-ace\\tata-ace-gold\\Pedals.blend",
+  "source_sha256": "d7cbfc99092b6e8c83f79666b71ecbea599839522919f5e7bfb2595f61b9d153",
+  "output_sha256": "96464a5adab2dd11a65f7caf9c9ef161aba08d3cfe1ddfd9699ec6e11384222b",
+  "material_use": {
+    "Satin black pedal lever enamel": 16,
+    "Black molded pedal rubber": 3,
+    "Traction rib and pedal edge": 18,
+    "Dull phosphate fasteners": 19,
+    "Interior graphite molded edging": 5,
+    "Cabin toe carpet and seals": 1
+  }
+}

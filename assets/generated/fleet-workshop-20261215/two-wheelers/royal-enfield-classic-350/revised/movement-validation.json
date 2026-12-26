@@ -1,0 +1,17 @@
+[
+  {
+    "operation": "Fork mount steering",
+    "part_displacement_m": 0.148787,
+    "static_displacement_m": 0.0
+  },
+  {
+    "operation": "Front wheel roll",
+    "part_displacement_m": 0.076729,
+    "static_displacement_m": 0.0
+  },
+  {
+    "operation": "Rear wheel roll",
+    "part_displacement_m": 0.068634,
+    "static_displacement_m": 0.0
+  }
+]

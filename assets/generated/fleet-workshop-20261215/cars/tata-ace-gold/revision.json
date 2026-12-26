@@ -1,0 +1,59 @@
+{
+  "model": "tata-ace-gold",
+  "input_files_sha256": {
+    "TataAceGold-pivots.json": "a04c5de11da08b6415a29534a774c4fa489466d3790b478ff0f7eadce8461a24",
+    "TataAceGold-wipers.json": "226abd59f71d3da2d6caccbb82dc66474e097bf9ea740e5fc117a4d562cc286d",
+    "TataAceGold.blend": "b656a2bcbb9b5a3a5ebff4920a09760f8c4d00c9624085106246ac186c52e98d",
+    "TataAceGold.glb": "bcf9dff87d8858cd72ee50fa02f7c8ae109e8f047416e9da875ea3d70ba39bb5",
+    "TataAceGoldBody.glb": "b917141afeb59f7b62e4ecfdb79a183286e1b11662ec735070722822ad558fee",
+    "TataAceGoldDriving.glb": "d3894ca4af222907b4a9c3fd77af708e59727f5b6f0b793e303bf39d7a15b6ff",
+    "TataAceGoldWheelFrontLeft.glb": "d1f3c3e8cde7a2867724a59e48dc5616e6532dac0b9701c2ab15439c6a9507e6",
+    "TataAceGoldWheelFrontRight.glb": "6e5f763fffa66112c1b4c09959dbd93ee56b00c7af01d69c4be3c7de38701bfe",
+    "TataAceGoldWheelRearLeft.glb": "896aa7aea62d1763b040ef203cb25b9b768ae2e4da3bb57f0f268ea7bf4c89f4",
+    "TataAceGoldWheelRearRight.glb": "ca7c7cc1a9f3722be20aa56f34789a38c2736d44fdba0f605c1e8fa696d68f16",
+    "TataAceGoldWiperFrontLeft.glb": "1865df5fe37d3ac00ff7cb408911f6473f27acaf9ab4248c539fb7bc8ca89abe",
+    "TataAceGoldWiperFrontRight.glb": "05a4fbaf1787df757a41711f629acae91c28399274d6a018af993237cd0a5399"
+  },
+  "source_bounds_blender_m": [
+    [
+      -1.9000000953674316,
+      -0.8833907246589661,
+      -0.0007551301387138665
+    ],
+    [
+      1.899999976158142,
+      0.8833907246589661,
+      1.8450000286102295
+    ]
+  ],
+  "output_bounds_blender_m": [
+    [
+      -1.9000000953674316,
+      -0.8833907246589661,
+      -0.0007551301387138665
+    ],
+    [
+      1.899999976158142,
+      0.8833907246589661,
+      1.8450000286102295
+    ]
+  ],
+  "source_triangles": 103219,
+  "output_triangles": 118791,
+  "mesh_objects": 53,
+  "change_log": [
+    "Added physically modeled recessed bed anchor plates and galvanized tie rings at the touched cargo surfaces.",
+    "Refined both cab footboard tread inserts with raised ribs and their own rubber paint mask. Preserved the existing low-deck body and diesel cab dimensions."
+  ],
+  "formed_metal": [
+    {
+      "zone": "Low-deck pressed sideboard channel",
+      "object": "TataAceGold",
+      "finish": "TataAceGold_BodyEnamel",
+      "local_surface_vertices": 850,
+      "maximum_surface_displacement_mm": 4.64,
+      "source_side": "both"
+    }
+  ],
+  "workshop_glb_sha256": "9d8d6ec25b619a716b6691ff16203c77245c81d31c795fe220b8b087def40479"
+}

@@ -8,42 +8,42 @@
     "right": "+Z",
     "units": "metres"
   },
-  "source_uid": "sutharlabs-best-bus-electric-ac-v001",
+  "source_uid": "sutharlabs-best-ebuzz-k7-ac-20261226",
   "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
   "creator": "SutharLabs",
   "license": "Original project asset",
   "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
-  "source_sha256": "2099a3d65897512df07c0f51612857e30f6be707a4d099c79cd8f9cd15db910f",
+  "source_sha256": "1072de75585b007793b165169cd4cd6f461d8ca4752d60bfb5ee16b02587d520",
   "bounds_m": {
     "min": [
-      -4.6375,
-      -0.000728,
-      -1.53
+      -4.455,
+      0.0,
+      -1.495433
     ],
     "max": [
-      4.69,
-      3.273,
-      1.53
+      4.473,
+      2.93,
+      1.495433
     ]
   },
   "dimensions_m": {
-    "length": 9.3275,
-    "width": 3.06,
-    "height": 3.273728,
-    "body_width": 2.55
+    "length": 8.928,
+    "width": 2.990866,
+    "height": 2.93,
+    "body_width": 2.465
   },
-  "wheelbase_m": 5.21,
+  "wheelbase_m": 4.4,
   "driver_hip_unreal_cm": [
-    315.0,
-    66.0,
+    314.51,
+    63.8,
     128.0
   ],
   "parts": {
     "Body": {
       "file": "Body.glb",
-      "sha256": "8c0dad5904fb485793d4e96c9e351526c89e325b664894fff9e58a613766530f",
-      "bytes": 605376,
-      "triangles": 18486,
+      "sha256": "d3df634e769c6b64a5542f36e92aa8a10547a8810d65968040c42c2a2ad1483b",
+      "bytes": 20653936,
+      "triangles": 205532,
       "pivot_gltf_m": [
         0.0,
         0.0,
@@ -58,17 +58,17 @@
     },
     "FrontLeftWheel": {
       "file": "FrontLeftWheel.glb",
-      "sha256": "cc9852c5bd8159d9f5c5e1f3ce39cf96929ff01c0ed177ad07c4e90140cf0f29",
-      "bytes": 120316,
-      "triangles": 4324,
+      "sha256": "16098b7298653fc936a7d26276636fc983082d23f75bb18bca49cd20156bc6c3",
+      "bytes": 1141112,
+      "triangles": 15128,
       "pivot_gltf_m": [
-        2.25,
+        2.26,
         0.47,
-        -1.16
+        -1.121333
       ],
       "pivot_unreal_cm": [
-        225.0,
-        -115.999997,
+        226.0,
+        -112.1333,
         47.0
       ],
       "parent": "Body",
@@ -81,17 +81,17 @@
     },
     "FrontRightWheel": {
       "file": "FrontRightWheel.glb",
-      "sha256": "5f2f8ff49af642448e5ea60c1a67476add3ad27c6dc59bf2c010d90465663505",
-      "bytes": 120312,
-      "triangles": 4324,
+      "sha256": "0595e2fd07406df7b8889b4cedf011f6531eca55a0b7a15d666a428a98f5bd4d",
+      "bytes": 1141616,
+      "triangles": 15128,
       "pivot_gltf_m": [
-        2.25,
+        2.26,
         0.47,
-        1.16
+        1.121333
       ],
       "pivot_unreal_cm": [
-        225.0,
-        115.999997,
+        226.0,
+        112.1333,
         47.0
       ],
       "parent": "Body",
@@ -104,17 +104,17 @@
     },
     "RearLeftWheel": {
       "file": "RearLeftWheel.glb",
-      "sha256": "a8c2ff29e2c10576128b3075003b7126a7d42c18952d97e75b46215a5fc8dc1e",
-      "bytes": 95944,
-      "triangles": 3792,
+      "sha256": "d5269e8dabad48539c300358b3a4aa3ac4780646ae84bfc2698296d635a863b6",
+      "bytes": 1473212,
+      "triangles": 27512,
       "pivot_gltf_m": [
-        -2.96,
+        -2.14,
         0.47,
-        -1.005
+        -0.9715
       ],
       "pivot_unreal_cm": [
-        -296.000004,
-        -100.5,
+        -214.0,
+        -97.15,
         47.0
       ],
       "parent": "Body",
@@ -127,17 +127,17 @@
     },
     "RearRightWheel": {
       "file": "RearRightWheel.glb",
-      "sha256": "5aa64a9737aec39392a839e228f4460e0ff12e9084afc1fb4d213c26e6e7eeb3",
-      "bytes": 95940,
-      "triangles": 3792,
+      "sha256": "c6096bd6f4d0ee39ad4438e4742e3ea99a00dcec5f8fd2414d778350870536fd",
+      "bytes": 1473332,
+      "triangles": 27512,
       "pivot_gltf_m": [
-        -2.96,
+        -2.14,
         0.47,
-        1.005
+        0.9715
       ],
       "pivot_unreal_cm": [
-        -296.000004,
-        100.5,
+        -214.0,
+        97.15,
         47.0
       ],
       "parent": "Body",
@@ -147,9 +147,98 @@
         0,
         1
       ]
+    },
+    "FrontDoorForwardLeaf": {
+      "file": "FrontDoorForwardLeaf.glb",
+      "sha256": "4ecd537652a8c0899aa627a7c8f719f2fff95f79fa8c9582b9048fc4e4f1cff0",
+      "bytes": 523968,
+      "triangles": 1316,
+      "pivot_gltf_m": [
+        3.88657,
+        0.0,
+        -1.236
+      ],
+      "pivot_unreal_cm": [
+        388.657,
+        -123.6,
+        0.0
+      ],
+      "parent": "Body"
+    },
+    "FrontDoorRearLeaf": {
+      "file": "FrontDoorRearLeaf.glb",
+      "sha256": "0ce45d82da8350f8ecef8cdaadaf92b2aa2060a523a8f5597783718b2212670f",
+      "bytes": 523960,
+      "triangles": 1316,
+      "pivot_gltf_m": [
+        2.975,
+        0.0,
+        -1.236
+      ],
+      "pivot_unreal_cm": [
+        297.5,
+        -123.6,
+        0.0
+      ],
+      "parent": "Body"
+    },
+    "CenterDoorForwardLeaf": {
+      "file": "CenterDoorForwardLeaf.glb",
+      "sha256": "16f1205e6305a8f895e843f3685fb36dc38ce14a265633dbdfb361d0bdc7180e",
+      "bytes": 522944,
+      "triangles": 1316,
+      "pivot_gltf_m": [
+        1.067467,
+        0.0,
+        -1.236
+      ],
+      "pivot_unreal_cm": [
+        106.7467,
+        -123.6,
+        0.0
+      ],
+      "parent": "Body"
+    },
+    "CenterDoorRearLeaf": {
+      "file": "CenterDoorRearLeaf.glb",
+      "sha256": "c7890df69ecf7967a71aefad65ce20bc010e092396cad3af738e527eef66fb55",
+      "bytes": 523768,
+      "triangles": 1316,
+      "pivot_gltf_m": [
+        0.222401,
+        0.0,
+        -1.236
+      ],
+      "pivot_unreal_cm": [
+        22.2401,
+        -123.6,
+        0.0
+      ],
+      "parent": "Body"
     }
   },
   "notes": [
-    "Original SutharLabs BEST Electric AC Low-Floor Bus (A-211 Bandra Stn W) staged with steered front wheels and dual rear twin-tyre assemblies."
+    "Original K7-influenced A-211 coach with a fitted windscreen, bonded rear lamps and a baked body finish.",
+    "Fixed workshop assemblies share the game body mesh. Front and center boarding doors retain four independent hinges.",
+    "Wipers are parked in the runtime.",
+    "Four independent wheel assemblies contain the modeled grooves, separate rims and twin rear tires."
+  ],
+  "bus_doors": [
+    {
+      "part": "FrontDoorForwardLeaf",
+      "open_yaw_degrees": -88.0
+    },
+    {
+      "part": "FrontDoorRearLeaf",
+      "open_yaw_degrees": 88.0
+    },
+    {
+      "part": "CenterDoorForwardLeaf",
+      "open_yaw_degrees": -88.0
+    },
+    {
+      "part": "CenterDoorRearLeaf",
+      "open_yaw_degrees": 88.0
+    }
   ]
 }

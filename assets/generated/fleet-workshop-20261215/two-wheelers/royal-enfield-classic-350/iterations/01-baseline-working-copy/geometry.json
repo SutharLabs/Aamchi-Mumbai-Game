@@ -1,0 +1,37 @@
+{
+  "original_triangles": 40499,
+  "revised_triangles_before_modifiers": 42671,
+  "new_objects": {
+    "Casquette | separate ignition lock surround": 572,
+    "Instrument housing gasket fastener": 92,
+    "Ignition lock barrel": 92,
+    "Ignition keyway": 284,
+    "Casquette | round mechanical speedometer and chrome bezel": 572,
+    "Instrument housing gasket fastener.001": 92,
+    "Separate sprung-style passenger saddle | cushion": 284,
+    "Passenger saddle bracket": 92,
+    "Passenger saddle bracket.001": 92
+  },
+  "mounts_blender_m": {
+    "FrontWheel mount": [
+      0.6664000153541565,
+      0.0,
+      0.3440209925174713
+    ],
+    "RearWheel mount": [
+      -0.6998680233955383,
+      0.0,
+      0.3105190098285675
+    ],
+    "Fork mount": [
+      0.32507601380348206,
+      0.0036120000295341015,
+      0.9074450135231018
+    ],
+    "Body mount": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

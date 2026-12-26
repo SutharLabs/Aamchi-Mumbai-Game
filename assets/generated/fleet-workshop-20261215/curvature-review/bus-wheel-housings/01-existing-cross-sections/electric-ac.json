@@ -1,0 +1,279 @@
+{
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\buses\\electric-ac\\BestElectricACBus-workshop.blend",
+  "cabin_floor_m": 0.32,
+  "floor_samples": [
+    [
+      -3.5,
+      -0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      -3.5,
+      0,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      -3.5,
+      0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      -2.8,
+      -0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      -2.8,
+      0,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      -2.8,
+      0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      -1.1,
+      -0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      -1.1,
+      0,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      -1.1,
+      0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      0,
+      -0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      0,
+      0,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      0,
+      0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      1.1,
+      -0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      1.1,
+      0,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      1.1,
+      0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      2.4,
+      -0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      2.4,
+      0,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      2.4,
+      0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      3.1,
+      -0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      3.1,
+      0,
+      0.32,
+      "Low-floor chassis deck"
+    ],
+    [
+      3.1,
+      0.24,
+      0.32,
+      "Low-floor chassis deck"
+    ]
+  ],
+  "axes": "+X forward, +Z up, lateral magnitudes from aisle centre",
+  "wheels": [
+    {
+      "part": "FrontLeftWheel pivot",
+      "local_pivot_m": [
+        2.25,
+        1.16,
+        0.47
+      ],
+      "parked_above_floor": [
+        [
+          1.77927,
+          2.72073
+        ],
+        [
+          1.03,
+          1.2016
+        ],
+        [
+          0.31453,
+          0.94073
+        ]
+      ],
+      "with_steering_and_suspension_margin": [
+        [
+          1.77283,
+          2.72717
+        ],
+        [
+          0.81746,
+          1.21999
+        ],
+        [
+          0.31438,
+          0.97573
+        ]
+      ]
+    },
+    {
+      "part": "FrontRightWheel pivot",
+      "local_pivot_m": [
+        2.25,
+        -1.16,
+        0.47
+      ],
+      "parked_above_floor": [
+        [
+          1.77927,
+          2.72073
+        ],
+        [
+          1.03,
+          1.2016
+        ],
+        [
+          0.31453,
+          0.94073
+        ]
+      ],
+      "with_steering_and_suspension_margin": [
+        [
+          1.77283,
+          2.72717
+        ],
+        [
+          0.81731,
+          1.21999
+        ],
+        [
+          0.31438,
+          0.97573
+        ]
+      ]
+    },
+    {
+      "part": "RearLeftWheel pivot",
+      "local_pivot_m": [
+        -2.96,
+        1.005,
+        0.47
+      ],
+      "parked_above_floor": [
+        [
+          -3.43,
+          -2.49
+        ],
+        [
+          0.745,
+          1.2075
+        ],
+        [
+          0.31855,
+          0.94
+        ]
+      ],
+      "with_steering_and_suspension_margin": [
+        [
+          -3.43,
+          -2.49
+        ],
+        [
+          0.745,
+          1.2075
+        ],
+        [
+          0.31224,
+          0.975
+        ]
+      ]
+    },
+    {
+      "part": "RearRightWheel pivot",
+      "local_pivot_m": [
+        -2.96,
+        -1.005,
+        0.47
+      ],
+      "parked_above_floor": [
+        [
+          -3.43,
+          -2.49
+        ],
+        [
+          0.745,
+          1.2075
+        ],
+        [
+          0.31855,
+          0.94
+        ]
+      ],
+      "with_steering_and_suspension_margin": [
+        [
+          -3.43,
+          -2.49
+        ],
+        [
+          0.745,
+          1.2075
+        ],
+        [
+          0.31224,
+          0.975
+        ]
+      ]
+    }
+  ]
+}

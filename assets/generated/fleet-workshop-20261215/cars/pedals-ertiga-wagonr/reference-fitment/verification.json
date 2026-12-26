@@ -1,0 +1,166 @@
+[
+  {
+    "model": "ertiga-tour-m",
+    "preserved_stock_tracks": 15,
+    "preserved_seat_mount_meshes": 128,
+    "triangles": 199463,
+    "pedals": {
+      "Clutch": {
+        "rest_pad_center_m": [
+          0.8488,
+          -0.2637,
+          0.5049
+        ],
+        "hinge_height_above_pad_mm": 363.12,
+        "demonstrated_forward_motion_mm": 70.92,
+        "demonstrated_arc_degrees": 11.0
+      },
+      "Brake": {
+        "rest_pad_center_m": [
+          0.8442,
+          -0.3727,
+          0.4865
+        ],
+        "hinge_height_above_pad_mm": 370.52,
+        "demonstrated_forward_motion_mm": 52.59,
+        "demonstrated_arc_degrees": 8.0
+      },
+      "Accelerator": {
+        "rest_pad_center_m": [
+          0.8666,
+          -0.485,
+          0.454
+        ],
+        "hinge_height_above_pad_mm": 270.97,
+        "demonstrated_forward_motion_mm": 48.25,
+        "demonstrated_arc_degrees": 10.0
+      }
+    },
+    "minimum_adjacent_pad_spacing_mm": 46.2,
+    "minimum_pad_clearances_mm": {
+      "Clutch": {
+        "floor_mm": 104.63,
+        "bulkhead_mm": 28.26
+      },
+      "Brake": {
+        "floor_mm": 90.0,
+        "bulkhead_mm": 49.47
+      },
+      "Accelerator": {
+        "floor_mm": 36.68,
+        "bulkhead_mm": 27.0
+      }
+    },
+    "doorway_visibility": {
+      "driver_door_frame": 44,
+      "footwell_camera_m": [
+        0.3100000023841858,
+        -0.6800000071525574,
+        0.906000018119812
+      ],
+      "doorway_camera_m": [
+        0.4699999988079071,
+        -1.284999966621399,
+        0.7860000133514404
+      ],
+      "aim_m": [
+        0.8391942381858826,
+        -0.3617993891239166,
+        0.5207943320274353
+      ],
+      "first_object_on_line_to_pad": {
+        "Clutch": "Clutch | rubber grip 4",
+        "Brake": "Brake | rubber grip 4",
+        "Accelerator": "Accelerator | tapered molded rubber contact face"
+      },
+      "first_object_on_line_to_pivot": {
+        "Clutch": "Ertiga | radiused steering knee-panel lower return",
+        "Brake": "Ertiga | radiused steering knee-panel lower return",
+        "Accelerator": "Ertiga | radiused steering knee-panel lower return"
+      },
+      "all_scene_parts_retained": true
+    }
+  },
+  {
+    "model": "wagonr-taxi",
+    "preserved_stock_tracks": 15,
+    "preserved_seat_mount_meshes": 60,
+    "triangles": 168138,
+    "pedals": {
+      "Clutch": {
+        "rest_pad_center_m": [
+          0.7122,
+          -0.2257,
+          0.6884
+        ],
+        "hinge_height_above_pad_mm": 217.55,
+        "demonstrated_forward_motion_mm": 64.06,
+        "demonstrated_arc_degrees": 16.0
+      },
+      "Brake": {
+        "rest_pad_center_m": [
+          0.7052,
+          -0.3547,
+          0.6795
+        ],
+        "hinge_height_above_pad_mm": 221.55,
+        "demonstrated_forward_motion_mm": 52.47,
+        "demonstrated_arc_degrees": 13.0
+      },
+      "Accelerator": {
+        "rest_pad_center_m": [
+          0.7478,
+          -0.4821,
+          0.6513
+        ],
+        "hinge_height_above_pad_mm": 177.73,
+        "demonstrated_forward_motion_mm": 38.64,
+        "demonstrated_arc_degrees": 12.0
+      }
+    },
+    "minimum_adjacent_pad_spacing_mm": 69.83,
+    "minimum_pad_clearances_mm": {
+      "Clutch": {
+        "floor_mm": 70.58,
+        "bulkhead_mm": 86.13
+      },
+      "Brake": {
+        "floor_mm": 65.02,
+        "bulkhead_mm": 105.51
+      },
+      "Accelerator": {
+        "floor_mm": 18.06,
+        "bulkhead_mm": 79.26
+      }
+    },
+    "doorway_visibility": {
+      "driver_door_frame": 44,
+      "footwell_camera_m": [
+        0.2199999988079071,
+        -0.5799999833106995,
+        0.7379999756813049
+      ],
+      "doorway_camera_m": [
+        0.07000000029802322,
+        -0.6600000262260437,
+        1.1080000400543213
+      ],
+      "aim_m": [
+        0.7077487707138062,
+        -0.3421633541584015,
+        0.7120586633682251
+      ],
+      "first_object_on_line_to_pad": {
+        "Clutch": "Clutch | rubber grip 3",
+        "Brake": "Brake | rubber grip 3",
+        "Accelerator": "Accelerator | rubber grip 5"
+      },
+      "first_object_on_line_to_pivot": {
+        "Clutch": "Body section - Hatchback_Finish_06",
+        "Brake": "Body section - Hatchback_Finish_06",
+        "Accelerator": "Body section - Hatchback_Finish_06"
+      },
+      "all_scene_parts_retained": true
+    }
+  }
+]

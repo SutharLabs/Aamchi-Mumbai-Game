@@ -1,0 +1,204 @@
+00:04.000  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\baseline\Workshop.blend"
+BlenderMCP addon registered
+wagonr-taxi Tall roof, windscreen brow and rear glazing shoulder: 5977 points, 124,636 to 125,502 triangles
+wagonr-taxi Headlamp sweep and rolled bonnet edge: 8182 points, 125,502 to 126,346 triangles
+wagonr-taxi Liftgate quarter and curved bumper return: 5602 points, 126,346 to 127,792 triangles
+wagonr-taxi Wheelbase alignment and wheel arch continuity: 15913 points, 127,792 to 127,792 triangles
+Info: Saved as "Refined.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+07:40:10 | INFO: Starting glTF 2.0 export
+07:40:10 | INFO: Extracting primitive: Hatchback2.039
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.001
+07:40:11 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.002
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.003
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.004
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.005
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.006
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.007
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.008
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.009
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.010
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.011
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.012
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.013
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.014
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.015
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.016
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.017
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.018
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.019
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.020
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.021
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.022
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.023
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.024
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.025
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.026
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.027
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.028
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.029
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.030
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.031
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.034
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.035
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.036
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.037
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.038
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Hatchback2.033
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube
+07:40:11 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.001
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.002
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.003
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.004
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.005
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.006
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.007
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.008
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.009
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.010
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.011
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.012
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.013
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.014
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.015
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.016
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.017
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.018
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.019
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.020
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.021
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.022
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.023
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.024
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.025
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Left halogen capsule
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Left headlamp seal
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Left shaped lamp tray
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Left main shaped reflector
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Left smooth outer lens
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.027
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.028
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.029
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.030
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.031
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.032
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.033
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.034
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.036
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.037
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.038
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.039
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.040
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.041
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.042
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.043
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Right halogen capsule
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Right headlamp seal
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Right shaped lamp tray
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Right main shaped reflector
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Right smooth outer lens
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.026
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Extracting primitive: Cube.035
+07:40:11 | INFO: Primitives created: 1
+07:40:11 | INFO: Finished glTF 2.0 export in 1.0008957386016846 s
+
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

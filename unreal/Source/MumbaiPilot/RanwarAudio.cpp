@@ -5,10 +5,12 @@
 #include "Components/AudioComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Engine/Engine.h"
 #include "Engine/World.h"
 #include "GameFramework/Character.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
 #include "Misc/Paths.h"
 #include "Sound/SoundAttenuation.h"
 #include "Sound/SoundWaveProcedural.h"
@@ -17,33 +19,90 @@
 
 namespace
 {
-    constexpr int32 SampleRate = 24000;
+    constexpr int32 RanwarSampleRate = 24000;
     constexpr float TwoPi = 6.28318531f;
 
-    struct FVehicleAudioProfile
+    struct FHornVoice
     {
-        const TCHAR* Name;
-        float ReferenceSpeed;
-        float ThrottleInfluence;
-        float PitchRange;
         float HornLow;
         float HornHigh;
     };
 
-    FVehicleAudioProfile GetAudioProfile(ERanwarVehicleKind Kind)
+    enum class EDriveSound : uint8 { Geared, Continuous, Electric, Bicycle };
+
+    struct FEngineVoice
+    {
+        EDriveSound Drive;
+        const TCHAR* Recording;
+        float IdleHzOrRpm;
+        float MaximumHzOrRpm;
+        float FirstGearKph;
+        float RoadReferenceKph;
+        int32 Gears;
+        int32 Cylinders;
+        float CrankTurns;
+        float ExhaustBody;
+        float Attack;
+        float Unevenness;
+    };
+
+    using EVoice = ERanwarVehicleVoice;
+    using EDrive = EDriveSound;
+
+    // These are acoustic tuning values. The movement controllers retain ownership of the powertrain.
+    constexpr FEngineVoice EngineVoices[] = {
+        // Drive             Texture         Idle  Upper First  Road Gears Cyl Turns  Body  Attack Uneven
+        { EDrive::Geared,     TEXT("hatchback"), 830,  6100, 24,   82,  5,    4,  2,    .53f, .31f, .04f }, // Generic hatchback
+        { EDrive::Geared,     TEXT("rickshaw"), 1250,  5150, 18,   50,  4,    1,  2,    .44f, .58f, .17f }, // Passenger rickshaw
+        { EDrive::Geared,     TEXT("rickshaw"), 1130,  4850, 14,   48,  4,    1,  2,    .58f, .50f, .21f }, // Cargo rickshaw
+        { EDrive::Geared,   TEXT("motorcycle"), 1280,  7400, 28,   80,  5,    1,  2,    .56f, .50f, .10f }, // Generic motorcycle
+        { EDrive::Continuous,  TEXT("scooter"), 1550,  7550,  0,   67,  1,    1,  2,    .43f, .35f, .07f }, // Generic scooter
+        { EDrive::Geared,             nullptr,  670,  2450, 13,   60,  5,    6,  2,    .79f, .48f, .13f }, // BEST diesel coach
+        { EDrive::Geared,             nullptr,  625,  2280, 11,   55,  5,    6,  2,    .91f, .62f, .24f }, // BEST double-decker
+        { EDrive::Electric,           nullptr,   67,   645,  0,   63,  1,    0,  1,    .65f, .33f, .01f }, // BEST electric AC
+        { EDrive::Bicycle,            nullptr,    0,   129,  0,   43,  1,    0,  1,    .30f, .88f, .00f }, // Bicycle drivetrain
+        { EDrive::Continuous,  TEXT("scooter"), 1640,  7750,  0,   73,  1,    1,  2,    .39f, .28f, .04f }, // Activa 6G
+        { EDrive::Geared,    TEXT("rickshaw"), 1090,  6300, 23,   73,  4,    1,  1,    .57f, .66f, .21f }, // Classic Chetak
+        { EDrive::Continuous,  TEXT("scooter"), 1720,  7050,  0,   60,  1,    1,  2,    .47f, .47f, .13f }, // Dabba delivery scooter
+        { EDrive::Geared,   TEXT("motorcycle"),  920,  6050, 26,   93,  5,    1,  2,    .99f, .30f, .19f }, // Bullet 350
+        { EDrive::Geared,   TEXT("motorcycle"), 1040,  6250, 28,   93,  5,    1,  2,    .81f, .39f, .06f }, // Classic 350
+        { EDrive::Geared,   TEXT("motorcycle"), 1450,  8750, 27,   87,  5,    1,  2,    .38f, .76f, .08f }, // Pulsar 135
+        { EDrive::Geared,   TEXT("motorcycle"), 1350,  8050, 25,   84,  4,    1,  1,    .29f, .95f, .18f }, // Yamaha RX100
+        { EDrive::Geared,     TEXT("rickshaw"), 1320,  5550, 18,   53,  4,    1,  2,    .35f, .68f, .10f }, // Bajaj RE
+        { EDrive::Geared,     TEXT("rickshaw"), 1160,  4750, 15,   49,  4,    1,  2,    .63f, .60f, .24f }, // Bhushan auto
+        { EDrive::Geared,     TEXT("hatchback"), 870,  6050, 25,   89,  5,    3,  2,    .44f, .36f, .13f }, // WagonR taxi
+        { EDrive::Geared,     TEXT("hatchback"), 950,  5820, 22,   72,  4,    2,  2,    .48f, .67f, .20f }, // Tata Nano
+        { EDrive::Geared,     TEXT("hatchback"), 780,  6200, 29,   94,  5,    4,  2,    .58f, .22f, .03f }, // Ertiga
+        { EDrive::Geared,     TEXT("hatchback"), 710,  4950, 24,   77,  4,    4,  2,    .64f, .58f, .22f }, // Padmini taxi
+        { EDrive::Geared,             nullptr,  770,  3800, 20,   72,  4,    4,  2,    .77f, .54f, .32f }, // Ambassador diesel voice
+        { EDrive::Geared,             nullptr,  810,  4150, 20,   82,  6,    4,  2,    .70f, .65f, .12f }, // Thar diesel voice
+        { EDrive::Geared,             nullptr,  895,  3450, 16,   63,  5,    2,  2,    .80f, .74f, .30f }, // Ace Gold diesel voice
+        { EDrive::Continuous, TEXT("hatchback"), 805,  5550,  0,   75,  1,    3,  2,    .38f, .27f, .06f }, // Mint Teal compact
+    };
+    static_assert(UE_ARRAY_COUNT(EngineVoices) == static_cast<int32>(EVoice::Count));
+
+    const FEngineVoice& EngineVoice(EVoice Voice)
+    {
+        check(static_cast<int32>(Voice) < UE_ARRAY_COUNT(EngineVoices));
+        return EngineVoices[static_cast<int32>(Voice)];
+    }
+
+    FHornVoice GetHornVoice(ERanwarVehicleKind Kind)
     {
         switch (Kind)
         {
         case ERanwarVehicleKind::Rickshaw:
         case ERanwarVehicleKind::CargoRickshaw:
-            return { TEXT("rickshaw"), 48.0f, 0.60f, 0.31f, 432.0f, 586.0f };
+            return { 432.0f, 586.0f };
         case ERanwarVehicleKind::Motorcycle:
-            return { TEXT("motorcycle"), 75.0f, 0.69f, 0.49f, 466.0f, 650.0f };
+            return { 466.0f, 650.0f };
         case ERanwarVehicleKind::Scooter:
-            return { TEXT("scooter"), 56.0f, 0.77f, 0.32f, 505.0f, 697.0f };
+            return { 505.0f, 697.0f };
+        case ERanwarVehicleKind::BestBus:
+            return { 242.0f, 342.0f };
         case ERanwarVehicleKind::Hatchback:
         default:
-            return { TEXT("hatchback"), 75.0f, 0.58f, 0.43f, 349.0f, 440.0f };
+            return { 349.0f, 440.0f };
         }
     }
 
@@ -70,7 +129,7 @@ namespace
         if (!FFileHelper::LoadFileToArray(Bytes, *Path) || Bytes.Num() < 44 || !Info.ReadWaveInfo(Bytes.GetData(), Bytes.Num())
             || !Info.SampleDataStart || !Info.pFormatTag || !Info.pChannels || !Info.pBitsPerSample || !Info.pSamplesPerSec
             || *Info.pFormatTag != FWaveModInfo::WAVE_INFO_FORMAT_PCM
-            || *Info.pChannels != 1 || *Info.pBitsPerSample != 16 || *Info.pSamplesPerSec != SampleRate
+            || *Info.pChannels != 1 || *Info.pBitsPerSample != 16 || *Info.pSamplesPerSec != RanwarSampleRate
             || Info.SampleDataSize < MinimumSamples * sizeof(int16)
             || Info.SampleDataSize % sizeof(int16) != 0)
         {
@@ -91,7 +150,7 @@ namespace
     bool LoadEngineRecording(const TCHAR* Family, const TCHAR* State, TArray<int16>& Recording)
     {
         const FString FileName = FString::Printf(TEXT("%s-%s.wav"), Family, State);
-        if (!ReadRecording(FileName, SampleRate / 2, Recording))
+        if (!ReadRecording(FileName, RanwarSampleRate / 2, Recording))
         {
             return false;
         }
@@ -114,14 +173,60 @@ namespace
         return Value / 32768.0f;
     }
 
-    TArray<int16> BuildHorn(const FVehicleAudioProfile& Voice)
+    TArray<float> BuildPulseCycle(const FEngineVoice& Voice)
+    {
+        constexpr int32 CycleSamples = 256;
+        TArray<float> Cycle;
+        Cycle.SetNumUninitialized(CycleSamples);
+        float Mean = 0.0f;
+        for (int32 Index = 0; Index < CycleSamples; ++Index)
+        {
+            const float Phase = static_cast<float>(Index) / CycleSamples;
+            float Pressure = 0.0f;
+            for (int32 Cylinder = 0; Cylinder < Voice.Cylinders; ++Cylinder)
+            {
+                const float Position = (Cylinder + (Cylinder % 2) * Voice.Unevenness * .17f) / Voice.Cylinders;
+                const float Age = FMath::Frac(1.0f + Phase - Position) * Voice.Cylinders;
+                const float Attack = FMath::Exp(-Age * (15.0f + 18.0f * Voice.Attack));
+                const float Body = FMath::Exp(-Age * (8.0f - 4.0f * Voice.ExhaustBody));
+                const float Ring = Sine(2.3f + 6.0f * Voice.Attack, Age);
+                Pressure += (Attack * (.56f + .44f * Voice.Attack) + Body * Voice.ExhaustBody * .38f * Ring)
+                    * (1.0f - (Cylinder % 2) * Voice.Unevenness * .55f);
+            }
+            Cycle[Index] = Pressure;
+            Mean += Pressure;
+        }
+        Mean /= CycleSamples;
+        for (float& Sample : Cycle)
+        {
+            Sample -= Mean;
+        }
+        return Cycle;
+    }
+
+    float ReadPulse(const TArray<float>& Cycle, float Phase)
+    {
+        const float Position = Phase * Cycle.Num();
+        const int32 Index = static_cast<int32>(Position);
+        return FMath::Lerp(Cycle[Index], Cycle[(Index + 1) % Cycle.Num()], Position - Index);
+    }
+
+    float NextNoise(uint32& State)
+    {
+        State ^= State << 13;
+        State ^= State >> 17;
+        State ^= State << 5;
+        return static_cast<float>(State & 0x00ffffffu) * (2.0f / 16777215.0f) - 1.0f;
+    }
+
+    TArray<int16> BuildHorn(const FHornVoice& Voice)
     {
         constexpr float Duration = 0.34f;
         TArray<int16> Pcm;
-        Pcm.SetNumUninitialized(FMath::RoundToInt(Duration * SampleRate));
+        Pcm.SetNumUninitialized(FMath::RoundToInt(Duration * RanwarSampleRate));
         for (int32 Index = 0; Index < Pcm.Num(); ++Index)
         {
-            const float Time = static_cast<float>(Index) / SampleRate;
+            const float Time = static_cast<float>(Index) / RanwarSampleRate;
             const float Movement = 1.0f + 0.009f * Sine(7.0f, Time);
             const float Low = Voice.HornLow * Movement;
             const float High = Voice.HornHigh * Movement;
@@ -135,7 +240,8 @@ namespace
     bool CanPlay(AActor& Owner)
     {
         UWorld* World = Owner.GetWorld();
-        return World && World->IsGameWorld() && World->GetNetMode() != NM_DedicatedServer && World->AllowAudioPlayback();
+        return GEngine && GEngine->UseSound() && World && World->IsGameWorld()
+            && World->GetNetMode() != NM_DedicatedServer && World->AllowAudioPlayback() && World->GetAudioDeviceRaw();
     }
 
     void QueuePcm(USoundWaveProcedural& Wave, const TArray<int16>& Pcm)
@@ -148,9 +254,9 @@ namespace
     {
         const FName Unique = MakeUniqueObjectName(&Owner, USoundWaveProcedural::StaticClass(), Name);
         USoundWaveProcedural* Wave = NewObject<USoundWaveProcedural>(&Owner, Unique, RF_Transient);
-        Wave->SetSampleRate(SampleRate);
+        Wave->SetSampleRate(RanwarSampleRate);
         Wave->NumChannels = 1;
-        Wave->Duration = static_cast<float>(Pcm.Num()) / SampleRate;
+        Wave->Duration = static_cast<float>(Pcm.Num()) / RanwarSampleRate;
         Wave->bLooping = false;
         QueuePcm(*Wave, Pcm);
         return Wave;
@@ -180,64 +286,182 @@ namespace
     }
 }
 
-bool URanwarEngineSoundWave::Initialize(ERanwarVehicleKind Kind)
+ERanwarVehicleVoice RanwarAudio::ResolveVehicleVoice(ERanwarVehicleKind Kind, const UObject* VisualProfile,
+    bool bDoubleDecker)
 {
-    const FVehicleAudioProfile Profile = GetAudioProfile(Kind);
-    if (!LoadEngineRecording(Profile.Name, TEXT("idle"), IdleRecording)
-        || !LoadEngineRecording(Profile.Name, TEXT("loaded"), LoadedRecording))
+    if (VisualProfile)
     {
-        return false;
+        const FString Package = VisualProfile->GetOutermost()->GetName();
+        const FName Folder(*FPackageName::GetShortName(FPackageName::GetLongPackagePath(Package)));
+        static const TMap<FName, EVoice> Models = {
+            { TEXT("Activa6GProfile"), EVoice::Activa },
+            { TEXT("chetak_classic_v001"), EVoice::Chetak },
+            { TEXT("TevyDeliveryScooter"), EVoice::Tevy },
+            { TEXT("royal_enfield_bullet_350"), EVoice::Bullet },
+            { TEXT("royal_enfield_classic_350"), EVoice::Classic },
+            { TEXT("pulsar_135_ls_2"), EVoice::Pulsar },
+            { TEXT("yamaha_rx100"), EVoice::Rx100 },
+            { TEXT("bajaj_re_v2"), EVoice::Bajaj },
+            { TEXT("bhushan_rickshaw"), EVoice::Bhushan },
+            { TEXT("wagonr_taxi"), EVoice::WagonR },
+            { TEXT("tata_nano"), EVoice::Nano },
+            { TEXT("ertiga_tour_m"), EVoice::Ertiga },
+            { TEXT("premier_padmini_taxi"), EVoice::Padmini },
+            { TEXT("hindustan_ambassador"), EVoice::Ambassador },
+            { TEXT("mahindra_thar"), EVoice::Thar },
+            { TEXT("tata_ace_gold"), EVoice::Ace },
+            { TEXT("best_electric_ac_bus"), EVoice::BestElectric },
+        };
+        if (const EVoice* Match = Models.Find(Folder))
+        {
+            return *Match;
+        }
+        if (const EVoice* Match = Models.Find(VisualProfile->GetFName()))
+        {
+            return *Match;
+        }
     }
-    ReferenceSpeed = Profile.ReferenceSpeed;
-    ThrottleInfluence = Profile.ThrottleInfluence;
-    PitchRange = Profile.PitchRange;
-    SetSampleRate(SampleRate);
+    switch (Kind)
+    {
+    case ERanwarVehicleKind::Rickshaw: return EVoice::Rickshaw;
+    case ERanwarVehicleKind::CargoRickshaw: return EVoice::CargoRickshaw;
+    case ERanwarVehicleKind::Motorcycle: return EVoice::Motorcycle;
+    case ERanwarVehicleKind::Scooter: return EVoice::Scooter;
+    case ERanwarVehicleKind::BestBus: return bDoubleDecker ? EVoice::BestDoubleDecker : EVoice::BestDiesel;
+    case ERanwarVehicleKind::Bicycle: return EVoice::Bicycle;
+    default: return EVoice::Hatchback;
+    }
+}
+
+void URanwarEngineSoundWave::Initialize(ERanwarVehicleVoice Voice)
+{
+    VoiceId = Voice;
+    const FEngineVoice& Profile = EngineVoice(Voice);
+    if (Profile.Recording)
+    {
+        LoadEngineRecording(Profile.Recording, TEXT("idle"), IdleRecording);
+        LoadEngineRecording(Profile.Recording, TEXT("loaded"), LoadedRecording);
+    }
+    if (Profile.Cylinders > 0)
+    {
+        PulseCycle = BuildPulseCycle(Profile);
+    }
+    RequestedRevs.Store(Profile.IdleHzOrRpm);
+    FilteredRevs = Profile.IdleHzOrRpm;
+    SetSampleRate(RanwarSampleRate);
     NumChannels = 1;
     Duration = INDEFINITELY_LOOPING_DURATION;
     bLooping = false;
     VirtualizationMode = EVirtualizationMode::PlayWhenSilent;
-    return true;
 }
 
 void URanwarEngineSoundWave::SetOperatingPoint(float SpeedKph, float Throttle)
 {
-    const float Speed = FMath::IsFinite(SpeedKph) ? FMath::Clamp(FMath::Abs(SpeedKph) / ReferenceSpeed, 0.0f, 1.0f) : 0.0f;
-    const float Load = FMath::IsFinite(Throttle) ? FMath::Clamp(FMath::Abs(Throttle), 0.0f, 1.0f) : 0.0f;
+    const FEngineVoice& Voice = EngineVoice(VoiceId);
+    const float Kph = FMath::IsFinite(SpeedKph) ? FMath::Abs(SpeedKph) : 0.0f;
+    const float Speed = FMath::Clamp(Kph / Voice.RoadReferenceKph, 0.0f, 1.0f);
+    const float Load = FMath::IsFinite(Throttle) ? FMath::Clamp(Throttle, 0.0f, 1.0f) : 0.0f;
+    float Revs = 0.0f;
+    switch (Voice.Drive)
+    {
+    case EDrive::Geared:
+    {
+        // The gameplay drivelines don't expose a common gear signal. Track an audio gear
+        // with hysteresis so that small speed changes around a shift don't chatter.
+        const float GearSpread = 1.56f;
+        float Limit = Voice.FirstGearKph * FMath::Pow(GearSpread, static_cast<float>(Gear));
+        while (Gear < Voice.Gears - 1 && Kph > Limit * (.80f + .17f * Load))
+        {
+            ++Gear;
+            Limit *= GearSpread;
+        }
+        while (Gear > 0 && Kph < (Limit / GearSpread) * (.57f + .13f * Load))
+        {
+            --Gear;
+            Limit /= GearSpread;
+        }
+        const float OffClutch = 1.0f - FMath::SmoothStep(0.0f, Voice.FirstGearKph * .38f, Kph);
+        const float Demand = FMath::Clamp(Kph / Limit * .87f + Load * (.12f + .22f * OffClutch), 0.0f, 1.0f);
+        Revs = FMath::Lerp(Voice.IdleHzOrRpm, Voice.MaximumHzOrRpm, Demand);
+        break;
+    }
+    case EDrive::Continuous:
+        Revs = FMath::Lerp(Voice.IdleHzOrRpm, Voice.MaximumHzOrRpm,
+            FMath::Clamp(FMath::Sqrt(Speed) * .48f + Load * (.33f + .18f * Speed), 0.0f, 1.0f));
+        break;
+    case EDrive::Electric:
+        Revs = FMath::Lerp(Voice.IdleHzOrRpm, Voice.MaximumHzOrRpm, FMath::Clamp(Speed * .93f + Load * .07f, 0.0f, 1.0f));
+        break;
+    case EDrive::Bicycle:
+        Revs = Speed * Voice.MaximumHzOrRpm;
+        break;
+    }
     RequestedSpeed.Store(Speed);
     RequestedLoad.Store(Load);
+    RequestedRevs.Store(Revs);
 }
 
 int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 NumSamples)
 {
-    if (IdleRecording.IsEmpty() || LoadedRecording.IsEmpty())
-    {
-        return 0;
-    }
+    const FEngineVoice& Voice = EngineVoice(VoiceId);
     const float Speed = RequestedSpeed.Load();
     const float Load = RequestedLoad.Load();
-    // Approximately 80 ms of smoothing across buffer boundaries. A stopped vehicle
-    // stays on its recorded idle, while throttle and road speed bring in the loaded recording.
-    constexpr float Response = 0.00053f;
+    const float Revs = RequestedRevs.Load();
+    constexpr float Response = 0.00062f;
+    constexpr float FadePerSample = 1.0f / (0.04f * RanwarSampleRate);
     OutAudio.SetNumUninitialized(NumSamples * static_cast<int32>(sizeof(int16)));
     for (int32 Index = 0; Index < NumSamples; ++Index)
     {
         FilteredSpeed += Response * (Speed - FilteredSpeed);
         FilteredLoad += Response * (Load - FilteredLoad);
-        FadeInGain = FMath::Min(1.0f, FadeInGain + 1.0f / (0.04f * SampleRate));
-        const float Blend = FMath::SmoothStep(0.12f, 0.86f, FilteredSpeed * 0.59f + FilteredLoad * ThrottleInfluence);
-        const float IdlePitch = 0.96f + 0.29f * FilteredSpeed + 0.23f * FilteredLoad;
-        const float LoadedPitch = 0.72f + PitchRange * FilteredSpeed + 0.27f * FilteredLoad;
-        const float Idle = ReadLoop(IdleRecording, IdleCursor, IdlePitch);
-        const float Loaded = ReadLoop(LoadedRecording, LoadedCursor, LoadedPitch);
-        const float MixGain = FadeInGain * (0.82f + 0.18f * FilteredLoad);
-        const uint16 Sample = static_cast<uint16>(Quantize(FMath::Lerp(Idle, Loaded, Blend) * MixGain));
+        FilteredRevs += Response * (Revs - FilteredRevs);
+        FadeInGain = FMath::Min(1.0f, FadeInGain + FadePerSample);
+        const float Noise = NextNoise(NoiseState);
+        RoadNoise += (.08f + .19f * FilteredSpeed) * (Noise - RoadNoise);
+        float Sound = RoadNoise * (.045f * FilteredSpeed + .035f * FMath::Square(FilteredSpeed));
+        if (Voice.Cylinders > 0)
+        {
+            const float CycleHz = FilteredRevs / (60.0f * Voice.CrankTurns);
+            PulseCursor = FMath::Frac(PulseCursor + CycleHz * (1.0f + .028f * Voice.Unevenness * RoadNoise) / RanwarSampleRate);
+            const float Pulse = ReadPulse(PulseCycle, PulseCursor);
+            const float Edge = Pulse - ReadPulse(PulseCycle, FMath::Frac(1.0f + PulseCursor - .018f));
+            const float Rev = FMath::Clamp((FilteredRevs - Voice.IdleHzOrRpm) / (Voice.MaximumHzOrRpm - Voice.IdleHzOrRpm), 0.0f, 1.0f);
+            Sound += Pulse * (.35f + .36f * FilteredLoad + .13f * Rev)
+                + Edge * Voice.Attack * (.09f + .29f * FilteredLoad)
+                + RoadNoise * Voice.Attack * FMath::Abs(Pulse) * (.12f + .26f * FilteredLoad);
+            // The original recordings provide a quiet intake/exhaust texture. Firing rate,
+            // cylinder count, shift response and the dominant pulse sound come from the model voice.
+            if (!IdleRecording.IsEmpty() && !LoadedRecording.IsEmpty())
+            {
+                const float Idle = ReadLoop(IdleRecording, IdleCursor, .82f + .47f * Rev + .12f * Voice.ExhaustBody);
+                const float Loaded = ReadLoop(LoadedRecording, LoadedCursor, .66f + .63f * Rev + .12f * Voice.Attack);
+                Sound += FMath::Lerp(Idle, Loaded, FMath::SmoothStep(.10f, .82f, Rev * .55f + FilteredLoad * .7f)) * .27f;
+            }
+        }
+        else
+        {
+            DrivePhase = FMath::Frac(DrivePhase + FilteredRevs / RanwarSampleRate);
+            if (Voice.Drive == EDrive::Electric)
+            {
+                const float Motion = FMath::Clamp(FilteredSpeed * .68f + FilteredLoad * .55f, 0.0f, 1.0f);
+                const float Motor = .115f * FMath::Sin(TwoPi * DrivePhase)
+                    + .035f * FMath::Sin(4.0f * TwoPi * DrivePhase) + .023f * FMath::Sin(7.0f * TwoPi * DrivePhase);
+                Sound += (Motor + .04f * RoadNoise) * Motion;
+            }
+            else
+            {
+                const float Click = FMath::Exp(-65.0f * DrivePhase) * (.32f * Noise + .25f * RoadNoise);
+                Sound += Click * FMath::SmoothStep(.015f, .30f, FilteredSpeed) * (1.0f - .72f * FilteredLoad);
+            }
+        }
+        const uint16 Sample = static_cast<uint16>(Quantize(Sound * FadeInGain));
         OutAudio[2 * Index] = static_cast<uint8>(Sample & 0xffu);
         OutAudio[2 * Index + 1] = static_cast<uint8>(Sample >> 8);
     }
     return NumSamples;
 }
 
-UAudioComponent* RanwarAudio::StartVehicleEngine(AActor& Owner, ERanwarVehicleKind Kind)
+UAudioComponent* RanwarAudio::StartVehicleEngine(AActor& Owner, ERanwarVehicleVoice Voice, bool bAmbient)
 {
     USceneComponent* Root = Owner.GetRootComponent();
     if (!Root || !CanPlay(Owner))
@@ -246,12 +470,12 @@ UAudioComponent* RanwarAudio::StartVehicleEngine(AActor& Owner, ERanwarVehicleKi
     }
     const FName Name = MakeUniqueObjectName(&Owner, URanwarEngineSoundWave::StaticClass(), TEXT("RanwarEngine"));
     URanwarEngineSoundWave* Wave = NewObject<URanwarEngineSoundWave>(&Owner, Name, RF_Transient);
-    if (!Wave->Initialize(Kind))
-    {
-        return nullptr;
-    }
+    Wave->Initialize(Voice);
+    const float Volume = bAmbient ? .32f : .71f;
+    const float NearDistance = bAmbient ? 200.0f : 440.0f;
     return UGameplayStatics::SpawnSoundAttached(Wave, Root, NAME_None, FVector::ZeroVector,
-        EAttachLocation::KeepRelativeOffset, true, 0.57f, 1.0f, 0.0f, CreateAttenuation(Owner, 440.0f, 1700.0f), nullptr, true);
+        EAttachLocation::KeepRelativeOffset, true, Volume, 1.0f, 0.0f,
+        CreateAttenuation(Owner, NearDistance, 1700.0f), nullptr, true);
 }
 
 void RanwarAudio::UpdateVehicleEngine(UAudioComponent* Engine, float SpeedKph, float Throttle)
@@ -273,7 +497,7 @@ void RanwarAudio::PlayHorn(AActor& Owner, ERanwarVehicleKind Kind)
     {
         return;
     }
-    USoundWaveProcedural* Wave = CreateOneShot(Owner, TEXT("RanwarHorn"), BuildHorn(GetAudioProfile(Kind)));
+    USoundWaveProcedural* Wave = CreateOneShot(Owner, TEXT("RanwarHorn"), BuildHorn(GetHornVoice(Kind)));
     UAudioComponent* Component = UGameplayStatics::SpawnSoundAttached(Wave, Root, NAME_None, FVector(85.0f, 0.0f, 35.0f),
         EAttachLocation::KeepRelativeOffset, true, 0.50f, 1.0f, 0.0f, CreateAttenuation(Owner, 480.0f, 2600.0f), nullptr, true);
     StopAfterPlayback(Owner, Component, Wave->Duration, 1.0f);
@@ -297,7 +521,7 @@ UAudioComponent* RanwarAudio::PlayDialogue(AActor& Owner, FName Id, float Volume
 {
     TArray<int16> Pcm;
     const FString FileName = FString::Printf(TEXT("Dialogue/%s.wav"), *Id.ToString());
-    if (Volume <= 0.0f || !CanPlay(Owner) || !ReadRecording(FileName, SampleRate / 2, Pcm))
+    if (Volume <= 0.0f || !CanPlay(Owner) || !ReadRecording(FileName, RanwarSampleRate / 2, Pcm))
     {
         return nullptr;
     }
@@ -332,7 +556,7 @@ void RanwarAudio::PlayFootstep(AActor& Owner, bool bRunning, bool bRightFoot)
     {
         Sample.bTriedLoad = true;
         const FString FileName = FString::Printf(TEXT("sandal-%s-%d.wav"), bRunning ? TEXT("run") : TEXT("walk"), Index + 1);
-        if (ReadRecording(FileName, SampleRate / 20, Sample.PCM))
+        if (ReadRecording(FileName, RanwarSampleRate / 20, Sample.PCM))
         {
             UE_LOG(LogTemp, Verbose, TEXT("Loaded recorded Ranwar footstep: %s"), *FileName);
         }

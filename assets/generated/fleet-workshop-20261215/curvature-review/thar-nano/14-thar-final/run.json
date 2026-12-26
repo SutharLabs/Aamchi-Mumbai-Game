@@ -1,0 +1,14 @@
+{
+  "run": "14-thar-final",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\13-thar-envelope\\Vehicle.blend",
+  "changes": [
+    {
+      "inner_quarter_panels": 2,
+      "result": "Closed the bright gaps spotted behind the tubs and concealed the inherited exterior markings visible from inside."
+    }
+  ],
+  "review_view": "rear-seats",
+  "render": "review.png",
+  "duration_seconds": 126.12
+}

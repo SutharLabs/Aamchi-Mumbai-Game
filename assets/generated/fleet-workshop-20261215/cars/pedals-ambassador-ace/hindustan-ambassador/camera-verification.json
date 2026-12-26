@@ -1,0 +1,18 @@
+{
+  "eye_m": [
+    0.20000000298023224,
+    -0.550000011920929,
+    0.597000002861023
+  ],
+  "aim_m": [
+    0.7108763456344604,
+    -0.35784298181533813,
+    0.426974356174469
+  ],
+  "pad_rays": {
+    "Clutch": "Clutch | rubber grip 3",
+    "Brake": "Brake | rubber grip 3",
+    "Accelerator": "Accelerator | tapered molded rubber contact face"
+  },
+  "cutaway": false
+}

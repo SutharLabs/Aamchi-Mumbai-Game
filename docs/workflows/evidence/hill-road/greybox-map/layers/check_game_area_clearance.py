@@ -4,13 +4,13 @@ Run with the Blender-bundled Python so NumPy is available.
 """
 
 import argparse
-import ast
 import json
 import math
 from pathlib import Path
 import runpy
 
 import numpy as np
+from road_frontage_caps import clearance_rules
 
 
 LAYERS = Path(__file__).resolve().parent
@@ -18,28 +18,9 @@ API = runpy.run_path(str(LAYERS / "compact_game_area.py"))
 
 
 def get_paths(include_vaidya):
-    # Reuse the exporter's actual game-frame routes without starting Blender.
-    build = LAYERS / "build_game_area.py"
-    source = ast.parse(build.read_text(encoding="utf-8"))
-    source.body = [node for node in source.body if not _requires_blender(node)]
-    variables = {"__file__": str(build), "__name__": "__main__"}
-    exec(compile(source, str(build), "exec"), variables)
+    keep_out, _ = clearance_rules()
     scene = json.loads((LAYERS.parent / "scene.json").read_text(encoding="utf-8"))
-    return variables["KeepOut"](scene, include_vaidya=include_vaidya)
-
-
-def _requires_blender(node):
-    if isinstance(node, ast.Import):
-        return any(alias.name == "bpy" for alias in node.names)
-    if isinstance(node, ast.ImportFrom):
-        return node.module in {"mathutils", "mathutils.geometry", "deja_vu_passage",
-                               "v1_facade_details", "hill113_frontage", "anzar_villa_frontage", "chapel_crosses",
-                               "chapel_frontages", "old_street_frontage", "waroda_junction_frontage",
-                               "ranwar_village_frontage", "ranwar_village_lanes", "ranwar_village_mural",
-                               "ranwar_village_square", "ranwar_square_cottage", "st_paul_frontage", "hearsch_frontage",
-                               "ranwar_east_retail_frontages", "royal_manor", "ranwar_bank_frontages",
-                               "ranwar_office_frontages"}
-    return isinstance(node, ast.Expr) and isinstance(node.value, ast.Call)
+    return keep_out(scene, include_vaidya=include_vaidya)
 
 
 def collision_triangle_data(document, data):
@@ -133,11 +114,11 @@ def main():
     routes = get_paths(bool(manifest.get("vaidya_layout_sha256")))
     widths = [half - (0.05 if index == 4 else 0.10) for index, half in enumerate(routes.path_half_widths)]
     corridors = {}
-    def count_hits(path, width):
+    def road_hits(path, width):
         hits = set()
         for a, b in zip(path, path[1:]):
             hits.update(map(int, road_overlap(road_triangles, a, b, width)))
-        return len(hits)
+        return hits
 
     for index, (name, (path, _), width) in enumerate(zip(routes.path_names, routes.paths, widths, strict=True)):
         if name == "Bazar Road closure":
@@ -148,10 +129,13 @@ def main():
             # OSM centerlines use nominal widths. The mapped MET wall is 2.76 m
             # off the adjoining centerline and the actual asphalt ends at the parcel.
             width = min(width, 2.65)
-        corridors[name] = count_hits(path, width)
+        corridors[name] = len(road_hits(path, width))
+    if routes.veronica_street:
+        corridors["Veronica Street"] = len(set.union(*(road_hits(path, half - 0.10)
+                                                        for path, half in routes.veronica_street)))
     if routes.vaidya:
         for name, width in (("drive_route", 1.0), ("return_drive_route", 1.0), ("walk_route", 0.35)):
-            corridors[f"Vaidya survey {name}"] = count_hits(np.asarray(routes.vaidya[name]), width)
+            corridors[f"Vaidya survey {name}"] = len(road_hits(np.asarray(routes.vaidya[name]), width))
     gates = {
         gate["owner"] + "@" + str(gate["x"]) + "," + str(gate["z"]): check_gate(triangles, gate)
         for gate in manifest["access_points"] if gate["kind"].endswith("_gate")

@@ -1,0 +1,34 @@
+{
+  "model": "pulsar-135-ls",
+  "source": "two-wheelers/pulsar-135-ls-2/revised/Vehicle.blend",
+  "animated_control_pivots": [
+    "Right rear brake pivot"
+  ],
+  "glb_clips": {
+    "Right rear brake": 1
+  },
+  "rubber_material": "pulsar-135-ls | molded charcoal elastomer",
+  "rubber_normal_map": true,
+  "references": {
+    "foot_pegs": "Inherited front and pillion rubber pegs preserved",
+    "gear_change": "Original left toe-only shifter preserved"
+  },
+  "glb_mesh_triangle_count": 43979,
+  "independent_glb_check": {
+    "Right rear brake pivot": {
+      "glb_center_m": [
+        0.034,
+        0.288,
+        0.184
+      ],
+      "max_rotation_degrees": 16.0
+    }
+  },
+  "glb_coordinates": "X forward, Y up, Z toward seated rider's right",
+  "tread_fit_check": {
+    "visible_rib_halves": 8,
+    "grip_rib_height_min_mm": 1.43,
+    "grip_rib_height_max_mm": 1.43,
+    "embedded_normal_png": true
+  }
+}

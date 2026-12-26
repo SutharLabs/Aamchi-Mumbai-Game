@@ -1,0 +1,11 @@
+{
+  "pack": "mumbai-metal-terrace-v001",
+  "version": "0.1.0",
+  "archive_name": "mumbai-metal-terrace-v001-v0.1.0.zip",
+  "archive_sha256": "82f131c4e05cf8e59a95ea3c5cc884fca2f091986a4be3a5ad0ff9c20c16f296",
+  "archive_bytes": 62551,
+  "library_worktree_base": "f9a33f99610e0d5663965152a763607e905c11b8",
+  "source": "source/metal_terrace_geometry.py",
+  "source_sha256": "f499e14449f89586a778078bf9d1b47e815cad25562301c6e4b5195947b93b2f",
+  "game_use": "The shared Ranwar exporter fits these metric components to the mapped Aryan Villa walls."
+}

@@ -1,0 +1,18 @@
+{
+  "run": "07-nano-surfaces",
+  "model": "tata-nano",
+  "input": "curvature-review\\thar-nano\\06-nano-stance\\Vehicle.blend",
+  "changes": [
+    {
+      "part": "Body section - carpaint",
+      "base_faces": 44496,
+      "refined_faces": 45118,
+      "surface_vertices_adjusted": 1137,
+      "mirror_half_span_measured_m": 0.8746815919876099,
+      "result": "Refined the outer front fender crown around the lamp/arch transition while holding the aperture edges."
+    }
+  ],
+  "review_view": "front",
+  "render": "review.png",
+  "duration_seconds": 26.75
+}

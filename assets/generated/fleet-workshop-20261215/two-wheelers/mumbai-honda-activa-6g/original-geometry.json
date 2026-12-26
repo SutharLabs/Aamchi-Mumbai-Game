@@ -1,0 +1,589 @@
+[
+  {
+    "object": "Body_Mesh",
+    "triangles": 77148,
+    "materials": [
+      "Activa | Matte Axis Grey panels",
+      "Activa | Knees",
+      "Activa | Rubber trim",
+      "Activa | Controls",
+      "Activa | Brightwork",
+      "Activa | Steel",
+      "White private registration plate",
+      "Instrument graphics",
+      "Activa | Floor",
+      "Activa | Tail Lens",
+      "Activa | Clear molded lenses",
+      "Activa | Indicator",
+      "Activa | Transmission"
+    ],
+    "material_bounds": {
+      "Activa | Matte Axis Grey panels": [
+        [
+          -0.908,
+          -0.221,
+          0.171
+        ],
+        [
+          0.6448,
+          0.221,
+          0.937
+        ]
+      ],
+      "Activa | Knees": [
+        [
+          -0.902,
+          -0.213,
+          0.1959
+        ],
+        [
+          0.5932,
+          0.1786,
+          0.9379
+        ]
+      ],
+      "Activa | Rubber trim": [
+        [
+          -0.9173,
+          -0.1974,
+          0.2003
+        ],
+        [
+          0.6363,
+          0.1974,
+          0.9245
+        ]
+      ],
+      "Activa | Controls": [
+        [
+          -0.9173,
+          -0.216,
+          0.1799
+        ],
+        [
+          0.6402,
+          0.1954,
+          0.8444
+        ]
+      ],
+      "Activa | Brightwork": [
+        [
+          -0.8935,
+          -0.2239,
+          0.3681
+        ],
+        [
+          0.6392,
+          0.2237,
+          0.8296
+        ]
+      ],
+      "Activa | Steel": [
+        [
+          -0.8552,
+          -0.223,
+          0.1735
+        ],
+        [
+          0.3517,
+          0.1973,
+          0.9294
+        ]
+      ],
+      "White private registration plate": [
+        [
+          -0.88,
+          -0.109,
+          0.3795
+        ],
+        [
+          0.5144,
+          0.109,
+          0.9024
+        ]
+      ],
+      "Instrument graphics": [
+        [
+          0.4469,
+          -0.027,
+          0.9112
+        ],
+        [
+          0.4545,
+          0.0281,
+          0.9197
+        ]
+      ],
+      "Activa | Floor": [
+        [
+          -0.331,
+          -0.1748,
+          0.2313
+        ],
+        [
+          0.4661,
+          0.1748,
+          0.315
+        ]
+      ],
+      "Activa | Tail Lens": [
+        [
+          -0.9269,
+          -0.1273,
+          0.485
+        ],
+        [
+          -0.8565,
+          0.1273,
+          0.6807
+        ]
+      ],
+      "Activa | Clear molded lenses": [
+        [
+          -0.9131,
+          -0.1939,
+          0.6085
+        ],
+        [
+          -0.8215,
+          0.1939,
+          0.6713
+        ]
+      ],
+      "Activa | Indicator": [
+        [
+          -0.9007,
+          -0.1797,
+          0.6402
+        ],
+        [
+          -0.8524,
+          0.1797,
+          0.6599
+        ]
+      ],
+      "Activa | Transmission": [
+        [
+          -0.7894,
+          0.146,
+          0.2024
+        ],
+        [
+          -0.3421,
+          0.188,
+          0.3477
+        ]
+      ]
+    },
+    "min": [
+      -0.9268,
+      -0.2239,
+      0.171
+    ],
+    "max": [
+      0.6449,
+      0.2237,
+      0.9379
+    ]
+  },
+  {
+    "object": "FrontWheel_Mesh",
+    "triangles": 9912,
+    "materials": [
+      "Activa | Rubber",
+      "Activa | Steel",
+      "Activa | Rubber trim"
+    ],
+    "material_bounds": {
+      "Activa | Rubber": [
+        [
+          0.3966,
+          -0.045,
+          -0.0
+        ],
+        [
+          0.8634,
+          0.045,
+          0.4668
+        ]
+      ],
+      "Activa | Steel": [
+        [
+          0.4776,
+          -0.059,
+          0.081
+        ],
+        [
+          0.7824,
+          0.059,
+          0.3858
+        ]
+      ],
+      "Activa | Rubber trim": [
+        [
+          0.3974,
+          -0.0284,
+          0.0016
+        ],
+        [
+          0.8626,
+          0.0284,
+          0.4652
+        ]
+      ]
+    },
+    "min": [
+      0.3967,
+      -0.059,
+      -0.0
+    ],
+    "max": [
+      0.8635,
+      0.059,
+      0.4668
+    ]
+  },
+  {
+    "object": "RearWheel_Mesh",
+    "triangles": 9912,
+    "materials": [
+      "Activa | Rubber",
+      "Activa | Steel",
+      "Activa | Rubber trim"
+    ],
+    "material_bounds": {
+      "Activa | Rubber": [
+        [
+          -0.847,
+          -0.045,
+          -0.0
+        ],
+        [
+          -0.413,
+          0.045,
+          0.434
+        ]
+      ],
+      "Activa | Steel": [
+        [
+          -0.757,
+          -0.059,
+          0.09
+        ],
+        [
+          -0.503,
+          0.059,
+          0.344
+        ]
+      ],
+      "Activa | Rubber trim": [
+        [
+          -0.8462,
+          -0.0284,
+          0.0015
+        ],
+        [
+          -0.4138,
+          0.0284,
+          0.4325
+        ]
+      ]
+    },
+    "min": [
+      -0.8469,
+      -0.059,
+      0.0
+    ],
+    "max": [
+      -0.4129,
+      0.059,
+      0.434
+    ]
+  },
+  {
+    "object": "Seat_Mesh",
+    "triangles": 6708,
+    "materials": [
+      "Activa | Vinyl",
+      "Activa | Rubber trim",
+      "Activa | Knees",
+      "Activa | Steel"
+    ],
+    "material_bounds": {
+      "Activa | Vinyl": [
+        [
+          -0.704,
+          -0.163,
+          0.701
+        ],
+        [
+          -0.012,
+          0.163,
+          0.826
+        ]
+      ],
+      "Activa | Rubber trim": [
+        [
+          -0.7049,
+          -0.1616,
+          0.7158
+        ],
+        [
+          -0.011,
+          0.1616,
+          0.7816
+        ]
+      ],
+      "Activa | Knees": [
+        [
+          -0.704,
+          -0.1363,
+          0.7
+        ],
+        [
+          -0.0117,
+          0.1363,
+          0.7701
+        ]
+      ],
+      "Activa | Steel": [
+        [
+          -0.6687,
+          -0.0375,
+          0.684
+        ],
+        [
+          0.013,
+          0.0375,
+          0.752
+        ]
+      ]
+    },
+    "min": [
+      -0.7048,
+      -0.163,
+      0.684
+    ],
+    "max": [
+      0.0131,
+      0.163,
+      0.826
+    ]
+  },
+  {
+    "object": "Steer_Mesh",
+    "triangles": 23640,
+    "materials": [
+      "Activa | Matte Axis Grey cowl",
+      "Activa | Knees",
+      "Activa | Rubber trim",
+      "Activa | Silver LED reflector",
+      "Activa | Controls",
+      "Activa | Clear molded lenses",
+      "Activa | Brightwork",
+      "Activa | Indicator",
+      "Activa | Steel",
+      "Activa | Rubber",
+      "Activa analog cluster hand-painted print",
+      "Instrument graphics",
+      "Activa | Matte Axis Grey panels"
+    ],
+    "material_bounds": {
+      "Activa | Matte Axis Grey cowl": [
+        [
+          0.261,
+          -0.195,
+          0.961
+        ],
+        [
+          0.455,
+          0.195,
+          1.142
+        ]
+      ],
+      "Activa | Knees": [
+        [
+          0.1924,
+          -0.3574,
+          0.8875
+        ],
+        [
+          0.3324,
+          0.3574,
+          1.2641
+        ]
+      ],
+      "Activa | Rubber trim": [
+        [
+          0.2294,
+          -0.345,
+          0.2803
+        ],
+        [
+          0.5923,
+          0.345,
+          1.1004
+        ]
+      ],
+      "Activa | Silver LED reflector": [
+        [
+          0.4212,
+          -0.1008,
+          0.9736
+        ],
+        [
+          0.4495,
+          0.1008,
+          1.0661
+        ]
+      ],
+      "Activa | Controls": [
+        [
+          0.1793,
+          -0.3547,
+          0.7386
+        ],
+        [
+          0.4613,
+          0.3547,
+          1.2627
+        ]
+      ],
+      "Activa | Clear molded lenses": [
+        [
+          0.349,
+          -0.1888,
+          0.983
+        ],
+        [
+          0.465,
+          0.1888,
+          1.0615
+        ]
+      ],
+      "Activa | Brightwork": [
+        [
+          0.2622,
+          -0.3533,
+          0.3793
+        ],
+        [
+          0.5125,
+          0.3533,
+          1.2611
+        ]
+      ],
+      "Activa | Indicator": [
+        [
+          0.3711,
+          -0.1681,
+          0.4072
+        ],
+        [
+          0.4978,
+          0.1681,
+          1.0415
+        ]
+      ],
+      "Activa | Steel": [
+        [
+          0.2673,
+          -0.3362,
+          0.2147
+        ],
+        [
+          0.642,
+          0.3362,
+          1.0385
+        ]
+      ],
+      "Activa | Rubber": [
+        [
+          0.2612,
+          -0.3408,
+          1.0098
+        ],
+        [
+          0.3148,
+          0.3408,
+          1.0442
+        ]
+      ],
+      "Activa analog cluster hand-painted print": [
+        [
+          0.2265,
+          -0.0915,
+          1.0135
+        ],
+        [
+          0.2652,
+          0.0915,
+          1.0907
+        ]
+      ],
+      "Instrument graphics": [
+        [
+          0.2225,
+          -0.009,
+          1.0202
+        ],
+        [
+          0.2452,
+          0.0613,
+          1.0535
+        ]
+      ],
+      "Activa | Matte Axis Grey panels": [
+        [
+          0.4972,
+          -0.0834,
+          0.355
+        ],
+        [
+          0.8494,
+          0.0834,
+          0.5045
+        ]
+      ]
+    },
+    "min": [
+      0.1794,
+      -0.3574,
+      0.2147
+    ],
+    "max": [
+      0.8495,
+      0.3574,
+      1.2641
+    ]
+  },
+  {
+    "object": "Icosphere",
+    "triangles": 80,
+    "materials": [],
+    "material_bounds": {
+      "0": [
+        [
+          -0.9511,
+          -1.0,
+          -1.0
+        ],
+        [
+          0.9511,
+          1.0,
+          1.0
+        ]
+      ]
+    },
+    "min": [
+      -0.9511,
+      -1.0,
+      -1.0
+    ],
+    "max": [
+      0.9511,
+      1.0,
+      1.0
+    ]
+  }
+]

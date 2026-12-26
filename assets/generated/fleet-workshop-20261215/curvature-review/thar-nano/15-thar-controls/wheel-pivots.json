@@ -1,0 +1,42 @@
+{
+  "FrontLeftWheel": {
+    "origin_m": [
+      1.38,
+      0.76,
+      0.39435
+    ],
+    "tread_width_mm": 255.0,
+    "diameter_mm": 788.7,
+    "contact_plane_mm": 0.0
+  },
+  "FrontRightWheel": {
+    "origin_m": [
+      1.38,
+      -0.76,
+      0.39435
+    ],
+    "tread_width_mm": 255.0,
+    "diameter_mm": 788.7,
+    "contact_plane_mm": 0.0
+  },
+  "RearLeftWheel": {
+    "origin_m": [
+      -1.07,
+      0.76,
+      0.39435
+    ],
+    "tread_width_mm": 255.0,
+    "diameter_mm": 788.7,
+    "contact_plane_mm": 0.0
+  },
+  "RearRightWheel": {
+    "origin_m": [
+      -1.07,
+      -0.76,
+      0.39435
+    ],
+    "tread_width_mm": 255.0,
+    "diameter_mm": 788.7,
+    "contact_plane_mm": 0.0
+  }
+}

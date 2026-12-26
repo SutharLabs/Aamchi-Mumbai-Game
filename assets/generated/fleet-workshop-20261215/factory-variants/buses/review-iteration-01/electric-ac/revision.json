@@ -1,0 +1,44 @@
+{
+  "model": "electric-ac",
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\curvature-review\\bus-wheel-housings\\10-final-seams\\electric-ac\\WheelHousings.blend",
+  "doors": [
+    {
+      "name": "Front",
+      "opening_x_m": [
+        2.9499999999999997,
+        3.91156976744186
+      ],
+      "height_m": 1.8179999999999998,
+      "trimmed_faces": {
+        "Aerodynamic crimson cant rail": 4,
+        "Bonded glass bottom frit": 8,
+        "Bonded glass top frit": 8,
+        "Continuous flush AC glazing": 10,
+        "Contoured rocker, doors and fenders": 197,
+        "Interior recessed pillar.006": 12,
+        "Silver belt stripe": 10
+      }
+    },
+    {
+      "name": "Centre",
+      "opening_x_m": [
+        0.19740053050397854,
+        1.092466843501326
+      ],
+      "height_m": 1.8179999999999998,
+      "trimmed_faces": {
+        "Aerodynamic crimson cant rail": 3,
+        "Bonded glass bottom frit": 8,
+        "Bonded glass top frit": 8,
+        "Continuous flush AC glazing": 8,
+        "Contoured rocker, doors and fenders": 203,
+        "Silver belt stripe": 8
+      }
+    }
+  ],
+  "operations": [
+    "independent front and centre door open and close",
+    "opposed wiper sweep"
+  ],
+  "wheelbase_m": 4.4
+}

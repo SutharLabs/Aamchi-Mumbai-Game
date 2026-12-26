@@ -1,0 +1,21 @@
+00:03.157  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\baseline\Workshop.blend"
+00:17.672  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\before\front.png'
+00:29.172  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\before\side.png'
+00:44.563  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\before\rear.png'
+00:44.579  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\Refined.blend"
+01:00.235  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\after\front.png'
+01:11.532  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\after\side.png'
+01:22.016  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\after\rear.png'
+01:22.016  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\baseline\Workshop.blend"
+01:33.266  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\before\front.png'
+01:41.125  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\before\side.png'
+01:51.750  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\before\rear.png'
+01:51.750  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\Refined.blend"
+02:01.657  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\after\front.png'
+02:09.375  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\after\side.png'
+02:19.110  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\after\rear.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

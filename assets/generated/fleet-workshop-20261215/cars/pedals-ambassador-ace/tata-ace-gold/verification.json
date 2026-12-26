@@ -1,0 +1,213 @@
+{
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\cars\\tata-ace-gold\\Workshop.blend",
+  "source_sha256": "f5b24fe9ad785b471ad944ad63b2840080b08ba803a1c247ce2aee1f57f815b9",
+  "glb_sha256": "1c9d517033b83dce80dd2632371031fe508d8e479b711be89ff184ab35d706b5",
+  "name": "Ace Gold",
+  "replaced_baseline_triangles": 2364,
+  "positions_and_motion": {
+    "1": {
+      "Clutch": {
+        "pad_center_m": [
+          1.624228,
+          -0.248676,
+          0.620512
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.257,
+          0.869
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          1.616193,
+          -0.357656,
+          0.611504
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.358,
+          0.869
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          1.655942,
+          -0.473124,
+          0.576115
+        ],
+        "fixed_pivot_m": [
+          1.765,
+          -0.472,
+          0.798
+        ]
+      }
+    },
+    "25": {
+      "Clutch": {
+        "pad_center_m": [
+          1.702462,
+          -0.248676,
+          0.594012
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.257,
+          0.869
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          1.616193,
+          -0.357656,
+          0.611504
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.358,
+          0.869
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          1.655942,
+          -0.473124,
+          0.576115
+        ],
+        "fixed_pivot_m": [
+          1.765,
+          -0.472,
+          0.798
+        ]
+      }
+    },
+    "53": {
+      "Clutch": {
+        "pad_center_m": [
+          1.624228,
+          -0.248676,
+          0.620512
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.257,
+          0.869
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          1.672698,
+          -0.357656,
+          0.588895
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.358,
+          0.869
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          1.655942,
+          -0.473124,
+          0.576115
+        ],
+        "fixed_pivot_m": [
+          1.765,
+          -0.472,
+          0.798
+        ]
+      }
+    },
+    "76": {
+      "Clutch": {
+        "pad_center_m": [
+          1.624228,
+          -0.248676,
+          0.620512
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.257,
+          0.869
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          1.616193,
+          -0.357656,
+          0.611504
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.358,
+          0.869
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          1.704458,
+          -0.473124,
+          0.558289
+        ],
+        "fixed_pivot_m": [
+          1.765,
+          -0.472,
+          0.798
+        ]
+      }
+    },
+    "175": {
+      "Clutch": {
+        "pad_center_m": [
+          1.624228,
+          -0.248676,
+          0.620512
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.257,
+          0.869
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          1.616193,
+          -0.357656,
+          0.611504
+        ],
+        "fixed_pivot_m": [
+          1.752,
+          -0.358,
+          0.869
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          1.655942,
+          -0.473124,
+          0.576115
+        ],
+        "fixed_pivot_m": [
+          1.765,
+          -0.472,
+          0.798
+        ]
+      }
+    }
+  },
+  "clearance_mm": {
+    "Clutch": {
+      "floor_mm": 105.75,
+      "toe_mm": 113.88
+    },
+    "Brake": {
+      "floor_mm": 101.61,
+      "toe_mm": 143.05
+    },
+    "Accelerator": {
+      "floor_mm": 54.53,
+      "toe_mm": 107.43
+    }
+  }
+}

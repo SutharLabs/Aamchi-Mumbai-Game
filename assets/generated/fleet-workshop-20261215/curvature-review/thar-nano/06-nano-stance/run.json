@@ -1,0 +1,30 @@
+{
+  "run": "06-nano-stance",
+  "model": "tata-nano",
+  "input": "cars\\tata-nano\\Workshop.blend",
+  "changes": [
+    {
+      "period_model": "Early Tata Nano LX",
+      "target_length_m": 3.099,
+      "target_body_width_m": 1.495,
+      "target_mirror_width_m": 1.75,
+      "target_height_m": 1.652,
+      "target_overhang_mm": [
+        464,
+        405
+      ],
+      "target_wheelbase_m": 2.23,
+      "target_track_m": [
+        1.325,
+        1.315
+      ],
+      "tires": [
+        "135/70 R12",
+        "155/65 R12"
+      ]
+    }
+  ],
+  "review_view": "side",
+  "render": "review.png",
+  "duration_seconds": 41.58
+}

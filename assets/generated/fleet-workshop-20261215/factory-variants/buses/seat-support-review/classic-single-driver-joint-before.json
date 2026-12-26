@@ -1,0 +1,20 @@
+{
+  "sample_m": [
+    3.759999990463257,
+    -0.8199999928474426,
+    1.1799999475479126
+  ],
+  "below": {
+    "object": "BestBusBody",
+    "z_m": 1.164,
+    "material": "BestBus_Classic_Finish_04",
+    "normal_z": 1.0
+  },
+  "above": {
+    "object": "BestBusBody",
+    "z_m": 1.196,
+    "material": "BestBus_Classic_Finish_53",
+    "normal_z": -1.0
+  },
+  "visible_gap_mm": 32.0
+}

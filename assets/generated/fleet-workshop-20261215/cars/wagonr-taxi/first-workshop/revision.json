@@ -1,0 +1,42 @@
+{
+  "model": "wagonr-taxi",
+  "input_files_sha256": {
+    "Hatchback-wipers.json": "f7b7373afc4c8d6b85b543a4e1da8cbccef83f422c6349e27c3231e0644d4a72",
+    "Hatchback.glb": "21435dc5ccdda842dbfa968e808035ce317bce4a198becb2eef4a6ba481687a1",
+    "HatchbackDriving.glb": "111f56a7fcb950f05fb3215858755f5b412bef22b33639c6d2c93c22f2a94c75",
+    "HatchbackWiperFrontLeft.glb": "14b91cfabb3485f45f62e6b0eeeff3437b9edcb3a13abd23a816cb163704dfcd",
+    "HatchbackWiperFrontRight.glb": "328e913cc9179c997a385633e6e77a7b19e138e0960b12bbcc104d72dc8d8a67"
+  },
+  "source_bounds_blender_m": [
+    [
+      -1.8355000019073486,
+      -0.9795000553131104,
+      0.0
+    ],
+    [
+      1.8313236236572266,
+      0.9794999361038208,
+      1.8420207500457764
+    ]
+  ],
+  "output_bounds_blender_m": [
+    [
+      -1.8355000019073486,
+      -0.9795000553131104,
+      0.0
+    ],
+    [
+      1.8313236236572266,
+      0.9794999361038208,
+      1.8420207500457764
+    ]
+  ],
+  "source_triangles": 104450,
+  "output_triangles": 123282,
+  "mesh_objects": 84,
+  "change_log": [
+    "Added slim, grooved rubber front mats for the photographed working-taxi trim at the right-hand driver and passenger footwells.",
+    "Added separately editable door threshold tread strips with molded grip ridges. The calibrated taxi-meter geometry stays with its original moving and display assets."
+  ],
+  "workshop_glb_sha256": "80d91388f65d50f55f7fb6a074e572a96c2e643d95269231eb2b622f58c35ad5"
+}

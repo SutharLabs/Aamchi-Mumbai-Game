@@ -21,7 +21,10 @@ from mathutils.geometry import tessellate_polygon
 
 LAYERS = Path(__file__).resolve().parent
 sys.path.insert(0, str(LAYERS))
+from annie_villa_frontage import (FOOTPRINT as ANNIE_FOOTPRINT, WAY_ID as ANNIE_WAY,
+                                  build as build_annie_villa, facade_mask as annie_facade_mask)
 from anzar_villa_frontage import WAY_ID as ANZAR_WAY, build as build_anzar, facade_mask as anzar_facade_mask
+from aryan_villa_frontage import WAY_ID as ARYAN_WAY, build as build_aryan, facade_mask as aryan_facade_mask
 from bandra_junction import VIRENDRA, build as build_bandra_junction
 from deja_vu_passage import (
     ACCESS_HEADING as DEJA_VU_ACCESS_HEADING,
@@ -39,16 +42,27 @@ from royal_manor import (
 )
 from st_roque_pavement import ST_ROQUE_APRONS, apply_st_roque_clips, build_st_roque_frontages
 from road_frontage_caps import CAPS, append_frontage_caps, clearance_digest
-from ranwar_ground_surfaces import (ASTRO_TURF, SURFACE_ROAD_CLIPS, SYNTHETIC_TURF, build_astro_turf,
-                                    coordinates, foundation_roads, game_xz, side_road_stubs)
+from ranwar_ground_surfaces import (ASTRO_TURF, INTRUDING_LANE_PROPS, SURFACE_ROAD_CLIPS, SYNTHETIC_TURF,
+                                    SOMNATH_WAYSIDE_CROSS, build_astro_turf, build_somnath_lane,
+                                    VERONICA_FEEDER_CENTER_XZ, VERONICA_FEEDER_MOVE_XZ,
+                                    coordinates, foundation_roads, game_xz, side_road_stubs, somnath_lane_fit,
+                                    veronica_street_paths)
 from carmel_campus import COURT as CARMEL_COURT, WALL as CARMEL_WALL, build as build_carmel
+from chapel_aryan_neighbor import (FOOTPRINT as CHAPEL_HIP_FOOTPRINT, WAY_ID as CHAPEL_HIP_WAY,
+                                   build as build_chapel_hip, facade_mask as chapel_hip_mask)
 from chapel_crosses import LEGACY_FIXTURES as LEGACY_CHAPEL_CROSSES, build as build_chapel_crosses
-from chapel_frontages import WAY_IDS as CHAPEL_WAYS, build as build_chapel_frontages, facade_mask as chapel_facade_mask
+from chapel_frontages import (WAY_IDS as CHAPEL_WAYS, build as build_chapel_frontages,
+                              edges as frontage_edges, facade_mask as chapel_facade_mask)
+from chapel_west_gallery import (FOOTPRINT as CHAPEL_WEST_FOOTPRINT, WAY_ID as CHAPEL_WEST_WAY,
+                                 build as build_chapel_west, facade_mask as chapel_west_mask)
 from hearsch_frontage import WAY_ID as HEARSCH_WAY, build as build_hearsch_frontage, facade_mask as hearsch_facade_mask
 from hill113_frontage import WAY_IDS as HILL113_WAYS, build as build_hill113, facade_mask as hill113_facade_mask
 from old_street_frontage import WAY_IDS as OLD_STREET_WAYS, build as build_old_street, facade_mask as old_street_facade_mask
 from reviewed_access import with_reviewed_shop_access
-from ranwar_location_landmarks import read_layout, replace_school, revise_hall_geometry, school_facade_mask
+from ranwar_location_landmarks import (
+    PETERS_SHELTER_RECESS, build_peters_shelter_recess, read_layout, remove_peters_gate_arch_fragments,
+    replace_school, revise_hall_geometry, school_facade_mask,
+)
 from ranwar_bank_frontages import build_bank_frontages
 from ranwar_office_frontages import build as build_ranwar_office_frontages
 from ranwar_east_retail_frontages import (
@@ -56,6 +70,9 @@ from ranwar_east_retail_frontages import (
 )
 from ranwar_junction_shop_signs import build_junction_shop_signs
 from ranwar_mural_sites import build as build_mural_sites, facade_mask as mural_sites_facade_mask, host_ways as mural_site_ways
+from ranwar_residential_timber import (
+    WAY_ID as RESIDENTIAL_TIMBER_WAY, build as build_residential_timber, facade_mask as residential_timber_facade_mask,
+)
 from ranwar_square_cottage import WAY_IDS as SQUARE_COTTAGE_WAYS, build as build_square_cottage, facade_mask as square_cottage_facade_mask
 from ranwar_village_frontage import WAY_IDS as VILLAGE_WAYS, build as build_village_frontage, facade_mask as village_facade_mask
 from ranwar_village_lanes import build as build_village_lanes
@@ -65,6 +82,12 @@ from v1_facade_details import enhance_frontages
 from vaidya_frontages import build as build_vaidya
 from vaidya_roads import VERGE_WIDTH
 from waroda_junction_frontage import WAY_IDS as WARODA_JUNCTION_WAYS, build as build_waroda_junction, facade_mask as waroda_junction_facade_mask
+from waroda_mosque_approach import build_mosque_approach, fit_bazar_frontage, mosque_frontage_mask
+from hill_road_east_connection import build_hill_road_east_connection
+from district_street_repairs import compact_stock_headers
+from district_review_paint import bazar_frontage_material
+from ranwar_footprint_infill import build_footprint_infill
+from olpers_frontage import replace_olpers, facade_mask as olpers_facade_mask
 
 GREYBOX = LAYERS.parent
 GAME = LAYERS.parents[5]
@@ -79,10 +102,18 @@ SEED = 20261127
 SOURCE_HASH = "33b95a77c3224c7af82a9aea138ebbc44461002e66a15ecea8a04b6a2b2dd2a2"
 SOURCE_BLEND_HASH = "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
 SHOPS = {357472313, 360291657}
+PHOTO_FRONTAGE_WAYS = {ANNIE_WAY, CHAPEL_HIP_WAY, CHAPEL_WEST_WAY}
+PHOTO_FRONTAGE_CANOPIES = (
+    (ANNIE_FOOTPRINT, 2.60, 2.72, 0.56),
+    (CHAPEL_HIP_FOOTPRINT, 3.22, 3.34, 1.01),
+    (CHAPEL_WEST_FOOTPRINT, 3.22, 3.34, 1.01),
+)
 # The road-side cut leaves this building's tank platform unsupported.
 UNSUPPORTED_TANK_ROOFS = {792086692}
 PLANAR = (0, 1)
 FIXTURE_PREFIXES = ("L3_lamp_", "L3_signal_", "L3_site_floodlight_", "lamp_")
+SOLID_STREET_PROPS = ("L3_bench_", "L3_bollard_", "L3_bin_", "L3_feeder_", "L3_drums_")
+TRUNK_MATERIALS = ("mat_V1_ranwar_broadleaf_bark", "mat_V1_ranwar_palm_bark")
 KIT_SIGNALS = "kit_traffic_signals_signal"
 # The photo-derived St Peter's plinth, piers and rails replace this gray
 # church-side slab at the BEST lay-by. Keep the parking parcel's return wall.
@@ -173,6 +204,9 @@ class KeepOut:
             self.path_half_widths.append(half)
         self.path_names.extend(["Hill Road eastbound", *[f"Hill Road link {lane['osm_way']}"
                                                         for lane in hill["junction_connectors"]], "BEST stop lay-by"])
+        # Keep this scenic street separate from Veronica Road and the authored
+        # route foundations. Its measured alignment also drives the cap plan.
+        self.veronica_street = list(veronica_street_paths(scene))
         self.vaidya_path_start = len(self.paths)
         for lane in [*self.vaidya.get("roads", []), *self.vaidya.get("footways", [])]:
             half = lane["width_m"] / 2
@@ -272,7 +306,40 @@ class VisualClearance:
                                 (x + half, z + half), (x - half, z + half)])
                 else:
                     self._disc(vertex, half, 48)
+        self.protect_veronica_street(keep_out.veronica_street)
         self.protect_gameplay_sites(keep_out)
+
+    def protect_veronica_street(self, paths):
+        for path, half in paths:
+            for a, b in zip(path, path[1:]):
+                self._strip(a, b, half)
+            for vertex in path[1:-1]:
+                self._disc(vertex, half, 48)
+
+    def contains_point(self, point):
+        return any(np.all(lo <= point) and np.all(point <= hi) and np.all(inward @ point >= distance)
+                   for lo, hi, inward, distance in self.areas)
+
+    def unsupported_window_faces(self, name, triangles):
+        # Legacy decor is a few centimetres proud of the source wall. Check
+        # its anchor so a road cut cannot leave a pane or frame in mid-air.
+        offsets = {"L2_window_glass_": 0.065, "L2_frames_and_balconies_": 0.060,
+                   "L2_wooden_shutters_": 0.040, "L2_facades_": 0.030}
+        depth = next((d for prefix, d in offsets.items() if name.startswith(prefix)), 0.0)
+        if depth == 0.0:
+            return np.zeros(len(triangles), dtype=bool)
+        normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+        horizontal = normals[:, :2]
+        length = np.linalg.norm(horizontal, axis=1)
+        vertical = (np.abs(normals[:, 2]) < length * 0.06) & (length > 1e-6)
+        anchors = triangles.mean(axis=1)[:, :2] - horizontal * (depth / np.maximum(length, 1e-6))[:, None]
+        anchors[:, 1] *= -1
+        unsupported = np.zeros(len(triangles), dtype=bool)
+        for lo, hi, inward, distance in self.areas:
+            index = np.flatnonzero(vertical & ~unsupported & np.all(lo <= anchors, axis=1)
+                                   & np.all(anchors <= hi, axis=1))
+            unsupported[index] = (anchors[index] @ inward.T >= distance).all(axis=1)
+        return unsupported
 
     def protect_gameplay_sites(self, keep_out):
         center, along = keep_out.shelter
@@ -396,6 +463,7 @@ class PedestrianClearance(VisualClearance):
             self._disc(center, radius + VERGE_WIDTH, 48)
         self.protect_gameplay_sites(keep_out)
         if reserve_sidewalks:
+            self.protect_veronica_street(keep_out.veronica_street)
             self.reserve_hill_approaches(keep_out)
             self.reserve_hill_separator(keep_out.hill_layout)
             self.remove_waroda_sidewalk_remnants()
@@ -591,9 +659,10 @@ def collision_source(obj):
         obj.get("bandra_collision")
         or obj.get("bank_frontage") or obj.get("vaidya_collision") or obj.get("ranwar_square_collision") or obj.get("carmel_collision") or obj.get("osm_way")
         or name in {"L2_gate_walls", "boundary_walls_and_fences", "L2_st_andrews_gate", CARMEL_WALL}
+        or name == SOMNATH_WAYSIDE_CROSS
         or is_waroda_school_service_gate(obj)
         or name.startswith("L2_gate_")
-        or name.startswith("L3_bench_")
+        or name.startswith(SOLID_STREET_PROPS)
         or INSET_ST_PETERS and name.startswith("kit_st_peters_frontage_")
         or name.startswith(("L3_site_fence_", "kit_st_andrews_church_", "kit_st_peters_church_",
                             "kit_st_peters_hall_", "kit_st_andrews_gate_and_wall_", "L2_kit_vaidya_ground_wall"))
@@ -636,6 +705,29 @@ def add_fragments(partial, triangles, faces, tile_indices, uv, normals, names, s
             batch.add(vertices[:, :3], indices, indices.reshape(-1, 3), vertices[:, 3:5], norm, materials)
         count += len(materials)
     return source_retained, count
+
+
+def add_low_fixture_faces(candidates, triangles, tile_indices, max_height, batches):
+    """Clip solid bark and pole surfaces at pedestrian height to leave crowns and lamps clear."""
+    groups = defaultdict(list)
+    for index in np.flatnonzero(candidates & (triangles[:, :, 2].min(axis=1) < max_height)):
+        triangle = triangles[index]
+        tile = tuple(map(int, tile_indices[index]))
+        if np.all(triangle[:, 2] <= max_height):
+            groups[tile].append(triangle)
+            continue
+        polygon = []
+        for start, end in zip(triangle, np.roll(triangle, -1, axis=0), strict=True):
+            if start[2] <= max_height:
+                polygon.append(start)
+            if (start[2] < max_height < end[2]) or (end[2] < max_height < start[2]):
+                polygon.append(start + ((max_height - start[2]) / (end[2] - start[2])) * (end - start))
+        for edge in range(1, len(polygon) - 1):
+            groups[tile].append((polygon[0], polygon[edge], polygon[edge + 1]))
+    for key, faces in groups.items():
+        vertices = np.reshape(faces, (-1, 3))
+        indices = np.arange(len(vertices), dtype=np.int32)
+        batches[(*key, "collision")].add(vertices, indices, indices.reshape(-1, 3), None, None, None)
 
 
 @dataclass
@@ -693,6 +785,11 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
             coords += np.asarray((offset[0], -offset[1], 0.0), dtype=np.float32)
             break
     triangles = coords[corners[faces]]
+    mosque_removed = None
+    if INSET_ST_PETERS:
+        mosque_removed = mosque_frontage_mask(obj.name, triangles)
+        if fit_bazar_frontage(obj.name, coords):
+            triangles = coords[corners[faces]]
     centroid = triangles.mean(axis=1)
     xz = centroid[:, PLANAR].copy()
     xz[:, 1] *= -1
@@ -742,14 +839,27 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
         facade_vertices = triangles[:, :, PLANAR].copy()
         facade_vertices[:, :, 1] *= -1
         obsolete = obsolete_facade_mask(facade_vertices)
+        if clearance is not None:
+            obsolete |= clearance.unsupported_window_faces(obj.name, triangles)
         if LANDMARK_LAYOUT:
             obsolete |= school_facade_mask(facade_vertices, triangles[:, :, 2], LANDMARK_LAYOUT)
             for facade_mask in (hill113_facade_mask, old_street_facade_mask, chapel_facade_mask,
-                                waroda_junction_facade_mask, anzar_facade_mask, village_facade_mask,
+                                waroda_junction_facade_mask, anzar_facade_mask, aryan_facade_mask, village_facade_mask,
                                 village_mural_facade_mask, mural_sites_facade_mask,
                                 square_cottage_facade_mask, hearsch_facade_mask, east_retail_facade_mask,
-                                royal_manor_facade_mask):
+                                royal_manor_facade_mask, residential_timber_facade_mask,
+                                annie_facade_mask, chapel_hip_mask, chapel_west_mask, olpers_facade_mask):
                 obsolete |= facade_mask(facade_vertices, triangles[:, :, 2])
+            if obj.name.startswith("L2_sills_and_chajjas"):
+                # These stock awnings project farther than the old wall-dressing masks.
+                for ring, lower, upper, projection in PHOTO_FRONTAGE_CANOPIES:
+                    start, width, along, outward = next(frontage_edges(ring))
+                    relative = facade_vertices - start
+                    station, depth = relative @ along, relative @ outward
+                    height = triangles[:, :, 2]
+                    obsolete |= ((station.min(axis=1) >= 0.07) & (station.max(axis=1) <= width - 0.07)
+                                 & (depth.min(axis=1) >= -0.01) & (depth.max(axis=1) <= projection)
+                                 & (height.min(axis=1) >= lower) & (height.max(axis=1) <= upper))
     if INSET_ST_PETERS and obj.name == "grass_turf_osm":
         # Keep the site's other grass. The separately bounded pitch owns the
         # synthetic-turf faces that were baked into this mixed source mesh.
@@ -763,7 +873,7 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
     paving_clearance = ground_clearances.get(obj.name)
     if paving_clearance is None and section == "ground" and obj.name.startswith("open_"):
         paving_clearance = ground_clearances.get("open_")
-    if obj.get("bandra_section"):
+    if obj.get("bandra_section") and not obj.get("clip_to_frontage"):
         # This layer is laid out and checked against the junction's own lanes.
         render_kept = np.zeros(len(faces), dtype=bool) if section == "collision" else np.ones(len(faces), dtype=bool)
         collision_kept = np.ones(len(faces), dtype=bool) if obj.get("bandra_collision") else np.zeros(len(faces), dtype=bool)
@@ -815,14 +925,20 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
                 if face not in collision_partial:
                     collision_partial[face] = masks
         if (section == "architecture" and obj.get("osm_way") and re.match(r"^T\d+_\d+", obj.name)
+                or obj.get("clip_to_frontage") and obj.get("bandra_collision")
                 or is_waroda_school_service_gate(obj)):
             collision_kept = render_kept.copy()
             collision_partial = partial
     else:
         render_kept = kept & ~obsolete
-    if obj.get("east_retail_collision_only"):
+    if section == "collision" or obj.get("east_retail_collision_only"):
         render_kept[:] = False
         partial.clear()
+    if mosque_removed is not None:
+        render_kept &= ~mosque_removed
+        collision_kept &= ~mosque_removed
+        partial = {face: regions for face, regions in partial.items() if not mosque_removed[face]}
+        collision_partial = {face: regions for face, regions in collision_partial.items() if not mosque_removed[face]}
     if not (render_kept.any() or collision_kept.any() or partial or collision_partial):
         omitted[section] += len(faces)
         if previous_loss or wholly_inside.any():
@@ -838,14 +954,28 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
     normals = normals @ np.linalg.inv(transform[:3, :3])
     normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-9)
     default = bpy.data.materials.get("V1_Default") or bpy.data.materials.new("V1_Default")
-    material_slots = np.asarray(
-        [slot.material.name if slot.material else default.name for slot in obj.material_slots] or [default.name]
-    )
+    material_slots = [slot.material.name if slot.material else default.name for slot in obj.material_slots] or [default.name]
+    if INSET_ST_PETERS and section == "architecture":
+        for way in (792086687, 792086694):
+            if obj.name.startswith((f"T2_{way}", f"V1_RoadEdge_{way}")):
+                paint = bazar_frontage_material(way).name
+                material_slots = [paint if name.startswith("mat_L2_wall_") else name for name in material_slots]
+    material_slots = np.asarray(material_slots)
     poly_ids = np.empty(len(faces), dtype=np.int32)
     mesh.loop_triangles.foreach_get("polygon_index", poly_ids)
     polygon_materials = np.empty(len(mesh.polygons), dtype=np.int32)
     mesh.polygons.foreach_get("material_index", polygon_materials)
     names = material_slots[np.minimum(polygon_materials[poly_ids], len(material_slots) - 1)]
+
+    if planted_tree:
+        add_low_fixture_faces(render_kept & np.isin(names, TRUNK_MATERIALS), triangles, tile_indices,
+                              transform[2, 3] + 2.45, batches)
+    elif obj.name.startswith(FIXTURE_PREFIXES) or obj.name == KIT_SIGNALS:
+        # The same complete assembly check controls the visible mesh and its solid base.
+        add_low_fixture_faces(render_kept, triangles, tile_indices, transform[2, 3] + 2.45, batches)
+    elif obj.name.startswith("L3_pots_"):
+        pot_parts = np.asarray(["leaf" not in name and "bloom" not in name for name in names])
+        add_low_fixture_faces(render_kept & pot_parts, triangles, tile_indices, transform[2, 3] + 0.45, batches)
 
     if INSET_ST_PETERS and obj.name == "sidewalks":
         # Keep each painted curb face in the existing stripe phase and unwrap its full vertical surface.
@@ -876,36 +1006,79 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
 
 
 def replace_reference_frontages(originals, collection):
-    ways = (HILL113_WAYS | {ANZAR_WAY} | OLD_STREET_WAYS | CHAPEL_WAYS | WARODA_JUNCTION_WAYS
-            | VILLAGE_WAYS | SQUARE_COTTAGE_WAYS | {HEARSCH_WAY, ROYAL_MANOR_WAY})
+    ways = (HILL113_WAYS | {ANZAR_WAY, ARYAN_WAY} | OLD_STREET_WAYS | CHAPEL_WAYS | WARODA_JUNCTION_WAYS
+            | VILLAGE_WAYS | SQUARE_COTTAGE_WAYS | {HEARSCH_WAY, ROYAL_MANOR_WAY, RESIDENTIAL_TIMBER_WAY}
+            | PHOTO_FRONTAGE_WAYS)
     prefixes = tuple(prefix for way in sorted(ways)
                      for prefix in (f"L3_tank_{way}_", f"V1_RoadEdge_{way}_"))
     retained = [obj for obj in originals if obj.get("osm_way") not in ways and not obj.name.startswith(prefixes)]
     for build in (build_hill113, build_old_street, build_chapel_frontages, build_waroda_junction,
-                  build_anzar, build_village_frontage, build_square_cottage, build_hearsch_frontage, build_east_retail):
+                  build_anzar, build_aryan, build_village_frontage, build_square_cottage, build_residential_timber,
+                  build_hearsch_frontage, build_east_retail, build_annie_villa, build_chapel_hip, build_chapel_west):
         retained.extend(build(collection))
     return retained
 
 
-def roadside_light_sites(scene, keep_out, outline):
+def roadside_light_sites(scene, keep_out, outline, access):
     references = json.loads((GREYBOX / "street-lights.json").read_text(encoding="utf-8"))
     walls = [np.asarray(building["fp"]) for building in scene["buildings"]]
+    outline = np.asarray(outline)
+    play_paths = [(path, half) for (path, _), half in zip(keep_out.paths, keep_out.path_half_widths, strict=True)]
+    veronica_lanes = [(a, b, half + 0.23) for path, half in keep_out.veronica_street for a, b in zip(path, path[1:])]
+    lanes = ([(a, b, half + 0.23) for path, half in play_paths for a, b in zip(path, path[1:])] + veronica_lanes)
+    entrances = np.asarray([(door["x"], door["z"]) for door in access]).reshape(-1, 2)
+    pavements = np.asarray(scene["roads"]["sidewalk"])
+    pavement_min, pavement_max = pavements.min(axis=1), pavements.max(axis=1)
     sites = []
+
+    def near_wall(point):
+        return any(point_in_ring(point, ring).item()
+                   or any(len(KeepOut.segment_mask(point, a, b, 0.34))
+                          for a, b in zip(ring, np.roll(ring, -1, axis=0))) for ring in walls
+                   if np.all(point[0] >= ring.min(axis=0) - 0.34) and np.all(point[0] <= ring.max(axis=0) + 0.34))
+
     for item in references["lights"]:
         if item["kind"] != "pole" or item["street"].startswith("("):
             continue
-        x, z = item["xz"]
-        point = np.array([[x, z]])
-        if not point_in_ring(point, np.asarray(outline)).item() or keep_out.mask(point).item():
+        point = np.asarray([item["xz"]])
+        if not point_in_ring(point, outline).item() or keep_out.mask(point).item():
+            continue
+        if any(len(KeepOut.segment_mask(point, a, b, clearance)) for a, b, clearance in veronica_lanes):
             continue
         if any(np.linalg.norm(point[0] - prior["xz"]) < 26.0 for prior in sites):
             continue
-        if any(point_in_ring(point, ring).item()
-               or any(len(KeepOut.segment_mask(point, a, b, 0.34))
-                      for a, b in zip(ring, np.roll(ring, -1, axis=0))) for ring in walls
-               if np.all(point[0] >= ring.min(axis=0) - 0.34) and np.all(point[0] <= ring.max(axis=0) + 0.34)):
+        if near_wall(point):
             continue
         sites.append({key: item[key] for key in ("xz", "arm_dir", "street")})
+
+    # Fill the internal street gaps left by the district-wide pole spacing and the broad road reserve.
+    # Test each pole against the mapped pavement, exact active lane widths and entrance clearance.
+    for item in references["lights"]:
+        street = item["street"]
+        if item["kind"] != "pole" or item["hw"] not in {"residential", "tertiary", "living_street"}:
+            continue
+        street = "Local lane" if street.startswith("(") else street
+        origin = np.asarray(item["xz"])
+        aim = np.asarray(item["arm_dir"])
+        along = np.array((-aim[1], aim[0]))
+        for lateral, slide in ((0, 0), (0.35, 0), (-0.35, 0), (0.35, 2.0), (0.35, -2.0),
+                               (0.65, 0), (0.65, 3.5), (0.65, -3.5)):
+            location = origin - lateral * aim + slide * along
+            point = location.reshape(1, 2)
+            if any(np.linalg.norm(location - prior["xz"]) < (25.0 if street == prior["street"] else 12.0)
+                   for prior in sites):
+                continue
+            if not point_in_ring(point, outline).item() or keep_out.mask(point, include_route=False).item():
+                continue
+            if any(len(KeepOut.segment_mask(point, a, b, clearance)) for a, b, clearance in lanes):
+                continue
+            if np.any(np.linalg.norm(entrances - location, axis=1) < 1.65) or near_wall(point):
+                continue
+            nearby = ((location >= pavement_min) & (location <= pavement_max)).all(axis=1)
+            if not any(point_in_ring(point, triangle).item() for triangle in pavements[nearby]):
+                continue
+            sites.append({"xz": location.round(3).tolist(), "arm_dir": item["arm_dir"], "street": street})
+            break
     return sites
 
 
@@ -954,6 +1127,7 @@ def main():
         scenery_clearance = PedestrianClearance(keep_out, scene["buildings"], reserve_sidewalks=False)
         road_clearance = PedestrianClearance(keep_out, scene["buildings"], reserve_sidewalks=False)
         sidewalk_clearance = PedestrianClearance(keep_out, scene["buildings"], reserve_sidewalks=True)
+        road_clearance._ring(somnath_lane_fit(scene)["old_surface"])
         surface_road_clips = json.loads(SURFACE_ROAD_CLIPS.read_text(encoding="utf-8"))
         for mode, clearance in (("road", road_clearance), ("sidewalk", sidewalk_clearance)):
             for triangle in surface_road_clips[mode]:
@@ -974,6 +1148,9 @@ def main():
         gates = {point["owner"]: point for point in access if point["kind"].endswith("_gate")}
         gate_clearances = {"L2_gate_walls": WallClearance([gates["st_peters_frontage"]]),
                            "kit_st_peters_frontage_": WallClearance([gates["511068768"]])}
+        # Clip only the old wall crossing the BEST canopy. The new returns seal both cut ends.
+        shelter_wall_ends = np.asarray((PETERS_SHELTER_RECESS[0], PETERS_SHELTER_RECESS[-1]))
+        gate_clearances["kit_st_peters_frontage_"]._strip(*shelter_wall_ends, 0.32)
         # The inferred apron wing crosses the public road on the aerial plan.
         # Trim the plinth, railing and decorative lattice to the roadway edge.
         chimbai = WallClearance([])
@@ -1004,11 +1181,13 @@ def main():
     facade_appearance = {}
     carmel_gates = {}
     bandra_junction = None
+    footprint_infill_ways = []
     if INSET_ST_PETERS:
         old_shell = next(obj for obj in originals if obj.get("osm_way") == DEJA_VU_WAY)
         originals = [obj for obj in originals if obj != old_shell and obj.name != f"L3_tank_{DEJA_VU_WAY}_1"]
         originals.extend(build_replacement(old_shell, result))
         originals.append(build_astro_turf(result))
+        originals.extend(build_somnath_lane(scene, result))
         originals.append(build_st_roque_frontages(result, st_roque_plan))
         carmel_objects, carmel_gates = build_carmel(result)
         originals.extend(carmel_objects)
@@ -1022,13 +1201,19 @@ def main():
         frontage_plan = json.loads(CAPS.read_text(encoding="utf-8"))
         if frontage_plan.get("clearance_sha256") != clearance_digest(visual_clearance.rings):
             raise ValueError("Regenerate the road-frontage cap plan for the current clearance.")
-        originals.extend(append_frontage_caps(originals, frontage_plan, result))
+        originals.extend(append_frontage_caps(originals, frontage_plan, result, visual_clearance))
+        originals = replace_olpers(originals, scene, result)
         originals = prepare_public_interiors(originals, result)
+        remove_peters_gate_arch_fragments()
+        originals.extend(build_peters_shelter_recess(result))
         originals = replace_school(originals, result, scene)
+        retired_shop_shells = [obj for obj in originals if obj.get("osm_way") in PHOTO_FRONTAGE_WAYS]
         originals = replace_reference_frontages(originals, result)
         originals.extend(build_royal_manor(result, st_roque_plan["royal_manor"]))
         originals.extend(build_junction_shop_signs(result, scene))
         originals.extend(build_wall_joins(result))
+        originals.extend(build_mosque_approach(scene, result))
+        originals.append(build_hill_road_east_connection(scene, result))
         originals.extend(build_village_lanes(result, scene))
         originals.extend(build_village_square(result))
         if CECILIA_VILLA not in mural_site_ways():
@@ -1053,6 +1238,10 @@ def main():
             gate_clearances["L2_gate_walls"].replace_runs(LEGACY_STUDIO_FRONTAGE)
             playable_outline[-1:-1] = bandra_junction["outline_xz"]
             bounds[3] = max(z for _, z in bandra_junction["outline_xz"])
+            infill_objects = build_footprint_infill(
+                scene, keep_out, bandra_junction, playable_outline, access, result)
+            originals.extend(infill_objects)
+            footprint_infill_ways = sorted(int(obj["osm_way"]) for obj in infill_objects if obj.get("osm_way"))
             # Relieve the source paving along the restored approach, including
             # the inherited sidewalk where it crosses the eastbound lane.
             for triangle in junction_asphalt:
@@ -1075,12 +1264,19 @@ def main():
         from bandra_shopfront_3d_kit import build_3d_shopfronts_and_reused_assets
         from best_bus_stop_kit import build_all_best_bus_stops
         all_roads = AllRoadsClearance(scene, keep_out, bandra_junction)
-        # FIX #4: Remove legacy L3 street lamps / feeder pillars / bins / benches intruding onto ANY road!
+        # Drop the reviewed lane props before exporting either visuals or collision.
         cleaned_originals = []
         l3_road_removed = 0
         for o in originals:
+            if o.type == "MESH" and o.name in INTRUDING_LANE_PROPS:
+                l3_road_removed += 1
+                continue
             if o.type == "MESH" and o.name.startswith("L3_") and any(k in o.name for k in ("lamp", "feeder", "bin", "bench", "bollard", "signal")):
                 gx_o, gz_o = o.matrix_world.translation.x, -o.matrix_world.translation.y
+                if o.name.startswith("L3_feeder_") and math.dist((gx_o, gz_o), VERONICA_FEEDER_CENTER_XZ) < 0.15:
+                    shift_x, shift_z = VERONICA_FEEDER_MOVE_XZ
+                    o.location += Vector((shift_x, -shift_z, 0.0))
+                    gx_o, gz_o = gx_o + shift_x, gz_o + shift_z
                 if all_roads.is_on_any_road(gx_o, gz_o, margin=0.25):
                     l3_road_removed += 1
                     continue
@@ -1094,7 +1290,9 @@ def main():
         realism_objs, compound_trees, _ = apply_bandra_realism_kit(originals, scene, keep_out, access, result, trees, all_roads=all_roads)
         originals.extend(realism_objs)
         trees.extend(compound_trees)
-        shop3d_objs, _ = build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, access, result, all_roads=all_roads)
+        shop3d_objs, _ = build_3d_shopfronts_and_reused_assets(
+            originals, scene, profiles, keep_out, access, result, all_roads=all_roads, roof_clearance=visual_clearance,
+            retired_shop_shells=retired_shop_shells)
         originals.extend(shop3d_objs)
         bus_stop_objs = build_all_best_bus_stops(result, keep_out)
         originals.extend(bus_stop_objs)
@@ -1107,6 +1305,8 @@ def main():
         compound_light_objs, _ = build_compound_light_fixtures(
             scene, keep_out, compound_gate_access, result, all_roads=all_roads)
         originals.extend(compound_light_objs)
+        fitted_headers = compact_stock_headers(originals, scene)
+        print(f"[DistrictStreets] Fitted stock frontage vertices by OSM way: {fitted_headers}", flush=True)
     bpy.context.view_layer.update()
     batches = defaultdict(Batch)
     excluded = Counter()
@@ -1165,7 +1365,8 @@ def main():
         manifest["vaidya_layout_sha256"] = hashlib.sha256(keep_out.vaidya_path.read_bytes()).hexdigest()
     if bandra_junction:
         manifest["bandra_junction"] = bandra_junction
-        manifest["roadside_lights"] = roadside_light_sites(scene, keep_out, playable_outline)
+        manifest["roadside_lights"] = roadside_light_sites(scene, keep_out, playable_outline, access)
+        manifest["footprint_infill_ways"] = footprint_infill_ways
     if carmel_gates:
         manifest["carmel_gate_anchors_xz"] = carmel_gates
     if SITE_INSETS:
@@ -1198,4 +1399,5 @@ def main():
     print("GAME_AREA_READY", json.dumps(report), flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

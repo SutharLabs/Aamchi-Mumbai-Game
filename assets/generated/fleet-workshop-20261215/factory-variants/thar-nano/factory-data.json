@@ -1,0 +1,106 @@
+{
+  "mahindra_thar": {
+    "variant": "India-market 2020 LX hardtop mHawk 130 4WD with six-speed manual transmission",
+    "body_mm": {
+      "length": 3985,
+      "width_excluding_mirrors": 1855,
+      "height": 1844,
+      "wheelbase": 2450
+    },
+    "factory_tyres": {
+      "all_axles": "255/65 R18",
+      "rim": "7.5J × 18"
+    },
+    "engine": {
+      "fuel": "diesel",
+      "displacement_cc": 2184,
+      "peak_power_kW": 97,
+      "peak_power_rpm": 3750,
+      "peak_torque_Nm": 320
+    },
+    "gear_ratios": {
+      "forward": [
+        3.963,
+        2.21,
+        1.422,
+        1,
+        0.799,
+        0.716
+      ],
+      "reverse_magnitude": 3.553,
+      "front_and_rear_final_drive": 4.3
+    },
+    "transfer_case": {
+      "positions": {
+        "2H": {
+          "driven_axles": [
+            "rear"
+          ],
+          "ratio": 1
+        },
+        "4H": {
+          "driven_axles": [
+            "front",
+            "rear"
+          ],
+          "ratio": 1
+        },
+        "N": {
+          "driven_axles": [],
+          "ratio": null
+        },
+        "4L": {
+          "driven_axles": [
+            "front",
+            "rear"
+          ],
+          "ratio": 2.48
+        }
+      },
+      "first_gear_overall_reduction_in_4L": 42.26
+    },
+    "references": [
+      "https://www.mahindra.com/resources/investor-reports/FY21/Announcements/SE-Intimation-Press-Release-02-10-2020-New-Thar-Product-Launch.pdf",
+      "https://www.scribd.com/document/557761274/W501-NEW-THAR-OwnersManual",
+      "https://www.autocarpro.in/news-national/new-mahindra-thar-to-hit-the-market-on-october-2-57031"
+    ]
+  },
+  "tata_nano": {
+    "variant": "India-market MY2013 LX 624 cc naturally aspirated petrol with non-EPS four-speed manual transmission",
+    "body_mm": {
+      "length": 3099,
+      "width_including_mirrors": 1750,
+      "height": 1652,
+      "wheelbase": 2230
+    },
+    "factory_tyres": {
+      "front": "135/70 R12",
+      "rear": "155/65 R12"
+    },
+    "engine": {
+      "fuel": "petrol",
+      "location": "rear",
+      "displacement_cc": 624,
+      "cylinders": 2
+    },
+    "driven_axles": [
+      "rear"
+    ],
+    "gear_ratios": {
+      "forward": [
+        3.45,
+        1.95,
+        1.26,
+        0.838
+      ],
+      "reverse_magnitude": 3.07,
+      "final_drive": 4.2
+    },
+    "references": [
+      "https://riyatata.com/assets/images/nano.pdf#page=96",
+      "https://hysonmotors.com/wp-content/uploads/2013/08/Nano-2013-Celebrate2-Awesomeness.pdf",
+      "https://www.autocarindia.com/car-reviews/tata-nano-2013-review-test-drive-347322"
+    ]
+  },
+  "usage": "Manufacturer values for art and future simulation integration. The GLB motion clips are visual mechanisms; this data file does not drive a game build."
+}

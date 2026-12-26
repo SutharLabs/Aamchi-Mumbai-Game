@@ -1,0 +1,44 @@
+{
+  "model": "tata-nano",
+  "input_files_sha256": {
+    "Body.glb": "6f136678817a3700bfcb8eaf512cb2da22ad2d8cd35d4ef2158685a209dc8365",
+    "FrontLeftWheel.glb": "750eb323650552ff24b2de03c69b66ea5dad4d285594784b0f584a44fdc6b1c3",
+    "FrontRightWheel.glb": "98a886af1f3ba4eba826ae08879b9cb8c8de2af6ad29166d25525fb59769ce12",
+    "RearLeftWheel.glb": "0fa7aa41da15b401027e04f9817912d0c9aa996ddee816a96735ef72377e7f42",
+    "RearRightWheel.glb": "497352f22f837d8d60c4583bd358f588b838e581b2538b080ce8e60498791138",
+    "vehicle.json": "b0b09e4e1265bbf26de0acd131d8f9db2afbdc065b1ccdb1f1ede0ca110e46f6"
+  },
+  "source_bounds_blender_m": [
+    [
+      -1.473158836364746,
+      -0.9927887916564941,
+      -3.427267074584961e-07
+    ],
+    [
+      1.6258411407470703,
+      0.9976447820663452,
+      1.6542415618896484
+    ]
+  ],
+  "output_bounds_blender_m": [
+    [
+      -1.473158836364746,
+      -0.9121152758598328,
+      -3.427267074584961e-07
+    ],
+    [
+      1.6258411407470703,
+      0.9165766835212708,
+      1.6542415618896484
+    ]
+  ],
+  "source_triangles": 136384,
+  "output_triangles": 147296,
+  "mesh_objects": 43,
+  "change_log": [
+    "Registered the measured door-body width from 1.627 m to 1.495 m. All four wheel groups retain their positions relative to the narrower shell.",
+    "Replaced broad checks and wood-look moulding with finer grey-taupe textile and satin silver console paint.",
+    "Replaced the generic large app display and bright digital climate graphics with an editable DIN-style radio and three rotary controls."
+  ],
+  "workshop_glb_sha256": "20ded84eed37ee32a11cb3210cbc48ec0eda7f03498344322731ac49a9c5231d"
+}

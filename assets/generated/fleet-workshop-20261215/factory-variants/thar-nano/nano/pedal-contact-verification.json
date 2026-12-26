@@ -1,0 +1,48 @@
+{
+  "Clutch": {
+    "sampled_pose_count": 21,
+    "minimum_evaluated_pad_clearance_mm": 53.9,
+    "minimum_evaluated_lower_shank_clearance_mm": 14.03,
+    "maximum_pad_displacement_mm": 123.85,
+    "pitch_up_deg": 29.0,
+    "rest_pad_height_above_vehicle_ground_mm": 461.0,
+    "rest_pad_blender_m": [
+      0.698,
+      -0.227,
+      0.461
+    ],
+    "fixed_pivot": true
+  },
+  "Brake": {
+    "sampled_pose_count": 21,
+    "minimum_evaluated_pad_clearance_mm": 58.78,
+    "minimum_evaluated_lower_shank_clearance_mm": 8.88,
+    "maximum_pad_displacement_mm": 90.32,
+    "pitch_up_deg": 31.0,
+    "rest_pad_height_above_vehicle_ground_mm": 458.0,
+    "rest_pad_blender_m": [
+      0.723,
+      -0.307,
+      0.458
+    ],
+    "fixed_pivot": true
+  },
+  "Accelerator": {
+    "sampled_pose_count": 21,
+    "minimum_evaluated_pad_clearance_mm": 40.86,
+    "minimum_evaluated_lower_shank_clearance_mm": 14.81,
+    "maximum_pad_displacement_mm": 67.53,
+    "pitch_up_deg": 38.0,
+    "rest_pad_height_above_vehicle_ground_mm": 441.0,
+    "rest_pad_blender_m": [
+      0.759,
+      -0.387,
+      0.441
+    ],
+    "fixed_pivot": true
+  },
+  "successive_pad_spacing_mm": [
+    80.0,
+    80.0
+  ]
+}

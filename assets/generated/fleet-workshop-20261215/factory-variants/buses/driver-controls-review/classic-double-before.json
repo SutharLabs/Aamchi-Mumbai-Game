@@ -1,0 +1,1187 @@
+{
+  "model": "classic-double",
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\factory-variants\\buses\\classic-double\\FactoryBus.blend",
+  "footwell": {
+    "seat_x": 3.36,
+    "seat_y": -0.61,
+    "floor": 0.78
+  },
+  "sections": [
+    {
+      "xy_m": [
+        3.64,
+        -0.39
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.64,
+          -0.39,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.64,
+        -0.51
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.64,
+          -0.51,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.64,
+        -0.63
+      ],
+      "overhead": {
+        "point_m": [
+          3.64,
+          -0.63,
+          1.41036
+        ],
+        "normal": [
+          0.303,
+          0.061,
+          0.951
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 43338
+      },
+      "deck": {
+        "point_m": [
+          3.64,
+          -0.63,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.64,
+        -0.76
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.64,
+          -0.76,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.64,
+        -0.86
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.64,
+          -0.86,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.74,
+        -0.39
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.74,
+          -0.39,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.74,
+        -0.51
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.74,
+          -0.51,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.74,
+        -0.63
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.74,
+          -0.63,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.74,
+        -0.76
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.74,
+          -0.76,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.74,
+        -0.86
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.74,
+          -0.86,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.07373,
+          -0.86,
+          0.9
+        ],
+        "normal": [
+          -0.462,
+          -0.0,
+          -0.887
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 42727
+      }
+    },
+    {
+      "xy_m": [
+        3.84,
+        -0.39
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.84,
+          -0.39,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.84,
+        -0.51
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.84,
+          -0.51,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.84,
+        -0.63
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.84,
+          -0.63,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.84,
+        -0.76
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.84,
+          -0.76,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.84,
+        -0.86
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.84,
+          -0.86,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.07373,
+          -0.86,
+          0.9
+        ],
+        "normal": [
+          -0.462,
+          -0.0,
+          -0.887
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 42727
+      }
+    },
+    {
+      "xy_m": [
+        3.94,
+        -0.39
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.94,
+          -0.39,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.94,
+        -0.51
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.94,
+          -0.51,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.94,
+        -0.63
+      ],
+      "overhead": {
+        "point_m": [
+          3.94,
+          -0.63,
+          1.33855
+        ],
+        "normal": [
+          -0.658,
+          -0.623,
+          -0.422
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 29814
+      },
+      "deck": {
+        "point_m": [
+          3.94,
+          -0.63,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.94,
+        -0.76
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.94,
+          -0.76,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.94,
+        -0.86
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.94,
+          -0.86,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.07373,
+          -0.86,
+          0.9
+        ],
+        "normal": [
+          -0.462,
+          -0.0,
+          -0.887
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 42727
+      }
+    },
+    {
+      "xy_m": [
+        4.04,
+        -0.39
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.39,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.04,
+        -0.51
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.51,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.04,
+        -0.63
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.63,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.04,
+        -0.76
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.76,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.04,
+        -0.86
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.86,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.07373,
+          -0.86,
+          0.9
+        ],
+        "normal": [
+          -0.462,
+          -0.0,
+          -0.887
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 42727
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.39
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.39,
+          1.288
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 64820
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.39,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.39,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.51
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.51,
+          1.288
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 64820
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.51,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.51,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.63
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.63,
+          1.288
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 64820
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.63,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.63,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.76
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.76,
+          1.288
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 64820
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.76,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.76,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.86
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.86,
+          1.288
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 64820
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.86,
+          0.87806
+        ],
+        "normal": [
+          -0.575,
+          0.383,
+          -0.723
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 29798
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.86,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.39
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.39,
+          1.1735
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 36649
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.39,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.39,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.51
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.51,
+          1.1735
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 36649
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.51,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.51,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.63
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.63,
+          1.1735
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 36649
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.63,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.63,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.76
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.76,
+          1.1735
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 36649
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.76,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.76,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.86
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.86,
+          1.1735
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 36649
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.86,
+          0.78
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 18612
+      },
+      "toe_wall": {
+        "point_m": [
+          4.476,
+          -0.86,
+          0.9
+        ],
+        "normal": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "object": "BestDoubleDeckerBody",
+        "polygon": 583
+      }
+    }
+  ],
+  "old_pedal_regions": [
+    {
+      "source_pedal_index": 0,
+      "faces": 28,
+      "bounds": [
+        [
+          4.060683727264404,
+          4.222976207733154
+        ],
+        [
+          -0.5085001587867737,
+          -0.449500173330307
+        ],
+        [
+          0.8017359972000122,
+          0.9263076782226562
+        ]
+      ],
+      "materials": [
+        "BestDoubleDecker_Classic_Finish_33",
+        "BestDoubleDecker_Classic_Finish_37"
+      ]
+    },
+    {
+      "source_pedal_index": 1,
+      "faces": 28,
+      "bounds": [
+        [
+          4.060683727264404,
+          4.222976207733154
+        ],
+        [
+          -0.7015001773834229,
+          -0.6425001621246338
+        ],
+        [
+          0.8017359972000122,
+          0.9263076782226562
+        ]
+      ],
+      "materials": [
+        "BestDoubleDecker_Classic_Finish_33",
+        "BestDoubleDecker_Classic_Finish_37"
+      ]
+    },
+    {
+      "source_pedal_index": 2,
+      "faces": 28,
+      "bounds": [
+        [
+          4.060683727264404,
+          4.222976207733154
+        ],
+        [
+          -0.8855001926422119,
+          -0.8265001773834229
+        ],
+        [
+          0.8017359972000122,
+          0.9263076782226562
+        ]
+      ],
+      "materials": [
+        "BestDoubleDecker_Classic_Finish_33",
+        "BestDoubleDecker_Classic_Finish_37"
+      ]
+    }
+  ]
+}

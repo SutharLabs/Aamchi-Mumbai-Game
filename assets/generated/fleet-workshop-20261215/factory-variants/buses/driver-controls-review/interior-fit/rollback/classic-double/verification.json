@@ -1,0 +1,235 @@
+{
+  "variant": "classic-double",
+  "scene_clip_names": [
+    "Windscreen wipers",
+    "Accelerator pedal press and return",
+    "Clutch pedal press and return",
+    "Service brake pedal press and return"
+  ],
+  "animated_nodes": [
+    "Accelerator pedal pivot",
+    "BestDoubleDeckerWiperLeft pivot",
+    "BestDoubleDeckerWiperRight pivot",
+    "Clutch pedal pivot",
+    "Service brake pedal pivot"
+  ],
+  "triangles": 111954,
+  "glb_sha256": "3a8d7e2a29411a91288b223dc55b5f8cdc7e9652d4999455469301ad53ab6b2d",
+  "door_clearance": [],
+  "operation_poses": {
+    "1": {
+      "BestDoubleDeckerWiperLeft pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestDoubleDeckerWiperRight pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "23": {
+      "BestDoubleDeckerWiperLeft pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestDoubleDeckerWiperRight pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "60": {
+      "BestDoubleDeckerWiperLeft pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestDoubleDeckerWiperRight pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "68": {
+      "BestDoubleDeckerWiperLeft pivot": [
+        -0.243513,
+        0.0,
+        0.0
+      ],
+      "BestDoubleDeckerWiperRight pivot": [
+        0.243513,
+        0.0,
+        0.0
+      ]
+    },
+    "76": {
+      "BestDoubleDeckerWiperLeft pivot": [
+        -0.541052,
+        0.0,
+        0.0
+      ],
+      "BestDoubleDeckerWiperRight pivot": [
+        0.541052,
+        0.0,
+        0.0
+      ]
+    },
+    "84": {
+      "BestDoubleDeckerWiperLeft pivot": [
+        -0.243513,
+        0.0,
+        0.0
+      ],
+      "BestDoubleDeckerWiperRight pivot": [
+        0.243513,
+        0.0,
+        0.0
+      ]
+    },
+    "113": {
+      "BestDoubleDeckerWiperLeft pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestDoubleDeckerWiperRight pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "parts": {
+    "BestDoubleDeckerWheelFrontLeft": {
+      "triangles": 5020,
+      "sha256": "36741e6c35aad0c0a4b56aeb9f297b4a5d8c1342f5b6135111e34b95e194feb5",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          2.24,
+          1.1,
+          0.46
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestDoubleDeckerWheelFrontRight": {
+      "triangles": 5020,
+      "sha256": "b00bd4ed788c0315b317df350f2020f0143becebf8bee220cdce5dfc4cd1ae29",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          2.24,
+          -1.1,
+          0.46
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestDoubleDeckerWheelRearLeft": {
+      "triangles": 8092,
+      "sha256": "4dee4ac25c38a69109dea5f704de9d617c105a2fb662be45288d9c949b869894",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          -2.37,
+          1.1,
+          0.46
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestDoubleDeckerWheelRearRight": {
+      "triangles": 8092,
+      "sha256": "8bbffdb60f879a7595dff8d157e3c045967e90885276fe511e554c0ff05f9f92",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          -2.37,
+          -1.1,
+          0.46
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestDoubleDeckerWiperLeft": {
+      "triangles": 256,
+      "sha256": "2004945b423e55ab328ed5598369529efce9086f5b39034135fb0c84f39695b2",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          4.533,
+          0.929,
+          2.55
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestDoubleDeckerWiperRight": {
+      "triangles": 256,
+      "sha256": "9a321deec20e80399023cb1c646b24f860fd08648bde98aaa981c27b6a70a275",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          4.533,
+          -0.929,
+          2.55
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "body_sha256": "d66e7729e3a408df659dfa1343d11b56ad1dabd705d652d5a1604b1143bb06c8",
+  "measured_structure": {
+    "body_extents_without_mirrors_m": [
+      [
+        -4.5685,
+        4.5805
+      ],
+      [
+        -1.46327,
+        1.46326
+      ],
+      [
+        0.0,
+        4.7
+      ]
+    ],
+    "outer_body_span_without_mirrors_m": [
+      9.149,
+      2.92653,
+      4.7
+    ],
+    "wheelbase_m": 4.61,
+    "deck_top_m": null
+  },
+  "resized_wheel_housing_check": [],
+  "driver_controls_review": "../driver-controls-review/classic-double-result.json"
+}

@@ -1,0 +1,54 @@
+{
+  "model": "mahindra-thar",
+  "input_files_sha256": {
+    "Body.glb": "033c68ff04b4c9b57c4382e1007a9867ca659e47385e2be6cd01a0bbfc34bd90",
+    "FrontLeftWheel.glb": "2a1a9a8660bf7663731f414f44dfac41fdac9fd075012d96e9a09b3b732cba32",
+    "FrontRightWheel.glb": "1e08968b8983bab7c42fac045179602c7d2f5d4dae96223433028c43b4d8484c",
+    "RearLeftWheel.glb": "6894ff5036c5e24d65281d9037a8e6d01fb21f8d17c922d25a64695a620d50e8",
+    "RearRightWheel.glb": "f3a28880825586804cb400a192045b7929f230ea91c82875b181e42bbae87f74",
+    "vehicle.json": "a814dafe10d5f2b29b4684e5c2db4232247c882397f5f6415889f80218638b01"
+  },
+  "source_bounds_blender_m": [
+    [
+      -1.9925003051757812,
+      -1.0007386207580566,
+      -2.9802322387695312e-08
+    ],
+    [
+      1.9924999475479126,
+      1.0007131099700928,
+      1.8790974617004395
+    ]
+  ],
+  "output_bounds_blender_m": [
+    [
+      -1.9925003051757812,
+      -1.0007386207580566,
+      -2.9802322387695312e-08
+    ],
+    [
+      1.9924999475479126,
+      1.0007131099700928,
+      1.8790974617004395
+    ]
+  ],
+  "source_triangles": 150998,
+  "output_triangles": 243582,
+  "mesh_objects": 194,
+  "change_log": [
+    "Built the missing hardtop LX-style cabin around the existing right-hand-drive hip anchor.",
+    "Separated the right-hand steering, twin analogue dials, four round vents, seven-inch screen, passenger grab handle, six-speed shifter and 4WD selector.",
+    "Added individually editable seat bases, backrests, head-rest pins, cloth piping, door cards, grab handles, steering buttons and instrument labels."
+  ],
+  "formed_metal": [
+    {
+      "zone": "Front-door shallow stamped inset",
+      "object": "Body",
+      "finish": "aiStandardSurface21SG",
+      "local_surface_vertices": 526,
+      "maximum_surface_displacement_mm": 4.88,
+      "source_side": "both"
+    }
+  ],
+  "workshop_glb_sha256": "bdf2b353d64b9b69450f8051f4cdbaa74793cbbae8d1cc1286ef24dda781ccf3"
+}

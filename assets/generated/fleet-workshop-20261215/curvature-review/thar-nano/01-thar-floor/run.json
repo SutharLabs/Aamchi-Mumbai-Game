@@ -1,0 +1,17 @@
+{
+  "run": "01-thar-floor",
+  "model": "mahindra-thar",
+  "input": "cars\\mahindra-thar\\Workshop.blend",
+  "changes": [
+    {
+      "removed_two_intersecting_surfaces": true,
+      "extra_legacy_triangles_removed": 40,
+      "front_footwell_m": 0.496,
+      "rear_floor_m": 0.662,
+      "result": "Removed inherited shelf passing through seating and formed a lower, stepped cabin floor."
+    }
+  ],
+  "review_view": "inside",
+  "render": "review.png",
+  "duration_seconds": 94.95
+}

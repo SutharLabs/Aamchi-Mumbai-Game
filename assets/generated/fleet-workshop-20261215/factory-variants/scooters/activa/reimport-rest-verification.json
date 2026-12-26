@@ -1,0 +1,42 @@
+{
+  "FuelLid": {
+    "location_m": [
+      -0.763077,
+      0.0,
+      0.744
+    ],
+    "anchor_error_mm": 0.076592
+  },
+  "FuelCap": {
+    "location_m": [
+      -0.833077,
+      0.0,
+      0.702
+    ],
+    "anchor_error_mm": 0.076592
+  },
+  "CentreStand": {
+    "location_m": [
+      -0.297077,
+      0.0,
+      0.249
+    ],
+    "anchor_error_mm": 0.076681
+  },
+  "FuelSeatRocker": {
+    "location_m": [
+      0.182723,
+      -0.037,
+      0.793
+    ],
+    "anchor_error_mm": 0.076681
+  },
+  "HeadlampRocker": {
+    "location_m": [
+      0.258923,
+      0.196,
+      1.046
+    ],
+    "anchor_error_mm": 0.076681
+  }
+}

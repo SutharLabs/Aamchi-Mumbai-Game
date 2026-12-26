@@ -24,9 +24,10 @@
     0,
     0.8870108331782217
   ],
-  "triangles": 127320,
+  "steering_lock_deg": 44.939558,
+  "triangles": 182964,
   "topology": {
-    "closed_parts": 437,
+    "closed_parts": 652,
     "open_glass_edges": 0,
     "other_open_edges": 0,
     "non_manifold_edges": 0,
@@ -65,15 +66,21 @@
     ]
   },
   "editable_mesh_parts": {
-    "Chassis and running gear": 67,
-    "Floorboard and sill": 29,
-    "Fork and front mudguard": 18,
-    "Front apron and knee shield": 36,
-    "FrontWheel": 76,
-    "Rear body, lamp and storage": 48,
+    "Chassis and running gear": 46,
+    "Floorboard and sill": 8,
+    "Front apron and wheelhouse": 41,
+    "Front brake and meter drive": 16,
+    "Front fenders and stay": 16,
+    "FrontWheel": 72,
+    "Handle covers and controls": 169,
+    "Headlamp and indicators": 49,
+    "Rear body, lamp and storage": 53,
     "RearWheel": 76,
+    "Rider-facing shield": 20,
     "Seat": 15,
-    "Steering head and cockpit": 72
+    "Steering cable runs and guides": 12,
+    "Steering head and stem": 16,
+    "Telescopic forks and axle": 43
   },
   "paint_atlas": {
     "size_px": 2048,

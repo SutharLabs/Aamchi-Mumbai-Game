@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "id": "best-electric-ac-bus",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "sutharlabs-best-bus-electric-ac-v001",
+  "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "creator": "SutharLabs",
+  "license": "Original project asset",
+  "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "source_sha256": "2099a3d65897512df07c0f51612857e30f6be707a4d099c79cd8f9cd15db910f",
+  "bounds_m": {
+    "min": [
+      -4.6375,
+      -0.000728,
+      -1.53
+    ],
+    "max": [
+      4.69,
+      3.273,
+      1.53
+    ]
+  },
+  "dimensions_m": {
+    "length": 9.3275,
+    "width": 3.06,
+    "height": 3.273728,
+    "body_width": 2.55
+  },
+  "wheelbase_m": 5.21,
+  "driver_hip_unreal_cm": [
+    315.0,
+    66.0,
+    128.0
+  ],
+  "parts": {
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "8c0dad5904fb485793d4e96c9e351526c89e325b664894fff9e58a613766530f",
+      "bytes": 605376,
+      "triangles": 18486,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null
+    },
+    "FrontLeftWheel": {
+      "file": "FrontLeftWheel.glb",
+      "sha256": "cc9852c5bd8159d9f5c5e1f3ce39cf96929ff01c0ed177ad07c4e90140cf0f29",
+      "bytes": 120316,
+      "triangles": 4324,
+      "pivot_gltf_m": [
+        2.25,
+        0.47,
+        -1.16
+      ],
+      "pivot_unreal_cm": [
+        225.0,
+        -115.999997,
+        47.0
+      ],
+      "parent": "Body",
+      "radius_m": 0.47,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "FrontRightWheel": {
+      "file": "FrontRightWheel.glb",
+      "sha256": "5f2f8ff49af642448e5ea60c1a67476add3ad27c6dc59bf2c010d90465663505",
+      "bytes": 120312,
+      "triangles": 4324,
+      "pivot_gltf_m": [
+        2.25,
+        0.47,
+        1.16
+      ],
+      "pivot_unreal_cm": [
+        225.0,
+        115.999997,
+        47.0
+      ],
+      "parent": "Body",
+      "radius_m": 0.47,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearLeftWheel": {
+      "file": "RearLeftWheel.glb",
+      "sha256": "a8c2ff29e2c10576128b3075003b7126a7d42c18952d97e75b46215a5fc8dc1e",
+      "bytes": 95944,
+      "triangles": 3792,
+      "pivot_gltf_m": [
+        -2.96,
+        0.47,
+        -1.005
+      ],
+      "pivot_unreal_cm": [
+        -296.000004,
+        -100.5,
+        47.0
+      ],
+      "parent": "Body",
+      "radius_m": 0.47,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearRightWheel": {
+      "file": "RearRightWheel.glb",
+      "sha256": "5aa64a9737aec39392a839e228f4460e0ff12e9084afc1fb4d213c26e6e7eeb3",
+      "bytes": 95940,
+      "triangles": 3792,
+      "pivot_gltf_m": [
+        -2.96,
+        0.47,
+        1.005
+      ],
+      "pivot_unreal_cm": [
+        -296.000004,
+        100.5,
+        47.0
+      ],
+      "parent": "Body",
+      "radius_m": 0.47,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "notes": [
+    "Original SutharLabs BEST Electric AC Low-Floor Bus (A-211 Bandra Stn W) staged with steered front wheels and dual rear twin-tyre assemblies."
+  ]
+}

@@ -358,7 +358,7 @@ def door_skins(v, stations, station_at, grid):
                       (x + .076, outer[1] + .002 * side, outer[2] - .001),
                       (x + .038, outer[1] + .002 * side, outer[2] - .032),
                       (x - .041, outer[1] + .002 * side, outer[2] - .032)]
-            v.panel("Pressed shadowed pull-handle cup", rounded_outline(pocket, (.016, .018, .017, .014, .014, .014)),
+            v.panel("Body-painted pull-handle cup", rounded_outline(pocket, (.016, .018, .017, .014, .014, .014)),
                     "handle", smooth=True)
             y = min(.851, abs(outer[1]) - .006)
             v.box("Body-painted pull handle", (x + .004, side * y, outer[2] + .004),
@@ -446,7 +446,8 @@ def cowl(v, rows, grid):
 
 def fitted_dash(v, grid):
     removed = ("Rounded dashboard upper moulding", "Horizontal central vent strip", "Centre adjustable louvers",
-               "Simple Tour M radio fascia", "Radio display", "Raised instrument pod")
+               "Simple Tour M radio fascia", "Radio display", "Raised instrument pod", "Recessed instrument panel",
+               "Gauge plated ring", "Gauge face", "Dial graduation", "Gauge needle")
     for obj in list(v.parts):
         if obj.name.startswith(removed):
             v.parts.remove(obj)
@@ -476,10 +477,24 @@ def fitted_dash(v, grid):
                   (.006,width-.016,.0033), "trim", .001)
         v.box("Chrome vent direction thumb tab", (.620, y + width*.16, 1.069), (.009,.019,.006), "chrome", .0015)
     v.box("Rounded sun shield over twin gauges", (.786, .37, 1.149), (.108, .302, .119), "plastic", .039)
-    for y in (.304, .436):
+    for y, values in ((.304, (0, 2, 4, 6, 8)), (.436, (0, 30, 60, 90, 120, 150, 180))):
+        v.ring("Recessed analogue instrument face", (.693, y, 1.157),
+               [(-.003, .033), (.003, .033)], "trim", axis="front", segments=48)
         outline = [(.691, y + .032 * math.cos(i*math.tau/38), 1.157 + .032 * math.sin(i*math.tau/38))
                    for i in range(38)]
         v.tube("Fine blue accent on analogue dial", outline, "instrument", .0022, closed=True, smooth=False)
+        subdivisions = 3 * (len(values) - 1)
+        for index in range(subdivisions + 1):
+            angle = math.radians(217.3 - 250 * index / subdivisions)
+            major = index % 3 == 0
+            def dial_point(radius):
+                return (.688, y + radius * math.cos(angle), 1.157 + radius * math.sin(angle))
+            v.tube("Analogue scale graduation", [dial_point(.030), dial_point(.026 if major else .028)],
+                   "ink", .00039 if major else .00023, smooth=False)
+            if major:
+                v.label(str(values[index // 3]), dial_point(.020), (-1, 0, 0), .0038, "ink")
+        v.ring("Analogue dial center hub", (.688, y, 1.157), [(-.001, .0036), (.001, .0036)],
+               "satin", axis="front", segments=16)
     v.box("Central TFT driver information display", (.692, .37, 1.145), (.005, .038, .035), "instrument", .004)
     v.box("Dashboard audio display surround", (.609, 0, 1.068), (.048, .235, .154), "satin", .015, tilt=.11)
     v.box("Inset audio LCD", (.580, 0, 1.071), (.004,.147,.053), "instrument", .004, tilt=.11)

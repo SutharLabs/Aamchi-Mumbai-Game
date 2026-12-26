@@ -4,6 +4,7 @@ import numpy as np
 
 from L2_facades import Bucket, M, WEA
 from hill113_frontage import wall_frame
+from ranwar_timber_access import TimberPlacement, append_level_guard, tag_collision
 
 
 WAY_ID = 792086721
@@ -50,6 +51,7 @@ def buckets():
     }
     result = {key: Bucket(f"RanwarCottage_{key}", mat, 2.2) for key, mat in materials.items()}
     result["posts"] = Bucket("RanwarCottage_posts", materials["paint"], 2.2)
+    result["rail_collision"] = Bucket("RanwarCottage_timber_guard_collision", materials["wood"])
     return result
 
 
@@ -87,15 +89,6 @@ def shutter(frame, mats, center, width, low, high, depth):
                     depth + 0.018, depth + 0.034)
 
 
-def balustrade(frame, mats, left, right):
-    for height in (0.32, 0.88):
-        frame.box(mats["wood"], left, right, height, height + 0.064, -0.23, -0.125)
-    for at in np.arange(left + 0.12, right - 0.07, 0.155):
-        section = [(at - 0.034, 0.35), (at + 0.034, 0.35), (at + 0.020, 0.58), (at + 0.044, 0.69),
-                   (at + 0.031, 0.9), (at - 0.031, 0.9), (at - 0.044, 0.69), (at - 0.020, 0.58)]
-        frame.prism(mats["paint"], section, -0.208, -0.156)
-
-
 def porch(frame, length, mats):
     left, right = 1.24, length - 1.08
     # Recessed structure, with entry treads wholly inside the OSM lot.
@@ -115,7 +108,10 @@ def porch(frame, length, mats):
         frame.box(mats["posts"], post - 0.066, post + 0.066, 0.33, 2.96, -0.30, -0.104)
         frame.box(mats["wood"], post - 0.081, post + 0.081, 2.74, 2.89, -0.31, -0.067)
     for start, end in ((left + 0.09, door - 0.78), (door + 0.78, right - 0.09)):
-        balustrade(frame, mats, start, end)
+        x, y, _ = frame.p(start, 0.0, -0.178)
+        placement = TimberPlacement((x, -y), tuple(frame.t), 0.176)
+        append_level_guard(placement, end - start, {"frame": mats["wood"], "rail": mats["paint"]},
+                           mats["rail_collision"], rail_height=0.744)
     for at in np.arange(left + 0.17, right, 0.39):
         frame.box(mats["wood"], at - 0.032, at + 0.032, 3.11, 3.34, -0.69, -0.018)
 
@@ -148,7 +144,9 @@ def build(collection):
     for part, bucket in mats.items():
         obj = bucket.build(collection)
         obj.name = f"V1_RanwarSquareCottage_{part}"
-        if part in {"plaster", "recess", "stone", "clay", "posts"}:
+        if part == "rail_collision":
+            tag_collision(obj)
+        elif part in {"plaster", "recess", "stone", "clay", "posts"}:
             obj["osm_way"] = WAY_ID
         objects.append(obj)
     return objects

@@ -34,16 +34,16 @@
   },
   "wheelbase_m": 2.401144,
   "driver_hip_unreal_cm": [
-    -12.0,
-    38.0,
-    82.0
+    -30.5,
+    41.3,
+    78.5
   ],
   "parts": {
     "Body": {
       "file": "Body.glb",
-      "sha256": "033c68ff04b4c9b57c4382e1007a9867ca659e47385e2be6cd01a0bbfc34bd90",
-      "bytes": 17254992,
-      "triangles": 114999,
+      "sha256": "b84c4f611df5cf5572892f1c249c1e0fd0108af2fd017bc77c142fc17169957b",
+      "bytes": 26158580,
+      "triangles": 259953,
       "pivot_gltf_m": [
         0.0,
         0.0,
@@ -54,7 +54,22 @@
         -0.0,
         0.0
       ],
-      "parent": null
+      "parent": null,
+      "reviewed_finish_slots": [
+        "aiStandardSurface2SG",
+        "aiStandardSurface44SG",
+        "aiStandardSurface1SG",
+        "aiStandardSurface21SG",
+        "aiStandardSurface25SG",
+        "aiStandardSurface33SG",
+        "aiStandardSurface34SG",
+        "aiStandardSurface3SG",
+        "aiStandardSurface43SG",
+        "aiStandardSurface6SG",
+        "aiStandardSurface4SG",
+        "aiStandardSurface5SG",
+        "aiStandardSurface7SG"
+      ]
     },
     "FrontLeftWheel": {
       "file": "FrontLeftWheel.glb",
@@ -151,6 +166,310 @@
   },
   "notes": [
     "Separated all four road wheels from the Thar 4x4 mesh while preserving the rear-mounted spare tire on Body.",
-    "Normalized length to 3.985 m and reduced mesh density for DX11 real-time driving."
-  ]
+    "Normalized length to 3.985 m and reduced mesh density for DX11 real-time driving.",
+    "Red Rage panel review matched clearcoat response on the hood, front wings, painted door and jamb sections, preserving the original texture and wheel geometry."
+  ],
+  "road_instruments": {
+    "max_speed_kph": 180,
+    "speed_needle_pose": {
+      "center_gltf_m": [
+        0.089,
+        1.24,
+        0.495
+      ],
+      "tip_gltf_m": [
+        0.089,
+        1.216023,
+        0.465391
+      ],
+      "axis_gltf": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "sweep_degrees_gltf": -258,
+      "width_m": 0.0017,
+      "color_rgb": [
+        0.95,
+        0.23,
+        0.075
+      ]
+    },
+    "odometer_center_gltf_m": [
+      0.0902,
+      1.219,
+      0.4203
+    ],
+    "odometer_normal_gltf": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "odometer_up_gltf": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "odometer_color_rgb": [
+      0.78,
+      0.91,
+      1.0
+    ],
+    "odometer_digit_spacing_m": 0.0037,
+    "odometer_glyph_height_m": 0.0065,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 1,
+    "fuel_display_center_gltf_m": [
+      0.0902,
+      1.2505,
+      0.42
+    ],
+    "fuel_display_normal_gltf": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "fuel_display_up_gltf": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "fuel_display_color_rgb": [
+      0.78,
+      0.91,
+      1.0
+    ],
+    "fuel_display_width_m": 0.021,
+    "fuel_display_height_m": 0.0045,
+    "fuel_bar_count": 8,
+    "reference": "https://images.autox.com/uploads/cars/brochure/2020/10/mahindra-thar-brochure.pdf#page=13"
+  },
+  "road_load": {
+    "source": "https://images.autox.com/uploads/cars/brochure/2020/10/mahindra-thar-brochure.pdf#page=19",
+    "basis": "2020 LX 4WD diesel hardtop; kerb mass is a trim estimate. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+    "kerb_mass_kg": 1760,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 1717.1645,
+    "dry_center_unreal_cm": [
+      9.02712,
+      -0.13864,
+      62.55756
+    ],
+    "fuel_capacity_l": 57,
+    "fuel_density_kg_per_l": 0.835,
+    "fuel_center_empty_unreal_cm": [
+      -57,
+      -25,
+      36
+    ],
+    "fuel_center_full_unreal_cm": [
+      -53,
+      -24,
+      46
+    ],
+    "low_fuel_l": 8,
+    "city_km_per_l": 11,
+    "idle_l_per_hour": 0.95,
+    "rider_mass_kg": 75,
+    "rider_center_unreal_cm": [
+      -30.5,
+      41.3,
+      93.5
+    ],
+    "front_drive_share": 0.0,
+    "front_brake_share": 0.64,
+    "has_front_abs": true,
+    "has_rear_abs": true,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast iron": 7200,
+      "aluminium": 2700,
+      "rubber": 1150,
+      "glass": 2500,
+      "ABS": 1050,
+      "polyurethane foam": 65,
+      "polyethylene": 950,
+      "copper": 8960,
+      "lead": 11340,
+      "oil and coolant": 1000
+    },
+    "components": [
+      {
+        "assembly": "engine and transmission",
+        "mass_kg": 279.466193,
+        "center_unreal_cm": [
+          88,
+          2,
+          61
+        ],
+        "materials": [
+          "cast iron",
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "body structure, floor and exterior steel",
+        "mass_kg": 496.828788,
+        "center_unreal_cm": [
+          -10,
+          0,
+          57
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "doors, tailgate and exterior glass",
+        "mass_kg": 199.766575,
+        "center_unreal_cm": [
+          -25,
+          0,
+          105
+        ],
+        "materials": [
+          "steel",
+          "glass",
+          "rubber",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "front axle, suspension, steering and brakes",
+        "mass_kg": 160.434296,
+        "center_unreal_cm": [
+          135,
+          0,
+          43
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear axle, suspension and brakes",
+        "mass_kg": 164.574536,
+        "center_unreal_cm": [
+          -104,
+          0,
+          44
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "front wheels and tires",
+        "mass_kg": 71.419138,
+        "center_unreal_cm": [
+          135,
+          0,
+          43
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear wheels and tires",
+        "mass_kg": 71.419138,
+        "center_unreal_cm": [
+          -104,
+          0,
+          43
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "seats, dashboard and cabin trim",
+        "mass_kg": 123.172137,
+        "center_unreal_cm": [
+          -19,
+          0,
+          83
+        ],
+        "materials": [
+          "steel",
+          "polyurethane foam",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "fuel tank shell, pump and straps",
+        "mass_kg": 16.56096,
+        "center_unreal_cm": [
+          -53,
+          -24,
+          46
+        ],
+        "materials": [
+          "steel",
+          "polyethylene",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "battery, lamps and wiring",
+        "mass_kg": 31.051799,
+        "center_unreal_cm": [
+          100,
+          -25,
+          81
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "ABS",
+          "glass"
+        ]
+      },
+      {
+        "assembly": "radiator, cooling, intake and exhaust",
+        "mass_kg": 53.823119,
+        "center_unreal_cm": [
+          50,
+          7,
+          47
+        ],
+        "materials": [
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "spare wheel, cargo deck or vehicle tools",
+        "mass_kg": 48.647819,
+        "center_unreal_cm": [
+          -174,
+          0,
+          98
+        ],
+        "materials": [
+          "steel",
+          "rubber"
+        ]
+      }
+    ]
+  },
+  "assembly": {
+    "file": "Vehicle.glb",
+    "bytes": 38714844,
+    "sha256": "4eab5e13fc2ce0e00aeb3e1e297b490f4cd2dca1f17ca87b5eec05f28912c8b6"
+  }
 }

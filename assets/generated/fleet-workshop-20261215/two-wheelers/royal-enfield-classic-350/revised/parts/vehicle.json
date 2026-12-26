@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "royal-enfield-classic-350",
+  "status": "workshop_review",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "f6495bfbffe443e89c499a2ba8766c88",
+  "source": "https://sketchfab.com/3d-models/royal-enfield-classic-350-f6495bfbffe443e89c499a2ba8766c88",
+  "creator": "Mansoor",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "04781076994978cd767b38500fd7b1b13e74a5d2fdc01c4b3853246d1f12ac97",
+  "bounds_m": {
+    "min": [
+      -1.134392,
+      -0.001877,
+      -0.32542
+    ],
+    "max": [
+      1.010194,
+      1.130135,
+      0.337309
+    ]
+  },
+  "dimensions_m": {
+    "length": 2.144586,
+    "width": 0.662729,
+    "height": 1.132011
+  },
+  "wheelbase_m": 1.367831,
+  "parts": {
+    "FrontWheel": {
+      "file": "FrontWheel.glb",
+      "sha256": "b3d9d1bb7c633700673d760e896ca33159d3a506abbc7b191eb2dc55d9a91f53",
+      "bytes": 376316,
+      "triangles": 7139,
+      "pivot_gltf_m": [
+        0.6664,
+        0.344021,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        66.640007,
+        -3e-06,
+        34.402092
+      ],
+      "parent": "Fork",
+      "radius_m": 0.345747,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ],
+      "vertices": 9569,
+      "embedded_images": 2
+    },
+    "RearWheel": {
+      "file": "RearWheel.glb",
+      "sha256": "8b1c48857192e408e828e3a255dc7d683874d11d367c2ccfdd10c4ddb8e08c80",
+      "bytes": 397800,
+      "triangles": 7140,
+      "pivot_gltf_m": [
+        -0.699868,
+        0.310519,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        -69.986786,
+        -4e-06,
+        31.051886
+      ],
+      "parent": "Body",
+      "radius_m": 0.312039,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ],
+      "vertices": 10240,
+      "embedded_images": 2
+    },
+    "Fork": {
+      "file": "Fork.glb",
+      "sha256": "050c639da230f6cd139a21affeef1b0ebaf82403ecdeb86b1e851b90da086482",
+      "bytes": 1599864,
+      "triangles": 17671,
+      "pivot_gltf_m": [
+        0.325076,
+        0.907445,
+        -0.003612
+      ],
+      "pivot_unreal_cm": [
+        32.50758,
+        -0.36118,
+        90.744545
+      ],
+      "parent": "Body",
+      "vertices": 15611,
+      "embedded_images": 7
+    },
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "63cd2b5a6aa78670cc6e3ff6795c24a9b459a9cd9af3057ad5c1c80d8ac0238e",
+      "bytes": 2110644,
+      "triangles": 28270,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null,
+      "vertices": 29947,
+      "embedded_images": 6
+    }
+  },
+  "notes": [
+    "The original tires, rims, spokes and brake disks form complete independent front and rear wheels. The entire original moving front assembly is grouped under its steering pivot.",
+    "The authored high-poly mesh is reduced by part to a 40,500-triangle ceiling while keeping the existing textures and shape bounds.",
+    "Rigid pitch correction levels the tires. The profile targets the Classic 350 manufacturer length and validates reconstructed wheelbase."
+  ],
+  "steering_axis_gltf": [
+    -0.511661,
+    0.859179,
+    -0.003624
+  ],
+  "steering_axis_unreal": [
+    -0.511661,
+    -0.003624,
+    0.859179
+  ],
+  "assembly": {
+    "file": "../Vehicle.glb",
+    "sha256": "43c644238769b5b53072ce42813ff5891cb1b333ff41a9613729b15df7ff75af",
+    "bytes": 4399484,
+    "vertices": 65367,
+    "triangles": 60220,
+    "embedded_images": 11
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "affected_primitives": 5,
+  "options": [
+    "Arctic White",
+    "Splendid Silver",
+    "Bluish Black",
+    "Custom satin blue fleet wrap"
+  ],
+  "selected_by_default": "Existing fleet/game paint",
+  "shade_precision": "Material values are artist approximations of published color names.",
+  "shared_geometry_and_animation_sha256": "9ca00c2b871ba820816305d28fedc2f7b9010cafa3e53a286f580b55d6de08a4"
+}

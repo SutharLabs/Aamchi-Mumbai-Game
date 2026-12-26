@@ -1,0 +1,36 @@
+{
+  "model": "bajaj-re-v1",
+  "source": "three-wheelers/bajaj-re-v1/revised.blend",
+  "animated_control_pivots": [
+    "Right foot brake pivot"
+  ],
+  "glb_clips": {
+    "Right foot brake": 1
+  },
+  "rubber_material": "bajaj-re-v1 | molded charcoal elastomer",
+  "rubber_normal_map": true,
+  "references": {
+    "service_brake": "Original below-floor arm and pivot with Bajaj-pattern molded replacement cover",
+    "floor_surface_m": 0.3845,
+    "gasket_overlap_m": 0.0015
+  },
+  "glb_mesh_triangle_count": 42240,
+  "independent_glb_check": {
+    "Right foot brake pivot": {
+      "glb_center_m": [
+        0.584,
+        0.458,
+        0.206
+      ],
+      "max_rotation_degrees": 19.0
+    }
+  },
+  "glb_coordinates": "X forward, Y up, Z toward seated rider's right",
+  "tread_fit_check": {
+    "visible_rib_halves": 12,
+    "grip_rib_height_min_mm": 1.45,
+    "grip_rib_height_max_mm": 1.45,
+    "embedded_normal_png": true,
+    "donor_shank_below_tread_mm": 7.01
+  }
+}

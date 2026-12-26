@@ -1,0 +1,270 @@
+{
+  "clips": [
+    "Left front door",
+    "Left front power window",
+    "Left rear door",
+    "Left rear manual window",
+    "Right front door",
+    "Right front power window",
+    "Right rear door",
+    "Right rear manual window",
+    "Full-width rear bench fold",
+    "Nano gear selector | N to 1",
+    "Nano gear selector | N to 2",
+    "Nano gear selector | N to 3",
+    "Nano gear selector | N to 4",
+    "Nano gear selector | N to R",
+    "Analog gauge full scale test",
+    "Front service bonnet",
+    "Single windshield wipe",
+    "Clutch pedal press and return",
+    "Brake pedal press and return",
+    "Accelerator pedal press and return",
+    "Parking brake ratchet apply and release",
+    "Steering left and right",
+    "Wheel roll"
+  ],
+  "wheel_origins_blender_m": {
+    "FrontLeftWheel": [
+      1.1150000095367432,
+      0.6625000238418579,
+      0.24690000712871552
+    ],
+    "FrontRightWheel": [
+      1.1150000095367432,
+      -0.6625000238418579,
+      0.24690000712871552
+    ],
+    "RearLeftWheel": [
+      -1.1150000095367432,
+      0.6575000286102295,
+      0.25314998626708984
+    ],
+    "RearRightWheel": [
+      -1.1150000095367432,
+      -0.6575000286102295,
+      0.25314998626708984
+    ]
+  },
+  "pedals": {
+    "Clutch": {
+      "pivot": [
+        0.7900000214576721,
+        -0.20000000298023224,
+        0.8460000157356262
+      ],
+      "rest_pad": [
+        0.6980000138282776,
+        -0.22699999809265137,
+        0.460999995470047
+      ],
+      "pitch_up_deg": 29,
+      "face_dimensions_mm": [
+        46.0,
+        51.0
+      ],
+      "sweep_deg": 18,
+      "pad_travel_mm": 123.85,
+      "smallest_sampled_pad_clearance_mm": 52.824,
+      "linkage": "clutch cable"
+    },
+    "Brake": {
+      "pivot": [
+        0.796999990940094,
+        -0.296999990940094,
+        0.8500000238418579
+      ],
+      "rest_pad": [
+        0.7229999899864197,
+        -0.3070000112056732,
+        0.4580000042915344
+      ],
+      "pitch_up_deg": 31,
+      "face_dimensions_mm": [
+        46.0,
+        51.0
+      ],
+      "sweep_deg": 13,
+      "pad_travel_mm": 90.32,
+      "smallest_sampled_pad_clearance_mm": 57.329,
+      "linkage": "booster pushrod"
+    },
+    "Accelerator": {
+      "pivot": [
+        0.7990000247955322,
+        -0.38999998569488525,
+        0.7910000085830688
+      ],
+      "rest_pad": [
+        0.7590000033378601,
+        -0.3869999945163727,
+        0.4410000145435333
+      ],
+      "pitch_up_deg": 38,
+      "face_dimensions_mm": [
+        26.0,
+        56.0
+      ],
+      "sweep_deg": 11,
+      "pad_travel_mm": 67.53,
+      "smallest_sampled_pad_clearance_mm": 39.085,
+      "linkage": "throttle cable"
+    }
+  },
+  "original_rear_seat_triangles_replaced": 2296,
+  "original_wiper_triangles_replaced": 1588,
+  "seat_support_stations": [
+    {
+      "name": "Nano front floor rail -0.431",
+      "xy_m": [
+        0.051,
+        -0.431
+      ],
+      "floor_m": 0.5315167903900146,
+      "seat_contact_m": 0.577
+    },
+    {
+      "name": "Nano front floor rail -0.431",
+      "xy_m": [
+        0.252,
+        -0.431
+      ],
+      "floor_m": 0.5315167903900146,
+      "seat_contact_m": 0.577
+    },
+    {
+      "name": "Nano front floor rail -0.214",
+      "xy_m": [
+        0.051,
+        -0.214
+      ],
+      "floor_m": 0.5315167307853699,
+      "seat_contact_m": 0.577
+    },
+    {
+      "name": "Nano front floor rail -0.214",
+      "xy_m": [
+        0.252,
+        -0.214
+      ],
+      "floor_m": 0.5315167307853699,
+      "seat_contact_m": 0.577
+    },
+    {
+      "name": "Nano front floor rail +0.220",
+      "xy_m": [
+        0.051,
+        0.22
+      ],
+      "floor_m": 0.5315166115760803,
+      "seat_contact_m": 0.577
+    },
+    {
+      "name": "Nano front floor rail +0.220",
+      "xy_m": [
+        0.252,
+        0.22
+      ],
+      "floor_m": 0.5315166115760803,
+      "seat_contact_m": 0.577
+    },
+    {
+      "name": "Nano front floor rail +0.437",
+      "xy_m": [
+        0.051,
+        0.437
+      ],
+      "floor_m": 0.5315165519714355,
+      "seat_contact_m": 0.577
+    },
+    {
+      "name": "Nano front floor rail +0.437",
+      "xy_m": [
+        0.252,
+        0.437
+      ],
+      "floor_m": 0.5315165519714355,
+      "seat_contact_m": 0.577
+    },
+    {
+      "name": "Nano rear bench bracket -0.325",
+      "xy_m": [
+        -0.722,
+        -0.325
+      ],
+      "floor_m": 0.4688398241996765,
+      "seat_contact_m": 0.6360000128746033
+    },
+    {
+      "name": "Nano rear bench bracket -0.325",
+      "xy_m": [
+        -0.579,
+        -0.325
+      ],
+      "floor_m": 0.31676509976387024,
+      "seat_contact_m": 0.6360000128746033
+    },
+    {
+      "name": "Nano rear bench bracket +0.325",
+      "xy_m": [
+        -0.722,
+        0.325
+      ],
+      "floor_m": 0.4688396155834198,
+      "seat_contact_m": 0.6360000128746033
+    },
+    {
+      "name": "Nano rear bench bracket +0.325",
+      "xy_m": [
+        -0.579,
+        0.325
+      ],
+      "floor_m": 0.31676486134529114,
+      "seat_contact_m": 0.6360000128746033
+    }
+  ],
+  "rear_glass_fixed": true,
+  "service_spare_in_front": true,
+  "factory_driveline": {
+    "engine": "624 cc petrol at rear",
+    "gearbox": "4-speed manual",
+    "drive": "rear-wheel drive"
+  },
+  "vehicle": "Tata Nano MY2013 LX 624 cc four-speed manual",
+  "references": [
+    "https://riyatata.com/assets/images/nano.pdf",
+    "https://hysonmotors.com/wp-content/uploads/2013/08/Nano-2013-Celebrate2-Awesomeness.pdf",
+    "https://docshare01.docshare.tips/files/19062/190625693.pdf#page=79"
+  ],
+  "source_model": "curvature-review\\thar-nano\\12-nano-envelope\\Vehicle.blend",
+  "export": {
+    "glb_sha256": "c6d6b43a8342a09aa45fddb7e0c2845d206203d8901dfa38d6262833556fb9c1",
+    "triangles": 306344,
+    "animation_channels_per_clip": {
+      "Steering left and right": 3,
+      "Wheel roll": 4,
+      "Accelerator pedal press and return": 4,
+      "Brake pedal press and return": 4,
+      "Clutch pedal press and return": 4,
+      "Nano gear selector | N to 1": 1,
+      "Nano gear selector | N to 2": 1,
+      "Nano gear selector | N to 3": 1,
+      "Nano gear selector | N to 4": 1,
+      "Nano gear selector | N to R": 1,
+      "Left front door": 1,
+      "Left front power window": 2,
+      "Left rear door": 1,
+      "Left rear manual window": 2,
+      "Full-width rear bench fold": 1,
+      "Analog gauge full scale test": 1,
+      "Parking brake ratchet apply and release": 2,
+      "Right front door": 1,
+      "Right front power window": 2,
+      "Right rear door": 1,
+      "Right rear manual window": 2,
+      "Single windshield wipe": 3,
+      "Front service bonnet": 1
+    },
+    "images": 66
+  }
+}

@@ -12,10 +12,14 @@ import numpy as np
 import common as C
 from L2_facades import Bucket, Frame, Grid, M, area, clip_rect, planar_uv, ring_of
 from ranwar_mural_sites import reserved_point
+from residential_window_interiors import ROOM_STYLES, RoomBays, room_seed
 
 
 PROTECTED_WAYS = {357472313, 360291657, 1227731049, 255362025}
 FRONTAGE_ROADS = {"Hill Road westbound", "Hill Road eastbound", "St Peter's Road", "Waroda Road east", "Waroda Road west"}
+HOME_ROADS = ("Waroda Road east", "Waroda Road west", "Hill Road westbound",
+              "Hill Road eastbound", "St Peter's Road")
+HOME_ROOM_LIMIT = 90
 
 
 @dataclass(frozen=True)
@@ -33,7 +37,7 @@ class Panel:
         return Frame(self.center - self.normal * depth, (-nz, nx), (nx, nz))
 
 
-def pane_faces(objects, prefix):
+def pane_faces(objects, prefix, min_width=1.0):
     """The pinned layer builds each panel as one independent vertical quad."""
     for actor in objects:
         if not actor.name.startswith(prefix):
@@ -49,7 +53,7 @@ def pane_faces(objects, prefix):
             if len(low) != 2:
                 continue
             width = (low[0] - low[1]).length
-            if width < 1.0:
+            if width < min_width:
                 continue
             cx, cy = sum(point.x for point in points) / 4, sum(point.y for point in points) / 4
             normal = (normal_transform @ face.normal).normalized()
@@ -98,8 +102,8 @@ def wall_index(scene, originals):
     return index
 
 
-def exact_wall(pane, index):
-    center = pane.center - pane.normal * 0.02
+def exact_wall(pane, index, offset=0.02):
+    center = pane.center - pane.normal * offset
     for shell, building, ring, start, tangent, normal, length in index.near(*center, 0.07):
         along = (center - start) @ tangent
         if abs((center - start) @ normal) > 0.018 or normal @ pane.normal < 0.995:
@@ -202,6 +206,98 @@ def remove_panels(removals):
         bm.free()
 
 
+def fit_furnished_homes(originals, walls, keep_out, clearance, edited_shells, removals):
+    """Fit only backed residential apertures outside road and playable-room clearances."""
+    rooms = RoomBays()
+    facades = Grid(2.0)
+    for backing in pane_faces(originals, "L2_frames_and_balconies_", min_width=.78):
+        facades.add(backing, *backing.center, *backing.center)
+    public = C.access_points({"public_shop_door", "scheduled_bank_door", "landmark_door"})
+    public_ways = {point["owner"] for point in public}
+    public_xz = np.asarray([(point["x"], point["z"]) for point in public] +
+                           [(74, -70), (127.49, -470.83), (115.38, -286.79), (-41.65, -104.55)])
+    capped_ways = {actor.get("osm_way") for actor in originals if actor.name.startswith("V1_RoadEdge_")}
+    roads = [(name, [(path, half) for (path, _), half, path_name in zip(
+        keep_out.paths, keep_out.path_half_widths, keep_out.path_names, strict=True) if path_name == name])
+             for name in HOME_ROADS]
+    window_offset = .065
+    candidates = defaultdict(list)
+    for pane in pane_faces(originals, "L2_window_glass_", min_width=.72):
+        if not (.62 <= pane.bottom and .85 <= pane.top - pane.bottom <= 1.9
+                and pane.width <= 2.4 and pane.index not in removals.get(pane.actor, ())):
+            continue
+        wall = exact_wall(pane, walls, offset=window_offset)
+        if wall is None:
+            continue
+        shell, building, ring, center = wall
+        way = building["way"]
+        if (way in capped_ways or way in public_ways or building["type"] not in {"T1", "T2", "T3", "T4"}
+                or not building.get("in_game") or pane.top > building["h"] - .32
+                or np.linalg.norm(public_xz - center, axis=1).min() < 14.0
+                or reserved_point(*pane.center, pane.bottom) or inside_clearance(pane, clearance)):
+            continue
+        road = next((name for name, paths in roads if facing_drive(pane, keep_out, paths)), None)
+        if road is None:
+            continue
+        backing = next((panel for panel in facades.near(*pane.center, .04)
+                        if abs(panel.width - pane.width - .16) < .012
+                        and abs(panel.bottom - pane.bottom + .08) < .008
+                        and abs(panel.top - pane.top - .08) < .008
+                        and panel.normal @ pane.normal > .995
+                        and np.linalg.norm(panel.center - pane.center) < .012), None)
+        if backing is None:
+            continue
+        frame = pane.frame(window_offset)
+        frame.o = center
+        along = np.asarray(frame.t)
+        half = pane.width / 2 + .27
+        d = next((depth for depth in (1.75, 1.42, 1.15) if all(
+            C.inside(center + along * station - pane.normal * setback, ring)
+            for station in (-half, 0.0, half) for setback in (.10, depth * .55, depth + .03)
+        )), None)
+        if d is None:
+            continue
+        frontage = np.array([center + along * station + pane.normal * depth
+                            for station in (-half, 0.0, half) for depth in (window_offset, -.10, -d)])
+        if keep_out.mask(frontage).any() or any(clearance.contains_point(point) for point in frontage):
+            continue
+        station = float(center @ along)
+        candidates[road].append((room_seed(way, station, pane.bottom), pane, backing, frame, d,
+                                 shell, building, station))
+
+    # Interleave the roads so a dense apartment block cannot use the district budget.
+    queues = [iter(sorted(candidates[name], key=lambda entry: entry[0])) for name in HOME_ROADS]
+    fitted = defaultdict(list)
+    while queues and len(rooms.records) < HOME_ROOM_LIMIT:
+        active = []
+        for queue in queues:
+            candidate = next(queue, None)
+            if candidate is None:
+                continue
+            active.append(queue)
+            seed, pane, backing, frame, depth, shell, building, station = candidate
+            way = building["way"]
+            previous = fitted[way]
+            if (len(rooms.records) >= HOME_ROOM_LIMIT or len(previous) >= 4
+                    or backing.index in removals.get(backing.actor, ())
+                    or any(abs(pane.bottom - height) < 1.75
+                           and np.linalg.norm(frame.o - center) < (pane.width + width) / 2 + .60
+                           for height, center, width in previous)):
+                continue
+            if shell not in edited_shells:
+                bm = bmesh.new()
+                bm.from_mesh(shell.data)
+                edited_shells[shell] = (bm, building)
+            bm, _ = edited_shells[shell]
+            if cut_wall(bm, shell, frame, pane.width - .018, pane.bottom + .009, pane.top - .009):
+                rooms.add(pane, backing, frame, depth, way, station, (seed >> 12) % len(ROOM_STYLES))
+                previous.append((pane.bottom, frame.o, pane.width))
+                removals[pane.actor].add(pane.index)
+                removals[backing.actor].add(backing.index)
+        queues = active
+    return rooms
+
+
 def enhance_frontages(originals, scene, keep_out, clearance, collection):
     """Return newly built meshes and measured counts without rewriting the pinned blend."""
     room_material = M("shop_room_limewash", (0.63, 0.54, 0.45), 0.90)
@@ -285,6 +381,7 @@ def enhance_frontages(originals, scene, keep_out, clearance, collection):
             closed_count += 1
         removals[pane.actor].add(pane.index)
 
+    home_rooms = fit_furnished_homes(originals, walls, keep_out, clearance, edited_shells, removals)
     for actor, (bm, building) in edited_shells.items():
         bm.normal_update()
         bm.to_mesh(actor.data)
@@ -303,4 +400,7 @@ def enhance_frontages(originals, scene, keep_out, clearance, collection):
         if obj is not None:
             obj["lod"] = 0
             room_meshes.append(obj)
-    return room_meshes, {"recessed_storefronts": shop_count, "closed_shutters": closed_count, "glazed_balconies": balcony_count}
+    homes, home_report = home_rooms.build(collection)
+    room_meshes.extend(homes)
+    return room_meshes, {"recessed_storefronts": shop_count, "closed_shutters": closed_count,
+                         "glazed_balconies": balcony_count, **home_report}

@@ -30,6 +30,7 @@ from ranwar_v1_trees import edge_distance, plant_tree, points_in_ring
 PROFILE_PATH = Path(__file__).with_name("bandra_building_profile.json")
 PROTECTED_WAYS = {357472313, 360291657, 511064344, 1227731049, 255362025, 1019698315}
 SHELL_RE = re.compile(r"^T\d+_\d+(?:_|$)")
+WARODA_REBUILT_GABLE_WAYS = {545339675, 1421889468, 1421889469}
 
 # Additional weathered Bandra plaster materials cloned from mat_L2_wall_cream (zero extra texture memory)
 EXTRA_WALL_TINTS = {
@@ -133,10 +134,13 @@ def apply_real_life_palettes(originals, profiles):
     """Assign each procedural building shell its real-life matched Bandra plaster material."""
     recolored = 0
     for obj in originals:
-        if obj.type != "MESH" or not SHELL_RE.match(obj.name):
+        if obj.type != "MESH":
             continue
         way = obj.get("osm_way")
         if not way or int(way) in PROTECTED_WAYS:
+            continue
+        fitted_waroda_wall = int(way) in WARODA_REBUILT_GABLE_WAYS and obj.name.startswith("V1_RoadEdge_")
+        if not SHELL_RE.match(obj.name) and not fitted_waroda_wall:
             continue
         prof = profiles.get(str(way))
         if not prof:
@@ -440,6 +444,13 @@ def repair_slanted_roof_sides(originals, mats, collection):
                     if out_e.length < 0.2:
                         continue
                     out_e.normalize()
+                    if obj.get("osm_way") in WARODA_REBUILT_GABLE_WAYS:
+                        # Close the eave along the retained tile slope. Individual
+                        # exposed tails look detached across the cut-back frontage.
+                        height = (p_s.z + p_e.z) * .5
+                        add_box(bm_trim, uv_trim, p_s[:2], p_e[:2], out_e[:2],
+                                height - .15, height + .012, -.075, .14, 0)
+                        continue
                     # Repeated exposed Burma-teak rafter tails every 0.68 m projecting cleanly under the clay tile eaves!
                     n_rt = max(3, int(evlen / 0.68))
                     for ri in range(1, n_rt):
@@ -467,6 +478,9 @@ def repair_slanted_roof_sides(originals, mats, collection):
         tmesh.materials.append(mats["ridge_clay"])
         tobj = bpy.data.objects.new("V1_BandraGableVergeTrim", tmesh)
         tobj["bandra_section"] = "architecture"
+        # This trim belongs to the source cottages. Its original extents must
+        # follow the same carriageway cuts as the roof slopes it touches.
+        tobj["clip_to_frontage"] = True
         collection.objects.link(tobj)
         out_objs.append(tobj)
     else:
@@ -799,6 +813,7 @@ def build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, colle
         mesh.materials.append(m)
     kit_obj = bpy.data.objects.new("V1_BandraFacadeKits", mesh)
     kit_obj["bandra_section"] = "near"
+    kit_obj["clip_to_frontage"] = True
     collection.objects.link(kit_obj)
     return [kit_obj], enhanced_buildings, awnings_added, window_bays_added
 

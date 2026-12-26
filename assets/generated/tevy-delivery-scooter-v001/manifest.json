@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "source": {
+    "url": "https://tevy.dev/models/delivery-scooter",
+    "license": "CC0-1.0",
+    "source_member": "Indian-Vehicle-Asset-Intake-2026-12-13/models/scooters/tevy-delivery-scooter/v1/original/delivery-scooter-lod0.glb",
+    "source_sha256": "ab3bd57a502270a66ab9e8a4b7e4ce8b835a2c13ba21c3d4857834eff33fb7ab",
+    "decoded_sha256": "6d6d94a7f32f5c8f9419609cfc2014cbf67f5bbaa6cf26b62d39cf53b5ee3d77"
+  },
+  "parts": {
+    "Body": {
+      "file": "TevyCourierBody.glb",
+      "sha256": "7da4a8a06188891ed78ed7d5682da2651dc4cb6632d5aa6c7ce7e64dd3476d7b",
+      "bytes": 4241092,
+      "triangles": 17033
+    },
+    "Fork": {
+      "file": "TevyCourierFork.glb",
+      "sha256": "9717a46212a9698b6a1e301f54a3f9cb1657dcecbde43f65b03867342b97892e",
+      "bytes": 3874588,
+      "triangles": 6676
+    },
+    "FrontWheel": {
+      "file": "TevyCourierFrontWheel.glb",
+      "sha256": "0d1b463d48f2366a1e6f3f85f38a1d06bc7b6962b8cac8df2ee4f6b7cfb68b1e",
+      "bytes": 3835356,
+      "triangles": 5192
+    },
+    "RearWheel": {
+      "file": "TevyCourierRearWheel.glb",
+      "sha256": "6fdf01e73ddfc989c41c886d6f9fc3d192fc3d3b01a6784c6c85800aa431a268",
+      "bytes": 3816052,
+      "triangles": 4976
+    }
+  },
+  "assembly": {
+    "file": "TevyCourier.glb",
+    "sha256": "b104797aab6f790d714b4ec7e0a2cbaf4a68515050d830c39c01c003a03cceec",
+    "bytes": 5043664,
+    "triangles": 33877
+  },
+  "wheelbase_cm": 130.0,
+  "pivots_cm": {
+    "Body": [
+      0.0,
+      -0.0,
+      0.0
+    ],
+    "Fork": [
+      30.39979,
+      0.0,
+      86.1654
+    ],
+    "FrontWheel": [
+      65.0,
+      1e-05,
+      23.7654
+    ],
+    "RearWheel": [
+      -65.0,
+      -0.0,
+      23.7654
+    ],
+    "CargoLid": [
+      -108.9,
+      -1e-05,
+      131.66541
+    ],
+    "Stand": [
+      -9.4,
+      -10.0,
+      17.1654
+    ]
+  },
+  "steering_axis": [
+    -0.45399,
+    -0.0,
+    0.89101
+  ],
+  "steering_review": {
+    "mesh_sweep_deg": [
+      -34,
+      34
+    ],
+    "nearest_vertex_distance_m": 0.02836,
+    "checked_chassis_tire_contacts": [
+      [
+        -34,
+        0
+      ],
+      [
+        -32,
+        0
+      ],
+      [
+        -30,
+        0
+      ],
+      [
+        -28,
+        0
+      ],
+      [
+        -26,
+        0
+      ],
+      [
+        -24,
+        0
+      ],
+      [
+        -22,
+        0
+      ],
+      [
+        -20,
+        0
+      ],
+      [
+        -18,
+        0
+      ],
+      [
+        -16,
+        0
+      ],
+      [
+        -14,
+        0
+      ],
+      [
+        -12,
+        0
+      ],
+      [
+        -10,
+        0
+      ],
+      [
+        -8,
+        0
+      ],
+      [
+        -6,
+        0
+      ],
+      [
+        -4,
+        0
+      ],
+      [
+        -2,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        12,
+        0
+      ],
+      [
+        14,
+        0
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        18,
+        0
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        24,
+        0
+      ],
+      [
+        26,
+        0
+      ],
+      [
+        28,
+        0
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        32,
+        0
+      ],
+      [
+        34,
+        0
+      ]
+    ]
+  },
+  "front_radius_cm": 23.76539,
+  "rear_radius_cm": 23.76225,
+  "rider_hip_cm": [
+    -31.4,
+    -0.0,
+    88.1654
+  ],
+  "rider_right_grip_cm": [
+    17.7,
+    30.6,
+    108.7654
+  ],
+  "rider_right_grip_inward": [
+    0,
+    -1,
+    0
+  ],
+  "headlamp_fork_offset_cm": [
+    5.10021,
+    -0.0,
+    24.30001
+  ]
+}

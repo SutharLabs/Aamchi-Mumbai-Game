@@ -127,9 +127,9 @@
     },
     "Body": {
       "file": "Body.glb",
-      "sha256": "fc63822a7da0f74b7523868c8f7e81c14f6649f1305a9bc0203b0a207971b422",
-      "bytes": 2320276,
-      "triangles": 10218,
+      "sha256": "ac49756679f24291ea2676e9e64c13ed85c1e23e5e4d29b670d641fa6770fad4",
+      "bytes": 2403360,
+      "triangles": 10220,
       "pivot_gltf_m": [
         0.0,
         0.0,
@@ -145,5 +145,319 @@
   },
   "notes": [
     "Uniformly scaled to a 4.32 m overall length. Original separately authored wheels, chassis and glazing preserved."
-  ]
+  ],
+  "assembly": {
+    "file": "Vehicle.glb",
+    "bytes": 9771660,
+    "sha256": "e68cd0e4a4ea45ab0faaa4cd3396856efecf001ba9c1f9aa80020e65eef0a3f1"
+  },
+  "exterior_paint_review": {
+    "finish": "Forest Green enamel",
+    "source": "https://www.cartrade.com/hindustan-motors-cars/ambassador/colours/ambassador-forest-green-201/",
+    "detail": "The green atlas islands use dielectric enamel. Existing paint color, chrome, rubber and furnishing texels are retained."
+  },
+  "road_instruments": {
+    "max_speed_kph": 140,
+    "speed_needle_pose": {
+      "center_gltf_m": [
+        0.581,
+        1.215225,
+        0.362288
+      ],
+      "tip_gltf_m": [
+        0.581,
+        1.190851,
+        0.330063
+      ],
+      "axis_gltf": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "sweep_degrees_gltf": -255,
+      "width_m": 0.0017,
+      "color_rgb": [
+        0.95,
+        0.8,
+        0.42
+      ]
+    },
+    "fuel_needle_pose": {
+      "center_gltf_m": [
+        0.581,
+        1.212975,
+        0.479303
+      ],
+      "tip_gltf_m": [
+        0.581,
+        1.221951,
+        0.460968
+      ],
+      "axis_gltf": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "sweep_degrees_gltf": -128,
+      "width_m": 0.0014,
+      "color_rgb": [
+        0.93,
+        0.73,
+        0.32
+      ]
+    },
+    "odometer_center_gltf_m": [
+      0.5822,
+      1.197675,
+      0.362288
+    ],
+    "odometer_normal_gltf": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "odometer_up_gltf": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "odometer_color_rgb": [
+      0.79,
+      0.74,
+      0.56
+    ],
+    "odometer_digit_spacing_m": 0.0088,
+    "odometer_glyph_height_m": 0.0094,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 1,
+    "reference": "https://www.youtube.com/watch?v=zBk3DWev7SY"
+  },
+  "driver_hip_unreal_cm": [
+    4.0,
+    41.0,
+    82.0
+  ],
+  "road_load": {
+    "source": "https://sb952effb4c14a0dc.jimcontent.com/download/version/1700345579/module/9690882382/name/Hindustan%20Ambassador%20Specs.pdf#page=2",
+    "basis": "Ambassador Classic 1.5 BS III diesel. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+    "kerb_mass_kg": 1200,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 1159.419,
+    "dry_center_unreal_cm": [
+      13.98338,
+      0.01662,
+      57.95101
+    ],
+    "fuel_capacity_l": 54,
+    "fuel_density_kg_per_l": 0.835,
+    "fuel_center_empty_unreal_cm": [
+      -155,
+      -24,
+      33
+    ],
+    "fuel_center_full_unreal_cm": [
+      -153,
+      -24,
+      44
+    ],
+    "low_fuel_l": 6,
+    "city_km_per_l": 11,
+    "idle_l_per_hour": 0.75,
+    "rider_mass_kg": 75,
+    "rider_center_unreal_cm": [
+      4.0,
+      41.0,
+      97.0
+    ],
+    "front_drive_share": 0.0,
+    "front_brake_share": 0.64,
+    "has_front_abs": false,
+    "has_rear_abs": false,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast iron": 7200,
+      "aluminium": 2700,
+      "rubber": 1150,
+      "glass": 2500,
+      "ABS": 1050,
+      "polyurethane foam": 65,
+      "polyethylene": 950,
+      "copper": 8960,
+      "lead": 11340,
+      "oil and coolant": 1000
+    },
+    "components": [
+      {
+        "assembly": "engine and transmission",
+        "mass_kg": 226.203357,
+        "center_unreal_cm": [
+          116,
+          1,
+          57
+        ],
+        "materials": [
+          "cast iron",
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "body structure, floor and exterior steel",
+        "mass_kg": 380.386811,
+        "center_unreal_cm": [
+          -7,
+          0,
+          58
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "doors, tailgate and exterior glass",
+        "mass_kg": 139.982346,
+        "center_unreal_cm": [
+          -22,
+          0,
+          94
+        ],
+        "materials": [
+          "steel",
+          "glass",
+          "rubber",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "front axle, suspension, steering and brakes",
+        "mass_kg": 79.120457,
+        "center_unreal_cm": [
+          126,
+          0,
+          32
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear axle, suspension and brakes",
+        "mass_kg": 87.235375,
+        "center_unreal_cm": [
+          -126,
+          0,
+          34
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "front wheels and tires",
+        "mass_kg": 33.474039,
+        "center_unreal_cm": [
+          126,
+          0,
+          33
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear wheels and tires",
+        "mass_kg": 33.474039,
+        "center_unreal_cm": [
+          -126,
+          0,
+          33
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "seats, dashboard and cabin trim",
+        "mass_kg": 93.321564,
+        "center_unreal_cm": [
+          -29,
+          0,
+          78
+        ],
+        "materials": [
+          "steel",
+          "polyurethane foam",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "fuel tank shell, pump and straps",
+        "mass_kg": 11.158013,
+        "center_unreal_cm": [
+          -153,
+          -24,
+          44
+        ],
+        "materials": [
+          "steel",
+          "polyethylene",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "battery, lamps and wiring",
+        "mass_kg": 18.258567,
+        "center_unreal_cm": [
+          123,
+          -28,
+          65
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "ABS",
+          "glass"
+        ]
+      },
+      {
+        "assembly": "radiator, cooling, intake and exhaust",
+        "mass_kg": 37.531499,
+        "center_unreal_cm": [
+          53,
+          6,
+          36
+        ],
+        "materials": [
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "spare wheel, cargo deck or vehicle tools",
+        "mass_kg": 19.272932,
+        "center_unreal_cm": [
+          -160,
+          18,
+          55
+        ],
+        "materials": [
+          "steel",
+          "rubber"
+        ]
+      }
+    ]
+  }
 }

@@ -12,6 +12,9 @@ const DEFAULT_RIDER_MASS_KG := 75.0
 const WHEELBASE_M := 1.260
 const FRONT_RADIUS_M := 0.2334 # 90/90-12
 const REAR_RADIUS_M := 0.217 # 90/100-10
+const CASTER := deg_to_rad(27.5)
+const TRAIL_M := 0.072
+const STEERING_LOCK := deg_to_rad(44.939558)
 const PEAK_TORQUE_NM := 8.79
 const PEAK_TORQUE_RPM := 5250.0
 const PEAK_POWER_W := 5730.0
@@ -33,6 +36,46 @@ const _AIR_DRAG := (_WHEEL_POWER_W / MAX_SPEED_MPS - _REFERENCE_MASS_KG * _GRAVI
 const _BRAKE_FORCE_N := _REFERENCE_MASS_KG * 4.97
 const _COAST_DRAG_N := 14.0
 const _PADDLE_ACCEL_MPS2 := 1.15
+const _CASTER_SIN := sin(CASTER)
+const _CASTER_COS := cos(CASTER)
+
+
+static func wheel_road_angle(shaft: float) -> float:
+	# The wheel plane meets the road perpendicular to the projected axle.
+	return atan2(_CASTER_COS * sin(shaft), cos(shaft))
+
+
+static func front_contact(shaft: float) -> Vector2:
+	# Coordinates forward and right of the chassis midpoint. Rotate the hub
+	# around the caster axis, then find the lowest point of the tilted tyre.
+	var sweep := sin(shaft)
+	var axle := Vector3(-_CASTER_COS * sweep, cos(shaft), -_CASTER_SIN * sweep)
+	var hub_offset := FRONT_RADIUS_M * _CASTER_SIN - TRAIL_M * _CASTER_COS
+	var tyre_offset := FRONT_RADIUS_M * axle.z / Vector2(axle.x, axle.y).length()
+	return Vector2(
+		WHEELBASE_M * 0.5 + hub_offset * _CASTER_COS * (axle.y - 1.0) + tyre_offset * axle.x,
+		hub_offset * sweep + tyre_offset * axle.y)
+
+
+static func turn_curvature(shaft: float, contact: Vector2) -> float:
+	# The instantaneous centre lies on the rear axle and the front tyre normal.
+	var heading := wheel_road_angle(shaft)
+	return sin(heading) / ((contact.x + WHEELBASE_M * 0.5) * cos(heading) + contact.y * sin(heading))
+
+
+static func steering_limit(speed: float, lean_accel: float) -> float:
+	var speed_squared := speed * speed
+	if speed_squared * turn_curvature(STEERING_LOCK, front_contact(STEERING_LOCK)) <= lean_accel:
+		return STEERING_LOCK
+	var low := 0.0
+	var high := STEERING_LOCK
+	for step in range(14):
+		var shaft := (low + high) * 0.5
+		if speed_squared * turn_curvature(shaft, front_contact(shaft)) > lean_accel:
+			high = shaft
+		else:
+			low = shaft
+	return low
 
 
 static func step_longitudinal_speed(

@@ -21,19 +21,19 @@
       1
     ]
   },
+  "engine": "4.7.2-stable (official)",
   "max_angular_delta_deg": {
     "Ride": {
-      "FrontWheel": 177.758596470547,
-      "RearWheel": 179.248779822903
+      "FrontWheel": 178.661629441092,
+      "RearWheel": 175.898408110472
     },
     "Steering": {
-      "Steer": 30.0000076650152
+      "Steer": 44.9395540780845
     },
     "Underseat": {
       "Seat": 56.9999947559803
     }
   },
   "meshes": 5,
-  "sha256": "daadd7f3564f4694932ad7b5735fc50367fc4eec0a2061ac82a9da84f440a631",
-  "engine": "Godot 4.7.2 stable headless"
+  "sha256": "99b55d8719594d2a6c2c4e1adf43ac14d5f6c89c880458b0378d04266d39c825"
 }

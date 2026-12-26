@@ -1,0 +1,19 @@
+00:04.984  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\green-cargo-maxima-c\original\CargoRickshaw.blend"
+00:05.625  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\green-cargo-maxima-c\revised.blend"
+BlenderMCP addon registered
+{
+  "right_door_peak_inward_depth_mm": 6.66,
+  "compared_vertex_count": 9641,
+  "compared_source": "original/CargoRickshaw.blend",
+  "left_door_geometry_preserved": true,
+  "other_original_components_geometry_preserved": [
+    "CargoRickshawFork",
+    "CargoRickshawLoad",
+    "CargoRickshawTailgate",
+    "CargoRickshawWiperFront"
+  ]
+}
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

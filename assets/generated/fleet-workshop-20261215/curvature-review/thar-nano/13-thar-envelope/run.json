@@ -1,0 +1,18 @@
+{
+  "run": "13-thar-envelope",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\08-thar-seating-qa\\Vehicle.blend",
+  "changes": [
+    {
+      "per_side_body_envelope_adjustment_mm": {
+        "-1": 5.797,
+        "1": 0.221
+      },
+      "mirror_assemblies_added": 2,
+      "result": "Verified the painted-body span separately from the added rounded exterior mirrors."
+    }
+  ],
+  "review_view": "front",
+  "render": "review.png",
+  "duration_seconds": 91.47
+}

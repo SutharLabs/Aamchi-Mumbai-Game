@@ -1,0 +1,914 @@
+{
+  "model": "electric-ac",
+  "geometry_changed": true,
+  "before": {
+    "tested_mounts": 25,
+    "unmeasured": [],
+    "unsupported": [
+      {
+        "name": "Seat pedestal frame foot 1",
+        "position_m": [
+          -3.10908579826355,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame foot 2",
+        "position_m": [
+          -2.7400002479553223,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.001 foot 1",
+        "position_m": [
+          -3.10908579826355,
+          0.7926665544509888,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.001 foot 2",
+        "position_m": [
+          -2.7400002479553223,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.004 foot 1",
+        "position_m": [
+          -1.2551193237304688,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.004 foot 2",
+        "position_m": [
+          -1.0431299209594727,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.005 foot 1",
+        "position_m": [
+          -1.2551193237304688,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.005 foot 2",
+        "position_m": [
+          -1.0431299209594727,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.006 foot 1",
+        "position_m": [
+          -0.5877453684806824,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.006 foot 2",
+        "position_m": [
+          -0.3757559657096863,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.007 foot 1",
+        "position_m": [
+          -0.5877453684806824,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.007 foot 2",
+        "position_m": [
+          -0.3757559657096863,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.008 foot 1",
+        "position_m": [
+          1.3751194477081299,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.008 foot 2",
+        "position_m": [
+          1.600000262260437,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.009 foot 1",
+        "position_m": [
+          1.3751194477081299,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.009 foot 2",
+        "position_m": [
+          1.600000262260437,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Electric operator adjustable seat base",
+        "position_m": [
+          3.20220947265625,
+          -0.6380000114440918,
+          0.8299999833106995
+        ],
+        "deck_m": 0.65,
+        "driver": true,
+        "support_top_m": 0.65,
+        "gap_mm": 180.0
+      }
+    ],
+    "mounts": [
+      {
+        "name": "Seat pedestal frame foot 1",
+        "position_m": [
+          -3.10908579826355,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame foot 2",
+        "position_m": [
+          -2.7400002479553223,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.001 foot 1",
+        "position_m": [
+          -3.10908579826355,
+          0.7926665544509888,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.001 foot 2",
+        "position_m": [
+          -2.7400002479553223,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.002 foot 1",
+        "position_m": [
+          -2.06000018119812,
+          -0.7926666140556335,
+          0.9866821765899658
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.9983,
+        "gap_mm": -11.61
+      },
+      {
+        "name": "Seat pedestal frame.002 foot 2",
+        "position_m": [
+          -1.7899998426437378,
+          -0.7926666140556335,
+          0.9864534139633179
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.9983,
+        "gap_mm": -11.84
+      },
+      {
+        "name": "Seat pedestal frame.003 foot 1",
+        "position_m": [
+          -2.06000018119812,
+          0.7926665544509888,
+          0.9866821765899658
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.9983,
+        "gap_mm": -11.61
+      },
+      {
+        "name": "Seat pedestal frame.003 foot 2",
+        "position_m": [
+          -1.7899998426437378,
+          0.7926665544509888,
+          0.9864534139633179
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.9983,
+        "gap_mm": -11.84
+      },
+      {
+        "name": "Seat pedestal frame.004 foot 1",
+        "position_m": [
+          -1.2551193237304688,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.004 foot 2",
+        "position_m": [
+          -1.0431299209594727,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.005 foot 1",
+        "position_m": [
+          -1.2551193237304688,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.005 foot 2",
+        "position_m": [
+          -1.0431299209594727,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.006 foot 1",
+        "position_m": [
+          -0.5877453684806824,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.006 foot 2",
+        "position_m": [
+          -0.3757559657096863,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.007 foot 1",
+        "position_m": [
+          -0.5877453684806824,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.007 foot 2",
+        "position_m": [
+          -0.3757559657096863,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.008 foot 1",
+        "position_m": [
+          1.3751194477081299,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.008 foot 2",
+        "position_m": [
+          1.600000262260437,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.009 foot 1",
+        "position_m": [
+          1.3751194477081299,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 37.11
+      },
+      {
+        "name": "Seat pedestal frame.009 foot 2",
+        "position_m": [
+          1.600000262260437,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.65,
+        "gap_mm": 35.03
+      },
+      {
+        "name": "Seat pedestal frame.010 foot 1",
+        "position_m": [
+          2.180000066757202,
+          -0.7926666140556335,
+          0.9874122142791748
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.99906,
+        "gap_mm": -11.64
+      },
+      {
+        "name": "Seat pedestal frame.010 foot 2",
+        "position_m": [
+          2.450000286102295,
+          -0.7926666140556335,
+          0.9871834516525269
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.99906,
+        "gap_mm": -11.87
+      },
+      {
+        "name": "Seat pedestal frame.011 foot 1",
+        "position_m": [
+          2.180000066757202,
+          0.7926665544509888,
+          0.9874122142791748
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.99906,
+        "gap_mm": -11.64
+      },
+      {
+        "name": "Seat pedestal frame.011 foot 2",
+        "position_m": [
+          2.450000286102295,
+          0.7926665544509888,
+          0.9871834516525269
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.99906,
+        "gap_mm": -11.87
+      },
+      {
+        "name": "Electric operator adjustable seat base",
+        "position_m": [
+          3.20220947265625,
+          -0.6380000114440918,
+          0.8299999833106995
+        ],
+        "deck_m": 0.65,
+        "driver": true,
+        "support_top_m": 0.65,
+        "gap_mm": 180.0
+      }
+    ]
+  },
+  "after": {
+    "tested_mounts": 25,
+    "unmeasured": [],
+    "unsupported": [],
+    "mounts": [
+      {
+        "name": "Seat pedestal frame foot 1",
+        "position_m": [
+          -3.10908579826355,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69461,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame foot 2",
+        "position_m": [
+          -2.7400002479553223,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69253,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.001 foot 1",
+        "position_m": [
+          -3.10908579826355,
+          0.7926665544509888,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69461,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.001 foot 2",
+        "position_m": [
+          -2.7400002479553223,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69253,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.002 foot 1",
+        "position_m": [
+          -2.06000018119812,
+          -0.7926666140556335,
+          0.9866821765899658
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.9983,
+        "gap_mm": -11.61
+      },
+      {
+        "name": "Seat pedestal frame.002 foot 2",
+        "position_m": [
+          -1.7899998426437378,
+          -0.7926666140556335,
+          0.9864534139633179
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.9983,
+        "gap_mm": -11.84
+      },
+      {
+        "name": "Seat pedestal frame.003 foot 1",
+        "position_m": [
+          -2.06000018119812,
+          0.7926665544509888,
+          0.9866821765899658
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.9983,
+        "gap_mm": -11.61
+      },
+      {
+        "name": "Seat pedestal frame.003 foot 2",
+        "position_m": [
+          -1.7899998426437378,
+          0.7926665544509888,
+          0.9864534139633179
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.9983,
+        "gap_mm": -11.84
+      },
+      {
+        "name": "Seat pedestal frame.004 foot 1",
+        "position_m": [
+          -1.2551193237304688,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69461,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.004 foot 2",
+        "position_m": [
+          -1.0431299209594727,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69253,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.005 foot 1",
+        "position_m": [
+          -1.2551193237304688,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69461,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.005 foot 2",
+        "position_m": [
+          -1.0431299209594727,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69253,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.006 foot 1",
+        "position_m": [
+          -0.5877453684806824,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69461,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.006 foot 2",
+        "position_m": [
+          -0.3757559657096863,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69253,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.007 foot 1",
+        "position_m": [
+          -0.5877453684806824,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69461,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.007 foot 2",
+        "position_m": [
+          -0.3757559657096863,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69253,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.008 foot 1",
+        "position_m": [
+          1.3751194477081299,
+          -0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69461,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.008 foot 2",
+        "position_m": [
+          1.600000262260437,
+          -0.7926666140556335,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69253,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.009 foot 1",
+        "position_m": [
+          1.3751194477081299,
+          0.7926666140556335,
+          0.6871108412742615
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69461,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.009 foot 2",
+        "position_m": [
+          1.600000262260437,
+          0.7926665544509888,
+          0.6850311756134033
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.69253,
+        "gap_mm": -7.5
+      },
+      {
+        "name": "Seat pedestal frame.010 foot 1",
+        "position_m": [
+          2.180000066757202,
+          -0.7926666140556335,
+          0.9874122142791748
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.99906,
+        "gap_mm": -11.64
+      },
+      {
+        "name": "Seat pedestal frame.010 foot 2",
+        "position_m": [
+          2.450000286102295,
+          -0.7926666140556335,
+          0.9871834516525269
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.99906,
+        "gap_mm": -11.87
+      },
+      {
+        "name": "Seat pedestal frame.011 foot 1",
+        "position_m": [
+          2.180000066757202,
+          0.7926665544509888,
+          0.9874122142791748
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.99906,
+        "gap_mm": -11.64
+      },
+      {
+        "name": "Seat pedestal frame.011 foot 2",
+        "position_m": [
+          2.450000286102295,
+          0.7926665544509888,
+          0.9871834516525269
+        ],
+        "deck_m": 0.65,
+        "driver": false,
+        "support_top_m": 0.99906,
+        "gap_mm": -11.87
+      },
+      {
+        "name": "Electric operator adjustable seat base",
+        "position_m": [
+          3.20220947265625,
+          -0.6380000114440918,
+          0.8299999833106995
+        ],
+        "deck_m": 0.65,
+        "driver": true,
+        "support_top_m": 0.84,
+        "gap_mm": -10.0
+      }
+    ]
+  },
+  "repaired": [
+    {
+      "mount": "Seat pedestal frame foot 1",
+      "prior_gap_mm": 37.11,
+      "part": "Seat support extension - fitted pedestal sleeve"
+    },
+    {
+      "mount": "Seat pedestal frame foot 2",
+      "prior_gap_mm": 35.03,
+      "part": "Seat support extension - fitted pedestal sleeve.001"
+    },
+    {
+      "mount": "Seat pedestal frame.001 foot 1",
+      "prior_gap_mm": 37.11,
+      "part": "Seat support extension - fitted pedestal sleeve.002"
+    },
+    {
+      "mount": "Seat pedestal frame.001 foot 2",
+      "prior_gap_mm": 35.03,
+      "part": "Seat support extension - fitted pedestal sleeve.003"
+    },
+    {
+      "mount": "Seat pedestal frame.004 foot 1",
+      "prior_gap_mm": 37.11,
+      "part": "Seat support extension - fitted pedestal sleeve.004"
+    },
+    {
+      "mount": "Seat pedestal frame.004 foot 2",
+      "prior_gap_mm": 35.03,
+      "part": "Seat support extension - fitted pedestal sleeve.005"
+    },
+    {
+      "mount": "Seat pedestal frame.005 foot 1",
+      "prior_gap_mm": 37.11,
+      "part": "Seat support extension - fitted pedestal sleeve.006"
+    },
+    {
+      "mount": "Seat pedestal frame.005 foot 2",
+      "prior_gap_mm": 35.03,
+      "part": "Seat support extension - fitted pedestal sleeve.007"
+    },
+    {
+      "mount": "Seat pedestal frame.006 foot 1",
+      "prior_gap_mm": 37.11,
+      "part": "Seat support extension - fitted pedestal sleeve.008"
+    },
+    {
+      "mount": "Seat pedestal frame.006 foot 2",
+      "prior_gap_mm": 35.03,
+      "part": "Seat support extension - fitted pedestal sleeve.009"
+    },
+    {
+      "mount": "Seat pedestal frame.007 foot 1",
+      "prior_gap_mm": 37.11,
+      "part": "Seat support extension - fitted pedestal sleeve.010"
+    },
+    {
+      "mount": "Seat pedestal frame.007 foot 2",
+      "prior_gap_mm": 35.03,
+      "part": "Seat support extension - fitted pedestal sleeve.011"
+    },
+    {
+      "mount": "Seat pedestal frame.008 foot 1",
+      "prior_gap_mm": 37.11,
+      "part": "Seat support extension - fitted pedestal sleeve.012"
+    },
+    {
+      "mount": "Seat pedestal frame.008 foot 2",
+      "prior_gap_mm": 35.03,
+      "part": "Seat support extension - fitted pedestal sleeve.013"
+    },
+    {
+      "mount": "Seat pedestal frame.009 foot 1",
+      "prior_gap_mm": 37.11,
+      "part": "Seat support extension - fitted pedestal sleeve.014"
+    },
+    {
+      "mount": "Seat pedestal frame.009 foot 2",
+      "prior_gap_mm": 35.03,
+      "part": "Seat support extension - fitted pedestal sleeve.015"
+    },
+    {
+      "mount": "Electric operator adjustable seat base",
+      "prior_gap_mm": 180.0,
+      "part": "Fitted mounting pedestal - driver suspension"
+    }
+  ],
+  "triangles": 149301,
+  "animation_curves_preserved": true,
+  "glb_sha256": "004dde5e56bb35802b5bcca794c0e3bab57b3683b209e9bfc96a768c66ef1b12",
+  "body_sha256": "db7a711415c10905c5d835404de4b69fb581298126d0fd7d360026c97b3b8429"
+}

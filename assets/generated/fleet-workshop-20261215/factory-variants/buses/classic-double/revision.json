@@ -1,0 +1,13 @@
+{
+  "model": "classic-double",
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\curvature-review\\bus-wheel-housings\\10-final-seams\\classic-double\\WheelHousings.blend",
+  "appearance_slots": {
+    "paint": "classic-double / red",
+    "wheel_geometry": "Four independent wheel pivot assemblies",
+    "wrap": "Removable body overlays using the existing body UV maps"
+  },
+  "boarding": "open rear platform",
+  "operations": [
+    "opposed windscreen wipers"
+  ]
+}

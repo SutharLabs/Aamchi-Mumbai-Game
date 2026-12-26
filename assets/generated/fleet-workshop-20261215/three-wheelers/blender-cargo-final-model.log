@@ -1,0 +1,3255 @@
+00:17.047  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\green-cargo-maxima-c\original\CargoRickshaw.blend"
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+RIGHT CARGO DOOR depression 6.66 mm
+Info: Saved as "revised.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+01:03:25 | INFO: Starting glTF 2.0 export
+01:03:25 | INFO: Extracting primitive: 00218
+01:03:25 | INFO: Primitives created: 1
+01:03:25 | INFO: Extracting primitive: Accessory switch cap
+01:03:25 | INFO: Primitives created: 1
+01:03:25 | INFO: Extracting primitive: Accessory switch cap.001
+01:03:25 | INFO: Primitives created: 1
+01:03:25 | INFO: Extracting primitive: Accessory switch cap.002
+01:03:25 | INFO: Primitives created: 1
+01:03:25 | INFO: Extracting primitive: Accessory switch slot
+01:03:25 | INFO: Primitives created: 1
+01:03:25 | INFO: Extracting primitive: Accessory switch slot.001
+01:03:25 | INFO: Primitives created: 1
+01:03:25 | INFO: Extracting primitive: Accessory switch slot.002
+01:03:25 | INFO: Primitives created: 1
+01:03:25 | INFO: Extracting primitive: Amber lens rib
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.003
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.004
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.005
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.006
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.007
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.008
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.009
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.010
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber lens rib.011
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber signal lens
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Amber signal lens.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Analog speedometer bezel
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Analog speedometer needle
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Angled sill below forward opening
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Angled sill below forward opening.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bearing hub
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bearing hub.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bearing hub.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.003
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.004
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.005
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.006
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.007
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.008
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.009
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.010
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.011
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.012
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.013
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.014
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.015
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.016
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.017
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.018
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.019
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.020
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.021
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.022
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.023
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.024
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.025
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.026
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.027
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.028
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.029
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.030
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.031
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.032
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.033
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.034
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.035
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.036
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.037
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.038
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.039
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.040
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.041
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.042
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Bed paint abrasion.043
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Black door handle grip
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Black door handle grip.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Brake master cylinder lower bracket
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Brake pedal molded grip rib
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Brake pedal molded grip rib.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Brake pedal molded grip rib.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Brake pedal molded grip rib.003
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.003
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.004
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.005
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.006
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.007
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab convex mirror housing
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab convex mirror housing.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab door visible shut line
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab door visible shut line.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab lock cylinder
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab lock cylinder.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab mirror glass
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab mirror glass.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab nose return ahead of the door
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab nose return ahead of the door.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab rear bulkhead
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab rear inner trim pad
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab step end cap
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab step end cap.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab threshold step pad
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab threshold step pad.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Cab-top fairing front skin
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: CargoRickshawWheelFL radial rubber
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: CargoRickshawWheelFL steel rim
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: CargoRickshawWheelRL radial rubber
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: CargoRickshawWheelRL steel rim
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: CargoRickshawWheelRR radial rubber
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: CargoRickshawWheelRR steel rim
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Centre steering handlebar
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Charcoal speedometer dial
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Commercial plate bracket
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.003
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.004
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.005
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.006
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.007
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.008
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous cage side rail.009
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Continuous windshield rubber compression seal
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Convex clear lens
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Convex clear lens.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Convex front glazing
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.003
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.004
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.005
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.006
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.007
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.008
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash defrost air slot.009
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash retainment washer
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dash retainment washer.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dashboard fastener
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dashboard fastener.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dashboard reverse pull rod
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dashboard tell-tale
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dashboard tell-tale.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Dashboard tell-tale.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Deck anti-slip stamped channel
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Deck anti-slip stamped channel.001
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Deck anti-slip stamped channel.002
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Deck anti-slip stamped channel.003
+01:03:26 | INFO: Primitives created: 1
+01:03:26 | INFO: Extracting primitive: Deck anti-slip stamped channel.004
+01:03:26 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.005
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.006
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.007
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.008
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.009
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.010
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.011
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.012
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.013
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deck anti-slip stamped channel.014
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deep shaped headlamp reflector
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deep shaped headlamp reflector.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deflector short mount
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Deflector short mount.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Driver floor and step-through
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Driver lower door storage pocket
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Driver lower door storage pocket.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Driver seat cushion
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side end clasp
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side end clasp.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side folded hinge plate
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side folded hinge plate.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side folded hinge plate.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side folded hinge plate.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side folded hinge plate.004
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side folded hinge plate.005
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side folded hinge plate.006
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Drop-side folded hinge plate.007
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside rolled top edge
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside rolled top edge.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.004
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.005
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.006
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.007
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.008
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dropside U-post.009
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dry corrugated carton edge
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dry corrugated carton edge.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dry corrugated carton edge.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dry corrugated carton edge.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dry corrugated carton edge.004
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dry corrugated carton edge.005
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dry corrugated carton edge.006
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Dry corrugated carton edge.007
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Electrical cover screw pad
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Electrical cover screw pad.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Exposed door hinge leaf
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Exposed door hinge leaf.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Exposed door hinge leaf.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Exposed door hinge leaf.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Exposed front brake drum left
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed inner corner scuff plate
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed inner corner scuff plate.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed rear bumper and plate carrier
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed rear hinge bracket
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed rear hinge bracket.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed rear hinge bracket.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed rear hinge pin
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed rear hinge pin.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed rear hinge pin.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed tailgate catch
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Fixed tailgate catch.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Flexible rear wheel splash guard
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Flexible rear wheel splash guard.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Floor plate return at the cab nose
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Floor plate return at the cab nose.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Folded carton tape end
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Folded carton tape end.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Folded carton tape end.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Folded carton tape end.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Folded carton tape end.004
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Folded carton tape end.005
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Folded carton tape end.006
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Folded carton tape end.007
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Footwell lower electrical cover
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Formed inner door backing
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Formed inner door backing.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Forward shaped sash rubber seal
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Forward shaped sash rubber seal.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front brake backing plate bolt
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front brake backing plate bolt.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front brake backing plate bolt.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front brake backing plate bolt.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front brake hose
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front commercial plate
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front door lower sash rail
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front door lower sash rail.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front door sliding pane in its open position
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front door sliding pane in its open position.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front hydraulic casing
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front steel headboard
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Front swingarm
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Full-width drop tailgate
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge glare brow
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.004
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.005
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.006
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.007
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.008
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.009
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gauge graduation.010
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Gear cable channel at floor
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Green front mudguard
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Green front mudguard folded lip
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Green front mudguard folded lip.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Hand-tied cross-hitch rope
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Hand-tied cross-hitch rope.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Hand-tied cross-hitch rope.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Hand-tied cross-hitch rope.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Hand-tied cross-hitch rope.004
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Hand-tied cross-hitch rope.005
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Handle grip ribbing
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Handle grip ribbing.001
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Handle grip ribbing.002
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Handle grip ribbing.003
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Handle grip ribbing.004
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Handle grip ribbing.005
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Handle grip ribbing.006
+01:03:27 | INFO: Primitives created: 1
+01:03:27 | INFO: Extracting primitive: Handle grip ribbing.007
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.008
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.009
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.010
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.011
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.012
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.013
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.014
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.015
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.016
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handle grip ribbing.017
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handlebar switchgear housing
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Handlebar switchgear housing.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Horizontal rear window sill
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Horizontal rear window sill.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Ignition key slot
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Indicator plinth
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Indicator plinth.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inner tailgate floor lip
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset dropside pan
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset dropside pan.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset dropside pan.002
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset dropside pan.003
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset dropside pan.004
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset dropside pan.005
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset dropside pan.006
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset dropside pan.007
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset stainless window runner
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset stainless window runner.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset stainless window runner.002
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inset stainless window runner.003
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inside pressed door card
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Inside pressed door card.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Instrument binnacle
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Instrument ignition barrel
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Interior latch pivot
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Interior latch pivot.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Interior metal release lever
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Interior metal release lever.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Isolation mat
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Left hand clutch lever
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Left twist shifter
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Lift-to-release latch
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Lift-to-release latch.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Loading deck
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Lower door gap
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Lower door gap.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Main pressed chassis rail
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: MH 02 · AMG
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: MH 02 · AMG.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Molded dashboard close to the windscreen
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Molded interior pull handle
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Molded interior pull handle.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.002
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.003
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.004
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.005
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.006
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.007
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.008
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.009
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.010
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.011
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.012
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.013
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.014
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.015
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.016
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.017
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Odometer inset
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.002
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.003
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.004
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.005
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.006
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.007
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.008
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.009
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.010
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Off-white torn tie strip.011
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Offset windshield wiper arm
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Open rack top crossbar 0
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Open rack top crossbar 1
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Padded interior headlining
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Painted sill bead
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Painted windshield pillar seam
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Painted windshield pillar seam.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Parcel tape across top flap
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Parcel tape across top flap.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Parcel tape across top flap.002
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Parcel tape across top flap.003
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Parking brake grip
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Parking brake lever
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.001
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.002
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.003
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.004
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.005
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.006
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.007
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.008
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.009
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.010
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.011
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.012
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed entry step anti-slip pad.013
+01:03:28 | INFO: Primitives created: 1
+01:03:28 | INFO: Extracting primitive: Pressed lower cab door
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Pressed steel dropside blank
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Pressed steel dropside blank.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Pressed wheel edge
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Pressed wheel edge.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Pressed wheel edge.002
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Pressed wheel edge.003
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Pressed wheel edge.004
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Pressed wheel edge.005
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack central front headstock post
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack front headstock spreader
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack front headstock spreader.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack front headstock spreader.002
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack front headstock spreader.003
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack front headstock spreader.004
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.002
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.003
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.004
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.005
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.006
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.007
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.008
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.009
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.010
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.011
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.012
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.013
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.014
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.015
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.016
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.017
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.018
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.019
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.020
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.021
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.022
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.023
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.024
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.025
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.026
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.027
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.028
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.029
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.030
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.031
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.032
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.033
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.034
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.035
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.036
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.037
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.038
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.039
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.040
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.041
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.042
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.043
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.044
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.045
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.046
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.047
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.048
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack rail oxidation at weld.049
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.002
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.003
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.004
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.005
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.006
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.007
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.008
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack vertical square steel upright.009
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.002
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.003
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.004
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.005
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.006
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.007
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.008
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.009
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.010
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.011
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.012
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.013
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.014
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.015
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.016
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.017
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.018
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.019
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.020
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.021
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.022
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.023
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.024
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.025
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.026
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.027
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.028
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.029
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.030
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.031
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.032
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.033
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.034
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.035
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.036
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.037
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.038
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.039
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.040
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.041
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.042
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.043
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.044
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.045
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.046
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.047
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.048
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack weld bolt washer.049
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.002
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.003
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.004
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.005
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.006
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.007
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.008
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rack welded anchor foot.009
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Radiator slot bar
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Radiator slot bar.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Radiator slot bar.002
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Radiator slot bar.003
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Raised header above rear loading opening
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Raised tread relief
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Raised tread relief.001
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Raised tread relief.002
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rear air-cooled drivetrain package
+01:03:29 | INFO: Primitives created: 1
+01:03:29 | INFO: Extracting primitive: Rear amber lens
+01:03:29 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear amber lens.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear cab sight glass
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear cab sight glass gasket
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear cab window pressed outer pillar
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear cab window pressed outer pillar.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear commercial plate
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear cross member
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear drive shaft
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear helical spring
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear helical spring.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp grommet
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp grommet.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.003
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.004
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.005
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.006
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.007
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.008
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.009
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.010
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.011
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.012
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.013
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.014
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.015
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.016
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.017
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.018
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear lamp pressed lens rib.019
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear rounded wheel arch
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear rounded wheel arch folded lip
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear rounded wheel arch folded lip.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear rounded wheel arch folded lip.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear rounded wheel arch folded lip.003
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear rounded wheel arch.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear stop lamp lens
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear stop lamp lens.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear tailgate exterior stamped bead
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear tailgate exterior stamped bead.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear tailgate exterior stamped bead.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear tailgate inside stamped bead
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear tailgate inside stamped bead.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear tailgate inside stamped bead.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear tailgate visibility strip
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear upper cab cross rail
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear window jamb
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rear window jamb.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed bead in the lower door pressing
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed bead in the lower door pressing.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed dash screw
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed dash screw.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed door handle pocket
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed door handle pocket.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed tie-down eye
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed tie-down eye.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed tie-down eye.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed tie-down eye.003
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed tie-down eye.004
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Recessed tie-down eye.005
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Reverse pull knob
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Right brake pedal bent steel arm
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Right foot brake rubber pad
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Pressed lower cab door.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Right twist throttle
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rolled perimeter of the lamp pocket
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rolled perimeter of the lamp pocket.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Roof rail over both sashes
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Roof rail over both sashes.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rounded mudguard leading seam
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rounded off-white cab-top air deflector cheek
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rounded off-white cab-top air deflector cheek.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rounded pressed nose
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rubber seat mounting pad
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Rubber seat mounting pad.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Scuffed cargo carton
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Scuffed cargo carton.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Scuffed cargo carton.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Scuffed cargo carton.003
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sculpted charcoal headlamp surround
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sealed centre bulb
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sealed centre bulb.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Seam around the driver seat back
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Seam around the driver seat back.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Seat cushion edge piping
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Seat riser enclosure
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Shallow seat cushion pleat
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Shallow seat cushion pleat.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Shallow seat cushion pleat.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Shallow seat cushion pleat.003
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Shallow seat cushion pleat.004
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Side diamond access step
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Side diamond access step.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.003
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.004
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.005
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.006
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.007
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.008
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sill paint chip.009
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Slim exposed sliding pane frame
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Slim exposed sliding pane frame.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Sloped pressed steel lining behind the pedals
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Small radiator grille covering
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Soft stitched scuttle edge
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.001
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.002
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.003
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.004
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.005
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.006
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.007
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.008
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.009
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.010
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.011
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.012
+01:03:30 | INFO: Primitives created: 1
+01:03:30 | INFO: Extracting primitive: Stamped dropside horizontal bead.013
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.014
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.015
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.016
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.017
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.018
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.019
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.020
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.021
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.022
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped dropside horizontal bead.023
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped seat slide channel
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped seat slide channel.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stamped upper instrument beam
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steel door hinge pin
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steel door hinge pin.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steel door hinge pin.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steel door hinge pin.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steel mirror arm
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steel mirror arm.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steel roof with a crowned leading edge
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steering column to footwell
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steering control cable
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steering control cable.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steering control cable.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steering control cable.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steering control cable.004
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Steering control cable.005
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.004
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.005
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.006
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.007
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.008
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.009
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.010
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.011
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.012
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.013
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.014
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Step pad molded tread rib.015
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stitched horizontal seat-back pleat
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stitched horizontal seat-back pleat.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stitched horizontal seat-back pleat.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stitched horizontal seat-back pleat.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Stitched horizontal seat-back pleat.004
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.004
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.005
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.006
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.007
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.008
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.009
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.010
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.011
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Sun damage in the enamel.012
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Suspension arm
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Suspension arm.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate latch base
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate latch base.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate moving hinge barrel
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate moving hinge barrel.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate moving hinge barrel.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate rolled top edge
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate swinging hinge strap
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate swinging hinge strap.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tailgate swinging hinge strap.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tall rectangular rear door glazing
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tall rectangular rear door glazing gasket
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tall rectangular rear door glazing gasket.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Tall rectangular rear door glazing.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Taut jute parcel lash
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Taut jute parcel lash.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Thin pressed alloy lamp retainer
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Thin pressed alloy lamp retainer.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Thin weathered deflector edge
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Thin weathered deflector edge.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Thumb switch
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Thumb switch.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.004
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.005
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.006
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.007
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.008
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.009
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.010
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Traction rib.011
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Vinyl driver seat back
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Welded tie-eye backing tab
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Welded tie-eye backing tab.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Welded tie-eye backing tab.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Welded tie-eye backing tab.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Welded tie-eye backing tab.004
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Welded tie-eye backing tab.005
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.004
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.005
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.006
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.007
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.008
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.009
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.010
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel lug.011
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.001
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.002
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.003
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.004
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.005
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.006
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.007
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.008
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.009
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.010
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.011
+01:03:31 | INFO: Primitives created: 1
+01:03:31 | INFO: Extracting primitive: Wheel vent.012
+01:03:31 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.013
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.014
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.015
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.016
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.017
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.018
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.019
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.020
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.021
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.022
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wheel vent.023
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Window division pressed steel
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Window division pressed steel.001
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wiper rubber contact edge
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wiper spindle
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wiper spring support frame
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wrapped front A-pillar
+01:03:32 | INFO: Primitives created: 1
+01:03:32 | INFO: Extracting primitive: Wrapped front A-pillar.001
+01:03:32 | INFO: Primitives created: 1
+01:03:34 | INFO: Finished glTF 2.0 export in 8.67053747177124 s
+
+01:03:34 | INFO: Starting glTF 2.0 export
+01:03:34 | INFO: Extracting primitive: 00218
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Accessory switch cap
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Accessory switch cap.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Accessory switch cap.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Accessory switch slot
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Accessory switch slot.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Accessory switch slot.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.004
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.005
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.006
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.007
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.008
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.009
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.010
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber lens rib.011
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber signal lens
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Amber signal lens.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Analog speedometer bezel
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Analog speedometer needle
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Angled sill below forward opening
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Angled sill below forward opening.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.004
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.005
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.006
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.007
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.008
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.009
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.010
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.011
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.012
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.013
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.014
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.015
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.016
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.017
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.018
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.019
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.020
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.021
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.022
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.023
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.024
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.025
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.026
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.027
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.028
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.029
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.030
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.031
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.032
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.033
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.034
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.035
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.036
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.037
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.038
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.039
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.040
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.041
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.042
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Bed paint abrasion.043
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Black door handle grip
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Black door handle grip.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Brake master cylinder lower bracket
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Brake pedal molded grip rib
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Brake pedal molded grip rib.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Brake pedal molded grip rib.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Brake pedal molded grip rib.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.004
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.005
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.006
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Broken yellow reflective drop-side stripe.007
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab convex mirror housing
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab convex mirror housing.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab door visible shut line
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab door visible shut line.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab lock cylinder
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab lock cylinder.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab mirror glass
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab mirror glass.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab nose return ahead of the door
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab nose return ahead of the door.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab rear bulkhead
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab rear inner trim pad
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab threshold step pad
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab threshold step pad.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Cab-top fairing front skin
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Charcoal speedometer dial
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Commercial plate bracket
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.004
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.005
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.006
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.007
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.008
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous cage side rail.009
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Continuous windshield rubber compression seal
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Convex clear lens
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Convex clear lens.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Convex front glazing
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.004
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.005
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.006
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.007
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.008
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dash defrost air slot.009
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dashboard fastener
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dashboard fastener.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dashboard reverse pull rod
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dashboard tell-tale
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dashboard tell-tale.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dashboard tell-tale.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.004
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.005
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.006
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.007
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.008
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.009
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.010
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.011
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.012
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.013
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deck anti-slip stamped channel.014
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deep shaped headlamp reflector
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deep shaped headlamp reflector.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deflector short mount
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Deflector short mount.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Driver floor and step-through
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Driver lower door storage pocket
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Driver lower door storage pocket.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Driver seat cushion
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side end clasp
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side end clasp.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side folded hinge plate
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side folded hinge plate.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side folded hinge plate.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side folded hinge plate.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side folded hinge plate.004
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side folded hinge plate.005
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side folded hinge plate.006
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Drop-side folded hinge plate.007
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside rolled top edge
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside rolled top edge.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.004
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.005
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.006
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.007
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.008
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Dropside U-post.009
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Electrical cover screw pad
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Electrical cover screw pad.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Exposed door hinge leaf
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Exposed door hinge leaf.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Exposed door hinge leaf.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Exposed door hinge leaf.003
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed rear bumper and plate carrier
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed rear hinge bracket
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed rear hinge bracket.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed rear hinge bracket.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed rear hinge pin
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed rear hinge pin.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed rear hinge pin.002
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed tailgate catch
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Fixed tailgate catch.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Flexible rear wheel splash guard
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Flexible rear wheel splash guard.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Floor plate return at the cab nose
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Floor plate return at the cab nose.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Footwell lower electrical cover
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Formed inner door backing
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Formed inner door backing.001
+01:03:34 | INFO: Primitives created: 1
+01:03:34 | INFO: Extracting primitive: Forward shaped sash rubber seal
+01:03:34 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Forward shaped sash rubber seal.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Front commercial plate
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Front door lower sash rail
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Front door lower sash rail.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Front door sliding pane in its open position
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Front door sliding pane in its open position.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Front steel headboard
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.004
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.005
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.006
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.007
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.008
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.009
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gauge graduation.010
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Gear cable channel at floor
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Horizontal rear window sill
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Horizontal rear window sill.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Ignition key slot
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Indicator plinth
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Indicator plinth.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset dropside pan
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset dropside pan.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset dropside pan.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset dropside pan.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset dropside pan.004
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset dropside pan.005
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset dropside pan.006
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset dropside pan.007
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset stainless window runner
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset stainless window runner.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset stainless window runner.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inset stainless window runner.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inside pressed door card
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Inside pressed door card.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Instrument binnacle
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Instrument ignition barrel
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Interior latch pivot
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Interior latch pivot.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Interior metal release lever
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Interior metal release lever.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Isolation mat
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Loading deck
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Lower door gap
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Lower door gap.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Main pressed chassis rail
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: MH 02 · AMG
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: MH 02 · AMG.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Molded dashboard close to the windscreen
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Molded interior pull handle
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Molded interior pull handle.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.004
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.005
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.006
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.007
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.008
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.009
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.010
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.011
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.012
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.013
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.014
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.015
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.016
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Moulded vertical ribs in the clear lens.017
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Odometer inset
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Open rack top crossbar 0
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Open rack top crossbar 1
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Padded interior headlining
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Painted sill bead
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Painted windshield pillar seam
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Painted windshield pillar seam.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Parking brake grip
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Parking brake lever
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Pressed lower cab door
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Pressed steel dropside blank
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Pressed steel dropside blank.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack central front headstock post
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack front headstock spreader
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack front headstock spreader.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack front headstock spreader.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack front headstock spreader.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack front headstock spreader.004
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.004
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.005
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.006
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.007
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.008
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.009
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.010
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.011
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.012
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.013
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.014
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.015
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.016
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.017
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.018
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.019
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.020
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.021
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.022
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.023
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.024
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.025
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.026
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.027
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.028
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.029
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.030
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.031
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.032
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.033
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.034
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.035
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.036
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.037
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.038
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.039
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.040
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.041
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.042
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.043
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.044
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.045
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.046
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.047
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.048
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack rail oxidation at weld.049
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.004
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.005
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.006
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.007
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.008
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack vertical square steel upright.009
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.004
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.005
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.006
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.007
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.008
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.009
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.010
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.011
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.012
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.013
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.014
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.015
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.016
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.017
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.018
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.019
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.020
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.021
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.022
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.023
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.024
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.025
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.026
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.027
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.028
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.029
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.030
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.031
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.032
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.033
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.034
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.035
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.036
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.037
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.038
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.039
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.040
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.041
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.042
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.043
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.044
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.045
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.046
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.047
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.048
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack weld bolt washer.049
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.004
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.005
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.006
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.007
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.008
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rack welded anchor foot.009
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Radiator slot bar
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Radiator slot bar.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Radiator slot bar.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Radiator slot bar.003
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Raised header above rear loading opening
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear air-cooled drivetrain package
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear amber lens
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear amber lens.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear cab sight glass
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear cab sight glass gasket
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear cab window pressed outer pillar
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear cab window pressed outer pillar.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear commercial plate
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear cross member
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear drive shaft
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear helical spring
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear helical spring.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear lamp grommet
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear lamp grommet.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear lamp pressed lens rib
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear lamp pressed lens rib.001
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear lamp pressed lens rib.002
+01:03:35 | INFO: Primitives created: 1
+01:03:35 | INFO: Extracting primitive: Rear lamp pressed lens rib.003
+01:03:35 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.004
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.005
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.006
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.007
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.008
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.009
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.010
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.011
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.012
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.013
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.014
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.015
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.016
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.017
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.018
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear lamp pressed lens rib.019
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear rounded wheel arch
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear rounded wheel arch folded lip
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear rounded wheel arch folded lip.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear rounded wheel arch folded lip.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear rounded wheel arch folded lip.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear rounded wheel arch.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear stop lamp lens
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear stop lamp lens.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear upper cab cross rail
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear window jamb
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rear window jamb.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Recessed bead in the lower door pressing
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Recessed bead in the lower door pressing.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Recessed door handle pocket
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Recessed door handle pocket.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Reverse pull knob
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Right brake pedal bent steel arm
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Right foot brake rubber pad
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Pressed lower cab door.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rolled perimeter of the lamp pocket
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rolled perimeter of the lamp pocket.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Roof rail over both sashes
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Roof rail over both sashes.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rounded off-white cab-top air deflector cheek
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rounded off-white cab-top air deflector cheek.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rounded pressed nose
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rubber seat mounting pad
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Rubber seat mounting pad.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sculpted charcoal headlamp surround
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sealed centre bulb
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sealed centre bulb.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Seam around the driver seat back
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Seam around the driver seat back.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Seat cushion edge piping
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Seat riser enclosure
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Shallow seat cushion pleat
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Shallow seat cushion pleat.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Shallow seat cushion pleat.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Shallow seat cushion pleat.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Shallow seat cushion pleat.004
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Side diamond access step
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Side diamond access step.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.004
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.005
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.006
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.007
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.008
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sill paint chip.009
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Slim exposed sliding pane frame
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Slim exposed sliding pane frame.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sloped pressed steel lining behind the pedals
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Small radiator grille covering
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Soft stitched scuttle edge
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.004
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.005
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.006
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.007
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.008
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.009
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.010
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.011
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.012
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.013
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.014
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.015
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.016
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.017
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.018
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.019
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.020
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.021
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.022
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped dropside horizontal bead.023
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped seat slide channel
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped seat slide channel.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stamped upper instrument beam
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Steel door hinge pin
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Steel door hinge pin.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Steel door hinge pin.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Steel door hinge pin.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Steel mirror arm
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Steel mirror arm.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Steel roof with a crowned leading edge
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.004
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.005
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.006
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.007
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.008
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.009
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.010
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.011
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.012
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.013
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.014
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Step pad molded tread rib.015
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stitched horizontal seat-back pleat
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stitched horizontal seat-back pleat.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stitched horizontal seat-back pleat.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stitched horizontal seat-back pleat.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Stitched horizontal seat-back pleat.004
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.004
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.005
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.006
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.007
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.008
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.009
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.010
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.011
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Sun damage in the enamel.012
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Suspension arm
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Suspension arm.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Tall rectangular rear door glazing
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Tall rectangular rear door glazing gasket
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Tall rectangular rear door glazing gasket.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Tall rectangular rear door glazing.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Thin pressed alloy lamp retainer
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Thin pressed alloy lamp retainer.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Thin weathered deflector edge
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Thin weathered deflector edge.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.002
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.003
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.004
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.005
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.006
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.007
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.008
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.009
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.010
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Traction rib.011
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Vinyl driver seat back
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Window division pressed steel
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Window division pressed steel.001
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Wiper spindle
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Wrapped front A-pillar
+01:03:36 | INFO: Primitives created: 1
+01:03:36 | INFO: Extracting primitive: Wrapped front A-pillar.001
+01:03:36 | INFO: Primitives created: 1
+01:03:38 | INFO: Finished glTF 2.0 export in 4.113404273986816 s
+
+01:03:38 | INFO: Starting glTF 2.0 export
+01:03:38 | INFO: Extracting primitive: Dash retainment washer
+01:03:38 | INFO: Primitives created: 1
+01:03:38 | INFO: Extracting primitive: Dash retainment washer.001
+01:03:38 | INFO: Primitives created: 1
+01:03:38 | INFO: Extracting primitive: Gauge glare brow
+01:03:38 | INFO: Primitives created: 1
+01:03:38 | INFO: Extracting primitive: Recessed dash screw
+01:03:38 | INFO: Primitives created: 1
+01:03:38 | INFO: Extracting primitive: Recessed dash screw.001
+01:03:38 | INFO: Primitives created: 1
+01:03:38 | INFO: Finished glTF 2.0 export in 0.12367892265319824 s
+
+01:03:38 | INFO: Starting glTF 2.0 export
+01:03:39 | INFO: Extracting primitive: Fixed inner corner scuff plate
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Fixed inner corner scuff plate.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Recessed tie-down eye
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Recessed tie-down eye.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Recessed tie-down eye.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Recessed tie-down eye.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Recessed tie-down eye.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Recessed tie-down eye.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Welded tie-eye backing tab
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Welded tie-eye backing tab.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Welded tie-eye backing tab.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Welded tie-eye backing tab.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Welded tie-eye backing tab.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Welded tie-eye backing tab.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Finished glTF 2.0 export in 0.13635826110839844 s
+
+01:03:39 | INFO: Starting glTF 2.0 export
+01:03:39 | INFO: Extracting primitive: Cab step end cap
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Cab step end cap.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.006
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.007
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.008
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.009
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.010
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.011
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.012
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Pressed entry step anti-slip pad.013
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Finished glTF 2.0 export in 0.18584847450256348 s
+
+01:03:39 | INFO: Starting glTF 2.0 export
+01:03:39 | INFO: Extracting primitive: Centre steering handlebar
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Front brake hose
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Front hydraulic casing
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Front swingarm
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Green front mudguard
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Green front mudguard folded lip
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Green front mudguard folded lip.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.006
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.007
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.008
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.009
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.010
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.011
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.012
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.013
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.014
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.015
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.016
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handle grip ribbing.017
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handlebar switchgear housing
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Handlebar switchgear housing.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Left hand clutch lever
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Left twist shifter
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Right twist throttle
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Rounded mudguard leading seam
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Steering column to footwell
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Steering control cable
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Steering control cable.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Steering control cable.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Steering control cable.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Steering control cable.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Steering control cable.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Thumb switch
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Thumb switch.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Finished glTF 2.0 export in 0.3094627857208252 s
+
+01:03:39 | INFO: Starting glTF 2.0 export
+01:03:39 | INFO: Extracting primitive: Dry corrugated carton edge
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Dry corrugated carton edge.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Dry corrugated carton edge.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Dry corrugated carton edge.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Dry corrugated carton edge.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Dry corrugated carton edge.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Dry corrugated carton edge.006
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Dry corrugated carton edge.007
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Folded carton tape end
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Folded carton tape end.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Folded carton tape end.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Folded carton tape end.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Folded carton tape end.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Folded carton tape end.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Folded carton tape end.006
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Folded carton tape end.007
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Hand-tied cross-hitch rope
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Hand-tied cross-hitch rope.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Hand-tied cross-hitch rope.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Hand-tied cross-hitch rope.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Hand-tied cross-hitch rope.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Hand-tied cross-hitch rope.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.004
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.005
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.006
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.007
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.008
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.009
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.010
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Off-white torn tie strip.011
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Parcel tape across top flap
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Parcel tape across top flap.001
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Parcel tape across top flap.002
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Parcel tape across top flap.003
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Scuffed cargo carton
+01:03:39 | INFO: Primitives created: 1
+01:03:39 | INFO: Extracting primitive: Scuffed cargo carton.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Scuffed cargo carton.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Scuffed cargo carton.003
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Taut jute parcel lash
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Taut jute parcel lash.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Finished glTF 2.0 export in 0.2662982940673828 s
+
+01:03:40 | INFO: Starting glTF 2.0 export
+01:03:40 | INFO: Extracting primitive: Full-width drop tailgate
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Inner tailgate floor lip
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Lift-to-release latch
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Lift-to-release latch.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Rear tailgate exterior stamped bead
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Rear tailgate exterior stamped bead.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Rear tailgate exterior stamped bead.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Rear tailgate inside stamped bead
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Rear tailgate inside stamped bead.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Rear tailgate inside stamped bead.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Rear tailgate visibility strip
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate latch base
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate latch base.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate moving hinge barrel
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate moving hinge barrel.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate moving hinge barrel.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate rolled top edge
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate swinging hinge strap
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate swinging hinge strap.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Tailgate swinging hinge strap.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Finished glTF 2.0 export in 0.26044464111328125 s
+
+01:03:40 | INFO: Starting glTF 2.0 export
+01:03:40 | INFO: Extracting primitive: Bearing hub
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: CargoRickshawWheelFL radial rubber
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: CargoRickshawWheelFL steel rim
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Exposed front brake drum left
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Front brake backing plate bolt
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Front brake backing plate bolt.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Front brake backing plate bolt.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Front brake backing plate bolt.003
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Pressed wheel edge
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Pressed wheel edge.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Raised tread relief
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.003
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.003
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.004
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.005
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.006
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.007
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Finished glTF 2.0 export in 0.17121601104736328 s
+
+01:03:40 | INFO: Starting glTF 2.0 export
+01:03:40 | INFO: Extracting primitive: Bearing hub.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: CargoRickshawWheelRL radial rubber
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: CargoRickshawWheelRL steel rim
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Pressed wheel edge.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Pressed wheel edge.003
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Raised tread relief.001
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.004
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.005
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.006
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.007
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.008
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.009
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.010
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.011
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.012
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.013
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.014
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel vent.015
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Finished glTF 2.0 export in 0.12926912307739258 s
+
+01:03:40 | INFO: Starting glTF 2.0 export
+01:03:40 | INFO: Extracting primitive: Bearing hub.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: CargoRickshawWheelRR radial rubber
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: CargoRickshawWheelRR steel rim
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Pressed wheel edge.004
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Pressed wheel edge.005
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Raised tread relief.002
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.008
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.009
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.010
+01:03:40 | INFO: Primitives created: 1
+01:03:40 | INFO: Extracting primitive: Wheel lug.011
+01:03:40 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wheel vent.016
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wheel vent.017
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wheel vent.018
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wheel vent.019
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wheel vent.020
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wheel vent.021
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wheel vent.022
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wheel vent.023
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Finished glTF 2.0 export in 0.16133856773376465 s
+
+01:03:41 | INFO: Starting glTF 2.0 export
+01:03:41 | INFO: Extracting primitive: Offset windshield wiper arm
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wiper rubber contact edge
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Extracting primitive: Wiper spring support frame
+01:03:41 | INFO: Primitives created: 1
+01:03:41 | INFO: Finished glTF 2.0 export in 0.08528923988342285 s
+
+ASSEMBLED green-cargo-maxima-c | 112129 -> 137357 triangles | 11 part groups
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

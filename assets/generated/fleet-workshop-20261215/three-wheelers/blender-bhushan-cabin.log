@@ -1,0 +1,27 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:49:17 | INFO: Data are loaded, start creating Blender stuff
+00:49:17 | INFO: Blender create Mesh node Body
+00:49:18 | INFO: glTF import finished in 0.45s
+00:49:18 | INFO: Data are loaded, start creating Blender stuff
+00:49:18 | INFO: Blender create Mesh node FrontWheel
+00:49:18 | INFO: glTF import finished in 0.05s
+00:49:18 | INFO: Data are loaded, start creating Blender stuff
+00:49:18 | INFO: Blender create Mesh node RearLeftWheel
+00:49:18 | INFO: glTF import finished in 0.06s
+00:49:18 | INFO: Data are loaded, start creating Blender stuff
+00:49:18 | INFO: Blender create Mesh node RearRightWheel
+00:49:18 | INFO: glTF import finished in 0.04s
+00:49:18 | INFO: Data are loaded, start creating Blender stuff
+00:49:18 | INFO: Blender create Mesh node Fork
+00:49:18 | INFO: glTF import finished in 0.18s
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\build_rickshaw_copies.py:423: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes=True
+01:43.813  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bhushan-mumbai-auto\before-cabin.png'
+RENDER bhushan-mumbai-auto before-cabin.png
+01:43.875  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bhushan-mumbai-auto\revised.blend"
+03:03.750  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bhushan-mumbai-auto\after-cabin.png'
+RENDER bhushan-mumbai-auto after-cabin.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

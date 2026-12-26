@@ -16,40 +16,40 @@
   "source_sha256": "04781076994978cd767b38500fd7b1b13e74a5d2fdc01c4b3853246d1f12ac97",
   "bounds_m": {
     "min": [
-      -1.134392,
-      -0.001877,
-      -0.32542
+      -1.161836,
+      8.5e-05,
+      -0.395
     ],
     "max": [
-      1.010194,
-      1.130135,
-      0.337309
+      0.998164,
+      1.089999,
+      0.395
     ]
   },
   "dimensions_m": {
-    "length": 2.144586,
-    "width": 0.662729,
-    "height": 1.132011
+    "length": 2.16,
+    "height": 1.089914,
+    "width": 0.79
   },
-  "wheelbase_m": 1.367831,
+  "wheelbase_m": 1.39,
   "parts": {
     "FrontWheel": {
       "file": "FrontWheel.glb",
-      "sha256": "03cc33068010264dbfc28ed7f9ca17bd07898baa16f911193252a46aa670d0b2",
-      "bytes": 294340,
-      "triangles": 5999,
+      "sha256": "c1bf7f810361183fd8069455c76cad3f79fca6b64f22b85252923a713e001ca2",
+      "bytes": 381624,
+      "triangles": 7139,
       "pivot_gltf_m": [
-        0.6664,
-        0.344021,
+        0.678266,
+        0.3223,
         -0.0
       ],
       "pivot_unreal_cm": [
-        66.640007,
-        -3E-06,
-        34.402092
+        67.8265991,
+        -0.0,
+        32.2300034
       ],
       "parent": "Fork",
-      "radius_m": 0.345747,
+      "radius_m": 0.3223,
       "roll_axis_gltf": [
         0,
         0,
@@ -58,21 +58,21 @@
     },
     "RearWheel": {
       "file": "RearWheel.glb",
-      "sha256": "bbf79f2c0c295a236d3d0aa6ec2c4386fb380a6302bdae3db3f1f2b55b9477da",
-      "bytes": 315876,
-      "triangles": 6000,
+      "sha256": "4a3033c19a47d6b8876bac022e60a48ba1ef94a9f2ed58168616f2e19359aeb8",
+      "bytes": 405516,
+      "triangles": 7140,
       "pivot_gltf_m": [
-        -0.699868,
-        0.310519,
+        -0.711734,
+        0.3276,
         -0.0
       ],
       "pivot_unreal_cm": [
-        -69.986786,
-        -4E-06,
-        31.051886
+        -71.1734009,
+        -0.0,
+        32.7600021
       ],
       "parent": "Body",
-      "radius_m": 0.312039,
+      "radius_m": 0.3276,
       "roll_axis_gltf": [
         0,
         0,
@@ -81,26 +81,26 @@
     },
     "Fork": {
       "file": "Fork.glb",
-      "sha256": "a7c417486817bc66190e653080fd36cf7239a70d82b6d87ee234afc948164db1",
-      "bytes": 1533884,
-      "triangles": 6500,
+      "sha256": "f910bf2efd93d02d92e5686118d2b5b44e22af0b2a99110814ef851d940667e0",
+      "bytes": 3926292,
+      "triangles": 77827,
       "pivot_gltf_m": [
         0.325076,
         0.907445,
         -0.003612
       ],
       "pivot_unreal_cm": [
-        32.50758,
-        -0.36118,
-        90.744545
+        32.5076027,
+        -0.3612,
+        90.7444992
       ],
       "parent": "Body"
     },
     "Body": {
       "file": "Body.glb",
-      "sha256": "8de452eb0cefcf67c8494444603c564a65b610268067075d23fd7dab2bb40546",
-      "bytes": 1859448,
-      "triangles": 22000,
+      "sha256": "d771fe9a91e58f35de45f194df343d9e8714d6a956f0956e9686a83b8014f4da",
+      "bytes": 3921664,
+      "triangles": 71932,
       "pivot_gltf_m": [
         0.0,
         0.0,
@@ -112,21 +112,336 @@
         0.0
       ],
       "parent": null
+    },
+    "SpeedometerNeedle": {
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.444496,
+        1.008892,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        44.4496422,
+        0.0,
+        100.8891907
+      ],
+      "file": "SpeedometerNeedle.glb",
+      "sha256": "1bbb7c89f9c6600e7038c9aac44c6fb0fbdc8427959410369c5ea29d044fc5bf",
+      "bytes": 2588,
+      "triangles": 20
+    },
+    "OdometerNumerals": {
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.453065,
+        1.011662,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        45.3065262,
+        0.0,
+        101.166153
+      ],
+      "file": "OdometerNumerals.glb",
+      "sha256": "c33e0d1840eba946c4c677d9497ab6b0e85ad1d917b06ca90cca1f6133a80dbd",
+      "bytes": 312972,
+      "triangles": 9216
     }
   },
   "notes": [
-    "The original tires, rims, spokes and brake disks form complete independent front and rear wheels. The entire original moving front assembly is grouped under its steering pivot.",
-    "The authored high-poly mesh is reduced by part to a 40,500-triangle ceiling while keeping the existing textures and shape bounds.",
-    "Rigid pitch correction levels the tires. The profile targets the Classic 350 manufacturer length and validates reconstructed wheelbase."
+    "Existing CC BY workshop assembly retained with credit and revised against Indian-market BS6 UCE factory specifications.",
+    "Corrected nominal spoke-wheel and brake-rotor dimensions, wheelbase, separate pivot transforms, handlebar width and sprung seat height.",
+    "Re-fitted exhaust clearance, fork-mounted front brake hose, rear tyre guard, black finish, bronze badges, mechanical speedometer artwork and separate warning/ignition hardware.",
+    "Fork-relative speed needle and parked mechanical odometer digits have independent pivots. The isolated amber lens represents the BS6 low-fuel telltale.",
+    "The valve stems belong to the individual rolling wheels. The foot pedals use their authored rest pose in the runtime mesh."
   ],
   "steering_axis_gltf": [
-    -0.511661,
-    0.859179,
-    -0.003624
+    -0.516749,
+    0.856121,
+    -0.005285
   ],
   "steering_axis_unreal": [
-    -0.511661,
-    -0.003624,
-    0.859179
-  ]
+    -0.516749,
+    -0.005285,
+    0.856121
+  ],
+  "driver_right_grip_unreal_cm": [
+    17.85,
+    32.61327,
+    104.76747
+  ],
+  "driver_right_grip_inward_unreal": [
+    0.5465416,
+    -0.8329005,
+    -0.0870005
+  ],
+  "driver_hip_unreal_cm": [
+    -35.5,
+    0,
+    81.7
+  ],
+  "reference_configuration": {
+    "variant": "India 2020 BS6 UCE Classic Black, dual-channel ABS, spoke wheels",
+    "factory_dimensions_m": [
+      2.16,
+      0.79,
+      1.09
+    ],
+    "factory_mass_kg_90_percent_fuel_and_oil": 195,
+    "fuel_tank_l": 13.5,
+    "tires": [
+      "90/90-19",
+      "110/90-18"
+    ],
+    "brake_discs_mm": [
+      280,
+      240
+    ],
+    "wheel_dimensions": "Nominal dimensions computed from the published tire size and nominal rim diameter.",
+    "sources": [
+      "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/classic/classic-350/dual-channel/specifications/classic-350-dual-channel.pdf#page=2",
+      "https://www.manualslib.com/manual/2324400/Royal-Enfield-Classic-350-2020.html?page=13",
+      "https://www.bikewale.com/royalenfield-bikes/classic-350-2019-2021/colours/classic-black/",
+      "https://www.bikewale.com/royalenfield-bikes/classic-350-2019-2021/images/classic-odometer-217626/",
+      "https://www.evoindia.com/bikes/royal-enfield-classic-350-bs6-first-ride-review"
+    ]
+  },
+  "revision_source_sha256": "eefeba8d8ef3bc6adfe337839f4ad9816cbbc75a5b8194ef10dbf407a77abcd9",
+  "assembly": {
+    "file": "Vehicle.glb",
+    "sha256": "99ac2ca7e1d1b9d8bf89f4d0356c56b898d1dadc805544560bbda1a9f2fc09e2",
+    "bytes": 8872328,
+    "triangles": 173274
+  },
+  "instruments": {
+    "needle_center_fork_unreal_cm": [
+      11.9420414,
+      0.3612,
+      10.1446924
+    ],
+    "needle_axis_gltf": [
+      -0.340135,
+      0.940376,
+      0.0
+    ],
+    "needle_axis_unreal": [
+      -0.3401355,
+      0.0,
+      0.9403765
+    ],
+    "needle_sweep_degrees_gltf": -244.0,
+    "needle_sweep_degrees_unreal": 244.0,
+    "max_speed_kph": 160.0,
+    "odometer_center_fork_gltf_m": [
+      0.127989,
+      0.104217,
+      0.003612
+    ],
+    "odometer_center_fork_unreal_cm": [
+      12.7989235,
+      0.3612,
+      10.4216518
+    ],
+    "odometer_normal_gltf": [
+      -0.340135,
+      0.940376,
+      0.0
+    ],
+    "odometer_up_gltf": [
+      0.940376,
+      0.340135,
+      -0.0
+    ],
+    "odometer_up_unreal": [
+      0.9403765,
+      -0.0,
+      0.3401355
+    ],
+    "odometer_digit_spacing_m": 0.00455,
+    "odometer_glyph_height_m": 0.00445,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 10,
+    "fuel_lamp_material": "ClassicFuelWarning"
+  },
+  "physics": {
+    "source": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/classic/classic-350/dual-channel/specifications/classic-350-dual-channel.pdf#page=2",
+    "basis": "Factory kerb mass includes 90 percent fuel and oil. Low fuel uses the BS6 UCE warning threshold. Assembly mass and centers, consumption and brake share are modeling estimates.",
+    "fuel_density_source": "https://bis.gov.in/wp-content/uploads/2022/04/IndianStandardsforpetroleumproducts.pdf#page=43",
+    "kerb_mass_kg": 195,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 185.94825,
+    "dry_center_unreal_cm": [
+      -3.39396,
+      0.43681,
+      47.44016
+    ],
+    "fuel_capacity_l": 13.5,
+    "fuel_density_kg_per_l": 0.745,
+    "fuel_center_empty_unreal_cm": [
+      5,
+      0,
+      75
+    ],
+    "fuel_center_full_unreal_cm": [
+      7,
+      0,
+      84
+    ],
+    "low_fuel_l": 4.0,
+    "city_km_per_l": 35.0,
+    "idle_l_per_hour": 0.35,
+    "rider_mass_kg": 75.0,
+    "rider_center_unreal_cm": [
+      -25,
+      0,
+      102
+    ],
+    "front_brake_share": 0.7,
+    "has_front_abs": true,
+    "has_rear_abs": true,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast aluminium": 2700,
+      "cast iron": 7200,
+      "tire rubber": 1150,
+      "ABS plastic": 1050,
+      "seat foam": 65,
+      "copper": 8960,
+      "lead": 11340,
+      "service oil": 870
+    },
+    "components": [
+      {
+        "assembly": "engine and gearbox",
+        "mass_kg": 60.279927,
+        "center_unreal_cm": [
+          -2,
+          0,
+          42
+        ],
+        "materials": [
+          "cast aluminium",
+          "steel",
+          "cast iron"
+        ]
+      },
+      {
+        "assembly": "steel frame and stands",
+        "mass_kg": 26.564036,
+        "center_unreal_cm": [
+          -9,
+          0,
+          54
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "fork, casquette and controls",
+        "mass_kg": 20.433874,
+        "center_unreal_cm": [
+          46,
+          0,
+          69
+        ],
+        "materials": [
+          "steel",
+          "cast aluminium"
+        ]
+      },
+      {
+        "assembly": "front spoke wheel and disc",
+        "mass_kg": 15.325405,
+        "center_unreal_cm": [
+          69.5,
+          0,
+          32.23
+        ],
+        "materials": [
+          "steel",
+          "tire rubber",
+          "cast aluminium"
+        ]
+      },
+      {
+        "assembly": "rear spoke wheel and disc",
+        "mass_kg": 16.347099,
+        "center_unreal_cm": [
+          -69.5,
+          0,
+          32.76
+        ],
+        "materials": [
+          "steel",
+          "tire rubber",
+          "cast aluminium"
+        ]
+      },
+      {
+        "assembly": "swingarm, shocks and chain drive",
+        "mass_kg": 10.727784,
+        "center_unreal_cm": [
+          -45,
+          0,
+          41
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "tank shell and mounts",
+        "mass_kg": 6.641009,
+        "center_unreal_cm": [
+          7,
+          0,
+          81
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "exhaust and silencer",
+        "mass_kg": 8.480058,
+        "center_unreal_cm": [
+          -15,
+          17,
+          28
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "seats, mudguards and side covers",
+        "mass_kg": 13.282018,
+        "center_unreal_cm": [
+          -31,
+          0,
+          59
+        ],
+        "materials": [
+          "steel",
+          "seat foam",
+          "ABS plastic"
+        ]
+      },
+      {
+        "assembly": "battery, loom and service fluids",
+        "mass_kg": 7.867041,
+        "center_unreal_cm": [
+          -21,
+          -8,
+          53
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "service oil"
+        ]
+      }
+    ]
+  }
 }

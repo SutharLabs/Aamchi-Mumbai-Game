@@ -1,0 +1,435 @@
+{
+  "total": 51,
+  "counts": {
+    "Thar and Nano": 15,
+    "Other cars": 9,
+    "Scooters": 9,
+    "BEST buses": 18
+  },
+  "runs": {
+    "Thar and Nano": [
+      {
+        "name": "01-thar-floor",
+        "receipt": "curvature-review/thar-nano/01-thar-floor/run.json",
+        "frames": [
+          "curvature-review/thar-nano/01-thar-floor/review.png"
+        ]
+      },
+      {
+        "name": "02-thar-front",
+        "receipt": "curvature-review/thar-nano/02-thar-front/run.json",
+        "frames": [
+          "curvature-review/thar-nano/02-thar-front/review.png"
+        ]
+      },
+      {
+        "name": "03-thar-rear",
+        "receipt": "curvature-review/thar-nano/03-thar-rear/run.json",
+        "frames": [
+          "curvature-review/thar-nano/03-thar-rear/review.png"
+        ]
+      },
+      {
+        "name": "04-thar-stance",
+        "receipt": "curvature-review/thar-nano/04-thar-stance/run.json",
+        "frames": [
+          "curvature-review/thar-nano/04-thar-stance/review.png"
+        ]
+      },
+      {
+        "name": "05-thar-surfaces",
+        "receipt": "curvature-review/thar-nano/05-thar-surfaces/run.json",
+        "frames": [
+          "curvature-review/thar-nano/05-thar-surfaces/review.png"
+        ]
+      },
+      {
+        "name": "06-nano-stance",
+        "receipt": "curvature-review/thar-nano/06-nano-stance/run.json",
+        "frames": [
+          "curvature-review/thar-nano/06-nano-stance/review.png"
+        ]
+      },
+      {
+        "name": "07-nano-surfaces",
+        "receipt": "curvature-review/thar-nano/07-nano-surfaces/run.json",
+        "frames": [
+          "curvature-review/thar-nano/07-nano-surfaces/review.png"
+        ]
+      },
+      {
+        "name": "08-thar-seating-qa",
+        "receipt": "curvature-review/thar-nano/08-thar-seating-qa/run.json",
+        "frames": [
+          "curvature-review/thar-nano/08-thar-seating-qa/review.png"
+        ]
+      },
+      {
+        "name": "09-nano-width-qa",
+        "receipt": "curvature-review/thar-nano/09-nano-width-qa/run.json",
+        "frames": [
+          "curvature-review/thar-nano/09-nano-width-qa/review.png"
+        ]
+      },
+      {
+        "name": "10-thar-fold-proof",
+        "receipt": "curvature-review/thar-nano/10-thar-fold-proof/run.json",
+        "frames": [
+          "curvature-review/thar-nano/10-thar-fold-proof/review.png"
+        ]
+      },
+      {
+        "name": "11-thar-rear-proof",
+        "receipt": "curvature-review/thar-nano/11-thar-rear-proof/run.json",
+        "frames": [
+          "curvature-review/thar-nano/11-thar-rear-proof/review.png"
+        ]
+      },
+      {
+        "name": "12-nano-envelope",
+        "receipt": "curvature-review/thar-nano/12-nano-envelope/run.json",
+        "frames": [
+          "curvature-review/thar-nano/12-nano-envelope/review.png"
+        ]
+      },
+      {
+        "name": "13-thar-envelope",
+        "receipt": "curvature-review/thar-nano/13-thar-envelope/run.json",
+        "frames": [
+          "curvature-review/thar-nano/13-thar-envelope/review.png"
+        ]
+      },
+      {
+        "name": "14-thar-final",
+        "receipt": "curvature-review/thar-nano/14-thar-final/run.json",
+        "frames": [
+          "curvature-review/thar-nano/14-thar-final/review.png"
+        ]
+      },
+      {
+        "name": "15-thar-controls",
+        "receipt": "curvature-review/thar-nano/15-thar-controls/run.json",
+        "frames": [
+          "curvature-review/thar-nano/15-thar-controls/review.png"
+        ]
+      }
+    ],
+    "Other cars": [
+      {
+        "name": "ertiga-tour-m 1",
+        "receipt": "cars/proportions-ertiga-wagonr/ertiga-tour-m/report.json",
+        "review": "Crowned windshield and A-pillar return",
+        "triangles": 159467
+      },
+      {
+        "name": "ertiga-tour-m 2",
+        "receipt": "cars/proportions-ertiga-wagonr/ertiga-tour-m/report.json",
+        "review": "Bonnet and lamp wing sweep",
+        "triangles": 162525
+      },
+      {
+        "name": "ertiga-tour-m 3",
+        "receipt": "cars/proportions-ertiga-wagonr/ertiga-tour-m/report.json",
+        "review": "Rear lamp quarter and lower bumper wrap",
+        "triangles": 165275
+      },
+      {
+        "name": "ertiga-tour-m 4",
+        "receipt": "cars/proportions-ertiga-wagonr/ertiga-tour-m/report.json",
+        "review": "Front glass and scuttle heel blend",
+        "triangles": 165483
+      },
+      {
+        "name": "wagonr-taxi 1",
+        "receipt": "cars/proportions-ertiga-wagonr/wagonr-taxi/report.json",
+        "review": "Tall roof, windscreen brow and rear glazing shoulder",
+        "triangles": 125502
+      },
+      {
+        "name": "wagonr-taxi 2",
+        "receipt": "cars/proportions-ertiga-wagonr/wagonr-taxi/report.json",
+        "review": "Headlamp sweep and rolled bonnet edge",
+        "triangles": 126346
+      },
+      {
+        "name": "wagonr-taxi 3",
+        "receipt": "cars/proportions-ertiga-wagonr/wagonr-taxi/report.json",
+        "review": "Liftgate quarter and curved bumper return",
+        "triangles": 127792
+      },
+      {
+        "name": "wagonr-taxi 4",
+        "receipt": "cars/proportions-ertiga-wagonr/wagonr-taxi/report.json",
+        "review": "Wheelbase alignment and wheel arch continuity",
+        "triangles": 127792
+      },
+      {
+        "name": "wagonr-taxi 5",
+        "receipt": "cars/proportions-ertiga-wagonr/wagonr-taxi/report.json",
+        "review": "Separated headlamp reflectors and continuous lens",
+        "triangles": 133272
+      }
+    ],
+    "Scooters": [
+      {
+        "name": "activa 01-source",
+        "receipt": "curvature-review/scooters/activa/review.json",
+        "frames": [
+          "curvature-review/scooters/activa/01-source/side.png",
+          "curvature-review/scooters/activa/01-source/front.png",
+          "curvature-review/scooters/activa/01-source/rear.png",
+          "curvature-review/scooters/activa/01-source/fender.png",
+          "curvature-review/scooters/activa/01-source/seat.png"
+        ]
+      },
+      {
+        "name": "activa 02-saddle",
+        "receipt": "curvature-review/scooters/activa/review.json",
+        "frames": [
+          "curvature-review/scooters/activa/02-saddle/side.png",
+          "curvature-review/scooters/activa/02-saddle/seat.png"
+        ]
+      },
+      {
+        "name": "activa 03-front-returns",
+        "receipt": "curvature-review/scooters/activa/review.json",
+        "frames": [
+          "curvature-review/scooters/activa/03-front-returns/front.png",
+          "curvature-review/scooters/activa/03-front-returns/side.png"
+        ]
+      },
+      {
+        "name": "activa 04-rear-and-fender",
+        "receipt": "curvature-review/scooters/activa/review.json",
+        "frames": [
+          "curvature-review/scooters/activa/04-rear-and-fender/rear.png",
+          "curvature-review/scooters/activa/04-rear-and-fender/fender.png",
+          "curvature-review/scooters/activa/04-rear-and-fender/side.png",
+          "curvature-review/scooters/activa/04-rear-and-fender/front.png",
+          "curvature-review/scooters/activa/04-rear-and-fender/seat.png"
+        ]
+      },
+      {
+        "name": "activa 08-measured-endpoints",
+        "receipt": "curvature-review/scooters/activa/08-measured-endpoints/endpoints.json",
+        "frames": []
+      },
+      {
+        "name": "activa 09-envelope-fit",
+        "receipt": "curvature-review/scooters/activa/review.json",
+        "frames": [
+          "curvature-review/scooters/activa/09-envelope-fit/rear.png",
+          "curvature-review/scooters/activa/09-envelope-fit/fender.png",
+          "curvature-review/scooters/activa/09-envelope-fit/side.png",
+          "curvature-review/scooters/activa/09-envelope-fit/front.png",
+          "curvature-review/scooters/activa/09-envelope-fit/seat.png"
+        ]
+      },
+      {
+        "name": "vinish 05-source",
+        "receipt": "curvature-review/scooters/vinish/review.json",
+        "frames": [
+          "curvature-review/scooters/vinish/05-source/side.png",
+          "curvature-review/scooters/vinish/05-source/front.png",
+          "curvature-review/scooters/vinish/05-source/rear.png",
+          "curvature-review/scooters/vinish/05-source/fender.png"
+        ]
+      },
+      {
+        "name": "vinish 06-apron",
+        "receipt": "curvature-review/scooters/vinish/review.json",
+        "frames": [
+          "curvature-review/scooters/vinish/06-apron/front.png",
+          "curvature-review/scooters/vinish/06-apron/side.png"
+        ]
+      },
+      {
+        "name": "vinish 07-shield-and-tail",
+        "receipt": "curvature-review/scooters/vinish/review.json",
+        "frames": [
+          "curvature-review/scooters/vinish/07-shield-and-tail/side.png",
+          "curvature-review/scooters/vinish/07-shield-and-tail/front.png",
+          "curvature-review/scooters/vinish/07-shield-and-tail/rear.png",
+          "curvature-review/scooters/vinish/07-shield-and-tail/fender.png"
+        ]
+      }
+    ],
+    "BEST buses": [
+      {
+        "name": "01-existing-cross-sections",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/01-existing-cross-sections/classic-double.json",
+          "curvature-review/bus-wheel-housings/01-existing-cross-sections/classic-single.json",
+          "curvature-review/bus-wheel-housings/01-existing-cross-sections/electric-ac.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "02-electric-cover-build",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/02-electric-cover-build/electric-ac.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "03-double-decker-housings",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/03-double-decker-housings/classic-double.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "04-single-decker-housings",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/04-single-decker-housings/classic-single.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "05-first-enclosure-audit",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/05-first-enclosure-audit/classic-double.json",
+          "curvature-review/bus-wheel-housings/05-first-enclosure-audit/classic-single.json",
+          "curvature-review/bus-wheel-housings/05-first-enclosure-audit/electric-ac.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "06-matched-baselines",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/06-matched-baselines/classic-double.json",
+          "curvature-review/bus-wheel-housings/06-matched-baselines/classic-single.json",
+          "curvature-review/bus-wheel-housings/06-matched-baselines/electric-ac.json"
+        ],
+        "frames": [
+          "curvature-review/bus-wheel-housings/06-matched-baselines/classic-double/original-front.png",
+          "curvature-review/bus-wheel-housings/06-matched-baselines/classic-double/original-rear.png",
+          "curvature-review/bus-wheel-housings/06-matched-baselines/classic-single/original-front.png",
+          "curvature-review/bus-wheel-housings/06-matched-baselines/classic-single/original-rear.png",
+          "curvature-review/bus-wheel-housings/06-matched-baselines/electric-ac/original-front.png",
+          "curvature-review/bus-wheel-housings/06-matched-baselines/electric-ac/original-rear.png"
+        ]
+      },
+      {
+        "name": "07-matched-revised",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/07-matched-revised/classic-double.json",
+          "curvature-review/bus-wheel-housings/07-matched-revised/classic-single.json",
+          "curvature-review/bus-wheel-housings/07-matched-revised/electric-ac.json"
+        ],
+        "frames": [
+          "curvature-review/bus-wheel-housings/07-matched-revised/classic-double/revised-front.png",
+          "curvature-review/bus-wheel-housings/07-matched-revised/classic-double/revised-rear.png",
+          "curvature-review/bus-wheel-housings/07-matched-revised/classic-single/revised-front.png",
+          "curvature-review/bus-wheel-housings/07-matched-revised/classic-single/revised-rear.png",
+          "curvature-review/bus-wheel-housings/07-matched-revised/electric-ac/revised-front.png",
+          "curvature-review/bus-wheel-housings/07-matched-revised/electric-ac/revised-rear.png"
+        ]
+      },
+      {
+        "name": "08-final-glb-verification",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/08-final-glb-verification/verification.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "09-liner-material-inspection",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/09-liner-material-inspection/classic-double.json",
+          "curvature-review/bus-wheel-housings/09-liner-material-inspection/classic-single.json",
+          "curvature-review/bus-wheel-housings/09-liner-material-inspection/electric-ac.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "10-final-seams",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/10-final-seams/classic-double.json",
+          "curvature-review/bus-wheel-housings/10-final-seams/classic-single.json",
+          "curvature-review/bus-wheel-housings/10-final-seams/electric-ac.json"
+        ],
+        "frames": [
+          "curvature-review/bus-wheel-housings/10-final-seams/electric-ac/Painted finishes/black-grip-albedo.png",
+          "curvature-review/bus-wheel-housings/10-final-seams/electric-ac/Painted finishes/black-grip-normal.png",
+          "curvature-review/bus-wheel-housings/10-final-seams/electric-ac/Painted finishes/black-grip-roughness.png",
+          "curvature-review/bus-wheel-housings/10-final-seams/electric-ac/Painted finishes/graphite-wheel-plinth-albedo.png",
+          "curvature-review/bus-wheel-housings/10-final-seams/electric-ac/Painted finishes/graphite-wheel-plinth-normal.png",
+          "curvature-review/bus-wheel-housings/10-final-seams/electric-ac/Painted finishes/graphite-wheel-plinth-roughness.png"
+        ]
+      },
+      {
+        "name": "11-final-enclosure-audit",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/11-final-enclosure-audit/classic-double.json",
+          "curvature-review/bus-wheel-housings/11-final-enclosure-audit/classic-single.json",
+          "curvature-review/bus-wheel-housings/11-final-enclosure-audit/electric-ac.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "12-final-material-inspection",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/12-final-material-inspection/classic-double.json",
+          "curvature-review/bus-wheel-housings/12-final-material-inspection/classic-single.json",
+          "curvature-review/bus-wheel-housings/12-final-material-inspection/electric-ac.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "13-final-matched-renders",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/classic-double.json",
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/classic-single.json",
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/electric-ac.json"
+        ],
+        "frames": [
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/classic-double/revised-front.png",
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/classic-double/revised-rear.png",
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/classic-single/revised-front.png",
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/classic-single/revised-rear.png",
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/electric-ac/revised-front.png",
+          "curvature-review/bus-wheel-housings/13-final-matched-renders/electric-ac/revised-rear.png"
+        ]
+      },
+      {
+        "name": "14-final-export-verification",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/14-final-export-verification/verification.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "15-electric-corner-seals",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/15-electric-corner-seals/electric-ac.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "16-electric-seal-geometry",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/16-electric-seal-geometry/electric-ac.json"
+        ],
+        "frames": []
+      },
+      {
+        "name": "17-electric-seal-proof",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/17-electric-seal-proof/electric-ac.json"
+        ],
+        "frames": [
+          "curvature-review/bus-wheel-housings/17-electric-seal-proof/electric-ac/revised-front.png",
+          "curvature-review/bus-wheel-housings/17-electric-seal-proof/electric-ac/revised-rear.png"
+        ]
+      },
+      {
+        "name": "18-delivery-verification",
+        "receipts": [
+          "curvature-review/bus-wheel-housings/18-delivery-verification/verification.json"
+        ],
+        "frames": []
+      }
+    ]
+  }
+}

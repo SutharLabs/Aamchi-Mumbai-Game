@@ -1,0 +1,272 @@
+00:06.297  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\Scooter.blend"
+BlenderMCP addon registered
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+10:31:21 | INFO: Starting glTF 2.0 export
+10:31:21 | INFO: Extracting primitive: Body_Mesh
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:23 | INFO: Primitives created: 13
+10:31:23 | INFO: Extracting primitive: FrontWheel_Mesh
+10:31:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:23 | INFO: Primitives created: 3
+10:31:23 | INFO: Extracting primitive: RearWheel_Mesh
+10:31:23 | INFO: Primitives created: 3
+10:31:23 | INFO: Extracting primitive: Seat_Mesh
+10:31:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:23 | INFO: Primitives created: 4
+10:31:23 | INFO: Extracting primitive: Steer_Mesh
+10:31:24 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:24 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:24 | INFO: Primitives created: 13
+10:31:24 | INFO: Extracting primitive: Cylinder.006
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.016
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.017
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.018
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.019
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.020
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.021
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.022
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.023
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.024
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.025
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.026
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.027
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.028
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.029
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.030
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.031
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.032
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.033
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.034
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.035
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.036
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.037
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.038
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.039
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.040
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.041
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.042
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.043
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.044
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.045
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.046
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.047
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.048
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.049
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.050
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.051
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.052
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.053
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.054
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.055
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.056
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.057
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.058
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.059
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.060
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.061
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.062
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.063
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.064
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.065
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.066
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.067
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.068
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.069
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.070
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.071
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.007
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.008
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.009
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.010
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.011
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.012
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.015
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.014
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Centre stand | pressed ground foot
+10:31:24 | INFO: Primitives created: 2
+10:31:24 | INFO: Extracting primitive: Centre stand | pressed ground foot.001
+10:31:24 | INFO: Primitives created: 2
+10:31:24 | INFO: Extracting primitive: Cylinder.013
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Fuel filler | recessed moulded drain and guide well
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.072
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.074
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.076
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.078
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.073
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.079
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Fuel filler | crosswise cap thumb bar
+10:31:24 | INFO: Primitives created: 2
+10:31:24 | INFO: Extracting primitive: Cylinder.080
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Body_Mesh.001
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.075
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.077
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Activa | labelled double-action fuel and seat rocker
+10:31:24 | INFO: Primitives created: 2
+10:31:24 | INFO: Extracting primitive: Tail deck | shaped opening around fuel filler
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.005
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.003
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Cylinder.004
+10:31:24 | INFO: Primitives created: 1
+10:31:24 | INFO: Extracting primitive: Left switch | high and low beam markings
+10:31:25 | INFO: Primitives created: 2
+10:31:25 | INFO: Extracting primitive: Right switch | combined red engine stop and starter rocker
+10:31:25 | INFO: Primitives created: 2
+10:31:25 | INFO: Extracting primitive: Cylinder.002
+10:31:25 | INFO: Primitives created: 1
+10:31:25 | INFO: Extracting primitive: Cylinder
+10:31:25 | INFO: Primitives created: 1
+10:31:25 | INFO: Extracting primitive: Cylinder.001
+10:31:25 | INFO: Primitives created: 1
+10:31:29 | INFO: Finished glTF 2.0 export in 8.59166169166565 s
+00:29.766  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\factory-variants\scooters\activa\fuel-lid-closed.png'
+00:31.688  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\factory-variants\scooters\activa\fuel-lid-open.png'
+00:33.610  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\factory-variants\scooters\activa\centre-stand-stowed.png'
+00:35.610  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\factory-variants\scooters\activa\centre-stand-deployed.png'
+00:37.250  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\factory-variants\scooters\activa\underseat.png'
+00:37.297  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\Scooter.blend"
+
+Info: Saved as "Scooter.blend"
+10:31:45 | INFO: Starting glTF 2.0 export
+10:31:45 | INFO: Extracting primitive: Body
+10:31:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:45 | INFO: Primitives created: 16
+10:31:45 | INFO: Extracting primitive: Fork
+10:31:45 | INFO: Primitives created: 21
+10:31:45 | INFO: Extracting primitive: Cube.012
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.013
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Wheel_Front
+10:31:45 | INFO: Primitives created: 8
+10:31:45 | INFO: Extracting primitive: Cube
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.001
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.002
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.003
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.004
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.005
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.006
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.007
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.008
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.009
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.010
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Cube.011
+10:31:45 | INFO: Primitives created: 1
+10:31:45 | INFO: Extracting primitive: Side_Stand
+10:31:45 | INFO: Primitives created: 3
+10:31:45 | INFO: Extracting primitive: Swingarm
+10:31:45 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:31:45 | INFO: Primitives created: 12
+10:31:45 | INFO: Extracting primitive: Wheel_Rear
+10:31:45 | INFO: Primitives created: 5
+10:31:46 | INFO: Finished glTF 2.0 export in 0.8550667762756348 s
+00:41.188  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\factory-variants\scooters\vinish\side-stand-stowed.png'
+00:42.204  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\factory-variants\scooters\vinish\side-stand-deployed.png'
+
+Info: Saved as "Scooter.blend"
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

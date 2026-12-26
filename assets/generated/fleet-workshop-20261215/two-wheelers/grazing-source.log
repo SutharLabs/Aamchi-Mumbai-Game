@@ -1,0 +1,61 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+01:08:00 | INFO: Data are loaded, start creating Blender stuff
+01:08:00 | INFO: Blender create Mesh node Body_Mesh
+01:08:02 | INFO: Blender create Mesh node FrontWheel_Mesh
+01:08:03 | INFO: Blender create Mesh node RearWheel_Mesh
+01:08:03 | INFO: Blender create Mesh node Seat_Mesh
+01:08:03 | INFO: Blender create Mesh node Steer_Mesh
+01:08:03 | INFO: glTF import finished in 3.18s
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\render_grazing.py:36: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+01:16.875  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\images\before-grazing-light.png'
+01:08:58 | INFO: Data are loaded, start creating Blender stuff
+01:08:58 | INFO: Blender create Mesh node FrontWheel
+01:08:58 | INFO: glTF import finished in 0.05s
+01:08:58 | INFO: Data are loaded, start creating Blender stuff
+01:08:58 | INFO: Blender create Mesh node RearWheel
+01:08:58 | INFO: glTF import finished in 0.04s
+01:08:58 | INFO: Data are loaded, start creating Blender stuff
+01:08:58 | INFO: Blender create Mesh node Fork
+01:08:58 | INFO: glTF import finished in 0.09s
+01:08:58 | INFO: Data are loaded, start creating Blender stuff
+01:08:58 | INFO: Blender create Mesh node Body
+01:08:59 | INFO: glTF import finished in 0.32s
+02:01.921  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\before-grazing-light.png'
+01:09:44 | INFO: Data are loaded, start creating Blender stuff
+01:09:44 | INFO: Blender create Mesh node FrontWheel
+01:09:45 | INFO: glTF import finished in 0.26s
+01:09:45 | INFO: Data are loaded, start creating Blender stuff
+01:09:45 | INFO: Blender create Mesh node RearWheel
+01:09:45 | INFO: glTF import finished in 0.27s
+01:09:45 | INFO: Data are loaded, start creating Blender stuff
+01:09:45 | INFO: Blender create Mesh node Fork
+01:09:45 | INFO: glTF import finished in 0.18s
+01:09:45 | INFO: Data are loaded, start creating Blender stuff
+01:09:45 | INFO: Blender create Mesh node Body
+01:09:46 | INFO: glTF import finished in 0.57s
+02:38.765  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\before-grazing-light.png'
+01:10:21 | INFO: Data are loaded, start creating Blender stuff
+01:10:21 | INFO: Blender create Mesh node FrontWheel
+01:10:21 | INFO: glTF import finished in 0.05s
+01:10:21 | INFO: Data are loaded, start creating Blender stuff
+01:10:21 | INFO: Blender create Mesh node RearWheel
+01:10:21 | INFO: glTF import finished in 0.04s
+01:10:21 | INFO: Data are loaded, start creating Blender stuff
+01:10:21 | INFO: Blender create Mesh node Body
+01:10:21 | INFO: glTF import finished in 0.30s
+03:20.078  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\images\before-grazing-light.png'
+01:11:05 | INFO: Data are loaded, start creating Blender stuff
+01:11:05 | INFO: Blender create Mesh node FrontWheel
+01:11:05 | INFO: glTF import finished in 0.04s
+01:11:05 | INFO: Data are loaded, start creating Blender stuff
+01:11:05 | INFO: Blender create Mesh node RearWheel
+01:11:05 | INFO: glTF import finished in 0.04s
+01:11:05 | INFO: Data are loaded, start creating Blender stuff
+01:11:05 | INFO: Blender create Mesh node Body
+01:11:05 | INFO: glTF import finished in 0.53s
+03:48.218  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\images\before-grazing-light.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

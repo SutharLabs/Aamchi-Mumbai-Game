@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "id": "tata-nano",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "b40695a12723449dbdc5976700c8f1b6",
+  "source": "https://sketchfab.com/3d-models/tata-nano-b40695a12723449dbdc5976700c8f1b6",
+  "creator": "BumpkinCZ",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "1665bc9c5efd1356a5e1db7e612c425290838e6b88332e300e79eaaaa9169534",
+  "bounds_m": {
+    "min": [
+      -1.473159,
+      0.0,
+      -0.997645
+    ],
+    "max": [
+      1.625841,
+      1.654241,
+      0.992789
+    ]
+  },
+  "dimensions_m": {
+    "length": 3.099,
+    "width": 1.990434,
+    "height": 1.654241
+  },
+  "wheelbase_m": 2.26657,
+  "parts": {
+    "FrontLeftWheel": {
+      "file": "FrontLeftWheel.glb",
+      "sha256": "750eb323650552ff24b2de03c69b66ea5dad4d285594784b0f584a44fdc6b1c3",
+      "bytes": 1905296,
+      "triangles": 3000,
+      "pivot_gltf_m": [
+        1.133285,
+        0.241655,
+        -0.754285
+      ],
+      "pivot_unreal_cm": [
+        113.328514,
+        -75.428497,
+        24.165539
+      ],
+      "parent": "Body",
+      "radius_m": 0.241655,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "FrontRightWheel": {
+      "file": "FrontRightWheel.glb",
+      "sha256": "98a886af1f3ba4eba826ae08879b9cb8c8de2af6ad29166d25525fb59769ce12",
+      "bytes": 1905292,
+      "triangles": 3000,
+      "pivot_gltf_m": [
+        1.133285,
+        0.241656,
+        0.754285
+      ],
+      "pivot_unreal_cm": [
+        113.328514,
+        75.428505,
+        24.16556
+      ],
+      "parent": "Body",
+      "radius_m": 0.241655,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearLeftWheel": {
+      "file": "RearLeftWheel.glb",
+      "sha256": "0fa7aa41da15b401027e04f9817912d0c9aa996ddee816a96735ef72377e7f42",
+      "bytes": 1919668,
+      "triangles": 3000,
+      "pivot_gltf_m": [
+        -1.133285,
+        0.241655,
+        -0.754285
+      ],
+      "pivot_unreal_cm": [
+        -113.328529,
+        -75.428497,
+        24.165539
+      ],
+      "parent": "Body",
+      "radius_m": 0.241655,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearRightWheel": {
+      "file": "RearRightWheel.glb",
+      "sha256": "497352f22f837d8d60c4583bd358f588b838e581b2538b080ce8e60498791138",
+      "bytes": 1905292,
+      "triangles": 3000,
+      "pivot_gltf_m": [
+        -1.133285,
+        0.241656,
+        0.754285
+      ],
+      "pivot_unreal_cm": [
+        -113.328529,
+        75.428505,
+        24.16556
+      ],
+      "parent": "Body",
+      "radius_m": 0.241655,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "6f136678817a3700bfcb8eaf512cb2da22ad2d8cd35d4ef2158685a209dc8365",
+      "bytes": 42479240,
+      "triangles": 124384,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null
+    }
+  },
+  "notes": [
+    "Four original wheel assemblies are separated by complete rim, logo and tire islands. Each wheel was simplified to 3,000 triangles.",
+    "The steering wheel, column and emblem islands were moved from the original left-hand driver position to the matching right-hand seat. The central instrument panel, original steering logo orientation, exterior, glass and paired seats remain intact.",
+    "The driver hip point is an initial game pose anchor derived from the source cabin. Full seated fit and any pedal animation need a gameplay check. Overall source width includes mirrors."
+  ],
+  "driver_hip_unreal_cm": [
+    10.8849,
+    39.596729,
+    69.646408
+  ]
+}

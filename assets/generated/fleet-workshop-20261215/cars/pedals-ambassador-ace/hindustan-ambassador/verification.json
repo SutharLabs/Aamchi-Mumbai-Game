@@ -1,0 +1,213 @@
+{
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\cars\\hindustan-ambassador\\Workshop.blend",
+  "source_sha256": "235eb58cd4bbafb2d531a1b2fb30ed9586b6984ef6eef35118ccbf43bebaafc2",
+  "glb_sha256": "91706175e5b61d84777536c4c5b0178b69652e71798cc19efd701c936e56cbb3",
+  "name": "Ambassador",
+  "replaced_baseline_triangles": 1284,
+  "positions_and_motion": {
+    "1": {
+      "Clutch": {
+        "pad_center_m": [
+          0.628215,
+          -0.266721,
+          0.38256
+        ],
+        "fixed_pivot_m": [
+          0.71,
+          -0.267,
+          0.23
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          0.63724,
+          -0.375696,
+          0.365539
+        ],
+        "fixed_pivot_m": [
+          0.712,
+          -0.376,
+          0.232
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          0.711174,
+          -0.491112,
+          0.361824
+        ],
+        "fixed_pivot_m": [
+          0.655,
+          -0.488,
+          0.271
+        ]
+      }
+    },
+    "25": {
+      "Clutch": {
+        "pad_center_m": [
+          0.697338,
+          -0.266721,
+          0.402636
+        ],
+        "fixed_pivot_m": [
+          0.71,
+          -0.267,
+          0.23
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          0.63724,
+          -0.375696,
+          0.365539
+        ],
+        "fixed_pivot_m": [
+          0.712,
+          -0.376,
+          0.232
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          0.711174,
+          -0.491112,
+          0.361824
+        ],
+        "fixed_pivot_m": [
+          0.655,
+          -0.488,
+          0.271
+        ]
+      }
+    },
+    "53": {
+      "Clutch": {
+        "pad_center_m": [
+          0.628215,
+          -0.266721,
+          0.38256
+        ],
+        "fixed_pivot_m": [
+          0.71,
+          -0.267,
+          0.23
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          0.692708,
+          -0.375696,
+          0.383821
+        ],
+        "fixed_pivot_m": [
+          0.712,
+          -0.376,
+          0.232
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          0.711174,
+          -0.491112,
+          0.361824
+        ],
+        "fixed_pivot_m": [
+          0.655,
+          -0.488,
+          0.271
+        ]
+      }
+    },
+    "76": {
+      "Clutch": {
+        "pad_center_m": [
+          0.628215,
+          -0.266721,
+          0.38256
+        ],
+        "fixed_pivot_m": [
+          0.71,
+          -0.267,
+          0.23
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          0.63724,
+          -0.375696,
+          0.365539
+        ],
+        "fixed_pivot_m": [
+          0.712,
+          -0.376,
+          0.232
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          0.743259,
+          -0.491112,
+          0.331124
+        ],
+        "fixed_pivot_m": [
+          0.655,
+          -0.488,
+          0.271
+        ]
+      }
+    },
+    "175": {
+      "Clutch": {
+        "pad_center_m": [
+          0.628215,
+          -0.266721,
+          0.38256
+        ],
+        "fixed_pivot_m": [
+          0.71,
+          -0.267,
+          0.23
+        ]
+      },
+      "Brake": {
+        "pad_center_m": [
+          0.63724,
+          -0.375696,
+          0.365539
+        ],
+        "fixed_pivot_m": [
+          0.712,
+          -0.376,
+          0.232
+        ]
+      },
+      "Accelerator": {
+        "pad_center_m": [
+          0.711174,
+          -0.491112,
+          0.361824
+        ],
+        "fixed_pivot_m": [
+          0.655,
+          -0.488,
+          0.271
+        ]
+      }
+    }
+  },
+  "clearance_mm": {
+    "Clutch": {
+      "floor_mm": 98.42,
+      "toe_mm": 93.37
+    },
+    "Brake": {
+      "floor_mm": 82.18,
+      "toe_mm": 98.04
+    },
+    "Accelerator": {
+      "floor_mm": 55.17,
+      "toe_mm": 23.52
+    }
+  }
+}

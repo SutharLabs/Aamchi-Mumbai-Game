@@ -1,0 +1,68 @@
+[
+  {
+    "run": "05-source",
+    "edited_meshes": [],
+    "measurements": {
+      "whole_model_with_mirrors_bbox_mm": [
+        1898.76,
+        761.283,
+        1215.915
+      ]
+    },
+    "frames": [
+      "05-source/side.png",
+      "05-source/front.png",
+      "05-source/rear.png",
+      "05-source/fender.png"
+    ]
+  },
+  {
+    "run": "06-apron",
+    "edited_meshes": [
+      {
+        "mesh": "Body",
+        "moved_vertices": 916,
+        "maximum_displacement_mm": 3.095
+      }
+    ],
+    "measurements": {
+      "whole_model_with_mirrors_bbox_mm": [
+        1898.76,
+        761.283,
+        1215.915
+      ]
+    },
+    "frames": [
+      "06-apron/front.png",
+      "06-apron/side.png"
+    ]
+  },
+  {
+    "run": "07-shield-and-tail",
+    "edited_meshes": [
+      {
+        "mesh": "Body",
+        "moved_vertices": 240,
+        "maximum_displacement_mm": 5.716
+      },
+      {
+        "mesh": "Fork",
+        "moved_vertices": 314,
+        "maximum_displacement_mm": 4.196
+      }
+    ],
+    "measurements": {
+      "whole_model_with_mirrors_bbox_mm": [
+        1898.76,
+        761.283,
+        1215.915
+      ]
+    },
+    "frames": [
+      "07-shield-and-tail/side.png",
+      "07-shield-and-tail/front.png",
+      "07-shield-and-tail/rear.png",
+      "07-shield-and-tail/fender.png"
+    ]
+  }
+]

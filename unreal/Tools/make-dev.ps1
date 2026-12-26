@@ -3,14 +3,18 @@
 param(
     [string]$EngineRoot,
     [switch]$RefreshMap,
+    [switch]$RefreshLicensedK7,
     [switch]$FullCook,
     [switch]$SmokeTest,
     [ValidateRange(30, 600)]
     [int]$SmokeTimeoutSeconds = 90,
     [switch]$Plan,
+    [ValidatePattern('\A[a-z][a-z0-9-]{0,63}\z')]
+    [string]$VerificationName,
     [ValidatePattern('\A[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*)?\z')]
     [ValidateLength(5, 50)]
-    [string]$ReleaseVersion
+    [string]$ReleaseVersion,
+    [switch]$IterativeCook
 )
 
 Set-StrictMode -Version Latest
@@ -190,7 +194,8 @@ function Move-WindowsPayload {
 }
 
 function Invoke-StagedSmokeTest {
-    param([string]$Executable, [string]$UserDir, [string]$Log, [int]$TimeoutSeconds, [switch]$IncludeFleet)
+    param([string]$Executable, [string]$UserDir, [string]$Log, [int]$TimeoutSeconds,
+        [switch]$IncludeFleet, [switch]$IncludeK7Boarding)
 
     [IO.Directory]::CreateDirectory($UserDir) | Out-Null
     $info = [Diagnostics.ProcessStartInfo]::new()
@@ -201,10 +206,12 @@ function Invoke-StagedSmokeTest {
     $reportDir = Join-Path $UserDir 'automation-report'
     if (Test-Path -LiteralPath $reportDir) { Remove-Item -LiteralPath $reportDir -Recurse -Force }
     [IO.Directory]::CreateDirectory($reportDir) | Out-Null
-    $requiredTests = @('AamchiMumbai.Ranwar.Playable', 'AamchiMumbai.Ranwar.CollisionContainment')
+    $requiredTests = @('AamchiMumbai.Ranwar.Playable', 'AamchiMumbai.Ranwar.CollisionContainment',
+        'AamchiMumbai.Ranwar.VehicleAudio')
     if ($IncludeFleet) {
         $requiredTests += @('AamchiMumbai.Ranwar.LicensedRoadside', 'AamchiMumbai.Ranwar.VehicleRoadDynamics')
     }
+    if ($IncludeK7Boarding) { $requiredTests += 'AamchiMumbai.Ranwar.K7Boarding' }
     $info.Arguments = '-unattended -NullRHI -nosound -NoSplash -UseFixedTimeStep -FPS=30 -RanwarV1Smoke -RanwarLedgerSmoke -UserDir="' + $UserDir + '" -abslog="' + $Log + '" ' +
         '-ReportExportPath="' + $reportDir + '" -ExecCmds="Automation RunTests ' + ($requiredTests -join '+') +
         '" -TestExit="Automation Test Queue Empty"'
@@ -248,6 +255,9 @@ function Invoke-StagedSmokeTest {
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
     throw 'Run this packaging script on a Windows host.'
 }
+if ($FullCook -and $IterativeCook) { throw 'Use either FullCook or IterativeCook.' }
+if ($ReleaseVersion -and $VerificationName) { throw 'Use either VerificationName or ReleaseVersion.' }
+if ($ReleaseVersion -and $IterativeCook) { throw 'Shipping packages require a full cook.' }
 
 $root = (Get-Item -LiteralPath $PSScriptRoot).Parent.Parent.FullName
 $engine = Resolve-EngineRoot $EngineRoot
@@ -286,6 +296,9 @@ $smokeProfile = Join-Path $work 'smoke-profile'
 $configuration = 'Development'
 $outputParent = $local
 $releaseRoot = Join-Path $builds 'release'
+if ($VerificationName) {
+    Write-Warning 'VerificationName now labels the receipt. Development builds use the stable Windows installation.'
+}
 if ($ReleaseVersion) {
     if ($SmokeTest) { throw 'The packaged automation suite is available only in Development builds.' }
     $configuration = 'Shipping'
@@ -303,12 +316,28 @@ $waterReceipt = Join-Path $local 'bandra-water-installed.txt'
 $exchange = Join-Path $local 'unreal-ranwar'
 $v1Exchange = Join-Path $local 'unreal-ranwar-v1'
 $v1Tiles = Join-Path $root 'prototype\world\areas\ranwar_v1\ranwar-v1.glb'
+$curbsideLayout = Join-Path $root 'prototype\world\areas\ranwar_v1\parking.json'
+$curbsideInstaller = Join-Path $PSScriptRoot 'install_ranwar_curbside_fleet.py'
+$curbsideReceipt = Join-Path $local 'ranwar-curbside-installed.txt'
 $activaSource = Join-Path $root 'assets\generated\mumbai-honda-activa-6g\MumbaiHondaActiva6G.glb'
+$activaDashboard = Join-Path $root 'assets\generated\mumbai-honda-activa-6g\activa_6g_instruments.json'
+$vehicleImporter = Join-Path $PSScriptRoot 'import_ranwar_vehicles.py'
+$activaPartBuilder = Join-Path $PSScriptRoot 'build_activa_6g_visuals.py'
 $activaProfile = 'Vehicles\Activa6GProfile.uasset'
 $activaReceipt = Join-Path $exchange 'vehicles\activa-6g\installed.json'
 $fleetSource = Join-Path $root 'assets\generated\licensed-ranwar-vehicles'
 $fleetProfile = 'Vehicles\Licensed\VehicleFleet.uasset'
 $fleetReceipt = Join-Path $local 'licensed-fleet-installed.json'
+$intakeImporter = Join-Path $PSScriptRoot 'import_indian_vehicle_intake.py'
+$intakePlacement = Join-Path $PSScriptRoot 'create_ranwar_v1_level.py'
+$intakeReceipt = Join-Path $local 'indian-vehicle-intake-installed.json'
+$intakePlacementReceipt = Join-Path $local 'indian-vehicle-placement-installed.txt'
+$intakeAssets = @(
+    'Ranwar\Vehicles\Licensed\chetak_classic_v001\Profile.uasset'
+    'Ranwar\Vehicles\TevyDeliveryScooter\Profile.uasset'
+    'ModelLibrary\MintTealHatchback\MintTealHatchbackBody.uasset'
+    'ModelLibrary\MintTealHatchback\MintTealHatchbackWheel.uasset'
+)
 $launchExe = 'AamchiMumbaiUnreal.exe'
 $vehicleNames = @('Hatchback', 'Rickshaw', 'Motorcycle', 'Scooter')
 $arrivalNames = @('BestBus', 'AnjaliKurta', 'Pedestrian', 'Farah', 'Nitin', 'Leena', 'Iqbal', 'Ravi', 'Kavita')
@@ -335,6 +364,8 @@ if ($ReleaseVersion) {
     Assert-PlainPath $releaseRoot
     Assert-PlainPath $outputParent
     if (Test-Path -LiteralPath $output) { throw "That release already has a Windows package at $output" }
+} else {
+    Assert-PlainPath (Join-Path $output 'Windows')
 }
 $commit = git -C $root rev-parse HEAD
 if ($LASTEXITCODE -ne 0) { throw 'Could not read the source revision.' }
@@ -350,18 +381,29 @@ $needsImport = $RefreshMap -or $missingAssets.Count -gt 0
 $existingWaterMaterial = Join-Path $assetRoot $waterMaterial
 $needsV1Import = $needsImport -or -not (Test-NonemptyFile (Join-Path $assetRoot 'RanwarV1.umap')) -or
     -not (Test-NonemptyFile $existingWaterMaterial)
+$curbsideSourceHash = Get-Sha256FileDigest $curbsideLayout
+$currentV1Map = Join-Path $assetRoot 'RanwarV1.umap'
+$needsCurbsideImport = $needsV1Import -or -not (Test-NonemptyFile $curbsideReceipt) -or
+    (Get-Content -LiteralPath $curbsideReceipt -Raw).Trim() -ne ($curbsideSourceHash + ':' + (Get-Sha256FileDigest $currentV1Map))
 $waterSourceHash = Get-Sha256FileDigest $waterInstaller
 $needsWaterMaterial = $needsV1Import -or -not (Test-NonemptyFile $waterReceipt) -or
     (Get-Content -LiteralPath $waterReceipt -Raw).Trim() -ne ($waterSourceHash + ':' + (Get-Sha256FileDigest $existingWaterMaterial))
 $needsSeaLinkMaterial = -not (Test-NonemptyFile $seaLinkMaterial)
 if (-not (Test-NonemptyFile $activaSource)) { throw "Missing the Activa gameplay source at $activaSource" }
+if (-not (Test-NonemptyFile $activaDashboard)) { throw "Missing the Activa dashboard at $activaDashboard" }
 $activaSourceSha = Get-Sha256FileDigest $activaSource
+$activaDashboardSha = Get-Sha256FileDigest $activaDashboard
+$activaImporterSha = Get-Sha256FileDigest $vehicleImporter
+$activaBuilderSha = Get-Sha256FileDigest $activaPartBuilder
 
 function Test-ActivaProfileCurrent([string]$ProfileFile) {
     if (-not (Test-NonemptyFile $ProfileFile) -or -not (Test-NonemptyFile $activaReceipt)) { return $false }
     try {
         $receipt = Get-Content -LiteralPath $activaReceipt -Raw | ConvertFrom-Json
-        return $receipt.source_sha256 -eq $activaSourceSha -and $receipt.profile_sha256 -eq (Get-Sha256FileDigest $ProfileFile)
+        return $receipt.source_sha256 -eq $activaSourceSha -and $receipt.dashboard_sha256 -eq $activaDashboardSha -and
+            $receipt.importer_sha256 -eq $activaImporterSha -and
+            $receipt.builder_sha256 -eq $activaBuilderSha -and
+            $receipt.profile_sha256 -eq (Get-Sha256FileDigest $ProfileFile)
     } catch { return $false }
 }
 
@@ -371,7 +413,8 @@ $fleetManifests = @(Get-ChildItem -LiteralPath $fleetSource -Directory -ErrorAct
     Where-Object { Test-NonemptyFile $_ })
 $fleetInputs = @()
 if ($fleetManifests.Count -gt 0) {
-    $fleetInputs = @((Join-Path $fleetSource 'specifications.json'))
+    $fleetInputs = @((Join-Path $fleetSource 'specifications.json'),
+        (Join-Path $PSScriptRoot 'import_licensed_vehicle_fleet.py'))
     foreach ($manifestPath in $fleetManifests) {
         $fleetInputs += $manifestPath
         $manifestDirectory = Split-Path -Parent $manifestPath
@@ -389,7 +432,15 @@ if ($fleetManifests.Count -gt 0) {
         }
     }
 }
-$fleetFingerprint = (@($fleetInputs | Sort-Object | ForEach-Object { Get-Sha256FileDigest $_ }) -join ':')
+$orderedFleetInputs = @($fleetInputs | Sort-Object)
+$fleetDigests = @($orderedFleetInputs | ForEach-Object { Get-Sha256FileDigest $_ })
+$fleetFingerprint = $fleetDigests -join ':'
+$k7Manifest = Join-Path $fleetSource 'best-electric-ac-bus\vehicle.json'
+$hasK7Boarding = $false
+if (Test-NonemptyFile $k7Manifest) {
+    $k7 = Get-Content -LiteralPath $k7Manifest -Raw | ConvertFrom-Json
+    $hasK7Boarding = $null -ne $k7.PSObject.Properties['bus_doors'] -and @($k7.bus_doors).Count -eq 4
+}
 function Test-LicensedFleetCurrent([string]$ProfileFile) {
     if (-not (Test-NonemptyFile $ProfileFile) -or -not (Test-NonemptyFile $fleetReceipt)) { return $false }
     try {
@@ -400,6 +451,61 @@ function Test-LicensedFleetCurrent([string]$ProfileFile) {
 }
 $needsFleetImport = $fleetManifests.Count -gt 0 -and
     ($needsImport -or -not (Test-LicensedFleetCurrent (Join-Path $assetRoot $fleetProfile)))
+if ($RefreshLicensedK7) {
+    $nativeFleet = Join-Path $assetRoot $fleetProfile
+    if ($needsImport -or -not $hasK7Boarding -or -not (Test-NonemptyFile $nativeFleet) -or
+        -not (Test-NonemptyFile $fleetReceipt)) {
+        throw 'A standalone K7 refresh needs an installed fleet and four staged boarding leaves. Use the full build for a new project.'
+    }
+    $previousFleet = Get-Content -LiteralPath $fleetReceipt -Raw | ConvertFrom-Json
+    $previousDigests = $previousFleet.source_fingerprint -split ':'
+    if ($previousDigests.Count -ne $fleetDigests.Count -or
+        $previousFleet.profile_sha256 -ne (Get-Sha256FileDigest $nativeFleet)) {
+        throw 'The installed fleet must be refreshed in full before an individual K7 refresh.'
+    }
+    $allowed = @($k7Manifest, (Join-Path $PSScriptRoot 'import_licensed_vehicle_fleet.py'))
+    for ($index = 0; $index -lt $orderedFleetInputs.Count; $index++) {
+        if ($previousDigests[$index] -ne $fleetDigests[$index] -and $orderedFleetInputs[$index] -notin $allowed) {
+            throw "Run a full fleet refresh for changed input $($orderedFleetInputs[$index])."
+        }
+    }
+    $needsFleetImport = $true
+}
+$deliveryImporter = Join-Path $PSScriptRoot 'import_tevy_delivery_scooter.py'
+$intakeInputs = @($intakeImporter, $deliveryImporter, $vehicleImporter,
+    (Join-Path $PSScriptRoot 'import_licensed_vehicle_fleet.py'))
+$intakePlacementFingerprint = (@($intakePlacement, $curbsideInstaller, $deliveryImporter) |
+    ForEach-Object { Get-Sha256FileDigest $_ }) -join ':'
+foreach ($model in @('chetak-classic-v001', 'tevy-delivery-scooter-v001', 'mint-teal-compact-hatchback')) {
+    $directory = Join-Path $root "assets\generated\$model"
+    Assert-PlainPath $directory
+    $parts = @(Get-ChildItem -LiteralPath $directory -File | Where-Object { $_.Extension -in '.glb', '.json' })
+    if ($parts.Count -eq 0) { throw "Missing the source exchange for $model." }
+    $intakeInputs += $parts.FullName
+}
+$minivanExchange = Join-Path $root 'assets\generated\mint-boxy-minivan-v001\MintBoxyMinivan.glb'
+if (Test-NonemptyFile $minivanExchange) {
+    $intakeInputs += $minivanExchange
+    $intakeAssets += 'Ranwar\Vehicles\IndianIntake\MintBoxyMinivan.uasset'
+}
+$intakeFingerprint = (@($intakeInputs | Sort-Object | ForEach-Object { Get-Sha256FileDigest $_ }) -join ':')
+
+function Get-IntakeNativeFingerprint {
+    return (@($intakeAssets | ForEach-Object { Get-Sha256FileDigest (Join-Path $content $_) }) -join ':')
+}
+
+$needsIntakeImport = $true
+if (-not $needsImport -and (Test-NonemptyFile $intakeReceipt) -and
+    @($intakeAssets | Where-Object { -not (Test-NonemptyFile (Join-Path $content $_)) }).Count -eq 0) {
+    try {
+        $receipt = Get-Content -LiteralPath $intakeReceipt -Raw | ConvertFrom-Json
+        $needsIntakeImport = $receipt.source_fingerprint -ne $intakeFingerprint -or
+            $receipt.native_fingerprint -ne (Get-IntakeNativeFingerprint)
+    } catch { $needsIntakeImport = $true }
+}
+$needsIntakePlacement = $needsIntakeImport -or $needsCurbsideImport -or
+    -not (Test-NonemptyFile $intakePlacementReceipt) -or
+    (Get-Content -LiteralPath $intakePlacementReceipt -Raw).Trim() -ne $intakePlacementFingerprint
 if ($needsImport) {
     foreach ($exchangeFile in $exchangeFiles) {
         if (-not (Test-NonemptyFile (Join-Path $exchange $exchangeFile))) {
@@ -458,7 +564,7 @@ foreach ($family in $vehicleNames) {
         if (-not (Test-NonemptyFile $sample)) { throw "Missing recorded vehicle audio at $sample" }
     }
 }
-$incremental = -not ($ReleaseVersion -or $FullCook -or $needsV1Import)
+$incremental = $IterativeCook.IsPresent -and -not $needsV1Import
 if ($Plan) {
     Write-Host "Configuration: $configuration"
     Write-Host "Source revision: $commit"
@@ -468,7 +574,9 @@ if ($Plan) {
     Write-Host "Install the Sea Link lighting material: $($needsV1Import -or $needsSeaLinkMaterial)"
     Write-Host "Refresh the Activa vehicle profile: $($needsImport -or $needsActivaImport)"
     Write-Host "Licensed roadside models: $($fleetManifests.Count), refresh: $needsFleetImport"
+    Write-Host "Indian vehicle intake refresh: $needsIntakeImport"
     Write-Host "Incremental cook: $incremental"
+    if ($VerificationName) { Write-Host "Verification label: $VerificationName" }
     Write-Host "Packaged gameplay test: $($SmokeTest.IsPresent)"
     Write-Host "Launch path: $(Join-Path $output "Windows\$launchExe")"
     Write-Host "Build work and logs: $work"
@@ -494,26 +602,25 @@ try {
     Assert-PlainPath (Join-Path $unrealProject 'Config')
     Assert-PlainPath $engineConfigPath
     $engineConfigBefore = [IO.File]::ReadAllBytes($engineConfigPath)
-    $developmentOutput = Join-Path $local 'unreal-windows'
-    Assert-PlainPath $developmentOutput
-    foreach ($recovery in @($legacyWorkPrevious, $legacyPrevious)) {
-        if ([IO.Directory]::Exists($recovery) -and -not [IO.Directory]::Exists($developmentOutput)) {
-            [IO.Directory]::Move($recovery, $developmentOutput)
-            Write-Host "Restored the previous development build to $developmentOutput"
-        }
-    }
-
-    $developmentWindows = Join-Path $developmentOutput 'Windows'
-    Assert-PlainPath $developmentWindows
-    if ([IO.Directory]::Exists($previous) -and -not [IO.Directory]::Exists($developmentWindows)) {
-        [IO.Directory]::CreateDirectory($developmentOutput) | Out-Null
-        [IO.Directory]::Move($previous, $developmentWindows)
-        Write-Host "Restored the previous development payload to $developmentWindows"
-    }
     if ($ReleaseVersion) {
         if (Test-Path -LiteralPath $output) { throw "That release already has a Windows package at $output" }
         [IO.Directory]::CreateDirectory($outputParent) | Out-Null
     } else {
+        Assert-PlainPath $output
+        foreach ($recovery in @($legacyWorkPrevious, $legacyPrevious)) {
+            if ([IO.Directory]::Exists($recovery) -and -not [IO.Directory]::Exists($output)) {
+                [IO.Directory]::Move($recovery, $output)
+                Write-Host "Restored the previous development build to $output"
+            }
+        }
+
+        $developmentWindows = Join-Path $output 'Windows'
+        Assert-PlainPath $developmentWindows
+        if ([IO.Directory]::Exists($previous) -and -not [IO.Directory]::Exists($developmentWindows)) {
+            [IO.Directory]::CreateDirectory($output) | Out-Null
+            [IO.Directory]::Move($previous, $developmentWindows)
+            Write-Host "Restored the previous development payload to $developmentWindows"
+        }
         Assert-GameClosed $output
     }
     if ([IO.Directory]::Exists($ranwarBackup)) {
@@ -580,12 +687,20 @@ try {
                 '-WaitMutex', "-Log=$editorLog")
             $editorBuilt = $true
         }
-        Write-Host 'Importing the licensed roadside fleet and vehicle specification profiles'
+        if ($RefreshLicensedK7) { Write-Host 'Importing the revised standalone K7 boarding profile' }
+        else { Write-Host 'Importing the licensed roadside fleet and vehicle specification profiles' }
         $fleetLog = Join-Path $logs 'licensed-fleet-import.log'
         $fleetImporter = Join-Path $PSScriptRoot 'import_licensed_vehicle_fleet.py'
-        Invoke-UnrealTool $editor @($project, '-run=pythonscript', "-script=$fleetImporter",
-            '-unattended', '-nosound', '-NoP4', '-NullRHI', '-stdout', '-FullStdOutLogOutput', "-abslog=$fleetLog")
         $expectedFleetMessage = "Saved licensed roadside fleet with $($fleetManifests.Count) drivable models."
+        $previousRefresh = $env:AMG_REFRESH_LICENSED_K7
+        try {
+            $env:AMG_REFRESH_LICENSED_K7 = if ($RefreshLicensedK7) { '1' } else { '0' }
+            if ($RefreshLicensedK7) { $expectedFleetMessage = 'Saved verified K7 boarding profile.' }
+            Invoke-UnrealTool $editor @($project, '-run=pythonscript', "-script=$fleetImporter",
+                '-unattended', '-nosound', '-NoP4', '-NullRHI', '-stdout', '-FullStdOutLogOutput', "-abslog=$fleetLog")
+        } finally {
+            $env:AMG_REFRESH_LICENSED_K7 = $previousRefresh
+        }
         $nativeFleetProfile = Join-Path $ranwar $fleetProfile
         if (-not (Test-NonemptyFile $nativeFleetProfile) -or
             -not (Select-String -LiteralPath $fleetLog -Pattern $expectedFleetMessage -SimpleMatch -Quiet)) {
@@ -595,6 +710,26 @@ try {
             source_fingerprint = $fleetFingerprint
             profile_sha256 = Get-Sha256FileDigest $nativeFleetProfile
         } | ConvertTo-Json | Set-Content -LiteralPath $fleetReceipt -Encoding UTF8
+    }
+
+    if ($needsIntakeImport) {
+        if (-not $editorBuilt) {
+            $editorLog = Join-Path $logs 'editor-build.log'
+            Invoke-UnrealTool $builder @('AamchiMumbaiUnrealEditor', 'Win64', 'Development', "-Project=$project",
+                '-WaitMutex', "-Log=$editorLog")
+            $editorBuilt = $true
+        }
+        $intakeLog = Join-Path $logs 'indian-vehicle-intake-import.log'
+        Invoke-UnrealTool $editor @($project, '-run=pythonscript', "-script=$intakeImporter",
+            '-unattended', '-nosound', '-NoP4', '-NullRHI', '-stdout', '-FullStdOutLogOutput', "-abslog=$intakeLog")
+        if (@($intakeAssets | Where-Object { -not (Test-NonemptyFile (Join-Path $content $_)) }).Count -gt 0 -or
+            -not (Select-String -LiteralPath $intakeLog -Pattern 'Saved Indian intake scooter profiles' -SimpleMatch -Quiet)) {
+            throw "Could not import the complete vehicle intake. See $intakeLog."
+        }
+        @{
+            source_fingerprint = $intakeFingerprint
+            native_fingerprint = Get-IntakeNativeFingerprint
+        } | ConvertTo-Json | Set-Content -LiteralPath $intakeReceipt -Encoding UTF8
     }
 
     if ($needsV1Import) {
@@ -613,6 +748,30 @@ try {
             -not (Select-String -LiteralPath $v1ImportLog -Pattern 'Saved /Game/Ranwar/RanwarV1 with' -SimpleMatch -Quiet)) {
             throw "The v1 importer did not finish saving the playable map. See $v1ImportLog"
         }
+    }
+
+    if (($needsIntakePlacement -or $needsFleetImport) -and -not $needsV1Import) {
+        Write-Host 'Applying the shared curbside fleet to the Ranwar v1 map'
+        if (-not $editorBuilt) {
+            $editorLog = Join-Path $logs 'editor-build.log'
+            Invoke-UnrealTool $builder @('AamchiMumbaiUnrealEditor', 'Win64', 'Development', "-Project=$project",
+                '-WaitMutex', "-Log=$editorLog")
+            $editorBuilt = $true
+        }
+        $curbsideLog = Join-Path $logs 'ranwar-curbside-import.log'
+        Invoke-UnrealTool $editor @($project, '-run=pythonscript', "-script=$curbsideInstaller",
+            '-unattended', '-nosound', '-NoP4', '-NullRHI', '-stdout', '-FullStdOutLogOutput', "-abslog=$curbsideLog")
+        if (-not (Test-NonemptyFile $curbsideLog) -or
+            -not (Select-String -LiteralPath $curbsideLog -Pattern 'Saved the Ranwar v1 curbside fleet with' -SimpleMatch -Quiet)) {
+            throw "The curbside installer could not save the playable map. See $curbsideLog"
+        }
+    }
+    if ($needsIntakePlacement -or $needsFleetImport) {
+        ($curbsideSourceHash + ':' + (Get-Sha256FileDigest (Join-Path $ranwar 'RanwarV1.umap'))) |
+            Set-Content -LiteralPath $curbsideReceipt -Encoding ASCII
+    }
+    if ($needsIntakePlacement) {
+        $intakePlacementFingerprint | Set-Content -LiteralPath $intakePlacementReceipt -Encoding ASCII
     }
 
     if ($needsWaterMaterial -and -not $needsV1Import) {
@@ -677,8 +836,8 @@ try {
     # Versioned packages let the legacy iterative cooker handle C++ serialization changes safely.
     if (-not $ReleaseVersion) { $uatArguments += '-VersionCookedContent' }
     if ($incremental) { $uatArguments += '-iterativecooking' }
-    if ($needsV1Import -or $FullCook) {
-        # A regenerated map can reuse this asset directory under a fresh full cook.
+    if ($needsV1Import -or $FullCook -or (-not $ReleaseVersion -and -not $incremental)) {
+        # A fresh Development cook must discover the current native asset set.
         $uatArguments += '-AdditionalCookerOptions=-NoAssetRegistryCacheRead'
     }
     Invoke-UnrealTool $runUat $uatArguments
@@ -695,7 +854,7 @@ try {
     if ($SmokeTest) {
         Write-Host 'Running the staged Ranwar gameplay smoke test with isolated save data'
         Invoke-StagedSmokeTest $nativeExe $smokeProfile (Join-Path $logs 'ranwar-smoke.log') $SmokeTimeoutSeconds `
-            -IncludeFleet:($fleetManifests.Count -gt 0)
+            -IncludeFleet:($fleetManifests.Count -gt 0) -IncludeK7Boarding:$hasK7Boarding
     }
 
     $notices = Join-Path $staged 'Notices'
@@ -717,6 +876,7 @@ try {
     [ordered]@{
         build = $configuration
         release_version = $ReleaseVersion
+        verification_name = $VerificationName
         source_commit = $commit
         worktree_dirty = $null -ne $changes
         unreal_engine = $versionText
@@ -733,7 +893,12 @@ try {
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $staged 'BuildReceipt.json') -Encoding UTF8
 
     if ($ReleaseVersion) {
-        [IO.Directory]::Move($incoming, $output)
+        try {
+            [IO.Directory]::Move($incoming, $output)
+        } catch {
+            $keepVerifiedStaging = [IO.Directory]::Exists($staged)
+            throw
+        }
     } else {
         Assert-GameClosed $output
         Assert-PlainPath $output
@@ -757,7 +922,9 @@ try {
         }
     }
     $ranwarChanged = $false
-    foreach ($discard in @($previous, $ranwarBackup)) {
+    $discardedBuilds = @($ranwarBackup)
+    if (-not $ReleaseVersion) { $discardedBuilds += $previous }
+    foreach ($discard in $discardedBuilds) {
         try {
             Remove-BuildDirectory $discard $work
         } catch {

@@ -207,8 +207,14 @@ def ground(plan, buildings, osm_ways, osm_nodes):
     from shapely.ops import unary_union
 
     from ranwar_ground_surfaces import foundation_roads, side_road_stubs
+    from ranwar_road_curves import ease_road_lines
 
-    lines = {item["osm_way"]: LineString(item["points"]) for item in plan["roads"] + plan["footways"]}
+    footpaths = {item["osm_way"]: LineString(item["points"]) for item in plan["footways"]}
+    protected = [*buildings, *[line.buffer(.42) for line in footpaths.values()]]
+    eased, eased_bends = ease_road_lines(
+        [(item["osm_way"], item["points"], item["width_m"]) for item in plan["roads"]], protected)
+    print(f"[RoadCurves] Vaidya approaches eligible bends eased: {eased_bends}", flush=True)
+    lines = {**footpaths, **{way: LineString(points) for way, points, _ in eased}}
 
     def paved(item):
         return lines[item["osm_way"]].buffer(item["width_m"] / 2, quad_segs=5)

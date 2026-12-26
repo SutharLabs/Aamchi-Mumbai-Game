@@ -1,0 +1,500 @@
+{
+  "schema": 1,
+  "id": "royal-enfield-bullet-350",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "sutharlabs-bullet-350-uce-standard-black",
+  "source": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/specifications/royal-enfield-bullet-350-technical-specifications.pdf",
+  "creator": "SutharLabs",
+  "license": "Original SutharLabs game asset",
+  "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "source_sha256": "3ce833df28564935737f1f994042ed13e047bc2769a77a0b9fbe370c4e481d94",
+  "design": "Royal Enfield Bullet 350 Standard Black BS6 UCE, Indian-market kick-start version",
+  "bounds_m": {
+    "min": [
+      -1.1476000547409058,
+      7.045341044431552e-05,
+      -0.4256880283355713
+    ],
+    "max": [
+      1.0224295854568481,
+      1.2789961099624634,
+      0.4256880581378937
+    ]
+  },
+  "dimensions_m": {
+    "length": 2.1700296,
+    "height": 1.2789257,
+    "width": 0.8513761
+  },
+  "wheelbase_m": 1.395,
+  "tank": {
+    "factory_capacity_l": 13.5,
+    "shell_dimensions_m": {
+      "length": 0.49,
+      "width": 0.307,
+      "height": 0.227
+    },
+    "dimensions_basis": "Mesh based on manufacturer and dealer photos scaled from the wheelbase"
+  },
+  "driver_hip_unreal_cm": [
+    -32.0,
+    0.0,
+    87.5
+  ],
+  "steering_axis_gltf": [
+    -0.4861965,
+    0.8738495,
+    -0.0
+  ],
+  "steering_axis_unreal": [
+    -0.4861965477466583,
+    -0.0,
+    0.8738495111465454
+  ],
+  "parts": {
+    "Body": {
+      "file": "Body.glb",
+      "parent": null,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "triangles": 215000,
+      "authoring_triangles": 458336,
+      "bytes": 9248792,
+      "sha256": "0d5c4777036dffd96c47922a3bc5f74a95a4197220049af94c839e778cc11319"
+    },
+    "FrontWheel": {
+      "file": "FrontWheel.glb",
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.6975,
+        0.325,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        69.749999,
+        -0.0,
+        32.499999
+      ],
+      "triangles": 91800,
+      "authoring_triangles": 91800,
+      "radius_m": 0.325,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ],
+      "ground_clearance_m": 7.05e-05,
+      "bytes": 2974460,
+      "sha256": "5e7cafdbef3a28bcc09f151c2f0b87efc039389f80a00637241deb4e91202152"
+    },
+    "RearWheel": {
+      "file": "RearWheel.glb",
+      "parent": "Body",
+      "pivot_gltf_m": [
+        -0.6975,
+        0.325,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        -69.749999,
+        -0.0,
+        32.499999
+      ],
+      "triangles": 50556,
+      "authoring_triangles": 50556,
+      "radius_m": 0.325,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ],
+      "ground_clearance_m": 7.05e-05,
+      "bytes": 1604972,
+      "sha256": "54a80299ebe377c278ac44e2baaddce668aa97457ff024a5d50040f3ef13df43"
+    },
+    "Fork": {
+      "file": "Fork.glb",
+      "parent": "Body",
+      "pivot_gltf_m": [
+        0.362,
+        0.928,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        36.199999,
+        -0.0,
+        92.799997
+      ],
+      "triangles": 215000,
+      "authoring_triangles": 217514,
+      "bytes": 7946816,
+      "sha256": "5a0c43e3827e92b1e606a4980179be2b03c41411b02c2beedb8e3145c3c9266f"
+    },
+    "OdometerNumerals": {
+      "file": "OdometerNumerals.glb",
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.3885581,
+        1.0734137,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        38.855806,
+        -0.0,
+        107.341373
+      ],
+      "triangles": 9216,
+      "authoring_triangles": 9216,
+      "bytes": 305068,
+      "sha256": "7b3d06ad56325990791f030307aab760f2e6b69559a299ac52cd0d381117fdd6"
+    },
+    "SpeedometerNeedle": {
+      "file": "SpeedometerNeedle.glb",
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.379,
+        1.0700001,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        37.900001,
+        -0.0,
+        107.000005
+      ],
+      "triangles": 16,
+      "authoring_triangles": 16,
+      "bytes": 2336,
+      "sha256": "c55953b59daeac3faf1146f8cd30c3fd1abbff59efd00c61feddf96dd309546f"
+    }
+  },
+  "notes": [
+    "Original authored geometry and generated finish maps from photo and brochure references.",
+    "The compact GLBs use wheel centers as spin pivots and the headstock axis for steering.",
+    "Overall envelope includes mirrors. The factory width and height exclude mirrors."
+  ],
+  "dimensions_without_mirrors_m": {
+    "length": 2.17003,
+    "width": 0.809579,
+    "height": 1.11218
+  },
+  "driver_right_grip_unreal_cm": [
+    13.8,
+    33.8,
+    107.450008
+  ],
+  "driver_right_grip_inward_unreal": [
+    0.6182299,
+    -0.7795073,
+    0.1007983
+  ],
+  "headlamp_fork_unreal_cm": [
+    11.700004,
+    -0.0,
+    3.200001
+  ],
+  "physics": {
+    "design": "Royal Enfield Bullet 350 Standard Black BS6 UCE, kick-start",
+    "source": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/bullet/bullet-350/specifications/bullet-350-ks.pdf#page=2",
+    "fuel_density_source": "https://iea-amf.org/content/fuel_information/diesel_gasoline/fuel_properties",
+    "basis": "Factory kerb mass at 90% fuel and oil; component masses, centers, material densities and brake bias are modelling estimates.",
+    "kerb_mass_kg": 186.0,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 176.94825,
+    "dry_center_unreal_cm": [
+      -3.18225,
+      0.40181,
+      48.15862
+    ],
+    "fuel_capacity_l": 13.5,
+    "fuel_density_kg_per_l": 0.745,
+    "fuel_center_empty_unreal_cm": [
+      8.0,
+      0.0,
+      73.5
+    ],
+    "fuel_center_full_unreal_cm": [
+      7.0,
+      0.0,
+      83.0
+    ],
+    "rider_mass_kg": 75.0,
+    "rider_center_unreal_cm": [
+      -24.0,
+      0.0,
+      102.0
+    ],
+    "front_brake_share": 0.72,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast aluminium": 2700,
+      "cast iron": 7200,
+      "tyre rubber": 1150,
+      "lead": 11340,
+      "ABS plastic": 1050,
+      "seat foam": 65,
+      "copper": 8960,
+      "service oils": 870
+    },
+    "components": [
+      {
+        "assembly": "engine and gearbox",
+        "mass_kg": 57.3,
+        "center_unreal_cm": [
+          -3.0,
+          0.0,
+          42.0
+        ],
+        "materials": [
+          "cast aluminium",
+          "steel",
+          "cast iron"
+        ]
+      },
+      {
+        "assembly": "frame, stands and brackets",
+        "mass_kg": 24.3,
+        "center_unreal_cm": [
+          -5.0,
+          0.0,
+          55.0
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "fork, triple clamps, controls and nacelle",
+        "mass_kg": 18.2,
+        "center_unreal_cm": [
+          47.0,
+          0.0,
+          70.0
+        ],
+        "materials": [
+          "steel",
+          "cast aluminium"
+        ]
+      },
+      {
+        "assembly": "front tyre, tube, rim, hub, spokes and rotor",
+        "mass_kg": 14.5,
+        "center_unreal_cm": [
+          69.75,
+          0.0,
+          32.5
+        ],
+        "materials": [
+          "tyre rubber",
+          "steel",
+          "cast aluminium"
+        ]
+      },
+      {
+        "assembly": "rear tyre, tube, rim, hub, spokes and drum",
+        "mass_kg": 15.6,
+        "center_unreal_cm": [
+          -69.75,
+          0.0,
+          32.5
+        ],
+        "materials": [
+          "tyre rubber",
+          "steel",
+          "cast aluminium"
+        ]
+      },
+      {
+        "assembly": "swingarm, rear springs and final drive",
+        "mass_kg": 9.7,
+        "center_unreal_cm": [
+          -45.0,
+          0.0,
+          40.0
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "header and silencer",
+        "mass_kg": 8.1,
+        "center_unreal_cm": [
+          -17.0,
+          18.0,
+          29.0
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "empty tank and mounting hardware",
+        "mass_kg": 6.4,
+        "center_unreal_cm": [
+          7.0,
+          0.0,
+          83.0
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "battery, airbox and side covers",
+        "mass_kg": 8.3,
+        "center_unreal_cm": [
+          -22.0,
+          -9.0,
+          56.0
+        ],
+        "materials": [
+          "lead",
+          "steel",
+          "ABS plastic"
+        ]
+      },
+      {
+        "assembly": "seat, seat pan and seat mounting",
+        "mass_kg": 4.0,
+        "center_unreal_cm": [
+          -52.0,
+          0.0,
+          80.0
+        ],
+        "materials": [
+          "steel",
+          "seat foam"
+        ]
+      },
+      {
+        "assembly": "mudguards, stays and tail lighting",
+        "mass_kg": 6.1,
+        "center_unreal_cm": [
+          -27.0,
+          0.0,
+          61.0
+        ],
+        "materials": [
+          "steel",
+          "ABS plastic"
+        ]
+      },
+      {
+        "assembly": "wiring, tools and smaller fasteners",
+        "mass_kg": 2.1,
+        "center_unreal_cm": [
+          5.0,
+          0.0,
+          60.0
+        ],
+        "materials": [
+          "copper",
+          "steel",
+          "ABS plastic"
+        ]
+      },
+      {
+        "assembly": "engine, fork and brake fluids",
+        "mass_kg": 2.34825,
+        "center_unreal_cm": [
+          11.0,
+          0.0,
+          38.0
+        ],
+        "materials": [
+          "service oils"
+        ]
+      }
+    ]
+  },
+  "instruments": {
+    "needle_center_fork_unreal_cm": [
+      1.700002,
+      -0.0,
+      14.200008
+    ],
+    "needle_axis_gltf": [
+      -0.2419219,
+      0.9702957,
+      -0.0
+    ],
+    "needle_axis_unreal": [
+      -0.2419219,
+      -0.0,
+      0.9702957
+    ],
+    "needle_sweep_degrees_gltf": -211.0,
+    "needle_sweep_degrees_unreal": 211.0,
+    "max_speed_kph": 160.0,
+    "odometer_center_fork_unreal_cm": [
+      2.655807,
+      -0.0,
+      14.541376
+    ],
+    "odometer_normal_gltf": [
+      -0.2419219,
+      0.9702957,
+      -0.0
+    ],
+    "odometer_up_gltf": [
+      0.9702957,
+      0.2419219,
+      -0.0
+    ],
+    "odometer_up_unreal": [
+      0.9702957,
+      -0.0,
+      0.2419219
+    ],
+    "odometer_digit_spacing_m": 0.00478,
+    "odometer_glyph_height_m": 0.0046,
+    "fuel_lamp_material": "BulletFuelWarning"
+  },
+  "mirror_lenses": [
+    {
+      "slot": "MirrorGlassLeft",
+      "center_fork_unreal_cm": [
+        -22.899999,
+        -37.3,
+        30.700004
+      ],
+      "normal_fork_unreal": [
+        -0.9304846,
+        0.260412,
+        0.2576508
+      ]
+    },
+    {
+      "slot": "MirrorGlassRight",
+      "center_fork_unreal_cm": [
+        -22.899999,
+        37.3,
+        30.700004
+      ],
+      "normal_fork_unreal": [
+        -0.9304846,
+        -0.260412,
+        0.2576508
+      ]
+    }
+  ],
+  "assembly": {
+    "file": "Vehicle.glb",
+    "bytes": 21963532,
+    "sha256": "7ff840e572fb35886253b3044e42117d97b4f3e242fb54f36550314c9f5cca28"
+  }
+}

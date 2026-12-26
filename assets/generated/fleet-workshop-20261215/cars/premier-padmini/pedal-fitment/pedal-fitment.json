@@ -1,0 +1,73 @@
+{
+  "controls": {
+    "Clutch": {
+      "mount": "common fixed under-floor shaft",
+      "fixed_pivot_blender_m": [
+        0.54,
+        -0.25,
+        0.273
+      ],
+      "rest_blender_m": [
+        0.532,
+        -0.258,
+        0.48
+      ],
+      "travel_deg": 21,
+      "pad_forward_travel_mm": 74.7,
+      "minimum_floor_clearance_mm": 159.3,
+      "minimum_forward_clearance_mm": 40.3,
+      "sampled_poses": 21
+    },
+    "Brake": {
+      "mount": "common fixed under-floor shaft",
+      "fixed_pivot_blender_m": [
+        0.54,
+        -0.345,
+        0.273
+      ],
+      "rest_blender_m": [
+        0.534,
+        -0.345,
+        0.487
+      ],
+      "travel_deg": 17,
+      "pad_forward_travel_mm": 62.8,
+      "minimum_floor_clearance_mm": 165.3,
+      "minimum_forward_clearance_mm": 51.2,
+      "sampled_poses": 21
+    },
+    "Accelerator": {
+      "mount": "welded floor bracket",
+      "fixed_pivot_blender_m": [
+        0.454,
+        -0.426,
+        0.308
+      ],
+      "rest_blender_m": [
+        0.51,
+        -0.426,
+        0.443
+      ],
+      "travel_deg": 15,
+      "pad_forward_travel_mm": 33.0,
+      "minimum_floor_clearance_mm": 93.4,
+      "minimum_forward_clearance_mm": 82.7,
+      "sampled_poses": 21
+    }
+  },
+  "accelerator_mount_deck_overlap_mm": 1.0,
+  "removed_merged_placeholders": 6,
+  "preserved_tracks": {
+    "Access": 81,
+    "Drive": 81,
+    "Wipers": 81
+  },
+  "exported_tracks": {
+    "Accelerator pedal press and return": 3,
+    "Brake pedal press and return": 3,
+    "Clutch pedal press and return": 3,
+    "Access": 81,
+    "Drive": 81,
+    "Wipers": 81
+  }
+}

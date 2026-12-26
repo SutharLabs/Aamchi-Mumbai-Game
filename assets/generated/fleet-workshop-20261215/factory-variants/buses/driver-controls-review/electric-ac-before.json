@@ -1,0 +1,1315 @@
+{
+  "model": "electric-ac",
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\factory-variants\\buses\\electric-ac\\FactoryBus.blend",
+  "footwell": {
+    "seat_x": 3.202,
+    "seat_y": -0.638,
+    "floor": 0.65
+  },
+  "sections": [
+    {
+      "xy_m": [
+        3.482,
+        -0.418
+      ],
+      "overhead": {
+        "point_m": [
+          3.482,
+          -0.418,
+          1.29551
+        ],
+        "normal": [
+          -0.044,
+          0.6,
+          -0.799
+        ],
+        "object": "Steering wheel rim",
+        "polygon": 126
+      },
+      "deck": {
+        "point_m": [
+          3.482,
+          -0.418,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.482,
+        -0.538
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.482,
+          -0.538,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.482,
+        -0.658
+      ],
+      "overhead": {
+        "point_m": [
+          3.482,
+          -0.658,
+          1.28817
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "Steering wheel spoke",
+        "polygon": 23
+      },
+      "deck": {
+        "point_m": [
+          3.482,
+          -0.658,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.482,
+        -0.788
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.482,
+          -0.788,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.482,
+        -0.888
+      ],
+      "overhead": null,
+      "deck": {
+        "point_m": [
+          3.482,
+          -0.888,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.582,
+        -0.418
+      ],
+      "overhead": {
+        "point_m": [
+          3.582,
+          -0.418,
+          0.88901
+        ],
+        "normal": [
+          -0.966,
+          -0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 58
+      },
+      "deck": {
+        "point_m": [
+          3.582,
+          -0.418,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.582,
+        -0.538
+      ],
+      "overhead": {
+        "point_m": [
+          3.582,
+          -0.538,
+          0.88901
+        ],
+        "normal": [
+          -0.966,
+          -0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 58
+      },
+      "deck": {
+        "point_m": [
+          3.582,
+          -0.538,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.582,
+        -0.658
+      ],
+      "overhead": {
+        "point_m": [
+          3.582,
+          -0.658,
+          0.88901
+        ],
+        "normal": [
+          -0.966,
+          -0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 58
+      },
+      "deck": {
+        "point_m": [
+          3.582,
+          -0.658,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.582,
+        -0.788
+      ],
+      "overhead": {
+        "point_m": [
+          3.582,
+          -0.788,
+          0.88901
+        ],
+        "normal": [
+          -0.966,
+          0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 58
+      },
+      "deck": {
+        "point_m": [
+          3.582,
+          -0.788,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.582,
+        -0.888
+      ],
+      "overhead": {
+        "point_m": [
+          3.582,
+          -0.888,
+          0.88901
+        ],
+        "normal": [
+          -0.966,
+          0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 58
+      },
+      "deck": {
+        "point_m": [
+          3.582,
+          -0.888,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.682,
+        -0.418
+      ],
+      "overhead": {
+        "point_m": [
+          3.682,
+          -0.418,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.682,
+          -0.418,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.682,
+        -0.538
+      ],
+      "overhead": {
+        "point_m": [
+          3.682,
+          -0.538,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.682,
+          -0.538,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.682,
+        -0.658
+      ],
+      "overhead": {
+        "point_m": [
+          3.682,
+          -0.658,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.682,
+          -0.658,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.682,
+        -0.788
+      ],
+      "overhead": {
+        "point_m": [
+          3.682,
+          -0.788,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.682,
+          -0.788,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.682,
+        -0.888
+      ],
+      "overhead": {
+        "point_m": [
+          3.682,
+          -0.888,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.682,
+          -0.888,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.782,
+        -0.418
+      ],
+      "overhead": {
+        "point_m": [
+          3.782,
+          -0.418,
+          1.21944
+        ],
+        "normal": [
+          0.258,
+          0.0,
+          -0.966
+        ],
+        "object": "Parking control bezel",
+        "polygon": 77
+      },
+      "deck": {
+        "point_m": [
+          3.782,
+          -0.418,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.782,
+        -0.538
+      ],
+      "overhead": {
+        "point_m": [
+          3.782,
+          -0.538,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.782,
+          -0.538,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.782,
+        -0.658
+      ],
+      "overhead": {
+        "point_m": [
+          3.782,
+          -0.658,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.782,
+          -0.658,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.782,
+        -0.788
+      ],
+      "overhead": {
+        "point_m": [
+          3.782,
+          -0.788,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.782,
+          -0.788,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.782,
+        -0.888
+      ],
+      "overhead": {
+        "point_m": [
+          3.782,
+          -0.888,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.782,
+          -0.888,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.882,
+        -0.418
+      ],
+      "overhead": {
+        "point_m": [
+          3.882,
+          -0.418,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.882,
+          -0.418,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.882,
+        -0.538
+      ],
+      "overhead": {
+        "point_m": [
+          3.882,
+          -0.538,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.882,
+          -0.538,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.882,
+        -0.658
+      ],
+      "overhead": {
+        "point_m": [
+          3.882,
+          -0.658,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.882,
+          -0.658,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.882,
+        -0.788
+      ],
+      "overhead": {
+        "point_m": [
+          3.882,
+          -0.788,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.882,
+          -0.788,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.882,
+        -0.888
+      ],
+      "overhead": {
+        "point_m": [
+          3.882,
+          -0.888,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.882,
+          -0.888,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 38
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.982,
+        -0.418
+      ],
+      "overhead": {
+        "point_m": [
+          3.982,
+          -0.418,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.982,
+          -0.418,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        3.982,
+        -0.538
+      ],
+      "overhead": {
+        "point_m": [
+          3.982,
+          -0.538,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.982,
+          -0.538,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.40065,
+          -0.538,
+          0.77
+        ],
+        "normal": [
+          -0.988,
+          0.112,
+          0.105
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 41
+      }
+    },
+    {
+      "xy_m": [
+        3.982,
+        -0.658
+      ],
+      "overhead": {
+        "point_m": [
+          3.982,
+          -0.658,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.982,
+          -0.658,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.3874,
+          -0.658,
+          0.77
+        ],
+        "normal": [
+          -0.988,
+          0.109,
+          0.108
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 40
+      }
+    },
+    {
+      "xy_m": [
+        3.982,
+        -0.788
+      ],
+      "overhead": {
+        "point_m": [
+          3.982,
+          -0.788,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.982,
+          -0.788,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.36511,
+          -0.788,
+          0.77
+        ],
+        "normal": [
+          -0.959,
+          0.253,
+          0.125
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 42
+      }
+    },
+    {
+      "xy_m": [
+        3.982,
+        -0.888
+      ],
+      "overhead": {
+        "point_m": [
+          3.982,
+          -0.888,
+          1.22
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 95
+      },
+      "deck": {
+        "point_m": [
+          3.982,
+          -0.888,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.33874,
+          -0.888,
+          0.77
+        ],
+        "normal": [
+          -0.959,
+          0.253,
+          0.125
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 42
+      }
+    },
+    {
+      "xy_m": [
+        4.082,
+        -0.418
+      ],
+      "overhead": {
+        "point_m": [
+          4.082,
+          -0.418,
+          0.86919
+        ],
+        "normal": [
+          0.966,
+          -0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 79
+      },
+      "deck": {
+        "point_m": [
+          4.082,
+          -0.418,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.40591,
+          -0.418,
+          0.77
+        ],
+        "normal": [
+          -0.995,
+          0.028,
+          0.1
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 38
+      }
+    },
+    {
+      "xy_m": [
+        4.082,
+        -0.538
+      ],
+      "overhead": {
+        "point_m": [
+          4.082,
+          -0.538,
+          0.86919
+        ],
+        "normal": [
+          0.966,
+          -0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 79
+      },
+      "deck": {
+        "point_m": [
+          4.082,
+          -0.538,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.40065,
+          -0.538,
+          0.77
+        ],
+        "normal": [
+          -0.988,
+          0.112,
+          0.105
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 41
+      }
+    },
+    {
+      "xy_m": [
+        4.082,
+        -0.658
+      ],
+      "overhead": {
+        "point_m": [
+          4.082,
+          -0.658,
+          0.86919
+        ],
+        "normal": [
+          0.966,
+          -0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 79
+      },
+      "deck": {
+        "point_m": [
+          4.082,
+          -0.658,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.3874,
+          -0.658,
+          0.77
+        ],
+        "normal": [
+          -0.988,
+          0.109,
+          0.108
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 40
+      }
+    },
+    {
+      "xy_m": [
+        4.082,
+        -0.788
+      ],
+      "overhead": {
+        "point_m": [
+          4.082,
+          -0.788,
+          0.86919
+        ],
+        "normal": [
+          0.966,
+          -0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 79
+      },
+      "deck": {
+        "point_m": [
+          4.082,
+          -0.788,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.36511,
+          -0.788,
+          0.77
+        ],
+        "normal": [
+          -0.959,
+          0.253,
+          0.125
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 42
+      }
+    },
+    {
+      "xy_m": [
+        4.082,
+        -0.888
+      ],
+      "overhead": {
+        "point_m": [
+          4.082,
+          -0.888,
+          0.86919
+        ],
+        "normal": [
+          0.966,
+          0.0,
+          -0.258
+        ],
+        "object": "Operator instrument pod",
+        "polygon": 79
+      },
+      "deck": {
+        "point_m": [
+          4.082,
+          -0.888,
+          0.65
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "Low-floor chassis deck",
+        "polygon": 47
+      },
+      "toe_wall": {
+        "point_m": [
+          4.33874,
+          -0.888,
+          0.77
+        ],
+        "normal": [
+          -0.959,
+          0.253,
+          0.125
+        ],
+        "object": "Curved fiberglass crimson nose",
+        "polygon": 42
+      }
+    }
+  ],
+  "named_old_foot_controls": []
+}

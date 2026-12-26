@@ -1,0 +1,77 @@
+[
+  {
+    "model": "hindustan-ambassador",
+    "source_triangles": 34082,
+    "updated_triangles": 43488,
+    "preserved_original_tracks": 0,
+    "checked_original_wheel_and_wiper_nodes": [
+      "FrontLeftWheel_Mesh",
+      "FrontRightWheel_Mesh",
+      "RearLeftWheel_Mesh",
+      "RearRightWheel_Mesh"
+    ],
+    "preserved_merged_wheel_glazing_and_cowl_meshes": [],
+    "new_pedal_tracks": [
+      "AcceleratorPedal",
+      "BrakePedal",
+      "ClutchPedal"
+    ],
+    "forward_mm": {
+      "Clutch": 69.12,
+      "Brake": 55.47,
+      "Accelerator": 32.09
+    },
+    "clearance_mm": {
+      "Clutch": {
+        "floor_mm": 98.42,
+        "toe_mm": 93.37
+      },
+      "Brake": {
+        "floor_mm": 82.18,
+        "toe_mm": 98.04
+      },
+      "Accelerator": {
+        "floor_mm": 55.17,
+        "toe_mm": 23.52
+      }
+    }
+  },
+  {
+    "model": "tata-ace-gold",
+    "source_triangles": 118791,
+    "updated_triangles": 131373,
+    "preserved_original_tracks": 0,
+    "checked_original_wheel_and_wiper_nodes": [],
+    "preserved_merged_wheel_glazing_and_cowl_meshes": [
+      "Body section - TataAceGold_ClearBlueGreyAutomotiveGlazing",
+      "Body section - TataAceGold_DarkGreyPaintedCommercialWheelSteel",
+      "Body section - TataAceGold_GraphiteWindshieldScuttle",
+      "Body section - TataAceGold_MachinedTyreTread",
+      "Body section - TataAceGold_TyreSidewall"
+    ],
+    "new_pedal_tracks": [
+      "AcceleratorPedal",
+      "BrakePedal",
+      "ClutchPedal"
+    ],
+    "forward_mm": {
+      "Clutch": 78.23,
+      "Brake": 56.51,
+      "Accelerator": 48.52
+    },
+    "clearance_mm": {
+      "Clutch": {
+        "floor_mm": 105.75,
+        "toe_mm": 113.88
+      },
+      "Brake": {
+        "floor_mm": 101.61,
+        "toe_mm": 143.05
+      },
+      "Accelerator": {
+        "floor_mm": 54.53,
+        "toe_mm": 107.43
+      }
+    }
+  }
+]

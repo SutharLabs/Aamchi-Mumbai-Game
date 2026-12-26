@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "id": "indian-bicycle",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "1795f6e907634afda88fdaf45f67b279",
+  "source": "https://sketchfab.com/3d-models/vintage-bicycle-1795f6e907634afda88fdaf45f67b279",
+  "creator": "VladNeko",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "ffde0f6971b8d302adea691468c74c41fbe82d4b05c67eea27a439eaadac37f1",
+  "bounds_m": {
+    "min": [
+      -0.91789,
+      0.0,
+      -0.292549
+    ],
+    "max": [
+      0.90211,
+      1.02717,
+      0.289084
+    ]
+  },
+  "dimensions_m": {
+    "length": 1.82,
+    "width": 0.581633,
+    "height": 1.02717
+  },
+  "wheelbase_m": 1.12153,
+  "assembly": {
+    "file": "Vehicle.glb",
+    "sha256": "ae063980e1d8a140d7470b057da8f29606e5f3eec9fe7008c4aa88ae6f8d9f41",
+    "bytes": 16194360
+  },
+  "parts": {
+    "FrontWheel": {
+      "file": "FrontWheel.glb",
+      "sha256": "ecf4846810579848917c87d3ed5739b65cf4ed2fadd9f5a055ac2ff431bfbcdb",
+      "bytes": 1648748,
+      "triangles": 3981,
+      "pivot_gltf_m": [
+        0.560765,
+        0.341309,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        56.076515,
+        4.2e-05,
+        34.130852
+      ],
+      "parent": "Body",
+      "radius_m": 0.341308,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearWheel": {
+      "file": "RearWheel.glb",
+      "sha256": "91b90df87933ec42faa9daec6e6f8372febcc9d43e7f9c79270cad7575f80dd8",
+      "bytes": 1648744,
+      "triangles": 3981,
+      "pivot_gltf_m": [
+        -0.560737,
+        0.341308,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        -56.073742,
+        4.1e-05,
+        34.130795
+      ],
+      "parent": "Body",
+      "radius_m": 0.341308,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "5211fe5d53739cd45bd7ea4e6d2dd4f992955989a9dca612471f454715110c9f",
+      "bytes": 14418520,
+      "triangles": 41521,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null
+    }
+  },
+  "notes": [
+    "A generic vintage step-through bicycle with a rear rack. Playable as an exact local brand requires a separate provenance and appearance check.",
+    "The independently rotating wheels use all authored islands on each side of an empty split plane. The source fork, front brake and bars still belong to the body.",
+    "Promoted to rig_ready with independent rotating front and rear wheels and steering front wheel pivot."
+  ]
+}

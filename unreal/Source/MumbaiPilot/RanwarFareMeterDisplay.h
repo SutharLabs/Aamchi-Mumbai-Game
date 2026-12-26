@@ -21,7 +21,7 @@ class MUMBAIPILOT_API URanwarFareMeterDisplayComponent : public UActorComponent
 
 public:
     URanwarFareMeterDisplayComponent();
-    void Configure(UStaticMeshComponent& Body, bool bRickshaw);
+    void Configure(UStaticMeshComponent& Body, bool bRickshaw, bool bStockTaxiBody = false);
     void SetReading(ERanwarFareDisplayMode Mode, int64 FarePaise, const FString& Distance,
         double WaitingSeconds, bool bNightTariff);
     bool HasDisplay() const;

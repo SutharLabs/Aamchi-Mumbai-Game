@@ -1,0 +1,14 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+01:10:41 | INFO: Data are loaded, start creating Blender stuff
+01:10:41 | INFO: Blender create Mesh node Body_Mesh
+01:10:43 | INFO: Blender create Mesh node FrontWheel_Mesh
+01:10:43 | INFO: Blender create Mesh node RearWheel_Mesh
+01:10:43 | INFO: Blender create Mesh node Seat_Mesh
+01:10:43 | INFO: Blender create Mesh node Steer_Mesh
+01:10:44 | INFO: glTF import finished in 2.26s
+00:19.750  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\03-front-wheel.png'
+00:21.500  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\07-rear-wheel.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

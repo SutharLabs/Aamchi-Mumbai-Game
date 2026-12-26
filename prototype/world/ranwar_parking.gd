@@ -26,6 +26,14 @@ static func load_v1_layout() -> Dictionary:
 			return {}
 		if not position.all(func(value: Variant) -> bool: return (value is float or value is int) and is_finite(float(value))):
 			return {}
+	var curbside: Variant = data.get("curbside", [])
+	if not curbside is Array:
+		return {}
+	for bay: Variant in curbside:
+		if not bay is Array or bay.size() != 4 or not bay[0] is String or bay[0].is_empty():
+			return {}
+		if not bay.slice(1).all(func(value: Variant) -> bool: return (value is float or value is int) and is_finite(float(value))):
+			return {}
 	return data
 
 
@@ -53,8 +61,8 @@ static func plan(arrival: Vector3, yaw: float, rng: RandomNumberGenerator, layou
 	var west := Vector3.FORWARD.rotated(Vector3.UP, yaw)
 	var church_side := Vector3(west.z, 0.0, -west.x)
 	for bay_index in _indices(BEST_BAY_COUNT, rng):
-		# The westernmost v1 bay needs extra clearance from the mapped compound wall.
-		var setback := 2.20 if use_v1 and bay_index == 2 else 2.85
+		# The third v1 bay needs the wider setback to clear the compound wall.
+		var setback := 3.80 if use_v1 and bay_index == 2 else 2.85
 		var spot := arrival + west * (13.0 + 7.0 * bay_index) + church_side * setback
 		spot.y = 0.55
 		result.append(Transform3D(Basis(Vector3.UP, yaw), spot))

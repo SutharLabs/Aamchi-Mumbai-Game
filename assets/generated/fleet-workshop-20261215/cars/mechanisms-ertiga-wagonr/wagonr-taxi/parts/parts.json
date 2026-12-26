@@ -1,0 +1,137 @@
+{
+  "FixedBody": {
+    "file": "FixedBody.glb",
+    "sha256": "7c52f9288b24fdd204fe97d81767f8f419d3a7900bde81ceb36d7d9464f02f19",
+    "mesh_sections": 92
+  },
+  "DoorFrontLeft": {
+    "file": "DoorFrontLeft.glb",
+    "sha256": "4efcfef930076b015d74a332c4bb5f34c6d18f4f762af369e3c6789626806653",
+    "mesh_sections": 23,
+    "pivot_blender_m": [
+      0.8339999914169312,
+      0.7390000224113464,
+      0.7450000047683716
+    ]
+  },
+  "DoorRearLeft": {
+    "file": "DoorRearLeft.glb",
+    "sha256": "367f70271d4f0d18d2f8237bc7b27bfe68cdc13ab7ab887299575b02eff1c668",
+    "mesh_sections": 10,
+    "pivot_blender_m": [
+      -0.3720000088214874,
+      0.7509999871253967,
+      0.7110000252723694
+    ]
+  },
+  "DoorFrontRight": {
+    "file": "DoorFrontRight.glb",
+    "sha256": "995d57d714d376f80b4ea3485b20442e2a2a804962c0a223654ffd5f2ad00ddd",
+    "mesh_sections": 24,
+    "pivot_blender_m": [
+      0.8339999914169312,
+      -0.7390000224113464,
+      0.7450000047683716
+    ]
+  },
+  "DoorRearRight": {
+    "file": "DoorRearRight.glb",
+    "sha256": "61244350010a0cde58b137dfabad710a589dd95cc6be275167a6a53a9516e8ad",
+    "mesh_sections": 10,
+    "pivot_blender_m": [
+      -0.3720000088214874,
+      -0.7509999871253967,
+      0.7110000252723694
+    ]
+  },
+  "WheelFrontLeft": {
+    "file": "WheelFrontLeft.glb",
+    "sha256": "14b38a75bbf6f80900a7681f800bc4b8d7a3ee5496d7f429949cace08c3d67f3",
+    "mesh_sections": 4,
+    "pivot_blender_m": [
+      1.2174999713897705,
+      0.7149999737739563,
+      0.289000004529953
+    ]
+  },
+  "WheelRearLeft": {
+    "file": "WheelRearLeft.glb",
+    "sha256": "f58137157dc3566c71b73f1aac49eb87999009ffd45f12fb2fd070dbfa930dd1",
+    "mesh_sections": 6,
+    "pivot_blender_m": [
+      -1.2174999713897705,
+      0.7200000286102295,
+      0.289000004529953
+    ]
+  },
+  "WheelFrontRight": {
+    "file": "WheelFrontRight.glb",
+    "sha256": "2aa0802c2c735b6a6b6e9c79b5a9ec40c9d9cc7e06d88775e8d2981429e0cb5f",
+    "mesh_sections": 4,
+    "pivot_blender_m": [
+      1.2174999713897705,
+      -0.7149999737739563,
+      0.289000004529953
+    ]
+  },
+  "WheelRearRight": {
+    "file": "WheelRearRight.glb",
+    "sha256": "94578896e0ff0b0cf58e2a708bd3859eda88555f2df1648d227c19f692a26f37",
+    "mesh_sections": 6,
+    "pivot_blender_m": [
+      -1.2174999713897705,
+      -0.7200000286102295,
+      0.289000004529953
+    ]
+  },
+  "WiperFrontLeft": {
+    "file": "WiperFrontLeft.glb",
+    "sha256": "57759414b84bac0d581807b3b20195207227024019794b3e45e7bfad65ce9bb4",
+    "mesh_sections": 1,
+    "pivot_blender_m": [
+      1.00600004196167,
+      0.03199995681643486,
+      0.9440000057220459
+    ]
+  },
+  "WiperFrontRight": {
+    "file": "WiperFrontRight.glb",
+    "sha256": "b00a8941bec24552e7bc11c48ce490bbed60a012a031a06c5cf64fff394dc98c",
+    "mesh_sections": 1,
+    "pivot_blender_m": [
+      0.9929999709129333,
+      -0.5710000395774841,
+      0.9469999670982361
+    ]
+  },
+  "SteeringWheel": {
+    "file": "SteeringWheel.glb",
+    "sha256": "6ea5a436cb3b55ebb7b6b11d98030a163b9af5a143b562cd394f6f5bf53d713c",
+    "mesh_sections": 3,
+    "pivot_blender_m": [
+      0.47999998927116394,
+      -0.3499999940395355,
+      1.1399999856948853
+    ]
+  },
+  "GearLever": {
+    "file": "GearLever.glb",
+    "sha256": "32d4c7038f2063fda0679d0bc87b2b2fb3d957ad2480f00417faf99e0ddd402e",
+    "mesh_sections": 2,
+    "pivot_blender_m": [
+      0.3540000021457672,
+      -0.006000000052154064,
+      0.8960000276565552
+    ]
+  },
+  "Handbrake": {
+    "file": "Handbrake.glb",
+    "sha256": "581f4ba7c3192f67024a7bff12d884a78ee73c25fdd83cb71b862b4db50d9f2e",
+    "mesh_sections": 2,
+    "pivot_blender_m": [
+      -0.2070000022649765,
+      -0.04100000113248825,
+      0.7450000047683716
+    ]
+  }
+}

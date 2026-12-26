@@ -1,0 +1,32 @@
+{
+  "original_triangles": 24259,
+  "revised_triangles_before_modifiers": 25299,
+  "new_objects": {
+    "Digital speedometer | segmented LCD face": 284,
+    "Cluster gasket screw": 92,
+    "Cluster gasket screw.001": 92,
+    "Analogue tachometer | numbered left dial": 572
+  },
+  "mounts_blender_m": {
+    "Body mount": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "FrontWheel mount": [
+      0.6500399708747864,
+      6.500000017695129e-05,
+      0.3023970127105713
+    ],
+    "RearWheel mount": [
+      -0.6786230206489563,
+      -0.0,
+      0.303072988986969
+    ],
+    "Fork mount": [
+      0.318448007106781,
+      0.000737000023946166,
+      0.957298994064331
+    ]
+  }
+}

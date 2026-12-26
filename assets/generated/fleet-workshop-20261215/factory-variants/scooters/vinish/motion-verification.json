@@ -1,0 +1,17 @@
+{
+  "model": "vinish",
+  "original_clips_preserved": [],
+  "verified_motion": {
+    "SideStand/rotation": {
+      "node": "Side_Stand",
+      "degrees": 50.0
+    }
+  },
+  "output": {
+    "sha256": "fea689ea3a55b64976a6d6526ae67d598c04d7ab1fc717225023a7ebe11a494e",
+    "bytes": 3123736,
+    "vertices": 62007,
+    "triangles": 63342,
+    "embedded_images": 16
+  }
+}

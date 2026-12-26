@@ -1,0 +1,13 @@
+{
+  "heel_mat_shell_thickness_mm": 5.4,
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\cars\\pedals-ambassador-ace\\hindustan-ambassador\\Pedals.blend",
+  "source_sha256": "b49eac04705def1730c8b72be96872d543f5c1df02836b6aee32b3ecef7837e6",
+  "output_sha256": "9463742a5a9a931b4e498eca46b10820a504e99de85f2705e5bcea4486fe3573",
+  "material_use": {
+    "Satin black pedal lever enamel": 15,
+    "Black molded pedal rubber": 3,
+    "Traction rib and pedal edge": 27,
+    "Dull phosphate fasteners": 14,
+    "Cabin toe carpet and seals": 9
+  }
+}

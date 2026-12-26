@@ -15,6 +15,7 @@ const ACTION_LABELS := {
 	"interact": "Interact",
 	"cycle_parked_vehicle": "Change parked model",
 	"brake": "Jump / brake",
+	"refuel_bullet": "Refuel vehicle",
 	"recover": "Reset",
 	"pause_game": "Pause",
 }
@@ -176,6 +177,9 @@ static func _events(action: String, device: String, overrides: Dictionary) -> Ar
 			return events
 	var settings: Dictionary = ProjectSettings.get_setting("input/" + action, {})
 	for event: InputEvent in settings.get("events", []):
+		# A new optional action's default must not displace an older saved binding.
+		if action == "refuel_bullet" and binding_data(event) in overrides.values():
+			continue
 		if input_device(event) == device:
 			events.append(event)
 	return events

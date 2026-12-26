@@ -1,0 +1,55 @@
+{
+  "model": "maxima-c",
+  "source": "three-wheelers/green-cargo-maxima-c/revised.blend",
+  "animated_control_pivots": [
+    "Right foot brake pivot",
+    "Left hand clutch pivot",
+    "Mechanical parking brake pivot"
+  ],
+  "glb_clips": {
+    "Left hand clutch": 1,
+    "Mechanical parking brake": 1,
+    "Right foot brake": 1
+  },
+  "rubber_material": "maxima-c | molded charcoal elastomer",
+  "rubber_normal_map": true,
+  "references": {
+    "service_brake": "Cargo-specific arm and master-cylinder support retained with the shared Bajaj rubber pad",
+    "floor_surface_m": 0.582,
+    "parking_mount_overlap_m": 0.0015
+  },
+  "glb_mesh_triangle_count": 146461,
+  "independent_glb_check": {
+    "Right foot brake pivot": {
+      "glb_center_m": [
+        0.94,
+        0.671,
+        0.317
+      ],
+      "max_rotation_degrees": 17.0
+    },
+    "Mechanical parking brake pivot": {
+      "glb_center_m": [
+        0.537,
+        0.7625,
+        -0.4
+      ],
+      "max_rotation_degrees": 22.0
+    },
+    "Left hand clutch pivot": {
+      "glb_center_m": [
+        1.0319,
+        1.0391,
+        -0.3045
+      ],
+      "max_rotation_degrees": 14.0
+    }
+  },
+  "glb_coordinates": "X forward, Y up, Z toward seated rider's right",
+  "tread_fit_check": {
+    "visible_rib_halves": 12,
+    "grip_rib_height_min_mm": 1.45,
+    "grip_rib_height_max_mm": 1.45,
+    "embedded_normal_png": true
+  }
+}

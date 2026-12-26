@@ -1,0 +1,234 @@
+{
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\cars\\seat-mounts-ertiga-wagonr\\ertiga-tour-m\\SeatMounts.blend",
+  "source_sha256": "ce539397fa5d93514f55793967088409e944477830d19275c911c2a48a11784a",
+  "glb_sha256": "4c76dea637c0cdcc78fbccaca35c158a32aee5897385b371425065e729a60f1e",
+  "baseline_triangles": 185315,
+  "replaced_legacy_triangles": {
+    "-0.286": 788,
+    "-0.382": 788,
+    "-0.463": 788
+  },
+  "pad_clearance_mm": {
+    "Clutch": {
+      "floor": 40.16,
+      "toe_board": 16.48
+    },
+    "Brake": {
+      "floor": 50.69,
+      "toe_board": 42.03
+    },
+    "Accelerator": {
+      "floor": 35.22,
+      "toe_board": 82.46
+    }
+  },
+  "motion_frame_samples": {
+    "1": {
+      "Clutch": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.923,
+          -0.286,
+          0.691
+        ],
+        "pad_m": [
+          0.845,
+          -0.286,
+          0.438
+        ]
+      },
+      "Brake": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.919,
+          -0.382,
+          0.689
+        ],
+        "pad_m": [
+          0.84,
+          -0.382,
+          0.449
+        ]
+      },
+      "Accelerator": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.922,
+          -0.463,
+          0.651
+        ],
+        "pad_m": [
+          0.85,
+          -0.463,
+          0.432
+        ]
+      }
+    },
+    "26": {
+      "Clutch": {
+        "rotation_degrees": 18.0,
+        "pivot_m": [
+          0.923,
+          -0.286,
+          0.691
+        ],
+        "pad_m": [
+          0.927,
+          -0.286,
+          0.42628
+        ]
+      },
+      "Brake": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.919,
+          -0.382,
+          0.689
+        ],
+        "pad_m": [
+          0.84,
+          -0.382,
+          0.449
+        ]
+      },
+      "Accelerator": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.922,
+          -0.463,
+          0.651
+        ],
+        "pad_m": [
+          0.85,
+          -0.463,
+          0.432
+        ]
+      }
+    },
+    "60": {
+      "Clutch": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.923,
+          -0.286,
+          0.691
+        ],
+        "pad_m": [
+          0.845,
+          -0.286,
+          0.438
+        ]
+      },
+      "Brake": {
+        "rotation_degrees": 14.0,
+        "pivot_m": [
+          0.919,
+          -0.382,
+          0.689
+        ],
+        "pad_m": [
+          0.90041,
+          -0.382,
+          0.43702
+        ]
+      },
+      "Accelerator": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.922,
+          -0.463,
+          0.651
+        ],
+        "pad_m": [
+          0.85,
+          -0.463,
+          0.432
+        ]
+      }
+    },
+    "83": {
+      "Clutch": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.923,
+          -0.286,
+          0.691
+        ],
+        "pad_m": [
+          0.845,
+          -0.286,
+          0.438
+        ]
+      },
+      "Brake": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.919,
+          -0.382,
+          0.689
+        ],
+        "pad_m": [
+          0.84,
+          -0.382,
+          0.449
+        ]
+      },
+      "Accelerator": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.922,
+          -0.463,
+          0.651
+        ],
+        "pad_m": [
+          0.85,
+          -0.463,
+          0.432
+        ]
+      }
+    },
+    "175": {
+      "Clutch": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.923,
+          -0.286,
+          0.691
+        ],
+        "pad_m": [
+          0.845,
+          -0.286,
+          0.438
+        ]
+      },
+      "Brake": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.919,
+          -0.382,
+          0.689
+        ],
+        "pad_m": [
+          0.84,
+          -0.382,
+          0.449
+        ]
+      },
+      "Accelerator": {
+        "rotation_degrees": 0.0,
+        "pivot_m": [
+          0.922,
+          -0.463,
+          0.651
+        ],
+        "pad_m": [
+          0.85,
+          -0.463,
+          0.432
+        ]
+      }
+    }
+  },
+  "controls": "Clutch and brake are independently animated. Accelerator geometry is fixed.",
+  "source_precision": "Hinge and pad dimensions are fitted to the cabin model. Full factory travel dimensions were unavailable."
+}

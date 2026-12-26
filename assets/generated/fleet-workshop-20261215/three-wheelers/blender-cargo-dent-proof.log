@@ -1,0 +1,8 @@
+00:06.328  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\green-cargo-maxima-c\original\CargoRickshaw.blend"
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\build_rickshaw_copies.py:503: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes=True
+01:21.484  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\green-cargo-maxima-c\before-door-metal.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+RENDER green-cargo-maxima-c before-door-metal.png
+01:21.500  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\green-cargo-maxima-c\revised.blend"

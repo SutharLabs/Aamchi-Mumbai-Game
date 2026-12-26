@@ -41,9 +41,9 @@
   "parts": {
     "Body": {
       "file": "Body.glb",
-      "sha256": "b917141afeb59f7b62e4ecfdb79a183286e1b11662ec735070722822ad558fee",
-      "bytes": 5699796,
-      "triangles": 90691,
+      "sha256": "1c59e7e1e34ad2942565e44204ad601066fe90ae18432d5feac58f83adc3fa5f",
+      "bytes": 5699840,
+      "triangles": 90539,
       "parent": null,
       "pivot_gltf_m": [
         0.0,
@@ -151,5 +151,304 @@
   },
   "notes": [
     "Original SutharLabs TataAceGold staged with four independent wheels for player driving."
-  ]
+  ],
+  "road_load": {
+    "source": "https://smalltrucks.tatamotors.com/assets/smalltrucks/files/2025-01/ACE%20GOLD%20DIESEL.pdf#page=2",
+    "basis": "Ace Gold Diesel BS6 Phase 2 low deck, unladen. Assembly budget includes the cargo deck. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+    "kerb_mass_kg": 935,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 912.455,
+    "dry_center_unreal_cm": [
+      16.37758,
+      0.51795,
+      53.58215
+    ],
+    "fuel_capacity_l": 30,
+    "fuel_density_kg_per_l": 0.835,
+    "fuel_center_empty_unreal_cm": [
+      -43,
+      -53,
+      32
+    ],
+    "fuel_center_full_unreal_cm": [
+      -40,
+      -52,
+      41
+    ],
+    "low_fuel_l": 4,
+    "city_km_per_l": 16,
+    "idle_l_per_hour": 0.53,
+    "rider_mass_kg": 75,
+    "rider_center_unreal_cm": [
+      92,
+      35,
+      95
+    ],
+    "front_drive_share": 0.0,
+    "front_brake_share": 0.64,
+    "has_front_abs": false,
+    "has_rear_abs": false,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast iron": 7200,
+      "aluminium": 2700,
+      "rubber": 1150,
+      "glass": 2500,
+      "ABS": 1050,
+      "polyurethane foam": 65,
+      "polyethylene": 950,
+      "copper": 8960,
+      "lead": 11340,
+      "oil and coolant": 1000
+    },
+    "components": [
+      {
+        "assembly": "engine and transmission",
+        "mass_kg": 142.97445,
+        "center_unreal_cm": [
+          73,
+          0,
+          46
+        ],
+        "materials": [
+          "cast iron",
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "body structure, floor and exterior steel",
+        "mass_kg": 197.582748,
+        "center_unreal_cm": [
+          -7,
+          0,
+          48
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "doors, tailgate and exterior glass",
+        "mass_kg": 95.3163,
+        "center_unreal_cm": [
+          117,
+          0,
+          102
+        ],
+        "materials": [
+          "steel",
+          "glass",
+          "rubber",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "front axle, suspension, steering and brakes",
+        "mass_kg": 84.394641,
+        "center_unreal_cm": [
+          92,
+          0,
+          29
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear axle, suspension and brakes",
+        "mass_kg": 104.252203,
+        "center_unreal_cm": [
+          -118,
+          0,
+          31
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "front wheels and tires",
+        "mass_kg": 29.786344,
+        "center_unreal_cm": [
+          92,
+          0,
+          29
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear wheels and tires",
+        "mass_kg": 29.786344,
+        "center_unreal_cm": [
+          -118,
+          0,
+          29
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "seats, dashboard and cabin trim",
+        "mass_kg": 45.672394,
+        "center_unreal_cm": [
+          121,
+          0,
+          94
+        ],
+        "materials": [
+          "steel",
+          "polyurethane foam",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "fuel tank shell, pump and straps",
+        "mass_kg": 9.928781,
+        "center_unreal_cm": [
+          -40,
+          -52,
+          40
+        ],
+        "materials": [
+          "steel",
+          "polyethylene",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "battery, lamps and wiring",
+        "mass_kg": 15.88605,
+        "center_unreal_cm": [
+          62,
+          29,
+          38
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "ABS",
+          "glass"
+        ]
+      },
+      {
+        "assembly": "radiator, cooling, intake and exhaust",
+        "mass_kg": 37.729369,
+        "center_unreal_cm": [
+          54,
+          14,
+          39
+        ],
+        "materials": [
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "spare wheel, cargo deck or vehicle tools",
+        "mass_kg": 119.145375,
+        "center_unreal_cm": [
+          -68,
+          0,
+          75
+        ],
+        "materials": [
+          "steel",
+          "rubber"
+        ]
+      }
+    ]
+  },
+  "road_instruments": {
+    "max_speed_kph": 100,
+    "digital_speed_center_gltf_m": [
+      1.373,
+      1.218,
+      0.381
+    ],
+    "digital_speed_normal_gltf": [
+      -1,
+      0,
+      0
+    ],
+    "digital_speed_up_gltf": [
+      0,
+      1,
+      0
+    ],
+    "digital_speed_color_rgb": [
+      1,
+      0.26,
+      0.071
+    ],
+    "digital_speed_glyph_height_m": 0.024,
+    "odometer_center_gltf_m": [
+      1.375,
+      1.176,
+      0.307
+    ],
+    "odometer_normal_gltf": [
+      -1,
+      0,
+      0
+    ],
+    "odometer_up_gltf": [
+      0,
+      1,
+      0
+    ],
+    "odometer_color_rgb": [
+      0.12,
+      0.14,
+      0.08
+    ],
+    "odometer_digit_spacing_m": 0.007,
+    "odometer_glyph_height_m": 0.008,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 1,
+    "fuel_display_center_gltf_m": [
+      1.374,
+      1.206,
+      0.294
+    ],
+    "fuel_display_normal_gltf": [
+      -1,
+      0,
+      0
+    ],
+    "fuel_display_up_gltf": [
+      0,
+      1,
+      0
+    ],
+    "fuel_display_color_rgb": [
+      0.79,
+      0.87,
+      0.45
+    ],
+    "fuel_display_width_m": 0.057,
+    "fuel_display_height_m": 0.008,
+    "fuel_bar_count": 6
+  },
+  "assembly": {
+    "file": "Vehicle.glb",
+    "bytes": 5994172,
+    "sha256": "040db0dd1f6fb35074894277b39ea560ddcc6888cc63fdc673430b44c9288e94"
+  }
 }

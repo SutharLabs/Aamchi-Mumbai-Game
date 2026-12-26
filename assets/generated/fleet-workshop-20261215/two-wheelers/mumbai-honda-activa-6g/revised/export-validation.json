@@ -1,0 +1,31 @@
+{
+  "sha256": "a88d0ad84b8ba5535888db0f34e967d5c6f9ebfa8bea55d5c2bf1b62b05771ca",
+  "bytes": 16999936,
+  "vertices": 105305,
+  "triangles": 130168,
+  "embedded_images": 9,
+  "animations_preserved": [
+    "Ride",
+    "Steering",
+    "Underseat"
+  ],
+  "steering_switches_attached": true,
+  "unchanged_source_copies": [
+    {
+      "file": "metadata.json",
+      "sha256": "75249f6c0b01118322392014811b632fdae7bee981bb6c7b03d7d8004c4aced5"
+    },
+    {
+      "file": "MumbaiHondaActiva6G-Parked.glb",
+      "sha256": "c2155a42290c52987f8d7b000fa4f3851c5e386220c174ffeea327c6a72f6e4f"
+    },
+    {
+      "file": "MumbaiHondaActiva6G.blend",
+      "sha256": "4d387070faa2a7d6038bb1a83be1b46697ae5228976d3fbc0403685e15a8032e"
+    },
+    {
+      "file": "MumbaiHondaActiva6G.glb",
+      "sha256": "daadd7f3564f4694932ad7b5735fc50367fc4eec0a2061ac82a9da84f440a631"
+    }
+  ]
+}

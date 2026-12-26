@@ -12,6 +12,8 @@ signal impacted(vehicle: CharacterBody3D, collider: Object, closing_speed: float
 @export_range(0.2, 3.0, 0.05) var turn_rate: float = 1.45
 
 const LicensedVisual := preload("res://vehicle/licensed_vehicle_visual.gd")
+const FuelLoad := preload("res://vehicle/two_wheeler_load.gd")
+const REFUEL_STOP_MPS := 0.15
 const GRAVITY: float = 24.0
 const TERMINAL_FALL_SPEED: float = 35.0
 const FALL_RESET_Y: float = -25.0
@@ -115,6 +117,25 @@ func get_speed_mps() -> float:
 	return Vector2(velocity.x, velocity.z).length()
 
 
+func get_fuel_load() -> FuelLoad:
+	return null
+
+
+func can_refuel() -> bool:
+	var load := get_fuel_load()
+	return (load != null and driver_active and is_on_floor() and get_speed_mps() <= REFUEL_STOP_MPS
+		and load.fuel_l < load.capacity_l - 0.02)
+
+
+func refuel() -> bool:
+	if not can_refuel():
+		return false
+	var load := get_fuel_load()
+	load.set_fuel_l(load.capacity_l)
+	chassis_mass = load.mass_kg
+	return true
+
+
 func condition_percent() -> int:
 	return roundi((1.0 - _damage) * 100.0)
 
@@ -178,6 +199,7 @@ func _physics_process(delta: float) -> void:
 	var steering := clampf(_steering + _damage_steering_pull(), -1.0, 1.0) if driver_active else 0.0
 	var braking: bool = _braking or not driver_active
 	var speed_before := _signed_speed
+	var basis_before := global_basis
 	_update_longitudinal_speed(throttle, braking, delta)
 
 	# Steering increases from rest and softens near top speed. Reversing reverses
@@ -188,7 +210,7 @@ func _physics_process(delta: float) -> void:
 	var travel_sign: float = signf(_signed_speed)
 	var grounded := is_on_floor()
 	if licensed_visual != null:
-		_apply_profile_grip(speed_before, steering, grounded, delta)
+		_apply_profile_grip(speed_before, steering, grounded, throttle, braking, delta)
 	elif grounded:
 		rotate_y(-steering * turn_rate * (1.0 - 0.24 * _damage) * steering_gain * speed_softening * travel_sign * delta)
 
@@ -216,20 +238,27 @@ func _physics_process(delta: float) -> void:
 	# an invisible high speed that instantly reappears after leaving the wall.
 	var travel_velocity := velocity - drift_at_start
 	_signed_speed = clampf(travel_velocity.dot(forward), -max_reverse_speed, max_forward_speed)
-	if licensed_visual == null:
-		_update_wheels(delta)
-	else:
+	if licensed_visual != null:
 		_profile_lateral_speed = travel_velocity.dot(global_basis.x)
-		var wheel_travel := (global_position - prior_position).dot(forward) if grounded or is_on_floor() else 0.0
-		var locked := braking and absf(speed_before) >= 0.6 and _profile_grip * _profile_surface * 9.81 < brake_deceleration
-		licensed_visual.set_motion(0.0 if locked else wheel_travel, _profile_steering)
+	_update_wheels_after_move(global_position - prior_position, basis_before, grounded or is_on_floor(),
+		speed_before, throttle, braking, delta)
 	if _brake_material != null:
 		_brake_material.emission_energy_multiplier = 1.7 if braking else 0.3
 	if _high_stop_material != null:
 		_high_stop_material.emission_energy_multiplier = 1.7 if braking else 0.0
 
 
-func _apply_profile_grip(speed_before: float, steering: float, grounded: bool, delta: float) -> void:
+func _update_wheels_after_move(travel: Vector3, basis_before: Basis, grounded: bool, speed_before: float,
+		throttle: float, braking: bool, delta: float) -> void:
+	if licensed_visual == null:
+		_update_wheels(delta)
+		return
+	var axle_travel := (basis_before.z - global_basis.z) * (licensed_visual.wheelbase * 0.5) if grounded else Vector3.ZERO
+	_update_profile_wheel_motion(travel if grounded else Vector3.ZERO, axle_travel, speed_before, throttle, braking, delta)
+
+
+func _apply_profile_grip(speed_before: float, steering: float, grounded: bool, throttle: float,
+		braking: bool, delta: float) -> void:
 	var speed := absf(speed_before)
 	var steer_limit := minf(licensed_visual.steer_limit, atan2(licensed_visual.wheelbase * 6.3, speed * speed))
 	_profile_steering = move_toward(_profile_steering, steering * steer_limit, deg_to_rad(135.0) * delta)
@@ -241,10 +270,10 @@ func _apply_profile_grip(speed_before: float, steering: float, grounded: bool, d
 	var momentum := -global_basis.z * speed_before + global_basis.x * _profile_lateral_speed
 	var tire_acceleration := _profile_grip * _profile_surface * 9.81
 	var demanded_acceleration := (_signed_speed - speed_before) / delta
-	var applied_acceleration := clampf(demanded_acceleration, -tire_acceleration, tire_acceleration)
-	_signed_speed = speed_before + applied_acceleration * delta
-	var lateral_grip := sqrt(maxf(0.0, tire_acceleration * tire_acceleration - applied_acceleration * applied_acceleration))
-	var turn := speed_before * tan(_profile_steering) / licensed_visual.wheelbase
+	var grip := _profile_contact_acceleration(tire_acceleration, demanded_acceleration, speed_before, throttle, braking)
+	_signed_speed = speed_before + grip.x * delta
+	var lateral_grip := grip.y
+	var turn := speed_before * tan(licensed_visual.road_steering_angle(_profile_steering)) / licensed_visual.wheelbase
 	var supported_turn := lateral_grip / maxf(speed, 0.2)
 	var yaw := clampf(turn, -supported_turn, supported_turn)
 	var next_pose := global_transform.rotated_local(Vector3.UP, -yaw * delta)
@@ -253,6 +282,18 @@ func _apply_profile_grip(speed_before: float, steering: float, grounded: bool, d
 		_profile_supported_acceleration = absf(speed * yaw)
 		_profile_grounded_yaw_rate = yaw
 	_profile_lateral_speed = move_toward(momentum.dot(global_basis.x), 0.0, lateral_grip * delta)
+
+
+func _profile_contact_acceleration(grip: float, demanded: float, _speed_before: float,
+		_throttle_intent: float, _braking_intent: bool) -> Vector2:
+	var applied := clampf(demanded, -grip, grip)
+	return Vector2(applied, sqrt(maxf(0.0, grip * grip - applied * applied)))
+
+
+func _update_profile_wheel_motion(travel: Vector3, _axle_travel: Vector3, speed_before: float, _throttle_intent: float,
+		braking: bool, _delta: float) -> void:
+	var locked := braking and absf(speed_before) >= 0.6 and _profile_grip * _profile_surface * 9.81 < brake_deceleration
+	licensed_visual.set_motion(0.0 if locked else travel.dot(-global_basis.z), _profile_steering)
 
 
 func _rotation_overlaps_wall(pose: Transform3D) -> bool:
@@ -421,7 +462,11 @@ func _update_longitudinal_speed(throttle: float, braking: bool, delta: float) ->
 	else:
 		var limit: float = max_forward_speed if throttle > 0.0 else max_reverse_speed
 		var drive_scale := 1.0 - _damage * 0.56
-		_signed_speed = move_toward(_signed_speed, throttle * limit * drive_scale, acceleration * drive_scale * delta)
+		_signed_speed = move_toward(_signed_speed, throttle * limit * drive_scale, _drive_acceleration(throttle) * drive_scale * delta)
+
+
+func _drive_acceleration(_throttle_intent: float) -> float:
+	return acceleration
 
 
 func _update_wheels(delta: float) -> void:

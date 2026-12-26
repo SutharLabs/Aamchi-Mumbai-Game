@@ -1,0 +1,18 @@
+{
+  "Thar": {
+    "artifact": "thar/Factory.glb",
+    "clip_count": 24,
+    "sha256": "c7a6379f99c7de21a90dc410beb0004b69323883484366ff912e9e4047cb4d0f",
+    "verified_binary_keyframes": true,
+    "four_independent_wheel_revolutions": true,
+    "independent_pedals_and_parking_brake_verified": true
+  },
+  "Nano": {
+    "artifact": "nano/Factory.glb",
+    "clip_count": 23,
+    "sha256": "c6d6b43a8342a09aa45fddb7e0c2845d206203d8901dfa38d6262833556fb9c1",
+    "verified_binary_keyframes": true,
+    "four_independent_wheel_revolutions": true,
+    "independent_pedals_and_parking_brake_verified": true
+  }
+}

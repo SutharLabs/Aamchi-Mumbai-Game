@@ -6,13 +6,11 @@ const Visual := preload("res://vehicle/activa_6g_visual.gd")
 const Impact := preload("res://vehicle/activa_6g_impact.gd")
 const Scuffs := preload("res://vehicle/activa_6g_scuffs.gd")
 const ROAD_GRAVITY := 9.81
-const FRONT_CONTACT := 0.630
-const REAR_CONTACT := 0.630
-const STEERING_LOCK := deg_to_rad(30.0)
+const REAR_CONTACT := Drive.WHEELBASE_M * 0.5
 const STEERING_RATE := deg_to_rad(125.0)
-const CASTER := deg_to_rad(27.5)
 const ROAD_GRIP := 0.79
 const LEAN_ACCEL := 5.8
+const RIDE_PROFILE := "res://vehicle/models/activa_6g_instruments.json"
 
 # Surface authors may set tire_grip on a floor collider. 1 is dry paved road.
 var tire_grip := 1.0
@@ -51,25 +49,47 @@ func _init() -> void:
 	max_reverse_speed = Drive.PADDLE_SPEED_MPS
 	max_curb_rise = 0.175
 	safe_margin = 0.012
-	visual_steering_angle = STEERING_LOCK
+	visual_steering_angle = Drive.STEERING_LOCK
 	wheel_radius = Drive.FRONT_RADIUS_M
 	max_lean_radians = deg_to_rad(31.0)
 	_build_collision(Vector3(0.697, 1.63, 1.83), Vector3(0, 0.315, 0.033))
 	# Tilt around the wheel contact line and place the authored model at ground height.
 	lean_visual.position.y = -0.50
-	_model = Visual.new()
+	var profile := _read_ride_profile()
+	var physics: Variant = profile.get("physics")
+	if physics is Dictionary:
+		_configure_ride_load(physics)
+	var instruments: Variant = profile.get("instruments", {})
+	_model = Visual.new(instruments if instruments is Dictionary else {},
+		profile.get("right_grip_center_gltf_m"), profile.get("right_grip_inward_gltf"))
 	lean_visual.add_child(_model)
-	_build_rider(Vector3(0, 0.880, 0.195), Vector3(0.131, 0.331, -0.250), true)
+	# Center the sandal soles on the flat step, behind the molded front cover.
+	_build_rider(Vector3(0, 0.880, 0.195), Vector3(0.121, 0.367, -0.047), true)
 
 
 func _ready() -> void:
 	super._ready()
+	ride_instruments = _model.ride_instruments
+	_update_ride_readout(0.0, 0.0)
 	_sync_rig()
+
+
+static func _read_ride_profile() -> Dictionary:
+	var file := FileAccess.open(RIDE_PROFILE, FileAccess.READ)
+	if file == null or file.get_length() > 32 * 1024:
+		return {}
+	var profile: Variant = JSON.parse_string(file.get_as_text())
+	return profile if profile is Dictionary else {}
+
+
+func can_refuel() -> bool:
+	return not downed and super.can_refuel()
 
 
 func set_driver_active(active: bool) -> void:
 	super.set_driver_active(active)
-	chassis_mass = Drive.KERB_MASS_KG + (Drive.DEFAULT_RIDER_MASS_KG if active else 0.0)
+	if ride_load == null:
+		chassis_mass = Drive.KERB_MASS_KG + (Drive.DEFAULT_RIDER_MASS_KG if active else 0.0)
 	if not active:
 		_lateral_speed = 0.0
 		side_slip_mps = 0.0
@@ -107,7 +127,7 @@ func _physics_process(delta: float) -> void:
 	var grounded := is_on_floor()
 	var powered := driver_active and not downed
 	var braking := _braking or not powered
-	var throttle := _throttle if powered else 0.0
+	var throttle := _fueled_throttle(_throttle) if powered else 0.0
 	var old_speed := _signed_speed
 	var old_forward := -global_basis.z
 	var old_right := global_basis.x
@@ -116,11 +136,11 @@ func _physics_process(delta: float) -> void:
 	if downed:
 		road_accel *= 0.49 # Sliding plastic and metal after a tip-over.
 	var speed := absf(old_speed)
-	var max_steer := minf(STEERING_LOCK, atan2(Drive.WHEELBASE_M * LEAN_ACCEL, speed * speed))
+	var max_steer := Drive.steering_limit(speed, LEAN_ACCEL) if powered else 0.0
 	var target := clampf(_steering + _damage_steering_pull(), -1.0, 1.0) * max_steer if powered else 0.0
 	steering_radians = move_toward(steering_radians, target, delta * STEERING_RATE)
-	var road_steer := _wheel_road_angle()
-	var yaw_request := old_speed * tan(road_steer) / Drive.WHEELBASE_M if powered and grounded else 0.0
+	var front_contact := Drive.front_contact(steering_radians)
+	var yaw_request := old_speed * Drive.turn_curvature(steering_radians, front_contact) if powered and grounded else 0.0
 	var turn_demand := speed * absf(yaw_request)
 	# Under speed and braking, share the available tyre force between cornering and stopping.
 	var normal := get_floor_normal() if grounded else Vector3.UP
@@ -129,11 +149,18 @@ func _physics_process(delta: float) -> void:
 	var drive_target := Drive.step_longitudinal_speed(old_speed, throttle, braking, chassis_mass, 1.0 - _damage, 1.0, delta)
 	var drive_accel := (drive_target - old_speed) / delta
 	var driven_accel := clampf(drive_accel, -road_accel, road_accel) if grounded else 0.0
+	# The CVT stays rear-driven. Estimate available launch grip at the rear
+	# contact from the rider and fuel load while retaining the linked brakes.
+	if ride_load != null and grounded and throttle > 0.05 and driven_accel > 0.0:
+		var rear_share := 1.0 - ride_load.front_load_share(driven_accel, Drive.WHEELBASE_M)
+		driven_accel = minf(driven_accel, road_accel * rear_share)
 	var grip := sqrt(maxf(0.0, road_accel * road_accel - driven_accel * driven_accel))
 	var yaw_rate := yaw_request
 	if turn_demand > grip and speed > 0.25:
 		# Less tyre force changes course while momentum carries the scooter wide.
 		yaw_rate = lerpf(yaw_request, signf(yaw_request) * grip / speed, 0.82)
+	var arc_weight := (1.0 - smoothstep(1.7, 3.0, speed)) * smoothstep(0.0, 1.0, grip - turn_demand) \
+		if powered and grounded and is_zero_approx(_impact_yaw) and _impact_drift.is_zero_approx() else 0.0
 	yaw_rate += _impact_yaw
 	_impact_yaw = move_toward(_impact_yaw, 0.0, 2.8 * delta)
 	if grounded and not is_zero_approx(yaw_rate):
@@ -154,7 +181,7 @@ func _physics_process(delta: float) -> void:
 			_signed_speed = sliding.dot(forward)
 		else:
 			var lateral_rate := minf(grip, 8.5 * absf(side_input - neutral_side))
-			_lateral_speed = move_toward(side_input, neutral_side, lateral_rate * delta)
+			_lateral_speed = lerpf(move_toward(side_input, neutral_side, lateral_rate * delta), neutral_side, arc_weight)
 			if braking and absf(old_speed) < 0.15:
 				_lateral_speed = move_toward(_lateral_speed, 0.0, road_accel * delta)
 			_signed_speed = old_speed + driven_accel * delta
@@ -167,7 +194,15 @@ func _physics_process(delta: float) -> void:
 		velocity.y = maxf(velocity.y - ROAD_GRAVITY * delta, -TERMINAL_FALL_SPEED)
 	_impact_drift = _impact_drift.move_toward(Vector3.ZERO, road_accel * delta)
 	var carried_impact := _impact_drift
-	var approach := forward * _signed_speed + right * _lateral_speed + carried_impact
+	var motion_correction := Vector3.ZERO
+	if arc_weight > 0.0 and not is_zero_approx(yaw_rate):
+		# Drive the rear contact along the arc between headings. Move the chassis
+		# centre with it by accounting for the displacement of the rear axle.
+		var half_turn := yaw_rate * delta * 0.5
+		var rear_chord := (old_forward + forward).normalized() * (_signed_speed * sin(half_turn) / half_turn)
+		var centre_chord := rear_chord + (forward - old_forward) * (REAR_CONTACT / delta)
+		motion_correction = (centre_chord - forward * _signed_speed - right * neutral_side) * arc_weight
+	var approach := forward * _signed_speed + right * _lateral_speed + motion_correction + carried_impact
 	velocity.x = approach.x
 	velocity.z = approach.z
 	var before := global_position
@@ -179,17 +214,22 @@ func _physics_process(delta: float) -> void:
 			_handle_slide_impacts(approach)
 		_read_road_grip()
 	var displacement := global_position - before
-	_signed_speed = clampf((velocity - carried_impact).dot(forward), -max_reverse_speed, max_forward_speed)
-	_lateral_speed = (velocity - carried_impact).dot(right)
+	var residual := velocity - carried_impact
+	if not stepped and not is_on_wall():
+		residual -= motion_correction
+	_signed_speed = clampf(residual.dot(forward), -max_reverse_speed, max_forward_speed)
+	_lateral_speed = residual.dot(right)
 	side_slip_mps = _lateral_speed - neutral_side
 	var wheel_locked := downed or (braking and absf(drive_accel) > road_accel + 0.2 and speed > 0.8)
 	var support_normal := get_floor_normal() if is_on_floor() and not stepped else Vector3.UP
-	_update_activa_wheels(displacement, forward, right, yaw_rate, delta, wheel_locked,
-		grounded or is_on_floor(), support_normal)
+	var wheel_grounded := grounded or is_on_floor()
+	_update_activa_wheels(displacement, forward, right, front_contact, yaw_rate, delta, wheel_locked, wheel_grounded, support_normal)
+	_advance_ride(front_wheel_speed_mps * delta if wheel_grounded else 0.0,
+		throttle > 0.05 and not braking, delta, powered)
 	if stepped or (not grounded and is_on_floor() and vertical_in < -1.4):
 		_bump_pitch = clampf(displacement.y * 0.36 - vertical_in * 0.012, -0.065, 0.085)
 	if not grounded and is_on_floor() and vertical_in < -6.0:
-		_resolve_activa_contact(Vector3(0, vertical_in, 0), global_position + forward * FRONT_CONTACT,
+		_resolve_activa_contact(Vector3(0, vertical_in, 0), global_position + forward * front_contact.x + right * front_contact.y,
 			Vector3.UP, INF, -1)
 	_update_balance(delta, yaw_rate, grip, drive_accel, atan(grade) if grounded else 0.0)
 
@@ -201,12 +241,6 @@ func _turn_blocked(pose: Transform3D) -> bool:
 		if _turn_contact.get_normal(index).y < cos(floor_max_angle):
 			return true
 	return false
-
-
-func _wheel_road_angle() -> float:
-	var along := cos(steering_radians)
-	var caster_sine := sin(CASTER)
-	return atan2(cos(CASTER) * sin(steering_radians), along + caster_sine * caster_sine * (1.0 - along))
 
 
 func _handle_slide_impacts(approach: Vector3) -> void:
@@ -298,15 +332,16 @@ func _read_road_grip() -> void:
 		return
 
 
-func _update_activa_wheels(displacement: Vector3, forward: Vector3, right: Vector3, yaw: float,
+func _update_activa_wheels(displacement: Vector3, forward: Vector3, right: Vector3, front_contact: Vector2, yaw: float,
 		delta: float, locked: bool, touching: bool, surface_normal: Vector3) -> void:
 	if touching:
 		var center_speed := displacement.slide(surface_normal) / delta
 		var road_forward := forward.slide(surface_normal).normalized()
 		var road_right := right.slide(surface_normal).normalized()
-		var road_steer := _wheel_road_angle()
+		var road_steer := Drive.wheel_road_angle(steering_radians)
 		var front_direction := (road_forward * cos(road_steer) + road_right * sin(road_steer)).normalized()
-		front_wheel_speed_mps = (center_speed + road_right * (yaw * FRONT_CONTACT)).dot(front_direction)
+		var front_sweep := yaw * (road_right * front_contact.x - road_forward * front_contact.y)
+		front_wheel_speed_mps = (center_speed + front_sweep).dot(front_direction)
 		rear_wheel_speed_mps = center_speed.dot(road_forward)
 		if locked:
 			front_wheel_speed_mps *= 0.25

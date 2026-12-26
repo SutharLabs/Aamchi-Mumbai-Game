@@ -1,0 +1,171 @@
+{
+  "vehicle": "green-cargo-maxima-c",
+  "sources": {
+    "CargoRickshaw-meshes.json": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshaw-meshes.json",
+      "sha256": "7763e8c83ba2ad682d626dc1f8cb99fe781780d7c258c3bc0d9352f4b3225863"
+    },
+    "CargoRickshaw.blend": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshaw.blend",
+      "sha256": "f67692f6b4a9464d9365a64b02b1973424aafff3e4b19ff120389c6aa1732fd2"
+    },
+    "CargoRickshaw.glb": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshaw.glb",
+      "sha256": "230fd52fee2eed5ca56a1da6d294c826086917407790d32f39c0614a207dd4b8"
+    },
+    "CargoRickshawBody.glb": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshawBody.glb",
+      "sha256": "c00b7f211f1dc26466dba0353be4d7933dc34de9b325290baca43661599c2251"
+    },
+    "CargoRickshawFork.glb": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshawFork.glb",
+      "sha256": "931cad9dd2ab0c9782224959df573907fe2a192d5cb7101267490982c725109e"
+    },
+    "CargoRickshawLoad.glb": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshawLoad.glb",
+      "sha256": "dd809265a3f03b86da7608129b3e76249c418e6cd11eed67a3fe782b73d9a251"
+    },
+    "CargoRickshawRearWheel.glb": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshawRearWheel.glb",
+      "sha256": "b7c53c459847fc15e36d383e745510832272c656ee0a2aad1e31d4111349e1ac"
+    },
+    "CargoRickshawTailgate.glb": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshawTailgate.glb",
+      "sha256": "b63452ba7fa07865f17b3e8dd3bf92c04c3e9d2c506495e8960f85824bb98a56"
+    },
+    "CargoRickshawWheelFL.glb": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshawWheelFL.glb",
+      "sha256": "d0a132eb0011323b44ec9de2fd62ce44b41f58f5f3563ce56a25fece6331195e"
+    },
+    "CargoRickshawWiperFront.glb": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\CargoRickshawWiperFront.glb",
+      "sha256": "f6cf3b41773782bfb435804415de30c9ba2517873bbfacb2386c70033386e070"
+    },
+    "README.md": {
+      "source": "assets\\generated\\mumbai-cargo-rickshaw-v001\\README.md",
+      "sha256": "5955ed053241aaaaad474ee5457524272003770723bb36e4fbb202e351fc05e0"
+    }
+  },
+  "before_triangles": 112129,
+  "after_triangles": 137357,
+  "added_detail_objects": [
+    "Welded tie-eye backing tab",
+    "Recessed tie-down eye",
+    "Welded tie-eye backing tab.001",
+    "Recessed tie-down eye.001",
+    "Welded tie-eye backing tab.002",
+    "Recessed tie-down eye.002",
+    "Fixed inner corner scuff plate",
+    "Welded tie-eye backing tab.003",
+    "Recessed tie-down eye.003",
+    "Welded tie-eye backing tab.004",
+    "Recessed tie-down eye.004",
+    "Welded tie-eye backing tab.005",
+    "Recessed tie-down eye.005",
+    "Fixed inner corner scuff plate.001",
+    "Pressed entry step anti-slip pad",
+    "Pressed entry step anti-slip pad.001",
+    "Pressed entry step anti-slip pad.002",
+    "Pressed entry step anti-slip pad.003",
+    "Pressed entry step anti-slip pad.004",
+    "Pressed entry step anti-slip pad.005",
+    "Pressed entry step anti-slip pad.006",
+    "Cab step end cap",
+    "Pressed entry step anti-slip pad.007",
+    "Pressed entry step anti-slip pad.008",
+    "Pressed entry step anti-slip pad.009",
+    "Pressed entry step anti-slip pad.010",
+    "Pressed entry step anti-slip pad.011",
+    "Pressed entry step anti-slip pad.012",
+    "Pressed entry step anti-slip pad.013",
+    "Cab step end cap.001",
+    "Dash retainment washer",
+    "Recessed dash screw",
+    "Dash retainment washer.001",
+    "Recessed dash screw.001",
+    "Gauge glare brow"
+  ],
+  "assembly_parts": [
+    {
+      "collection": "Bodywork",
+      "file": "Bodywork.glb",
+      "parts": 601,
+      "triangles": 102085,
+      "sha256": "82122ebf6dba8a9d1cc35149d68fb6be96634dd9674cd9f2df46ccadc3746331"
+    },
+    {
+      "collection": "Cab switches and gauge trim",
+      "file": "Cab-switches-and-gauge-trim.glb",
+      "parts": 5,
+      "triangles": 940,
+      "sha256": "16097bb8b0428552e5c4955c25f5bf3645afe8022ef786f9f04fc9607218851a"
+    },
+    {
+      "collection": "Cargo bed tie-down eyes and rear sill",
+      "file": "Cargo-bed-tie-down-eyes-and-rear-sill.glb",
+      "parts": 14,
+      "triangles": 1960,
+      "sha256": "b476dc2d5194e59c6070770cf03ea9fe64bbffce3e7bb6119206fe075b1d1b87"
+    },
+    {
+      "collection": "Cargo cab fittings",
+      "file": "Cargo-cab-fittings.glb",
+      "parts": 16,
+      "triangles": 3008,
+      "sha256": "875fc01680f37526d703dccea8de9e0a8aa678cd9e77addafeddbd9d1034cfb8"
+    },
+    {
+      "collection": "CargoRickshawFork",
+      "file": "CargoRickshawFork.glb",
+      "parts": 40,
+      "triangles": 3528,
+      "sha256": "cd794b17e9c6301c96fb51ccb185459a02244d5082c2312cba669f6bb7ebe38b"
+    },
+    {
+      "collection": "CargoRickshawLoad",
+      "file": "CargoRickshawLoad.glb",
+      "parts": 44,
+      "triangles": 5224,
+      "sha256": "3bf0191b99fe85386f6c1ec3073cc67e52babefdaadc460dbc59cded56fe1156"
+    },
+    {
+      "collection": "CargoRickshawTailgate",
+      "file": "CargoRickshawTailgate.glb",
+      "parts": 20,
+      "triangles": 3064,
+      "sha256": "673911e3283e59f90a8fae82d59b777097cac985440355f1c21845a4d04524c0"
+    },
+    {
+      "collection": "CargoRickshawWheelFL",
+      "file": "CargoRickshawWheelFL.glb",
+      "parts": 23,
+      "triangles": 6000,
+      "sha256": "d557f23ce6cf9e05cbd5457314f6f50da49f388ab685658b9f528406459277d2"
+    },
+    {
+      "collection": "CargoRickshawWheelRL",
+      "file": "CargoRickshawWheelRL.glb",
+      "parts": 18,
+      "triangles": 5732,
+      "sha256": "2c617d43955fbced90cae451a681b5518aca39d2f9e687e38bf9e0cc9bde0278"
+    },
+    {
+      "collection": "CargoRickshawWheelRR",
+      "file": "CargoRickshawWheelRR.glb",
+      "parts": 18,
+      "triangles": 5732,
+      "sha256": "6c49e0422d20235f460273a9766691409e90702562c095e4d15f56ff9dff92f9"
+    },
+    {
+      "collection": "CargoRickshawWiperFront",
+      "file": "CargoRickshawWiperFront.glb",
+      "parts": 3,
+      "triangles": 84,
+      "sha256": "d2b92dd48998f39f4f69158652edb891e57a9ec599a916e803b3d1d2733f50bb"
+    }
+  ],
+  "output_sha256": "db9de5cc930066b9c3eb816a18f53ed3630d90d2c08a5f22c7a5e1e6c39d2c99",
+  "axes_gltf": "+X forward, +Y up, +Z right, metres",
+  "part_exports": "Assembled vehicle-space coordinates. Source rig pieces and original pivots retained in original.",
+  "material_work": "Original maps are retained where present. Finish maps for new pieces use manually positioned brush marks rendered to embedded PBR base-color textures."
+}

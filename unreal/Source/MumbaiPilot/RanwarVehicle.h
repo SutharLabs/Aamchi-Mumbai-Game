@@ -3,8 +3,14 @@
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
 #include "GameFramework/Pawn.h"
+#include "RanwarBicycleDynamics.h"
+#include "RanwarBulletInstruments.h"
+#include "RanwarBulletPhysics.h"
+#include "RanwarChetakDynamics.h"
 #include "RanwarFareMeter.h"
 #include "RanwarImpact.h"
+#include "RanwarVehicleHeadlamps.h"
+#include "RanwarVehicleMirrors.h"
 #include "RanwarVehicle.generated.h"
 
 class ARanwarBus;
@@ -51,6 +57,42 @@ namespace RanwarDriverPose
     bool FitAmbient(UPoseableMeshComponent& Rider, USkeletalMesh& Mesh, ERanwarVehicleKind Kind,
         const FAmbientCab* Cab = nullptr);
 }
+
+USTRUCT()
+struct FRanwarVehicleServicePart
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere)
+    FName PartId;
+
+    UPROPERTY(EditAnywhere)
+    FName ParentPartId;
+
+    UPROPERTY(EditAnywhere)
+    TObjectPtr<UStaticMesh> Mesh;
+
+    UPROPERTY(EditAnywhere)
+    FVector RelativePivot = FVector::ZeroVector;
+
+    UPROPERTY(EditAnywhere)
+    bool bFollowsFork = false;
+};
+
+USTRUCT()
+struct FRanwarK7DoorLeaf
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere)
+    TObjectPtr<UStaticMesh> Mesh;
+
+    UPROPERTY(EditAnywhere)
+    FVector Pivot = FVector::ZeroVector;
+
+    UPROPERTY(EditAnywhere)
+    double OpenYawDegrees = 0.0;
+};
 
 UCLASS()
 class MUMBAIPILOT_API URanwarVehicleVisualProfile : public UDataAsset
@@ -111,6 +153,15 @@ public:
     UPROPERTY(EditAnywhere, Category = "Driving")
     double DryTireFriction = 0.0;
 
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    FRanwarBulletPhysicsProfile BulletPhysics;
+
+    UPROPERTY(EditAnywhere, Category = "Driving")
+    FRanwarBulletPhysicsProfile RoadLoad;
+
+    UPROPERTY(EditAnywhere, Category = "Driving|Chetak")
+    FRanwarChetakDriveProfile ChetakDrive;
+
     UPROPERTY(EditAnywhere, Category = "Visual")
     TObjectPtr<UStaticMesh> Body;
 
@@ -138,6 +189,36 @@ public:
     UPROPERTY(EditAnywhere, Category = "Visual")
     FVector DriverHip = FVector::ZeroVector;
 
+    // Right grip center at straight-ahead steering, in ground-centered vehicle centimeters.
+    UPROPERTY(EditAnywhere, Category = "Visual|Rider")
+    FVector DriverRightGrip = FVector::ZeroVector;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Rider")
+    FVector DriverRightGripInward = FVector::ZeroVector;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Lights")
+    FVector HeadlampForkOffset = FVector::ZeroVector;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Lights")
+    FRanwarClassicLampProfile ClassicLamps;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Service")
+    TArray<FRanwarVehicleServicePart> ServiceParts;
+
+    // Closed-pose leaf meshes, local to their hinges. Front pair first, forward hinge first in each pair.
+    UPROPERTY(EditAnywhere, Category = "Visual|K7")
+    TArray<FRanwarK7DoorLeaf> K7DoorLeaves;
+
+    // Rear-wheel turns per crank turn. Zero selects the legacy bicycle visual.
+    UPROPERTY(EditAnywhere, Category = "Visual|Bicycle")
+    double BicycleGearRatio = 0.0;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Bicycle")
+    FVector BicyclePedalContact = FVector::ZeroVector;
+
+    UPROPERTY(EditAnywhere, Category = "Driving|Bicycle")
+    FRanwarBicycleDynamicsProfile BicycleDynamics;
+
     UPROPERTY(EditAnywhere, Category = "Visual")
     double FrontWheelRadius = 0.0;
 
@@ -146,6 +227,18 @@ public:
 
     UPROPERTY(EditAnywhere, Category = "Visual")
     TObjectPtr<URanwarVehicleWiperProfile> WiperProfile;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Mirrors")
+    TObjectPtr<UMaterialInterface> MirrorMaterial;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Mirrors")
+    TArray<FRanwarVehicleMirrorLens> MirrorLenses;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Instruments")
+    FRanwarBulletInstrumentProfile BulletInstruments;
+
+    UPROPERTY(EditAnywhere, Category = "Visual|Instruments")
+    FRanwarBulletInstrumentProfile RoadInstruments;
 
     UPROPERTY(EditAnywhere, Category = "Cargo")
     TObjectPtr<UStaticMesh> CargoTailgate;
@@ -175,6 +268,12 @@ public:
     bool TryEnter(ARanwarCharacter* Character);
     void ReceiveTrafficContact(AActor& Traffic, const FVector& IncomingVelocity, const FVector& Point, const FVector& Away);
     bool IsBus() const { return VehicleKind == ERanwarVehicleKind::BestBus; }
+    bool HasWalkableK7Cabin() const;
+    int32 FindK7Door(const ARanwarCharacter& Character) const;
+    FText GetK7DoorPrompt(const ARanwarCharacter& Character) const;
+    bool TryToggleK7Door(ARanwarCharacter& Character);
+    bool IsK7DoorOpen(int32 DoorIndex) const;
+    FVector GetK7DoorWorldPoint(int32 DoorIndex) const;
     bool IsCargoRickshaw() const { return VehicleKind == ERanwarVehicleKind::CargoRickshaw; }
     bool CanUseCargoRear(const ARanwarCharacter& Character) const;
     FText GetCargoRearPrompt() const;
@@ -190,10 +289,23 @@ public:
     bool ExitDriver();
     FText GetVehicleName() const;
     double GetSpeedKph() const;
+    bool HasDrivingInstruments() const;
+    double GetInstrumentSpeedKph() const;
+    double GetFuelLitres() const;
+    double GetFuelCapacityLitres() const;
+    double GetOdometerKm() const;
+    int32 GetOdometerDecimalPlaces() const;
+    bool IsFuelLow() const;
+    bool CanRefuel() const;
+    void Refuel();
+    double GetCurrentMassKg() const { return MovingMassKg(); }
+    FVector GetWorldCenterOfGravity() const { return ImpactCenter(); }
     float GetCondition() const { return Condition; }
     bool HasDeformedBody() const { return !PanelDents.IsEmpty() && DamagedBody != nullptr; }
     const ARanwarCharacter* GetDriver() const;
     UStaticMeshComponent* GetVehicleMesh() const;
+    UStaticMeshComponent* FindServicePart(FName PartId) const;
+    void ToggleChetakHighBeam();
     virtual FVector GetVelocity() const override;
 
 protected:
@@ -208,10 +320,19 @@ private:
     void ResolveChassisHit(const FHitResult& Hit, const FVector& Incoming, const FVector& Direction, bool bBus, double HalfWidth);
     void ResolveActivaHit(AActor* Other, const FVector& Relative, const FVector& Normal, const FVector& Point, bool bStruck);
     void UpdateActivaBalance(double DeltaSeconds);
-    void UpdateRoadWheels(const FVector& Travel, double StartYaw, double EndYaw, bool bLocked);
+    void UpdateRoadWheels(const FVector& Travel, double StartYaw, double EndYaw, bool bLocked,
+        bool bFrontLocked = false, bool bRearLocked = false);
     void ResolveExternalImpact(AActor& Other, const FVector& OtherVelocity, const FVector& Point, const FVector& Away);
     double MovingMassKg() const;
+    FVector ImpactCenter() const;
     bool UsesActivaDynamics() const;
+    bool UsesTwoWheelerLoad() const;
+    bool HasBicycleDrivetrain() const;
+    const FRanwarBicycleDynamicsProfile* GetBicycleDynamics() const;
+    const FRanwarChetakDriveProfile* GetChetakDrive() const;
+    void ApplyChetakImpactLean(const FVector& Normal, double ClosingSpeed);
+    const FRanwarBulletPhysicsProfile* GetRoadLoadProfile() const;
+    RanwarBulletPhysics::FLoad CalculateVehicleLoad(const FRanwarBulletPhysicsProfile& Profile) const;
     void ConfigureDriving(const URanwarVehicleVisualProfile* Profile);
     void ApplyBodyDent(const FHitResult& Hit, float Depth);
     void SetThrottle(float Value);
@@ -228,18 +349,26 @@ private:
     void CycleFareMeter();
     void RefreshFareDisplay();
     double CurrentFareMultiplier() const;
+    void StartPowertrainAudio();
     void StopEngineAudio();
     void UpdateVehicleLook(double DeltaSeconds);
     void SetDetailedVisual(URanwarVehicleVisualProfile* Profile);
+    void ConfigureK7Cabin(const URanwarVehicleVisualProfile* Profile);
+    bool UpdateK7Doors(float DeltaSeconds);
+    bool AreK7DoorsClosed() const;
+    bool CanReachK7DriverSeat(const ARanwarCharacter& Character) const;
+    bool FindK7DriverExit(const ARanwarCharacter& Character, FVector& ExitLocation) const;
     void ConfigureCargoRear(const URanwarVehicleVisualProfile* Profile);
     bool IsCargoTailgateClear(double Angle) const;
     void UpdateCargoTailgate(float DeltaSeconds);
     void UpdateDetailedVisual(double Travel);
+    bool UpdateBicyclePedals();
+    void FitDriverPose(ARanwarCharacter& Character, const USkeletalMesh& Rig);
     bool ShowDriver(ARanwarCharacter& Character);
     bool IsDoubleDecker() const;
     void RestoreDriver(ARanwarCharacter& Character, const FVector* ExitLocation);
     bool FindExitLocation(const ARanwarCharacter& Character, FVector& ExitLocation) const;
-    bool SampleGround(const FVector& Position, double Up, double Down, double& GroundZ) const;
+    bool SampleGround(const FVector& Position, double Up, double Down, double& GroundZ, FVector* Normal = nullptr) const;
     bool SampleBusGround(const FVector& RoadPlane, const FRotator& Heading, double& GroundZ) const;
     bool HasChassisClearance(const FVector& Location, const FQuat& Rotation,
         const ARanwarCharacter* IgnoredCharacter = nullptr) const;
@@ -264,6 +393,12 @@ private:
     TObjectPtr<UStaticMeshComponent> VisualFork;
 
     UPROPERTY()
+    TObjectPtr<URanwarVehicleMirrors> RearViewMirrors;
+
+    UPROPERTY()
+    TObjectPtr<URanwarBulletInstruments> BulletInstruments;
+
+    UPROPERTY()
     TObjectPtr<UStaticMeshComponent> VisualFrontWheel;
 
     UPROPERTY()
@@ -271,6 +406,18 @@ private:
 
     UPROPERTY(Transient)
     TArray<TObjectPtr<UStaticMeshComponent>> VisualRoadWheels;
+
+    UPROPERTY(Transient)
+    TMap<FName, TObjectPtr<UStaticMeshComponent>> VisualServiceParts;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UStaticMeshComponent>> K7DoorMeshes;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UBoxComponent>> K7DoorColliders;
+
+    UPROPERTY(Transient)
+    TArray<TObjectPtr<UBoxComponent>> K7CabinColliders;
 
     UPROPERTY(Transient)
     TObjectPtr<URanwarVehicleVisualProfile> VisualProfile;
@@ -321,11 +468,20 @@ private:
     double VisualSteerAngle = 0.0;
     double FrontWheelRoll = 0.0;
     double RearWheelRoll = 0.0;
+    double MotorcycleFrontTravel = 0.0;
+    double RoadInstrumentTravel = 0.0;
+    double MotorcycleRearTravel = 0.0;
+    double BicycleDrivenTravel = 0.0;
+    double BicycleCrankAngle = 0.0;
+    RanwarBicycleDynamics::FRoadContact BicycleRoadContact;
+    FVector BicycleRiderBaseLocation = FVector::ZeroVector;
     TArray<double> RoadWheelRoll;
     double RoadSteering = 0.0;
     double RoadSideSpeed = 0.0;
     double RoadLean = 0.0;
     double RoadPitch = 0.0;
+    double ChetakLateralAcceleration = 0.0;
+    double ChetakImpactLean = 0.0;
     double DriveMassKg = 1000.0;
     double DriveWheelbaseCm = 243.0;
     double DriveFrontAxleCm = 121.5;
@@ -365,4 +521,12 @@ private:
     bool bCargoLoaded = true;
     double CargoTailgateAngle = 0.0;
     double CargoTailgateTarget = 0.0;
+
+    struct FK7DoorState
+    {
+        double OpenFraction = 0.0;
+        bool bRequestedOpen = false;
+    };
+
+    FK7DoorState K7Doors[2];
 };

@@ -1,0 +1,49 @@
+{
+  "model": "ertiga-tour-m",
+  "input_files_sha256": {
+    "ErtigaTourM-pivots.json": "5fdf1fd05bc3b6ebf98bd1678216dd9af18a11c07c094a08951bf50aaa02f435",
+    "ErtigaTourM-wipers.json": "32a5f946ca7863d61a7d4268c3ecb61791b8156cf62ced981321d43ad5cf0ba5",
+    "ErtigaTourM.blend": "2ea28591c4fb5dce4072d9c95c29f481291ffbe52d8debe4fad43c0955084807",
+    "ErtigaTourM.glb": "48fe52728389f47035d8a0de81aa4a94f71453cf82a9682998c20594dc0dd21d",
+    "ErtigaTourMBody.glb": "e1dd92d1995698dfa64b214af15a8b61060d432d87245e8488e78a08c852a5b8",
+    "ErtigaTourMDriving.glb": "972b3ceacaf3e8cc80d78362ba733686da36e6e144de3af21e8ec9d862298f3c",
+    "ErtigaTourMWheelFrontLeft.glb": "ee7bc0e4c93d9f7bc0e2cfe692791c900d108621ecc590117619d5d8a04103df",
+    "ErtigaTourMWheelFrontRight.glb": "baf989843efdea90cd59fb3bc320ae54db869969438c72def013cc8136edaac0",
+    "ErtigaTourMWheelRearLeft.glb": "a17ca069dba5813981b27a88148618a37397bbfd4e0c5f50ca14edef608836d3",
+    "ErtigaTourMWheelRearRight.glb": "9cc0bf51bee27eb38565af46ed51f16fd63d77a192d7baef20d8d3a25f19294d",
+    "ErtigaTourMWiperFrontLeft.glb": "6f2b559c5e2a3fd26ada01ac8403ac1931cb3abf86c410620d1517956b51f965",
+    "ErtigaTourMWiperFrontRight.glb": "cf1de32dd29994148ea3cae90776ff12dfbee9448a45edd1f46d1a4d26d40e79"
+  },
+  "source_bounds_blender_m": [
+    [
+      -2.2174999713897705,
+      -0.9789999723434448,
+      -0.0007519031642004848
+    ],
+    [
+      2.2174999713897705,
+      0.9789999723434448,
+      1.9329415559768677
+    ]
+  ],
+  "output_bounds_blender_m": [
+    [
+      -2.2174999713897705,
+      -0.9789999723434448,
+      -0.0007519031642004848
+    ],
+    [
+      2.2174999713897705,
+      0.9789999723434448,
+      1.9329415559768677
+    ]
+  ],
+  "source_triangles": 112905,
+  "output_triangles": 148001,
+  "mesh_objects": 111,
+  "change_log": [
+    "Added textured front and second-row door thresholds and molded front-footwell mats to the Tour M cabin.",
+    "Kept the already registered crowned windshield, painted A-pillars and verified dual-wiper positions. No inferred windshield contour was introduced from a different Ertiga trim."
+  ],
+  "workshop_glb_sha256": "5e6daad776970c8ebcd037eef5b9ccbb2213c5f27a9c2bdffddbcae364180423"
+}

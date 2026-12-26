@@ -1,0 +1,24 @@
+{
+  "triangle_indices_compared": 57518,
+  "changed_triangle_surface_areas": 3136,
+  "area_ratio_min_max": [
+    0.95426,
+    1.05588
+  ],
+  "new_flipped_or_degenerate_triangles": 0,
+  "verified_unchanged_nodes": [
+    "Fork",
+    "Wheel_Front",
+    "Wheel_Rear",
+    "Side_Stand",
+    "Swingarm"
+  ],
+  "animation_channels": {},
+  "exported_glb": {
+    "sha256": "d15ab4b602ef7c9f764fdd403cf92ba4d7eea771a733cab1c093dfff925d4757",
+    "bytes": 3121680,
+    "vertices": 62007,
+    "triangles": 63342,
+    "embedded_images": 16
+  }
+}

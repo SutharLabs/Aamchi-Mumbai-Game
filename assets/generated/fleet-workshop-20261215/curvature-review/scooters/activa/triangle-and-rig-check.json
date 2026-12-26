@@ -1,0 +1,27 @@
+{
+  "triangle_indices_compared": 128440,
+  "changed_triangle_surface_areas": 29330,
+  "area_ratio_min_max": [
+    0.5803,
+    1.84341
+  ],
+  "new_flipped_or_degenerate_triangles": 0,
+  "verified_unchanged_nodes": [
+    "Steer",
+    "FrontWheel",
+    "RearWheel",
+    "Seat"
+  ],
+  "animation_channels": {
+    "Underseat": 18,
+    "Steering": 18,
+    "Ride": 18
+  },
+  "exported_glb": {
+    "sha256": "e5d1e6683d485eec7d25aa5f202c165aa838080a95664d95532bbd39cc102cc5",
+    "bytes": 17024480,
+    "vertices": 105777,
+    "triangles": 130168,
+    "embedded_images": 9
+  }
+}

@@ -133,8 +133,8 @@ DEFAULT_BANDRA_STOPS = (
         "header_tex": "best_stop_header_bandstand.png",
         "routes_tex": "best_stop_routes_bandstand.png",
         "advert_tex": "best_stop_advert_bandstand.png",
-        # 2026 Smart LED Digital BEST Shelter facing directly OUT onto B.J. Road Bandstand promenade!
-        "game_xz": (31.2, 294.0),
+        # Supported sidewalk bay with an independent passenger approach and compound clearance.
+        "game_xz": (29.916, 294.842),
         "yaw_deg": -86.0,
     },
     {
@@ -157,9 +157,9 @@ DEFAULT_BANDRA_STOPS = (
         "header_tex": "best_stop_header_st_peters.png",
         "routes_tex": "best_stop_routes_st_peters.png",
         "advert_tex": "best_stop_advert_st_peters.png",
-        # Authentic narrow-footpath Mumbai BEST Compact Pole Stop at Waroda Road / Hill Road approach!
-        "game_xz": (74.5, -162.5),
-        "yaw_deg": -172.0,
+        # Fit the full plinth along the curb and leave the inboard sidewalk clear.
+        "game_xz": (76.570, -166.959),
+        "yaw_deg": 81.42,
     },
 )
 

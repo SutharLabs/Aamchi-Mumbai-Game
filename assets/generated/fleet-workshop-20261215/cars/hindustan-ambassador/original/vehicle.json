@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "hindustan-ambassador",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "a84ef7126b2b43adb7b4b28a4d42e5fb",
+  "source": "https://sketchfab.com/3d-models/hindustan-ambassador-a84ef7126b2b43adb7b4b28a4d42e5fb",
+  "creator": "rSquare",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "d079508c3950990ab84d11977adfd9e96562ebddf0513907b2819d6117662362",
+  "bounds_m": {
+    "min": [
+      -2.3489,
+      -0.0,
+      -0.977611
+    ],
+    "max": [
+      1.9711,
+      1.677397,
+      0.991985
+    ]
+  },
+  "dimensions_m": {
+    "length": 4.32,
+    "width": 1.969596,
+    "height": 1.677397
+  },
+  "wheelbase_m": 2.526212,
+  "parts": {
+    "FrontLeftWheel": {
+      "file": "FrontLeftWheel.glb",
+      "sha256": "f5c97ce3951d3ab985bc79bc6f5f1fbf721158f9b891b071ba90a6563036a194",
+      "bytes": 1841984,
+      "triangles": 520,
+      "pivot_gltf_m": [
+        1.262668,
+        0.332314,
+        -0.785431
+      ],
+      "pivot_unreal_cm": [
+        126.266769,
+        -78.543091,
+        33.23135
+      ],
+      "parent": "Body",
+      "radius_m": 0.332219,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "FrontRightWheel": {
+      "file": "FrontRightWheel.glb",
+      "sha256": "fa041848544edec06db03bce1046945eaec5c1aea335e6e22943911f08fda7b4",
+      "bytes": 1842976,
+      "triangles": 520,
+      "pivot_gltf_m": [
+        1.263547,
+        0.332262,
+        0.785254
+      ],
+      "pivot_unreal_cm": [
+        126.354729,
+        78.525429,
+        33.226234
+      ],
+      "parent": "Body",
+      "radius_m": 0.332221,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearLeftWheel": {
+      "file": "RearLeftWheel.glb",
+      "sha256": "d3ad59200b7dbc49f9d259be7f04924ba3ffc33aaa2699c085a0eefef11433a9",
+      "bytes": 1841980,
+      "triangles": 520,
+      "pivot_gltf_m": [
+        -1.261152,
+        0.332221,
+        -0.77877
+      ],
+      "pivot_unreal_cm": [
+        -126.115166,
+        -77.876976,
+        33.222111
+      ],
+      "parent": "Body",
+      "radius_m": 0.332219,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearRightWheel": {
+      "file": "RearRightWheel.glb",
+      "sha256": "ce411d2880c536324a0cce709c0108f5df5251174dd48c002ee003fbc07166f8",
+      "bytes": 1841984,
+      "triangles": 520,
+      "pivot_gltf_m": [
+        -1.265056,
+        0.332221,
+        0.778593
+      ],
+      "pivot_unreal_cm": [
+        -126.505646,
+        77.859322,
+        33.222118
+      ],
+      "parent": "Body",
+      "radius_m": 0.332221,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "fc63822a7da0f74b7523868c8f7e81c14f6649f1305a9bc0203b0a207971b422",
+      "bytes": 2320276,
+      "triangles": 10218,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null
+    }
+  },
+  "notes": [
+    "Uniformly scaled to a 4.32 m overall length. Original separately authored wheels, chassis and glazing preserved."
+  ]
+}

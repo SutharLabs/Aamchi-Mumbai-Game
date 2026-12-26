@@ -2,10 +2,12 @@
 
 import math
 
+import bmesh
 import bpy
 import numpy as np
 
-from L2_facades import Bucket, Frame, jali
+from L2_facades import Bucket, Frame, M, jali
+from bandra_studio import write_sign
 
 
 # Game X/Z values measured on the existing decorative wings and retained cemetery wall.
@@ -17,6 +19,101 @@ ST_PAUL_WALL_JOINS = (
 CURB_MATERIAL = "mat_L1_kerb"
 CURB_HEIGHT = 0.15
 CURB_REPEAT = 1.30
+ANDREWS_GATE_CENTER = (-54.835, 88.85)
+ANDREWS_GATE_HEADING = 6.1645
+ANDREWS_CLEAR_SPAN = 4.20
+ANDREWS_PIER_DEPTH = 0.50
+
+
+def build_andrews_portal(collection):
+    """Fit a continuous faceted portal to the two photographed masonry piers."""
+    heading = math.radians(ANDREWS_GATE_HEADING)
+    along = math.cos(heading), -math.sin(heading)
+    front = along[1], -along[0]
+    frame = Frame(ANDREWS_GATE_CENTER, along, front)
+    legacy = bpy.data.objects["L2_st_andrews_gate"]
+    masonry = Bucket("st_andrews_portal", legacy.data.materials[0])
+    paving = Bucket("st_andrews_threshold", bpy.data.materials["mat_L1_pavers"], 1.3)
+    signage = Bucket("st_andrews_portal_lettering", M("st_andrews_gate_red_ink", (0.40, 0.105, 0.075), 0.80))
+    mouth = ANDREWS_CLEAR_SPAN * .5
+    end = 3.30
+    depth = ANDREWS_PIER_DEPTH
+    stations = (-end, -mouth, -1.55, 0.0, 1.55, mouth, end)
+    soffit = (4.35, 4.78, 5.35, 5.72, 5.35, 4.78, 4.35)
+    crown = (5.73, 6.13, 6.33, 6.48, 6.33, 6.13, 5.73)
+
+    # The outer strips share a full-depth joint with the matching pier.
+    last = len(stations) - 2
+    for i, (left, right) in enumerate(zip(stations, stations[1:])):
+        omitted = []
+        if i != last:
+            omitted.append(1)
+        if i != 0:
+            omitted.append(3)
+        if i in (0, last):
+            omitted.append(0)
+            frame.prism(masonry, [(left, 0.0), (right, 0.0),
+                                   (right, soffit[i + 1]), (left, soffit[i])], -depth, depth, (2,))
+        frame.prism(masonry, [(left, soffit[i]), (right, soffit[i + 1]),
+                               (right, crown[i + 1]), (left, crown[i])], -depth, depth, omitted)
+
+    # Seat both ends of the saltire in the crown and mount lettering on the road face.
+    frame.box(masonry, -.19, .19, 6.44, 6.63, -.19, .19, "FKLRTB")
+    for angle in (0.60, -0.60):
+        cosine, sine = math.cos(angle), math.sin(angle)
+        stave = [(sine * y + cosine * x, 7.15 + cosine * y - sine * x)
+                 for x, y in ((-.07, -.88), (.07, -.88), (.07, .76), (-.07, .76))]
+        frame.prism(masonry, stave, -.08, .08)
+
+    write_sign(frame, signage, "SAINT ANDREW CHURCH", 0.0, 5.80, depth + .002, 5.34, .31)
+    for i, point in enumerate(signage.v):
+        delta = (point[0] - frame.o[0], -point[1] - frame.o[1])
+        station = sum(a * b for a, b in zip(delta, along))
+        baseline = np.interp(station, stations, soffit) + .13
+        signage.v[i] = point[0], point[1], point[2] + baseline - 5.80
+
+    # Tie the forecourt to the existing approach paving through the clipped band under the gate.
+    grade = ((-4.20, .037), (-.45, .062), (.53, .0782))
+    for (back, lower), (front, upper) in zip(grade, grade[1:]):
+        paving.face([frame.p(-end, lower, back), frame.p(end, lower, back),
+                     frame.p(end, upper, front), frame.p(-end, upper, front)], (0.0, 0.0, 1.0))
+
+    replace_legacy_andrews_portal(legacy, frame, mouth, end, depth)
+    bpy.data.objects["L2_st_andrews_name_board"]["superseded_by"] = "St Andrew's fitted portal"
+    portal = masonry.build(collection)
+    lettering = signage.build(collection)
+    threshold = paving.build(collection)
+    portal["st_paul_boundary"] = "solid"
+    lettering["st_paul_boundary"] = "lattice"
+    threshold["st_paul_boundary"] = "solid"
+    return portal, lettering, threshold
+
+
+def replace_legacy_andrews_portal(obj, frame, mouth, end, depth):
+    """Retire only the legacy piers and header, including their clipped fragments."""
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(obj.data)
+        remove = []
+        for face in bm.faces:
+            local = []
+            for vertex in face.verts:
+                x, y, height = obj.matrix_world @ vertex.co
+                dx, dz = x - frame.o[0], -y - frame.o[1]
+                local.append((dx * frame.t[0] + dz * frame.t[1], height,
+                              dx * frame.n[0] + dz * frame.n[1]))
+            across, height, forward = zip(*local)
+            inside = max(map(abs, across)) < end + .075 and max(map(abs, forward)) < depth + .065
+            upper = min(height) >= 4.65
+            pier = min(map(abs, across)) >= mouth - .045
+            if inside and (upper or pier):
+                remove.append(face)
+        if len(remove) < 70:
+            raise ValueError("The legacy St Andrew's portal no longer matches the fitted gate footprint.")
+        bmesh.ops.delete(bm, geom=remove, context="FACES")
+        bm.to_mesh(obj.data)
+    finally:
+        bm.free()
 
 
 def build_wall_joins(collection):
@@ -50,7 +147,7 @@ def build_wall_joins(collection):
     for obj in objects:
         # This reviewed group sits outside the road. Export the plinth and rail collision without the broad road mask.
         obj["st_paul_boundary"] = "solid" if obj != objects[1] else "lattice"
-    return objects
+    return [*objects, *build_andrews_portal(collection)]
 
 
 def _noise(rng, width, height, cells_x, cells_y):

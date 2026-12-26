@@ -1,0 +1,67 @@
+{
+  "wheels": [
+    {
+      "part": "FrontLeftWheel pivot",
+      "tested_tyre_points": 3329,
+      "edge_manifold_failures": 0,
+      "aisle_ray_leaks": 0,
+      "roof_ray_leaks": 0,
+      "first_side_leaks": [],
+      "first_roof_leaks": [],
+      "door_checks": [
+        {
+          "door": "front folding",
+          "longitudinal_gap_m": 0.15183
+        },
+        {
+          "door": "centre exit",
+          "longitudinal_gap_m": 0.75183
+        }
+      ],
+      "stair_bottom_clearance_m": null
+    },
+    {
+      "part": "FrontRightWheel pivot",
+      "tested_tyre_points": 3343,
+      "edge_manifold_failures": 0,
+      "aisle_ray_leaks": 0,
+      "roof_ray_leaks": 0,
+      "first_side_leaks": [],
+      "first_roof_leaks": [],
+      "door_checks": [],
+      "stair_bottom_clearance_m": null
+    },
+    {
+      "part": "RearLeftWheel pivot",
+      "tested_tyre_points": 914,
+      "edge_manifold_failures": 0,
+      "aisle_ray_leaks": 0,
+      "roof_ray_leaks": 0,
+      "first_side_leaks": [],
+      "first_roof_leaks": [],
+      "door_checks": [
+        {
+          "door": "front folding",
+          "longitudinal_gap_m": 5.369
+        },
+        {
+          "door": "centre exit",
+          "longitudinal_gap_m": 2.249
+        }
+      ],
+      "stair_bottom_clearance_m": null
+    },
+    {
+      "part": "RearRightWheel pivot",
+      "tested_tyre_points": 914,
+      "edge_manifold_failures": 0,
+      "aisle_ray_leaks": 0,
+      "roof_ray_leaks": 0,
+      "first_side_leaks": [],
+      "first_roof_leaks": [],
+      "door_checks": [],
+      "stair_bottom_clearance_m": null
+    }
+  ],
+  "passed": true
+}

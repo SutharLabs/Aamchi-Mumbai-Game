@@ -1,0 +1,20 @@
+{
+  "sample_m": [
+    3.359999895095825,
+    -0.6100000143051147,
+    1.093000054359436
+  ],
+  "below": {
+    "object": "BestDoubleDeckerBody",
+    "z_m": 1.093,
+    "material": "BestDoubleDecker_Classic_Finish_41",
+    "normal_z": -1.0
+  },
+  "above": {
+    "object": "BestDoubleDeckerBody",
+    "z_m": 1.0945,
+    "material": "BestDoubleDecker_Classic_Finish_37",
+    "normal_z": 1.0
+  },
+  "visible_gap_mm": 1.5
+}

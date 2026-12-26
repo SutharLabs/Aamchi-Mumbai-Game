@@ -1,0 +1,17 @@
+{
+  "Clutch": {
+    "hardware_front_m": 0.9805000424385071,
+    "body_mount_m": 0.9559118151664734,
+    "seating_overlap_mm": 24.59
+  },
+  "Brake": {
+    "hardware_front_m": 1.0275219678878784,
+    "body_mount_m": 1.02252197265625,
+    "seating_overlap_mm": 5.0
+  },
+  "Accelerator": {
+    "hardware_front_m": 0.9869999885559082,
+    "body_mount_m": 0.9724786877632141,
+    "seating_overlap_mm": 14.52
+  }
+}

@@ -83,6 +83,17 @@ The original Godot title artwork and rickshaw mark supply the Unreal menu. `Cont
 
 An unpaused Ranwar session begins at 10:30 and advances one in-game minute per second. The sky atmosphere, sun, cool night fill, camera exposure and height haze transition together. Ten streetlights cover selected points on Hill Road, St Peter’s Road and both Waroda Road segments. Lenses light up at dusk, including the warmer fixture under the BEST shelter. The Hill Road Tea Room and Chapel Corner Grocer each have a shadow-casting ceiling spotlight and a softer entrance fill. Sunlight uses short contact shadows for curbs and door recesses, while painted plaster and stucco have a darker weathered strip near the ground. [Native clock](../Source/MumbaiPilot/RanwarEnvironment.cpp) · [Epic contact shadows](https://dev.epicgames.com/documentation/unreal-engine/contact-shadows-in-unreal-engine)
 
+On Ranwar V1, opaque glazing on exterior-only buildings uses the tile surface direction to project a virtual room with foreground curtain shading. The clock brings on roughly 86% of eligible room cells at night, with varied brightness. Distance fades the room detail toward a simpler pane. The far facade material uses the same room selection and a mask for the blue glazing on the window half of the atlas. The storefront art, sashes and shutters keep their original texture. Since the tile windows have no per-pane UVs, room placement follows the facade projection and can span adjacent panes. Known walk-in shops, cafes and bank entrances retain their original glazing inside the protected frontage areas. [Glazing material and refresh](../Tools/apply_ranwar_v1_facades.py)
+
+Run the targeted refresh against an already imported Ranwar V1 from the repository root. It updates the shared glazing and distant facade materials in place. Then use the regular Windows development build command to cook the updated assets.
+
+```powershell
+$UnrealEditorCmd = 'C:/Program Files/Epic Games/UE_5.8/Engine/Binaries/Win64/UnrealEditor-Cmd.exe'
+$project = (Resolve-Path 'unreal/AamchiMumbaiUnreal.uproject').Path
+$script = (Resolve-Path 'unreal/Tools/apply_ranwar_v1_facades.py').Path
+& $UnrealEditorCmd $project '-run=pythonscript' "-script=$script" '-RanwarRefreshWindowLighting' '-unattended' '-NullRHI'
+```
+
 The importer generates one original 512 × 512 cloud mask and one non-solid batch of distant silhouette buildings. The horizon and light fixtures are authored scenery. Use the existing street, door and parcel routes when reviewing them. [Environment importer](../Tools/create_ranwar_environment.py) · [Epic exponential height fog](https://dev.epicgames.com/documentation/unreal-engine/exponential-height-fog-in-unreal-engine)
 
 For matched development captures, keep the camera and resolution fixed and add `-RanwarTime=630` for 10:30, `-RanwarTime=1050` for 17:30 or `-RanwarTime=1290` for 21:30. The flag freezes the clock for the run. The `AamchiMumbai.Ranwar.Playable` smoke accepts `-RanwarClockSmoke` to exercise the phase transitions, lamp states and live clock on a fresh scratch profile. Run `make-dev.ps1 -RefreshMap -SmokeTest` after editing the environment importer. [Windows build workflow](../../docs/BUILD_WORKFLOW.md)

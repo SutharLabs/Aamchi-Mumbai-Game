@@ -1,0 +1,57 @@
+{
+  "model": "classic-double",
+  "stage": "03-double-decker-housings",
+  "floor_m": 0.78,
+  "minimum_aisle_between_covers_m": 1.22,
+  "housings": [
+    {
+      "object": "Closed cabin housing - BestDoubleDeckerWheelFrontLeft",
+      "aisle_edge_m": 0.79474,
+      "extent_x_m": [
+        1.80642,
+        2.67358
+      ],
+      "top_m": 0.973,
+      "start_m": 0.762,
+      "side": 1,
+      "wheel": "BestDoubleDeckerWheelFrontLeft pivot"
+    },
+    {
+      "object": "Closed cabin housing - BestDoubleDeckerWheelFrontRight",
+      "aisle_edge_m": 0.79474,
+      "extent_x_m": [
+        1.80642,
+        2.67358
+      ],
+      "top_m": 0.973,
+      "start_m": 0.762,
+      "side": -1,
+      "wheel": "BestDoubleDeckerWheelFrontRight pivot"
+    },
+    {
+      "object": "Closed cabin housing - BestDoubleDeckerWheelRearLeft",
+      "aisle_edge_m": 0.61,
+      "extent_x_m": [
+        -2.79594,
+        -1.94406
+      ],
+      "top_m": 0.973,
+      "start_m": 0.762,
+      "side": 1,
+      "wheel": "BestDoubleDeckerWheelRearLeft pivot"
+    },
+    {
+      "object": "Closed cabin housing - BestDoubleDeckerWheelRearRight",
+      "aisle_edge_m": 0.61,
+      "extent_x_m": [
+        -2.79594,
+        -1.94406
+      ],
+      "top_m": 0.973,
+      "start_m": 0.762,
+      "side": -1,
+      "wheel": "BestDoubleDeckerWheelRearRight pivot"
+    }
+  ],
+  "seat_adjustments": []
+}

@@ -1,0 +1,10 @@
+{
+  "sampled_comparable_surface_rays": 4332,
+  "cover_forward_gap_min_median_max_mm": [
+    2.94,
+    12.0,
+    12.0
+  ],
+  "rays_at_or_below_one_mm": 0,
+  "rays_with_reflector_forward_of_cover": 0
+}

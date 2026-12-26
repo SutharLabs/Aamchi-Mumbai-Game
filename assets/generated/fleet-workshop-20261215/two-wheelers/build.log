@@ -1,0 +1,220 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:44:08 | INFO: Data are loaded, start creating Blender stuff
+00:44:08 | INFO: Blender create Mesh node Body_Mesh
+00:44:09 | INFO: Blender create Mesh node FrontWheel_Mesh
+00:44:09 | INFO: Blender create Mesh node RearWheel_Mesh
+00:44:09 | INFO: Blender create Mesh node Seat_Mesh
+00:44:10 | INFO: Blender create Mesh node Steer_Mesh
+00:44:10 | INFO: glTF import finished in 2.03s
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py:20: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+00:44:13 | INFO: Starting glTF 2.0 export
+00:44:13 | INFO: Extracting primitive: Body_Mesh
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:16 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:17 | INFO: Primitives created: 13
+00:44:17 | INFO: Extracting primitive: FrontWheel_Mesh
+00:44:17 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:17 | INFO: Primitives created: 3
+00:44:17 | INFO: Extracting primitive: RearWheel_Mesh
+00:44:17 | INFO: Primitives created: 3
+00:44:17 | INFO: Extracting primitive: Seat_Mesh
+00:44:18 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:18 | INFO: Primitives created: 4
+00:44:18 | INFO: Extracting primitive: Steer_Mesh
+00:44:18 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:18 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:44:18 | INFO: Primitives created: 13
+00:44:18 | INFO: Extracting primitive: Left switch | high and low beam markings
+00:44:18 | INFO: Primitives created: 2
+00:44:18 | INFO: Extracting primitive: Right switch | ignition-stop rocker
+00:44:18 | INFO: Primitives created: 2
+00:44:18 | INFO: Extracting primitive: Right switch | separate starter button
+00:44:18 | INFO: Primitives created: 2
+00:44:23 | INFO: Finished glTF 2.0 export in 9.670240879058838 s
+00:43.453  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\images\after-front.png'
+00:43.968  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\images\after-rear.png'
+00:45.047  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\images\after-side.png'
+00:45.797  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\images\after-cockpit.png'
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py:260: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+01:04.109  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\images\after-painted-detail.png'
+
+Info: Saved as "Vehicle.blend"
+00:44:57 | INFO: Data are loaded, start creating Blender stuff
+00:44:57 | INFO: Blender create Mesh node FrontWheel
+00:44:57 | INFO: glTF import finished in 0.03s
+00:44:57 | INFO: Data are loaded, start creating Blender stuff
+00:44:57 | INFO: Blender create Mesh node RearWheel
+00:44:57 | INFO: glTF import finished in 0.02s
+00:44:57 | INFO: Data are loaded, start creating Blender stuff
+00:44:57 | INFO: Blender create Mesh node Fork
+00:44:57 | INFO: glTF import finished in 0.04s
+00:44:57 | INFO: Data are loaded, start creating Blender stuff
+00:44:57 | INFO: Blender create Mesh node Body
+00:44:57 | INFO: glTF import finished in 0.10s
+00:44:57 | INFO: Starting glTF 2.0 export
+00:44:57 | INFO: Extracting primitive: Body
+00:44:57 | INFO: Primitives created: 6
+00:44:57 | INFO: Extracting primitive: Analogue tachometer | numbered left dial
+00:44:57 | INFO: Primitives created: 2
+00:44:57 | INFO: Extracting primitive: Cylinder
+00:44:57 | INFO: Primitives created: 1
+00:44:57 | INFO: Extracting primitive: Cylinder.001
+00:44:57 | INFO: Primitives created: 1
+00:44:57 | INFO: Extracting primitive: Digital speedometer | segmented LCD face
+00:44:57 | INFO: Primitives created: 2
+00:44:57 | INFO: Extracting primitive: Fork
+00:44:57 | INFO: Primitives created: 7
+00:44:57 | INFO: Extracting primitive: FrontWheel
+00:44:57 | INFO: Primitives created: 3
+00:44:57 | INFO: Extracting primitive: RearWheel
+00:44:57 | INFO: Primitives created: 3
+00:44:57 | INFO: Finished glTF 2.0 export in 0.2666611671447754 s
+
+00:44:57 | INFO: Starting glTF 2.0 export
+00:44:57 | INFO: Extracting primitive: FrontWheel
+00:44:57 | INFO: Primitives created: 3
+00:44:57 | INFO: Finished glTF 2.0 export in 0.023162841796875 s
+
+00:44:57 | INFO: Starting glTF 2.0 export
+00:44:57 | INFO: Extracting primitive: RearWheel
+00:44:57 | INFO: Primitives created: 3
+00:44:57 | INFO: Finished glTF 2.0 export in 0.024389266967773438 s
+
+00:44:57 | INFO: Starting glTF 2.0 export
+00:44:58 | INFO: Extracting primitive: Body
+00:44:58 | INFO: Primitives created: 6
+00:44:58 | INFO: Finished glTF 2.0 export in 0.07605886459350586 s
+
+00:44:58 | INFO: Starting glTF 2.0 export
+00:44:58 | INFO: Extracting primitive: Analogue tachometer | numbered left dial
+00:44:58 | INFO: Primitives created: 2
+00:44:58 | INFO: Extracting primitive: Cylinder
+00:44:58 | INFO: Primitives created: 1
+00:44:58 | INFO: Extracting primitive: Cylinder.001
+00:44:58 | INFO: Primitives created: 1
+00:44:58 | INFO: Extracting primitive: Digital speedometer | segmented LCD face
+00:44:58 | INFO: Primitives created: 2
+00:44:58 | INFO: Extracting primitive: Fork
+00:44:58 | INFO: Primitives created: 7
+00:44:58 | INFO: Finished glTF 2.0 export in 0.13531827926635742 s
+01:08.375  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-front.png'
+01:08.656  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-rear.png'
+01:09.078  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-side.png'
+01:09.297  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-cockpit.png'
+01:09.953  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-exploded.png'
+01:26.578  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-painted-detail.png'
+
+Info: Saved as "Vehicle.blend"
+00:45:19 | INFO: Data are loaded, start creating Blender stuff
+00:45:19 | INFO: Blender create Mesh node FrontWheel
+00:45:19 | INFO: glTF import finished in 0.06s
+00:45:19 | INFO: Data are loaded, start creating Blender stuff
+00:45:19 | INFO: Blender create Mesh node RearWheel
+00:45:20 | INFO: glTF import finished in 0.06s
+00:45:20 | INFO: Data are loaded, start creating Blender stuff
+00:45:20 | INFO: Blender create Mesh node Fork
+00:45:20 | INFO: glTF import finished in 0.07s
+00:45:20 | INFO: Data are loaded, start creating Blender stuff
+00:45:20 | INFO: Blender create Mesh node Body
+00:45:20 | INFO: glTF import finished in 0.20s
+00:45:20 | INFO: Starting glTF 2.0 export
+00:45:20 | INFO: Extracting primitive: Body
+00:45:20 | INFO: Primitives created: 8
+00:45:20 | INFO: Extracting primitive: Cylinder.002
+00:45:20 | INFO: Primitives created: 1
+00:45:20 | INFO: Extracting primitive: Cylinder.003
+00:45:20 | INFO: Primitives created: 1
+00:45:20 | INFO: Extracting primitive: Separate sprung-style passenger saddle | cushion
+00:45:20 | INFO: Primitives created: 2
+00:45:20 | INFO: Extracting primitive: Casquette | round mechanical speedometer and chrome bezel
+00:45:20 | INFO: Primitives created: 2
+00:45:20 | INFO: Extracting primitive: Fork
+00:45:21 | INFO: Primitives created: 9
+00:45:21 | INFO: Extracting primitive: Cylinder
+00:45:21 | INFO: Primitives created: 1
+00:45:21 | INFO: Extracting primitive: Cylinder.001
+00:45:21 | INFO: Primitives created: 1
+00:45:21 | INFO: Extracting primitive: FrontWheel
+00:45:21 | INFO: Primitives created: 3
+00:45:21 | INFO: Extracting primitive: RearWheel
+00:45:21 | INFO: Primitives created: 3
+00:45:21 | INFO: Finished glTF 2.0 export in 1.0859265327453613 s
+
+00:45:21 | INFO: Starting glTF 2.0 export
+00:45:21 | INFO: Extracting primitive: FrontWheel
+00:45:21 | INFO: Primitives created: 3
+00:45:21 | INFO: Finished glTF 2.0 export in 0.03603553771972656 s
+
+00:45:21 | INFO: Starting glTF 2.0 export
+00:45:21 | INFO: Extracting primitive: RearWheel
+00:45:21 | INFO: Primitives created: 3
+00:45:21 | INFO: Finished glTF 2.0 export in 0.039223432540893555 s
+
+00:45:21 | INFO: Starting glTF 2.0 export
+00:45:21 | INFO: Extracting primitive: Casquette | round mechanical speedometer and chrome bezel
+00:45:21 | INFO: Primitives created: 2
+00:45:21 | INFO: Extracting primitive: Fork
+00:45:22 | INFO: Primitives created: 9
+00:45:22 | INFO: Extracting primitive: Cylinder
+00:45:22 | INFO: Primitives created: 1
+00:45:22 | INFO: Extracting primitive: Cylinder.001
+00:45:22 | INFO: Primitives created: 1
+00:45:22 | INFO: Finished glTF 2.0 export in 0.4702167510986328 s
+
+00:45:22 | INFO: Starting glTF 2.0 export
+00:45:22 | INFO: Extracting primitive: Body
+00:45:22 | INFO: Primitives created: 8
+00:45:22 | INFO: Extracting primitive: Cylinder.002
+00:45:22 | INFO: Primitives created: 1
+00:45:22 | INFO: Extracting primitive: Cylinder.003
+00:45:22 | INFO: Primitives created: 1
+00:45:22 | INFO: Extracting primitive: Separate sprung-style passenger saddle | cushion
+00:45:22 | INFO: Primitives created: 2
+00:45:22 | INFO: Finished glTF 2.0 export in 0.3209810256958008 s
+01:31.109  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-front.png'
+01:31.500  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-rear.png'
+01:32.359  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-side.png'
+01:32.687  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-cockpit.png'
+01:33.625  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-exploded.png'
+01:48.687  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-painted-detail.png'
+
+Info: Saved as "Vehicle.blend"
+00:45:44 | INFO: Data are loaded, start creating Blender stuff
+00:45:44 | INFO: Blender create Mesh node FrontWheel
+00:45:44 | INFO: glTF import finished in 0.04s
+00:45:44 | INFO: Data are loaded, start creating Blender stuff
+00:45:44 | INFO: Blender create Mesh node RearWheel
+00:45:44 | INFO: glTF import finished in 0.04s
+00:45:44 | INFO: Data are loaded, start creating Blender stuff
+00:45:44 | INFO: Blender create Mesh node Body
+00:45:45 | INFO: glTF import finished in 0.48s
+Traceback (most recent call last):
+  File "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py", line 310, in <module>
+    build(key)
+    ~~~~~^^^^^
+  File "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py", line 287, in build
+    EDITS[model_id]()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py", line 173, in yamaha
+    mount = bpy.data.objects["Fork mount"]
+            ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'bpy_prop_collection[key]: key "Fork mount" not found'
+
+Error: script failed, file: '.\rework_fleet.py', exiting.
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

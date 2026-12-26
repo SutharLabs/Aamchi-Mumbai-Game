@@ -1,0 +1,21 @@
+{
+  "run": "05-thar-surfaces",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\04-thar-stance\\Vehicle.blend",
+  "changes": [
+    {
+      "part": "Body section - aiStandardSurface1SG",
+      "base_faces": 320,
+      "refined_faces": 748,
+      "surface_vertices_adjusted": 280,
+      "90th_percentile_edge_mm_before": 383.15,
+      "90th_percentile_edge_mm_after": 96.17,
+      "new_formed_arch_liners": 4,
+      "radial_tire_clearance_mm": 43.65,
+      "result": "Refined the hood crown and added four smooth wheel-arch liners to close the exposed openings in run 04."
+    }
+  ],
+  "review_view": "front",
+  "render": "review.png",
+  "duration_seconds": 43.7
+}

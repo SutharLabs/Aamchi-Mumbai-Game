@@ -4,12 +4,18 @@ extends "res://vehicle/phase1_vehicle.gd"
 const BodyMesh := preload("res://vehicle/vehicle_body_mesh.gd")
 const TaxiDetail := preload("res://vehicle/wagonr_taxi_detail.gd")
 const TaxiCabin := preload("res://vehicle/wagonr_taxi_cabin.gd")
+const Instruments := preload("res://vehicle/two_wheeler_instruments.gd")
+const RoadWheelRig := preload("res://vehicle/road_wheel_rig.gd")
+const WAGONR_PROFILE := "res://vehicle/models/wagonr_road_profile.json"
 const AXLE := 1.215
 const WHEEL_WIDTH := 0.19
 const FRONT_SEAT_OFFSET := 0.35
 const STEERING_POSE := Transform3D(Basis(Vector3.RIGHT, 1.25), Vector3(FRONT_SEAT_OFFSET, 0.64, -0.48))
 const CHASSIS_SIZE := Vector3(1.64, 0.92, 3.8)
 const CHASSIS_CENTER := Vector3(0.0, -0.04, 0.0)
+const CABIN_OPENING_FRONT := -0.88
+const CABIN_OPENING_REAR := 0.68
+const BODY_CENTRE_DECK_EDGE := 4
 enum BodyStyle { HATCH, SEDAN, SUV, MPV }
 enum DamageZone { FRONT, REAR, LEFT, RIGHT }
 const BODY_STYLES := {
@@ -33,6 +39,11 @@ var _scrapes: MeshInstance3D
 var _chassis: CollisionShape3D
 var _body_style: BodyStyle
 var _has_taxi_body := false
+var road_load: FuelLoad
+var road_instruments: Instruments
+var road_wheel_rig: RoadWheelRig
+var _loaded_reference_mass := 0.0
+var _locked_axles := Vector2.ZERO
 
 
 func _init(patrol: bool = false, body_style: BodyStyle = BodyStyle.HATCH, prepared: LicensedVehicleVisual = null) -> void:
@@ -50,10 +61,143 @@ func _init(patrol: bool = false, body_style: BodyStyle = BodyStyle.HATCH, prepar
 		_build_bodywork(patrol)
 	else:
 		_mount_licensed_visual(prepared, self)
-		var dimensions := Vector3(prepared.dimensions.x, minf(prepared.dimensions.y, 1.32), prepared.dimensions.z)
+		var dimensions := prepared.dimensions
+		if prepared.profile.get("family") == "BestBus":
+			follow_distance = 12.5
+		else:
+			dimensions.y = minf(dimensions.y, 1.32)
 		_build_collision(dimensions, Vector3.UP * (dimensions.y * 0.5 - 0.50))
 		exit_side_offset = dimensions.x * 0.5 + 0.63
 	_chassis = get_node("ChassisCollision")
+	_configure_road_rig()
+
+
+func _configure_road_rig() -> void:
+	var pivots: Array[Node3D] = []
+	var rolls: Array[Node3D] = []
+	var centers := PackedVector3Array()
+	var radii := PackedFloat32Array()
+	if licensed_visual != null:
+		pivots = licensed_visual.road_wheels()
+		radii = licensed_visual.road_wheel_radii
+		for wheel in pivots:
+			centers.append(licensed_visual.road_wheel_position(wheel))
+		_configure_road_load(licensed_visual.road_load, licensed_visual.road_instruments,
+			licensed_visual.road_instrument_mount())
+	else:
+		# The procedural builder emits FL, RL, FR, RR, in side order.
+		for index in [0, 2, 1, 3]:
+			var roll := _wheel_rolls[index]
+			var pivot := roll.get_parent_node_3d()
+			pivots.append(pivot)
+			rolls.append(roll)
+			centers.append(pivot.position)
+			radii.append(wheel_radius)
+		if _has_taxi_body and FileAccess.file_exists(WAGONR_PROFILE):
+			var record: Variant = JSON.parse_string(FileAccess.get_file_as_string(WAGONR_PROFILE))
+			if record is Dictionary and record.get("road_load") is Dictionary \
+					and record.get("road_instruments") is Dictionary:
+				var mount := Node3D.new()
+				mount.name = "WagonRInstrumentMount"
+				mount.position.y = -0.50
+				mount.rotation.y = PI * 0.5
+				mount.set_meta("road_instrument_preview", true)
+				add_child(mount)
+				_configure_road_load(record["road_load"], record["road_instruments"], mount)
+	if centers.size() == 4 and minf(centers[2].z, centers[3].z) > maxf(centers[0].z, centers[1].z) + 0.5:
+		road_wheel_rig = RoadWheelRig.new(pivots, rolls, centers, radii, licensed_visual != null)
+		if road_load != null:
+			road_load.axle_span_m = road_wheel_rig.wheelbase
+			road_load.axle_midpoint_m = road_wheel_rig.axle_midpoint_m
+
+
+func _configure_road_load(load_data: Dictionary, instruments: Dictionary, mount: Node3D) -> void:
+	var load := FuelLoad.new()
+	if load_data.is_empty() or not load.configure(load_data, false, true):
+		return
+	road_load = load
+	chassis_mass = load.mass_kg
+	var kerb_fraction := clampf(float(load_data.get("curb_fuel_fraction", 0.9)), 0.0, 1.0)
+	_loaded_reference_mass = load.dry_mass_kg + load.capacity_l * kerb_fraction * load.density_kg_per_l + load.rider_mass_kg
+	if not instruments.is_empty():
+		road_instruments = Instruments.new(mount, instruments, "RoadInstruments")
+		add_child(road_instruments)
+	_update_road_instruments()
+
+
+func get_fuel_load() -> FuelLoad:
+	return road_load
+
+
+func set_driver_active(active: bool) -> void:
+	super(active)
+	if road_load != null:
+		road_load.set_rider_active(active)
+		chassis_mass = road_load.mass_kg
+		_update_road_instruments()
+
+
+func refuel() -> bool:
+	if not super():
+		return false
+	_update_road_instruments()
+	return true
+
+
+func _apply_stationary_pose(pose: Transform3D) -> bool:
+	if not super(pose):
+		return false
+	if road_wheel_rig != null:
+		road_wheel_rig.reset()
+	_locked_axles = Vector2.ZERO
+	_update_road_instruments()
+	return true
+
+
+func _drive_acceleration(throttle: float) -> float:
+	return super(throttle) if road_load == null else acceleration * _loaded_reference_mass / road_load.mass_kg
+
+
+func _update_longitudinal_speed(throttle: float, braking: bool, delta: float) -> void:
+	var powered_throttle := throttle if road_load == null or road_load.fuel_l > 0.0 else 0.0
+	var previous := _signed_speed
+	super(powered_throttle, braking, delta)
+	if licensed_visual == null and road_load != null and road_wheel_rig != null:
+		var grip := _profile_contact_acceleration(0.82 * FuelLoad.GRAVITY, (_signed_speed - previous) / delta,
+			previous, powered_throttle, braking)
+		_signed_speed = previous + grip.x * delta
+
+
+func _profile_contact_acceleration(grip: float, demanded: float, speed_before: float,
+		throttle: float, braking: bool) -> Vector2:
+	if road_load == null or road_wheel_rig == null:
+		return super(grip, demanded, speed_before, throttle, braking)
+	var braking_axles := braking or speed_before * throttle < -0.1
+	var driving_axles := road_load.fuel_l > 0.0 and absf(throttle) >= 0.05
+	var forces := road_load.contact_patch(grip, demanded, braking_axles, road_wheel_rig.wheelbase, driving_axles)
+	_locked_axles = Vector2(forces.z, forces.w) if absf(speed_before) > 0.6 else Vector2.ZERO
+	return Vector2(forces.x, forces.y)
+
+
+func _update_wheels_after_move(travel: Vector3, basis_before: Basis, grounded: bool, speed_before: float,
+		throttle: float, braking: bool, delta: float) -> void:
+	if road_wheel_rig == null:
+		super(travel, basis_before, grounded, speed_before, throttle, braking, delta)
+	else:
+		var steering := _profile_steering if licensed_visual != null else _steering * visual_steering_angle
+		road_wheel_rig.update(travel, basis_before, global_basis, steering, grounded, _locked_axles)
+	if road_load != null:
+		var distance := Vector2(travel.x, travel.z).length() if grounded else 0.0
+		var powered := not braking and absf(throttle) >= 0.05 and speed_before * throttle >= -0.1
+		road_load.update_travel(distance, powered, delta)
+		chassis_mass = road_load.mass_kg
+		_update_road_instruments()
+
+
+func _update_road_instruments() -> void:
+	if road_instruments != null:
+		road_instruments.update_readout(get_speed_mps() * 3.6, road_load.odometer_m,
+			driver_active and road_load.is_low_fuel(), 0.0, road_load.fuel_fraction(), road_load.fuel_l)
 
 
 func _build_bodywork(patrol: bool) -> void:
@@ -61,8 +205,11 @@ func _build_bodywork(patrol: bool) -> void:
 	var paint := _material(Color("d7e1e3") if patrol else style.paint)
 	paint.roughness = 0.32
 	paint.metallic = 0.19
-	var roof := _material(Color("273858") if patrol else style.roof)
-	roof.roughness = 0.41
+	var roof_color: Color = Color("273858") if patrol else style.roof
+	var roof := paint
+	if roof_color != paint.albedo_color:
+		roof = _material(roof_color)
+		roof.roughness = 0.41
 	var glass := _material(Color("63879745"))
 	glass.roughness = 0.22
 	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -100,7 +247,7 @@ func _build_bodywork(patrol: bool) -> void:
 	if _has_taxi_body:
 		_shell = BodyMesh.part(self, "WheelArchedBody", TaxiDetail.shell_mesh(_shell_rings), paint)
 	else:
-		_shell = BodyMesh.loft(self, "WheelArchedBody", _shell_rings, paint)
+		_shell = BodyMesh.part(self, "WheelArchedBody", _procedural_body_mesh(_shell_rings, stations), paint)
 	_stock_meshes[_shell] = _shell.mesh
 	if _has_taxi_body:
 		taxi.make_greenhouse()
@@ -169,6 +316,14 @@ func _body_ring(z: float, width: float, bottom: float, shoulder: float) -> Packe
 		Vector3(width - 0.029, shoulder, z), Vector3(width, shoulder - 0.060, z),
 		Vector3(width, bottom + 0.025, z), Vector3(width - 0.065, bottom, z),
 	])
+
+
+func _procedural_body_mesh(rings: Array[PackedVector3Array], stations: PackedFloat32Array) -> ArrayMesh:
+	var opening := PackedInt32Array()
+	for section in range(stations.size() - 1):
+		if stations[section] >= CABIN_OPENING_FRONT - 0.0001 and stations[section + 1] <= CABIN_OPENING_REAR + 0.0001:
+			opening.append(section)
+	return BodyMesh.loft_mesh(rings, true, BODY_CENTRE_DECK_EDGE, opening)
 
 
 func _build_cabin(roof: Material, glass: Material, trim: Material) -> void:
@@ -321,6 +476,64 @@ func _build_cabin_interior() -> void:
 		[Vector3(0.0, 0.552, -0.650), Vector3(0.210, 0.124, 0.026)],
 		[Vector3(0.0, 0.478, -0.129), Vector3(0.155, 0.116, 0.291)],
 	], _material(Color("343838")))
+	_build_driver_footwell()
+
+
+func _build_driver_footwell() -> void:
+	var carpet := _material(Color("282725"))
+	carpet.roughness = 0.98
+	var trim := _material(Color("343838"))
+	trim.roughness = 0.84
+	var rubber := _material(Color("232424"))
+	rubber.roughness = 0.92
+	var steel := _material(Color("323635"))
+	steel.roughness = 0.63
+	steel.metallic = 0.15
+	var footwell := Node3D.new()
+	footwell.name = "DriverFootwell"
+	add_child(footwell)
+	BodyMesh.detail_boxes(footwell, "CabinFloorAndToeLiner", [
+		[Vector3(0.0, 0.139, -0.10), Vector3(1.17, 0.042, 1.57)],
+		[Vector3(0.0, 0.281, -0.863), Vector3(1.17, 0.285, 0.032)],
+		[Vector3(0.565, 0.299, -0.32), Vector3(0.040, 0.284, 1.09)],
+		[Vector3(-0.565, 0.299, -0.32), Vector3(0.040, 0.284, 1.09)],
+	], carpet)
+	var mount_boxes: Array[Array] = [
+		[Vector3(FRONT_SEAT_OFFSET, 0.426, -0.805), Vector3(0.365, 0.062, 0.083)],
+		[Vector3(FRONT_SEAT_OFFSET, 0.166, -0.436), Vector3(0.368, 0.013, 0.42)],
+	]
+	for side: float in [-FRONT_SEAT_OFFSET, FRONT_SEAT_OFFSET]:
+		mount_boxes.append([Vector3(side, 0.276, 0.063), Vector3(0.302, 0.235, 0.28)])
+	BodyMesh.detail_boxes(footwell, "SeatPlinthsAndPedalCarrier", mount_boxes, trim)
+	var mat_channels: Array[Array] = []
+	for row in 9:
+		mat_channels.append([Vector3(FRONT_SEAT_OFFSET, 0.174, -0.613 + 0.044 * row), Vector3(0.330, 0.003, 0.009)])
+	BodyMesh.detail_boxes(footwell, "DriverHeelMatChannels", mat_channels, rubber)
+	_add_foot_pedal(footwell, "Clutch", Vector3(0.216, 0.423, -0.786),
+		Vector3(0.220, 0.282, -0.665), Vector2(0.061, 0.055), rubber, steel)
+	_add_foot_pedal(footwell, "Brake", Vector3(0.339, 0.423, -0.786),
+		Vector3(0.342, 0.274, -0.681), Vector2(0.066, 0.052), rubber, steel)
+	_add_foot_pedal(footwell, "Accelerator", Vector3(0.456, 0.415, -0.800),
+		Vector3(0.460, 0.239, -0.730), Vector2(0.041, 0.090), rubber, steel)
+
+
+func _add_foot_pedal(parent: Node3D, label: String, pivot: Vector3, face: Vector3,
+		size: Vector2, rubber: Material, steel: Material) -> void:
+	var bend := Vector3(pivot.x, 0.338, lerpf(pivot.z, face.z, 0.6))
+	var rake := Basis(Vector3.RIGHT, -0.37)
+	var backing := face + rake * Vector3(0.0, size.y * 0.27, -0.0105)
+	BodyMesh.bar(parent, label + "UpperLever", pivot, bend, 0.007, steel)
+	BodyMesh.bar(parent, label + "LowerLever", bend, backing, 0.007, steel)
+	var plate := BoxMesh.new()
+	plate.size = Vector3(size.x, size.y, 0.012)
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	surface.append_from(plate, 0, Transform3D(rake, face))
+	plate.size = Vector3(size.x * 0.82, 0.0035, 0.002)
+	for row in 5:
+		var ridge := Vector3(0.0, (float(row) - 2.0) * size.y * 0.17, 0.0067)
+		surface.append_from(plate, 0, Transform3D(rake, face + rake * ridge))
+	BodyMesh.part(parent, label + "Pedal", surface.commit(), rubber)
 
 
 func _roof_ring(z: float, half_width: float, bottom: float, crown: float) -> PackedVector3Array:
@@ -496,9 +709,11 @@ func _update_crumpled_collision() -> void:
 
 func _rebuild_damaged_panels() -> void:
 	var shaped_rings: Array[PackedVector3Array] = []
+	var stations := PackedFloat32Array()
 	for index in _shell_rings.size():
 		var ring := _shell_rings[index]
 		shaped_rings.append(_crumple_polygon(ring))
+		stations.append(ring[0].z)
 		if index + 1 == _shell_rings.size():
 			break
 		# Sample the curved dent between the wide straight-door sections.
@@ -508,8 +723,9 @@ func _rebuild_damaged_panels() -> void:
 			var middle := PackedVector3Array()
 			for vertex in ring.size():
 				middle.append(ring[vertex].lerp(next[vertex], float(step) / intervals))
+			stations.append(middle[0].z)
 			shaped_rings.append(_crumple_polygon(middle))
-	_shell.mesh = TaxiDetail.shell_mesh(shaped_rings) if _has_taxi_body else BodyMesh.loft_mesh(shaped_rings)
+	_shell.mesh = TaxiDetail.shell_mesh(shaped_rings) if _has_taxi_body else _procedural_body_mesh(shaped_rings, stations)
 	for panel: MeshInstance3D in _face_panels:
 		var shaped_faces: Array[PackedVector3Array] = []
 		var faces: Array = _face_panels[panel]

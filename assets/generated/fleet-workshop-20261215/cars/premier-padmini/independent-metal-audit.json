@@ -1,0 +1,22 @@
+{
+  "input": "premier-padmini",
+  "zone": "Shallow used taxi rear-door ripple",
+  "geometry": [
+    {
+      "side": "right",
+      "points_compared": 2202,
+      "maximum_inward_mm": 0.0,
+      "maximum_outward_mm": -0.0,
+      "edge_maximum_absolute_mm": 0.0,
+      "missing_surface_samples": 0
+    },
+    {
+      "side": "left",
+      "points_compared": 2202,
+      "maximum_inward_mm": 3.302,
+      "maximum_outward_mm": 0.0,
+      "edge_maximum_absolute_mm": 0.002,
+      "missing_surface_samples": 0
+    }
+  ]
+}

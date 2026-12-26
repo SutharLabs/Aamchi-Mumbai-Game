@@ -171,8 +171,25 @@ static func cabin(parent: Node3D, paint: Material, yellow: Material, vinyl: Mate
 		BodyMesh.bar(parent, "HandlebarCableUpper", cable_start, cable_start.lerp(cable_end, 0.46) + Vector3(0, -0.022, 0.015), 0.004, rubber)
 		BodyMesh.bar(parent, "HandlebarCableLower", cable_start.lerp(cable_end, 0.46) + Vector3(0, -0.022, 0.015), cable_end, 0.004, rubber)
 	BodyMesh.bar(parent, "LeftClutchLever", Vector3(-0.175, 0.382, -0.607), Vector3(-0.272, 0.394, -0.625), 0.007, dull_chrome)
-	BodyMesh.bar(parent, "RightFootBrakeArm", Vector3(0.208, -0.119, -0.701), Vector3(0.206, -0.044, -0.590), 0.012, metal)
-	_box(parent, "RightFootBrakeTread", Vector3(0.206, -0.041, -0.584), Vector3(0.078, 0.014, 0.041), rubber)
+	var brake_rubber := finish("RickshawMoldedPedalRubber", "242827", 0.89)
+	SurfaceDetail.apply(brake_rubber, SurfaceDetail.Kind.RUBBER)
+	# The base embeds in the top of the driver's rubber floor at y = -0.1155.
+	_box(parent, "RightFootBrakeFloorFlange", Vector3(0.207, -0.115, -0.701),
+		Vector3(0.052, 0.010, 0.048), plastic)
+	var pivot := Vector3(0.207, -0.104, -0.701)
+	BodyMesh.bar(parent, "RightFootBrakeCrossPin", pivot - Vector3(0.023, 0, 0),
+		pivot + Vector3(0.023, 0, 0), 0.008, plastic)
+	var brake_pad := Node3D.new()
+	brake_pad.name = "RightFootBrakePad"
+	brake_pad.position = Vector3(0.206, -0.050, -0.588)
+	brake_pad.rotation.x = -0.23
+	parent.add_child(brake_pad)
+	BodyMesh.bar(parent, "RightFootBrakeArm", pivot, brake_pad.position, 0.0095, plastic)
+	_box(brake_pad, "RightFootBrakeTread", Vector3.ZERO, Vector3(0.067, 0.014, 0.045), brake_rubber)
+	var brake_ribs: Array[Array] = []
+	for ridge in 4:
+		brake_ribs.append([Vector3(0, 0.008, (ridge - 1.5) * 0.008), Vector3(0.057, 0.003, 0.0035)])
+	BodyMesh.detail_boxes(brake_pad, "RightFootBrakeGripRibs", brake_ribs, brake_rubber)
 	BodyMesh.bar(parent, "SideParkingBrake", Vector3(0.317, -0.092, -0.204), Vector3(0.323, 0.115, -0.314), 0.009, metal)
 	BodyMesh.bar(parent, "SideParkingBrakeGrip", Vector3(0.323, 0.082, -0.297), Vector3(0.326, 0.138, -0.326), 0.014, plastic)
 	BodyMesh.bar(parent, "ReverseSelector", Vector3(-0.252, -0.101, -0.463), Vector3(-0.233, 0.068, -0.575), 0.010, metal)

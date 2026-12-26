@@ -1,6 +1,7 @@
 extends Node3D
 ## The v1 tiles share the original game frame. Render detail and collision have independent lifetimes.
 
+const FacadeWindows := preload("res://world/ranwar_facade_windows.gd")
 const ASSET_PATH := "res://world/areas/ranwar_v1/ranwar-v1.glb"
 const MANIFEST_PATH := "res://world/areas/ranwar_v1/area.json"
 const VAIDYA_LAYOUT_PATH := "res://world/areas/ranwar_v1/vaidya-roads.json"
@@ -36,6 +37,7 @@ var _peak_active_meshes := 0
 var _last_focus := Vector2.INF
 var _next_refresh := 0.0
 var _range_factor := 1.0
+var _facade_windows: FacadeWindows
 
 
 func load_tiles() -> bool:
@@ -102,6 +104,17 @@ func start(initial_focus: Vector3) -> void:
 	_refresh(Vector2(initial_focus.x, initial_focus.z))
 
 
+func build_facade_windows(walk_in_shops: Array[Dictionary]) -> void:
+	_facade_windows = FacadeWindows.new(access_points, walk_in_shops)
+	for tile: Tile in _tiles.values():
+		_facade_windows.add_to_tile(tile.parts.get("architecture"), tile.parts.get("near"))
+
+
+func set_facade_night_amount(value: float) -> void:
+	if _facade_windows != null:
+		_facade_windows.set_night_amount(value)
+
+
 func stats() -> Dictionary:
 	return {
 		"mode": "v1",
@@ -111,6 +124,10 @@ func stats() -> Dictionary:
 		"active_meshes": _active_meshes,
 		"peak_active_meshes": _peak_active_meshes,
 		"collision_tiles": _collision_tiles,
+		"facade_windows": _facade_windows.pane_count if _facade_windows != null else 0,
+		"lit_facade_windows": _facade_windows.lit_pane_count if _facade_windows != null else 0,
+		"facade_window_batches": _facade_windows.batch_count if _facade_windows != null else 0,
+		"protected_facade_panes": _facade_windows.protected_pane_count if _facade_windows != null else 0,
 	}
 
 

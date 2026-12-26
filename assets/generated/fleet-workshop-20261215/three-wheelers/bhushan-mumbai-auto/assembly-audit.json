@@ -1,0 +1,149 @@
+{
+  "vehicle": "bhushan-mumbai-auto",
+  "sources": {
+    "Body.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bhushan-rickshaw\\Body.glb",
+      "sha256": "2df9a48acba101b424c52fb4bf2eb3385bef8c3b6af7c9c2e73dd48b68db9ac9"
+    },
+    "Fork.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bhushan-rickshaw\\Fork.glb",
+      "sha256": "9f5753599bc5b6fddac4650f8ebadbf063d43fd9426a8e415a7e56f0a3d03dcb"
+    },
+    "FrontWheel.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bhushan-rickshaw\\FrontWheel.glb",
+      "sha256": "eb6a9e999ab65523f5cd64859a52f7c822f07dec5abe51343a3ac08818e0af97"
+    },
+    "RearLeftWheel.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bhushan-rickshaw\\RearLeftWheel.glb",
+      "sha256": "105539e63ff88ff74bad36bb609b28a596f9503dee8682c500ae77f8a99d22af"
+    },
+    "RearRightWheel.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bhushan-rickshaw\\RearRightWheel.glb",
+      "sha256": "c9da155259b1523ecf6d94d0b9be9447aa4ced3c40bc042f9f2e2b2a20d15e1d"
+    },
+    "vehicle.json": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bhushan-rickshaw\\vehicle.json",
+      "sha256": "bf24dbc94590f7b8d39f0924cfcfd7f75a073a18328d15fcfc1f31aba5fdc9a8"
+    }
+  },
+  "before_triangles": 43919,
+  "after_triangles": 50652,
+  "added_detail_objects": [
+    "Deep scuttle with a rolled upper edge",
+    "Separate speedometer cowl",
+    "Speedometer instrument face",
+    "km/h",
+    "0  20  40  60",
+    "Speedometer needle",
+    "Moulded electronic fare meter",
+    "Recessed red-display face",
+    "Separate meter window inset",
+    "Separate meter window inset.001",
+    "Separate meter window inset.002",
+    "FARE",
+    "TIME",
+    "KM",
+    "0.00",
+    "Meter scuttle mounting foot",
+    "Meter bracket to the scuttle",
+    "Meter scuttle mounting foot.001",
+    "Meter bracket to the scuttle.001",
+    "Meter harness behind case",
+    "Swept steel steering bar",
+    "Formed steering neck cover",
+    "Handlebar fastener seal",
+    "Moulded twist grip",
+    "Raised transverse grip rib",
+    "Raised transverse grip rib.001",
+    "Raised transverse grip rib.002",
+    "Raised transverse grip rib.003",
+    "Raised transverse grip rib.004",
+    "Raised transverse grip rib.005",
+    "Raised transverse grip rib.006",
+    "Handlebar switch block",
+    "Thumb switch",
+    "Left clutch lever",
+    "Sleeved wiring under handlebar",
+    "Moulded twist grip.001",
+    "Raised transverse grip rib.007",
+    "Raised transverse grip rib.008",
+    "Raised transverse grip rib.009",
+    "Raised transverse grip rib.010",
+    "Raised transverse grip rib.011",
+    "Raised transverse grip rib.012",
+    "Raised transverse grip rib.013",
+    "Handlebar switch block.001",
+    "Thumb switch.001",
+    "Sleeved wiring under handlebar.001",
+    "Right passenger opening pressed guard",
+    "Rounded guard edge",
+    "Top and bottom guard mounting face",
+    "Pressed guard fastener",
+    "Pressed guard fastener.001",
+    "Top and bottom guard mounting face.001",
+    "Pressed guard fastener.002",
+    "Pressed guard fastener.003",
+    "Raised tread strip",
+    "Raised tread strip.001",
+    "Raised tread strip.002",
+    "Raised tread strip.003",
+    "Raised tread strip.004",
+    "Raised tread strip.005",
+    "Raised tread strip.006"
+  ],
+  "assembly_parts": [
+    {
+      "collection": "Bodywork",
+      "file": "Bodywork.glb",
+      "parts": 33,
+      "triangles": 17643,
+      "sha256": "c91dad022e8dee49caf6444f65f6bdb8cb2a7be4c6be1a6db13b5b1d71528354"
+    },
+    {
+      "collection": "Dashboard and instrument cluster",
+      "file": "Dashboard-and-instrument-cluster.glb",
+      "parts": 6,
+      "triangles": 826,
+      "sha256": "a910377e149bf1619156e587a81cc05d87faf015c8285e428bbc78e0523e7247"
+    },
+    {
+      "collection": "Fare meter and mount",
+      "file": "Fare-meter-and-mount.glb",
+      "parts": 14,
+      "triangles": 1963,
+      "sha256": "632aafd4a08dbe3a7170f5089bb64fbadad3dbf99238ac638747abaffbb7d056"
+    },
+    {
+      "collection": "Handlebar and driver fittings",
+      "file": "Handlebar-and-driver-fittings.glb",
+      "parts": 26,
+      "triangles": 2348,
+      "sha256": "fbca21df335639dda86201c19716a4880c7e4cfe290edd74972b3359453618c0"
+    },
+    {
+      "collection": "Passenger footwell",
+      "file": "Passenger-footwell.glb",
+      "parts": 7,
+      "triangles": 1316,
+      "sha256": "fce31982e2f29d9b79229c674d43418fa641cd6b8cc92e0b05e0f4dfd15d585a"
+    },
+    {
+      "collection": "Passenger side guard",
+      "file": "Passenger-side-guard.glb",
+      "parts": 8,
+      "triangles": 1504,
+      "sha256": "ed0c438ae608b3026653919e8d9b84be511f2dfb19d7a1859bb5b07824fc8fe6"
+    },
+    {
+      "collection": "Wheels and running gear",
+      "file": "Wheels-and-running-gear.glb",
+      "parts": 4,
+      "triangles": 25052,
+      "sha256": "f32d1de37ca1cdc1890c8453039b640ee820de8619a3e3f5f06ee965da680779"
+    }
+  ],
+  "output_sha256": "9a8f871e0ddb6d01ed8517e796eea6e552144036cebcf87d69b2e7adc8319695",
+  "axes_gltf": "+X forward, +Y up, +Z right, metres",
+  "part_exports": "Assembled vehicle-space coordinates. Source rig pieces and original pivots retained in original.",
+  "material_work": "Original maps are retained where present. Finish maps for new pieces use manually positioned brush marks rendered to embedded PBR base-color textures."
+}

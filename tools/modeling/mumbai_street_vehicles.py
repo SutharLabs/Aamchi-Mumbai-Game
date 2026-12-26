@@ -758,7 +758,6 @@ def ertiga():
     v.finish["projector"] = material("Convex projector glass", (.089, .122, .157, 1), .14, .15)
     v.finish["signal"] = material("Silver amber indicator reflector", (.76, .46, .17, 1), .32, .32)
     v.finish["lens"] = material("Clear polycarbonate lamp cover", (.72, .82, .87, .105), .13)
-    v.finish["handle"] = material("Paint-toned handle cup recess", (.49, .51, .52, 1), .42)
     v.finish["instrument"] = material("Blue illuminated analogue dial accents", (.056, .151, .278, 1), .39)
     v.finish["wheel_leather"] = material("Fine grey grained steering wheel", (.064, .065, .061, 1), .77)
     v.finish["tail_ruby"] = material("Moulded solid ruby tail optics", (.261,.009,.015,1), .23, .05)
@@ -767,6 +766,9 @@ def ertiga():
     glazing.inputs["Alpha"].default_value = .32
     glazing.inputs["Roughness"].default_value = .08
     detail.surface_textures(v)
+    # Preserve the existing Unreal import slot while matching the reference body finish.
+    v.finish["handle"] = v.finish["paint"].copy()
+    v.finish["handle"].name = "Paint-toned handle cup recess"
     v.radius = .313
     stations = [(-2.198, .651, .344, 1.036), (-2.108, .751, .321, 1.088),
                 (-1.975, .818, .294, 1.146), (-1.713, .852, .279, 1.163),

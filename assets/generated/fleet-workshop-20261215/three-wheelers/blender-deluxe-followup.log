@@ -1,0 +1,1125 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:48:08 | INFO: Data are loaded, start creating Blender stuff
+00:48:08 | INFO: Blender create Mesh node Bearing hub
+00:48:08 | INFO: Blender create Mesh node Bearing hub.001
+00:48:08 | INFO: Blender create Mesh node Bearing hub.002
+00:48:08 | INFO: Blender create Mesh node Black headlamp mask
+00:48:08 | INFO: Blender create Mesh node Cabin B pillar
+00:48:08 | INFO: Blender create Mesh node Cabin B pillar.001
+00:48:08 | INFO: Blender create Mesh node Canvas side curtain
+00:48:08 | INFO: Blender create Mesh node Canvas side curtain.001
+00:48:08 | INFO: Blender create Mesh node Contoured rocker, doors and fenders
+00:48:08 | INFO: Blender create Mesh node Contoured rocker, doors and fenders.001
+00:48:08 | INFO: Blender create Mesh node Doorway safety bar
+00:48:08 | INFO: Blender create Mesh node Doorway safety bar.001
+00:48:08 | INFO: Blender create Mesh node Driver backrest
+00:48:08 | INFO: Blender create Mesh node Driver seat cushion
+00:48:08 | INFO: Blender create Mesh node Driver seat pedestal
+00:48:08 | INFO: Blender create Mesh node Engine louver
+00:48:08 | INFO: Blender create Mesh node Engine louver.001
+00:48:08 | INFO: Blender create Mesh node Engine louver.002
+00:48:08 | INFO: Blender create Mesh node Engine louver.003
+00:48:08 | INFO: Blender create Mesh node Engine louver.004
+00:48:08 | INFO: Blender create Mesh node Exhaust muffler
+00:48:08 | INFO: Blender create Mesh node Fare meter flag
+00:48:08 | INFO: Blender create Mesh node Front black apron
+00:48:08 | INFO: Blender create Mesh node Front curved mudguard
+00:48:08 | INFO: Blender create Mesh node Front dashboard pod
+00:48:08 | INFO: Blender create Mesh node Front fork stem
+00:48:08 | INFO: Blender create Mesh node Front mudguard chrome hoop
+00:48:08 | INFO: Blender create Mesh node Front plate tab
+00:48:08 | INFO: Blender create Mesh node Front plate tab.001
+00:48:08 | INFO: Blender create Mesh node Front side cheek black
+00:48:08 | INFO: Blender create Mesh node Front side cheek black.001
+00:48:08 | INFO: Blender create Mesh node Front side cheek yellow
+00:48:08 | INFO: Blender create Mesh node Front side cheek yellow.001
+00:48:08 | INFO: Blender create Mesh node Front turn indicator
+00:48:08 | INFO: Blender create Mesh node Front turn indicator.001
+00:48:08 | INFO: Blender create Mesh node Front windshield curved transparent pane
+00:48:08 | INFO: Blender create Mesh node Front windshield flexible seal
+00:48:08 | INFO: Blender create Mesh node Front yellow cowl
+00:48:08 | INFO: Blender create Mesh node Front yellow plate
+00:48:08 | INFO: Blender create Mesh node Headlamp bezel
+00:48:08 | INFO: Blender create Mesh node Headlamp bezel.001
+00:48:08 | INFO: Blender create Mesh node Headlamp lens
+00:48:08 | INFO: Blender create Mesh node Headlamp lens.001
+00:48:08 | INFO: Blender create Mesh node Inner wheel-well return
+00:48:08 | INFO: Blender create Mesh node Inner wheel-well return.001
+00:48:08 | INFO: Blender create Mesh node Integrated chassis floor
+00:48:08 | INFO: Blender create Mesh node Lower doorway rocker sill
+00:48:08 | INFO: Blender create Mesh node Lower doorway rocker sill.001
+00:48:08 | INFO: Blender create Mesh node MH 02
+UA 9662
+00:48:08 | INFO: Blender create Mesh node MH 02 UA 9662
+00:48:08 | INFO: Blender create Mesh node Mirror stalk
+00:48:08 | INFO: Blender create Mesh node Mirror stalk.001
+00:48:08 | INFO: Blender create Mesh node Mumbai fare meter
+00:48:08 | INFO: Blender create Mesh node Parked wiper arm
+00:48:08 | INFO: Blender create Mesh node Parked wiper arm.001
+00:48:08 | INFO: Blender create Mesh node Pressed wheel edge
+00:48:08 | INFO: Blender create Mesh node Pressed wheel edge.001
+00:48:08 | INFO: Blender create Mesh node Pressed wheel edge.002
+00:48:08 | INFO: Blender create Mesh node Pressed wheel edge.003
+00:48:08 | INFO: Blender create Mesh node Pressed wheel edge.004
+00:48:08 | INFO: Blender create Mesh node Pressed wheel edge.005
+00:48:08 | INFO: Blender create Mesh node Raised tread relief
+00:48:08 | INFO: Blender create Mesh node Raised tread relief.001
+00:48:08 | INFO: Blender create Mesh node Raised tread relief.002
+00:48:08 | INFO: Blender create Mesh node Rear amber lens
+00:48:08 | INFO: Blender create Mesh node Rear amber lens.001
+00:48:08 | INFO: Blender create Mesh node Rear bench backrest
+00:48:08 | INFO: Blender create Mesh node Rear bench cushion
+00:48:08 | INFO: Blender create Mesh node Rear bench riser
+00:48:08 | INFO: Blender create Mesh node Rear brake lens
+00:48:08 | INFO: Blender create Mesh node Rear brake lens.001
+00:48:08 | INFO: Blender create Mesh node Rear bumper bar
+00:48:08 | INFO: Blender create Mesh node Rear C pillar
+00:48:08 | INFO: Blender create Mesh node Rear C pillar.001
+00:48:08 | INFO: Blender create Mesh node Rear canvas arched gable
+00:48:08 | INFO: Blender create Mesh node Rear canvas lower
+00:48:08 | INFO: Blender create Mesh node Rear canvas pillar
+00:48:08 | INFO: Blender create Mesh node Rear canvas pillar.001
+00:48:08 | INFO: Blender create Mesh node Rear engine boot black
+00:48:08 | INFO: Blender create Mesh node Rear engine boot yellow
+00:48:08 | INFO: Blender create Mesh node Rear lamp housing
+00:48:08 | INFO: Blender create Mesh node Rear lamp housing.001
+00:48:08 | INFO: Blender create Mesh node Rear mudflap
+00:48:08 | INFO: Blender create Mesh node Rear mudflap.001
+00:48:08 | INFO: Blender create Mesh node Rear vinyl window
+00:48:08 | INFO: Blender create Mesh node Rear vinyl window gasket
+00:48:08 | INFO: Blender create Mesh node Rear yellow paint belt
+00:48:08 | INFO: Blender create Mesh node Rear yellow paint belt.001
+00:48:08 | INFO: Blender create Mesh node Rear yellow plate
+00:48:08 | INFO: Blender create Mesh node Rolled wheel opening
+00:48:08 | INFO: Blender create Mesh node Rolled wheel opening.001
+00:48:08 | INFO: Blender create Mesh node Side mirror
+00:48:08 | INFO: Blender create Mesh node Side mirror.001
+00:48:08 | INFO: Blender create Mesh node Steering handlebar
+00:48:08 | INFO: Blender create Mesh node Taut canvas roof
+00:48:08 | INFO: Blender create Mesh node Wheel lug
+00:48:08 | INFO: Blender create Mesh node Wheel lug.001
+00:48:08 | INFO: Blender create Mesh node Wheel lug.002
+00:48:08 | INFO: Blender create Mesh node Wheel lug.003
+00:48:08 | INFO: Blender create Mesh node Wheel lug.004
+00:48:08 | INFO: Blender create Mesh node Wheel lug.005
+00:48:08 | INFO: Blender create Mesh node Wheel lug.006
+00:48:08 | INFO: Blender create Mesh node Wheel lug.007
+00:48:08 | INFO: Blender create Mesh node Wheel lug.008
+00:48:08 | INFO: Blender create Mesh node Wheel lug.009
+00:48:08 | INFO: Blender create Mesh node Wheel lug.010
+00:48:08 | INFO: Blender create Mesh node Wheel lug.011
+00:48:08 | INFO: Blender create Mesh node Wheel vent
+00:48:08 | INFO: Blender create Mesh node Wheel vent.001
+00:48:08 | INFO: Blender create Mesh node Wheel vent.002
+00:48:08 | INFO: Blender create Mesh node Wheel vent.003
+00:48:08 | INFO: Blender create Mesh node Wheel vent.004
+00:48:08 | INFO: Blender create Mesh node Wheel vent.005
+00:48:08 | INFO: Blender create Mesh node Wheel vent.006
+00:48:08 | INFO: Blender create Mesh node Wheel vent.007
+00:48:08 | INFO: Blender create Mesh node Wheel vent.008
+00:48:08 | INFO: Blender create Mesh node Wheel vent.009
+00:48:08 | INFO: Blender create Mesh node Wheel vent.010
+00:48:08 | INFO: Blender create Mesh node Wheel vent.011
+00:48:08 | INFO: Blender create Mesh node Wheel vent.012
+00:48:08 | INFO: Blender create Mesh node Wheel vent.013
+00:48:08 | INFO: Blender create Mesh node Wheel vent.014
+00:48:08 | INFO: Blender create Mesh node Wheel vent.015
+00:48:08 | INFO: Blender create Mesh node Wheel vent.016
+00:48:08 | INFO: Blender create Mesh node Wheel vent.017
+00:48:08 | INFO: Blender create Mesh node Wheel vent.018
+00:48:08 | INFO: Blender create Mesh node Wheel vent.019
+00:48:08 | INFO: Blender create Mesh node Wheel vent.020
+00:48:08 | INFO: Blender create Mesh node Wheel vent.021
+00:48:08 | INFO: Blender create Mesh node Wheel vent.022
+00:48:08 | INFO: Blender create Mesh node Wheel vent.023
+00:48:08 | INFO: Blender create Mesh node WheelFront radial rubber
+00:48:08 | INFO: Blender create Mesh node WheelFront steel rim
+00:48:08 | INFO: Blender create Mesh node WheelRearLeft radial rubber
+00:48:08 | INFO: Blender create Mesh node WheelRearLeft steel rim
+00:48:08 | INFO: Blender create Mesh node WheelRearRight radial rubber
+00:48:08 | INFO: Blender create Mesh node WheelRearRight steel rim
+00:48:08 | INFO: Blender create Mesh node Windscreen spindle
+00:48:08 | INFO: Blender create Mesh node Windscreen spindle.001
+00:48:08 | INFO: Blender create Mesh node Windshield A pillar
+00:48:08 | INFO: Blender create Mesh node Windshield A pillar.001
+00:48:08 | INFO: Blender create Mesh node Windshield yellow visor
+00:48:08 | INFO: Blender create Mesh node Wiper rubber blade
+00:48:08 | INFO: Blender create Mesh node Wiper rubber blade.001
+00:48:08 | INFO: glTF import finished in 0.71s
+Info: Saved as "revised.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+00:48:14 | INFO: Starting glTF 2.0 export
+00:48:14 | INFO: Extracting primitive: 0   20   40   60
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: 0.00
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Analog instrument surround
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Bearing hub
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Bearing hub.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Bearing hub.002
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Cabin B pillar
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Cabin B pillar.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Canvas side curtain
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Canvas side curtain.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Choke button
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Contoured rocker, doors and fenders
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Contoured rocker, doors and fenders.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Driver backrest
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Driver seat cushion
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Driver seat pedestal
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Engine louver
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Engine louver.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Engine louver.002
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Engine louver.003
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Engine louver.004
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Exhaust muffler
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Face-contoured lamp surround
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Face-contoured lamp surround.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: FARE
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Folded dash return lip
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front black apron
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front curved mudguard
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front fork stem
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front mudguard chrome hoop
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front plate tab
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front plate tab.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front side cheek black
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front side cheek black.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front side cheek yellow
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front side cheek yellow.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front turn indicator
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front turn indicator.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front windshield curved transparent pane
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front windshield flexible seal
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front yellow cowl
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Front yellow plate
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Handlebar switch block
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Handlebar switch block.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Headlamp bezel
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Headlamp bezel.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Headlamp lens
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Headlamp lens.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Ignition housing
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Inner wheel-well return
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Inner wheel-well return.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Inset rectangular indicator gasket
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Inset rectangular indicator gasket.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Integrated chassis floor
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: KM
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: km/h
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Left clutch lever
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Lower doorway rocker sill
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Lower doorway rocker sill.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Meter bracket to the scuttle
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Meter bracket to the scuttle.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Meter harness behind case
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Meter scuttle mounting foot
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Meter scuttle mounting foot.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: MH 02
+UA 9662
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: MH 02 UA 9662
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Mirror stalk
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Mirror stalk.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Moulded electronic fare meter
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Moulded lower instrument shelf
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Moulded twist grip
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Moulded twist grip.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Nose centre bridging trim
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Odometer window
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Paint-panel rolled vertical seam
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Paint-panel rolled vertical seam.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Parked wiper arm
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Parked wiper arm.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Passenger bench front-edge sewn welt
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed guard fastener
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed guard fastener.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed guard fastener.002
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed guard fastener.003
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed wheel edge
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed wheel edge.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed wheel edge.002
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed wheel edge.003
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed wheel edge.004
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Pressed wheel edge.005
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.002
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.003
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.004
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.005
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.006
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.007
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.008
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.009
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.010
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.011
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.012
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised transverse grip rib.013
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised tread relief
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised tread relief.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Raised tread relief.002
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear amber lens
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear amber lens.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear bench backrest
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear bench cushion
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear bench riser
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear brake lens
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear brake lens.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear bumper bar
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear C pillar
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear C pillar.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear canvas arched gable
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear canvas lower
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear canvas pillar
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear canvas pillar.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear engine boot black
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear engine boot yellow
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear lamp housing
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear lamp housing.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear mudflap
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear mudflap.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear vinyl window
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear vinyl window gasket
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear yellow paint belt
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear yellow paint belt.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rear yellow plate
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Recessed analogue red-display face
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Recessed instrument face
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Right passenger opening pressed guard
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rolled wheel opening
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rolled wheel opening.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Rounded guard edge
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Separate meter window inset
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Separate meter window inset.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Separate meter window inset.002
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Side mirror
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Side mirror.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Sleeved wiring under handlebar
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Sleeved wiring under handlebar.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Speedometer pointer
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Steering handlebar
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Taut canvas roof
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Thumb switch
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Thumb switch.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: TIME
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Top and bottom guard mounting face
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Top and bottom guard mounting face.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.002
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.003
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.004
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.005
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.006
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.007
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.008
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.009
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.010
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.011
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.012
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.013
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.014
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.015
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.016
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.017
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.018
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.019
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.020
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.021
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.022
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.023
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.024
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.025
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Upholstery stitched line.026
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Welt along sewn roof edge
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Welt along sewn roof edge.001
+00:48:15 | INFO: Primitives created: 1
+00:48:15 | INFO: Extracting primitive: Wheel lug
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.002
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.003
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.004
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.005
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.006
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.007
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.008
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.009
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.010
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel lug.011
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.002
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.003
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.004
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.005
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.006
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.007
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.008
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.009
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.010
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.011
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.012
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.013
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.014
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.015
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.016
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.017
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.018
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.019
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.020
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.021
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.022
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wheel vent.023
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: WheelFront radial rubber
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: WheelFront steel rim
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: WheelRearLeft radial rubber
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: WheelRearLeft steel rim
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: WheelRearRight radial rubber
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: WheelRearRight steel rim
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Windscreen spindle
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Windscreen spindle.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Windshield A pillar
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Windshield A pillar.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Windshield yellow visor
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wiper rubber blade
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Wiper rubber blade.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Finished glTF 2.0 export in 1.680187702178955 s
+
+00:48:16 | INFO: Starting glTF 2.0 export
+00:48:16 | INFO: Extracting primitive: Contoured rocker, doors and fenders
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Contoured rocker, doors and fenders.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Driver backrest
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Engine louver
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Engine louver.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Engine louver.002
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Engine louver.003
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Engine louver.004
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Exhaust muffler
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front black apron
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front curved mudguard
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front mudguard chrome hoop
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front plate tab
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front plate tab.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front side cheek black
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front side cheek black.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front side cheek yellow
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front side cheek yellow.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front turn indicator
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front turn indicator.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front yellow cowl
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Front yellow plate
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Headlamp bezel
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Headlamp bezel.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Headlamp lens
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Headlamp lens.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Integrated chassis floor
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Lower doorway rocker sill
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Lower doorway rocker sill.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: MH 02
+UA 9662
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: MH 02 UA 9662
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear amber lens
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear amber lens.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear brake lens
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear brake lens.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear bumper bar
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear C pillar
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear C pillar.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear engine boot black
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear engine boot yellow
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear lamp housing
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear lamp housing.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear mudflap
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear mudflap.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear vinyl window
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear yellow paint belt
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear yellow paint belt.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear yellow plate
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Finished glTF 2.0 export in 0.28116393089294434 s
+
+00:48:16 | INFO: Starting glTF 2.0 export
+00:48:16 | INFO: Extracting primitive: Canvas side curtain
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Canvas side curtain.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear canvas arched gable
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear canvas lower
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear canvas pillar
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Rear canvas pillar.001
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Extracting primitive: Taut canvas roof
+00:48:16 | INFO: Primitives created: 1
+00:48:16 | INFO: Finished glTF 2.0 export in 0.05932426452636719 s
+
+00:48:17 | INFO: Starting glTF 2.0 export
+00:48:17 | INFO: Extracting primitive: Welt along sewn roof edge
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Welt along sewn roof edge.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Finished glTF 2.0 export in 0.03177309036254883 s
+
+00:48:17 | INFO: Starting glTF 2.0 export
+00:48:17 | INFO: Extracting primitive: Cabin B pillar
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Cabin B pillar.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Driver seat cushion
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Driver seat pedestal
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Rear bench backrest
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Rear bench cushion
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Rear bench riser
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Steering handlebar
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Finished glTF 2.0 export in 0.04772448539733887 s
+
+00:48:17 | INFO: Starting glTF 2.0 export
+00:48:17 | INFO: Extracting primitive: 0.00
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: FARE
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: KM
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Meter bracket to the scuttle
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Meter bracket to the scuttle.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Meter harness behind case
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Meter scuttle mounting foot
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Meter scuttle mounting foot.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Moulded electronic fare meter
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Recessed analogue red-display face
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Separate meter window inset
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Separate meter window inset.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Separate meter window inset.002
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: TIME
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Finished glTF 2.0 export in 0.12238764762878418 s
+
+00:48:17 | INFO: Starting glTF 2.0 export
+00:48:17 | INFO: Extracting primitive: 0   20   40   60
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Analog instrument surround
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Choke button
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Folded dash return lip
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Ignition housing
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: km/h
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Moulded lower instrument shelf
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Odometer window
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Recessed instrument face
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Speedometer pointer
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Finished glTF 2.0 export in 0.1247563362121582 s
+
+00:48:17 | INFO: Starting glTF 2.0 export
+00:48:17 | INFO: Extracting primitive: Face-contoured lamp surround
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Face-contoured lamp surround.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Inset rectangular indicator gasket
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Inset rectangular indicator gasket.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Nose centre bridging trim
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Paint-panel rolled vertical seam
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Paint-panel rolled vertical seam.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Finished glTF 2.0 export in 0.06086111068725586 s
+
+00:48:17 | INFO: Starting glTF 2.0 export
+00:48:17 | INFO: Extracting primitive: Front windshield curved transparent pane
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Front windshield flexible seal
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Mirror stalk
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Mirror stalk.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Parked wiper arm
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Parked wiper arm.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Rear vinyl window gasket
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Side mirror
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Side mirror.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Windscreen spindle
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Windscreen spindle.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Windshield A pillar
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Windshield A pillar.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Windshield yellow visor
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Wiper rubber blade
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Wiper rubber blade.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Finished glTF 2.0 export in 0.11856532096862793 s
+
+00:48:17 | INFO: Starting glTF 2.0 export
+00:48:17 | INFO: Extracting primitive: Handlebar switch block
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Handlebar switch block.001
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Left clutch lever
+00:48:17 | INFO: Primitives created: 1
+00:48:17 | INFO: Extracting primitive: Moulded twist grip
+00:48:17 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Moulded twist grip.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.002
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.003
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.004
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.005
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.006
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.007
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.008
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.009
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.010
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.011
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.012
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised transverse grip rib.013
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Sleeved wiring under handlebar
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Sleeved wiring under handlebar.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Thumb switch
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Thumb switch.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Finished glTF 2.0 export in 0.11289572715759277 s
+
+00:48:18 | INFO: Starting glTF 2.0 export
+00:48:18 | INFO: Extracting primitive: Pressed guard fastener
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed guard fastener.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed guard fastener.002
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed guard fastener.003
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Right passenger opening pressed guard
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Rounded guard edge
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Top and bottom guard mounting face
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Top and bottom guard mounting face.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Finished glTF 2.0 export in 0.07566213607788086 s
+
+00:48:18 | INFO: Starting glTF 2.0 export
+00:48:18 | INFO: Extracting primitive: Passenger bench front-edge sewn welt
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.002
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.003
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.004
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.005
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.006
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.007
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.008
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.009
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.010
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.011
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.012
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.013
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.014
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.015
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.016
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.017
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.018
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.019
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.020
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.021
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.022
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.023
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.024
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.025
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Upholstery stitched line.026
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Finished glTF 2.0 export in 0.23261189460754395 s
+
+00:48:18 | INFO: Starting glTF 2.0 export
+00:48:18 | INFO: Extracting primitive: Bearing hub
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Bearing hub.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Bearing hub.002
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Front fork stem
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Inner wheel-well return
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Inner wheel-well return.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed wheel edge
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed wheel edge.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed wheel edge.002
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed wheel edge.003
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed wheel edge.004
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Pressed wheel edge.005
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised tread relief
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised tread relief.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Raised tread relief.002
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Rolled wheel opening
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Rolled wheel opening.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.002
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.003
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.004
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.005
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.006
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.007
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.008
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.009
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.010
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel lug.011
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.001
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.002
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.003
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.004
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.005
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.006
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.007
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.008
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.009
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.010
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.011
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.012
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.013
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.014
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.015
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.016
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.017
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.018
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.019
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.020
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.021
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.022
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: Wheel vent.023
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: WheelFront radial rubber
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: WheelFront steel rim
+00:48:18 | INFO: Primitives created: 1
+00:48:18 | INFO: Extracting primitive: WheelRearLeft radial rubber
+00:48:19 | INFO: Primitives created: 1
+00:48:19 | INFO: Extracting primitive: WheelRearLeft steel rim
+00:48:19 | INFO: Primitives created: 1
+00:48:19 | INFO: Extracting primitive: WheelRearRight radial rubber
+00:48:19 | INFO: Primitives created: 1
+00:48:19 | INFO: Extracting primitive: WheelRearRight steel rim
+00:48:19 | INFO: Primitives created: 1
+00:48:19 | INFO: Finished glTF 2.0 export in 0.5259304046630859 s
+
+ASSEMBLED bajaj-re-deluxe-v2 | 19522 -> 32859 triangles | 12 part groups
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\build_rickshaw_copies.py:423: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes=True
+01:11.641  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bajaj-re-deluxe-v2\after-exterior.png'
+RENDER bajaj-re-deluxe-v2 after-exterior.png
+02:13.610  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bajaj-re-deluxe-v2\after-cabin.png'
+RENDER bajaj-re-deluxe-v2 after-cabin.png
+03:23.672  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bajaj-re-deluxe-v2\after-right-entry.png'
+RENDER bajaj-re-deluxe-v2 after-right-entry.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

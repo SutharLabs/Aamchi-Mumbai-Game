@@ -845,7 +845,7 @@
     },
     "356425998": {
       "wall_material": "mat_L2_wall_cream",
-      "pitched_clay_roof": true,
+      "pitched_clay_roof": false,
       "facade_kit": "chs_balcony_trim",
       "compound_trees": 0,
       "street": "Waroda Road",
@@ -1022,10 +1022,13 @@
     "357472126": {
       "wall_material": "mat_L2_wall_cream",
       "pitched_clay_roof": false,
-      "facade_kit": "shopfront_awning",
+      "facade_kit": "none",
       "compound_trees": 1,
       "street": "Waroda Road",
-      "type_code": "T2"
+      "type_code": "T1",
+      "roof_model": "olpers_frontage",
+      "facade_reference": "https://www.google.com/maps/@?api=1&map_action=pano&pano=-xGRDLQyzLx6t-SGyUKyZw&heading=218",
+      "facade_reference_date": "2026-02"
     },
     "360448420": {
       "wall_material": "mat_L2_wall_peach",
@@ -2309,7 +2312,7 @@
     },
     "913464148": {
       "wall_material": "mat_L2_wall_cream",
-      "pitched_clay_roof": true,
+      "pitched_clay_roof": false,
       "facade_kit": "chs_balcony_trim",
       "compound_trees": 1,
       "street": "Waroda Road",
@@ -2733,7 +2736,7 @@
     },
     "1119898199": {
       "wall_material": "mat_L2_wall_cream",
-      "pitched_clay_roof": true,
+      "pitched_clay_roof": false,
       "facade_kit": "chs_balcony_trim",
       "compound_trees": 0,
       "street": "Waroda Road",

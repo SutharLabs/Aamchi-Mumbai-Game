@@ -1,0 +1,185 @@
+[
+  {
+    "run": "01-source",
+    "edited_meshes": [],
+    "measurements": {
+      "whole_model_with_mirrors_bbox_mm": [
+        1790.3,
+        714.834,
+        1264.099
+      ],
+      "wheelbase_mm": 1260.0,
+      "tyre_diameters_mm": [
+        466.8,
+        434.0
+      ],
+      "static_body_minimum_height_mm": 171.0,
+      "vinyl_saddle_front_to_back_mm": 692.0,
+      "comparable_envelope_without_mirrors_mm": [
+        1790.3,
+        690.0,
+        1142.0
+      ]
+    },
+    "frames": [
+      "01-source/side.png",
+      "01-source/front.png",
+      "01-source/rear.png",
+      "01-source/fender.png",
+      "01-source/seat.png"
+    ]
+  },
+  {
+    "run": "02-saddle",
+    "edited_meshes": [
+      {
+        "mesh": "Seat_Mesh",
+        "moved_vertices": 392,
+        "maximum_displacement_mm": 1.914
+      }
+    ],
+    "measurements": {
+      "whole_model_with_mirrors_bbox_mm": [
+        1790.3,
+        714.834,
+        1264.099
+      ],
+      "wheelbase_mm": 1260.0,
+      "tyre_diameters_mm": [
+        466.8,
+        434.0
+      ],
+      "static_body_minimum_height_mm": 171.0,
+      "vinyl_saddle_front_to_back_mm": 692.0,
+      "comparable_envelope_without_mirrors_mm": [
+        1790.3,
+        690.0,
+        1142.0
+      ]
+    },
+    "frames": [
+      "02-saddle/side.png",
+      "02-saddle/seat.png"
+    ]
+  },
+  {
+    "run": "03-front-returns",
+    "edited_meshes": [
+      {
+        "mesh": "Body_Mesh",
+        "moved_vertices": 5940,
+        "maximum_displacement_mm": 3.683
+      },
+      {
+        "mesh": "Steer_Mesh",
+        "moved_vertices": 202,
+        "maximum_displacement_mm": 2.522
+      }
+    ],
+    "measurements": {
+      "whole_model_with_mirrors_bbox_mm": [
+        1790.3,
+        714.834,
+        1264.099
+      ],
+      "wheelbase_mm": 1260.0,
+      "tyre_diameters_mm": [
+        466.8,
+        434.0
+      ],
+      "static_body_minimum_height_mm": 171.0,
+      "vinyl_saddle_front_to_back_mm": 692.0,
+      "comparable_envelope_without_mirrors_mm": [
+        1790.3,
+        690.0,
+        1142.0
+      ]
+    },
+    "frames": [
+      "03-front-returns/front.png",
+      "03-front-returns/side.png"
+    ]
+  },
+  {
+    "run": "04-rear-and-fender",
+    "edited_meshes": [
+      {
+        "mesh": "Body_Mesh",
+        "moved_vertices": 440,
+        "maximum_displacement_mm": 4.918
+      },
+      {
+        "mesh": "Steer_Mesh",
+        "moved_vertices": 844,
+        "maximum_displacement_mm": 2.902
+      }
+    ],
+    "measurements": {
+      "whole_model_with_mirrors_bbox_mm": [
+        1790.3,
+        714.834,
+        1264.099
+      ],
+      "wheelbase_mm": 1260.0,
+      "tyre_diameters_mm": [
+        466.8,
+        434.0
+      ],
+      "static_body_minimum_height_mm": 171.0,
+      "vinyl_saddle_front_to_back_mm": 692.0,
+      "comparable_envelope_without_mirrors_mm": [
+        1790.3,
+        690.0,
+        1142.0
+      ]
+    },
+    "frames": [
+      "04-rear-and-fender/rear.png",
+      "04-rear-and-fender/fender.png",
+      "04-rear-and-fender/side.png",
+      "04-rear-and-fender/front.png",
+      "04-rear-and-fender/seat.png"
+    ]
+  },
+  {
+    "run": "09-envelope-fit",
+    "edited_meshes": [
+      {
+        "mesh": "Body_Mesh",
+        "moved_vertices": 10353,
+        "maximum_displacement_mm": 88.15
+      },
+      {
+        "mesh": "Steer_Mesh",
+        "moved_vertices": 4387,
+        "maximum_displacement_mm": 14.0
+      }
+    ],
+    "measurements": {
+      "whole_model_with_mirrors_bbox_mm": [
+        1833.0,
+        714.834,
+        1264.099
+      ],
+      "wheelbase_mm": 1260.0,
+      "tyre_diameters_mm": [
+        466.8,
+        434.0
+      ],
+      "static_body_minimum_height_mm": 171.0,
+      "vinyl_saddle_front_to_back_mm": 692.0,
+      "comparable_envelope_without_mirrors_mm": [
+        1833.0,
+        697.0,
+        1156.0
+      ]
+    },
+    "frames": [
+      "09-envelope-fit/rear.png",
+      "09-envelope-fit/fender.png",
+      "09-envelope-fit/side.png",
+      "09-envelope-fit/front.png",
+      "09-envelope-fit/seat.png"
+    ]
+  }
+]

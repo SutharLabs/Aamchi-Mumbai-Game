@@ -1,0 +1,160 @@
+{
+  "source_triangles": 124636,
+  "original_dimensions": {
+    "shell_length_mm": 3655.5,
+    "body_width_excluding_mirrors_mm": 1627.77,
+    "highest_metal_roof_mm": 1675.0,
+    "wheelbase_measured_from_tread_mm": 2430.0,
+    "nominal_oem_length_width_height_wheelbase_mm": [
+      3655,
+      1620,
+      1675,
+      2435
+    ],
+    "axles_mesh": [
+      {
+        "x_mm": -1215.0,
+        "diameter_mm": 578.0
+      },
+      {
+        "x_mm": 1215.0,
+        "diameter_mm": 578.0
+      }
+    ]
+  },
+  "vehicle": "wagonr-taxi",
+  "input_sha256": {
+    "baseline/Workshop.blend": "f7dabe5396d2e03768ddb434e6f64cdd143659e4278fa7686fbee9cd942a95af",
+    "baseline/Workshop.glb": "42d684ca69fc1064489424867959279ede93bdbd362bf39dc5cfa5072c47d0b4",
+    "original/Hatchback-wipers.json": "f7b7373afc4c8d6b85b543a4e1da8cbccef83f422c6349e27c3231e0644d4a72",
+    "original/Hatchback.glb": "21435dc5ccdda842dbfa968e808035ce317bce4a198becb2eef4a6ba481687a1",
+    "original/HatchbackDriving.glb": "111f56a7fcb950f05fb3215858755f5b412bef22b33639c6d2c93c22f2a94c75",
+    "original/HatchbackWiperFrontLeft.glb": "14b91cfabb3485f45f62e6b0eeeff3437b9edcb3a13abd23a816cb163704dfcd",
+    "original/HatchbackWiperFrontRight.glb": "328e913cc9179c997a385633e6e77a7b19e138e0960b12bbcc104d72dc8d8a67"
+  },
+  "output_triangles": 133272,
+  "revised_dimensions": {
+    "shell_length_mm": 3655.5,
+    "body_width_excluding_mirrors_mm": 1619.413,
+    "highest_metal_roof_mm": 1675.0,
+    "wheelbase_measured_from_tread_mm": 2435.0,
+    "nominal_oem_length_width_height_wheelbase_mm": [
+      3655,
+      1620,
+      1675,
+      2435
+    ],
+    "axles_mesh": [
+      {
+        "x_mm": -1217.5,
+        "diameter_mm": 578.0
+      },
+      {
+        "x_mm": 1217.5,
+        "diameter_mm": 578.0
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run": 1,
+      "description": "Tall roof, windscreen brow and rear glazing shoulder",
+      "before_triangles": 124636,
+      "after_triangles": 125502,
+      "edited_points": 5977,
+      "extra_control_points": 433,
+      "peak_movement_mm": 28.01,
+      "peak_location_blender_m": [
+        -1.4184999465942383,
+        0.6490000486373901,
+        1.5309998989105225
+      ]
+    },
+    {
+      "run": 2,
+      "description": "Headlamp sweep and rolled bonnet edge",
+      "before_triangles": 125502,
+      "after_triangles": 126346,
+      "edited_points": 8182,
+      "extra_control_points": 422,
+      "peak_movement_mm": 37.75,
+      "peak_location_blender_m": [
+        1.7875224351882935,
+        0.6663987040519714,
+        0.7769458293914795
+      ]
+    },
+    {
+      "run": 3,
+      "description": "Liftgate quarter and curved bumper return",
+      "before_triangles": 126346,
+      "after_triangles": 127792,
+      "edited_points": 5602,
+      "extra_control_points": 723,
+      "peak_movement_mm": 34.01,
+      "peak_location_blender_m": [
+        -1.760962963104248,
+        0.7259783744812012,
+        0.9697939157485962
+      ]
+    },
+    {
+      "run": 4,
+      "description": "Wheelbase alignment and wheel arch continuity",
+      "before_triangles": 127792,
+      "after_triangles": 127792,
+      "edited_points": 15913,
+      "extra_control_points": 0,
+      "peak_movement_mm": 4.32,
+      "peak_location_blender_m": [
+        0.887999951839447,
+        -0.8019980192184448,
+        0.610002338886261
+      ]
+    },
+    {
+      "run": 5,
+      "description": "Separated headlamp reflectors and continuous lens",
+      "before_triangles": 127792,
+      "after_triangles": 133272,
+      "source_coincident_rays": 34,
+      "source_overlap_rays": 34,
+      "source_comparable_rays": 57,
+      "source_gap_min_median_max_mm": [
+        -98.39,
+        -26.28,
+        15.9
+      ],
+      "removed_optical_triangles": 514,
+      "cover_to_reflector_nominal_gap_at_rim_mm": 8.0,
+      "planes_per_side": 5,
+      "original_amber_indicators_retained": true
+    }
+  ],
+  "glb_sha256": "deffc61a96522dbd8ec8639befcc29580afaf6ed788806068498957c87dea59a",
+  "blend_sha256": "c579fd9f0486643757b911d15f87fea5c2f3a82c893da54d6ade78990b62079e",
+  "date_utc": "2026-12-16T02:10:12.140785+00:00",
+  "stock_motion": "The preserved source files retain the original pivot-local parts. The revised body is assembled vehicle-space geometry.",
+  "wheel_pivots_blender_m": [
+    [
+      -1.2175,
+      -0.72,
+      0.289
+    ],
+    [
+      -1.2175,
+      0.72,
+      0.289
+    ],
+    [
+      1.2175,
+      -0.715,
+      0.289
+    ],
+    [
+      1.2175,
+      0.715,
+      0.289
+    ]
+  ]
+}

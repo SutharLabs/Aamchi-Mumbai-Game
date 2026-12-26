@@ -37,6 +37,9 @@ const TRAFFIC_ENTRY_ROAD := 3 # West Waroda Road.
 const FIRST_AID := Vector3(-13.4, 0.0, 5.0)
 const WITNESS_RANGE := 17.0
 const CLAIMED_RETIRE_RANGE := 225.0
+const CURBSIDE_LOAD_RANGE := 130.0
+const CURBSIDE_RETIRE_RANGE := 180.0
+const CURBSIDE_RETRY_SECONDS := 2.4
 
 var world := World.new()
 var daylight := Daylight.new()
@@ -66,6 +69,11 @@ var _arrival_intro: ArrivalIntro
 var _arrival_guided := false
 var _player_car_driver: CarDriver
 var _parking_poses: Dictionary[Vehicle, Transform3D] = {}
+var _curbside_bays: Array[Array] = []
+var _curbside_vehicles: Dictionary[int, Vehicle] = {}
+var _curbside_retry_at: Dictionary[int, float] = {}
+var _curbside_elapsed := 0.0
+var _curbside_clock := 0.0
 var _selectable_bays: Dictionary[Vehicle, Dictionary] = {}
 var _vehicle_keys: Dictionary[Vehicle, bool] = {}
 var _entered_vehicles: Dictionary[Vehicle, bool] = {}
@@ -83,6 +91,7 @@ var _manual_look_time := 0.0
 var _interact_requested := false
 var _cycle_requested := false
 var _reset_requested := false
+var _refuel_requested := false
 var _message := ""
 var _message_time := 0.0
 var _message_is_dialogue := false
@@ -99,7 +108,10 @@ func _ready() -> void:
 			and saved.get("state", String(Delivery.OFFER)) == String(Delivery.OFFER))
 	world.spawn_at_arrival = _first_arrival
 	world.name = "RanwarPracticeArea"
+	world.enable_facade_windows = true
 	add_child(world)
+	daylight.facade_lighting_changed.connect(world.set_facade_night_amount)
+	world.set_facade_night_amount(daylight.facade_night_amount)
 	player.name = "Walker"
 	player.avatar_options = avatar_options
 	player.position = world.arrival_position() if _first_arrival else world.recovery_position()
@@ -124,6 +136,9 @@ func _ready() -> void:
 	_register_selectable_bay(rickshaw, &"rickshaw")
 	_register_selectable_bay(motorcycle, &"commuter")
 	_register_selectable_bay(scooter, &"scooter")
+	for bay: Array in world.v1_parking_layout.get("curbside", []):
+		if World.V1_EXTENT.has_point(Vector2(float(bay[1]), float(bay[2]))) and Fleet.curbside_available(StringName(bay[0])):
+			_curbside_bays.append(bay)
 	if career != null:
 		_populate_streets(parking)
 		traffic.civilian_limit = 3 if OS.has_feature("mobile") else 4
@@ -162,6 +177,7 @@ func _ready() -> void:
 	hud.set_map_geometry(world.map_road_geometry(), world._gully, local_facilities)
 	hud.interact_pressed.connect(_request_interact)
 	hud.vehicle_cycle_pressed.connect(func() -> void: _cycle_requested = true)
+	hud.refuel_pressed.connect(func() -> void: _refuel_requested = true)
 	hud.jump_pressed.connect(player.request_jump)
 	hud.reset_pressed.connect(_request_reset)
 	hud.pause_pressed.connect(func() -> void: pause_requested.emit())
@@ -214,7 +230,7 @@ func _populate_streets(parking: Array[Transform3D]) -> void:
 	var arrival := world.arrival_position()
 	var west := Vector3.FORWARD.rotated(Vector3.UP, world.arrival_yaw())
 	var church_side := Vector3(west.z, 0.0, -west.x)
-	_loan_bike = Fleet.create(&"commuter")
+	_loan_bike = Fleet.create_arrival_motorcycle()
 	var stops: Array[Vehicle] = [_loan_bike, Fleet.create(&"sedan"), Fleet.create(&"electric_scooter")]
 	var first_stop := parking.size() - Parking.BEST_BAY_COUNT
 	for index in stops.size():
@@ -287,6 +303,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_curbside_elapsed += delta
+	_curbside_clock -= delta
+	if _curbside_clock <= 0.0 and not _curbside_bays.is_empty():
+		_curbside_clock = 0.6
+		_refresh_curbside(_actor_position())
 	if _arrival_intro != null:
 		_update_arrival_intro(delta)
 		return
@@ -298,6 +319,9 @@ func _physics_process(delta: float) -> void:
 	_reset_requested = false
 	_interact_requested = false
 	_cycle_requested = false
+	if driving and (_refuel_requested or Input.is_action_just_pressed(&"refuel_bullet")) and active_vehicle.refuel():
+		_show_message("%s refueled" % active_vehicle.vehicle_label)
+	_refuel_requested = false
 	var intent := Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back")
 	if hud.move_axis.length_squared() > intent.length_squared():
 		intent = hud.move_axis
@@ -343,6 +367,18 @@ func _physics_process(delta: float) -> void:
 		prompt = _message
 		can_interact = false
 	hud.set_vehicle_cycle_available(can_cycle)
+	var fuel_status := ""
+	var fuel := active_vehicle.get_fuel_load() if driving else null
+	var can_refuel := driving and active_vehicle.can_refuel()
+	hud.set_refuel_available(can_refuel)
+	if fuel != null:
+		fuel_status = "Fuel %.1f L" % fuel.fuel_l
+		if fuel.is_low_fuel():
+			fuel_status += " · Low fuel"
+		if can_refuel and not hud.touch_enabled:
+			var refuel_key := hud.refuel_hint()
+			if not refuel_key.is_empty():
+				fuel_status += " · %s to refuel" % refuel_key
 	var objective := delivery.objective(_actor_position()) if delivery != null else ""
 	if objective.is_empty() and _first_arrival and delivery.flow.state == Delivery.OFFER and delivery.target().is_finite():
 		objective = "Find work at the Hill Road job board · %d m" % roundi(_actor_position().distance_to(delivery.target()))
@@ -360,7 +396,7 @@ func _physics_process(delta: float) -> void:
 		hud.update_player_status(career.health, career.wanted, career.cash, condition)
 	else:
 		hud.update_player_status(-1.0, 0, -1, condition)
-	hud.update_display(driving, speed, prompt, vehicle_label, can_interact, objective)
+	hud.update_display(driving, speed, prompt, vehicle_label, can_interact, objective, fuel_status)
 
 
 func story_target() -> Vector3:
@@ -573,8 +609,57 @@ func _bay_fits(next: Vehicle, current: Vehicle, pose: Transform3D) -> bool:
 	query.shape = shape
 	query.transform = pose * collider.transform.translated_local(Vector3.UP * 0.05)
 	query.collision_mask = STREET_SOLIDS
-	query.exclude = [current.get_rid()]
+	if current != null:
+		query.exclude = [current.get_rid()]
 	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
+
+
+func _refresh_curbside(focus: Vector3) -> void:
+	var observer := Vector2(focus.x, focus.z)
+	for index in _curbside_bays.size():
+		var bay := _curbside_bays[index]
+		var distance := observer.distance_squared_to(Vector2(float(bay[1]), float(bay[2])))
+		if _curbside_vehicles.has(index):
+			if distance <= CURBSIDE_RETIRE_RANGE * CURBSIDE_RETIRE_RANGE:
+				continue
+			var parked := _curbside_vehicles[index]
+			if _entered_vehicles.has(parked) or parked.condition_percent() < 100:
+				continue
+			_curbside_vehicles.erase(index)
+			_parking_poses.erase(parked)
+			_vehicle_keys.erase(parked)
+			remove_child(parked)
+			parked.queue_free()
+		elif distance <= CURBSIDE_LOAD_RANGE * CURBSIDE_LOAD_RANGE and _curbside_elapsed >= _curbside_retry_at.get(index, 0.0):
+			var vehicle := _park_curbside(index, bay)
+			if vehicle == null:
+				_curbside_retry_at[index] = _curbside_elapsed + CURBSIDE_RETRY_SECONDS
+			else:
+				_curbside_retry_at.erase(index)
+				_curbside_vehicles[index] = vehicle
+
+
+func _park_curbside(index: int, bay: Array) -> Vehicle:
+	var vehicle := Fleet.create_curbside(StringName(bay[0]))
+	if vehicle == null:
+		return null
+	var basis := Basis(Vector3.UP, deg_to_rad(float(bay[3])))
+	var center := Vector3(float(bay[1]), 0.55, float(bay[2]))
+	var space := get_world_3d().direct_space_state
+	for offset: float in [0.0, 0.45, -0.45, 0.90, -0.90]:
+		var origin := center + basis.z * offset
+		var probe := PhysicsRayQueryParameters3D.create(origin + Vector3.UP * 0.30,
+			origin - Vector3.UP * 1.2, Vehicle.WORLD_LAYER)
+		var ground := space.intersect_ray(probe)
+		if ground.is_empty() or ground["normal"].y < cos(vehicle.floor_max_angle):
+			continue
+		origin.y = ground["position"].y + 0.55
+		var pose := Transform3D(basis, origin)
+		if _bay_fits(vehicle, null, pose):
+			_add_practice_vehicle(vehicle, "CurbsideVehicle%d" % index, pose, false)
+			return vehicle
+	vehicle.free()
+	return null
 
 
 func _entry_prompt(vehicle: Vehicle) -> String:

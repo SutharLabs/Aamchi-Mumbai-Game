@@ -1,0 +1,90 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+01:10:37 | INFO: Data are loaded, start creating Blender stuff
+01:10:37 | INFO: Blender create Mesh node Body
+01:10:38 | INFO: Blender create Mesh node Analogue tachometer | numbered left dial
+01:10:38 | INFO: Blender create Mesh node Cylinder
+01:10:38 | INFO: Blender create Mesh node Cylinder.001
+01:10:38 | INFO: Blender create Mesh node Digital speedometer | segmented LCD face
+01:10:38 | INFO: Blender create Mesh node Fork
+01:10:38 | INFO: Blender create Mesh node Cylinder.004
+01:10:38 | INFO: Blender create Mesh node Cylinder.002
+01:10:38 | INFO: Blender create Mesh node Cylinder.003
+01:10:38 | INFO: Blender create Mesh node FrontWheel
+01:10:38 | INFO: Blender create Mesh node Halogen headlamp | swept lens and fluted reflector
+01:10:38 | INFO: Blender create Mesh node Left indicator | amber lens ribs
+01:10:38 | INFO: Blender create Mesh node Right indicator | amber lens ribs
+01:10:38 | INFO: Blender create Mesh node Cylinder.007
+01:10:38 | INFO: Blender create Mesh node Cylinder.005
+01:10:38 | INFO: Blender create Mesh node Cylinder.006
+01:10:38 | INFO: Blender create Mesh node RearWheel
+01:10:38 | INFO: Blender create Mesh node Tail unit | recessed ruby lens
+01:10:38 | INFO: glTF import finished in 0.58s
+MOVEMENT pulsar-135-ls-2 3 checks passed
+01:10:38 | INFO: Data are loaded, start creating Blender stuff
+01:10:38 | INFO: Blender create Mesh node Body
+01:10:39 | INFO: Blender create Mesh node Casquette headlamp | radial lens in chrome retaining ring
+01:10:39 | INFO: Blender create Mesh node Casquette | round mechanical speedometer and chrome bezel
+01:10:39 | INFO: Blender create Mesh node Casquette | separate ignition lock surround
+01:10:39 | INFO: Blender create Mesh node Fork
+01:10:39 | INFO: Blender create Mesh node Cylinder.007
+01:10:39 | INFO: Blender create Mesh node Cylinder.005
+01:10:39 | INFO: Blender create Mesh node Cylinder.006
+01:10:39 | INFO: Blender create Mesh node FrontWheel
+01:10:39 | INFO: Blender create Mesh node Ignition keyway
+01:10:39 | INFO: Blender create Mesh node Cylinder
+01:10:39 | INFO: Blender create Mesh node Cylinder.001
+01:10:39 | INFO: Blender create Mesh node Cylinder.002
+01:10:39 | INFO: Blender create Mesh node Left rear direction lamp | amber fluting
+01:10:39 | INFO: Blender create Mesh node Cylinder.003
+01:10:39 | INFO: Blender create Mesh node Cylinder.004
+01:10:39 | INFO: Blender create Mesh node Cylinder.010
+01:10:39 | INFO: Blender create Mesh node Cylinder.008
+01:10:39 | INFO: Blender create Mesh node Cylinder.009
+01:10:39 | INFO: Blender create Mesh node RearWheel
+01:10:39 | INFO: Blender create Mesh node Right rear direction lamp | amber fluting
+01:10:39 | INFO: Blender create Mesh node Round brake lamp | ruby diffuser
+01:10:39 | INFO: Blender create Mesh node Separate sprung-style passenger saddle | cushion
+01:10:39 | INFO: glTF import finished in 0.96s
+MOVEMENT royal-enfield-classic-350 3 checks passed
+01:10:39 | INFO: Data are loaded, start creating Blender stuff
+01:10:39 | INFO: Blender create Mesh node Body
+01:10:40 | INFO: Blender create Mesh node Cylinder.004
+01:10:40 | INFO: Blender create Mesh node Cylinder.002
+01:10:40 | INFO: Blender create Mesh node Cylinder.003
+01:10:40 | INFO: Blender create Mesh node FrontWheel
+01:10:40 | INFO: Blender create Mesh node Cylinder.001
+01:10:40 | INFO: Blender create Mesh node Cylinder
+01:10:40 | INFO: Blender create Mesh node Left instrument wing | turn neutral and high-beam pilot lenses
+01:10:40 | INFO: Blender create Mesh node Cylinder.007
+01:10:40 | INFO: Blender create Mesh node Cylinder.005
+01:10:40 | INFO: Blender create Mesh node Cylinder.006
+01:10:40 | INFO: Blender create Mesh node RearWheel
+01:10:40 | INFO: Blender create Mesh node Right instrument wing | main switch legend
+01:10:40 | INFO: Blender create Mesh node Round headlamp | vertical glass flutes
+01:10:40 | INFO: Blender create Mesh node Speedometer | original-style square 140 km/h face
+01:10:40 | INFO: glTF import finished in 0.57s
+MOVEMENT yamaha-rx100 2 checks passed
+01:10:40 | INFO: Data are loaded, start creating Blender stuff
+01:10:40 | INFO: Blender create Mesh node Body
+01:10:41 | INFO: Blender create Mesh node Cylinder
+01:10:41 | INFO: Blender create Mesh node Cylinder.001
+01:10:41 | INFO: Blender create Mesh node Cylinder.002
+01:10:41 | INFO: Blender create Mesh node Cylinder.004
+01:10:41 | INFO: Blender create Mesh node Cylinder.003
+01:10:41 | INFO: Blender create Mesh node Cylinder.005
+01:10:41 | INFO: Blender create Mesh node Cylinder.008
+01:10:41 | INFO: Blender create Mesh node Cylinder.006
+01:10:41 | INFO: Blender create Mesh node Cylinder.007
+01:10:41 | INFO: Blender create Mesh node FrontWheel
+01:10:41 | INFO: Blender create Mesh node Mudguard reflector | red prismatic face
+01:10:41 | INFO: Blender create Mesh node Press-steel chain case | sunk center pressing and folded flange
+01:10:41 | INFO: Blender create Mesh node Cylinder.011
+01:10:41 | INFO: Blender create Mesh node Cylinder.009
+01:10:41 | INFO: Blender create Mesh node Cylinder.010
+01:10:41 | INFO: Blender create Mesh node RearWheel
+01:10:41 | INFO: glTF import finished in 0.66s
+MOVEMENT indian-bicycle 2 checks passed
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

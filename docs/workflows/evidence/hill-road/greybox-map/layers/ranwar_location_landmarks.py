@@ -15,6 +15,12 @@ EAVE = 8.55
 ARCADE_SOFFIT = 3.42
 ARCADE_RECESS = 1.42
 PLINTH = 0.16
+PETERS_SHELTER_RECESS = (
+    (17.380, -356.819),
+    (19.040, -356.918),
+    (19.633, -346.936),
+    (17.973, -346.837),
+)
 
 
 def read_json(path):
@@ -225,6 +231,71 @@ def revise_hall_geometry(name, coordinates, layout):
     fixed = 8.23
     amount = np.maximum(depth - fixed, 0.0) * (layout["hall_wing_depth_m"] - 19.0) / (19.6 - fixed)
     coordinates[:, :2] += (amount[:, None] * inward) * (1, -1)
+
+
+def remove_peters_gate_arch_fragments():
+    """Retire the legacy beam arches laid across the Gate 1 walkway."""
+    import bmesh
+    import bpy
+
+    frontage = bpy.data.objects["kit_st_peters_frontage_trim"]
+    gate_center = np.array((12.24, -410.34))
+    gate_axis = np.array((-.09531, -.99545))
+    gate_depth = np.array((.99545, -.09531))
+    bm = bmesh.new()
+    try:
+        bm.from_mesh(frontage.data)
+        beams = []
+        for face in bm.faces:
+            points = np.array([frontage.matrix_world @ vertex.co for vertex in face.verts])
+            height = points[:, 2]
+            if height.min() < 2.45 or height.max() > 3.47:
+                continue
+            horizontal = points[:, :2] * (1, -1) - gate_center
+            if np.max(np.abs(horizontal @ gate_axis)) < .33 and np.max(np.abs(horizontal @ gate_depth)) < 2.06:
+                beams.append(face)
+        if len(beams) != 108:
+            raise ValueError(f"Expected eighteen six-face St Peter's arch beams, found {len(beams)} faces.")
+        bmesh.ops.delete(bm, geom=beams, context="FACES")
+        bm.to_mesh(frontage.data)
+    finally:
+        bm.free()
+
+
+def build_peters_shelter_recess(collection):
+    """Reconnect the church boundary behind the BEST seating and side approaches."""
+    import bpy
+    from L2_facades import Bucket, Frame
+
+    masonry = Bucket("st_peters_shelter_recess_masonry", bpy.data.materials["mat_L2_wall_cream"])
+    railing = Bucket("st_peters_shelter_recess_railing", bpy.data.materials["mat_L2_iron"])
+    collision = Bucket("st_peters_shelter_recess_collision", masonry.mat)
+    box_faces = "FKLRTB"
+    for start, end in zip(PETERS_SHELTER_RECESS, PETERS_SHELTER_RECESS[1:]):
+        delta = np.subtract(end, start)
+        length = float(np.linalg.norm(delta))
+        along = delta / length
+        frame = Frame(start, along, (-along[1], along[0]))
+        frame.box(masonry, -.12, length + .12, -.025, .60, -.12, .12, box_faces)
+        frame.box(collision, -.12, length + .12, -.025, 1.78, -.12, .12, box_faces)
+        for height in (.69, 1.71):
+            frame.box(railing, 0, length, height, height + .04, -.022, .022, box_faces)
+        for station in np.arange(.22, length - .15, .17):
+            frame.box(railing, station - .012, station + .012, .59, 1.75, -.014, .014, box_faces)
+        for station in np.linspace(0.0, length, math.ceil(length / 2.85) + 1)[1:-1]:
+            frame.box(masonry, station - .22, station + .22, -.025, 1.84, -.22, .22, box_faces)
+
+    for center in PETERS_SHELTER_RECESS:
+        pier = Frame(center, (1.0, 0.0), (0.0, 1.0))
+        pier.box(masonry, -.22, .22, -.025, 1.84, -.22, .22, box_faces)
+        pier.box(collision, -.22, .22, -.025, 1.84, -.22, .22, box_faces)
+
+    wall, fence, barrier = [bucket.build(collection) for bucket in (masonry, railing, collision)]
+    for piece in (wall, fence):
+        piece["bandra_section"] = "architecture"
+    barrier["bandra_section"] = "collision"
+    barrier["bandra_collision"] = True
+    return wall, fence, barrier
 
 
 def school_facade_mask(vertices_xz, heights, layout):

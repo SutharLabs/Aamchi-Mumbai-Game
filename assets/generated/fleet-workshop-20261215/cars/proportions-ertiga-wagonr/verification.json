@@ -1,0 +1,66 @@
+[
+  {
+    "asset": "ertiga-tour-m",
+    "initial_triangles": 155761,
+    "shape_runs_completed": 4,
+    "final_mesh": {
+      "triangles": 165483,
+      "embedded_textures": 8,
+      "materials": 31
+    },
+    "revised_dimensions": {
+      "shell_length_mm": 4435.0,
+      "body_width_excluding_mirrors_mm": 1735.0,
+      "highest_metal_roof_mm": 1690.0,
+      "wheelbase_measured_from_tread_mm": 2740.0,
+      "nominal_oem_length_width_height_wheelbase_mm": [
+        4435,
+        1735,
+        1690,
+        2740
+      ],
+      "axles_mesh": [
+        {
+          "x_mm": -1390.0,
+          "diameter_mm": 627.504
+        },
+        {
+          "x_mm": 1350.0,
+          "diameter_mm": 627.504
+        }
+      ]
+    }
+  },
+  {
+    "asset": "wagonr-taxi",
+    "initial_triangles": 124636,
+    "shape_runs_completed": 5,
+    "final_mesh": {
+      "triangles": 133272,
+      "embedded_textures": 9,
+      "materials": 45
+    },
+    "revised_dimensions": {
+      "shell_length_mm": 3655.5,
+      "body_width_excluding_mirrors_mm": 1619.413,
+      "highest_metal_roof_mm": 1675.0,
+      "wheelbase_measured_from_tread_mm": 2435.0,
+      "nominal_oem_length_width_height_wheelbase_mm": [
+        3655,
+        1620,
+        1675,
+        2435
+      ],
+      "axles_mesh": [
+        {
+          "x_mm": -1217.5,
+          "diameter_mm": 578.0
+        },
+        {
+          "x_mm": 1217.5,
+          "diameter_mm": 578.0
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "source_parts_with_mirrors": {
+    "size_mm": [
+      1790.3,
+      714.834,
+      1264.549
+    ],
+    "min_mm": [
+      -926.9,
+      -357.417,
+      -0.45
+    ],
+    "max_mm": [
+      863.4,
+      357.417,
+      1264.099
+    ]
+  },
+  "source_parts_without_mirrors": {
+    "size_mm": [
+      1790.3,
+      690.0,
+      1142.45
+    ],
+    "min_mm": [
+      -926.9,
+      -345.0,
+      -0.45
+    ],
+    "max_mm": [
+      863.4,
+      345.0,
+      1142.0
+    ]
+  },
+  "without_mirrors_extent_parts": {
+    "frontmost": [
+      "Rounded scooter tire with a sealed bead and open center \u00b7 editable",
+      {
+        "size_mm": [
+          466.8,
+          90.0,
+          466.8
+        ],
+        "min_mm": [
+          396.6,
+          -45.0,
+          0.0
+        ],
+        "max_mm": [
+          863.4,
+          45.0,
+          466.8
+        ]
+      }
+    ],
+    "rearmost": [
+      "Tail lamp | broad ruby stop and position lens \u00b7 editable",
+      {
+        "size_mm": [
+          26.169,
+          254.627,
+          72.513
+        ],
+        "min_mm": [
+          -926.9,
+          -127.314,
+          608.214
+        ],
+        "max_mm": [
+          -900.731,
+          127.314,
+          680.726
+        ]
+      }
+    ],
+    "leftmost": [
+      "Handlebar | brake lever rounded end \u00b7 editable",
+      {
+        "size_mm": [
+          14.0,
+          12.0,
+          14.0
+        ],
+        "min_mm": [
+          310.0,
+          333.0,
+          992.0
+        ],
+        "max_mm": [
+          324.0,
+          345.0,
+          1006.0
+        ]
+      }
+    ],
+    "highest": [
+      "Handlebar | main molded hood with dipped LED brow \u00b7 editable",
+      {
+        "size_mm": [
+          194.0,
+          390.0,
+          91.725
+        ],
+        "min_mm": [
+          261.0,
+          -195.0,
+          1050.275
+        ],
+        "max_mm": [
+          455.0,
+          195.0,
+          1142.0
+        ]
+      }
+    ]
+  },
+  "revised_without_external_mirror_mesh_clipped_to_source_mount": {
+    "size_mm": [
+      1833.0,
+      697.0,
+      1156.0
+    ],
+    "min_mm": [
+      -969.6,
+      -348.5,
+      -0.0
+    ],
+    "max_mm": [
+      863.4,
+      348.5,
+      1156.0
+    ]
+  },
+  "revised_mirrored_extents": {
+    "frontmost": [
+      "FrontWheel_Mesh",
+      {
+        "size_mm": [
+          466.8,
+          118.0,
+          466.8
+        ],
+        "min_mm": [
+          396.6,
+          -59.0,
+          -0.0
+        ],
+        "max_mm": [
+          863.4,
+          59.0,
+          466.8
+        ]
+      }
+    ],
+    "rearmost": [
+      "Body_Mesh",
+      {
+        "size_mm": [
+          1614.4,
+          447.615,
+          766.866
+        ],
+        "min_mm": [
+          -969.6,
+          -223.877,
+          171.0
+        ],
+        "max_mm": [
+          644.8,
+          223.739,
+          937.866
+        ]
+      }
+    ],
+    "leftmost": [
+      "Steer_Mesh",
+      {
+        "size_mm": [
+          670.103,
+          714.834,
+          1049.388
+        ],
+        "min_mm": [
+          179.298,
+          -357.417,
+          214.711
+        ],
+        "max_mm": [
+          849.4,
+          357.417,
+          1264.099
+        ]
+      }
+    ],
+    "highest": [
+      "Steer_Mesh",
+      {
+        "size_mm": [
+          670.103,
+          714.834,
+          1049.388
+        ],
+        "min_mm": [
+          179.298,
+          -357.417,
+          214.711
+        ],
+        "max_mm": [
+          849.4,
+          357.417,
+          1264.099
+        ]
+      }
+    ]
+  }
+}

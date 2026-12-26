@@ -1,0 +1,782 @@
+{
+  "BestBus_Classic_Finish_00": {
+    "polygons": 352,
+    "min": [
+      -4.5,
+      -1.26,
+      0.53
+    ],
+    "max": [
+      4.5,
+      1.26,
+      1.2
+    ]
+  },
+  "BestBus_Classic_Finish_01": {
+    "polygons": 86,
+    "min": [
+      -4.5,
+      -1.26,
+      2.6
+    ],
+    "max": [
+      4.5,
+      1.26,
+      2.92
+    ]
+  },
+  "BestBus_Classic_Finish_02": {
+    "polygons": 1400,
+    "min": [
+      -4.47,
+      -1.26,
+      2.918
+    ],
+    "max": [
+      4.49,
+      1.26,
+      3.32
+    ]
+  },
+  "BestBus_Classic_Finish_03": {
+    "polygons": 108,
+    "min": [
+      -4.525,
+      -1.2735,
+      0.4475
+    ],
+    "max": [
+      4.527,
+      1.2735,
+      2.9415
+    ]
+  },
+  "BestBus_Classic_Finish_04": {
+    "polygons": 3000,
+    "min": [
+      -4.497,
+      -1.49,
+      0.35
+    ],
+    "max": [
+      4.519,
+      1.49,
+      2.7685
+    ]
+  },
+  "BestBus_Classic_Finish_05": {
+    "polygons": 3628,
+    "min": [
+      -4.512,
+      -1.2765,
+      0.3145
+    ],
+    "max": [
+      4.529,
+      1.2795,
+      2.726
+    ]
+  },
+  "BestBus_Classic_Finish_06": {
+    "polygons": 24,
+    "min": [
+      4.4931,
+      0.044,
+      1.5615
+    ],
+    "max": [
+      4.51,
+      1.054,
+      2.6285
+    ]
+  },
+  "BestBus_Classic_Finish_07": {
+    "polygons": 1956,
+    "min": [
+      -4.498,
+      -1.329,
+      0.5665
+    ],
+    "max": [
+      4.527,
+      1.298,
+      2.616
+    ]
+  },
+  "BestBus_Classic_Finish_08": {
+    "polygons": 228,
+    "min": [
+      -4.525,
+      -1.2875,
+      0.5355
+    ],
+    "max": [
+      4.5385,
+      1.262,
+      2.677
+    ]
+  },
+  "BestBus_Classic_Finish_09": {
+    "polygons": 24,
+    "min": [
+      4.5065,
+      0.938,
+      0.9135
+    ],
+    "max": [
+      4.5097,
+      1.072,
+      1.1485
+    ]
+  },
+  "BestBus_Classic_Finish_10": {
+    "polygons": 7852,
+    "min": [
+      -4.0175,
+      -1.3495,
+      0.3417
+    ],
+    "max": [
+      4.52,
+      1.3495,
+      3.024
+    ]
+  },
+  "BestBus_Classic_Finish_11": {
+    "polygons": 792,
+    "min": [
+      -4.524,
+      -1.292,
+      0.6765
+    ],
+    "max": [
+      4.527,
+      1.292,
+      1.4
+    ]
+  },
+  "BestBus_Classic_Finish_12": {
+    "polygons": 504,
+    "min": [
+      4.515,
+      -1.036,
+      0.943
+    ],
+    "max": [
+      4.527,
+      1.036,
+      1.005
+    ]
+  },
+  "BestBus_Classic_Finish_13": {
+    "polygons": 24,
+    "min": [
+      4.5195,
+      0.845,
+      0.724
+    ],
+    "max": [
+      4.523,
+      1.047,
+      0.926
+    ]
+  },
+  "BestBus_Classic_Finish_14": {
+    "polygons": 24,
+    "min": [
+      4.4931,
+      -1.054,
+      1.5615
+    ],
+    "max": [
+      4.51,
+      -0.044,
+      2.6285
+    ]
+  },
+  "BestBus_Classic_Finish_15": {
+    "polygons": 24,
+    "min": [
+      4.5065,
+      -1.072,
+      0.9135
+    ],
+    "max": [
+      4.5097,
+      -0.938,
+      1.1485
+    ]
+  },
+  "BestBus_Classic_Finish_16": {
+    "polygons": 24,
+    "min": [
+      4.5195,
+      -1.047,
+      0.724
+    ],
+    "max": [
+      4.523,
+      -0.845,
+      0.926
+    ]
+  },
+  "BestBus_Classic_Finish_17": {
+    "polygons": 24,
+    "min": [
+      4.5055,
+      -1.109,
+      1.328
+    ],
+    "max": [
+      4.518,
+      1.109,
+      1.508
+    ]
+  },
+  "BestBus_Classic_Finish_18": {
+    "polygons": 72,
+    "min": [
+      4.5165,
+      -0.824,
+      1.404
+    ],
+    "max": [
+      4.5255,
+      0.824,
+      1.442
+    ]
+  },
+  "BestBus_Classic_Finish_19": {
+    "polygons": 24,
+    "min": [
+      4.4868,
+      -1.115,
+      0.5635
+    ],
+    "max": [
+      4.502,
+      1.115,
+      1.3485
+    ]
+  },
+  "BestBus_Classic_Finish_20": {
+    "polygons": 24,
+    "min": [
+      4.502,
+      -0.827,
+      0.6645
+    ],
+    "max": [
+      4.516,
+      0.827,
+      1.3195
+    ]
+  },
+  "BestBus_Classic_Finish_21": {
+    "polygons": 1260,
+    "min": [
+      -4.5315,
+      -1.277,
+      0.5685
+    ],
+    "max": [
+      4.528,
+      1.2675,
+      1.41
+    ]
+  },
+  "BestBus_Classic_Finish_22": {
+    "polygons": 24,
+    "min": [
+      4.5175,
+      -1.115,
+      0.489
+    ],
+    "max": [
+      4.53,
+      1.115,
+      0.695
+    ]
+  },
+  "BestBus_Classic_Finish_23": {
+    "polygons": 324,
+    "min": [
+      -4.524,
+      -1.2665,
+      0.568
+    ],
+    "max": [
+      4.526,
+      1.2665,
+      1.5595
+    ]
+  },
+  "BestBus_Classic_Finish_24": {
+    "polygons": 24,
+    "min": [
+      4.4983,
+      -1.0735,
+      2.71
+    ],
+    "max": [
+      4.511,
+      1.0735,
+      3.112
+    ]
+  },
+  "BestBus_Classic_Finish_25": {
+    "polygons": 24,
+    "min": [
+      4.5104,
+      -0.9975,
+      2.748
+    ],
+    "max": [
+      4.523,
+      0.9975,
+      3.08
+    ]
+  },
+  "BestBus_Classic_Finish_26": {
+    "polygons": 48,
+    "min": [
+      4.5105,
+      -0.95,
+      2.0379
+    ],
+    "max": [
+      4.5235,
+      0.95,
+      2.6735
+    ]
+  },
+  "BestBus_Classic_Finish_27": {
+    "polygons": 176,
+    "min": [
+      4.523,
+      -0.941,
+      2.1973
+    ],
+    "max": [
+      4.5645,
+      0.941,
+      2.666
+    ]
+  },
+  "BestBus_Classic_Finish_28": {
+    "polygons": 440,
+    "min": [
+      4.5185,
+      -0.9409,
+      2.0395
+    ],
+    "max": [
+      4.568,
+      0.9409,
+      2.6659
+    ]
+  },
+  "BestBus_Classic_Finish_29": {
+    "polygons": 532,
+    "min": [
+      -4.471,
+      -1.254,
+      1.005
+    ],
+    "max": [
+      4.1005,
+      1.266,
+      2.5875
+    ]
+  },
+  "BestBus_Classic_Finish_30": {
+    "polygons": 288,
+    "min": [
+      -4.524,
+      -1.096,
+      0.497
+    ],
+    "max": [
+      -4.518,
+      1.096,
+      1.4
+    ]
+  },
+  "BestBus_Classic_Finish_31": {
+    "polygons": 108,
+    "min": [
+      -4.5245,
+      -1.475,
+      0.6665
+    ],
+    "max": [
+      4.2045,
+      1.475,
+      2.8955
+    ]
+  },
+  "BestBus_Classic_Finish_32": {
+    "polygons": 24,
+    "min": [
+      -4.5169,
+      -0.194,
+      2.7485
+    ],
+    "max": [
+      -4.4939,
+      0.194,
+      2.8755
+    ]
+  },
+  "BestBus_Classic_Finish_33": {
+    "polygons": 24,
+    "min": [
+      -4.517,
+      -0.21,
+      1.2875
+    ],
+    "max": [
+      -4.5111,
+      0.21,
+      1.5805
+    ]
+  },
+  "BestBus_Classic_Finish_34": {
+    "polygons": 416,
+    "min": [
+      -4.062,
+      -1.355,
+      1.763
+    ],
+    "max": [
+      3.618,
+      1.282,
+      2.5785
+    ]
+  },
+  "BestBus_Classic_Finish_35": {
+    "polygons": 1924,
+    "min": [
+      -4.12,
+      -1.241,
+      1.204
+    ],
+    "max": [
+      4.155,
+      1.241,
+      3.023
+    ]
+  },
+  "BestBus_Classic_Finish_36": {
+    "polygons": 824,
+    "min": [
+      -4.085,
+      -1.2665,
+      0.3
+    ],
+    "max": [
+      4.2677,
+      1.2875,
+      2.8324
+    ]
+  },
+  "BestBus_Classic_Finish_37": {
+    "polygons": 7680,
+    "min": [
+      -3.424,
+      -1.32,
+      0.006
+    ],
+    "max": [
+      2.714,
+      1.32,
+      0.934
+    ]
+  },
+  "BestBus_Classic_Finish_38": {
+    "polygons": 4608,
+    "min": [
+      -3.43,
+      -1.262,
+      0.0
+    ],
+    "max": [
+      2.72,
+      1.262,
+      0.94
+    ]
+  },
+  "BestBus_Classic_Finish_39": {
+    "polygons": 6624,
+    "min": [
+      -3.234,
+      -1.366,
+      0.196
+    ],
+    "max": [
+      2.524,
+      1.366,
+      0.744
+    ]
+  },
+  "BestBus_Classic_Finish_40": {
+    "polygons": 696,
+    "min": [
+      -3.5136,
+      -1.256,
+      0.5272
+    ],
+    "max": [
+      2.8036,
+      1.256,
+      1.027
+    ]
+  },
+  "BestBus_Classic_Finish_41": {
+    "polygons": 348,
+    "min": [
+      -4.14,
+      -1.16,
+      0.68
+    ],
+    "max": [
+      4.25,
+      1.16,
+      0.914
+    ]
+  },
+  "BestBus_Classic_Finish_42": {
+    "polygons": 36,
+    "min": [
+      2.92,
+      0.53,
+      0.22
+    ],
+    "max": [
+      4.08,
+      1.26,
+      0.9
+    ]
+  },
+  "BestBus_Classic_Finish_43": {
+    "polygons": 192,
+    "min": [
+      -4.128,
+      -1.245,
+      2.79
+    ],
+    "max": [
+      4.148,
+      1.245,
+      3.086
+    ]
+  },
+  "BestBus_Classic_Finish_44": {
+    "polygons": 256,
+    "min": [
+      -2.984,
+      -1.096,
+      2.8528
+    ],
+    "max": [
+      3.004,
+      1.096,
+      3.019
+    ]
+  },
+  "BestBus_Classic_Finish_45": {
+    "polygons": 96,
+    "min": [
+      -2.297,
+      -0.532,
+      2.998
+    ],
+    "max": [
+      2.947,
+      0.532,
+      3.006
+    ]
+  },
+  "BestBus_Classic_Finish_46": {
+    "polygons": 16,
+    "min": [
+      -3.003,
+      -1.115,
+      2.8568
+    ],
+    "max": [
+      3.023,
+      1.115,
+      2.9672
+    ]
+  },
+  "BestBus_Classic_Finish_47": {
+    "polygons": 36,
+    "min": [
+      -4.15,
+      -1.253,
+      0.905
+    ],
+    "max": [
+      4.25,
+      1.253,
+      1.235
+    ]
+  },
+  "BestBus_Classic_Finish_48": {
+    "polygons": 36,
+    "min": [
+      -4.35,
+      -1.253,
+      0.92
+    ],
+    "max": [
+      4.18,
+      1.253,
+      2.955
+    ]
+  },
+  "BestBus_Classic_Finish_49": {
+    "polygons": 48,
+    "min": [
+      -3.435,
+      -1.175,
+      0.901
+    ],
+    "max": [
+      2.725,
+      1.175,
+      1.051
+    ]
+  },
+  "BestBus_Classic_Finish_50": {
+    "polygons": 272,
+    "min": [
+      1.3275,
+      -1.126,
+      1.217
+    ],
+    "max": [
+      1.7325,
+      1.116,
+      1.6629
+    ]
+  },
+  "BestBus_Classic_Finish_51": {
+    "polygons": 2856,
+    "min": [
+      -3.9943,
+      -1.1435,
+      0.9005
+    ],
+    "max": [
+      1.727,
+      1.1335,
+      1.6829
+    ]
+  },
+  "BestBus_Classic_Finish_52": {
+    "polygons": 4200,
+    "min": [
+      -4.011,
+      -1.154,
+      0.9015
+    ],
+    "max": [
+      4.452,
+      1.1302,
+      2.83
+    ]
+  },
+  "BestBus_Classic_Finish_53": {
+    "polygons": 1816,
+    "min": [
+      -3.9925,
+      -1.126,
+      1.196
+    ],
+    "max": [
+      3.9765,
+      1.116,
+      1.7104
+    ]
+  },
+  "BestBus_Classic_Finish_54": {
+    "polygons": 14,
+    "min": [
+      -3.98,
+      -1.155,
+      1.4438
+    ],
+    "max": [
+      4.1409,
+      1.155,
+      2.863
+    ]
+  },
+  "BestBus_Classic_Finish_55": {
+    "polygons": 488,
+    "min": [
+      2.825,
+      -1.246,
+      1.2295
+    ],
+    "max": [
+      4.4575,
+      1.152,
+      2.7925
+    ]
+  },
+  "BestBus_Classic_Finish_56": {
+    "polygons": 86,
+    "min": [
+      3.371,
+      -1.107,
+      1.056
+    ],
+    "max": [
+      4.058,
+      1.047,
+      1.385
+    ]
+  },
+  "BestBus_Classic_Finish_57": {
+    "polygons": 92,
+    "min": [
+      3.615,
+      -0.62,
+      1.532
+    ],
+    "max": [
+      3.669,
+      -0.566,
+      1.59
+    ]
+  },
+  "BestBus_Classic_Finish_58": {
+    "polygons": 48,
+    "min": [
+      2.9,
+      0.708,
+      0.97
+    ],
+    "max": [
+      4.1,
+      1.258,
+      2.47
+    ]
+  },
+  "BestBus_Classic_Finish_59": {
+    "polygons": 64,
+    "min": [
+      -1.195,
+      -1.267,
+      0.73
+    ],
+    "max": [
+      -0.525,
+      1.267,
+      1.042
+    ]
+  }
+}

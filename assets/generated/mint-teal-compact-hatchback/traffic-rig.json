@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "asset": "MintTealHatchback",
+  "license": "CC0-1.0",
+  "source_url": "https://mint.gg/free-3d-models/teal-compact-hatchback",
+  "archive_member": "Indian-Vehicle-Asset-Intake-2026-12-13/models/cars/mint-teal-compact-hatchback/1/original/teal-compact-hatchback.glb",
+  "source_sha256": "2c76a7b21e214308b4b941ce457a7cd5acee422e5bf0030657a0c7c5e064c62f",
+  "source_triangles": 19954,
+  "source_wheel_islands_removed": 4,
+  "dimensions_m": [
+    3.798,
+    1.686,
+    1.471
+  ],
+  "axes_unreal": "X forward, Y right, Z up. Body pivot at road. Wheel spin about Y.",
+  "wheel_radius_cm": 30.7,
+  "hubs_cm": {
+    "front_left": [
+      108.4,
+      -64.7,
+      30.7
+    ],
+    "front_right": [
+      108.4,
+      64.7,
+      30.7
+    ],
+    "rear_left": [
+      -128.5,
+      -64.7,
+      30.7
+    ],
+    "rear_right": [
+      -128.5,
+      64.7,
+      30.7
+    ]
+  },
+  "lods": [
+    {
+      "level": 0,
+      "body": {
+        "file": "MintTealHatchbackBody.glb",
+        "triangles": 8070,
+        "materials": 4,
+        "bounds_m_blender": [
+          [
+            -1.89951,
+            -0.84281,
+            0.20146
+          ],
+          [
+            1.89886,
+            0.84338,
+            1.47069
+          ]
+        ],
+        "sha256": "7349dda269c2314a70e411541e303703784f931872262cf94bf402f78e6e517b"
+      },
+      "wheel": {
+        "file": "MintTealHatchbackWheel.glb",
+        "triangles": 844,
+        "materials": 1,
+        "bounds_m_blender": [
+          [
+            -0.307,
+            -0.094,
+            -0.307
+          ],
+          [
+            0.307,
+            0.106,
+            0.307
+          ]
+        ],
+        "sha256": "d0da861d151f51e311e09d0530138b9e0aac626720429eabd0b56955cf943157"
+      },
+      "vehicle_triangles": 11446
+    },
+    {
+      "level": 1,
+      "body": {
+        "file": "MintTealHatchbackBody_LOD1.glb",
+        "triangles": 3969,
+        "materials": 4,
+        "bounds_m_blender": [
+          [
+            -1.89933,
+            -0.84085,
+            0.19996
+          ],
+          [
+            1.89886,
+            0.84272,
+            1.46995
+          ]
+        ],
+        "sha256": "e9d9fc1f31d4cfabe3140aaaf3e66a8693bf8254e5443a9a165feb606b1b4cf7"
+      },
+      "wheel": {
+        "file": "MintTealHatchbackWheel_LOD1.glb",
+        "triangles": 620,
+        "materials": 1,
+        "bounds_m_blender": [
+          [
+            -0.307,
+            -0.094,
+            -0.307
+          ],
+          [
+            0.307,
+            0.106,
+            0.307
+          ]
+        ],
+        "sha256": "0aa38310fdf56aea998715fc99ebefd90b95d2385d9520211180fd63142e7042"
+      },
+      "vehicle_triangles": 6449
+    },
+    {
+      "level": 2,
+      "body": {
+        "file": "MintTealHatchbackBody_LOD2.glb",
+        "triangles": 1870,
+        "materials": 4,
+        "bounds_m_blender": [
+          [
+            -1.89458,
+            -0.84005,
+            0.18622
+          ],
+          [
+            1.90113,
+            0.84111,
+            1.47109
+          ]
+        ],
+        "sha256": "f02b8aeb2eef73fddaaf71d83db49d5a3253d782420bc86b813020a5e9c26c87"
+      },
+      "wheel": {
+        "file": "MintTealHatchbackWheel_LOD2.glb",
+        "triangles": 396,
+        "materials": 1,
+        "bounds_m_blender": [
+          [
+            -0.307,
+            -0.094,
+            -0.307
+          ],
+          [
+            0.307,
+            0.106,
+            0.307
+          ]
+        ],
+        "sha256": "68a0128b2e43eb3546be7fa39115801462dcc568b4f40fa916cbe77881d0be2f"
+      },
+      "vehicle_triangles": 3454
+    }
+  ]
+}

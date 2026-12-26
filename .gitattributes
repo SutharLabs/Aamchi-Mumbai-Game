@@ -1,6 +1,7 @@
 # Keep the evidence and deployment inputs byte-identical across checkouts.
 assets/maps/reference/** text eol=lf
 assets/generated/**/report.json text eol=lf
+assets/generated/mumbai-metal-terrace-v001/source/metal_terrace_geometry.py text eol=lf
 tools/*.py text eol=lf
 tools/modeling/*.py text eol=lf
 tools/mocap/*.py text eol=lf

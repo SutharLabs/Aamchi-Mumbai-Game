@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "id": "yamaha-rx100",
+  "status": "workshop_review",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "7615fba3db6e4e1ebd0d11eac80a0050",
+  "source": "https://sketchfab.com/3d-models/yamaha-rx100-7615fba3db6e4e1ebd0d11eac80a0050",
+  "creator": "Kamesh.Hamare",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "76ae334a195f0eab0361d6d8a0a81981c31deb0c7e44979cc8a4e5345345a77d",
+  "bounds_m": {
+    "min": [
+      -1.0039,
+      0.0,
+      -0.393608
+    ],
+    "max": [
+      0.9611,
+      1.263017,
+      0.418823
+    ]
+  },
+  "dimensions_m": {
+    "length": 1.965,
+    "width": 0.812431,
+    "height": 1.263017
+  },
+  "wheelbase_m": 1.29864,
+  "assembly": {
+    "file": "../Vehicle.glb",
+    "sha256": "39dff14198fe0630090d4d76783466351ba8d6037b6ce33c3f1ecda0ef51071d",
+    "bytes": 9285464,
+    "vertices": 50671,
+    "triangles": 57109,
+    "embedded_images": 25
+  },
+  "parts": {
+    "FrontWheel": {
+      "file": "FrontWheel.glb",
+      "sha256": "9de5800c5c2c2be9abd63df5173014984582904f3fe88361bd60b4ad00aa713a",
+      "bytes": 2630020,
+      "triangles": 4048,
+      "pivot_gltf_m": [
+        0.64932,
+        0.311779,
+        3e-06
+      ],
+      "pivot_unreal_cm": [
+        64.93203,
+        0.000295,
+        31.177858
+      ],
+      "parent": "Body",
+      "radius_m": 0.311779,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ],
+      "vertices": 5054,
+      "embedded_images": 9
+    },
+    "RearWheel": {
+      "file": "RearWheel.glb",
+      "sha256": "b6f615e3a0d0fa94d6afbfdece72c84527055c4b424f06104982b94ab7a6e713",
+      "bytes": 2630212,
+      "triangles": 4048,
+      "pivot_gltf_m": [
+        -0.649322,
+        0.311779,
+        0.000107
+      ],
+      "pivot_unreal_cm": [
+        -64.932159,
+        0.010672,
+        31.177858
+      ],
+      "parent": "Body",
+      "radius_m": 0.311779,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ],
+      "vertices": 5059,
+      "embedded_images": 9
+    },
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "82543cca017def33508f32acb5632403dc9f70deb0674180c793fcedce3c3ed2",
+      "bytes": 4076064,
+      "triangles": 49013,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null,
+      "vertices": 40558,
+      "embedded_images": 10
+    }
+  },
+  "notes": [
+    "The original front and rear tire, rim, hub and spoke groups are complete and can rotate as independent assemblies.",
+    "The fork and bars are part of the unmodified body geometry. This assembly supports stationary use until the steering parts can move together.",
+    "The static kickstand remains attached.",
+    "Promoted to rig_ready with independent rotating front and rear wheels and steering front wheel pivot."
+  ]
+}

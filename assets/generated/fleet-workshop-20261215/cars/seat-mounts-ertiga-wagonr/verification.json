@@ -1,0 +1,27 @@
+[
+  {
+    "model": "ertiga-tour-m",
+    "checked_contact_sites": 24,
+    "checked_rows": [
+      "Front",
+      "Middle",
+      "Third"
+    ],
+    "baseline_triangles": 165283,
+    "output_triangles": 185315,
+    "mount_triangles": 20032,
+    "unchanged_animation_tracks": 15
+  },
+  {
+    "model": "wagonr-taxi",
+    "checked_contact_sites": 12,
+    "checked_rows": [
+      "Front",
+      "Rear"
+    ],
+    "baseline_triangles": 144057,
+    "output_triangles": 153321,
+    "mount_triangles": 9264,
+    "unchanged_animation_tracks": 15
+  }
+]

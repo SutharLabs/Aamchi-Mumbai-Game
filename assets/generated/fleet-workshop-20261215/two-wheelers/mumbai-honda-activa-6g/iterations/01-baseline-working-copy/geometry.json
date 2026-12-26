@@ -1,0 +1,10 @@
+{
+  "original_triangles": 127400,
+  "revised_triangles_before_modifiers": 128252,
+  "new_objects": {
+    "Left switch | high and low beam markings": 284,
+    "Right switch | ignition-stop rocker": 284,
+    "Right switch | separate starter button": 284
+  },
+  "mounts_blender_m": {}
+}

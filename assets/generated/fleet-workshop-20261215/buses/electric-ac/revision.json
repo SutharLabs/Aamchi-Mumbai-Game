@@ -1,0 +1,183 @@
+{
+  "mesh_objects": 522,
+  "triangles": 44358,
+  "source_sha256": "2099a3d65897512df07c0f51612857e30f6be707a4d099c79cd8f9cd15db910f",
+  "reassembled_sha256": "766f5d6ec0799f52166e57e762ef9db58f7cc662447ce8c076d0e25d9cb0e6e3",
+  "authored_finishes": [
+    "black grip",
+    "blue textile",
+    "instrument legend",
+    "mirror glass",
+    "pressed steel",
+    "red",
+    "safety yellow",
+    "silver roof",
+    "sky liner",
+    "tire sidewall"
+  ],
+  "existing_material_replacements": {
+    "Body": [
+      "black grip",
+      "red",
+      "silver roof",
+      "sky liner",
+      "tire sidewall"
+    ],
+    "FrontLeftWheel": [
+      "tire sidewall"
+    ],
+    "FrontRightWheel": [
+      "tire sidewall"
+    ],
+    "RearLeftWheel": [
+      "silver roof",
+      "tire sidewall"
+    ],
+    "RearRightWheel": [
+      "silver roof",
+      "tire sidewall"
+    ]
+  },
+  "separate_parts": {
+    "Body.glb": {
+      "sha256": "92276aec936cf78953541084426e6fe1c3a6c4eddf3573397319260ccd9f30e0",
+      "bytes": 11554704
+    },
+    "FrontLeftWheel.glb": {
+      "sha256": "7b4fd47fbbefa2202f1b9fe0dd0df04409bbc92e666a26c65306f1dbf91cecb9",
+      "bytes": 2005712
+    },
+    "FrontRightWheel.glb": {
+      "sha256": "8893cc803e4177f9df7ed8003641ed62bfbd7853b46458849c040509ae4ecca1",
+      "bytes": 2005720
+    },
+    "RearLeftWheel.glb": {
+      "sha256": "40e08562fabf6cc93862c222cb51716622ef964bb2f7ecc927e5be2b22b6f973",
+      "bytes": 2706640
+    },
+    "RearRightWheel.glb": {
+      "sha256": "57958ac29b99da05d014876c4f440f256682263b80ee143a476ef52579b240a7",
+      "bytes": 2706636
+    }
+  },
+  "pivots_unreal_cm": {
+    "FrontLeftWheel": [
+      225.0,
+      -115.999997,
+      47.0
+    ],
+    "FrontRightWheel": [
+      225.0,
+      115.999997,
+      47.0
+    ],
+    "RearLeftWheel": [
+      -296.000004,
+      -100.5,
+      47.0
+    ],
+    "RearRightWheel": [
+      -296.000004,
+      100.5,
+      47.0
+    ]
+  },
+  "original_electric_meshes_replaced": [
+    "AC passenger seat back",
+    "AC passenger seat back.001",
+    "AC passenger seat back.002",
+    "AC passenger seat back.003",
+    "AC passenger seat back.004",
+    "AC passenger seat back.005",
+    "AC passenger seat back.006",
+    "AC passenger seat back.007",
+    "AC passenger seat back.008",
+    "AC passenger seat back.009",
+    "AC passenger seat back.010",
+    "AC passenger seat back.011",
+    "AC passenger seat base",
+    "AC passenger seat base.001",
+    "AC passenger seat base.002",
+    "AC passenger seat base.003",
+    "AC passenger seat base.004",
+    "AC passenger seat base.005",
+    "AC passenger seat base.006",
+    "AC passenger seat base.007",
+    "AC passenger seat base.008",
+    "AC passenger seat base.009",
+    "AC passenger seat base.010",
+    "AC passenger seat base.011",
+    "Aerodynamic mirror pod",
+    "Aerodynamic mirror pod.001",
+    "Bearing hub",
+    "Bearing hub.001",
+    "Bus steering wheel",
+    "Driver console",
+    "DualRearAxleDrum",
+    "DualRearAxleDrum.001",
+    "DualRearConcaveSteelBarrel",
+    "DualRearConcaveSteelBarrel.001",
+    "DualRearDeepBackplate",
+    "DualRearDeepBackplate.001",
+    "DualRearInnerTyre",
+    "DualRearInnerTyre.001",
+    "DualRearLugNut",
+    "DualRearLugNut.001",
+    "DualRearLugNut.002",
+    "DualRearLugNut.003",
+    "DualRearLugNut.004",
+    "DualRearLugNut.005",
+    "DualRearLugNut.006",
+    "DualRearLugNut.007",
+    "DualRearLugNut.008",
+    "DualRearLugNut.009",
+    "DualRearLugNut.010",
+    "DualRearLugNut.011",
+    "DualRearLugNut.012",
+    "DualRearLugNut.013",
+    "DualRearLugNut.014",
+    "DualRearLugNut.015",
+    "DualRearLugNut.016",
+    "DualRearLugNut.017",
+    "DualRearLugNut.018",
+    "DualRearLugNut.019",
+    "DualRearOuterRimLip",
+    "DualRearOuterRimLip.001",
+    "DualRearOuterTyre",
+    "DualRearOuterTyre.001",
+    "Pressed wheel edge",
+    "Pressed wheel edge.001",
+    "Pressed wheel edge.002",
+    "Pressed wheel edge.003",
+    "Raised tread relief",
+    "Raised tread relief.001",
+    "Wheel lug",
+    "Wheel lug.001",
+    "Wheel lug.002",
+    "Wheel lug.003",
+    "Wheel lug.004",
+    "Wheel lug.005",
+    "Wheel lug.006",
+    "Wheel lug.007",
+    "Wheel vent",
+    "Wheel vent.001",
+    "Wheel vent.002",
+    "Wheel vent.003",
+    "Wheel vent.004",
+    "Wheel vent.005",
+    "Wheel vent.006",
+    "Wheel vent.007",
+    "Wheel vent.008",
+    "Wheel vent.009",
+    "Wheel vent.010",
+    "Wheel vent.011",
+    "Wheel vent.012",
+    "Wheel vent.013",
+    "Wheel vent.014",
+    "Wheel vent.015",
+    "WheelFrontLeft radial rubber",
+    "WheelFrontLeft steel rim",
+    "WheelFrontRight radial rubber",
+    "WheelFrontRight steel rim"
+  ]
+}

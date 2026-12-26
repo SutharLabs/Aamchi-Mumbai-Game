@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "id": "pulsar-135-ls-2",
+  "status": "workshop_review",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "accbf2048c9344718791588b70d2ebf8",
+  "source": "https://sketchfab.com/3d-models/pulsar-135-ls-2-accbf2048c9344718791588b70d2ebf8",
+  "creator": "e-restrepo1114",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "ce543a1bce8842cb39b49f8204a40f0b50ceb16b289e6396052fbefddcd7822c",
+  "bounds_m": {
+    "min": [
+      -1.042193,
+      0.0,
+      -0.46492
+    ],
+    "max": [
+      0.952807,
+      1.265724,
+      0.463637
+    ]
+  },
+  "dimensions_m": {
+    "length": 1.995,
+    "width": 0.928557,
+    "height": 1.265724
+  },
+  "wheelbase_m": 1.328657,
+  "parts": {
+    "FrontWheel": {
+      "file": "FrontWheel.glb",
+      "sha256": "29ae09d090b0d073822d9caa8c1d614cc67b3aee51c621f2efabdfe0708ea743",
+      "bytes": 158904,
+      "triangles": 3220,
+      "pivot_gltf_m": [
+        0.65004,
+        0.302397,
+        -6.5e-05
+      ],
+      "pivot_unreal_cm": [
+        65.003983,
+        -0.006467,
+        30.239719
+      ],
+      "parent": "Fork",
+      "radius_m": 0.302397,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ],
+      "vertices": 3515,
+      "embedded_images": 2
+    },
+    "RearWheel": {
+      "file": "RearWheel.glb",
+      "sha256": "56695208356bf088c43593e1151eadaabe6bfa16bf4251a4c2f6830f07373834",
+      "bytes": 140172,
+      "triangles": 3618,
+      "pivot_gltf_m": [
+        -0.678623,
+        0.303073,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        -67.862343,
+        0.0,
+        30.307323
+      ],
+      "parent": "Body",
+      "radius_m": 0.302711,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ],
+      "vertices": 2855,
+      "embedded_images": 2
+    },
+    "Fork": {
+      "file": "Fork.glb",
+      "sha256": "36d624a02828973c1bbd3258664633d3c281bedcc3fd94b994949078ba96d7ee",
+      "bytes": 458868,
+      "triangles": 11680,
+      "pivot_gltf_m": [
+        0.318448,
+        0.957299,
+        -0.000737
+      ],
+      "pivot_unreal_cm": [
+        31.844803,
+        -0.073708,
+        95.729866
+      ],
+      "parent": "Body",
+      "vertices": 7579,
+      "embedded_images": 8
+    },
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "666b895424620ab53f9d52d8a26eb13fc2883b7e5f6eab6a0ebc01c8d35c1405",
+      "bytes": 518040,
+      "triangles": 17437,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null,
+      "vertices": 11548,
+      "embedded_images": 2
+    }
+  },
+  "notes": [
+    "A Pulsar 135 LS, so keep its model name distinct from a Pulsar 150.",
+    "The front wheel and rear wheel use complete source tire and hub islands. The original fork, steering bars and headlight assembly turn together.",
+    "Rigid pitch correction brings the motorcycle's two tire contact patches onto the same plane."
+  ],
+  "steering_axis_gltf": [
+    -0.451061,
+    0.892493,
+    0.000294
+  ],
+  "steering_axis_unreal": [
+    -0.451061,
+    0.000294,
+    0.892493
+  ],
+  "assembly": {
+    "file": "../Vehicle.glb",
+    "sha256": "3899054589d8b4caad533745151c78e3d1147880e7820bc63297cae4d959db5f",
+    "bytes": 1210184,
+    "vertices": 25497,
+    "triangles": 35955,
+    "embedded_images": 9
+  }
+}

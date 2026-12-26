@@ -16,13 +16,16 @@ func _initialize() -> void:
 
 func _export() -> void:
 	var arguments := OS.get_cmdline_user_args()
-	if arguments.size() != 1 or not arguments[0].is_absolute_path():
-		printerr("Pass one absolute output directory after --.")
+	var wagonr_road := arguments.size() == 2 and arguments[1] == "--wagonr-road"
+	if (arguments.size() != 1 and not wagonr_road) or not arguments[0].is_absolute_path():
+		printerr("Pass an absolute output directory and optionally --wagonr-road after --.")
 		quit(ERR_INVALID_PARAMETER)
 		return
 	var output := arguments[0]
 	var result := DirAccess.make_dir_recursive_absolute(output)
-	if result == OK:
+	if result == OK and wagonr_road:
+		result = _export_vehicle("Hatchback", &"hatch", output, true)
+	elif result == OK:
 		for asset_name: String in VEHICLES:
 			result = _export_vehicle(asset_name, VEHICLES[asset_name], output)
 			if result != OK:
@@ -32,7 +35,7 @@ func _export() -> void:
 	quit(result)
 
 
-func _export_vehicle(asset_name: String, kind: StringName, output: String) -> Error:
+func _export_vehicle(asset_name: String, kind: StringName, output: String, road: bool = false) -> Error:
 	var vehicle := Fleet.create(kind)
 	root.add_child(vehicle)
 	# Unreal Interchange maps glTF (X,Y,Z) to (X,Z,Y). Move the Godot vehicle's
@@ -40,7 +43,14 @@ func _export_vehicle(asset_name: String, kind: StringName, output: String) -> Er
 	var axis_conversion := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3.ZERO)
 	var parts: Array[Dictionary] = []
 	var wipers: Array[Dictionary] = []
-	_collect_visible_parts(vehicle, axis_conversion, parts, wipers)
+	var wheel_pivots: Dictionary[Node3D, String] = {}
+	if road:
+		for roll: Node3D in vehicle.get("_wheel_rolls"):
+			var pivot := roll.get_parent_node_3d()
+			var name := "Front" if pivot.position.z < 0.0 else "Rear"
+			name += "Left" if pivot.position.x < 0.0 else "Right"
+			wheel_pivots[pivot] = name + "Wheel"
+	_collect_visible_parts(vehicle, axis_conversion, parts, wipers, wheel_pivots, road)
 	if parts.is_empty():
 		vehicle.free()
 		return ERR_INVALID_DATA
@@ -65,11 +75,48 @@ func _export_vehicle(asset_name: String, kind: StringName, output: String) -> Er
 				finish.resource_name = "%s_Finish_%02d" % [asset_name, finishes.size()]
 			finishes[material] = finish
 	var ground := Vector3(0, ground_y, 0)
+	if road:
+		var road_result := _export_road_parts(vehicle, parts, wheel_pivots, axis_conversion, ground, finishes, output)
+		vehicle.free()
+		return road_result
 	var result := _write_glb(asset_name, parts, ground, finishes, output)
 	if result == OK and not wipers.is_empty():
 		result = _export_wipers(asset_name, parts, wipers, ground, finishes, output)
 	vehicle.free()
 	return result
+
+
+func _export_road_parts(vehicle: Node3D, parts: Array[Dictionary], wheel_pivots: Dictionary[Node3D, String],
+		axes: Transform3D, ground: Vector3, finishes: Dictionary[Material, StandardMaterial3D], output: String) -> Error:
+	if wheel_pivots.size() != 4:
+		return ERR_INVALID_DATA
+	var by_part: Dictionary[String, Array] = {"Body": []}
+	for name: String in wheel_pivots.values():
+		by_part[name] = []
+	for part: Dictionary in parts:
+		if part.wiper < 0:
+			by_part[part.wheel].append(part)
+	var body: Array[Dictionary] = []
+	body.assign(by_part["Body"])
+	var result := _write_glb("Body", body, ground, finishes, output)
+	if result != OK:
+		return result
+	var wheel_records := {}
+	for pivot: Node3D in wheel_pivots:
+		var name: String = wheel_pivots[pivot]
+		var wheel: Array[Dictionary] = []
+		wheel.assign(by_part[name])
+		var center := axes * pivot.position
+		result = _write_glb(name, wheel, center, finishes, output)
+		if result != OK:
+			return result
+		wheel_records[name] = {"pivot_gltf_m": [center.x, center.y - ground.y, center.z],
+			"radius_m": vehicle.get("wheel_radius")}
+	var record := FileAccess.open(output.path_join("wagonr-road.json"), FileAccess.WRITE)
+	if record == null:
+		return FileAccess.get_open_error()
+	record.store_string(JSON.stringify({"wheels": wheel_records, "ground_y": ground.y}, "\t") + "\n")
+	return record.get_error()
 
 
 func _write_glb(asset_name: String, parts: Array[Dictionary], origin: Vector3,
@@ -135,10 +182,14 @@ func _export_wipers(asset_name: String, parts: Array[Dictionary], wipers: Array[
 
 
 func _collect_visible_parts(node: Node3D, parent: Transform3D, parts: Array[Dictionary],
-		wipers: Array[Dictionary], wiper_index: int = -1) -> void:
+		wipers: Array[Dictionary], wheel_pivots: Dictionary[Node3D, String], road: bool,
+		wiper_index: int = -1, wheel: String = "Body") -> void:
 	# The Windows meter renders the readout at runtime.
 	if not node.visible or node.has_meta(&"fare_preview"):
 		return
+	if node.has_meta(&"road_instrument_preview") or (road and node.name == &"SpeedometerNeedle"):
+		return
+	wheel = wheel_pivots.get(node, wheel)
 	var transform := parent * node.transform
 	if node.has_meta(&"wiper_axis"):
 		wiper_index = wipers.size()
@@ -156,10 +207,11 @@ func _collect_visible_parts(node: Node3D, parent: Transform3D, parts: Array[Dict
 				"material": visual.get_active_material(surface_index),
 				"transform": transform,
 				"wiper": wiper_index,
+				"wheel": wheel,
 			})
 	for child: Node in node.get_children():
 		if child is Node3D:
-			_collect_visible_parts(child, transform, parts, wipers, wiper_index)
+			_collect_visible_parts(child, transform, parts, wipers, wheel_pivots, road, wiper_index, wheel)
 
 
 func _combine_parts(asset_name: String, parts: Array[Dictionary], origin: Vector3,

@@ -1,0 +1,149 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:46:21 | INFO: Data are loaded, start creating Blender stuff
+00:46:21 | INFO: Blender create Mesh node FrontWheel
+00:46:21 | INFO: glTF import finished in 0.05s
+00:46:21 | INFO: Data are loaded, start creating Blender stuff
+00:46:21 | INFO: Blender create Mesh node RearWheel
+00:46:21 | INFO: glTF import finished in 0.04s
+00:46:21 | INFO: Data are loaded, start creating Blender stuff
+00:46:21 | INFO: Blender create Mesh node Body
+00:46:21 | INFO: glTF import finished in 0.30s
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py:20: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+00:46:22 | INFO: Starting glTF 2.0 export
+00:46:22 | INFO: Extracting primitive: Body
+00:46:22 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | INFO: Primitives created: 1
+00:46:23 | INFO: Extracting primitive: Cylinder.001
+00:46:23 | INFO: Primitives created: 1
+00:46:23 | INFO: Extracting primitive: Cylinder
+00:46:23 | INFO: Primitives created: 1
+00:46:23 | INFO: Extracting primitive: Left instrument wing | turn neutral and high-beam pilot lenses
+00:46:23 | INFO: Primitives created: 2
+00:46:23 | INFO: Extracting primitive: Right instrument wing | main switch legend
+00:46:23 | INFO: Primitives created: 2
+00:46:23 | INFO: Extracting primitive: Speedometer | original-style square 140 km/h face
+00:46:23 | INFO: Primitives created: 2
+00:46:23 | INFO: Extracting primitive: FrontWheel
+00:46:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | INFO: Primitives created: 2
+00:46:23 | INFO: Extracting primitive: RearWheel
+00:46:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | INFO: Primitives created: 2
+00:46:23 | INFO: Finished glTF 2.0 export in 1.1931769847869873 s
+
+00:46:23 | INFO: Starting glTF 2.0 export
+00:46:23 | INFO: Extracting primitive: FrontWheel
+00:46:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | INFO: Primitives created: 2
+00:46:23 | INFO: Finished glTF 2.0 export in 0.05858349800109863 s
+
+00:46:23 | INFO: Starting glTF 2.0 export
+00:46:23 | INFO: Extracting primitive: RearWheel
+00:46:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:23 | INFO: Primitives created: 2
+00:46:23 | INFO: Finished glTF 2.0 export in 0.04999208450317383 s
+
+00:46:23 | INFO: Starting glTF 2.0 export
+00:46:23 | INFO: Extracting primitive: Body
+00:46:24 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+00:46:24 | INFO: Primitives created: 1
+00:46:24 | INFO: Extracting primitive: Cylinder.001
+00:46:24 | INFO: Primitives created: 1
+00:46:24 | INFO: Extracting primitive: Cylinder
+00:46:24 | INFO: Primitives created: 1
+00:46:24 | INFO: Extracting primitive: Left instrument wing | turn neutral and high-beam pilot lenses
+00:46:24 | INFO: Primitives created: 2
+00:46:24 | INFO: Extracting primitive: Right instrument wing | main switch legend
+00:46:24 | INFO: Primitives created: 2
+00:46:24 | INFO: Extracting primitive: Speedometer | original-style square 140 km/h face
+00:46:24 | INFO: Primitives created: 2
+00:46:24 | INFO: Finished glTF 2.0 export in 0.25477027893066406 s
+00:19.047  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\images\after-front.png'
+00:19.688  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\images\after-rear.png'
+00:20.766  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\images\after-side.png'
+00:21.219  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\images\after-cockpit.png'
+00:22.110  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\images\after-exploded.png'
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py:260: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+00:39.422  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\images\after-painted-detail.png'
+
+Info: Saved as "Vehicle.blend"
+00:46:51 | INFO: Data are loaded, start creating Blender stuff
+00:46:51 | INFO: Blender create Mesh node FrontWheel
+00:46:51 | INFO: glTF import finished in 0.05s
+00:46:51 | INFO: Data are loaded, start creating Blender stuff
+00:46:51 | INFO: Blender create Mesh node RearWheel
+00:46:51 | INFO: glTF import finished in 0.04s
+00:46:51 | INFO: Data are loaded, start creating Blender stuff
+00:46:51 | INFO: Blender create Mesh node Body
+00:46:51 | INFO: glTF import finished in 0.43s
+00:46:51 | INFO: Starting glTF 2.0 export
+00:46:51 | INFO: Extracting primitive: Body
+00:46:52 | INFO: Primitives created: 6
+00:46:52 | INFO: Extracting primitive: Cylinder
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cylinder.001
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cylinder.002
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cylinder.004
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cylinder.003
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Cylinder.005
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: Press-steel chain case | enamelled drive-side shell
+00:46:52 | INFO: Primitives created: 2
+00:46:52 | INFO: Extracting primitive: FrontWheel
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Extracting primitive: RearWheel
+00:46:52 | INFO: Primitives created: 1
+00:46:52 | INFO: Finished glTF 2.0 export in 1.0957982540130615 s
+
+00:46:52 | INFO: Starting glTF 2.0 export
+00:46:53 | INFO: Extracting primitive: Body
+00:46:53 | INFO: Primitives created: 6
+00:46:53 | INFO: Extracting primitive: Cylinder
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Cylinder.001
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Cylinder.002
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Cylinder.004
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Cylinder.003
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Cylinder.005
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Extracting primitive: Press-steel chain case | enamelled drive-side shell
+00:46:53 | INFO: Primitives created: 2
+00:46:53 | INFO: Finished glTF 2.0 export in 0.29949212074279785 s
+
+00:46:53 | INFO: Starting glTF 2.0 export
+00:46:53 | INFO: Extracting primitive: RearWheel
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Finished glTF 2.0 export in 0.03131866455078125 s
+
+00:46:53 | INFO: Starting glTF 2.0 export
+00:46:53 | INFO: Extracting primitive: FrontWheel
+00:46:53 | INFO: Primitives created: 1
+00:46:53 | INFO: Finished glTF 2.0 export in 0.03908514976501465 s
+00:45.500  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\images\after-front.png'
+00:45.875  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\images\after-rear.png'
+00:46.594  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\images\after-side.png'
+00:46.813  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\images\after-cockpit.png'
+00:47.688  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\images\after-exploded.png'
+00:59.563  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\images\after-painted-detail.png'
+
+Info: Saved as "Vehicle.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

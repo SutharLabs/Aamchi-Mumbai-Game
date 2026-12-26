@@ -142,12 +142,12 @@ URanwarFareMeterDisplayComponent::URanwarFareMeterDisplayComponent()
     SegmentMesh = Cube.Object;
 }
 
-void URanwarFareMeterDisplayComponent::Configure(UStaticMeshComponent& Body, bool bRickshaw)
+void URanwarFareMeterDisplayComponent::Configure(UStaticMeshComponent& Body, bool bRickshaw, bool bStockTaxiBody)
 {
     const UStaticMesh* Mesh = Body.GetStaticMesh();
     const TCHAR* ExpectedBody = bRickshaw ? TEXT("/Game/Ranwar/Vehicles/Rickshaw.Rickshaw")
         : TEXT("/Game/Ranwar/Vehicles/Hatchback.Hatchback");
-    if (!Mesh || Mesh->GetPathName() != ExpectedBody || Body.GetOwner() != GetOwner())
+    if (!Mesh || (!bStockTaxiBody && Mesh->GetPathName() != ExpectedBody) || Body.GetOwner() != GetOwner())
     {
         ClearDisplay();
         return;

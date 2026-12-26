@@ -1,0 +1,42 @@
+{
+  "original_triangles": 24259,
+  "revised_triangles_before_modifiers": 33651,
+  "new_objects": {
+    "Cluster gasket screw.001": 92,
+    "Rear wheel valve | grommet": 92,
+    "Rear wheel valve | threaded stem": 92,
+    "Rear wheel valve | dust cap": 92,
+    "Front wheel valve | threaded stem": 92,
+    "Left indicator | amber lens ribs": 1248,
+    "Digital speedometer | segmented LCD face": 284,
+    "Front wheel valve | grommet": 92,
+    "Right indicator | amber lens ribs": 1248,
+    "Halogen headlamp | swept lens and fluted reflector": 3744,
+    "Tail unit | recessed ruby lens": 1560,
+    "Analogue tachometer | numbered left dial": 572,
+    "Cluster gasket screw": 92,
+    "Front wheel valve | dust cap": 92
+  },
+  "mounts_blender_m": {
+    "FrontWheel mount": [
+      0.6500399708747864,
+      6.500002928078175e-05,
+      0.3023970127105713
+    ],
+    "RearWheel mount": [
+      -0.6786230206489563,
+      0.0,
+      0.303072988986969
+    ],
+    "Fork mount": [
+      0.318448007106781,
+      0.000737000023946166,
+      0.957298994064331
+    ],
+    "Body mount": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

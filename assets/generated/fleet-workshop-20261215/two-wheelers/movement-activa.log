@@ -1,0 +1,21 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+01:09:50 | INFO: Data are loaded, start creating Blender stuff
+01:09:50 | INFO: Blender create Mesh node Body_Mesh
+01:09:52 | INFO: Blender create Mesh node FrontWheel_Mesh
+01:09:53 | INFO: Blender create Mesh node RearWheel_Mesh
+01:09:53 | INFO: Blender create Mesh node Seat_Mesh
+01:09:53 | INFO: Blender create Mesh node Steer_Mesh
+01:09:53 | INFO: Blender create Mesh node Cylinder.005
+01:09:53 | INFO: Blender create Mesh node Cylinder.003
+01:09:53 | INFO: Blender create Mesh node Cylinder.004
+01:09:53 | INFO: Blender create Mesh node Cylinder.002
+01:09:53 | INFO: Blender create Mesh node Cylinder
+01:09:53 | INFO: Blender create Mesh node Cylinder.001
+01:09:53 | INFO: Blender create Mesh node Left switch | high and low beam markings
+01:09:53 | INFO: Blender create Mesh node Right switch | combined red engine stop and starter rocker
+01:09:54 | INFO: glTF import finished in 3.34s
+MOVEMENT mumbai-honda-activa-6g 3 checks passed
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,104 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:55:03 | INFO: Data are loaded, start creating Blender stuff
+00:55:03 | INFO: Blender create Mesh node Body_Mesh
+00:55:05 | INFO: Blender create Mesh node FrontWheel_Mesh
+00:55:05 | INFO: Blender create Mesh node RearWheel_Mesh
+00:55:05 | INFO: Blender create Mesh node Seat_Mesh
+00:55:05 | INFO: Blender create Mesh node Steer_Mesh
+00:55:05 | INFO: glTF import finished in 2.28s
+00:30.563  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\01-proportion.png'
+00:31.266  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\02-front-assembly.png'
+00:31.907  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\03-front-wheel.png'
+00:32.532  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\04-rider-controls.png'
+00:33.594  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\05-formed-panel.png'
+00:34.485  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\06-seat-and-access.png'
+00:36.157  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\07-rear-wheel.png'
+00:37.422  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\08-rear-assembly.png'
+00:38.594  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\09-lower-assembly.png'
+00:39.766  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\iterations\source\10-fit-and-clearance.png'
+00:55:20 | INFO: Data are loaded, start creating Blender stuff
+00:55:20 | INFO: Blender create Mesh node FrontWheel
+00:55:20 | INFO: glTF import finished in 0.02s
+00:55:20 | INFO: Data are loaded, start creating Blender stuff
+00:55:20 | INFO: Blender create Mesh node RearWheel
+00:55:20 | INFO: glTF import finished in 0.03s
+00:55:20 | INFO: Data are loaded, start creating Blender stuff
+00:55:20 | INFO: Blender create Mesh node Fork
+00:55:20 | INFO: glTF import finished in 0.06s
+00:55:20 | INFO: Data are loaded, start creating Blender stuff
+00:55:20 | INFO: Blender create Mesh node Body
+00:55:20 | INFO: glTF import finished in 0.15s
+00:41.063  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\01-proportion.png'
+00:41.547  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\02-front-assembly.png'
+00:41.875  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\03-front-wheel.png'
+00:42.328  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\04-rider-controls.png'
+00:42.938  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\05-formed-panel.png'
+00:43.485  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\06-seat-and-access.png'
+00:44.125  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\07-rear-wheel.png'
+00:44.657  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\08-rear-assembly.png'
+00:45.250  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\09-lower-assembly.png'
+00:45.750  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\iterations\source\10-fit-and-clearance.png'
+00:55:26 | INFO: Data are loaded, start creating Blender stuff
+00:55:26 | INFO: Blender create Mesh node FrontWheel
+00:55:26 | INFO: glTF import finished in 0.10s
+00:55:26 | INFO: Data are loaded, start creating Blender stuff
+00:55:26 | INFO: Blender create Mesh node RearWheel
+00:55:26 | INFO: glTF import finished in 0.12s
+00:55:26 | INFO: Data are loaded, start creating Blender stuff
+00:55:26 | INFO: Blender create Mesh node Fork
+00:55:26 | INFO: glTF import finished in 0.13s
+00:55:26 | INFO: Data are loaded, start creating Blender stuff
+00:55:26 | INFO: Blender create Mesh node Body
+00:55:27 | INFO: glTF import finished in 0.38s
+00:48.375  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\01-proportion.png'
+00:49.250  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\02-front-assembly.png'
+00:49.782  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\03-front-wheel.png'
+00:50.328  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\04-rider-controls.png'
+00:51.047  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\05-formed-panel.png'
+00:51.641  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\06-seat-and-access.png'
+00:53.016  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\07-rear-wheel.png'
+00:54.125  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\08-rear-assembly.png'
+00:55.094  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\09-lower-assembly.png'
+00:55.953  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\iterations\source\10-fit-and-clearance.png'
+00:55:37 | INFO: Data are loaded, start creating Blender stuff
+00:55:37 | INFO: Blender create Mesh node FrontWheel
+00:55:37 | INFO: glTF import finished in 0.06s
+00:55:37 | INFO: Data are loaded, start creating Blender stuff
+00:55:37 | INFO: Blender create Mesh node RearWheel
+00:55:37 | INFO: glTF import finished in 0.06s
+00:55:37 | INFO: Data are loaded, start creating Blender stuff
+00:55:37 | INFO: Blender create Mesh node Body
+00:55:38 | INFO: glTF import finished in 0.45s
+00:59.078  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\01-proportion.png'
+00:59.516  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\02-front-assembly.png'
+00:59.907  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\03-front-wheel.png'
+01:00.360  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\04-rider-controls.png'
+01:01.188  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\05-formed-panel.png'
+01:01.735  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\06-seat-and-access.png'
+01:02.891  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\07-rear-wheel.png'
+01:03.813  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\08-rear-assembly.png'
+01:04.938  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\09-lower-assembly.png'
+01:05.657  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\yamaha-rx100\iterations\source\10-fit-and-clearance.png'
+00:55:49 | INFO: Data are loaded, start creating Blender stuff
+00:55:49 | INFO: Blender create Mesh node FrontWheel
+00:55:49 | INFO: glTF import finished in 0.14s
+00:55:49 | INFO: Data are loaded, start creating Blender stuff
+00:55:49 | INFO: Blender create Mesh node RearWheel
+00:55:49 | INFO: glTF import finished in 0.05s
+00:55:49 | INFO: Data are loaded, start creating Blender stuff
+00:55:49 | INFO: Blender create Mesh node Body
+00:55:50 | INFO: glTF import finished in 0.72s
+01:11.438  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\01-proportion.png'
+01:12.219  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\02-front-assembly.png'
+01:12.578  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\03-front-wheel.png'
+01:13.407  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\04-rider-controls.png'
+01:14.641  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\05-formed-panel.png'
+01:15.407  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\06-seat-and-access.png'
+01:16.875  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\07-rear-wheel.png'
+01:17.703  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\08-rear-assembly.png'
+01:18.469  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\09-lower-assembly.png'
+01:19.110  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\indian-bicycle\iterations\source\10-fit-and-clearance.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

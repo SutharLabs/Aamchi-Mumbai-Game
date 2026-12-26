@@ -1,0 +1,17 @@
+[
+  {
+    "operation": "Bone: Steer",
+    "part_displacement_m": 0.054492,
+    "static_displacement_m": 0.0
+  },
+  {
+    "operation": "Bone: FrontWheel",
+    "part_displacement_m": 0.027579,
+    "static_displacement_m": 0.0
+  },
+  {
+    "operation": "Bone: RearWheel",
+    "part_displacement_m": 0.023105,
+    "static_displacement_m": 0.0
+  }
+]

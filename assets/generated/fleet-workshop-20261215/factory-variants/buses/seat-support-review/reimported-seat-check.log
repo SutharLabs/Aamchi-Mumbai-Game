@@ -1,0 +1,861 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+10:56:31 | INFO: Data are loaded, start creating Blender stuff
+10:56:31 | INFO: Blender create Mesh node BestBusBody2
+10:56:31 | INFO: Blender create Mesh node BestBusDoorFront2
+10:56:31 | INFO: Blender create Mesh node BestBusDoorRear2
+10:56:31 | INFO: Blender create Mesh node Angled tyre valve and cap
+10:56:31 | INFO: Blender create Mesh node BestBusWheelFrontLeft2
+10:56:31 | INFO: Blender create Mesh node Cylinder.050
+10:56:31 | INFO: Blender create Mesh node Angled tyre valve and cap.001
+10:56:31 | INFO: Blender create Mesh node BestBusWheelFrontRight2
+10:56:31 | INFO: Blender create Mesh node Cylinder.051
+10:56:31 | INFO: Blender create Mesh node Angled tyre valve and cap.002
+10:56:31 | INFO: Blender create Mesh node BestBusWheelRearLeft2
+10:56:31 | INFO: Blender create Mesh node Cylinder.052
+10:56:31 | INFO: Blender create Mesh node Angled tyre valve and cap.003
+10:56:31 | INFO: Blender create Mesh node BestBusWheelRearRight2
+10:56:31 | INFO: Blender create Mesh node Cylinder.053
+10:56:31 | INFO: Blender create Mesh node BestBusWiperLeft2
+10:56:31 | INFO: Blender create Mesh node BestBusWiperRight2
+10:56:31 | INFO: Blender create Mesh node Cube.034
+10:56:31 | INFO: Blender create Mesh node Cube.035
+10:56:31 | INFO: Blender create Mesh node Closed cabin housing - BestBusWheelFrontLeft
+10:56:31 | INFO: Blender create Mesh node Closed cabin housing - BestBusWheelFrontRight
+10:56:31 | INFO: Blender create Mesh node Closed cabin housing - BestBusWheelRearLeft
+10:56:32 | INFO: Blender create Mesh node Closed cabin housing - BestBusWheelRearRight
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.001
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.002
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.003
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.004
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.005
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.006
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.007
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.008
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.009
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.010
+10:56:32 | INFO: Blender create Mesh node Bench cover raised welt.011
+10:56:32 | INFO: Blender create Mesh node Cube.023
+10:56:32 | INFO: Blender create Mesh node Cube.024
+10:56:32 | INFO: Blender create Mesh node Cylinder.046
+10:56:32 | INFO: Blender create Mesh node Cylinder.047
+10:56:32 | INFO: Blender create Mesh node Cylinder.048
+10:56:32 | INFO: Blender create Mesh node Cylinder.049
+10:56:32 | INFO: Blender create Mesh node Cylinder
+10:56:32 | INFO: Blender create Mesh node Cylinder.001
+10:56:32 | INFO: Blender create Mesh node Cylinder.002
+10:56:32 | INFO: Blender create Mesh node Cylinder.003
+10:56:32 | INFO: Blender create Mesh node Cylinder.004
+10:56:32 | INFO: Blender create Mesh node Cylinder.005
+10:56:32 | INFO: Blender create Mesh node Cylinder.020
+10:56:32 | INFO: Blender create Mesh node Cylinder.021
+10:56:32 | INFO: Blender create Mesh node Cylinder.022
+10:56:32 | INFO: Blender create Mesh node Cylinder.023
+10:56:32 | INFO: Blender create Mesh node Cylinder.024
+10:56:32 | INFO: Blender create Mesh node Cylinder.025
+10:56:32 | INFO: Blender create Mesh node Cube
+10:56:32 | INFO: Blender create Mesh node Cube.001
+10:56:32 | INFO: Blender create Mesh node Cube.002
+10:56:32 | INFO: Blender create Mesh node Cube.010
+10:56:32 | INFO: Blender create Mesh node Cube.011
+10:56:32 | INFO: Blender create Mesh node Cube.012
+10:56:32 | INFO: Blender create Mesh node Cube.003
+10:56:32 | INFO: Blender create Mesh node Cube.004
+10:56:32 | INFO: Blender create Mesh node Cube.005
+10:56:32 | INFO: Blender create Mesh node Cube.006
+10:56:32 | INFO: Blender create Mesh node Cube.007
+10:56:32 | INFO: Blender create Mesh node Cube.008
+10:56:32 | INFO: Blender create Mesh node Cube.009
+10:56:32 | INFO: Blender create Mesh node Cube.013
+10:56:32 | INFO: Blender create Mesh node Cube.014
+10:56:32 | INFO: Blender create Mesh node Cube.015
+10:56:32 | INFO: Blender create Mesh node Cube.016
+10:56:32 | INFO: Blender create Mesh node Cube.017
+10:56:32 | INFO: Blender create Mesh node Cube.018
+10:56:32 | INFO: Blender create Mesh node Cube.019
+10:56:32 | INFO: Blender create Mesh node Cube.020
+10:56:32 | INFO: Blender create Mesh node Cube.021
+10:56:32 | INFO: Blender create Mesh node Cube.022
+10:56:32 | INFO: Blender create Mesh node Cylinder.040
+10:56:32 | INFO: Blender create Mesh node Cylinder.041
+10:56:32 | INFO: Blender create Mesh node Cylinder.042
+10:56:32 | INFO: Blender create Mesh node Cylinder.043
+10:56:32 | INFO: Blender create Mesh node Cylinder.044
+10:56:32 | INFO: Blender create Mesh node Cylinder.045
+10:56:32 | INFO: Blender create Mesh node Cylinder.006
+10:56:32 | INFO: Blender create Mesh node Cylinder.007
+10:56:32 | INFO: Blender create Mesh node Cylinder.008
+10:56:32 | INFO: Blender create Mesh node Cylinder.009
+10:56:32 | INFO: Blender create Mesh node Cylinder.010
+10:56:32 | INFO: Blender create Mesh node Cylinder.011
+10:56:32 | INFO: Blender create Mesh node Cylinder.012
+10:56:32 | INFO: Blender create Mesh node Cylinder.013
+10:56:32 | INFO: Blender create Mesh node Cylinder.014
+10:56:32 | INFO: Blender create Mesh node Cylinder.015
+10:56:32 | INFO: Blender create Mesh node Cylinder.016
+10:56:32 | INFO: Blender create Mesh node Cylinder.017
+10:56:32 | INFO: Blender create Mesh node Cylinder.018
+10:56:32 | INFO: Blender create Mesh node Cylinder.019
+10:56:32 | INFO: Blender create Mesh node Cylinder.026
+10:56:32 | INFO: Blender create Mesh node Cylinder.027
+10:56:32 | INFO: Blender create Mesh node Cylinder.028
+10:56:32 | INFO: Blender create Mesh node Cylinder.029
+10:56:32 | INFO: Blender create Mesh node Cylinder.030
+10:56:32 | INFO: Blender create Mesh node Cylinder.031
+10:56:32 | INFO: Blender create Mesh node Cylinder.032
+10:56:32 | INFO: Blender create Mesh node Cylinder.033
+10:56:32 | INFO: Blender create Mesh node Cylinder.034
+10:56:32 | INFO: Blender create Mesh node Cylinder.035
+10:56:32 | INFO: Blender create Mesh node Cylinder.036
+10:56:32 | INFO: Blender create Mesh node Cylinder.037
+10:56:32 | INFO: Blender create Mesh node Cylinder.038
+10:56:32 | INFO: Blender create Mesh node Cylinder.039
+10:56:32 | INFO: Blender create Mesh node Cube.033
+10:56:32 | INFO: Blender create Mesh node MUTP moulded lower apron edge
+10:56:32 | INFO: Blender create Mesh node MUTP moulded lower apron edge.001
+10:56:32 | INFO: Blender create Mesh node Cube.025
+10:56:32 | INFO: Blender create Mesh node Cube.027
+10:56:32 | INFO: Blender create Mesh node Cube.029
+10:56:32 | INFO: Blender create Mesh node Cube.031
+10:56:32 | INFO: Blender create Mesh node Cube.026
+10:56:32 | INFO: Blender create Mesh node Cube.028
+10:56:32 | INFO: Blender create Mesh node Cube.030
+10:56:32 | INFO: Blender create Mesh node Cube.032
+10:56:32 | INFO: glTF import finished in 1.07s
+classic-single reimported GLB supports 57
+10:56:32 | INFO: Data are loaded, start creating Blender stuff
+10:56:32 | INFO: Blender create Mesh node BestDoubleDeckerBody2
+10:56:33 | INFO: Blender create Mesh node Angled tyre valve and cap
+10:56:33 | INFO: Blender create Mesh node BestDoubleDeckerWheelFrontLeft2
+10:56:33 | INFO: Blender create Mesh node Cylinder.060
+10:56:33 | INFO: Blender create Mesh node Angled tyre valve and cap.001
+10:56:33 | INFO: Blender create Mesh node BestDoubleDeckerWheelFrontRight2
+10:56:33 | INFO: Blender create Mesh node Cylinder.061
+10:56:33 | INFO: Blender create Mesh node Angled tyre valve and cap.002
+10:56:33 | INFO: Blender create Mesh node BestDoubleDeckerWheelRearLeft2
+10:56:33 | INFO: Blender create Mesh node Cylinder.062
+10:56:33 | INFO: Blender create Mesh node Angled tyre valve and cap.003
+10:56:33 | INFO: Blender create Mesh node BestDoubleDeckerWheelRearRight2
+10:56:33 | INFO: Blender create Mesh node Cylinder.063
+10:56:33 | INFO: Blender create Mesh node BestDoubleDeckerWiperLeft2
+10:56:33 | INFO: Blender create Mesh node BestDoubleDeckerWiperRight2
+10:56:33 | INFO: Blender create Mesh node Closed cabin housing - BestDoubleDeckerWheelFrontLeft
+10:56:33 | INFO: Blender create Mesh node Closed cabin housing - BestDoubleDeckerWheelFrontRight
+10:56:33 | INFO: Blender create Mesh node Closed cabin housing - BestDoubleDeckerWheelRearLeft
+10:56:33 | INFO: Blender create Mesh node Closed cabin housing - BestDoubleDeckerWheelRearRight
+10:56:33 | INFO: Blender create Mesh node Cylinder.058
+10:56:33 | INFO: Blender create Mesh node Cylinder.059
+10:56:33 | INFO: Blender create Mesh node Cube.028
+10:56:33 | INFO: Blender create Mesh node Cylinder.038
+10:56:33 | INFO: Blender create Mesh node Cylinder.039
+10:56:33 | INFO: Blender create Mesh node Cylinder.040
+10:56:33 | INFO: Blender create Mesh node Cylinder.041
+10:56:33 | INFO: Blender create Mesh node Cylinder.042
+10:56:33 | INFO: Blender create Mesh node Cylinder.043
+10:56:33 | INFO: Blender create Mesh node Cylinder.044
+10:56:33 | INFO: Blender create Mesh node Cylinder.045
+10:56:33 | INFO: Blender create Mesh node Cylinder.046
+10:56:33 | INFO: Blender create Mesh node Cylinder.047
+10:56:33 | INFO: Blender create Mesh node Cylinder.048
+10:56:33 | INFO: Blender create Mesh node Cylinder.049
+10:56:33 | INFO: Blender create Mesh node Cylinder.050
+10:56:33 | INFO: Blender create Mesh node Cylinder.051
+10:56:33 | INFO: Blender create Mesh node Cylinder.052
+10:56:33 | INFO: Blender create Mesh node Cylinder.053
+10:56:33 | INFO: Blender create Mesh node Cylinder.054
+10:56:33 | INFO: Blender create Mesh node Cylinder.055
+10:56:33 | INFO: Blender create Mesh node Cylinder.056
+10:56:33 | INFO: Blender create Mesh node Cylinder.057
+10:56:33 | INFO: Blender create Mesh node Cube
+10:56:33 | INFO: Blender create Mesh node Cube.001
+10:56:33 | INFO: Blender create Mesh node Cube.002
+10:56:33 | INFO: Blender create Mesh node Cube.003
+10:56:33 | INFO: Blender create Mesh node Cube.004
+10:56:33 | INFO: Blender create Mesh node Cube.005
+10:56:33 | INFO: Blender create Mesh node Cube.006
+10:56:33 | INFO: Blender create Mesh node Cube.007
+10:56:33 | INFO: Blender create Mesh node Cube.008
+10:56:33 | INFO: Blender create Mesh node Cube.009
+10:56:33 | INFO: Blender create Mesh node Cylinder
+10:56:33 | INFO: Blender create Mesh node Cylinder.001
+10:56:33 | INFO: Blender create Mesh node Cylinder.002
+10:56:33 | INFO: Blender create Mesh node Cylinder.003
+10:56:33 | INFO: Blender create Mesh node Cylinder.004
+10:56:33 | INFO: Blender create Mesh node Cylinder.005
+10:56:33 | INFO: Blender create Mesh node Cylinder.006
+10:56:33 | INFO: Blender create Mesh node Cylinder.007
+10:56:33 | INFO: Blender create Mesh node Cylinder.008
+10:56:33 | INFO: Blender create Mesh node Cylinder.009
+10:56:33 | INFO: Blender create Mesh node Cylinder.010
+10:56:33 | INFO: Blender create Mesh node Cylinder.011
+10:56:33 | INFO: Blender create Mesh node Cylinder.012
+10:56:33 | INFO: Blender create Mesh node Cylinder.013
+10:56:33 | INFO: Blender create Mesh node Cylinder.014
+10:56:33 | INFO: Blender create Mesh node Cylinder.015
+10:56:33 | INFO: Blender create Mesh node Cylinder.016
+10:56:33 | INFO: Blender create Mesh node Cylinder.017
+10:56:33 | INFO: Blender create Mesh node Cylinder.018
+10:56:33 | INFO: Blender create Mesh node Cylinder.019
+10:56:33 | INFO: Blender create Mesh node Cylinder.020
+10:56:33 | INFO: Blender create Mesh node Cylinder.021
+10:56:33 | INFO: Blender create Mesh node Cylinder.022
+10:56:33 | INFO: Blender create Mesh node Cylinder.023
+10:56:33 | INFO: Blender create Mesh node Cylinder.024
+10:56:33 | INFO: Blender create Mesh node Cylinder.025
+10:56:33 | INFO: Blender create Mesh node Cylinder.026
+10:56:33 | INFO: Blender create Mesh node Cylinder.027
+10:56:33 | INFO: Blender create Mesh node Cylinder.028
+10:56:33 | INFO: Blender create Mesh node Cylinder.029
+10:56:33 | INFO: Blender create Mesh node Cylinder.030
+10:56:33 | INFO: Blender create Mesh node Cylinder.031
+10:56:33 | INFO: Blender create Mesh node Cylinder.032
+10:56:33 | INFO: Blender create Mesh node Cylinder.033
+10:56:33 | INFO: Blender create Mesh node Cylinder.034
+10:56:33 | INFO: Blender create Mesh node Cylinder.035
+10:56:33 | INFO: Blender create Mesh node Cylinder.036
+10:56:33 | INFO: Blender create Mesh node Cylinder.037
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.001
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.002
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.003
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.004
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.005
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.006
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.007
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.008
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.009
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.010
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.011
+10:56:33 | INFO: Blender create Mesh node Upper seat back welt.012
+10:56:33 | INFO: Blender create Mesh node Cube.010
+10:56:33 | INFO: Blender create Mesh node Cube.011
+10:56:33 | INFO: Blender create Mesh node Cube.012
+10:56:33 | INFO: Blender create Mesh node Cube.013
+10:56:33 | INFO: Blender create Mesh node Cube.014
+10:56:33 | INFO: Blender create Mesh node Cube.015
+10:56:33 | INFO: Blender create Mesh node Cube.016
+10:56:33 | INFO: Blender create Mesh node Cube.017
+10:56:33 | INFO: Blender create Mesh node Cube.018
+10:56:33 | INFO: Blender create Mesh node Cube.019
+10:56:33 | INFO: Blender create Mesh node Cube.020
+10:56:33 | INFO: Blender create Mesh node Cube.021
+10:56:33 | INFO: Blender create Mesh node Cube.022
+10:56:33 | INFO: Blender create Mesh node Cube.023
+10:56:33 | INFO: Blender create Mesh node Cube.024
+10:56:34 | INFO: Blender create Mesh node Cube.025
+10:56:34 | INFO: Blender create Mesh node Cube.026
+10:56:34 | INFO: Blender create Mesh node Cube.027
+10:56:34 | INFO: Blender create Mesh node Cube.029
+10:56:34 | INFO: Blender create Mesh node Cube.030
+10:56:34 | INFO: Blender create Mesh node Platform entrance grab tube
+10:56:34 | INFO: glTF import finished in 1.22s
+classic-double reimported GLB supports 97
+10:56:34 | INFO: Data are loaded, start creating Blender stuff
+10:56:34 | INFO: Blender create Mesh node A-211 AC
+10:56:34 | INFO: Blender create Mesh node A-211 BANDRA
+10:56:34 | INFO: Blender create Mesh node A-211 BANDRA STN (W)
+10:56:34 | INFO: Blender create Mesh node Aerodynamic crimson cant rail.003
+10:56:34 | INFO: Blender create Mesh node Aerodynamic crimson cant rail.001
+10:56:34 | INFO: Blender create Mesh node BEST
+10:56:34 | INFO: Blender create Mesh node BEST  ELECTRIC  AC
+10:56:34 | INFO: Blender create Mesh node BEST  ELECTRIC  AC.001
+10:56:34 | INFO: Blender create Mesh node BEST.001
+10:56:34 | INFO: Blender create Mesh node BEST.002
+10:56:34 | INFO: Blender create Mesh node Bonded glass bottom frit.003
+10:56:34 | INFO: Blender create Mesh node Bonded glass bottom frit.001
+10:56:34 | INFO: Blender create Mesh node Bonded glass top frit.003
+10:56:34 | INFO: Blender create Mesh node Bonded glass top frit.001
+10:56:34 | INFO: Blender create Mesh node Cube.174
+10:56:34 | INFO: Blender create Mesh node Cube.175
+10:56:34 | INFO: Blender create Mesh node Cube.176
+10:56:34 | INFO: Blender create Mesh node Cube.177
+10:56:34 | INFO: Blender create Mesh node Cube.178
+10:56:34 | INFO: Blender create Mesh node Cube.179
+10:56:34 | INFO: Blender create Mesh node Cube.181
+10:56:34 | INFO: Blender create Mesh node Cube.182
+10:56:34 | INFO: Blender create Mesh node Cube.183
+10:56:34 | INFO: Blender create Mesh node Cube.184
+10:56:34 | INFO: Blender create Mesh node Cube.185
+10:56:34 | INFO: Blender create Mesh node Cube.186
+10:56:34 | INFO: Blender create Mesh node Cube.188
+10:56:34 | INFO: Blender create Mesh node Cube.189
+10:56:34 | INFO: Blender create Mesh node Cube.190
+10:56:34 | INFO: Blender create Mesh node Cube.191
+10:56:34 | INFO: Blender create Mesh node Cube.192
+10:56:34 | INFO: Blender create Mesh node Cube.193
+10:56:34 | INFO: Blender create Mesh node Cube.195
+10:56:34 | INFO: Blender create Mesh node Cube.196
+10:56:34 | INFO: Blender create Mesh node Cube.197
+10:56:34 | INFO: Blender create Mesh node Cube.198
+10:56:34 | INFO: Blender create Mesh node Cube.199
+10:56:34 | INFO: Blender create Mesh node Cube.200
+10:56:34 | INFO: Blender create Mesh node Cube.202
+10:56:34 | INFO: Blender create Mesh node Cube.203
+10:56:34 | INFO: Blender create Mesh node Cube.204
+10:56:34 | INFO: Blender create Mesh node Cube.205
+10:56:34 | INFO: Blender create Mesh node Cube.206
+10:56:34 | INFO: Blender create Mesh node Cube.207
+10:56:34 | INFO: Blender create Mesh node Cube.209
+10:56:34 | INFO: Blender create Mesh node Cube.210
+10:56:34 | INFO: Blender create Mesh node Cube.211
+10:56:34 | INFO: Blender create Mesh node Cube.212
+10:56:34 | INFO: Blender create Mesh node Cube.213
+10:56:34 | INFO: Blender create Mesh node Cube.214
+10:56:34 | INFO: Blender create Mesh node Cube.216
+10:56:34 | INFO: Blender create Mesh node Cube.217
+10:56:34 | INFO: Blender create Mesh node Cube.218
+10:56:34 | INFO: Blender create Mesh node Cube.219
+10:56:34 | INFO: Blender create Mesh node Cube.220
+10:56:34 | INFO: Blender create Mesh node Cube.221
+10:56:34 | INFO: Blender create Mesh node Cube.223
+10:56:34 | INFO: Blender create Mesh node Cube.224
+10:56:34 | INFO: Blender create Mesh node Cube.225
+10:56:34 | INFO: Blender create Mesh node Cube.226
+10:56:34 | INFO: Blender create Mesh node Cube.227
+10:56:34 | INFO: Blender create Mesh node Cube.228
+10:56:34 | INFO: Blender create Mesh node Cube.230
+10:56:34 | INFO: Blender create Mesh node Cube.231
+10:56:34 | INFO: Blender create Mesh node Cube.232
+10:56:34 | INFO: Blender create Mesh node Cube.233
+10:56:34 | INFO: Blender create Mesh node Cube.234
+10:56:34 | INFO: Blender create Mesh node Cube.235
+10:56:34 | INFO: Blender create Mesh node Cube.237
+10:56:34 | INFO: Blender create Mesh node Cube.238
+10:56:34 | INFO: Blender create Mesh node Cube.239
+10:56:34 | INFO: Blender create Mesh node Cube.240
+10:56:34 | INFO: Blender create Mesh node Cube.241
+10:56:34 | INFO: Blender create Mesh node Cube.242
+10:56:34 | INFO: Blender create Mesh node Cube.244
+10:56:34 | INFO: Blender create Mesh node Cube.245
+10:56:34 | INFO: Blender create Mesh node Cube.246
+10:56:34 | INFO: Blender create Mesh node Cube.247
+10:56:34 | INFO: Blender create Mesh node Cube.248
+10:56:34 | INFO: Blender create Mesh node Cube.249
+10:56:34 | INFO: Blender create Mesh node Cube.251
+10:56:34 | INFO: Blender create Mesh node Cube.252
+10:56:34 | INFO: Blender create Mesh node Cube.253
+10:56:34 | INFO: Blender create Mesh node Cube.254
+10:56:34 | INFO: Blender create Mesh node Cube.255
+10:56:34 | INFO: Blender create Mesh node Cube.256
+10:56:34 | INFO: Blender create Mesh node Cube
+10:56:34 | INFO: Blender create Mesh node Cube.154
+10:56:34 | INFO: Blender create Mesh node Cube.155
+10:56:34 | INFO: Blender create Mesh node Cube.156
+10:56:34 | INFO: Blender create Mesh node Cube.157
+10:56:34 | INFO: Blender create Mesh node Cube.022
+10:56:34 | INFO: Blender create Mesh node Cube.027
+10:56:34 | INFO: Blender create Mesh node Cube.032
+10:56:34 | INFO: Blender create Mesh node Cube.037
+10:56:34 | INFO: Blender create Mesh node Cube.042
+10:56:34 | INFO: Blender create Mesh node Cube.047
+10:56:34 | INFO: Blender create Mesh node Cube.052
+10:56:34 | INFO: Blender create Mesh node Cube.057
+10:56:34 | INFO: Blender create Mesh node Cube.062
+10:56:34 | INFO: Blender create Mesh node Cube.067
+10:56:34 | INFO: Blender create Mesh node Cube.072
+10:56:34 | INFO: Blender create Mesh node Cube.077
+10:56:34 | INFO: Blender create Mesh node Cube.082
+10:56:34 | INFO: Blender create Mesh node Cube.087
+10:56:35 | INFO: Blender create Mesh node Cube.092
+10:56:35 | INFO: Blender create Mesh node Cube.097
+10:56:35 | INFO: Blender create Mesh node Cube.102
+10:56:35 | INFO: Blender create Mesh node Cube.107
+10:56:35 | INFO: Blender create Mesh node Cube.112
+10:56:35 | INFO: Blender create Mesh node Cube.117
+10:56:35 | INFO: Blender create Mesh node Cube.122
+10:56:35 | INFO: Blender create Mesh node Cube.127
+10:56:35 | INFO: Blender create Mesh node Cube.132
+10:56:35 | INFO: Blender create Mesh node Cube.137
+10:56:35 | INFO: Blender create Mesh node Cube.158
+10:56:35 | INFO: Blender create Mesh node Cube.160
+10:56:35 | INFO: Blender create Mesh node Cube.162
+10:56:35 | INFO: Blender create Mesh node Cube.164
+10:56:35 | INFO: Blender create Mesh node Cube.166
+10:56:35 | INFO: Blender create Mesh node Cube.168
+10:56:35 | INFO: Blender create Mesh node Cube.001
+10:56:35 | INFO: Blender create Mesh node Cube.006
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.001
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.002
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.003
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.004
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.005
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.006
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.007
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.008
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.009
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.010
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.011
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.012
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.013
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.014
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.015
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.016
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.017
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.018
+10:56:35 | INFO: Blender create Mesh node Flexible overhead grip.019
+10:56:35 | INFO: Blender create Mesh node Curved headlining mesh
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot.001
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot.002
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot.003
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot.004
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot.005
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot.006
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot.007
+10:56:35 | INFO: Blender create Mesh node Grab pole with floor foot.008
+10:56:35 | INFO: Blender create Mesh node Headlining panel join
+10:56:35 | INFO: Blender create Mesh node Headlining panel join.001
+10:56:35 | INFO: Blender create Mesh node Headlining panel join.002
+10:56:35 | INFO: Blender create Mesh node Headlining panel join.003
+10:56:35 | INFO: Blender create Mesh node Headlining panel join.004
+10:56:35 | INFO: Blender create Mesh node Headlining panel join.005
+10:56:35 | INFO: Blender create Mesh node Headlining panel join.006
+10:56:35 | INFO: Blender create Mesh node Headlining panel join.007
+10:56:35 | INFO: Blender create Mesh node Cube.020
+10:56:35 | INFO: Blender create Mesh node Cube.025
+10:56:35 | INFO: Blender create Mesh node Cube.030
+10:56:35 | INFO: Blender create Mesh node Cube.035
+10:56:35 | INFO: Blender create Mesh node Cube.040
+10:56:35 | INFO: Blender create Mesh node Cube.045
+10:56:35 | INFO: Blender create Mesh node Cube.050
+10:56:35 | INFO: Blender create Mesh node Cube.055
+10:56:35 | INFO: Blender create Mesh node Cube.060
+10:56:35 | INFO: Blender create Mesh node Cube.065
+10:56:35 | INFO: Blender create Mesh node Cube.070
+10:56:35 | INFO: Blender create Mesh node Cube.075
+10:56:35 | INFO: Blender create Mesh node Cube.080
+10:56:35 | INFO: Blender create Mesh node Cube.085
+10:56:35 | INFO: Blender create Mesh node Cube.090
+10:56:35 | INFO: Blender create Mesh node Cube.095
+10:56:35 | INFO: Blender create Mesh node Cube.100
+10:56:35 | INFO: Blender create Mesh node Cube.105
+10:56:35 | INFO: Blender create Mesh node Cube.110
+10:56:35 | INFO: Blender create Mesh node Cube.115
+10:56:35 | INFO: Blender create Mesh node Cube.120
+10:56:35 | INFO: Blender create Mesh node Cube.125
+10:56:35 | INFO: Blender create Mesh node Cube.130
+10:56:35 | INFO: Blender create Mesh node Cube.135
+10:56:35 | INFO: Blender create Mesh node Cube.003
+10:56:35 | INFO: Blender create Mesh node Cube.008
+10:56:35 | INFO: Blender create Mesh node Cube.146
+10:56:35 | INFO: Blender create Mesh node Cube.147
+10:56:35 | INFO: Blender create Mesh node Cube.150
+10:56:35 | INFO: Blender create Mesh node Cube.151
+10:56:35 | INFO: Blender create Mesh node Cube.148
+10:56:35 | INFO: Blender create Mesh node Cube.149
+10:56:35 | INFO: Blender create Mesh node Cube.152
+10:56:35 | INFO: Blender create Mesh node Cube.153
+10:56:35 | INFO: Blender create Mesh node Cube.005
+10:56:35 | INFO: Blender create Mesh node Cube.010
+10:56:35 | INFO: Blender create Mesh node Cube.140
+10:56:35 | INFO: Blender create Mesh node Cube.143
+10:56:35 | INFO: Blender create Mesh node Cube.141
+10:56:35 | INFO: Blender create Mesh node Cube.142
+10:56:35 | INFO: Blender create Mesh node Cube.173
+10:56:35 | INFO: Blender create Mesh node Cube.180
+10:56:35 | INFO: Blender create Mesh node Cube.187
+10:56:35 | INFO: Blender create Mesh node Cube.194
+10:56:35 | INFO: Blender create Mesh node Cube.201
+10:56:35 | INFO: Blender create Mesh node Cube.208
+10:56:35 | INFO: Blender create Mesh node Cube.215
+10:56:35 | INFO: Blender create Mesh node Cube.222
+10:56:35 | INFO: Blender create Mesh node Cube.229
+10:56:35 | INFO: Blender create Mesh node Cube.236
+10:56:35 | INFO: Blender create Mesh node Cube.243
+10:56:35 | INFO: Blender create Mesh node Cube.250
+10:56:35 | INFO: Blender create Mesh node Cube.170
+10:56:35 | INFO: Blender create Mesh node Cube.171
+10:56:35 | INFO: Blender create Mesh node Cube.002
+10:56:35 | INFO: Blender create Mesh node Cube.007
+10:56:35 | INFO: Blender create Mesh node Cube.004
+10:56:35 | INFO: Blender create Mesh node Cube.009
+10:56:35 | INFO: Blender create Mesh node Cube.145
+10:56:35 | INFO: Blender create Mesh node Cube.144
+10:56:35 | INFO: Blender create Mesh node Cube.159
+10:56:35 | INFO: Blender create Mesh node Cube.161
+10:56:35 | INFO: Blender create Mesh node Cube.163
+10:56:35 | INFO: Blender create Mesh node Cube.165
+10:56:35 | INFO: Blender create Mesh node Cube.167
+10:56:35 | INFO: Blender create Mesh node Cube.169
+10:56:35 | INFO: Blender create Mesh node Cube.257
+10:56:35 | INFO: Blender create Mesh node Cube.258
+10:56:35 | INFO: Blender create Mesh node Cube.259
+10:56:35 | INFO: Blender create Mesh node Cube.260
+10:56:35 | INFO: Blender create Mesh node Cube.261
+10:56:35 | INFO: Blender create Mesh node Cube.262
+10:56:35 | INFO: Blender create Mesh node Cube.263
+10:56:35 | INFO: Blender create Mesh node Cube.264
+10:56:35 | INFO: Blender create Mesh node Cube.265
+10:56:35 | INFO: Blender create Mesh node Cube.266
+10:56:35 | INFO: Blender create Mesh node Cube.267
+10:56:35 | INFO: Blender create Mesh node Cube.268
+10:56:35 | INFO: Blender create Mesh node Cube.269
+10:56:35 | INFO: Blender create Mesh node Cube.270
+10:56:35 | INFO: Blender create Mesh node Cube.271
+10:56:35 | INFO: Blender create Mesh node Cube.272
+10:56:35 | INFO: Blender create Mesh node Cube.273
+10:56:35 | INFO: Blender create Mesh node Cube.274
+10:56:35 | INFO: Blender create Mesh node Cube.275
+10:56:35 | INFO: Blender create Mesh node Cube.276
+10:56:35 | INFO: Blender create Mesh node Cube.277
+10:56:35 | INFO: Blender create Mesh node Cube.278
+10:56:35 | INFO: Blender create Mesh node Cube.279
+10:56:35 | INFO: Blender create Mesh node Cube.280
+10:56:35 | INFO: Blender create Mesh node Cube.281
+10:56:35 | INFO: Blender create Mesh node Cube.282
+10:56:35 | INFO: Blender create Mesh node Cube.283
+10:56:35 | INFO: Blender create Mesh node Cube.284
+10:56:35 | INFO: Blender create Mesh node Cube.285
+10:56:35 | INFO: Blender create Mesh node Cube.286
+10:56:35 | INFO: Blender create Mesh node Cube.287
+10:56:35 | INFO: Blender create Mesh node Cube.288
+10:56:35 | INFO: Blender create Mesh node Cube.289
+10:56:35 | INFO: Blender create Mesh node Cube.290
+10:56:35 | INFO: Blender create Mesh node Cube.291
+10:56:35 | INFO: Blender create Mesh node Cube.292
+10:56:35 | INFO: Blender create Mesh node Cube.293
+10:56:35 | INFO: Blender create Mesh node Cube.294
+10:56:35 | INFO: Blender create Mesh node Cube.295
+10:56:35 | INFO: Blender create Mesh node Cube.296
+10:56:35 | INFO: Blender create Mesh node Cube.297
+10:56:35 | INFO: Blender create Mesh node Cube.298
+10:56:35 | INFO: Blender create Mesh node Cube.299
+10:56:35 | INFO: Blender create Mesh node Cube.300
+10:56:35 | INFO: Blender create Mesh node Cube.301
+10:56:35 | INFO: Blender create Mesh node Cube.302
+10:56:35 | INFO: Blender create Mesh node Cube.303
+10:56:35 | INFO: Blender create Mesh node Cube.304
+10:56:35 | INFO: Blender create Mesh node Cube.305
+10:56:35 | INFO: Blender create Mesh node Cube.306
+10:56:35 | INFO: Blender create Mesh node Cube.307
+10:56:35 | INFO: Blender create Mesh node Cube.308
+10:56:35 | INFO: Blender create Mesh node Cube.011
+10:56:35 | INFO: Blender create Mesh node Cube.012
+10:56:35 | INFO: Blender create Mesh node Cube.013
+10:56:35 | INFO: Blender create Mesh node Cube.014
+10:56:35 | INFO: Blender create Mesh node Cube.015
+10:56:35 | INFO: Blender create Mesh node Cube.016
+10:56:35 | INFO: Blender create Mesh node Cube.017
+10:56:35 | INFO: Blender create Mesh node Cube.018
+10:56:35 | INFO: Blender create Mesh node Cube.019
+10:56:35 | INFO: Blender create Mesh node Cube.023
+10:56:35 | INFO: Blender create Mesh node Cube.028
+10:56:35 | INFO: Blender create Mesh node Cube.033
+10:56:35 | INFO: Blender create Mesh node Cube.038
+10:56:35 | INFO: Blender create Mesh node Cube.043
+10:56:35 | INFO: Blender create Mesh node Cube.048
+10:56:35 | INFO: Blender create Mesh node Cube.053
+10:56:35 | INFO: Blender create Mesh node Cube.058
+10:56:35 | INFO: Blender create Mesh node Cube.063
+10:56:35 | INFO: Blender create Mesh node Cube.068
+10:56:35 | INFO: Blender create Mesh node Cube.073
+10:56:35 | INFO: Blender create Mesh node Cube.078
+10:56:35 | INFO: Blender create Mesh node Cube.083
+10:56:35 | INFO: Blender create Mesh node Cube.088
+10:56:35 | INFO: Blender create Mesh node Cube.093
+10:56:35 | INFO: Blender create Mesh node Cube.098
+10:56:35 | INFO: Blender create Mesh node Cube.103
+10:56:35 | INFO: Blender create Mesh node Cube.108
+10:56:35 | INFO: Blender create Mesh node Cube.113
+10:56:35 | INFO: Blender create Mesh node Cube.118
+10:56:35 | INFO: Blender create Mesh node Cube.123
+10:56:35 | INFO: Blender create Mesh node Cube.128
+10:56:35 | INFO: Blender create Mesh node Cube.133
+10:56:35 | INFO: Blender create Mesh node Cube.138
+10:56:35 | INFO: Blender create Mesh node Cube.021
+10:56:35 | INFO: Blender create Mesh node Cube.026
+10:56:35 | INFO: Blender create Mesh node Cube.031
+10:56:35 | INFO: Blender create Mesh node Cube.036
+10:56:35 | INFO: Blender create Mesh node Cube.041
+10:56:35 | INFO: Blender create Mesh node Cube.046
+10:56:35 | INFO: Blender create Mesh node Cube.051
+10:56:35 | INFO: Blender create Mesh node Cube.056
+10:56:35 | INFO: Blender create Mesh node Cube.061
+10:56:35 | INFO: Blender create Mesh node Cube.066
+10:56:35 | INFO: Blender create Mesh node Cube.071
+10:56:35 | INFO: Blender create Mesh node Cube.076
+10:56:35 | INFO: Blender create Mesh node Cube.081
+10:56:35 | INFO: Blender create Mesh node Cube.086
+10:56:35 | INFO: Blender create Mesh node Cube.091
+10:56:35 | INFO: Blender create Mesh node Cube.096
+10:56:35 | INFO: Blender create Mesh node Cube.101
+10:56:35 | INFO: Blender create Mesh node Cube.106
+10:56:35 | INFO: Blender create Mesh node Cube.111
+10:56:35 | INFO: Blender create Mesh node Cube.116
+10:56:35 | INFO: Blender create Mesh node Cube.121
+10:56:35 | INFO: Blender create Mesh node Cube.126
+10:56:35 | INFO: Blender create Mesh node Cube.131
+10:56:35 | INFO: Blender create Mesh node Cube.136
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.001
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.002
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.003
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.004
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.005
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.006
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.007
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.008
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.009
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.010
+10:56:35 | INFO: Blender create Mesh node Seat pedestal frame.011
+10:56:35 | INFO: Blender create Mesh node Steering column
+10:56:35 | INFO: Blender create Mesh node Cube.172
+10:56:35 | INFO: Blender create Mesh node Steering wheel rim
+10:56:35 | INFO: Blender create Mesh node Steering wheel spoke
+10:56:35 | INFO: Blender create Mesh node Steering wheel spoke.001
+10:56:35 | INFO: Blender create Mesh node Steering wheel upper spoke
+10:56:35 | INFO: Blender create Mesh node Cube.024
+10:56:35 | INFO: Blender create Mesh node Cube.029
+10:56:35 | INFO: Blender create Mesh node Cube.034
+10:56:35 | INFO: Blender create Mesh node Cube.039
+10:56:35 | INFO: Blender create Mesh node Cube.044
+10:56:35 | INFO: Blender create Mesh node Cube.049
+10:56:35 | INFO: Blender create Mesh node Cube.054
+10:56:35 | INFO: Blender create Mesh node Cube.059
+10:56:35 | INFO: Blender create Mesh node Cube.064
+10:56:35 | INFO: Blender create Mesh node Cube.069
+10:56:35 | INFO: Blender create Mesh node Cube.074
+10:56:35 | INFO: Blender create Mesh node Cube.079
+10:56:35 | INFO: Blender create Mesh node Cube.084
+10:56:35 | INFO: Blender create Mesh node Cube.089
+10:56:35 | INFO: Blender create Mesh node Cube.094
+10:56:35 | INFO: Blender create Mesh node Cube.099
+10:56:35 | INFO: Blender create Mesh node Cube.104
+10:56:35 | INFO: Blender create Mesh node Cube.109
+10:56:35 | INFO: Blender create Mesh node Cube.114
+10:56:35 | INFO: Blender create Mesh node Cube.119
+10:56:35 | INFO: Blender create Mesh node Cube.124
+10:56:35 | INFO: Blender create Mesh node Cube.129
+10:56:35 | INFO: Blender create Mesh node Cube.134
+10:56:35 | INFO: Blender create Mesh node Cube.139
+10:56:36 | INFO: Blender create Mesh node Yellow grab rail / roof
+10:56:36 | INFO: Blender create Mesh node Yellow grab rail / roof.001
+10:56:36 | INFO: Blender create Mesh node Cube.337
+10:56:36 | INFO: Blender create Mesh node Cube.338
+10:56:36 | INFO: Blender create Mesh node Cube.352
+10:56:36 | INFO: Blender create Mesh node Cube.353
+10:56:36 | INFO: Blender create Mesh node Cube.354
+10:56:36 | INFO: Blender create Mesh node Cube.350
+10:56:36 | INFO: Blender create Mesh node Cube.351
+10:56:36 | INFO: Blender create Mesh node Cube.355
+10:56:36 | INFO: Blender create Mesh node Cube.356
+10:56:36 | INFO: Blender create Mesh node Cube.340
+10:56:36 | INFO: Blender create Mesh node Cube.339
+10:56:36 | INFO: Blender create Mesh node Cube.345
+10:56:36 | INFO: Blender create Mesh node Cube.346
+10:56:36 | INFO: Blender create Mesh node Cube.347
+10:56:36 | INFO: Blender create Mesh node Cube.343
+10:56:36 | INFO: Blender create Mesh node Cube.344
+10:56:36 | INFO: Blender create Mesh node Cube.348
+10:56:36 | INFO: Blender create Mesh node Cube.349
+10:56:36 | INFO: Blender create Mesh node Cube.341
+10:56:36 | INFO: Blender create Mesh node Cube.342
+10:56:36 | INFO: Blender create Mesh node Clean curved EV rear crimson shell
+10:56:36 | INFO: Blender create Mesh node Closed cabin housing - FrontLeftWheel
+10:56:36 | INFO: Blender create Mesh node Closed cabin housing - FrontRightWheel
+10:56:36 | INFO: Blender create Mesh node Closed cabin housing - RearLeftWheel
+10:56:36 | INFO: Blender create Mesh node Closed cabin housing - RearRightWheel
+10:56:36 | INFO: Blender create Mesh node Continuous flush AC glazing.003
+10:56:36 | INFO: Blender create Mesh node Continuous flush AC glazing.001
+10:56:36 | INFO: Blender create Mesh node Contoured rocker, doors and fenders.003
+10:56:36 | INFO: Blender create Mesh node Contoured rocker, doors and fenders.001
+10:56:36 | INFO: Blender create Mesh node Curbside rubber blade
+10:56:36 | INFO: Blender create Mesh node Curbside sprung wiper arm
+10:56:36 | INFO: Blender create Mesh node Cylinder.022
+10:56:36 | INFO: Blender create Mesh node Curved fiberglass crimson nose
+10:56:36 | INFO: Blender create Mesh node Driver side rubber blade
+10:56:36 | INFO: Blender create Mesh node Driver side sprung wiper arm
+10:56:36 | INFO: Blender create Mesh node Cylinder.023
+10:56:36 | INFO: Blender create Mesh node Cube.375
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.001
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.002
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.003
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.004
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.005
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.006
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.007
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.008
+10:56:36 | INFO: Blender create Mesh node Flush glass silicone seam.009
+10:56:36 | INFO: Blender create Mesh node Front BEST roundel core
+10:56:36 | INFO: Blender create Mesh node Front BEST roundel ring
+10:56:36 | INFO: Blender create Mesh node Cube.317
+10:56:36 | INFO: Blender create Mesh node Cube.318
+10:56:36 | INFO: Blender create Mesh node Front EV green plate
+10:56:36 | INFO: Blender create Mesh node Cube.332
+10:56:36 | INFO: Blender create Mesh node Cube.333
+10:56:36 | INFO: Blender create Mesh node Cube.334
+10:56:36 | INFO: Blender create Mesh node Cube.330
+10:56:36 | INFO: Blender create Mesh node Cube.331
+10:56:36 | INFO: Blender create Mesh node Cube.335
+10:56:36 | INFO: Blender create Mesh node Cube.336
+10:56:36 | INFO: Blender create Mesh node Cube.320
+10:56:36 | INFO: Blender create Mesh node Front LED black housing
+10:56:36 | INFO: Blender create Mesh node Cube.319
+10:56:36 | INFO: Blender create Mesh node Cube.325
+10:56:36 | INFO: Blender create Mesh node Cube.326
+10:56:36 | INFO: Blender create Mesh node Cube.327
+10:56:36 | INFO: Blender create Mesh node Cube.323
+10:56:36 | INFO: Blender create Mesh node Cube.324
+10:56:36 | INFO: Blender create Mesh node Cube.328
+10:56:36 | INFO: Blender create Mesh node Cube.329
+10:56:36 | INFO: Blender create Mesh node Cube.321
+10:56:36 | INFO: Blender create Mesh node Cube.322
+10:56:36 | INFO: Blender create Mesh node Angled tyre valve and cap
+10:56:36 | INFO: Blender create Mesh node FrontLeftWheel
+10:56:36 | INFO: Blender create Mesh node Cylinder
+10:56:36 | INFO: Blender create Mesh node Angled tyre valve and cap.001
+10:56:36 | INFO: Blender create Mesh node FrontRightWheel
+10:56:36 | INFO: Blender create Mesh node Cylinder.001
+10:56:36 | INFO: Blender create Mesh node Gloss black front headlamp mask
+10:56:36 | INFO: Blender create Mesh node HVAC intake vent
+10:56:36 | INFO: Blender create Mesh node HVAC intake vent.001
+10:56:36 | INFO: Blender create Mesh node HVAC intake vent.002
+10:56:36 | INFO: Blender create Mesh node HVAC intake vent.003
+10:56:36 | INFO: Blender create Mesh node HVAC pod crimson flash
+10:56:36 | INFO: Blender create Mesh node HVAC pod crimson flash.001
+10:56:36 | INFO: Blender create Mesh node Inner wheel-well return
+10:56:36 | INFO: Blender create Mesh node Inner wheel-well return.001
+10:56:36 | INFO: Blender create Mesh node Inner wheel-well return.002
+10:56:36 | INFO: Blender create Mesh node Inner wheel-well return.003
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.001
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.002
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.003
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.004
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.005
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.007
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.008
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.009
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.010
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.011
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.012
+10:56:36 | INFO: Blender create Mesh node Interior recessed pillar.013
+10:56:36 | INFO: Blender create Mesh node Cylinder.006
+10:56:36 | INFO: Blender create Mesh node Cylinder.015
+10:56:36 | INFO: Blender create Mesh node Cylinder.004
+10:56:36 | INFO: Blender create Mesh node Cylinder.013
+10:56:36 | INFO: Blender create Mesh node Cylinder.005
+10:56:36 | INFO: Blender create Mesh node Cylinder.014
+10:56:36 | INFO: Blender create Mesh node Cylinder.012
+10:56:36 | INFO: Blender create Mesh node Cylinder.021
+10:56:36 | INFO: Blender create Mesh node Cylinder.010
+10:56:36 | INFO: Blender create Mesh node Cylinder.019
+10:56:36 | INFO: Blender create Mesh node Cylinder.011
+10:56:36 | INFO: Blender create Mesh node Cylinder.020
+10:56:36 | INFO: Blender create Mesh node Cylinder.009
+10:56:36 | INFO: Blender create Mesh node Cylinder.018
+10:56:36 | INFO: Blender create Mesh node Cylinder.007
+10:56:36 | INFO: Blender create Mesh node Cylinder.016
+10:56:36 | INFO: Blender create Mesh node Cylinder.008
+10:56:36 | INFO: Blender create Mesh node Cylinder.017
+10:56:36 | INFO: Blender create Mesh node Cube.357
+10:56:36 | INFO: Blender create Mesh node Cube.358
+10:56:37 | INFO: Blender create Mesh node Low-floor chassis deck.002
+10:56:37 | INFO: Blender create Mesh node Lower black rub strip
+10:56:37 | INFO: Blender create Mesh node Lower black rub strip.001
+10:56:37 | INFO: Blender create Mesh node Lower black rub strip.002
+10:56:37 | INFO: Blender create Mesh node Lower black rub strip.003
+10:56:37 | INFO: Blender create Mesh node Lower black rub strip.004
+10:56:37 | INFO: Blender create Mesh node Lower black rub strip.005
+10:56:37 | INFO: Blender create Mesh node Main coach roof
+10:56:37 | INFO: Blender create Mesh node MH 01 DR 4412
+10:56:37 | INFO: Blender create Mesh node MH 01 DR 4412.001
+10:56:37 | INFO: Blender create Mesh node Cube.377
+10:56:37 | INFO: Blender create Mesh node Cube.378
+10:56:37 | INFO: Blender create Mesh node Cube.309
+10:56:37 | INFO: Blender create Mesh node Cube.310
+10:56:37 | INFO: Blender create Mesh node Cube.311
+10:56:37 | INFO: Blender create Mesh node Cube.312
+10:56:37 | INFO: Blender create Mesh node Cube.313
+10:56:37 | INFO: Blender create Mesh node Cube.314
+10:56:37 | INFO: Blender create Mesh node Cube.315
+10:56:37 | INFO: Blender create Mesh node Cube.316
+10:56:37 | INFO: Blender create Mesh node Raked wraparound panoramic glazing
+10:56:37 | INFO: Blender create Mesh node Rear bonded glass frit
+10:56:37 | INFO: Blender create Mesh node Rear EV green plate
+10:56:37 | INFO: Blender create Mesh node Rear flush bonded glass
+10:56:37 | INFO: Blender create Mesh node Rear roof LED marker
+10:56:37 | INFO: Blender create Mesh node Rear roof LED marker.001
+10:56:37 | INFO: Blender create Mesh node Rear roof spoiler cap
+10:56:37 | INFO: Blender create Mesh node Rear silver EV accent
+10:56:37 | INFO: Blender create Mesh node Rear sleek EV bumper
+10:56:37 | INFO: Blender create Mesh node Rear tall LED tower
+10:56:37 | INFO: Blender create Mesh node Rear tall LED tower.001
+10:56:37 | INFO: Blender create Mesh node Angled tyre valve and cap.002
+10:56:37 | INFO: Blender create Mesh node RearLeftWheel
+10:56:37 | INFO: Blender create Mesh node Cylinder.002
+10:56:37 | INFO: Blender create Mesh node Angled tyre valve and cap.003
+10:56:37 | INFO: Blender create Mesh node RearRightWheel
+10:56:37 | INFO: Blender create Mesh node Cylinder.003
+10:56:37 | INFO: Blender create Mesh node Rolled wheel opening
+10:56:37 | INFO: Blender create Mesh node Rolled wheel opening.001
+10:56:37 | INFO: Blender create Mesh node Rolled wheel opening.002
+10:56:37 | INFO: Blender create Mesh node Rolled wheel opening.003
+10:56:37 | INFO: Blender create Mesh node Roof HVAC fan bay
+10:56:37 | INFO: Blender create Mesh node Roof HVAC fan bay.001
+10:56:37 | INFO: Blender create Mesh node Roof HVAC fan bay.002
+10:56:37 | INFO: Blender create Mesh node Roof-hung coach mirror stalk
+10:56:37 | INFO: Blender create Mesh node Roof-hung coach mirror stalk.001
+10:56:37 | INFO: Blender create Mesh node Sculpted EV battery HVAC fairing
+10:56:37 | INFO: Blender create Mesh node Sculpted pod side fairing
+10:56:37 | INFO: Blender create Mesh node Sculpted pod side fairing.001
+10:56:37 | INFO: Blender create Mesh node Cylinder.024
+10:56:37 | INFO: Blender create Mesh node Cylinder.025
+10:56:37 | INFO: Blender create Mesh node Cylinder.026
+10:56:37 | INFO: Blender create Mesh node Cylinder.027
+10:56:37 | INFO: Blender create Mesh node Cylinder.028
+10:56:37 | INFO: Blender create Mesh node Cylinder.029
+10:56:37 | INFO: Blender create Mesh node Cylinder.030
+10:56:37 | INFO: Blender create Mesh node Cylinder.031
+10:56:37 | INFO: Blender create Mesh node Cylinder.032
+10:56:37 | INFO: Blender create Mesh node Cylinder.033
+10:56:37 | INFO: Blender create Mesh node Cylinder.034
+10:56:37 | INFO: Blender create Mesh node Cylinder.035
+10:56:37 | INFO: Blender create Mesh node Cylinder.036
+10:56:37 | INFO: Blender create Mesh node Cylinder.037
+10:56:37 | INFO: Blender create Mesh node Cylinder.038
+10:56:37 | INFO: Blender create Mesh node Cylinder.039
+10:56:37 | INFO: Blender create Mesh node Side BEST roundel core
+10:56:37 | INFO: Blender create Mesh node Side BEST roundel core.001
+10:56:37 | INFO: Blender create Mesh node Side BEST roundel ring
+10:56:37 | INFO: Blender create Mesh node Side BEST roundel ring.001
+10:56:37 | INFO: Blender create Mesh node Side LED inner mask
+10:56:37 | INFO: Blender create Mesh node Silver belt stripe.003
+10:56:37 | INFO: Blender create Mesh node Silver belt stripe.001
+10:56:37 | INFO: Blender create Mesh node Cube.376
+10:56:37 | INFO: Blender create Mesh node Cube.359
+10:56:37 | INFO: Blender create Mesh node Cube.360
+10:56:37 | INFO: Blender create Mesh node Cube.361
+10:56:37 | INFO: Blender create Mesh node Cube.362
+10:56:37 | INFO: Blender create Mesh node Cube.363
+10:56:37 | INFO: Blender create Mesh node Cube.364
+10:56:37 | INFO: Blender create Mesh node Cube.365
+10:56:37 | INFO: Blender create Mesh node Cube.366
+10:56:37 | INFO: Blender create Mesh node Cube.367
+10:56:37 | INFO: Blender create Mesh node Cube.368
+10:56:37 | INFO: Blender create Mesh node Cube.369
+10:56:37 | INFO: Blender create Mesh node Cube.370
+10:56:37 | INFO: Blender create Mesh node Cube.371
+10:56:37 | INFO: Blender create Mesh node Cube.372
+10:56:37 | INFO: Blender create Mesh node Cube.373
+10:56:37 | INFO: Blender create Mesh node Cube.374
+10:56:37 | INFO: Blender create Mesh node Tall amber LED turn
+10:56:37 | INFO: Blender create Mesh node Tall amber LED turn.001
+10:56:37 | INFO: Blender create Mesh node Tall ruby LED bar
+10:56:37 | INFO: Blender create Mesh node Tall ruby LED bar.001
+10:56:37 | INFO: Blender create Mesh node Upper destination black glass frit
+10:56:37 | INFO: Blender create Mesh node Wheel arch flare
+10:56:37 | INFO: Blender create Mesh node Wheel arch flare.001
+10:56:37 | INFO: Blender create Mesh node Wheel arch flare.002
+10:56:37 | INFO: Blender create Mesh node Wheel arch flare.003
+10:56:37 | INFO: Blender create Mesh node Wraparound black A pillar
+10:56:37 | INFO: Blender create Mesh node Wraparound black A pillar.001
+10:56:37 | INFO: Blender create Mesh node ZERO EMISSION ELECTRIC
+10:56:37 | INFO: glTF import finished in 2.87s
+electric-ac reimported GLB supports 25
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

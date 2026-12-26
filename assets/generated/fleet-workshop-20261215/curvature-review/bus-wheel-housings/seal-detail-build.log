@@ -1,0 +1,2129 @@
+00:03.297  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\buses\electric-ac\BestElectricACBus-workshop.blend"
+BlenderMCP addon registered
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+07:41:16 | INFO: Starting glTF 2.0 export
+07:41:16 | INFO: Extracting primitive: A-211 AC
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: A-211 BANDRA
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: A-211 BANDRA STN (W)
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Aerodynamic crimson cant rail
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Aerodynamic crimson cant rail.001
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: BEST
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: BEST  ELECTRIC  AC
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: BEST  ELECTRIC  AC.001
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: BEST.001
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: BEST.002
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Bonded glass bottom frit
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Bonded glass bottom frit.001
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Bonded glass top frit
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Bonded glass top frit.001
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.174
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.175
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.176
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.177
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.178
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.179
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.181
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.182
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.183
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.184
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.185
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.186
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.188
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.189
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.190
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.191
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.192
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.193
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.195
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.196
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.197
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.198
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.199
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.200
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.202
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.203
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.204
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.205
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.206
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.207
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.209
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.210
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.211
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.212
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.213
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.214
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.216
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.217
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.218
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.219
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.220
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.221
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.223
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.224
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.225
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.226
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.227
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.228
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.230
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.231
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.232
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.233
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.234
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.235
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.237
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.238
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.239
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.240
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.241
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.242
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.244
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.245
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.246
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.247
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.248
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.249
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.251
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.252
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.253
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.254
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.255
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.256
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.154
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.155
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.156
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.157
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.022
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.027
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.032
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.037
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.042
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.047
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.052
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.057
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.062
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.067
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.072
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.077
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.082
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.087
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.092
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.097
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.102
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.107
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.112
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.117
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.122
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.127
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.132
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.137
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.158
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.160
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.162
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.164
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.166
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.168
+07:41:16 | INFO: Primitives created: 1
+07:41:16 | INFO: Extracting primitive: Cube.001
+07:41:16 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.006
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.001
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.002
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.003
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.004
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.005
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.006
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.007
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.008
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.009
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.010
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.011
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.012
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.013
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.014
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.015
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.016
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.017
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.018
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Flexible overhead grip.019
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Curved headlining mesh
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot.001
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot.002
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot.003
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot.004
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot.005
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot.006
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot.007
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Grab pole with floor foot.008
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Headlining panel join
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Headlining panel join.001
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Headlining panel join.002
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Headlining panel join.003
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Headlining panel join.004
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Headlining panel join.005
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Headlining panel join.006
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Headlining panel join.007
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.020
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.025
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.030
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.035
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.040
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.045
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.050
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.055
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.060
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.065
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.070
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.075
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.080
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.085
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.090
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.095
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.100
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.105
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.110
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.115
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.120
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.125
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.130
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.135
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.003
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.008
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.146
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.147
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.150
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.151
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.148
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.149
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.152
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.153
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.005
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.010
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.140
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.143
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.141
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.142
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.173
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.180
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.187
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.194
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.201
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.208
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.215
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.222
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.229
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.236
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.243
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.250
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.170
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.171
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.002
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.007
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.004
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.009
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.145
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.144
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.159
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.161
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.163
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.165
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.167
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.169
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.257
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.258
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.259
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.260
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.261
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.262
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.263
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.264
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.265
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.266
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.267
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.268
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.269
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.270
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.271
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.272
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.273
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.274
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.275
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.276
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.277
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.278
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.279
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.280
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.281
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.282
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.283
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.284
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.285
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.286
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.287
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.288
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.289
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.290
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.291
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.292
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.293
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.294
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.295
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.296
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.297
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.298
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.299
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.300
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.301
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.302
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.303
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.304
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.305
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.306
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.307
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.308
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.011
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.012
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.013
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.014
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.015
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.016
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.017
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.018
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.019
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.023
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.028
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.033
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.038
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.043
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.048
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.053
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.058
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.063
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.068
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.073
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.078
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.083
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.088
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.093
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.098
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.103
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.108
+07:41:17 | INFO: Primitives created: 1
+07:41:17 | INFO: Extracting primitive: Cube.113
+07:41:17 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.118
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.123
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.128
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.133
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.138
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.021
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.026
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.031
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.036
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.041
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.046
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.051
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.056
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.061
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.066
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.071
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.076
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.081
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.086
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.091
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.096
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.101
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.106
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.111
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.116
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.121
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.126
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.131
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.136
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.003
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.004
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.005
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.006
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.007
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.008
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.009
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.010
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Seat pedestal frame.011
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Steering column
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.172
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Steering wheel rim
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Steering wheel spoke
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Steering wheel spoke.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Steering wheel upper spoke
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.024
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.029
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.034
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.039
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.044
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.049
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.054
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.059
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.064
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.069
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.074
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.079
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.084
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.089
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.094
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.099
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.104
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.109
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.114
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.119
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.124
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.129
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.134
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.139
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Yellow grab rail / roof
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Yellow grab rail / roof.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door full glass leaf
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door full glass leaf.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door mid belt frit
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door mid belt frit.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door outer jamb
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door step well
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door vertical rubber seal
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door vertical rubber seal.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door vertical rubber seal.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Center exit door yellow nosing
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Clean curved EV rear crimson shell
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Closed cabin housing - FrontLeftWheel
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Closed cabin housing - FrontRightWheel
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Closed cabin housing - RearLeftWheel
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Closed cabin housing - RearRightWheel
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Continuous flush AC glazing
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Continuous flush AC glazing.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Contoured rocker, doors and fenders
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Contoured rocker, doors and fenders.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Curved fiberglass crimson nose
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.003
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.004
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.005
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.006
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.007
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.008
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Flush glass silicone seam.009
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front BEST roundel core
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front BEST roundel ring
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door full glass leaf
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door full glass leaf.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door mid belt frit
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door mid belt frit.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door outer jamb
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door step well
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door vertical rubber seal
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door vertical rubber seal.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door vertical rubber seal.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front boarding door yellow nosing
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front EV green plate
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front LED black housing
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Front silver V smile
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Gloss black front headlamp mask
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: HVAC intake vent
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: HVAC intake vent.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: HVAC intake vent.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: HVAC intake vent.003
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: HVAC pod crimson flash
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: HVAC pod crimson flash.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Inner wheel-well return
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Inner wheel-well return.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Inner wheel-well return.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Inner wheel-well return.003
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.003
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.004
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.005
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.006
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.007
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.008
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.009
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.010
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.011
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.012
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Interior recessed pillar.013
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: LED DRL brow
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: LED DRL brow.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: LED projector lamp
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: LED projector lamp.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Low-floor chassis deck
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Lower black rub strip
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Lower black rub strip.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Lower black rub strip.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Lower black rub strip.003
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Lower black rub strip.004
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Lower black rub strip.005
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Lower fog LED
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Lower fog LED.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Main coach roof
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: MH 01 DR 4412
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: MH 01 DR 4412.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.309
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.310
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.311
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.312
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.313
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.314
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.315
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Cube.316
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Parked wiper arm
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Parked wiper arm.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Raked wraparound panoramic glazing
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear bonded glass frit
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear EV green plate
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear flush bonded glass
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear roof LED marker
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear roof LED marker.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear roof spoiler cap
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear silver EV accent
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear sleek EV bumper
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear tall LED tower
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rear tall LED tower.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rolled wheel opening
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rolled wheel opening.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rolled wheel opening.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Rolled wheel opening.003
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Roof HVAC fan bay
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Roof HVAC fan bay.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Roof HVAC fan bay.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Roof-hung coach mirror stalk
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Roof-hung coach mirror stalk.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Sculpted EV battery HVAC fairing
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Sculpted pod side fairing
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Sculpted pod side fairing.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Side BEST roundel core
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Side BEST roundel core.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Side BEST roundel ring
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Side BEST roundel ring.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Side LED inner mask
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Silver belt stripe
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Silver belt stripe.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Tall amber LED turn
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Tall amber LED turn.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Tall ruby LED bar
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Tall ruby LED bar.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Upper destination black glass frit
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Wheel arch flare
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Wheel arch flare.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Wheel arch flare.002
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Wheel arch flare.003
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Windscreen spindle
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Windscreen spindle.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Wiper rubber blade
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Wiper rubber blade.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Wraparound black A pillar
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: Wraparound black A pillar.001
+07:41:18 | INFO: Primitives created: 1
+07:41:18 | INFO: Extracting primitive: ZERO EMISSION ELECTRIC
+07:41:18 | INFO: Primitives created: 1
+07:41:19 | INFO: Finished glTF 2.0 export in 3.370800495147705 s
+
+07:41:19 | INFO: Starting glTF 2.0 export
+07:41:19 | INFO: Extracting primitive: A-211 AC
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: A-211 BANDRA
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: A-211 BANDRA STN (W)
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Aerodynamic crimson cant rail
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Aerodynamic crimson cant rail.001
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: BEST
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: BEST  ELECTRIC  AC
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: BEST  ELECTRIC  AC.001
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: BEST.001
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: BEST.002
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Bonded glass bottom frit
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Bonded glass bottom frit.001
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Bonded glass top frit
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Bonded glass top frit.001
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.174
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.175
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.176
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.177
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.178
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.179
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.181
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.182
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.183
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.184
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.185
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.186
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.188
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.189
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.190
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.191
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.192
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.193
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.195
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.196
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.197
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.198
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.199
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.200
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.202
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.203
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.204
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.205
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.206
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.207
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.209
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.210
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.211
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.212
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.213
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.214
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.216
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.217
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.218
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.219
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.220
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.221
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.223
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.224
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.225
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.226
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.227
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.228
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.230
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.231
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.232
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.233
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.234
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.235
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.237
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.238
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.239
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.240
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.241
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.242
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.244
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.245
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.246
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.247
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.248
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.249
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.251
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.252
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.253
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.254
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.255
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.256
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.154
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.155
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.156
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.157
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.022
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.027
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.032
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.037
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.042
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.047
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.052
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.057
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.062
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.067
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.072
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.077
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.082
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.087
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.092
+07:41:19 | INFO: Primitives created: 1
+07:41:19 | INFO: Extracting primitive: Cube.097
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.102
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.107
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.112
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.117
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.122
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.127
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.132
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.137
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.158
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.160
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.162
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.164
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.166
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.168
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.001
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.006
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.001
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.002
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.003
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.004
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.005
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.006
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.007
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.008
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.009
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.010
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.011
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.012
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.013
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.014
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.015
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.016
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.017
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.018
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Flexible overhead grip.019
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Curved headlining mesh
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot.001
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot.002
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot.003
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot.004
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot.005
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot.006
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot.007
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Grab pole with floor foot.008
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Headlining panel join
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Headlining panel join.001
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Headlining panel join.002
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Headlining panel join.003
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Headlining panel join.004
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Headlining panel join.005
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Headlining panel join.006
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Headlining panel join.007
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.020
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.025
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.030
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.035
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.040
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.045
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.050
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.055
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.060
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.065
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.070
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.075
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.080
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.085
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.090
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.095
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.100
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.105
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.110
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.115
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.120
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.125
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.130
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.135
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.003
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.008
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.146
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.147
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.150
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.151
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.148
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.149
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.152
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.153
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.005
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.010
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.140
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.143
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.141
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.142
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.173
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.180
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.187
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.194
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.201
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.208
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.215
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.222
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.229
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.236
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.243
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.250
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.170
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.171
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.002
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.007
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.004
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.009
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.145
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.144
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.159
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.161
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.163
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.165
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.167
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.169
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.257
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.258
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.259
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.260
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.261
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.262
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.263
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.264
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.265
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.266
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.267
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.268
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.269
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.270
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.271
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.272
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.273
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.274
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.275
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.276
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.277
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.278
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.279
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.280
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.281
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.282
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.283
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.284
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.285
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.286
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.287
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.288
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.289
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.290
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.291
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.292
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.293
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.294
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.295
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.296
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.297
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.298
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.299
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.300
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.301
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.302
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.303
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.304
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.305
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.306
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.307
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.308
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.011
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.012
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.013
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.014
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.015
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.016
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.017
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.018
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.019
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.023
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.028
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.033
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.038
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.043
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.048
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.053
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.058
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.063
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.068
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.073
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.078
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.083
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.088
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.093
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.098
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.103
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.108
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.113
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.118
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.123
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.128
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.133
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.138
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.021
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.026
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.031
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.036
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.041
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.046
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.051
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.056
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.061
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.066
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.071
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.076
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.081
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.086
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.091
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.096
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.101
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.106
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.111
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.116
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.121
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.126
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.131
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.136
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.001
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.002
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.003
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.004
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.005
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.006
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.007
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.008
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.009
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.010
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Seat pedestal frame.011
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Steering column
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.172
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Steering wheel rim
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Steering wheel spoke
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Steering wheel spoke.001
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Steering wheel upper spoke
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.024
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.029
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.034
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.039
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.044
+07:41:20 | INFO: Primitives created: 1
+07:41:20 | INFO: Extracting primitive: Cube.049
+07:41:20 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.054
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.059
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.064
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.069
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.074
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.079
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.084
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.089
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.094
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.099
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.104
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.109
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.114
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.119
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.124
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.129
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.134
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.139
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Yellow grab rail / roof
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Yellow grab rail / roof.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door full glass leaf
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door full glass leaf.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door mid belt frit
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door mid belt frit.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door outer jamb
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door step well
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door vertical rubber seal
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door vertical rubber seal.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door vertical rubber seal.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Center exit door yellow nosing
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Clean curved EV rear crimson shell
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Closed cabin housing - FrontLeftWheel
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Closed cabin housing - FrontRightWheel
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Closed cabin housing - RearLeftWheel
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Closed cabin housing - RearRightWheel
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Continuous flush AC glazing
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Continuous flush AC glazing.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Contoured rocker, doors and fenders
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Contoured rocker, doors and fenders.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Curved fiberglass crimson nose
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.004
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.005
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.006
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.007
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.008
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Flush glass silicone seam.009
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front BEST roundel core
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front BEST roundel ring
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door full glass leaf
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door full glass leaf.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door mid belt frit
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door mid belt frit.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door outer jamb
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door step well
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door vertical rubber seal
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door vertical rubber seal.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door vertical rubber seal.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front boarding door yellow nosing
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front EV green plate
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front LED black housing
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Front silver V smile
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Angled tyre valve and cap
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: FrontLeftWheel
+07:41:21 | INFO: Primitives created: 5
+07:41:21 | INFO: Extracting primitive: Cylinder
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Angled tyre valve and cap.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: FrontRightWheel
+07:41:21 | INFO: Primitives created: 5
+07:41:21 | INFO: Extracting primitive: Cylinder.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Gloss black front headlamp mask
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: HVAC intake vent
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: HVAC intake vent.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: HVAC intake vent.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: HVAC intake vent.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: HVAC pod crimson flash
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: HVAC pod crimson flash.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Inner wheel-well return
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Inner wheel-well return.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Inner wheel-well return.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Inner wheel-well return.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.004
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.005
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.006
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.007
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.008
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.009
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.010
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.011
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.012
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Interior recessed pillar.013
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: LED DRL brow
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: LED DRL brow.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: LED projector lamp
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: LED projector lamp.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Low-floor chassis deck
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Lower black rub strip
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Lower black rub strip.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Lower black rub strip.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Lower black rub strip.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Lower black rub strip.004
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Lower black rub strip.005
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Lower fog LED
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Lower fog LED.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Main coach roof
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: MH 01 DR 4412
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: MH 01 DR 4412.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.309
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.310
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.311
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.312
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.313
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.314
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.315
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Cube.316
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Parked wiper arm
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Parked wiper arm.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Raked wraparound panoramic glazing
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear bonded glass frit
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear EV green plate
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear flush bonded glass
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear roof LED marker
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear roof LED marker.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear roof spoiler cap
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear silver EV accent
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear sleek EV bumper
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear tall LED tower
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rear tall LED tower.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Angled tyre valve and cap.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: RearLeftWheel
+07:41:21 | INFO: Primitives created: 4
+07:41:21 | INFO: Extracting primitive: Cylinder.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Angled tyre valve and cap.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: RearRightWheel
+07:41:21 | INFO: Primitives created: 4
+07:41:21 | INFO: Extracting primitive: Cylinder.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rolled wheel opening
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rolled wheel opening.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rolled wheel opening.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Rolled wheel opening.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Roof HVAC fan bay
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Roof HVAC fan bay.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Roof HVAC fan bay.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Roof-hung coach mirror stalk
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Roof-hung coach mirror stalk.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Sculpted EV battery HVAC fairing
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Sculpted pod side fairing
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Sculpted pod side fairing.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Side BEST roundel core
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Side BEST roundel core.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Side BEST roundel ring
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Side BEST roundel ring.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Side LED inner mask
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Silver belt stripe
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Silver belt stripe.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Tall amber LED turn
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Tall amber LED turn.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Tall ruby LED bar
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Tall ruby LED bar.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Upper destination black glass frit
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Wheel arch flare
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Wheel arch flare.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Wheel arch flare.002
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Wheel arch flare.003
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Windscreen spindle
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Windscreen spindle.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Wiper rubber blade
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Wiper rubber blade.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Wraparound black A pillar
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: Wraparound black A pillar.001
+07:41:21 | INFO: Primitives created: 1
+07:41:21 | INFO: Extracting primitive: ZERO EMISSION ELECTRIC
+07:41:21 | INFO: Primitives created: 1
+07:41:22 | INFO: Finished glTF 2.0 export in 3.2034502029418945 s
+
+Info: No new files have been packed
+Info: Saved as "WheelHousings.blend"
+{"model": "electric-ac", "stage": "15-electric-corner-seals", "floor_m": 0.32, "minimum_aisle_between_covers_m": 1.45, "housings": [{"object": "Closed cabin housing - FrontLeftWheel", "aisle_edge_m": 0.79746, "extent_x_m": [1.71183, 2.78817], "top_m": 0.99373, "start_m": 0.302, "side": 1, "wheel": "FrontLeftWheel pivot", "seam_returns": [{"x_m": 1.72883, "tyre_sweep_longitudinal_margin_m": 0.014}, {"x_m": 2.77117, "tyre_sweep_longitudinal_margin_m": 0.014}]}, {"object": "Closed cabin housing - FrontRightWheel", "aisle_edge_m": 0.79731, "extent_x_m": [1.71183, 2.78817], "top_m": 0.99373, "start_m": 0.302, "side": -1, "wheel": "FrontRightWheel pivot", "seam_returns": [{"x_m": 1.72883, "tyre_sweep_longitudinal_margin_m": 0.014}, {"x_m": 2.77117, "tyre_sweep_longitudinal_margin_m": 0.014}]}, {"object": "Closed cabin housing - RearLeftWheel", "aisle_edge_m": 0.725, "extent_x_m": [-3.491, -2.429], "top_m": 0.993, "start_m": 0.302, "side": 1, "wheel": "RearLeftWheel pivot", "seam_returns": [{"x_m": -3.474, "tyre_sweep_longitudinal_margin_m": 0.014}, {"x_m": -2.446, "tyre_sweep_longitudinal_margin_m": 0.014}]}, {"object": "Closed cabin housing - RearRightWheel", "aisle_edge_m": 0.725, "extent_x_m": [-3.491, -2.429], "top_m": 0.993, "start_m": 0.302, "side": -1, "wheel": "RearRightWheel pivot", "seam_returns": [{"x_m": -3.474, "tyre_sweep_longitudinal_margin_m": 0.014}, {"x_m": -2.446, "tyre_sweep_longitudinal_margin_m": 0.014}]}], "seat_adjustments": [{"row_m": -3.6, "adjustment_x_m": -0.1, "objects": 22}, {"row_m": -2.75, "lift_m": 0.292, "objects": 22}, {"row_m": 2.3, "lift_m": 0.29273, "objects": 22}], "trimmed_interior_liners": [{"object": "Inner wheel-well return", "removed_interior_faces": 124, "preserved_original_wheel_lip_beyond_lateral_m": 1.236}, {"object": "Inner wheel-well return.001", "removed_interior_faces": 124, "preserved_original_wheel_lip_beyond_lateral_m": 1.236}, {"object": "Inner wheel-well return.002", "removed_interior_faces": 124, "preserved_original_wheel_lip_beyond_lateral_m": 1.236}, {"object": "Inner wheel-well return.003", "removed_interior_faces": 124, "preserved_original_wheel_lip_beyond_lateral_m": 1.236}]}
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

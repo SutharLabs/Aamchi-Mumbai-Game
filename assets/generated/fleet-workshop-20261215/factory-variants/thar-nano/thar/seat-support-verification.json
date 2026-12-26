@@ -1,0 +1,8 @@
+{
+  "measured_floor_mounts": 16,
+  "max_positive_mount_gap_mm": 0.0,
+  "tip_and_slide_frames": 10,
+  "driver_adjustment_frames": 11,
+  "minimum_riser_overlap_mm": 4.0,
+  "painted_fixed_upper_jambs": 2
+}

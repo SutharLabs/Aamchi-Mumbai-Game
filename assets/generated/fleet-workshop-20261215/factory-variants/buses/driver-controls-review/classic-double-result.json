@@ -1,0 +1,370 @@
+{
+  "model": "classic-double",
+  "replaced_legacy_faces": 84,
+  "pedal_count": 3,
+  "footwell_checks": {
+    "pedals": [
+      {
+        "control": "Clutch",
+        "pivot_m": [
+          4.232,
+          -0.442,
+          1.139
+        ],
+        "poses": [
+          {
+            "degrees": 0.0,
+            "pad_bounds_m": [
+              [
+                4.061850547790527,
+                4.10214900970459
+              ],
+              [
+                -0.47850000858306885,
+                -0.40549999475479126
+              ],
+              [
+                0.8969756364822388,
+                0.9610244035720825
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 117.0
+          },
+          {
+            "degrees": -5.25,
+            "pad_bounds_m": [
+              [
+                4.079446315765381,
+                4.124242305755615
+              ],
+              [
+                -0.47850000858306885,
+                -0.40549999475479126
+              ],
+              [
+                0.884772539138794,
+                0.9475388526916504
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 104.8
+          },
+          {
+            "degrees": -10.5,
+            "pad_bounds_m": [
+              [
+                4.09832239151001,
+                4.147240161895752
+              ],
+              [
+                -0.47850000858306885,
+                -0.40549999475479126
+              ],
+              [
+                0.874702513217926,
+                0.9356597065925598
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 94.7
+          },
+          {
+            "degrees": -15.75,
+            "pad_bounds_m": [
+              [
+                4.118319988250732,
+                4.170948505401611
+              ],
+              [
+                -0.47850000858306885,
+                -0.40549999475479126
+              ],
+              [
+                0.866849958896637,
+                0.9254866242408752
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 86.8
+          },
+          {
+            "degrees": -21.0,
+            "pad_bounds_m": [
+              [
+                4.139270782470703,
+                4.195169448852539
+              ],
+              [
+                -0.47850000858306885,
+                -0.40549999475479126
+              ],
+              [
+                0.8612807989120483,
+                0.917104959487915
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 81.3
+          }
+        ]
+      },
+      {
+        "control": "Service brake",
+        "pivot_m": [
+          4.232,
+          -0.604,
+          1.139
+        ],
+        "poses": [
+          {
+            "degrees": 0.0,
+            "pad_bounds_m": [
+              [
+                4.075692653656006,
+                4.124307155609131
+              ],
+              [
+                -0.656499981880188,
+                -0.5514999628067017
+              ],
+              [
+                0.9077910780906677,
+                0.9722089171409607
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 127.8
+          },
+          {
+            "degrees": -4.5,
+            "pad_bounds_m": [
+              [
+                4.089927673339844,
+                4.142112731933594
+              ],
+              [
+                -0.656499981880188,
+                -0.5514999628067017
+              ],
+              [
+                0.8989907503128052,
+                0.9615229368209839
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 119.0
+          },
+          {
+            "degrees": -9.0,
+            "pad_bounds_m": [
+              [
+                4.105038166046143,
+                4.160472393035889
+              ],
+              [
+                -0.656499981880188,
+                -0.5514999628067017
+              ],
+              [
+                0.8916701674461365,
+                0.9519311785697937
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 111.7
+          },
+          {
+            "degrees": -13.5,
+            "pad_bounds_m": [
+              [
+                4.120932579040527,
+                4.17927360534668
+              ],
+              [
+                -0.656499981880188,
+                -0.5514999628067017
+              ],
+              [
+                0.8858744502067566,
+                0.9434928297996521
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 105.9
+          },
+          {
+            "degrees": -18.0,
+            "pad_bounds_m": [
+              [
+                4.137510776519775,
+                4.198399066925049
+              ],
+              [
+                -0.656499981880188,
+                -0.5514999628067017
+              ],
+              [
+                0.881639301776886,
+                0.9362596869468689
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 101.6
+          }
+        ]
+      },
+      {
+        "control": "Accelerator",
+        "pivot_m": [
+          4.196,
+          -0.755,
+          0.795
+        ],
+        "poses": [
+          {
+            "degrees": 0.0,
+            "pad_bounds_m": [
+              [
+                4.127854824066162,
+                4.184145450592041
+              ],
+              [
+                -0.7764999866485596,
+                -0.7335000038146973
+              ],
+              [
+                0.8263339400291443,
+                0.9516660571098328
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 46.3
+          },
+          {
+            "degrees": 4.5,
+            "pad_bounds_m": [
+              [
+                4.139950275421143,
+                4.187047481536865
+              ],
+              [
+                -0.7764999866485596,
+                -0.7335000038146973
+              ],
+              [
+                0.828355073928833,
+                0.9553420543670654
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 48.4
+          },
+          {
+            "degrees": 9.0,
+            "pad_bounds_m": [
+              [
+                4.152390956878662,
+                4.190003871917725
+              ],
+              [
+                -0.7764999866485596,
+                -0.7335000038146973
+              ],
+              [
+                0.8301705718040466,
+                0.958029568195343
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 50.2
+          },
+          {
+            "degrees": 13.5,
+            "pad_bounds_m": [
+              [
+                4.165101051330566,
+                4.192997932434082
+              ],
+              [
+                -0.7764999866485596,
+                -0.7335000038146973
+              ],
+              [
+                0.8317692279815674,
+                0.9597119092941284
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 51.8
+          },
+          {
+            "degrees": 18.0,
+            "pad_bounds_m": [
+              [
+                4.178000450134277,
+                4.196010589599609
+              ],
+              [
+                -0.7764999866485596,
+                -0.7335000038146973
+              ],
+              [
+                0.8331412076950073,
+                0.9603787660598755
+              ]
+            ],
+            "touches_existing_cabin_surfaces": [],
+            "lowest_pad_edge_above_deck_mm": 53.1
+          }
+        ]
+      }
+    ],
+    "edge_gaps": [
+      {
+        "from": "Clutch",
+        "to": "Service brake",
+        "gap_mm": 73.0
+      },
+      {
+        "from": "Service brake",
+        "to": "Accelerator",
+        "gap_mm": 77.0
+      }
+    ],
+    "objects_tested": [
+      "BestDoubleDeckerBody"
+    ]
+  },
+  "triangle_count": 111954,
+  "animation_curve_samples_unchanged": true,
+  "seat_mount_locations_preserved": 97,
+  "driver_seat_joint": {
+    "sample_m": [
+      3.359999895095825,
+      -0.6100000143051147,
+      1.093000054359436
+    ],
+    "below": {
+      "object": "BestDoubleDeckerBody",
+      "z_m": 1.093,
+      "material": "BestDoubleDecker_Classic_Finish_41",
+      "normal_z": -1.0
+    },
+    "above": {
+      "object": "BestDoubleDeckerBody",
+      "z_m": 1.0945,
+      "material": "BestDoubleDecker_Classic_Finish_37",
+      "normal_z": 1.0
+    },
+    "visible_gap_mm": 0,
+    "overlap_mm": 1.5
+  },
+  "glb_sha256": "3a8d7e2a29411a91288b223dc55b5f8cdc7e9652d4999455469301ad53ab6b2d",
+  "body_sha256": "d66e7729e3a408df659dfa1343d11b56ad1dabd705d652d5a1604b1143bb06c8",
+  "pedal_press_and_return_clips": [
+    "Clutch pedal press and return",
+    "Service brake pedal press and return",
+    "Accelerator pedal press and return"
+  ]
+}

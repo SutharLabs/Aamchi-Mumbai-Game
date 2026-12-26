@@ -1,0 +1,28 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+01:12:14 | INFO: Data are loaded, start creating Blender stuff
+01:12:14 | INFO: Blender create Mesh node Body
+01:12:15 | INFO: Blender create Mesh node Cylinder
+01:12:15 | INFO: Blender create Mesh node Cylinder.002
+01:12:15 | INFO: Blender create Mesh node Cylinder.004
+01:12:15 | INFO: Blender create Mesh node Cylinder.001
+01:12:15 | INFO: Blender create Mesh node Cylinder.003
+01:12:15 | INFO: Blender create Mesh node Cylinder.005
+01:12:15 | INFO: Blender create Mesh node Cylinder.007
+01:12:15 | INFO: Blender create Mesh node Cylinder.006
+01:12:15 | INFO: Blender create Mesh node Cylinder.008
+01:12:15 | INFO: Blender create Mesh node Cylinder.011
+01:12:15 | INFO: Blender create Mesh node Cylinder.009
+01:12:15 | INFO: Blender create Mesh node Cylinder.010
+01:12:15 | INFO: Blender create Mesh node FrontWheel
+01:12:15 | INFO: Blender create Mesh node Mudguard reflector | red prismatic face
+01:12:15 | INFO: Blender create Mesh node Press-steel chain case | sunk center pressing and folded flange
+01:12:15 | INFO: Blender create Mesh node Cylinder.014
+01:12:15 | INFO: Blender create Mesh node Cylinder.012
+01:12:15 | INFO: Blender create Mesh node Cylinder.013
+01:12:15 | INFO: Blender create Mesh node RearWheel
+01:12:15 | INFO: glTF import finished in 1.09s
+MOVEMENT indian-bicycle 2 checks passed
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

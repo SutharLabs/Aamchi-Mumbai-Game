@@ -1,0 +1,17 @@
+{
+  "run": "12-nano-envelope",
+  "model": "tata-nano",
+  "input": "curvature-review\\thar-nano\\09-nano-width-qa\\Vehicle.blend",
+  "changes": [
+    {
+      "per_side_mirror_envelope_adjustment_mm": {
+        "-1": 3.674,
+        "1": 0.318
+      },
+      "result": "Final top-view measurements isolated a small left/right mirror-span difference. The steel door region stays fixed."
+    }
+  ],
+  "review_view": "top",
+  "render": "review.png",
+  "duration_seconds": 65.18
+}

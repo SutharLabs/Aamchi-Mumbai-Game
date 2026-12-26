@@ -620,6 +620,12 @@ void ARanwarCharacter::RefreshMetaHumanRiderPose(const USkinnedMeshComponent& Dr
     {
         return;
     }
+    const FTransform VisualRelative = BodyRelativeToVisual.Inverse() * DriverPose.GetRelativeTransform();
+    if (IsValid(MetaHumanVisual) && MetaHumanVisual->GetRootComponent()
+        && !MetaHumanVisual->GetRootComponent()->GetRelativeTransform().Equals(VisualRelative, 0.0001))
+    {
+        MetaHumanVisual->SetActorRelativeTransform(VisualRelative);
+    }
     MetaHumanBody->GetEditableComponentSpaceTransforms() = SeatedPose;
     MetaHumanBody->FinalizeBoneTransform();
     MetaHumanBody->UpdateChildTransforms();
@@ -855,6 +861,7 @@ void ARanwarCharacter::UnPossessed()
     StopRunning();
     NearbyLandmark.Reset();
     NearbyVehicle.Reset();
+    NearbyK7Door.Reset();
     Super::UnPossessed();
 }
 
@@ -894,6 +901,7 @@ void ARanwarCharacter::UpdateLandmarkFocus()
 {
     NearbyLandmark.Reset();
     NearbyVehicle.Reset();
+    NearbyK7Door.Reset();
     if (!IsLocallyControlled())
     {
         return;
@@ -901,6 +909,7 @@ void ARanwarCharacter::UpdateLandmarkFocus()
 
     UWorld* World = GetWorld();
     double ClosestVehicleSquared = TNumericLimits<double>::Max();
+    double ClosestDoorSquared = TNumericLimits<double>::Max();
     for (TActorIterator<ARanwarVehicle> Vehicle(World); Vehicle; ++Vehicle)
     {
         const double DistanceSquared = FVector::DistSquared(GetActorLocation(), Vehicle->GetActorLocation());
@@ -908,6 +917,16 @@ void ARanwarCharacter::UpdateLandmarkFocus()
         {
             NearbyVehicle = *Vehicle;
             ClosestVehicleSquared = DistanceSquared;
+        }
+        const int32 Door = Vehicle->FindK7Door(*this);
+        if (Door != INDEX_NONE)
+        {
+            const double DoorSquared = FVector::DistSquared2D(GetActorLocation(), Vehicle->GetK7DoorWorldPoint(Door));
+            if (DoorSquared < ClosestDoorSquared)
+            {
+                NearbyK7Door = *Vehicle;
+                ClosestDoorSquared = DoorSquared;
+            }
         }
     }
     const FVector Eyes = GetPawnViewLocation();
@@ -938,6 +957,10 @@ void ARanwarCharacter::Interact()
         return;
     }
     UpdateLandmarkFocus();
+    if (ARanwarVehicle* Vehicle = NearbyK7Door.Get(); Vehicle && Vehicle->TryToggleK7Door(*this))
+    {
+        return;
+    }
     ARanwarRoute* Route = FindRoute(GetWorld());
     ARanwarBus* DoubleDecker = FindDoubleDecker(GetWorld());
     if (DoubleDecker && DoubleDecker->IsPassenger(*this) && DoubleDecker->Interact(*this))
@@ -1006,6 +1029,14 @@ FText ARanwarCharacter::GetInteractionPrompt() const
     if (Health <= 0.0f)
     {
         return FText::GetEmpty();
+    }
+    if (const ARanwarVehicle* Vehicle = NearbyK7Door.Get())
+    {
+        const FText Prompt = Vehicle->GetK7DoorPrompt(*this);
+        if (!Prompt.IsEmpty())
+        {
+            return Prompt;
+        }
     }
     const ARanwarBus* DoubleDecker = FindDoubleDecker(GetWorld());
     if (DoubleDecker && DoubleDecker->IsPassenger(*this))
@@ -1322,10 +1353,13 @@ void ARanwarHUD::DrawHUD()
     if (Vehicle)
     {
         const bool bHasMeter = Vehicle->HasFareMeter();
-        const float VehiclePanelHeight = (bHasMeter ? 124.0f : 57.0f) * Scale;
+        const bool bHasDrivingInstruments = Vehicle->HasDrivingInstruments();
+        const float InstrumentTop = bHasMeter ? 124.0f : 57.0f;
+        const float VehiclePanelHeight = (InstrumentTop + (bHasDrivingInstruments ? 52.0f : 0.0f)) * Scale;
         DockTop -= VehiclePanelHeight;
         DrawRect(Panel, DockLeft, DockTop, DockWidth, VehiclePanelHeight);
-        Label(FString::Printf(TEXT("%d km/h"), FMath::RoundToInt(Vehicle->GetSpeedKph())), Gold,
+        const double DisplaySpeed = bHasDrivingInstruments ? Vehicle->GetInstrumentSpeedKph() : Vehicle->GetSpeedKph();
+        Label(FString::Printf(TEXT("%d km/h"), FMath::RoundToInt(DisplaySpeed)), Gold,
             DockLeft + Padding, DockTop + 8.0f * Scale, 1.43f);
         Label(FString::Printf(TEXT("Condition   %d%%"), FMath::RoundToInt(Vehicle->GetCondition())), Ink,
             DockLeft + Padding, DockTop + 34.0f * Scale);
@@ -1345,6 +1379,21 @@ void ARanwarHUD::DrawHUD()
                 Ink, DockLeft + Padding, DockTop + 80.0f * Scale, TextWidth, 0.98f);
             FitLabel(FString::Printf(TEXT("F / D-pad Up   %s"), Action),
                 Muted, DockLeft + Padding, DockTop + 101.0f * Scale, TextWidth, 0.95f);
+        }
+        if (bHasDrivingInstruments)
+        {
+            const double Fuel = Vehicle->GetFuelLitres();
+            const double OdometerKm = Vehicle->GetOdometerKm();
+            const FString Distance = Vehicle->GetOdometerDecimalPlaces() == 0
+                ? FString::Printf(TEXT("%.0f"), OdometerKm) : FString::Printf(TEXT("%.1f"), OdometerKm);
+            const float TextWidth = DockWidth - 2.0f * Padding;
+            FitLabel(FString::Printf(TEXT("Fuel  %.2f / %.1f L"), Fuel, Vehicle->GetFuelCapacityLitres()),
+                Vehicle->IsFuelLow() ? Gold : Ink, DockLeft + Padding, DockTop + (InstrumentTop + 1.0f) * Scale,
+                TextWidth, 0.98f);
+            const bool bRefill = Vehicle->CanRefuel();
+            FitLabel(bRefill ? FString::Printf(TEXT("%s km  |  G / D-pad Left  Refuel"), *Distance)
+                : FString::Printf(TEXT("Odometer  %s km"), *Distance),
+                Muted, DockLeft + Padding, DockTop + (InstrumentTop + 23.0f) * Scale, TextWidth, 0.93f);
         }
         if (Vehicle->HasWindshieldWipers())
         {

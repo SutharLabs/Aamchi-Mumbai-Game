@@ -1,0 +1,20 @@
+{
+  "run": "10-thar-fold-proof",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\13-thar-envelope\\Vehicle.blend",
+  "changes": [
+    {
+      "result": "Left backrest and headrest move together. The right rear seat stays in place.",
+      "hinge_pivot_axis": "Blender Y",
+      "diagnostic_angle_degrees": 52,
+      "headrest_movement_mm": [
+        397.045,
+        0.0,
+        -82.937
+      ]
+    }
+  ],
+  "review_view": "rear-seats",
+  "render": "review.png",
+  "duration_seconds": 92.03
+}

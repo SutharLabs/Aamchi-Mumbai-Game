@@ -271,6 +271,8 @@ namespace
                     LOCTEXT("WiperUsage", "Toggle the wipers in an equipped vehicle.")},
                 {LOCTEXT("MeterAction", "Fare meter"), Action(TEXT("FareMeter")),
                     LOCTEXT("MeterUsage", "Start, stop, then reset the taxi or rickshaw meter.")},
+                {LOCTEXT("VehicleRefuelAction", "Refuel vehicle"), Action(TEXT("RefuelMotorcycle")),
+                    LOCTEXT("VehicleRefuelUsage", "Stop in a vehicle with a working fuel gauge, then press to refill the tank.")},
                 {LOCTEXT("ExitAction", "Leave the vehicle"), Action(TEXT("Interact")),
                     LOCTEXT("ExitUsage", "Stop where there is room to step out, then press to exit.")},
             };
@@ -1053,9 +1055,9 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
         AddText(LOCTEXT("CreditsUnrealTrademark", "Aamchi Mumbai Game uses Unreal® Engine. Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere."), 16, Ivory);
         AddText(LOCTEXT("CreditsUnrealCopyright", "Unreal® Engine, Copyright 1998 – 2026, Epic Games, Inc. All rights reserved."), 16, Ivory);
         AddText(LOCTEXT("CreditsMap", "Map data: OpenStreetMap contributors, ODbL 1.0."), 17, Ivory);
-        AddText(LOCTEXT("CreditsVehicles", "Drivable CC BY 4.0 vehicles: Hindustan Ambassador (rSquare), Tata Nano (BumpkinCZ), Mahindra Thar 4x4 (MB_Mahesh), Bajaj Pulsar 135 LS (e-restrepo1114), Royal Enfield Classic 350 (Mansoor), Yamaha RX100 (Kamesh.Hamare), Vintage Bicycle (VladNeko), Auto-Rickshaw (Bhushan). Adapted for scale, wheel/fork pivots and driving."), 15, Ivory);
-        AddText(LOCTEXT("CreditsOriginalVehicles", "Original SutharLabs vehicles: Premier Padmini Taxi, WagonR Taxi, Bajaj RE v1 & Deluxe v2, Cargo Auto-Rickshaw, Honda Activa 6G, Tata Ace Gold, Maruti Ertiga Tour M, BEST Classic, Double-Decker & Electric AC Buses."), 15, Ivory);
-        AddText(LOCTEXT("CreditsSources", "See the Notices folder for full model, sound, motion and license texts."), 16, Muted);
+        AddText(LOCTEXT("CreditsVehicles", "Drivable CC BY 4.0 vehicles include Hindustan Ambassador (rSquare), Tata Nano (BumpkinCZ), Mahindra Thar 4x4 (MB_Mahesh), Vintage Bicycle (VladNeko), and Auto-Rickshaw (Bhushan). Adapted for scale, wheel and fork pivots, and driving."), 15, Ivory);
+        AddText(LOCTEXT("CreditsOriginalVehicles", "Original SutharLabs vehicles include WagonR Taxi, Bajaj RE v1 & Deluxe v2, Cargo Auto-Rickshaw, Tata Ace Gold, Maruti Ertiga Tour M, BEST Classic, Double-Decker & Electric AC Buses."), 15, Ivory);
+        AddText(LOCTEXT("CreditsSources", "Full vehicle attribution, source links and modifications are listed in Notices/THIRD_PARTY.md. The Notices folder also contains sound, motion and license texts."), 16, Muted);
     }
     if (Page != EMenuPage::Main && Page != EMenuPage::ConfirmNewGame && Page != EMenuPage::Settings && Page != EMenuPage::Help)
     {

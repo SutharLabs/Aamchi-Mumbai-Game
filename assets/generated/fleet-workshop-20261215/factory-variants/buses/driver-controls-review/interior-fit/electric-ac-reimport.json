@@ -1,0 +1,265 @@
+{
+  "pedals": [
+    {
+      "control": "Service brake",
+      "pivot_m": [
+        3.974,
+        -0.543,
+        1.079
+      ],
+      "full_press_forward_mm": 94.1,
+      "poses": [
+        {
+          "degrees": 0.0,
+          "pad_bounds_m": [
+            [
+              3.760862350463867,
+              3.8151378631591797
+            ],
+            [
+              -0.5964999794960022,
+              -0.4894999861717224
+            ],
+            [
+              0.7704590559005737,
+              0.8375409841537476
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.788,
+          "lowest_pad_edge_above_deck_mm": 120.5
+        },
+        {
+          "degrees": -4.5,
+          "pad_bounds_m": [
+            [
+              3.781193256378174,
+              3.8391060829162598
+            ],
+            [
+              -0.5964999794960022,
+              -0.4894999861717224
+            ],
+            [
+              0.7579243183135986,
+              0.8225843906402588
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.81015,
+          "lowest_pad_edge_above_deck_mm": 107.9
+        },
+        {
+          "degrees": -9.0,
+          "pad_bounds_m": [
+            [
+              3.80271315574646,
+              3.863905668258667
+            ],
+            [
+              -0.5964999794960022,
+              -0.4894999861717224
+            ],
+            [
+              0.747369110584259,
+              0.8092088103294373
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.833309,
+          "lowest_pad_edge_above_deck_mm": 97.4
+        },
+        {
+          "degrees": -13.5,
+          "pad_bounds_m": [
+            [
+              3.825289011001587,
+              3.8893845081329346
+            ],
+            [
+              -0.5964999794960022,
+              -0.4894999861717224
+            ],
+            [
+              0.7388584613800049,
+              0.7974964380264282
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.857337,
+          "lowest_pad_edge_above_deck_mm": 88.9
+        },
+        {
+          "degrees": -18.0,
+          "pad_bounds_m": [
+            [
+              3.8487815856933594,
+              3.9153847694396973
+            ],
+            [
+              -0.5964999794960022,
+              -0.4894999861717224
+            ],
+            [
+              0.7324450016021729,
+              0.7875196933746338
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.882083,
+          "lowest_pad_edge_above_deck_mm": 82.4
+        }
+      ]
+    },
+    {
+      "control": "Accelerator",
+      "pivot_m": [
+        3.901,
+        -0.723,
+        0.665
+      ],
+      "full_press_forward_mm": 30.8,
+      "poses": [
+        {
+          "degrees": 0.0,
+          "pad_bounds_m": [
+            [
+              3.818791627883911,
+              3.8852083683013916
+            ],
+            [
+              -0.746999979019165,
+              -0.6990000009536743
+            ],
+            [
+              0.6954904794692993,
+              0.8305095434188843
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.852,
+          "lowest_pad_edge_above_deck_mm": 45.5
+        },
+        {
+          "degrees": 4.25,
+          "pad_bounds_m": [
+            [
+              3.830843687057495,
+              3.887951135635376
+            ],
+            [
+              -0.746999979019165,
+              -0.6990000009536743
+            ],
+            [
+              0.6976780295372009,
+              0.8350456357002258
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.859397,
+          "lowest_pad_edge_above_deck_mm": 47.7
+        },
+        {
+          "degrees": 8.5,
+          "pad_bounds_m": [
+            [
+              3.8432812690734863,
+              3.89076566696167
+            ],
+            [
+              -0.746999979019165,
+              -0.6990000009536743
+            ],
+            [
+              0.6996859908103943,
+              0.8386464715003967
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.867023,
+          "lowest_pad_edge_above_deck_mm": 49.7
+        },
+        {
+          "degrees": 12.75,
+          "pad_bounds_m": [
+            [
+              3.85603666305542,
+              3.893636703491211
+            ],
+            [
+              -0.746999979019165,
+              -0.6990000009536743
+            ],
+            [
+              0.7015030980110168,
+              0.8412924408912659
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.874837,
+          "lowest_pad_edge_above_deck_mm": 51.5
+        },
+        {
+          "degrees": 17.0,
+          "pad_bounds_m": [
+            [
+              3.8690388202667236,
+              3.89654803276062
+            ],
+            [
+              -0.746999979019165,
+              -0.6990000009536743
+            ],
+            [
+              0.7031194567680359,
+              0.842968761920929
+            ]
+          ],
+          "touches_existing_cabin_surfaces": [],
+          "centre_x_m": 3.882793,
+          "lowest_pad_edge_above_deck_mm": 53.1
+        }
+      ]
+    }
+  ],
+  "edge_gaps": [
+    {
+      "from": "Service brake",
+      "to": "Accelerator",
+      "gap_mm": 102.5
+    }
+  ],
+  "floor_bracket_contacts": [
+    {
+      "gap_mm": -0.5,
+      "object": "Low-floor chassis deck"
+    },
+    {
+      "gap_mm": -0.5,
+      "object": "Low-floor chassis deck"
+    },
+    {
+      "gap_mm": -0.5,
+      "object": "Low-floor chassis deck"
+    },
+    {
+      "gap_mm": -0.5,
+      "object": "Low-floor chassis deck"
+    },
+    {
+      "gap_mm": -0.5,
+      "object": "Low-floor chassis deck"
+    }
+  ],
+  "objects_tested": [
+    "Curved fiberglass crimson nose",
+    "Gloss black front headlamp mask",
+    "K7 dipped beam recessed housing",
+    "K7 formed inner footwell liner",
+    "Low-floor chassis deck",
+    "Operator instrument pod",
+    "Raked wraparound panoramic glazing",
+    "Steering column"
+  ]
+}

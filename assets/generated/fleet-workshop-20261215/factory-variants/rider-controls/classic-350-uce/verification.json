@@ -1,0 +1,45 @@
+{
+  "model": "classic-350-uce",
+  "source": "two-wheelers/royal-enfield-classic-350/revised/Vehicle.blend",
+  "animated_control_pivots": [
+    "Right rear brake pivot",
+    "Left heel-toe shifter pivot"
+  ],
+  "glb_clips": {
+    "Left heel shift": 1,
+    "Left toe shift": 1,
+    "Right rear brake": 1
+  },
+  "rubber_material": "classic-350-uce | molded charcoal elastomer",
+  "rubber_normal_map": true,
+  "references": {
+    "gear_change": "Separate left heel-toe rocker patterned after UCE Classic",
+    "brake": "Right foot pedal ahead of the boot peg"
+  },
+  "glb_mesh_triangle_count": 92484,
+  "independent_glb_check": {
+    "Right rear brake pivot": {
+      "glb_center_m": [
+        0.025,
+        0.318,
+        0.181
+      ],
+      "max_rotation_degrees": 15.0
+    },
+    "Left heel-toe shifter pivot": {
+      "glb_center_m": [
+        0.002,
+        0.31,
+        -0.191
+      ],
+      "max_rotation_degrees": 11.0
+    }
+  },
+  "glb_coordinates": "X forward, Y up, Z toward seated rider's right",
+  "tread_fit_check": {
+    "visible_rib_halves": 8,
+    "grip_rib_height_min_mm": 1.43,
+    "grip_rib_height_max_mm": 1.43,
+    "embedded_normal_png": true
+  }
+}

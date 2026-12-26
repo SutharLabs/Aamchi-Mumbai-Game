@@ -1,0 +1,9 @@
+00:04.531  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\Refined.blend"
+00:17.093  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\ertiga-tour-m\after\front.png'
+00:17.093  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\Refined.blend"
+00:31.406  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\proportions-ertiga-wagonr\wagonr-taxi\after\front.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

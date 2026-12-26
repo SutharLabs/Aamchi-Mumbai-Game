@@ -142,7 +142,10 @@ func _build_running_gear(front: Node3D, satin: Material, alloy: Material, rubber
 		Geometry.bar(lean_visual, "Shock", Vector3(side * 0.112, 0.155, 0.427), Vector3(side * 0.112, -0.178, 0.595), 0.026, alloy)
 		Geometry.bar(front, "ForkSlider", Vector3(x, 0, 0), Vector3(x, 0.307, 0.048), 0.024, satin)
 		Geometry.bar(front, "ForkStanchion", Vector3(x, 0.254, 0.040), Vector3(x, 0.648, 0.119), 0.016, alloy)
-		Geometry.bar(lean_visual, "Footrest", Vector3(side * 0.136, -0.219, 0.135), Vector3(side * 0.273, -0.219, 0.135), 0.020, rubber)
+		Geometry.bar(lean_visual, "FootrestStay", Vector3(side * 0.083, -0.161, 0.135),
+			Vector3(side * 0.159, -0.219, 0.135), 0.012, satin)
+		Geometry.bar(lean_visual, "Footrest", Vector3(side * 0.136, -0.219, 0.135),
+			Vector3(side * 0.273, -0.219, 0.135), 0.020, rubber)
 	Geometry.bar(lean_visual, "ExhaustHeader", Vector3(0.072, 0.015, -0.221), Vector3(0.197, -0.236, -0.035), 0.025, alloy)
 	Geometry.bar(lean_visual, "ExhaustPipe", Vector3(0.197, -0.236, -0.035), Vector3(0.192, -0.189, 0.315), 0.026, satin)
 	var muffler_sections: Array[Vector4] = [
@@ -158,12 +161,47 @@ func _build_running_gear(front: Node3D, satin: Material, alloy: Material, rubber
 	muffler.position.x = 0.192
 	Geometry.bar(lean_visual, "ExhaustTrim", Vector3(0.237, muffler_sections[1].y + 0.019, 0.390),
 		Vector3(0.237, muffler_sections[2].y + 0.010, 0.733), 0.011, alloy)
+	_build_foot_controls(satin, rubber)
+
+
+func _build_foot_controls(steel: Material, rubber: Material) -> void:
+	# Each heel rests on an existing peg. The two transverse pivot pins
+	# sit in the crankcase and right footrest stay respectively.
+	var shift_axis := Vector3(-0.137, -0.117, 0.018)
+	var shift_toe := Vector3(-0.183, -0.173, -0.125)
+	Geometry.bar(lean_visual, "GearShiftShaft", shift_axis + Vector3(0.020, 0, 0), shift_axis,
+		0.010, steel)
+	Geometry.bar(lean_visual, "GearShiftArm", shift_axis, shift_toe, 0.0065, steel)
+	Geometry.bar(lean_visual, "GearShiftRubberToe", shift_toe, shift_toe - Vector3(0.058, 0, 0),
+		0.0105, rubber)
+	if _body_style == BodyStyle.COMMUTER or _body_style == BodyStyle.CLASSIC:
+		var heel := Vector3(-0.196, -0.180, 0.237)
+		Geometry.bar(lean_visual, "GearShiftHeelArm", shift_axis, heel, 0.006, steel)
+		Geometry.detail_boxes(lean_visual, "GearShiftHeelGrip", [
+			[heel - Vector3(0.016, -0.003, 0), Vector3(0.055, 0.011, 0.029)],
+		], rubber)
+
+	var brake_axis := Vector3(0.158, -0.211, 0.134)
+	var pad := Vector3(0.264, -0.187, -0.050)
+	var bend := Vector3(0.247, -0.213, 0.045)
+	Geometry.bar(lean_visual, "RearBrakePivot", brake_axis - Vector3(0.030, 0, 0),
+		brake_axis + Vector3(0.007, 0, 0), 0.010, steel)
+	Geometry.bar(lean_visual, "RearBrakeLeverHeel", brake_axis, bend, 0.007, steel)
+	Geometry.bar(lean_visual, "RearBrakeLeverToe", bend, pad, 0.007, steel)
+	Geometry.detail_boxes(lean_visual, "RearBrakeTreadBacking", [
+		[pad, Vector3(0.050, 0.008, 0.032)],
+	], steel)
+	var ribs: Array[Array] = []
+	for ridge in 4:
+		ribs.append([pad + Vector3(0, 0.0055, (ridge - 1.5) * 0.007),
+			Vector3(0.044, 0.004, 0.003)])
+	Geometry.detail_boxes(lean_visual, "RearBrakeGrip", ribs, rubber)
 
 
 func _build_cockpit(paint: Material, satin: Material, alloy: Material, rubber: Material, mirror: Material) -> void:
 	_cockpit.position = Vector3(0, 0.514, -0.511)
 	var bar_width := 0.344 if _body_style == BodyStyle.SCRAMBLER else 0.311
-	_build_handlebars(bar_width, alloy, rubber, mirror)
+	_build_handlebars(bar_width, alloy, rubber, mirror, 0.0, true)
 	if _body_style == BodyStyle.COMMUTER:
 		_build_commuter_headlamp(paint)
 	else:

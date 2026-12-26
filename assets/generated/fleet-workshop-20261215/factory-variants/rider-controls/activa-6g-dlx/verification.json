@@ -1,0 +1,37 @@
+{
+  "model": "activa-6g-dlx",
+  "source": "factory-variants/scooters/activa/Scooter.blend",
+  "animated_control_pivots": [
+    "Left rear brake lock pawl pivot"
+  ],
+  "glb_clips": {
+    "Underseat": 18,
+    "Steering": 18,
+    "Ride": 18,
+    "HighBeamSwitch": 1,
+    "PassingSwitch": 1,
+    "Left rear brake lock": 1,
+    "CentreStand": 2,
+    "FuelCap": 2,
+    "FuelLid": 1,
+    "FuelRelease": 1,
+    "SeatRelease": 1
+  },
+  "rubber_material": "activa-6g-dlx | molded charcoal elastomer",
+  "rubber_normal_map": true,
+  "references": {
+    "brake_layout": "Stock twin hand levers retained; left parking pawl added, floorboard unobstructed"
+  },
+  "glb_mesh_triangle_count": 144202,
+  "independent_glb_check": {
+    "Left rear brake lock pawl pivot": {
+      "glb_center_m": [
+        0.3429,
+        1.033,
+        -0.253
+      ],
+      "max_rotation_degrees": 16.0
+    }
+  },
+  "glb_coordinates": "X forward, Y up, Z toward seated rider's right"
+}

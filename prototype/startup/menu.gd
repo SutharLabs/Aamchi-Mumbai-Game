@@ -639,6 +639,7 @@ func _show_help() -> void:
 			"Left stick": "Steer and control speed",
 			"Brake": "Slow down and stop",
 			"Interact": "Exit when stopped",
+			"Refuel": "Fill the Bullet 350 tank while stopped",
 		})
 		_control_group("General", {"Reset": "Return to the start", "Pause": "Open the pause menu"})
 	else:
@@ -657,6 +658,8 @@ func _show_help() -> void:
 			movement: "Steer and control speed",
 			Controls.label("brake", keys): "Brake",
 			Controls.label("interact", keys): "Exit when stopped",
+			Controls.label("refuel_bullet", keys) if not Controls.label("refuel_bullet", keys).is_empty() else "Unbound":
+				"Refill a working fuel tank while stopped",
 		})
 		_control_group("General", {
 			Controls.label("recover", keys): "Return to the start",
@@ -669,6 +672,8 @@ func _show_help() -> void:
 			Controls.label("interact", pad): "Talk, enter, mount or exit",
 			Controls.label("cycle_parked_vehicle", pad): "Change the model at a parking bay",
 			Controls.label("brake", pad): "Jump on foot / brake while driving",
+			Controls.label("refuel_bullet", pad) if not Controls.label("refuel_bullet", pad).is_empty() else "Unbound":
+				"Refill a working fuel tank while stopped",
 			Controls.label("recover", pad): "Return to the start",
 			Controls.label("pause_game", pad): "Pause",
 			"D-pad / left stick": "Navigate menus",
@@ -703,19 +708,33 @@ func _show_credits() -> void:
 		_focus.call_deferred(back)
 		return
 	var credit_data: Script = load(CREDITS)
-	var sections: Array = credit_data.get_script_constant_map()[&"SECTIONS"]
+	var credit_constants := credit_data.get_script_constant_map()
+	var sections: Array = credit_constants[&"SECTIONS"]
 	for section: Dictionary in sections:
-		_space(_content, 5)
-		_label(_content, String(section["title"]), 21, GOLD)
-		var paragraph := _label(_content, String(section["body"]), 17, CREAM)
-		paragraph.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		for item: Dictionary in section.get("links", []):
-			var address := String(item["url"])
-			# Credits use authored external web URLs. No user data is passed to the shell.
-			if address.begins_with("https://"):
-				_button(_content, "CreditLink", String(item["label"]), _open_credit.bind(address))
+		_add_credit_section(_content, section)
+	var vehicle_notices := VBoxContainer.new()
+	vehicle_notices.name = "VehicleLicenseNotices"
+	vehicle_notices.hide()
+	var disclosure := _button(_content, "VehicleLicenseNoticesButton", "Vehicle license notices", func() -> void:
+		vehicle_notices.visible = not vehicle_notices.visible
+	)
+	disclosure.toggle_mode = true
+	_content.add_child(vehicle_notices)
+	_add_credit_section(vehicle_notices, credit_constants[&"VEHICLE_LICENSE_NOTICES"])
 	_notice = _label(_content, "", 17, GOLD)
 	_focus.call_deferred(back)
+
+
+func _add_credit_section(parent: Control, section: Dictionary) -> void:
+	_space(parent, 5)
+	_label(parent, String(section["title"]), 21, GOLD)
+	var paragraph := _label(parent, String(section["body"]), 17, CREAM)
+	paragraph.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for item: Dictionary in section.get("links", []):
+		var address := String(item["url"])
+		# Credits use authored external web URLs. No user data is passed to the shell.
+		if address.begins_with("https://"):
+			_button(parent, "CreditLink", String(item["label"]), _open_credit.bind(address))
 
 
 func _open_credit(address: String) -> void:

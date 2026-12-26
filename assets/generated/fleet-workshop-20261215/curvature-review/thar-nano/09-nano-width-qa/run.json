@@ -1,0 +1,63 @@
+{
+  "run": "09-nano-width-qa",
+  "model": "tata-nano",
+  "input": "curvature-review\\thar-nano\\07-nano-surfaces\\Vehicle.blend",
+  "changes": [
+    {
+      "wheel_measurements": {
+        "FrontLeftWheel_Mesh": {
+          "origin_m": [
+            1.115,
+            0.6625,
+            0.2469
+          ],
+          "tread_width_mm": 135.0,
+          "diameter_mm": 493.8,
+          "contact_plane_mm": 0.0
+        },
+        "FrontRightWheel_Mesh": {
+          "origin_m": [
+            1.115,
+            -0.6625,
+            0.2469
+          ],
+          "tread_width_mm": 135.0,
+          "diameter_mm": 493.8,
+          "contact_plane_mm": 0.0
+        },
+        "RearLeftWheel_Mesh": {
+          "origin_m": [
+            -1.115,
+            0.6575,
+            0.25315
+          ],
+          "tread_width_mm": 155.0,
+          "diameter_mm": 506.3,
+          "contact_plane_mm": 0.0
+        },
+        "RearRightWheel_Mesh": {
+          "origin_m": [
+            -1.115,
+            -0.6575,
+            0.25315
+          ],
+          "tread_width_mm": 155.0,
+          "diameter_mm": 506.3,
+          "contact_plane_mm": 0.0
+        }
+      },
+      "roof": {
+        "part": "Body section - carpaint",
+        "base_faces": 45118,
+        "refined_faces": 46364,
+        "surface_vertices_adjusted": 1639,
+        "90th_percentile_edge_mm_before": 134.26,
+        "90th_percentile_edge_mm_after": 52.7
+      },
+      "result": "Refined the taper above the window seal and confirmed both variant-specific wheel tracks and rolling envelopes."
+    }
+  ],
+  "review_view": "top",
+  "render": "review.png",
+  "duration_seconds": 62.02
+}

@@ -1,0 +1,38 @@
+{
+  "file": "MintBoxyMinivan.glb",
+  "triangles": 12639,
+  "materials": 6,
+  "bounds_m_blender": [
+    [
+      -1.67487,
+      -0.76395,
+      0.0
+    ],
+    [
+      1.67513,
+      0.76429,
+      1.73005
+    ]
+  ],
+  "sha256": "3ab37d8f3fa81f3f5271b206f14935440345d0c5ecccd34186be1dcade4756f4",
+  "schema": 1,
+  "model": "MintBoxyMinivan",
+  "license": "CC0-1.0",
+  "source_url": "https://mint.gg/free-3d-models/compact-boxy-minivan",
+  "archive_member": "Indian-Vehicle-Asset-Intake-2026-12-13/models/cars/mint-compact-boxy-minivan/1/original/compact-boxy-minivan.glb",
+  "source_sha256": "1124cf6ecad781a5ed08346211069e31b02f21c07a35b95ed51fc6c4073bc096",
+  "source_triangles": 19488,
+  "target_dimensions_m": [
+    3.35,
+    1.53,
+    1.73
+  ],
+  "runtime_role": "parked street prop",
+  "changes": [
+    "rescaled ground-pivot assembly",
+    "rear lens and tail lamp housings",
+    "liftgate seal and pull",
+    "fictional private plate",
+    "parked shell mesh reduction"
+  ]
+}

@@ -13,7 +13,7 @@
   "creator": "SutharLabs",
   "license": "Original project asset",
   "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
-  "source_sha256": "48fe52728389f47035d8a0de81aa4a94f71453cf82a9682998c20594dc0dd21d",
+  "source_sha256": "6c00a2e152a0309331e045687a01dd5e964c6664db32c66d4c5cb164d2bb22fe",
   "bounds_m": {
     "min": [
       -2.2175,
@@ -41,9 +41,9 @@
   "parts": {
     "Body": {
       "file": "Body.glb",
-      "sha256": "e1dd92d1995698dfa64b214af15a8b61060d432d87245e8488e78a08c852a5b8",
-      "bytes": 5995736,
-      "triangles": 99593,
+      "sha256": "8e63b5bc6a602b4eda7adcae93608456fbc13cee64961d2290d3ea2c0d6a2944",
+      "bytes": 6031336,
+      "triangles": 99945,
       "parent": null,
       "pivot_gltf_m": [
         0.0,
@@ -151,5 +151,307 @@
   },
   "notes": [
     "Original SutharLabs ErtigaTourM staged with four independent wheels for player driving."
-  ]
+  ],
+  "road_load": {
+    "source": "https://www.marutisuzukicommercial.com/content/dam/msil/commercial/in/en/assets/vehicles/ertiga-tour-m/documents/MS_Ertiga_Tour_M_Leaflet.pdf#page=2",
+    "basis": "Ertiga Tour M K15C petrol, in the 4,435 mm body configuration. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+    "kerb_mass_kg": 1190,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 1159.8275,
+    "dry_center_unreal_cm": [
+      15.71858,
+      0.50708,
+      60.57965
+    ],
+    "fuel_capacity_l": 45,
+    "fuel_density_kg_per_l": 0.745,
+    "fuel_center_empty_unreal_cm": [
+      -113,
+      0,
+      29
+    ],
+    "fuel_center_full_unreal_cm": [
+      -110,
+      0,
+      35
+    ],
+    "low_fuel_l": 6,
+    "city_km_per_l": 15,
+    "idle_l_per_hour": 0.58,
+    "rider_mass_kg": 75,
+    "rider_center_unreal_cm": [
+      10.0,
+      37.0,
+      87.0
+    ],
+    "front_drive_share": 1.0,
+    "front_brake_share": 0.71,
+    "has_front_abs": true,
+    "has_rear_abs": true,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast iron": 7200,
+      "aluminium": 2700,
+      "rubber": 1150,
+      "glass": 2500,
+      "ABS": 1050,
+      "polyurethane foam": 65,
+      "polyethylene": 950,
+      "copper": 8960,
+      "lead": 11340,
+      "oil and coolant": 1000
+    },
+    "components": [
+      {
+        "assembly": "engine and transmission",
+        "mass_kg": 173.460927,
+        "center_unreal_cm": [
+          137,
+          8,
+          55
+        ],
+        "materials": [
+          "cast iron",
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "body structure, floor and exterior steel",
+        "mass_kg": 384.898507,
+        "center_unreal_cm": [
+          -3,
+          0,
+          61
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "doors, tailgate and exterior glass",
+        "mass_kg": 146.774631,
+        "center_unreal_cm": [
+          -23,
+          0,
+          104
+        ],
+        "materials": [
+          "steel",
+          "glass",
+          "rubber",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "front axle, suspension, steering and brakes",
+        "mass_kg": 94.428434,
+        "center_unreal_cm": [
+          135,
+          0,
+          33
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear axle, suspension and brakes",
+        "mass_kg": 72.874117,
+        "center_unreal_cm": [
+          -139,
+          0,
+          33
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "front wheels and tires",
+        "mass_kg": 33.871069,
+        "center_unreal_cm": [
+          135,
+          0,
+          31
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear wheels and tires",
+        "mass_kg": 33.871069,
+        "center_unreal_cm": [
+          -139,
+          0,
+          31
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "seats, dashboard and cabin trim",
+        "mass_kg": 130.352294,
+        "center_unreal_cm": [
+          -31,
+          0,
+          80
+        ],
+        "materials": [
+          "steel",
+          "polyurethane foam",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "fuel tank shell, pump and straps",
+        "mass_kg": 10.26396,
+        "center_unreal_cm": [
+          -110,
+          0,
+          35
+        ],
+        "materials": [
+          "steel",
+          "polyethylene",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "battery, lamps and wiring",
+        "mass_kg": 17.448732,
+        "center_unreal_cm": [
+          141,
+          -31,
+          68
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "ABS",
+          "glass"
+        ]
+      },
+      {
+        "assembly": "radiator, cooling, intake and exhaust",
+        "mass_kg": 43.108633,
+        "center_unreal_cm": [
+          60,
+          -6,
+          42
+        ],
+        "materials": [
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "spare wheel, cargo deck or vehicle tools",
+        "mass_kg": 18.475128,
+        "center_unreal_cm": [
+          -182,
+          0,
+          31
+        ],
+        "materials": [
+          "steel",
+          "rubber"
+        ]
+      }
+    ]
+  },
+  "road_instruments": {
+    "max_speed_kph": 180,
+    "speed_needle_pose": {
+      "center_gltf_m": [
+        0.685,
+        1.157,
+        0.436
+      ],
+      "tip_gltf_m": [
+        0.685,
+        1.141,
+        0.415
+      ],
+      "axis_gltf": [
+        -1,
+        0,
+        0
+      ],
+      "sweep_degrees_gltf": -250,
+      "width_m": 0.0023,
+      "color_rgb": [
+        0.97,
+        0.38,
+        0.15
+      ]
+    },
+    "odometer_center_gltf_m": [
+      0.687,
+      1.14,
+      0.37
+    ],
+    "odometer_normal_gltf": [
+      -1,
+      0,
+      0
+    ],
+    "odometer_up_gltf": [
+      0,
+      1,
+      0
+    ],
+    "odometer_color_rgb": [
+      0.68,
+      0.88,
+      0.97
+    ],
+    "odometer_digit_spacing_m": 0.0034,
+    "odometer_glyph_height_m": 0.004,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 1,
+    "fuel_display_center_gltf_m": [
+      0.686,
+      1.151,
+      0.37
+    ],
+    "fuel_display_normal_gltf": [
+      -1,
+      0,
+      0
+    ],
+    "fuel_display_up_gltf": [
+      0,
+      1,
+      0
+    ],
+    "fuel_display_color_rgb": [
+      0.41,
+      0.75,
+      0.98
+    ],
+    "fuel_display_width_m": 0.028,
+    "fuel_display_height_m": 0.005,
+    "fuel_bar_count": 6
+  },
+  "assembly": {
+    "file": "Vehicle.glb",
+    "bytes": 6327328,
+    "sha256": "b2466a9d1a50f5c0e6b8bda2c8233309b0e9a04fc51437d593e374781a7e7884"
+  }
 }

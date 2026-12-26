@@ -17,14 +17,18 @@ static func loft(parent: Node3D, label: String, sections: Array, material: Mater
 	return part(parent, label, loft_mesh(sections, closed), material)
 
 
-static func loft_mesh(sections: Array, closed: bool = true) -> ArrayMesh:
+static func loft_mesh(sections: Array, closed: bool = true, opening_edge: int = -1,
+		opening_sections: PackedInt32Array = PackedInt32Array()) -> ArrayMesh:
 	# Rings advance along +Z and are clockwise in X/Y, starting at the lower left.
 	var surface := SurfaceTool.new()
 	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for section in range(sections.size() - 1):
 		var start: PackedVector3Array = sections[section]
 		var next: PackedVector3Array = sections[section + 1]
+		var skipped_edge := opening_edge if section in opening_sections else -1
 		for index in range(start.size()):
+			if index == skipped_edge:
+				continue
 			var adjacent := (index + 1) % start.size()
 			_triangle(surface, start[index], start[adjacent], next[adjacent])
 			_triangle(surface, start[index], next[adjacent], next[index])

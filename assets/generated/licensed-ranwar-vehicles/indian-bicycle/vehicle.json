@@ -34,61 +34,16 @@
   "wheelbase_m": 1.12153,
   "assembly": {
     "file": "Vehicle.glb",
-    "sha256": "ae063980e1d8a140d7470b057da8f29606e5f3eec9fe7008c4aa88ae6f8d9f41",
-    "bytes": 16194360
+    "sha256": "299ebea0d7ccd1f915eaa7ad2a8cb17e759aa5cea2aacc8ed616669d969e228e",
+    "bytes": 16208368
   },
   "parts": {
-    "FrontWheel": {
-      "file": "FrontWheel.glb",
-      "sha256": "ecf4846810579848917c87d3ed5739b65cf4ed2fadd9f5a055ac2ff431bfbcdb",
-      "bytes": 1648748,
-      "triangles": 3981,
-      "pivot_gltf_m": [
-        0.560765,
-        0.341309,
-        0.0
-      ],
-      "pivot_unreal_cm": [
-        56.076515,
-        4.2e-05,
-        34.130852
-      ],
-      "parent": "Body",
-      "radius_m": 0.341308,
-      "roll_axis_gltf": [
-        0,
-        0,
-        1
-      ]
-    },
-    "RearWheel": {
-      "file": "RearWheel.glb",
-      "sha256": "91b90df87933ec42faa9daec6e6f8372febcc9d43e7f9c79270cad7575f80dd8",
-      "bytes": 1648744,
-      "triangles": 3981,
-      "pivot_gltf_m": [
-        -0.560737,
-        0.341308,
-        0.0
-      ],
-      "pivot_unreal_cm": [
-        -56.073742,
-        4.1e-05,
-        34.130795
-      ],
-      "parent": "Body",
-      "radius_m": 0.341308,
-      "roll_axis_gltf": [
-        0,
-        0,
-        1
-      ]
-    },
     "Body": {
       "file": "Body.glb",
-      "sha256": "5211fe5d53739cd45bd7ea4e6d2dd4f992955989a9dca612471f454715110c9f",
-      "bytes": 14418520,
-      "triangles": 41521,
+      "sha256": "4ef3d31327780fe23597bc7326bad31dba859db40e4d508d1857a372ad575b11",
+      "bytes": 13745104,
+      "triangles": 24668,
+      "parent": null,
       "pivot_gltf_m": [
         0.0,
         0.0,
@@ -98,13 +53,288 @@
         0.0,
         -0.0,
         0.0
+      ]
+    },
+    "Fork": {
+      "file": "Fork.glb",
+      "sha256": "8c6b74d20eea46b4a54bb55559a7dff0da8c183a27b8bb8bdf8e867081e227ac",
+      "bytes": 9209460,
+      "triangles": 9821,
+      "parent": "Body",
+      "pivot_gltf_m": [
+        0.308,
+        0.855,
+        -0.0008
       ],
-      "parent": null
+      "pivot_unreal_cm": [
+        30.799999,
+        -0.08,
+        85.5
+      ]
+    },
+    "FrontWheel": {
+      "file": "FrontWheel.glb",
+      "sha256": "ae48dc8fb224553da216b67c012371e888aa98d9cc2fea017798eeef009ce7b5",
+      "bytes": 4448088,
+      "triangles": 4081,
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.560765,
+        0.341309,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        56.076504,
+        0.0,
+        34.130901
+      ],
+      "radius_m": 0.341308,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearWheel": {
+      "file": "RearWheel.glb",
+      "sha256": "5f5d9dbf1ed2f1bcf6d416714c33f4d5a1beafdf023eb80b220c350313ec2e18",
+      "bytes": 4447956,
+      "triangles": 4081,
+      "parent": "Body",
+      "pivot_gltf_m": [
+        -0.560737,
+        0.341308,
+        0.0
+      ],
+      "pivot_unreal_cm": [
+        -56.0737,
+        0.0,
+        34.130798
+      ],
+      "radius_m": 0.341308,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Crank": {
+      "file": "Crank.glb",
+      "sha256": "11fecc198704ae82bdb3cb3641e5b16fb1a4610d3a51e51789ed8fdbe7823bd8",
+      "bytes": 4877132,
+      "triangles": 3112,
+      "parent": "Body",
+      "pivot_gltf_m": [
+        -0.10335,
+        0.33055,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        -10.335,
+        -0.0,
+        33.055
+      ]
+    },
+    "PedalLeft": {
+      "file": "PedalLeft.glb",
+      "sha256": "6a2683845bf94ce6ed26f30eb79c29a8e7e05d5a0d15fe4076177c77eb9c2a44",
+      "bytes": 2875620,
+      "triangles": 1868,
+      "parent": "Crank",
+      "pivot_gltf_m": [
+        -0.244211,
+        0.421726,
+        -0.118139
+      ],
+      "pivot_unreal_cm": [
+        -24.42115,
+        -11.813938,
+        42.172649
+      ]
+    },
+    "PedalRight": {
+      "file": "PedalRight.glb",
+      "sha256": "b810a383222404c0875fcd157ecbfc1e5dad6a65298a7089cd6fab80327c597d",
+      "bytes": 2875048,
+      "triangles": 1868,
+      "parent": "Crank",
+      "pivot_gltf_m": [
+        0.037511,
+        0.239373,
+        0.118139
+      ],
+      "pivot_unreal_cm": [
+        3.75115,
+        11.813938,
+        23.937347
+      ]
     }
   },
   "notes": [
-    "A generic vintage step-through bicycle with a rear rack. Playable as an exact local brand requires a separate provenance and appearance check.",
-    "The independently rotating wheels use all authored islands on each side of an empty split plane. The source fork, front brake and bars still belong to the body.",
-    "Promoted to rig_ready with independent rotating front and rear wheels and steering front wheel pivot."
-  ]
+    "Generic vintage step-through bicycle with the donor's materials and proportion.",
+    "Fork, handlebar, front brake, front mudguard and the front wheel steer together.",
+    "The opposed donor crank arms and chainrings spin around the bottom bracket. The leveled pedal cages have independent spindle pivots.",
+    "The wheel reflectors roll with their wheels. The donor chain and rear derailleur remain in their seated shape.",
+    "Cadence uses an estimated 44-tooth chainring and 18-tooth rear sprocket."
+  ],
+  "steering_axis_gltf": [
+    -0.378875,
+    0.925448,
+    -0.0
+  ],
+  "steering_axis_unreal": [
+    -0.378875,
+    -0.0,
+    0.925448
+  ],
+  "driver_hip_unreal_cm": [
+    -27.000002,
+    -0.0,
+    90.900002
+  ],
+  "driver_right_grip_unreal_cm": [
+    19.156,
+    25.121,
+    98.672005
+  ],
+  "driver_right_grip_inward_unreal": [
+    0.893287,
+    -0.448188,
+    0.03414
+  ],
+  "bicycle_drive": {
+    "chainring_teeth": 44,
+    "rear_sprocket_teeth": 18,
+    "pedal_contact_offset_gltf_m": [
+      0,
+      0.008846,
+      0
+    ],
+    "pedal_contact_offset_unreal_cm": [
+      0,
+      0,
+      0.8846
+    ]
+  },
+  "bicycle_dynamics": {
+    "mass_reference": "https://5.imimg.com/data5/SW/TT/MY-4134064/hero-jet-ss-gold-28t-city-cycle.pdf",
+    "basis": "Hero Jet SS Gold 28T reference for 18.2 kg curb mass and rigid roadster layout. Component masses, seated rider center, speed and shock response are game estimates.",
+    "dry_mass_kg": 18.2,
+    "rider_mass_kg": 72.0,
+    "dry_center_gltf_m": [
+      -0.057618,
+      0.495064,
+      0.002967
+    ],
+    "rider_center_gltf_m": [
+      -0.15,
+      1.04,
+      0.0
+    ],
+    "dry_center_unreal_cm": [
+      -5.7618,
+      0.2967,
+      49.5064
+    ],
+    "rider_center_unreal_cm": [
+      -15.0,
+      0.0,
+      104.0
+    ],
+    "speed_limit_kph": 26,
+    "reverse_limit_kph": 4,
+    "launch_acceleration_mps2": 1.15,
+    "brake_deceleration_mps2": 3.9,
+    "dry_grip": 0.68,
+    "front_brake_share": 0.68,
+    "max_rider_power_w": 190.0,
+    "rolling_resistance": 0.008,
+    "drag_area_m2": 0.6,
+    "max_curb_rise_m": 0.075,
+    "saddle_frequency_hz": 4.5,
+    "saddle_damping_ratio": 0.82,
+    "saddle_travel_m": 0.024,
+    "tire_deflection_m": 0.014,
+    "reference_occupied_mass_kg": 90.2,
+    "reference_occupied_center_gltf_m": [
+      -0.13136,
+      0.930046,
+      0.000599
+    ],
+    "reference_static_front_share": 0.38286,
+    "assembly_mass_budget": [
+      {
+        "assembly": "Steel frame, rigid fork and stand",
+        "mass_kg": 7.8,
+        "center_gltf_m": [
+          -0.04,
+          0.52,
+          0.0
+        ]
+      },
+      {
+        "assembly": "Front wheel and tire",
+        "mass_kg": 2.4,
+        "center_gltf_m": [
+          0.560765,
+          0.341309,
+          0.0
+        ]
+      },
+      {
+        "assembly": "Rear wheel and tire",
+        "mass_kg": 2.7,
+        "center_gltf_m": [
+          -0.560737,
+          0.341308,
+          0.0
+        ]
+      },
+      {
+        "assembly": "Crank, pedals and drivetrain",
+        "mass_kg": 1.8,
+        "center_gltf_m": [
+          -0.16,
+          0.32,
+          0.03
+        ]
+      },
+      {
+        "assembly": "Rear rack and mudguard",
+        "mass_kg": 0.95,
+        "center_gltf_m": [
+          -0.63,
+          0.67,
+          0.0
+        ]
+      },
+      {
+        "assembly": "Front mudguard and stays",
+        "mass_kg": 0.55,
+        "center_gltf_m": [
+          0.54,
+          0.56,
+          0.0
+        ]
+      },
+      {
+        "assembly": "Handlebar and brake controls",
+        "mass_kg": 1.1,
+        "center_gltf_m": [
+          0.24,
+          0.86,
+          0.0
+        ]
+      },
+      {
+        "assembly": "Sprung saddle and seatpost",
+        "mass_kg": 0.9,
+        "center_gltf_m": [
+          -0.27,
+          0.83,
+          0.0
+        ]
+      }
+    ]
+  }
 }

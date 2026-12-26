@@ -1,0 +1,14 @@
+{
+  "run": "15-thar-controls",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\14-thar-final\\Vehicle.blend",
+  "changes": [
+    {
+      "distinct_pedals": 3,
+      "result": "Re-mounted the three manual pedals to the rebuilt toe board. The separate steel arms and molded tread faces now sit above the sealed footwell."
+    }
+  ],
+  "review_view": "pedals",
+  "render": "review.png",
+  "duration_seconds": 199.6
+}

@@ -63,14 +63,15 @@ def _source_mesh_info(path, *, verify_materials=False, ground_pivot=True):
     return (*lower, *upper), expected_materials, triangles
 
 
-def _verify_mesh(mesh, name, expected, expected_materials=()):
+def _verify_mesh(mesh, name, expected, expected_materials=(), *, unused_material_slots=()):
     if not isinstance(mesh, unreal.StaticMesh):
         raise RuntimeError(f"Expected a static mesh for {name}.")
     box = mesh.get_bounding_box()
     actual = (box.min.x, box.min.y, box.min.z, box.max.x, box.max.y, box.max.z)
     if any(abs(value - reference) > 1.0 for value, reference in zip(actual, expected)):
         raise RuntimeError(f"Imported {name} scale, heading, or pivot differs from its source GLB.")
-    slots = mesh.get_editor_property("static_materials")
+    slots = [slot for index, slot in enumerate(mesh.get_editor_property("static_materials"))
+             if index not in unused_material_slots]
     if not slots or any(slot.get_editor_property("material_interface") is None for slot in slots):
         raise RuntimeError(f"Missing original material assignments for {name}.")
     if expected_materials:

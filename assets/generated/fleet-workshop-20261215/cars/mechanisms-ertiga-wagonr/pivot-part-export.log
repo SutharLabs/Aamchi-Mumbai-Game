@@ -1,0 +1,924 @@
+00:07.844  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\ertiga-tour-m\Mechanisms.blend"
+BlenderMCP addon registered
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+10:37:46 | INFO: Starting glTF 2.0 export
+10:37:46 | INFO: Extracting primitive: ErtigaTourM
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.033
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.007
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.095
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.083
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.076
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.071
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.013
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.009
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.010
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.038
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.116
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.068
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.111
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.017
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.025
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.024
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.104
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.020
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.057
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.053
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.028
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.012
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.019
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.045
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: ErtigaTourM.109
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.144
+10:37:47 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.154
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.145
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.146
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.147
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.148
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.149
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.150
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.151
+10:37:47 | INFO: Primitives created: 1
+10:37:47 | INFO: Extracting primitive: Cube.152
+10:37:47 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.153
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.155
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.156
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.157
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.158
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.159
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.160
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.161
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.162
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.163
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Finished glTF 2.0 export in 1.3358042240142822 s
+
+10:37:48 | INFO: Starting glTF 2.0 export
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.030
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.093
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.077
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.072
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.069
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.035
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.113
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.058
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.102
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.046
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.054
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.050
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.041
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: ErtigaTourM.105
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.211
+10:37:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.212
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.213
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.214
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.215
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.216
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.217
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.218
+10:37:48 | INFO: Primitives created: 1
+10:37:48 | INFO: Extracting primitive: Cube.219
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.220
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.221
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.222
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.223
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.224
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.225
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Finished glTF 2.0 export in 0.3672785758972168 s
+
+10:37:49 | INFO: Starting glTF 2.0 export
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.029
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.081
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.073
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.034
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.112
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.060
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.047
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.043
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.107
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.195
+10:37:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.196
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.197
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.198
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.199
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.200
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.201
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.202
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.203
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.204
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.205
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.206
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.207
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.208
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.209
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.210
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Finished glTF 2.0 export in 0.2752194404602051 s
+
+10:37:49 | INFO: Starting glTF 2.0 export
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.032
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.094
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.078
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.074
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.070
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.037
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.115
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.059
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.103
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.048
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.055
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.051
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.042
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: ErtigaTourM.106
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.180
+10:37:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.181
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.182
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.183
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.184
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.185
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.186
+10:37:49 | INFO: Primitives created: 1
+10:37:49 | INFO: Extracting primitive: Cube.187
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.188
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.189
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.190
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.191
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.192
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.193
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.194
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Finished glTF 2.0 export in 0.5639777183532715 s
+
+10:37:50 | INFO: Starting glTF 2.0 export
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.031
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.082
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.075
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.036
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.114
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.061
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.049
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.044
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.108
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.164
+10:37:50 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.165
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.166
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.167
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.168
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.169
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.170
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.171
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.172
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.173
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.174
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.175
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.176
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.177
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.178
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: Cube.179
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Finished glTF 2.0 export in 0.35848283767700195 s
+
+10:37:50 | INFO: Starting glTF 2.0 export
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.088
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.079
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.062
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.100
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.096
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.039
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Extracting primitive: ErtigaTourM.084
+10:37:50 | INFO: Primitives created: 1
+10:37:50 | INFO: Finished glTF 2.0 export in 0.1364753246307373 s
+
+10:37:51 | INFO: Starting glTF 2.0 export
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.096
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.084
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Finished glTF 2.0 export in 0.044449806213378906 s
+
+10:37:51 | INFO: Starting glTF 2.0 export
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.088
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.079
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.062
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.100
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.039
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Finished glTF 2.0 export in 0.07870745658874512 s
+
+10:37:51 | INFO: Starting glTF 2.0 export
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.090
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.064
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.098
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.086
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Finished glTF 2.0 export in 0.06058955192565918 s
+
+10:37:51 | INFO: Starting glTF 2.0 export
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.098
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.086
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Finished glTF 2.0 export in 0.04374241828918457 s
+
+10:37:51 | INFO: Starting glTF 2.0 export
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.090
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.064
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Finished glTF 2.0 export in 0.030293941497802734 s
+
+10:37:51 | INFO: Starting glTF 2.0 export
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.089
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.080
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.063
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.101
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.097
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.040
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Extracting primitive: ErtigaTourM.085
+10:37:51 | INFO: Primitives created: 1
+10:37:51 | INFO: Finished glTF 2.0 export in 0.1332380771636963 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.097
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.085
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Finished glTF 2.0 export in 0.049622535705566406 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.089
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.080
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.063
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.101
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.040
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Finished glTF 2.0 export in 0.07278156280517578 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.091
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.065
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.099
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.087
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Finished glTF 2.0 export in 0.05176138877868652 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.099
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.087
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Finished glTF 2.0 export in 0.06852889060974121 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.091
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.065
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Finished glTF 2.0 export in 0.03606152534484863 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourMWiperFrontLeft
+10:37:52 | INFO: Primitives created: 2
+10:37:52 | INFO: Finished glTF 2.0 export in 0.025213956832885742 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourMWiperFrontRight
+10:37:52 | INFO: Primitives created: 2
+10:37:52 | INFO: Finished glTF 2.0 export in 0.023500680923461914 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.110
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.056
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.052
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Finished glTF 2.0 export in 0.044248104095458984 s
+
+10:37:52 | INFO: Starting glTF 2.0 export
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.092
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Extracting primitive: ErtigaTourM.066
+10:37:52 | INFO: Primitives created: 1
+10:37:52 | INFO: Finished glTF 2.0 export in 0.026011228561401367 s
+
+10:37:53 | INFO: Starting glTF 2.0 export
+10:37:53 | INFO: Extracting primitive: ErtigaTourM.067
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Finished glTF 2.0 export in 0.038294076919555664 s
+00:16.078  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\wagonr-taxi\Mechanisms.blend"
+
+10:37:53 | INFO: Starting glTF 2.0 export
+10:37:53 | INFO: Extracting primitive: Hatchback2.039
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.049
+10:37:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.058
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.063
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.066
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.075
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.080
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.085
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.094
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.009
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.098
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.104
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.106
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.109
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.014
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.015
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.016
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.017
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.018
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.019
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.020
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.021
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.022
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.023
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.024
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.025
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.026
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.027
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.115
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.029
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.118
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.031
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.034
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.123
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.036
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.037
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.038
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Hatchback2.033
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.089
+10:37:53 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.091
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.093
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.095
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.097
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.099
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.101
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.103
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.105
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.107
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.109
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.111
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.113
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.115
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.117
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.119
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.121
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.123
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.125
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.127
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.129
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.131
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.133
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.135
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.137
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Cube.139
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Left halogen capsule
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Left headlamp seal
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Left shaped lamp tray
+10:37:53 | INFO: Primitives created: 1
+10:37:53 | INFO: Extracting primitive: Left main shaped reflector
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Left smooth outer lens
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.071
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.072
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.073
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.074
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.075
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.076
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.077
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.078
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.080
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.081
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.082
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.083
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.084
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.085
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.086
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.087
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Right halogen capsule
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Right headlamp seal
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Right shaped lamp tray
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Right main shaped reflector
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Right smooth outer lens
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.070
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.079
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Finished glTF 2.0 export in 0.9105870723724365 s
+
+10:37:54 | INFO: Starting glTF 2.0 export
+10:37:54 | INFO: Extracting primitive: Hatchback2.043
+10:37:54 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.050
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.059
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.064
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.068
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.076
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.081
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.086
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.099
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.116
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.119
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.114
+10:37:54 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.116
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.118
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.120
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.122
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.124
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.126
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.128
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.130
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.132
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.134
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.136
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Cube.138
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Finished glTF 2.0 export in 0.16747307777404785 s
+
+10:37:54 | INFO: Starting glTF 2.0 export
+10:37:54 | INFO: Extracting primitive: Hatchback2.045
+10:37:54 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.051
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.060
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.067
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.077
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.082
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.087
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.100
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.107
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.120
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Finished glTF 2.0 export in 0.1159830093383789 s
+
+10:37:54 | INFO: Starting glTF 2.0 export
+10:37:54 | INFO: Extracting primitive: Hatchback2.044
+10:37:54 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.052
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.061
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.065
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.070
+10:37:54 | INFO: Primitives created: 1
+10:37:54 | INFO: Extracting primitive: Hatchback2.078
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.083
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.089
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.101
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.112
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.117
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.121
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.088
+10:37:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.090
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.092
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.094
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.096
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.098
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.100
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.102
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.104
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.106
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.108
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.110
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Cube.112
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Finished glTF 2.0 export in 0.19276666641235352 s
+
+10:37:55 | INFO: Starting glTF 2.0 export
+10:37:55 | INFO: Extracting primitive: Hatchback2.046
+10:37:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.053
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.062
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.069
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.079
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.084
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.090
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.102
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.108
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.122
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Finished glTF 2.0 export in 0.1722090244293213 s
+
+10:37:55 | INFO: Starting glTF 2.0 export
+10:37:55 | INFO: Extracting primitive: Hatchback2.055
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.071
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.110
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.032
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Finished glTF 2.0 export in 0.05100655555725098 s
+
+10:37:55 | INFO: Starting glTF 2.0 export
+10:37:55 | INFO: Extracting primitive: Hatchback2.047
+10:37:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.054
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.072
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.088
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.111
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.040
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Finished glTF 2.0 export in 0.06968307495117188 s
+
+10:37:55 | INFO: Starting glTF 2.0 export
+10:37:55 | INFO: Extracting primitive: Hatchback2.057
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.073
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.113
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.041
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Finished glTF 2.0 export in 0.05916476249694824 s
+
+10:37:55 | INFO: Starting glTF 2.0 export
+10:37:55 | INFO: Extracting primitive: Hatchback2.048
+10:37:55 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.056
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.074
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.091
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.114
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Extracting primitive: Hatchback2.042
+10:37:55 | INFO: Primitives created: 1
+10:37:55 | INFO: Finished glTF 2.0 export in 0.07141351699829102 s
+
+10:37:56 | INFO: Starting glTF 2.0 export
+10:37:56 | INFO: Extracting primitive: HatchbackWiperFrontLeft2
+10:37:56 | INFO: Primitives created: 2
+10:37:56 | INFO: Finished glTF 2.0 export in 0.021206378936767578 s
+
+10:37:56 | INFO: Starting glTF 2.0 export
+10:37:56 | INFO: Extracting primitive: HatchbackWiperFrontRight2
+10:37:56 | INFO: Primitives created: 2
+10:37:56 | INFO: Finished glTF 2.0 export in 0.022302627563476562 s
+
+10:37:56 | INFO: Starting glTF 2.0 export
+10:37:56 | INFO: Extracting primitive: Hatchback2.093
+10:37:56 | INFO: Primitives created: 1
+10:37:56 | INFO: Extracting primitive: Hatchback2.095
+10:37:56 | INFO: Primitives created: 1
+10:37:56 | INFO: Extracting primitive: Hatchback2.103
+10:37:56 | INFO: Primitives created: 1
+10:37:56 | INFO: Finished glTF 2.0 export in 0.05048060417175293 s
+
+10:37:56 | INFO: Starting glTF 2.0 export
+10:37:56 | INFO: Extracting primitive: Hatchback2.092
+10:37:56 | INFO: Primitives created: 1
+10:37:56 | INFO: Extracting primitive: Hatchback2.096
+10:37:56 | INFO: Primitives created: 1
+10:37:56 | INFO: Finished glTF 2.0 export in 0.042684316635131836 s
+
+10:37:56 | INFO: Starting glTF 2.0 export
+10:37:56 | INFO: Extracting primitive: Hatchback2.097
+10:37:56 | INFO: Primitives created: 1
+10:37:56 | INFO: Extracting primitive: Hatchback2.105
+10:37:56 | INFO: Primitives created: 1
+10:37:56 | INFO: Finished glTF 2.0 export in 0.045446157455444336 s
+
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,11 +1,14 @@
 extends Node3D
 
+signal facade_lighting_changed(night_amount: float)
+
 const MINUTES_PER_DAY := 1440.0
 const DAWN := 360.0
 const LIGHTING_STEP := 0.25
 const DEFAULT_MINUTES := 630.0
 
 var minutes_per_second := 1.0
+var facade_night_amount := 0.0
 var _minutes := DEFAULT_MINUTES
 var _lighting_elapsed := 0.0
 var _environment := Environment.new()
@@ -87,5 +90,7 @@ func _update_lighting() -> void:
 	_sun.light_color = Color("fff8ee").lerp(Color("f9ae78"), twilight)
 	_sun.shadow_enabled = daylight > 0.18 and not OS.has_feature("mobile")
 	_night_fill.light_energy = 0.32 * (1.0 - daylight)
+	facade_night_amount = 1.0 - smoothstep(-0.16, 0.24, elevation)
+	facade_lighting_changed.emit(facade_night_amount)
 	for light: SpotLight3D in get_tree().get_nodes_in_group(&"hill_road_median_lights"):
 		light.light_energy = 2.1 * (1.0 - smoothstep(-0.12, 0.27, elevation))

@@ -1,15 +1,53 @@
 {
-  "animated_sha256": "daadd7f3564f4694932ad7b5735fc50367fc4eec0a2061ac82a9da84f440a631",
-  "parked_sha256": "c2155a42290c52987f8d7b000fa4f3851c5e386220c174ffeea327c6a72f6e4f",
+  "animated_sha256": "99b55d8719594d2a6c2c4e1adf43ac14d5f6c89c880458b0378d04266d39c825",
+  "parked_sha256": "5f8d2e42f89e8d4f6f78d6b76184ba4d65cb4e1f34701e621b21b813e670e374",
+  "baseline_animated_sha256": "a79d9c81b943894f4201d6582fdee33e457ff09a92cb5e180b67592e0554b937",
   "rig_bones": 6,
-  "parked_triangles": 10514,
-  "ride_distance_m": 3.799999952316284,
-  "wheel_roll_distances_m": {
-    "FrontWheel": 3.799999895264976,
-    "RearWheel": 3.799999682054206
+  "meter_glass_alpha": 0.03999999910593033,
+  "meter_glass_roughness": 0.44999998807907104,
+  "exact_rest_rig": true,
+  "preserved_animation_channels": 54,
+  "changed_animation_channels": [],
+  "changed_mesh_material_groups": {
+    "Steer": [
+      "Activa | Controls",
+      "Activa | Matte Axis Grey cowl",
+      "Activa | Rubber trim",
+      "Activa | Silver LED reflector",
+      "Activa | Steel"
+    ]
   },
-  "max_degrees": {
-    "Steering": 30.000010751762513,
-    "Underseat": 56.9999979242345
+  "parked_triangles": 10269,
+  "shaft_angle_degrees": [
+    -44.939562232600515,
+    44.939562232600515
+  ],
+  "caster_deg": 27.5,
+  "trail_mm": 72.00000395720419,
+  "wheelbase_mm": 1259.9999904632568,
+  "topology": {
+    "closed_parts": 652,
+    "open_glass_edges": 0,
+    "other_open_edges": 0,
+    "non_manifold_edges": 0,
+    "opaque_boundary_edge_sources": {}
+  },
+  "native_part_budgets": {
+    "Body": {
+      "triangles": 84680,
+      "materials": 15
+    },
+    "Fork": {
+      "triangles": 75508,
+      "materials": 17
+    },
+    "FrontWheel": {
+      "triangles": 12864,
+      "materials": 3
+    },
+    "RearWheel": {
+      "triangles": 9912,
+      "materials": 3
+    }
   }
 }

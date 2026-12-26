@@ -1,0 +1,20 @@
+{
+  "sample_m": [
+    3.174999952316284,
+    -0.6380000114440918,
+    1.034999966621399
+  ],
+  "below": {
+    "object": "Operator padded seat",
+    "z_m": 1.02,
+    "material": "electric-ac / blue textile",
+    "normal_z": -1.0
+  },
+  "above": {
+    "object": "Operator adjustable seat base",
+    "z_m": 1.05,
+    "material": "electric-ac / black grip",
+    "normal_z": 1.0
+  },
+  "visible_gap_mm": 30.0
+}

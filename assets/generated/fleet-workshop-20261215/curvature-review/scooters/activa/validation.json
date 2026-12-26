@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "whole_model_with_mirrors_bbox_mm": [
+      1790.3,
+      714.834,
+      1264.099
+    ],
+    "wheelbase_mm": 1260.0,
+    "tyre_diameters_mm": [
+      466.8,
+      434.0
+    ],
+    "static_body_minimum_height_mm": 171.0,
+    "vinyl_saddle_front_to_back_mm": 692.0,
+    "comparable_envelope_without_mirrors_mm": [
+      1790.3,
+      690.0,
+      1142.0
+    ]
+  },
+  "result": {
+    "whole_model_with_mirrors_bbox_mm": [
+      1833.0,
+      714.834,
+      1264.099
+    ],
+    "wheelbase_mm": 1260.0,
+    "tyre_diameters_mm": [
+      466.8,
+      434.0
+    ],
+    "static_body_minimum_height_mm": 171.0,
+    "vinyl_saddle_front_to_back_mm": 692.0,
+    "comparable_envelope_without_mirrors_mm": [
+      1833.0,
+      697.0,
+      1156.0
+    ]
+  },
+  "preserved_components": [
+    "MumbaiHondaActiva6G_Rig",
+    "FrontWheel_Mesh",
+    "RearWheel_Mesh"
+  ],
+  "source_sha256": "40f54c91165dae3b315951cde76ca403b51692d0edd0328614942ffe4272e69d",
+  "revised_glb_sha256": "e5d1e6683d485eec7d25aa5f202c165aa838080a95664d95532bbd39cc102cc5",
+  "completed_runs": 5
+}

@@ -14,6 +14,13 @@ WAY_IDS = {WAY}
 FOOTPRINT = ((133.487, -461.952), (133.677, -472.193), (144.770, -471.905), (144.732, -462.886))
 EAVES = 5.68
 RIDGE = 6.82
+STAIR_COUNT = 16
+TREAD_DEPTH = 0.272
+STAIR_RECESS_DEPTH = 1.30
+STAIR_OUTER_EDGE = -0.055
+STAIR_APPROACH_LENGTH = 1.40
+STAIR_FOOT_HEIGHT = 0.08
+STAIR_LANDING_HEIGHT = 2.88
 
 
 def frames():
@@ -129,6 +136,39 @@ def upper_front(front, width, materials):
             front.box(materials["timber"], start - 0.04, end + 0.04, h, h + 0.060, -0.053, 0.026)
 
 
+def stairway(gable, width, materials):
+    start = width * 0.49
+    approach = start - STAIR_APPROACH_LENGTH
+    landing = start + STAIR_COUNT * TREAD_DEPTH
+    inner, outer = -STAIR_RECESS_DEPTH, STAIR_OUTER_EDGE
+    low, high = STAIR_FOOT_HEIGHT, STAIR_LANDING_HEIGHT
+    wall, concrete = materials["wall"], materials["concrete"]
+
+    gable.quad(wall, 0.0, approach, 0.0, EAVES, 0.0)
+    gable.quad(wall, approach, width, 0.0, high, inner)
+    gable.quad(wall, approach, landing, high, EAVES, 0.0)
+    gable.quad(wall, landing, width, 4.94, EAVES, 0.0)
+    gable.box(wall, approach - 0.05, approach, 0.0, high, inner, 0.0, faces="R")
+    # The door remains at the top of the stairs, with clear turning space in front.
+    gable.quad(materials["stair_door"], landing, width, high, 4.94, inner)
+    gable.box(concrete, approach, start, 0.0, low, inner, 0.0, faces="FLRT")
+    gable.box(concrete, landing, width, high - 0.18, high, inner, outer, faces="FLRTB")
+
+    rise = (high - low) / STAIR_COUNT
+    for index in range(STAIR_COUNT):
+        tread = start + index * TREAD_DEPTH
+        height = low + (index + 0.5) * rise
+        gable.box(materials["stair_treads"], tread, tread + TREAD_DEPTH,
+                  0.0, height, inner, outer, faces="FRLT")
+    # A shallow collision rise through the tread centers gives a continuous
+    # walking surface in both engines while keeping the concrete treads visible.
+    ramp = materials["stair_collision"]
+    ramp.face([gable.p(start, low, outer), gable.p(landing, high, outer),
+               gable.p(landing, high, inner), gable.p(start, low, inner)], (0, 0, 1))
+    ramp.face([gable.p(start, 0.0, outer), gable.p(landing, 0.0, outer),
+               gable.p(landing, high, outer), gable.p(start, low, outer)], gable.nb)
+
+
 def build(collection):
     palette = {
         "wall": ((0.37, 0.241, 0.184), 0.92), "brick": ((0.43, 0.191, 0.124), 0.92),
@@ -141,29 +181,16 @@ def build(collection):
     }
     materials = {name: Bucket(f"Waroda_{name}", M(f"waroda_chemist_{name}", *finish))
                  for name, finish in palette.items()}
+    for key, material in (("stair_door", "timber"), ("stair_treads", "concrete"),
+                          ("stair_collision", "concrete")):
+        materials[key] = Bucket(f"Waroda_{key}", materials[material].mat)
     (back, back_width), (gable, gable_width), (front, width), (other, other_width) = tuple(frames())
     wall, roof = materials["wall"], materials["roof"]
     chemist(front, width, materials)
     upper_front(front, width, materials)
     back.quad(wall, 0.0, back_width, 0.0, EAVES, 0.0)
     other.quad(wall, 0.0, other_width, 0.0, EAVES, 0.0)
-    stair_start = gable_width * 0.49
-    landing = stair_start + 16 * 0.272
-    # Use building-shell clearance for the opaque gable so its collision
-    # reaches the rendered face without filling the adjoining stair recess.
-    closed_gable = Bucket("Waroda_ClosedGable", wall.mat)
-    gable.quad(closed_gable, 0.0, stair_start, 0.0, EAVES, 0.0)
-    materials["closed_gable"] = closed_gable
-    gable.quad(wall, stair_start, gable_width, 0.0, 2.88, -0.72)
-    gable.quad(wall, stair_start, landing, 2.88, EAVES, 0.0)
-    gable.quad(wall, landing, gable_width, 4.94, EAVES, 0.0)
-    gable.box(wall, stair_start - 0.05, stair_start, 0.0, 2.88, -0.72, 0.0, faces="R")
-    gable.quad(materials["timber"], landing, gable_width, 2.88, 4.94, -0.71)
-    gable.box(materials["concrete"], landing, gable_width, 2.70, 2.88, -0.72, -0.055, faces="FLRTB")
-    for i in range(16):
-        start = stair_start + i * 0.272
-        gable.box(materials["concrete"], start, start + 0.272, 0.0, 0.16 + 0.17 * i,
-                  -0.70, -0.055, faces="FRLT")
+    stairway(gable, gable_width, materials)
     for gable_frame, length in ((gable, gable_width), (other, other_width)):
         wall.face([gable_frame.p(0.0, EAVES, 0.0), gable_frame.p(length, EAVES, 0.0),
                    gable_frame.p(length * 0.5, RIDGE, 0.0)], gable_frame.nb)
@@ -176,8 +203,11 @@ def build(collection):
         obj = bucket.build(collection)
         if obj is None:
             continue
-        obj.name = f"T2_{WAY}_ClosedGable" if key == "closed_gable" else f"V1_WarodaChemist_{key}"
-        if key in {"wall", "concrete", "roof", "closed_gable"}:
-            obj["osm_way"] = WAY
+        obj.name = f"V1_WarodaChemist_{key}"
+        # The reviewed parcel, entrance and stair recess are already laid out
+        # against the road. Keep their solid faces through route clearance.
+        obj["bandra_section"] = "collision" if key == "stair_collision" else "architecture"
+        if key in {"wall", "concrete", "interior", "glass", "roof", "stair_door", "stair_collision"}:
+            obj["bandra_collision"] = True
         objects.append(obj)
     return objects

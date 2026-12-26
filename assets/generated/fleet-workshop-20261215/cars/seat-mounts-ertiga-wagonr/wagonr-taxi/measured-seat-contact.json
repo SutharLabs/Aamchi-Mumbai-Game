@@ -1,0 +1,98 @@
+[
+  {
+    "row": "Front",
+    "seat": "driver",
+    "x_m": -0.158,
+    "y_m": -0.511,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "driver",
+    "x_m": 0.104,
+    "y_m": -0.511,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "driver",
+    "x_m": -0.158,
+    "y_m": -0.189,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "driver",
+    "x_m": 0.104,
+    "y_m": -0.189,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "passenger",
+    "x_m": -0.158,
+    "y_m": 0.189,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "passenger",
+    "x_m": 0.104,
+    "y_m": 0.189,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "passenger",
+    "x_m": -0.158,
+    "y_m": 0.511,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "passenger",
+    "x_m": 0.104,
+    "y_m": 0.511,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Rear",
+    "seat": "bench",
+    "x_m": -1.134,
+    "y_m": -0.493,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Rear",
+    "seat": "bench",
+    "x_m": -0.895,
+    "y_m": -0.493,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Rear",
+    "seat": "bench",
+    "x_m": -1.134,
+    "y_m": 0.493,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Rear",
+    "seat": "bench",
+    "x_m": -0.895,
+    "y_m": 0.493,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  }
+]

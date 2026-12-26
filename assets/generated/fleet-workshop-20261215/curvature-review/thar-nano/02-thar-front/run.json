@@ -1,0 +1,18 @@
+{
+  "run": "02-thar-front",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\01-thar-floor\\Vehicle.blend",
+  "changes": [
+    {
+      "front_seats": [
+        "Thar front left | tapered back and shoulder bolsters",
+        "Thar front right | tapered back and shoulder bolsters"
+      ],
+      "right_hand_drive": true,
+      "result": "Two bolstered front seats sit on separate rails. Sealed the gaps under the dash and at the toe boards exposed by run 01."
+    }
+  ],
+  "review_view": "front-seats",
+  "render": "review.png",
+  "duration_seconds": 43.64
+}

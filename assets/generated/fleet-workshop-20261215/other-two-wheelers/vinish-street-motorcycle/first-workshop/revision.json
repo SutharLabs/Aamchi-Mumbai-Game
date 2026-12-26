@@ -1,0 +1,15 @@
+{
+  "source_file": "street-motorcycle.glb",
+  "source_sha256": "7b36e3aab8a8cc908fad10ae58e3f6e23c5eaeed522a665953c1acfef3245631",
+  "workshop_glb_sha256": "2111f445c3db22648fdbb5bc257d1b239c3340bea67fec94a93e722f5698f2ef",
+  "source_triangles": 87747,
+  "output_triangles": 90743,
+  "change_log": [
+    "Reworked saddle and grip finishes and added editable fastener plates and radiator crosspieces.",
+    "Original hierarchy kept with independent fork, wheels, swingarm and side stand."
+  ],
+  "references": [
+    "https://vinish.dev/free-3d-models/motorcycles",
+    "https://www.autocarindia.com/bike-reviews/2017-ktm-duke-390-review-test-ride-404417"
+  ]
+}

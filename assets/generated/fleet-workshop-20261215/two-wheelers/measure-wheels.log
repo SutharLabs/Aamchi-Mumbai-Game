@@ -1,0 +1,164 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+01:03:18 | INFO: Data are loaded, start creating Blender stuff
+01:03:18 | INFO: Blender create Mesh node Body_Mesh
+01:03:20 | INFO: Blender create Mesh node FrontWheel_Mesh
+01:03:20 | INFO: Blender create Mesh node RearWheel_Mesh
+01:03:20 | INFO: Blender create Mesh node Seat_Mesh
+01:03:20 | INFO: Blender create Mesh node Steer_Mesh
+01:03:21 | INFO: glTF import finished in 2.39s
+VALVE mumbai-honda-activa-6g FrontWheel
+VALVE 0.72 -0.045 Activa | Rubber
+VALVE 0.75 -0.045 Activa | Rubber
+VALVE 0.775 -0.0448 Activa | Rubber
+VALVE 0.8 -0.0444 Activa | Rubber
+VALVE 0.825 -0.044 Activa | Rubber
+VALVE 0.85 -0.0436 Activa | Rubber
+VALVE 0.875 -0.0432 Activa | Rubber
+VALVE 0.9 -0.042 Activa | Rubber
+VALVE 0.925 -0.0396 Activa | Rubber
+VALVE 0.95 -0.0372 Activa | Rubber
+VALVE mumbai-honda-activa-6g RearWheel
+VALVE 0.72 -0.0358 Activa | Rubber
+VALVE 0.75 -0.029 Activa | Rubber
+VALVE 0.775 -0.02 Activa | Rubber
+VALVE 0.8 open
+VALVE 0.825 open
+VALVE 0.85 open
+VALVE 0.875 open
+VALVE 0.9 open
+VALVE 0.925 open
+VALVE 0.95 open
+01:03:21 | INFO: Data are loaded, start creating Blender stuff
+01:03:21 | INFO: Blender create Mesh node FrontWheel
+01:03:21 | INFO: glTF import finished in 0.05s
+01:03:21 | INFO: Data are loaded, start creating Blender stuff
+01:03:21 | INFO: Blender create Mesh node RearWheel
+01:03:21 | INFO: glTF import finished in 0.06s
+01:03:21 | INFO: Data are loaded, start creating Blender stuff
+01:03:21 | INFO: Blender create Mesh node Fork
+01:03:21 | INFO: glTF import finished in 0.09s
+01:03:21 | INFO: Data are loaded, start creating Blender stuff
+01:03:21 | INFO: Blender create Mesh node Body
+01:03:21 | INFO: glTF import finished in 0.24s
+VALVE pulsar-135-ls-2 FrontWheel
+VALVE 0.72 -0.023 aluminio_negro
+VALVE 0.75 -0.0249 caucho
+VALVE 0.775 -0.0359 caucho
+VALVE 0.8 -0.0416 caucho
+VALVE 0.825 -0.0448 caucho
+VALVE 0.85 -0.0465 caucho
+VALVE 0.875 -0.0445 caucho
+VALVE 0.9 -0.0425 caucho
+VALVE 0.925 -0.04 caucho
+VALVE 0.95 -0.0324 caucho
+VALVE pulsar-135-ls-2 RearWheel
+VALVE 0.72 -0.0242 aluminio_negro.001
+VALVE 0.75 -0.0259 caucho.001
+VALVE 0.775 -0.0369 caucho.001
+VALVE 0.8 -0.0428 caucho.001
+VALVE 0.825 -0.046 caucho.001
+VALVE 0.85 -0.0478 caucho.001
+VALVE 0.875 -0.0458 caucho.001
+VALVE 0.9 -0.0438 caucho.001
+VALVE 0.925 -0.0414 caucho.001
+VALVE 0.95 -0.0338 caucho.001
+01:03:22 | INFO: Data are loaded, start creating Blender stuff
+01:03:22 | INFO: Blender create Mesh node FrontWheel
+01:03:22 | INFO: glTF import finished in 0.13s
+01:03:22 | INFO: Data are loaded, start creating Blender stuff
+01:03:22 | INFO: Blender create Mesh node RearWheel
+01:03:23 | INFO: glTF import finished in 0.21s
+01:03:23 | INFO: Data are loaded, start creating Blender stuff
+01:03:23 | INFO: Blender create Mesh node Fork
+01:03:23 | INFO: glTF import finished in 0.18s
+01:03:23 | INFO: Data are loaded, start creating Blender stuff
+01:03:23 | INFO: Blender create Mesh node Body
+01:03:23 | INFO: glTF import finished in 0.34s
+VALVE royal-enfield-classic-350 FrontWheel
+VALVE 0.72 -0.0099 STEEL
+VALVE 0.75 -0.0362 STEEL
+VALVE 0.775 -0.0461 STEEL
+VALVE 0.8 -0.0521 SEAT
+VALVE 0.825 -0.0557 SEAT
+VALVE 0.85 -0.0594 SEAT
+VALVE 0.875 -0.0639 SEAT
+VALVE 0.9 -0.0612 SEAT
+VALVE 0.925 -0.0574 SEAT
+VALVE 0.95 -0.0517 SEAT
+VALVE royal-enfield-classic-350 RearWheel
+VALVE 0.72 -0.0159 STEEL.001
+VALVE 0.75 -0.0251 STEEL.001
+VALVE 0.775 -0.0327 STEEL.001
+VALVE 0.8 -0.038 SEAT.001
+VALVE 0.825 -0.0401 SEAT.001
+VALVE 0.85 -0.0449 SEAT.001
+VALVE 0.875 -0.0466 SEAT.001
+VALVE 0.9 -0.0458 SEAT.001
+VALVE 0.925 -0.045 SEAT.001
+VALVE 0.95 -0.039 SEAT.001
+01:03:25 | INFO: Data are loaded, start creating Blender stuff
+01:03:25 | INFO: Blender create Mesh node FrontWheel
+01:03:25 | INFO: glTF import finished in 0.11s
+01:03:25 | INFO: Data are loaded, start creating Blender stuff
+01:03:25 | INFO: Blender create Mesh node RearWheel
+01:03:25 | INFO: glTF import finished in 0.09s
+01:03:25 | INFO: Data are loaded, start creating Blender stuff
+01:03:25 | INFO: Blender create Mesh node Body
+01:03:26 | INFO: glTF import finished in 0.50s
+VALVE yamaha-rx100 FrontWheel
+VALVE 0.72 -0.0308 Tyer1
+VALVE 0.75 -0.0496 Tyer1
+VALVE 0.775 -0.0496 Tyer1
+VALVE 0.8 -0.0462 Tyer1
+VALVE 0.825 -0.047 Tyer1
+VALVE 0.85 -0.0475 Tyer1
+VALVE 0.875 -0.0472 Tyer1
+VALVE 0.9 -0.0425 Tyer1
+VALVE 0.925 -0.0369 Tyer1
+VALVE 0.95 -0.0312 Tyer1
+VALVE yamaha-rx100 RearWheel
+VALVE 0.72 -0.0471 Tyer1.001
+VALVE 0.75 -0.0444 Tyer1.001
+VALVE 0.775 -0.0454 Tyer1.001
+VALVE 0.8 -0.0465 Tyer1.001
+VALVE 0.825 -0.0476 Tyer1.001
+VALVE 0.85 -0.0483 Tyer1.001
+VALVE 0.875 -0.048 Tyer1.001
+VALVE 0.9 -0.0434 Tyer1.001
+VALVE 0.925 -0.0377 Tyer1.001
+VALVE 0.95 -0.032 Tyer1.001
+01:03:30 | INFO: Data are loaded, start creating Blender stuff
+01:03:30 | INFO: Blender create Mesh node FrontWheel
+01:03:30 | INFO: glTF import finished in 0.05s
+01:03:30 | INFO: Data are loaded, start creating Blender stuff
+01:03:30 | INFO: Blender create Mesh node RearWheel
+01:03:30 | INFO: glTF import finished in 0.06s
+01:03:30 | INFO: Data are loaded, start creating Blender stuff
+01:03:30 | INFO: Blender create Mesh node Body
+01:03:31 | INFO: glTF import finished in 0.71s
+VALVE indian-bicycle FrontWheel
+VALVE 0.72 open
+VALVE 0.75 open
+VALVE 0.775 open
+VALVE 0.8 open
+VALVE 0.825 -0.0089 whell
+VALVE 0.85 -0.0115 whell
+VALVE 0.875 -0.0162 whell
+VALVE 0.9 -0.0205 whell
+VALVE 0.925 -0.0222 whell
+VALVE 0.95 -0.0226 whell
+VALVE indian-bicycle RearWheel
+VALVE 0.72 open
+VALVE 0.75 open
+VALVE 0.775 open
+VALVE 0.8 open
+VALVE 0.825 -0.0011 whell.001
+VALVE 0.85 -0.0035 whell.001
+VALVE 0.875 -0.0081 whell.001
+VALVE 0.9 -0.0124 whell.001
+VALVE 0.925 -0.0142 whell.001
+VALVE 0.95 -0.0146 whell.001
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

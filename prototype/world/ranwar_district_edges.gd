@@ -70,7 +70,7 @@ func configure(roads: Array[PackedVector3Array], project: Callable, asphalt: Mat
 			previous = next
 		if not use_mapped_bazar:
 			_add_road_segment(previous, previous + direction * 15.0, width, asphalt)
-		_add_gate(stub["name"], previous, direction, width)
+			_add_gate(stub["name"], previous, direction, width)
 	for gate: Dictionary in hill_road.get("gates", []):
 		_add_layout_gate(gate, float(hill_road["width_m"]))
 	for gate: Dictionary in vaidya.get("gates", []):

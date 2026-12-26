@@ -1,0 +1,110 @@
+{
+  "mesh_objects": 104,
+  "triangles": 60594,
+  "source_sha256": "234d162dfd5b8243d9b6e90b79be7bf24fcecbdcf85a0f0ff1110316a30bdd6b",
+  "reassembled_sha256": "3f2eeb1d0642a814bea2d0a1637324e842765d8bf300ac7b4820fe183646ebd8",
+  "authored_finishes": [
+    "black grip",
+    "cab yellow",
+    "dark vinyl",
+    "green enamel",
+    "pressed steel",
+    "red",
+    "silver roof",
+    "steel stair"
+  ],
+  "existing_material_replacements": {
+    "Body": [
+      "cab yellow",
+      "green enamel",
+      "red",
+      "silver roof"
+    ],
+    "BestBusDoorFront": [
+      "red"
+    ],
+    "BestBusDoorRear": [
+      "red"
+    ]
+  },
+  "separate_parts": {
+    "BestBusDoorFront.glb": {
+      "sha256": "1abad9626d5ddb4c9f27284a338df7ea046ab69f837def46fecd0ad11f01844b",
+      "bytes": 660392
+    },
+    "BestBusDoorRear.glb": {
+      "sha256": "729ab9f501abc1d168a28f0896f7d82a540ca0e0ee06e96e1075db2982b88e3c",
+      "bytes": 660388
+    },
+    "BestBusWheelFrontLeft.glb": {
+      "sha256": "29212f8bde25860f38e8c480d6d45bcfbe05be181eb5541e454d09b4ee9bb3d3",
+      "bytes": 1605916
+    },
+    "BestBusWheelFrontRight.glb": {
+      "sha256": "6ebaa207bcaf30990c930ab598bcba2b907f63167015c70002ed4ef7aad93226",
+      "bytes": 1605952
+    },
+    "BestBusWheelRearLeft.glb": {
+      "sha256": "582d0fec2a52bddd0f371af534d96ac38d7a5f12740d2c889c596a90aeac8aeb",
+      "bytes": 1605956
+    },
+    "BestBusWheelRearRight.glb": {
+      "sha256": "434dabd1c99b0353a5aa58a8726b830b88ff8378319334e8857efbc1e4788cdd",
+      "bytes": 1605952
+    },
+    "BestBusWiperLeft.glb": {
+      "sha256": "7f921d451b2996a31c0396c313673e6ccb6da28d207fcd211aa1649b66d7d60e",
+      "bytes": 19608
+    },
+    "BestBusWiperRight.glb": {
+      "sha256": "cc293c918bdeba4dfdb4091d38499693c85c29eedea94e1140fcdc02dd21f868",
+      "bytes": 19552
+    },
+    "Body.glb": {
+      "sha256": "0010b762ed1f40b1de9d6ef35c5280faffbbc53655cd7a3640b2e5e20af87239",
+      "bytes": 7916580
+    }
+  },
+  "pivots_unreal_cm": {
+    "BestBusDoorFront": [
+      405.5,
+      -125.8,
+      0.0
+    ],
+    "BestBusDoorRear": [
+      294.5,
+      -125.8,
+      0.0
+    ],
+    "BestBusWheelFrontLeft": [
+      225.0,
+      -116.0,
+      47.0
+    ],
+    "BestBusWheelFrontRight": [
+      225.0,
+      116.0,
+      47.0
+    ],
+    "BestBusWheelRearLeft": [
+      -296.0,
+      -116.0,
+      47.0
+    ],
+    "BestBusWheelRearRight": [
+      -296.0,
+      116.0,
+      47.0
+    ],
+    "BestBusWiperLeft": [
+      452.3,
+      -92.9,
+      265.4
+    ],
+    "BestBusWiperRight": [
+      452.3,
+      92.9,
+      265.4
+    ]
+  }
+}

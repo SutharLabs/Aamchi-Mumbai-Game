@@ -1,0 +1,31 @@
+{
+  "original_triangles": 49483,
+  "revised_triangles_before_modifiers": 48408,
+  "new_objects": {
+    "Press-steel chain case | sunk center pressing and folded flange": 3884,
+    "Chain-case service screw.001": 92,
+    "Chain-case service screw.002": 92,
+    "Mudguard reflector | red prismatic face": 1248,
+    "Chain-case retaining washer": 92,
+    "Chain-case service screw": 92,
+    "Chain-case retaining washer.001": 92,
+    "Chain-case retaining washer.002": 92
+  },
+  "mounts_blender_m": {
+    "FrontWheel mount": [
+      0.5607650279998779,
+      0.0,
+      0.3413090109825134
+    ],
+    "Body mount": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "RearWheel mount": [
+      -0.5607370138168335,
+      0.0,
+      0.34130799770355225
+    ]
+  }
+}

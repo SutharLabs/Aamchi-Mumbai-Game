@@ -1,0 +1,82 @@
+{
+  "DoorFrontLeft": {
+    "frame": 44,
+    "rotation_degrees": 58.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 23
+  },
+  "DoorFrontRight": {
+    "frame": 44,
+    "rotation_degrees": 58.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 24
+  },
+  "DoorRearLeft": {
+    "frame": 44,
+    "rotation_degrees": 55.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 10
+  },
+  "DoorRearRight": {
+    "frame": 44,
+    "rotation_degrees": 55.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 10
+  },
+  "GearLever": {
+    "frame": 111,
+    "rotation_degrees": 9.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 2
+  },
+  "Handbrake": {
+    "frame": 162,
+    "rotation_degrees": 18.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 2
+  },
+  "SteeringWheel": {
+    "frame": 97,
+    "rotation_degrees": 104.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 3
+  },
+  "WheelFrontLeft": {
+    "frame": 137,
+    "rotation_degrees": 180.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 4
+  },
+  "WheelFrontRight": {
+    "frame": 137,
+    "rotation_degrees": 180.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 4
+  },
+  "WheelRearLeft": {
+    "frame": 137,
+    "rotation_degrees": 180.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 6
+  },
+  "WheelRearRight": {
+    "frame": 137,
+    "rotation_degrees": 180.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 6
+  },
+  "WiperFrontLeft": {
+    "frame": 101,
+    "rotation_degrees": 78.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 1,
+    "blade_top_rise_mm": 378.1
+  },
+  "WiperFrontRight": {
+    "frame": 101,
+    "rotation_degrees": 82.0,
+    "anchor_translation_mm": 0.0,
+    "segments": 1,
+    "blade_top_rise_mm": 417.8
+  }
+}

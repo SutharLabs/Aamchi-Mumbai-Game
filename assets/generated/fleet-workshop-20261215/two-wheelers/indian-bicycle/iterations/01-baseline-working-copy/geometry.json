@@ -1,0 +1,30 @@
+{
+  "original_triangles": 49483,
+  "revised_triangles_before_modifiers": 50175,
+  "new_objects": {
+    "Press-steel chain case | enamelled drive-side shell": 140,
+    "Chain-case service screw.002": 92,
+    "Front brake | exposed plunger rod": 92,
+    "Front brake | fork crown pivot": 92,
+    "Chain-case service screw": 92,
+    "Chain-case service screw.001": 92,
+    "Front brake | actuating link": 92
+  },
+  "mounts_blender_m": {
+    "Body mount": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "RearWheel mount": [
+      -0.5607370138168335,
+      -0.0,
+      0.34130799770355225
+    ],
+    "FrontWheel mount": [
+      0.5607650279998779,
+      -0.0,
+      0.3413090109825134
+    ]
+  }
+}

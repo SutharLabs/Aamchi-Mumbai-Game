@@ -1,0 +1,93 @@
+00:06.016  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\ertiga-tour-m\Mechanisms.blend"
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\verify_tour_motion_and_rims.py:21: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  value.use_nodes=True
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+10:36:45 | INFO: Starting glTF 2.0 export
+10:36:45 | INFO: Extracting primitive: Centre cap and wheel nut bed
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 1
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 2
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 3
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 4
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 5
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Rim barrel and tyre bead ledges
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Finished glTF 2.0 export in 0.17404651641845703 s
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\verify_tour_motion_and_rims.py:21: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  value.use_nodes=True
+
+10:36:45 | INFO: Starting glTF 2.0 export
+10:36:45 | INFO: Extracting primitive: Centre cap and wheel nut bed
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 1
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 2
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 3
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 4
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 5
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 6
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 7
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Machined spoke 8
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Extracting primitive: Rim barrel and tyre bead ledges
+10:36:45 | INFO: Primitives created: 1
+10:36:45 | INFO: Finished glTF 2.0 export in 0.08144545555114746 s
+00:08.750  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\wagonr-taxi\Mechanisms.blend"
+
+10:36:46 | INFO: Starting glTF 2.0 export
+10:36:46 | INFO: Extracting primitive: Centre cap and wheel nut bed
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 1
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 2
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 3
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 4
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 5
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Rim barrel and tyre bead ledges
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Finished glTF 2.0 export in 0.04685521125793457 s
+
+10:36:46 | INFO: Starting glTF 2.0 export
+10:36:46 | INFO: Extracting primitive: Centre cap and wheel nut bed
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 1
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 2
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 3
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 4
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 5
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 6
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 7
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Machined spoke 8
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Extracting primitive: Rim barrel and tyre bead ledges
+10:36:46 | INFO: Primitives created: 1
+10:36:46 | INFO: Finished glTF 2.0 export in 0.08811640739440918 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

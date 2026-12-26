@@ -17,31 +17,31 @@
   "bounds_m": {
     "min": [
       -1.042193,
-      0.0,
+      -0.0,
       -0.46492
     ],
     "max": [
       0.952807,
-      1.265724,
+      1.265725,
       0.463637
     ]
   },
   "dimensions_m": {
     "length": 1.995,
-    "width": 0.928557,
-    "height": 1.265724
+    "height": 1.265725,
+    "width": 0.928557
   },
   "wheelbase_m": 1.328657,
   "parts": {
     "FrontWheel": {
       "file": "FrontWheel.glb",
-      "sha256": "72fe52b8c07234725080ef3bcdc5942e1339a595256ec065d23dfa9323c3dfda",
-      "bytes": 76684,
-      "triangles": 2080,
+      "sha256": "da2feef33c00616586792b486ceb4afd33e37fe0cc83835dd9dc15634ed72cf4",
+      "bytes": 177720,
+      "triangles": 3604,
       "pivot_gltf_m": [
         0.65004,
         0.302397,
-        -6.5E-05
+        -6.5e-05
       ],
       "pivot_unreal_cm": [
         65.003983,
@@ -58,9 +58,9 @@
     },
     "RearWheel": {
       "file": "RearWheel.glb",
-      "sha256": "213fa4ab846557286b5db1aa7c4c4aebe448859c2300b8f05e583e62fab001a3",
-      "bytes": 58136,
-      "triangles": 2478,
+      "sha256": "f69bf80ab26a645ecc6f9b54542c0d36caaec609876e24578b33bafbbbf2a1a4",
+      "bytes": 158992,
+      "triangles": 4002,
       "pivot_gltf_m": [
         -0.678623,
         0.303073,
@@ -81,9 +81,9 @@
     },
     "Fork": {
       "file": "Fork.glb",
-      "sha256": "49d7f102899b5042ff088b932b67931e38b36a84d0a76b59fe29c3850a0cffc2",
-      "bytes": 114884,
-      "triangles": 3824,
+      "sha256": "fa864fc5c627688b19c1340cb12a5fc773abadcae60c4e28153ffec96dc45b55",
+      "bytes": 514548,
+      "triangles": 12424,
       "pivot_gltf_m": [
         0.318448,
         0.957299,
@@ -98,9 +98,9 @@
     },
     "Body": {
       "file": "Body.glb",
-      "sha256": "3edd60d3461a4e2d78b634e402e18e144b429345d98e98f9362971494dfc99e6",
-      "bytes": 443540,
-      "triangles": 15877,
+      "sha256": "d8dbd3b2ab59a3f657bfe8a754324822d9698a5372859a311f0f8fb4c9068453",
+      "bytes": 895332,
+      "triangles": 33186,
       "pivot_gltf_m": [
         0.0,
         0.0,
@@ -117,7 +117,11 @@
   "notes": [
     "A Pulsar 135 LS, so keep its model name distinct from a Pulsar 150.",
     "The front wheel and rear wheel use complete source tire and hub islands. The original fork, steering bars and headlight assembly turn together.",
-    "Rigid pitch correction brings the motorcycle's two tire contact patches onto the same plane."
+    "Rigid pitch correction brings the motorcycle's two tire contact patches onto the same plane.",
+    "Indian 2017 BS IV visual reference with a continuous bench, round single grab rail, heel-toe shift and fitted red accents.",
+    "Reviewed analogue tachometer, LCD face and molded lamp revisions follow the original fork and body pivots.",
+    "The front hose, fender flap and caliper fittings were moved from the fixed body to the steering fork.",
+    "Period comparison: https://www.zigwheels.com/reviews-advice/reviews/2017-bajaj-pulsar-135-ls-first-ride-review/27364/"
   ],
   "steering_axis_gltf": [
     -0.451061,
@@ -128,5 +132,292 @@
     -0.451061,
     0.000294,
     0.892493
-  ]
+  ],
+  "instruments": {
+    "max_speed_kph": 160,
+    "digital_speed_center_fork_gltf_m": [
+      0.058188,
+      0.061982,
+      0.037737
+    ],
+    "digital_speed_center_fork_unreal_cm": [
+      5.818838,
+      3.7737,
+      6.19818
+    ],
+    "digital_speed_normal_gltf": [
+      -0.766826,
+      0.641855,
+      -0.0
+    ],
+    "digital_speed_normal_unreal": [
+      -0.766826,
+      -0.0,
+      0.641855
+    ],
+    "digital_speed_up_gltf": [
+      0.641855,
+      0.766826,
+      -0.0
+    ],
+    "digital_speed_up_unreal": [
+      0.641855,
+      -0.0,
+      0.766826
+    ],
+    "digital_speed_glyph_height_m": 0.012,
+    "digital_speed_ink_rgb": [
+      0.105,
+      0.061,
+      0.031
+    ],
+    "odometer_center_fork_gltf_m": [
+      0.046763,
+      0.048332,
+      0.036737
+    ],
+    "odometer_center_fork_unreal_cm": [
+      4.676339,
+      3.6737,
+      4.833221
+    ],
+    "odometer_normal_gltf": [
+      -0.766826,
+      0.641855,
+      -0.0
+    ],
+    "odometer_normal_unreal": [
+      -0.766826,
+      -0.0,
+      0.641855
+    ],
+    "odometer_up_gltf": [
+      0.641855,
+      0.766826,
+      -0.0
+    ],
+    "odometer_up_unreal": [
+      0.641855,
+      -0.0,
+      0.766826
+    ],
+    "odometer_digit_spacing_m": 0.0037,
+    "odometer_glyph_height_m": 0.0045,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 1,
+    "odometer_ink_rgb": [
+      0.105,
+      0.061,
+      0.031
+    ],
+    "fuel_bar_slots": [
+      "PulsarFuelBar1",
+      "PulsarFuelBar2",
+      "PulsarFuelBar3",
+      "PulsarFuelBar4",
+      "PulsarFuelBar5",
+      "PulsarFuelBar6"
+    ],
+    "fuel_bar_off_rgb": [
+      0.68,
+      0.53,
+      0.36
+    ],
+    "fuel_bar_start_litres": [
+      0.8,
+      1.8,
+      3.0,
+      4.0,
+      5.2,
+      6.4
+    ]
+  },
+  "physics": {
+    "source": "https://www.bajajauto.com/pdf/pulsar_135.pdf#page=3",
+    "basis": "Published kerb weight and reserve. Reference kerb fuel fraction is estimated. Assembly mass and centers, consumption and brake share are modeling estimates.",
+    "fuel_density_source": "https://bis.gov.in/wp-content/uploads/2022/04/IndianStandardsforpetroleumproducts.pdf#page=43",
+    "kerb_mass_kg": 122,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 116.636,
+    "dry_center_unreal_cm": [
+      -5.09322,
+      0.81356,
+      45.70178
+    ],
+    "fuel_capacity_l": 8.0,
+    "fuel_density_kg_per_l": 0.745,
+    "fuel_center_empty_unreal_cm": [
+      1,
+      0,
+      75
+    ],
+    "fuel_center_full_unreal_cm": [
+      4,
+      0,
+      85
+    ],
+    "low_fuel_l": 2.5,
+    "city_km_per_l": 45.0,
+    "idle_l_per_hour": 0.27,
+    "rider_mass_kg": 75.0,
+    "rider_center_unreal_cm": [
+      -25,
+      0,
+      101
+    ],
+    "front_brake_share": 0.71,
+    "has_front_abs": false,
+    "has_rear_abs": false,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast aluminium": 2700,
+      "cast iron": 7200,
+      "tire rubber": 1150,
+      "ABS plastic": 1050,
+      "seat foam": 65,
+      "copper": 8960,
+      "lead": 11340,
+      "service oil": 870
+    },
+    "components": [
+      {
+        "assembly": "engine and gearbox",
+        "mass_kg": 34.595424,
+        "center_unreal_cm": [
+          -3,
+          0,
+          39
+        ],
+        "materials": [
+          "cast aluminium",
+          "steel",
+          "cast iron"
+        ]
+      },
+      {
+        "assembly": "steel frame, crash tabs and stand",
+        "mass_kg": 17.791932,
+        "center_unreal_cm": [
+          -7,
+          0,
+          51
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "fork, headlight and controls",
+        "mass_kg": 11.861288,
+        "center_unreal_cm": [
+          44,
+          0,
+          68
+        ],
+        "materials": [
+          "steel",
+          "cast aluminium",
+          "ABS plastic"
+        ]
+      },
+      {
+        "assembly": "front alloy wheel and disc",
+        "mass_kg": 9.884407,
+        "center_unreal_cm": [
+          65,
+          0,
+          30.24
+        ],
+        "materials": [
+          "cast aluminium",
+          "steel",
+          "tire rubber"
+        ]
+      },
+      {
+        "assembly": "rear alloy wheel and drum",
+        "mass_kg": 10.872847,
+        "center_unreal_cm": [
+          -68,
+          0,
+          30.31
+        ],
+        "materials": [
+          "cast aluminium",
+          "steel",
+          "tire rubber"
+        ]
+      },
+      {
+        "assembly": "swingarm, shocks and chain drive",
+        "mass_kg": 9.884407,
+        "center_unreal_cm": [
+          -44,
+          0,
+          41
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "tank shell and mounts",
+        "mass_kg": 4.942203,
+        "center_unreal_cm": [
+          2,
+          0,
+          80
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "exhaust and heat shield",
+        "mass_kg": 5.930644,
+        "center_unreal_cm": [
+          -17,
+          16,
+          29
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "seat, fairings and rear lamp",
+        "mass_kg": 6.424864,
+        "center_unreal_cm": [
+          -26,
+          0,
+          67
+        ],
+        "materials": [
+          "seat foam",
+          "ABS plastic",
+          "steel"
+        ]
+      },
+      {
+        "assembly": "battery, loom and service fluids",
+        "mass_kg": 4.447983,
+        "center_unreal_cm": [
+          -22,
+          0,
+          53
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "service oil"
+        ]
+      }
+    ]
+  },
+  "assembly": {
+    "file": "Vehicle.glb",
+    "sha256": "40d737174ad6938490174c9e2dd2218935a0bdc72649565f2150b7ed4da09d67",
+    "bytes": 1682516,
+    "triangles": 53216
+  }
 }

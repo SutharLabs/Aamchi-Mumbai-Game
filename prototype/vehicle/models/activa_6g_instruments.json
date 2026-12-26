@@ -1,0 +1,272 @@
+{
+  "physics": {
+    "source": "https://images.autox.com/uploads/bikes/brochure/2020/01/activa-6G-brochure.pdf#page=9",
+    "basis": "Published kerb mass. Reference kerb fuel fraction is estimated. Red zone of the analog fuel gauge supplies the HUD cue. Assembly mass and centers, consumption and brake share are modeling estimates.",
+    "fuel_density_source": "https://bis.gov.in/wp-content/uploads/2022/04/IndianStandardsforpetroleumproducts.pdf#page=43",
+    "kerb_mass_kg": 107,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 103.44635,
+    "dry_center_unreal_cm": [
+      -14.19808,
+      -1.36346,
+      41.41392
+    ],
+    "fuel_capacity_l": 5.3,
+    "fuel_density_kg_per_l": 0.745,
+    "fuel_center_empty_unreal_cm": [
+      -57,
+      0,
+      57
+    ],
+    "fuel_center_full_unreal_cm": [
+      -55,
+      0,
+      63
+    ],
+    "low_fuel_l": 1.2,
+    "city_km_per_l": 45.0,
+    "idle_l_per_hour": 0.22,
+    "rider_mass_kg": 75.0,
+    "rider_center_unreal_cm": [
+      -24,
+      0,
+      100
+    ],
+    "front_brake_share": 0.6,
+    "has_front_abs": false,
+    "has_rear_abs": false,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast aluminium": 2700,
+      "cast iron": 7200,
+      "tire rubber": 1150,
+      "ABS plastic": 1050,
+      "seat foam": 65,
+      "copper": 8960,
+      "lead": 11340,
+      "service oil": 870
+    },
+    "components": [
+      {
+        "assembly": "engine, CVT and rear unit",
+        "mass_kg": 26.856264,
+        "center_unreal_cm": [
+          -45,
+          -8,
+          31
+        ],
+        "materials": [
+          "cast aluminium",
+          "steel",
+          "cast iron"
+        ]
+      },
+      {
+        "assembly": "underbone frame and stand",
+        "mass_kg": 18.898852,
+        "center_unreal_cm": [
+          -3,
+          0,
+          37
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "telescopic fork and bar controls",
+        "mass_kg": 10.941441,
+        "center_unreal_cm": [
+          43,
+          0,
+          62
+        ],
+        "materials": [
+          "steel",
+          "cast aluminium"
+        ]
+      },
+      {
+        "assembly": "front wheel and drum",
+        "mass_kg": 8.156347,
+        "center_unreal_cm": [
+          63,
+          0,
+          23.34
+        ],
+        "materials": [
+          "steel",
+          "tire rubber"
+        ]
+      },
+      {
+        "assembly": "rear wheel and drum",
+        "mass_kg": 7.758476,
+        "center_unreal_cm": [
+          -63,
+          0,
+          21.7
+        ],
+        "materials": [
+          "steel",
+          "tire rubber"
+        ]
+      },
+      {
+        "assembly": "body panels and lamps",
+        "mass_kg": 11.339311,
+        "center_unreal_cm": [
+          -4,
+          0,
+          61
+        ],
+        "materials": [
+          "ABS plastic",
+          "copper"
+        ]
+      },
+      {
+        "assembly": "seat, storage tub and mounts",
+        "mass_kg": 6.365929,
+        "center_unreal_cm": [
+          -33,
+          0,
+          69
+        ],
+        "materials": [
+          "seat foam",
+          "ABS plastic",
+          "steel"
+        ]
+      },
+      {
+        "assembly": "tank shell and filler",
+        "mass_kg": 3.182965,
+        "center_unreal_cm": [
+          -56,
+          0,
+          61
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "exhaust and guarding",
+        "mass_kg": 5.271785,
+        "center_unreal_cm": [
+          -53,
+          14,
+          27
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "battery, loom and service fluids",
+        "mass_kg": 4.674979,
+        "center_unreal_cm": [
+          3,
+          0,
+          53
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "service oil"
+        ]
+      }
+    ]
+  },
+  "instruments": {
+    "max_speed_kph": 100,
+    "speed_needle_pose": {
+      "center_gltf_m": [
+        0.18878199751704036,
+        1.0928575524655197,
+        0.0
+      ],
+      "tip_gltf_m": [
+        0.1901231567595617,
+        1.0937398940724417,
+        -0.045971978042878406
+      ],
+      "axis_gltf": [
+        -0.5496165014762764,
+        0.8354170822439402,
+        0
+      ],
+      "sweep_degrees_gltf": -149,
+      "width_m": 0.0023,
+      "color_rgb": [
+        0.86,
+        0.84,
+        0.76
+      ]
+    },
+    "fuel_needle_pose": {
+      "center_gltf_m": [
+        0.15941874652750676,
+        1.0735396241829318,
+        0.0
+      ],
+      "tip_gltf_m": [
+        0.16797254178443666,
+        1.079167121062491,
+        -0.009547977040874978
+      ],
+      "axis_gltf": [
+        -0.5496165014762764,
+        0.8354170822439402,
+        0
+      ],
+      "sweep_degrees_gltf": -86,
+      "width_m": 0.00165,
+      "color_rgb": [
+        0.86,
+        0.84,
+        0.76
+      ]
+    },
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 10,
+    "odometer_center_fork_gltf_m": [
+      0.205234003913298,
+      1.1009281250466625,
+      0.0
+    ],
+    "odometer_normal_gltf": [
+      -0.5496165014762764,
+      0.8354170822439402,
+      0
+    ],
+    "needle_axis_gltf": [
+      -0.5496165014762764,
+      0.8354170822439402,
+      0
+    ],
+    "odometer_up_gltf": [
+      0.8354170822439402,
+      0.5496165014762764,
+      0
+    ],
+    "odometer_digit_spacing_m": 0.0048,
+    "odometer_glyph_height_m": 0.00315,
+    "odometer_ink_rgb": [
+      0.85,
+      0.85,
+      0.8
+    ]
+  },
+  "right_grip_center_gltf_m": [
+    0.1525000035762787,
+    1.0614999532699585,
+    0.2784999907016754
+  ],
+  "right_grip_inward_gltf": [
+    0.45605000853538513,
+    0.02242884784936905,
+    -0.8896713852882385
+  ]
+}

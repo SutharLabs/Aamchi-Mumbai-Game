@@ -1,0 +1,1357 @@
+{
+  "variant": "electric-ac",
+  "scene_clip_names": [
+    "Centre passenger doors",
+    "Windscreen wipers",
+    "Front passenger doors",
+    "Accelerator pedal press and return",
+    "Service brake pedal press and return"
+  ],
+  "animated_nodes": [
+    "Accelerator pedal pivot",
+    "Centre forward door drive",
+    "Centre rear door drive",
+    "Curbside opposed wiper spindle",
+    "Driver side opposed wiper spindle",
+    "Front forward door drive",
+    "Front rear door drive",
+    "Service brake pedal pivot"
+  ],
+  "triangles": 157019,
+  "glb_sha256": "69a3d3784a685be10720a99140f67da4cf1496bd274e7010e07917e717f8a89d",
+  "door_clearance": [
+    {
+      "door": "Front",
+      "frame": 1,
+      "clear": 0,
+      "samples": [
+        {
+          "at": [
+            3.1808,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.1808,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.1808,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.1808,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.3154,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.3154,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.3154,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.3154,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.4308,
+            0.747
+          ],
+          "blocking_object": "Vertical compressible pinch strip.001"
+        },
+        {
+          "at": [
+            3.4308,
+            1.3
+          ],
+          "blocking_object": "Vertical compressible pinch strip.001"
+        },
+        {
+          "at": [
+            3.4308,
+            1.86
+          ],
+          "blocking_object": "Vertical compressible pinch strip.001"
+        },
+        {
+          "at": [
+            3.4308,
+            2.28
+          ],
+          "blocking_object": "Vertical compressible pinch strip.001"
+        },
+        {
+          "at": [
+            3.5462,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.5462,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.5462,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.5462,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.6808,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.6808,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.6808,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.6808,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        }
+      ]
+    },
+    {
+      "door": "Centre",
+      "frame": 1,
+      "clear": 0,
+      "samples": [
+        {
+          "at": [
+            0.4122,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.4122,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.4122,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.4122,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.5375,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.5375,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.5375,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.5375,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.6449,
+            0.747
+          ],
+          "blocking_object": "Vertical compressible pinch strip.002"
+        },
+        {
+          "at": [
+            0.6449,
+            1.3
+          ],
+          "blocking_object": "Vertical compressible pinch strip.002"
+        },
+        {
+          "at": [
+            0.6449,
+            1.86
+          ],
+          "blocking_object": "Vertical compressible pinch strip.002"
+        },
+        {
+          "at": [
+            0.6449,
+            2.28
+          ],
+          "blocking_object": "Vertical compressible pinch strip.002"
+        },
+        {
+          "at": [
+            0.7523,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.7523,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.7523,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.7523,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.8777,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.8777,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.8777,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.8777,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        }
+      ]
+    },
+    {
+      "door": "Front",
+      "frame": 68,
+      "clear": 20,
+      "samples": [
+        {
+          "at": [
+            3.1808,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.1808,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.1808,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.1808,
+            2.28
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.3154,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.3154,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.3154,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.3154,
+            2.28
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.4308,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.4308,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.4308,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.4308,
+            2.28
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.5462,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.5462,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.5462,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.5462,
+            2.28
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.6808,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.6808,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.6808,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            3.6808,
+            2.28
+          ],
+          "blocking_object": null
+        }
+      ]
+    },
+    {
+      "door": "Centre",
+      "frame": 68,
+      "clear": 20,
+      "samples": [
+        {
+          "at": [
+            0.4122,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.4122,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.4122,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.4122,
+            2.28
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.5375,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.5375,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.5375,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.5375,
+            2.28
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.6449,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.6449,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.6449,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.6449,
+            2.28
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.7523,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.7523,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.7523,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.7523,
+            2.28
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.8777,
+            0.747
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.8777,
+            1.3
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.8777,
+            1.86
+          ],
+          "blocking_object": null
+        },
+        {
+          "at": [
+            0.8777,
+            2.28
+          ],
+          "blocking_object": null
+        }
+      ]
+    },
+    {
+      "door": "Front",
+      "frame": 113,
+      "clear": 0,
+      "samples": [
+        {
+          "at": [
+            3.1808,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.1808,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.1808,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.1808,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.3154,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.3154,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.3154,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.3154,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf"
+        },
+        {
+          "at": [
+            3.4308,
+            0.747
+          ],
+          "blocking_object": "Vertical compressible pinch strip.001"
+        },
+        {
+          "at": [
+            3.4308,
+            1.3
+          ],
+          "blocking_object": "Vertical compressible pinch strip.001"
+        },
+        {
+          "at": [
+            3.4308,
+            1.86
+          ],
+          "blocking_object": "Vertical compressible pinch strip.001"
+        },
+        {
+          "at": [
+            3.4308,
+            2.28
+          ],
+          "blocking_object": "Vertical compressible pinch strip.001"
+        },
+        {
+          "at": [
+            3.5462,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.5462,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.5462,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.5462,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.6808,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.6808,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.6808,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        },
+        {
+          "at": [
+            3.6808,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.001"
+        }
+      ]
+    },
+    {
+      "door": "Centre",
+      "frame": 113,
+      "clear": 0,
+      "samples": [
+        {
+          "at": [
+            0.4122,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.4122,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.4122,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.4122,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.5375,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.5375,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.5375,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.5375,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.002"
+        },
+        {
+          "at": [
+            0.6449,
+            0.747
+          ],
+          "blocking_object": "Vertical compressible pinch strip.002"
+        },
+        {
+          "at": [
+            0.6449,
+            1.3
+          ],
+          "blocking_object": "Vertical compressible pinch strip.002"
+        },
+        {
+          "at": [
+            0.6449,
+            1.86
+          ],
+          "blocking_object": "Vertical compressible pinch strip.002"
+        },
+        {
+          "at": [
+            0.6449,
+            2.28
+          ],
+          "blocking_object": "Vertical compressible pinch strip.002"
+        },
+        {
+          "at": [
+            0.7523,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.7523,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.7523,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.7523,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.8777,
+            0.747
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.8777,
+            1.3
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.8777,
+            1.86
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        },
+        {
+          "at": [
+            0.8777,
+            2.28
+          ],
+          "blocking_object": "Safety glass in moving leaf.003"
+        }
+      ]
+    }
+  ],
+  "operation_poses": {
+    "1": {
+      "Front rear door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Front forward door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Centre rear door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Centre forward door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Curbside opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ],
+      "Driver side opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ]
+    },
+    "23": {
+      "Front rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Front forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Centre rear door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Centre forward door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Curbside opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ],
+      "Driver side opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ]
+    },
+    "60": {
+      "Front rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Front forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Centre rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Centre forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Curbside opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ],
+      "Driver side opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ]
+    },
+    "68": {
+      "Front rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Front forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Centre rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Centre forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Curbside opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ],
+      "Driver side opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ]
+    },
+    "76": {
+      "Front rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Front forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Centre rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Centre forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Curbside opposed wiper spindle": [
+        -0.462512,
+        -0.22,
+        0.0
+      ],
+      "Driver side opposed wiper spindle": [
+        0.462512,
+        -0.22,
+        0.0
+      ]
+    },
+    "84": {
+      "Front rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Front forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Centre rear door drive": [
+        0.0,
+        0.0,
+        -1.53589
+      ],
+      "Centre forward door drive": [
+        0.0,
+        0.0,
+        1.53589
+      ],
+      "Curbside opposed wiper spindle": [
+        -0.925025,
+        -0.22,
+        0.0
+      ],
+      "Driver side opposed wiper spindle": [
+        0.925025,
+        -0.22,
+        0.0
+      ]
+    },
+    "113": {
+      "Front rear door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Front forward door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Centre rear door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Centre forward door drive": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "Curbside opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ],
+      "Driver side opposed wiper spindle": [
+        0.0,
+        -0.22,
+        0.0
+      ]
+    }
+  },
+  "parts": {
+    "Front rear door drive": {
+      "triangles": 1316,
+      "sha256": "86c81e70ff9f31b6c98e5b830e1297e9c8e8664c988ce15c973654f8e2581834",
+      "kept_existing_mesh_bytes": false,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          2.975,
+          1.236,
+          0.0
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Front forward door drive": {
+      "triangles": 1316,
+      "sha256": "d3c0a2c28129e8c131a01c100415bea323d68082892a31736503a6dd475cc6eb",
+      "kept_existing_mesh_bytes": false,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          3.88657,
+          1.236,
+          0.0
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Centre rear door drive": {
+      "triangles": 1316,
+      "sha256": "28aa835be876394b8722ff67d871bc03dce44892422b4752b383fdfb7d2dea6f",
+      "kept_existing_mesh_bytes": false,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          0.222401,
+          1.236,
+          0.0
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Centre forward door drive": {
+      "triangles": 1316,
+      "sha256": "7de0c12094f1e134d278882eb7bd78d46dbc96de9635a1014561128b904e656b",
+      "kept_existing_mesh_bytes": false,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          1.067467,
+          1.236,
+          0.0
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "Curbside opposed wiper spindle": {
+      "triangles": 92,
+      "sha256": "7a345e017708d7f90cffd5b43581b727c7bff702acec1fc21535400c756dc1df",
+      "kept_existing_mesh_bytes": false,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          4.347442,
+          0.55,
+          1.12
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          -0.22,
+          0.0
+        ]
+      }
+    },
+    "Driver side opposed wiper spindle": {
+      "triangles": 92,
+      "sha256": "81c94eb637048863feafa93f249b3067b8b979cd848c4ba795551438c67d5fcb",
+      "kept_existing_mesh_bytes": false,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          4.347442,
+          -0.55,
+          1.12
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          -0.22,
+          0.0
+        ]
+      }
+    },
+    "FrontLeftWheel": {
+      "triangles": 4424,
+      "sha256": "7b4fd47fbbefa2202f1b9fe0dd0df04409bbc92e666a26c65306f1dbf91cecb9",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          2.26,
+          1.121333,
+          0.47
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "FrontRightWheel": {
+      "triangles": 4424,
+      "sha256": "8893cc803e4177f9df7ed8003641ed62bfbd7853b46458849c040509ae4ecca1",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          2.26,
+          -1.121333,
+          0.47
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "RearLeftWheel": {
+      "triangles": 3892,
+      "sha256": "40e08562fabf6cc93862c222cb51716622ef964bb2f7ecc927e5be2b22b6f973",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          -2.14,
+          0.9715,
+          0.47
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "RearRightWheel": {
+      "triangles": 3892,
+      "sha256": "57958ac29b99da05d014876c4f440f256682263b80ee143a476ef52579b240a7",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          -2.14,
+          -0.9715,
+          0.47
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "body_sha256": "61636a1ad233ab2305bb8c82c3d52a4d7e1458f172c987b607d39d9f945306eb",
+  "measured_structure": {
+    "body_extents_without_mirrors_m": [
+      [
+        -4.45,
+        4.4675
+      ],
+      [
+        -1.247,
+        1.2655
+      ],
+      [
+        0.25818,
+        2.93
+      ]
+    ],
+    "outer_body_span_without_mirrors_m": [
+      8.9175,
+      2.5125,
+      2.67182
+    ],
+    "wheelbase_m": 4.4,
+    "deck_top_m": 0.65
+  },
+  "resized_wheel_housing_check": [
+    {
+      "wheel": "FrontLeftWheel",
+      "tested_positions": 1830,
+      "uncovered": 0,
+      "first_uncovered": []
+    },
+    {
+      "wheel": "FrontRightWheel",
+      "tested_positions": 1837,
+      "uncovered": 0,
+      "first_uncovered": []
+    },
+    {
+      "wheel": "RearLeftWheel",
+      "tested_positions": 472,
+      "uncovered": 0,
+      "first_uncovered": []
+    },
+    {
+      "wheel": "RearRightWheel",
+      "tested_positions": 472,
+      "uncovered": 0,
+      "first_uncovered": []
+    }
+  ],
+  "seat_mount_review": "../seat-support-review/electric-ac-result.json",
+  "driver_controls_review": "../driver-controls-review/electric-ac-result.json",
+  "driver_controls_finish": "../driver-controls-review/interior-fit/electric-ac-finish.json"
+}

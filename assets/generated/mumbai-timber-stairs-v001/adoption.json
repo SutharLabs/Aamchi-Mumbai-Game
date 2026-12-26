@@ -1,0 +1,9 @@
+{
+  "pack": "mumbai-timber-stairs-v001",
+  "version": "0.1.0",
+  "archive_name": "mumbai-timber-stairs-v001-v0.1.0.zip",
+  "archive_sha256": "53b5e5eb9220523cc8846ca13704558e36a1b97180da210b8bad490d85b7f600",
+  "source": "source/timber_stairs_geometry.py",
+  "source_sha256": "f8296c8adc922c27211abdf073c64de798aa2798e69914bea1454d32accee0dc",
+  "game_use": "The shared Ranwar map exporter fits this metric geometry to approved stair and veranda placements."
+}

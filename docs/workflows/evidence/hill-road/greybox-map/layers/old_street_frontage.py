@@ -8,6 +8,7 @@ pediment and verandah. All geometry and materials are authored for the game.
 import numpy as np
 
 from L2_facades import Bucket, M
+from ranwar_timber_access import TimberPlacement, append_level_guard_collision, tag_collision
 from school_building import wall_frame
 
 
@@ -222,6 +223,10 @@ def cottage(buckets):
         for i in range(1, round((b - a) / 0.20)):
             at = a + 0.20 * i
             front.box(buckets["green"], at - 0.017, at + 0.017, 0.60, 1.12, -0.113, -0.038)
+        # The survey porch retains its slender metal railing and central opening.
+        x, y, _ = front.p(a, 0.0, -0.074)
+        anchor = TimberPlacement((x, -y), tuple(front.t), 0.37)
+        append_level_guard_collision(anchor, b - a, 0.81, 0.088, buckets["guard_collision"])
     roof(front, buckets, width, perimeter[1][1], eave, 1.87, 0.38)
 
 
@@ -238,13 +243,16 @@ def build(collection):
                 buckets[name] = Bucket(f"{label}_{name}", M(f"old_street_{name}", (1, 1, 1), 0.90, tex=image))
             villa(buckets)
         else:
+            buckets["guard_collision"] = Bucket(f"{label}_porch_guard_collision", buckets["green"].mat)
             cottage(buckets)
         for name, bucket in buckets.items():
             obj = bucket.build(collection)
             if obj is None:
                 continue
             obj.name = f"V1_{label}_{name}"
-            if name in {"plaster", "stone"}:
+            if name == "guard_collision":
+                tag_collision(obj)
+            elif name in {"plaster", "stone"}:
                 obj["osm_way"] = way
             result.append(obj)
     return result

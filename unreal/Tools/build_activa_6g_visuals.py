@@ -2,7 +2,9 @@
 
 import argparse
 from copy import deepcopy
+import hashlib
 import json
+import math
 from pathlib import Path
 import re
 
@@ -12,12 +14,17 @@ from build_ranwar_vehicle_visuals import (IDENTITY, PartFile, SourceModel, rotat
 
 FOLDER = "assets/generated/mumbai-honda-activa-6g"
 MODEL = "MumbaiHondaActiva6G.glb"
+DASHBOARD = "activa_6g_instruments.json"
 PROFILE = "Activa6GProfile"
 PARTS = {
     "Body": ("Body", "Seat"),
     "Fork": ("Steer",),
     "FrontWheel": ("FrontWheel",),
     "RearWheel": ("RearWheel",),
+}
+METER_MATERIAL_NAMES = {
+    "Instruments | clear molded polycarbonate meter cover": "MeterCover",
+    "Instruments | dark green molded socket connector": "MeterConnector",
 }
 
 
@@ -34,7 +41,11 @@ def _rest_origin(source, name):
 
 def _material(source, part, material):
     descriptor = deepcopy(material)
-    descriptor["name"] = "Activa6G_" + re.sub(r"[^a-zA-Z0-9_]+", "_", material["name"].removeprefix("Activa | "))
+    # Interchange shortens the long meter part names when creating material
+    # instances in the finish staging folder. Use stable native slot names.
+    name = material["name"]
+    exported_name = METER_MATERIAL_NAMES.get(name) or re.sub(r"[^a-zA-Z0-9_]+", "_", name.removeprefix("Activa | "))
+    descriptor["name"] = "Activa6G_" + exported_name
 
     def remap(value):
         for key, child in value.items():
@@ -78,6 +89,7 @@ def _write_part(source, part_name, bones, pivot, output):
     part.document["samplers"] = deepcopy(source.content["samplers"])
     part.document["extensionsUsed"] = source.content.get("extensionsUsed", [])
     slots = {}
+    surfaces = {}
     count = 0
     for bone in bones:
         mesh_name = bone + "_Mesh"
@@ -92,8 +104,81 @@ def _write_part(source, part_name, bones, pivot, output):
             attributes["POSITION"] = [vector_subtract(point, pivot) for point in attributes["POSITION"]]
             indices = source.values(primitive["indices"])
             count += len(indices) // 3
-            part.add_geometry(slots[source_slot], attributes, indices)
+            if source_slot not in surfaces:
+                surfaces[source_slot] = (attributes, indices)
+                continue
+            combined, combined_indices = surfaces[source_slot]
+            if attributes.keys() != combined.keys():
+                raise ValueError(f"Activa {part_name} shares a finish across incompatible vertex layouts.")
+            vertex_offset = len(combined["POSITION"])
+            for attribute, rows in attributes.items():
+                combined[attribute].extend(rows)
+            combined_indices.extend((index + vertex_offset,) for (index,) in indices)
+    for source_slot, (attributes, indices) in surfaces.items():
+        part.add_geometry(slots[source_slot], attributes, indices)
     return {"sha256": part.save(output / (name + ".glb")), "triangles": count}
+
+
+def _cross(a, b):
+    x, y, z = a
+    j, k, m = b
+    return (y * m - z * k, z * j - x * m, x * k - y * j)
+
+
+def _scale(vector, magnitude):
+    return tuple(value * magnitude for value in vector)
+
+
+def _unit(vector):
+    return _scale(vector, 1 / math.hypot(*vector))
+
+
+def _write_needle(name, pose, output):
+    front = tuple(pose["axis_gltf"])
+    tip = vector_subtract(pose["tip_gltf_m"], pose["center_gltf_m"])
+    span = _unit(tip)
+    width = pose["width_m"]
+    edge = _scale(_unit(_cross(span, front)), width * .5)
+    root = _scale(span, -.002)
+    head = _scale(edge, .19)
+    shape = [vector_add(root, edge), vector_subtract(root, edge),
+             vector_subtract(tip, head), vector_add(tip, head)]
+    vertices = shape + [vector_subtract(point, _scale(front, .00036)) for point in shape]
+    faces = ((3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4),
+             (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7))
+    positions, normals, uvs, indices = [], [], [], []
+    for face in faces:
+        corners = [vertices[i] for i in face]
+        direction = _unit(_cross(vector_subtract(corners[1], corners[0]), vector_subtract(corners[2], corners[0])))
+        start = len(positions)
+        positions.extend(corners)
+        normals.extend([direction] * 4)
+        uvs.extend(((0, 0), (1, 0), (1, 1), (0, 1)))
+        indices.extend((start + i,) for i in (0, 1, 2, 0, 2, 3))
+    part = PartFile(name)
+    material = part.material({"name": "ActivaGaugeNeedle", "pbrMetallicRoughness": {
+        "baseColorFactor": [*pose["color_rgb"], 1.0], "roughnessFactor": .47, "metallicFactor": 0}})
+    part.add_geometry(material, {"POSITION": positions, "NORMAL": normals, "TEXCOORD_0": uvs}, indices)
+    return {"sha256": part.save(output / (name + ".glb")), "triangles": len(indices) // 3}
+
+
+def _prepare_instruments(path, pivot, output):
+    data = path.read_bytes()
+    record = json.loads(data)
+    dashboard = record["instruments"]
+    parts = {}
+    for field, mesh_name, pose_key in (("needle", "SpeedometerNeedle", "speed_needle_pose"),
+                                        ("fuel_needle", "FuelGaugeNeedle", "fuel_needle_pose")):
+        pose = dashboard[pose_key]
+        parts[mesh_name] = _write_needle(mesh_name, pose, output)
+        dashboard[field + "_center_fork_unreal_cm"] = unreal_axes(vector_subtract(pose["center_gltf_m"], pivot))
+        dashboard[field + "_axis_unreal"] = unreal_axes(pose["axis_gltf"], unit=1)
+        dashboard[field + "_sweep_degrees_unreal"] = -pose["sweep_degrees_gltf"]
+    dashboard["odometer_center_fork_unreal_cm"] = unreal_axes(
+        vector_subtract(dashboard["odometer_center_fork_gltf_m"], pivot))
+    for field in ("odometer_normal", "odometer_up"):
+        dashboard[field + "_unreal"] = unreal_axes(dashboard[field + "_gltf"], unit=1)
+    return {**record, "parts": parts, "dashboard_sha256": hashlib.sha256(data).hexdigest()}
 
 
 def prepare(repo, output):
@@ -122,6 +207,7 @@ def prepare(repo, output):
         "rear_wheel_radius_cm": rear_radius * 100.0,
         "steering_axis": metadata["steering_axis_blender"],
         "driver_hip_cm": [-23.0, 0.0, 84.0],
+        "dashboard": _prepare_instruments(folder / DASHBOARD, pivots["Fork"], output),
     }
     manifest = output / "manifest.json"
     staging = manifest.with_suffix(".json.tmp")

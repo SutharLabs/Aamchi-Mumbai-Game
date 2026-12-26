@@ -1,0 +1,15 @@
+{
+  "source_file": "scooter.glb",
+  "source_sha256": "a52d8983c3ac2ad1a54ff88b762ff32e6b8a14cc95f78fc47b195090aab2675a",
+  "workshop_glb_sha256": "5035140b21cf3892eac221d2910cf3498cb6b1bf1e41d6a45bf404b97291c902",
+  "source_triangles": 57350,
+  "output_triangles": 63342,
+  "change_log": [
+    "Reworked saddle grain and brushed trim, and added individually editable floorboard treads and switch housings.",
+    "Original hierarchy kept with independent fork, wheels, swingarm and side stand."
+  ],
+  "references": [
+    "https://vinish.dev/free-3d-models/motorcycles",
+    "https://vespaindia.com/pdf/media/reviews/First-Ride_vespa.PDF"
+  ]
+}

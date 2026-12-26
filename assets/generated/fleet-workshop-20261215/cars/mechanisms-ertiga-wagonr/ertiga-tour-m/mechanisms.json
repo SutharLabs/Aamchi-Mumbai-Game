@@ -1,0 +1,293 @@
+{
+  "model": "ertiga-tour-m",
+  "original_profile": "assets\\generated\\fleet-workshop-20261215\\cars\\proportions-ertiga-wagonr\\ertiga-tour-m\\Refined.blend",
+  "baseline_triangle_count": 165483,
+  "parked_triangles": 165283,
+  "removed_baked_wiper_faces": 1312,
+  "replacement_stock_wiper_faces": 1112,
+  "mesh_partitions": {
+    "Fixed": {
+      "triangles": 99334,
+      "meshes": 46
+    },
+    "DoorRearLeft": {
+      "triangles": 11284,
+      "meshes": 25
+    },
+    "DoorFrontLeft": {
+      "triangles": 13047,
+      "meshes": 29
+    },
+    "DoorRearRight": {
+      "triangles": 11259,
+      "meshes": 25
+    },
+    "DoorFrontRight": {
+      "triangles": 13598,
+      "meshes": 29
+    },
+    "BakedWiper:WiperFrontLeft": {
+      "triangles": 656,
+      "meshes": 0
+    },
+    "BakedWiper:WiperFrontRight": {
+      "triangles": 656,
+      "meshes": 0
+    },
+    "WheelFrontLeft": {
+      "triangles": 3145,
+      "meshes": 7
+    },
+    "WheelFrontRight": {
+      "triangles": 3144,
+      "meshes": 7
+    },
+    "SteeringWheel": {
+      "triangles": 2721,
+      "meshes": 3
+    },
+    "WheelRearLeft": {
+      "triangles": 3054,
+      "meshes": 4
+    },
+    "WheelRearRight": {
+      "triangles": 3054,
+      "meshes": 4
+    },
+    "GearLever": {
+      "triangles": 448,
+      "meshes": 2
+    },
+    "Handbrake": {
+      "triangles": 83,
+      "meshes": 1
+    }
+  },
+  "mechanical_parts": {
+    "DoorFrontLeft": {
+      "max_open_degrees": 58,
+      "axis_blender": [
+        0,
+        0,
+        1
+      ],
+      "pivot_precision": "authored shell and OEM component illustration",
+      "pivot_blender_m": [
+        0.8859999775886536,
+        0.8050000071525574,
+        0.7319999933242798
+      ],
+      "embedded_mesh_sections": 29
+    },
+    "DoorRearLeft": {
+      "max_open_degrees": 55,
+      "axis_blender": [
+        0,
+        0,
+        1
+      ],
+      "pivot_precision": "authored shell and OEM component illustration",
+      "pivot_blender_m": [
+        -0.11599999666213989,
+        0.8209999799728394,
+        0.7350000143051147
+      ],
+      "embedded_mesh_sections": 25
+    },
+    "DoorFrontRight": {
+      "max_open_degrees": 58,
+      "axis_blender": [
+        0,
+        0,
+        1
+      ],
+      "pivot_precision": "authored shell and OEM component illustration",
+      "pivot_blender_m": [
+        0.8859999775886536,
+        -0.8050000071525574,
+        0.7319999933242798
+      ],
+      "embedded_mesh_sections": 29
+    },
+    "DoorRearRight": {
+      "max_open_degrees": 55,
+      "axis_blender": [
+        0,
+        0,
+        1
+      ],
+      "pivot_precision": "authored shell and OEM component illustration",
+      "pivot_blender_m": [
+        -0.11599999666213989,
+        -0.8209999799728394,
+        0.7350000143051147
+      ],
+      "embedded_mesh_sections": 25
+    },
+    "WheelFrontLeft": {
+      "pivot_blender_m": [
+        1.350000023841858,
+        0.7419999837875366,
+        0.31299999356269836
+      ],
+      "roll_axis_blender": [
+        0,
+        1,
+        0
+      ],
+      "steer_axis_blender": [
+        0,
+        0,
+        1
+      ],
+      "embedded_mesh_sections": 7
+    },
+    "WheelRearLeft": {
+      "pivot_blender_m": [
+        -1.3899999856948853,
+        0.7419999837875366,
+        0.31299999356269836
+      ],
+      "roll_axis_blender": [
+        0,
+        1,
+        0
+      ],
+      "steer_axis_blender": null,
+      "embedded_mesh_sections": 4
+    },
+    "WheelFrontRight": {
+      "pivot_blender_m": [
+        1.350000023841858,
+        -0.7419999837875366,
+        0.31299999356269836
+      ],
+      "roll_axis_blender": [
+        0,
+        1,
+        0
+      ],
+      "steer_axis_blender": [
+        0,
+        0,
+        1
+      ],
+      "embedded_mesh_sections": 7
+    },
+    "WheelRearRight": {
+      "pivot_blender_m": [
+        -1.3899999856948853,
+        -0.7419999837875366,
+        0.31299999356269836
+      ],
+      "roll_axis_blender": [
+        0,
+        1,
+        0
+      ],
+      "steer_axis_blender": null,
+      "embedded_mesh_sections": 4
+    },
+    "WiperFrontLeft": {
+      "pivot_blender_m": [
+        1.0395599603652954,
+        0.13699999451637268,
+        1.0840699672698975
+      ],
+      "axis_blender": [
+        0.6875663995742798,
+        -0.0,
+        0.7261215448379517
+      ],
+      "park_to_end_blender_degrees": 77.0,
+      "reference_unreal_sweep_degrees": -77.0
+    },
+    "WiperFrontRight": {
+      "pivot_blender_m": [
+        1.0235400199890137,
+        -0.5429999828338623,
+        1.0870699882507324
+      ],
+      "axis_blender": [
+        0.6875663995742798,
+        -0.0,
+        0.7261215448379517
+      ],
+      "park_to_end_blender_degrees": 82.0,
+      "reference_unreal_sweep_degrees": -82.0
+    },
+    "SteeringWheel": {
+      "pivot_blender_m": [
+        0.6499999761581421,
+        -0.3700000047683716,
+        1.0499999523162842
+      ],
+      "embedded_mesh_sections": 3
+    },
+    "GearLever": {
+      "pivot_blender_m": [
+        0.32600000500679016,
+        0.0,
+        0.5429999828338623
+      ],
+      "embedded_mesh_sections": 2
+    },
+    "Handbrake": {
+      "pivot_blender_m": [
+        0.014999999664723873,
+        -0.029999999329447746,
+        0.5609999895095825
+      ],
+      "embedded_mesh_sections": 1
+    }
+  },
+  "gear_pattern": {
+    "upper": [
+      1,
+      3,
+      5
+    ],
+    "lower": [
+      2,
+      4,
+      "R"
+    ],
+    "neutral": "center rail",
+    "manual_pose_degrees": {
+      "1": [
+        -8,
+        -9
+      ],
+      "2": [
+        -8,
+        9
+      ],
+      "3": [
+        0,
+        -9
+      ],
+      "4": [
+        0,
+        9
+      ],
+      "5": [
+        8,
+        -9
+      ],
+      "R": [
+        8,
+        9
+      ]
+    }
+  },
+  "demo_frames": {
+    "parked": 1,
+    "doors_open": 44,
+    "steering_left_and_gear": 97,
+    "wiper_end": 101,
+    "wheel_rolling": 137,
+    "park_brake": 162
+  },
+  "glb_sha256": "f38e39b6a84b6ddd5aa86183efb6d0d0873b93d13ed8d5df6cd6092b9f4b5ee6",
+  "blend_sha256": "215f1d2332391b8ee3de733278706ce05c998cb7c8c5d9ac03cd5b4333772091"
+}

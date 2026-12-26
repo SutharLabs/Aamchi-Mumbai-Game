@@ -1,0 +1,115 @@
+{
+  "15-thar-controls": {
+    "glb_sha256": "ea645e5366e32028d8b57953cc8e8786a03a118e0df7c8d976f1eed7e03bb71a",
+    "exported_triangles": 325970,
+    "embedded_textures": 185,
+    "body_length_width_height_mm": [
+      3985.0,
+      1855.0,
+      1844.0
+    ],
+    "wheelbase_mm": 2450.0,
+    "headrests": [
+      "Thar front left | upholstered adjustable headrest",
+      "Thar front right | upholstered adjustable headrest",
+      "Thar rear left | upholstered adjustable headrest",
+      "Thar rear right | upholstered adjustable headrest"
+    ],
+    "wheel_pivots": {
+      "FrontLeftWheel": {
+        "origin_m": [
+          1.38,
+          0.76,
+          0.39435
+        ],
+        "tread_width_mm": 255.0,
+        "diameter_mm": 788.7,
+        "contact_plane_mm": 0.0
+      },
+      "FrontRightWheel": {
+        "origin_m": [
+          1.38,
+          -0.76,
+          0.39435
+        ],
+        "tread_width_mm": 255.0,
+        "diameter_mm": 788.7,
+        "contact_plane_mm": 0.0
+      },
+      "RearLeftWheel": {
+        "origin_m": [
+          -1.07,
+          0.76,
+          0.39435
+        ],
+        "tread_width_mm": 255.0,
+        "diameter_mm": 788.7,
+        "contact_plane_mm": 0.0
+      },
+      "RearRightWheel": {
+        "origin_m": [
+          -1.07,
+          -0.76,
+          0.39435
+        ],
+        "tread_width_mm": 255.0,
+        "diameter_mm": 788.7,
+        "contact_plane_mm": 0.0
+      }
+    }
+  },
+  "12-nano-envelope": {
+    "glb_sha256": "255be9028a381633b4e0fd16ac20446a96ee5ced0330d953cab8a17c15d5de3f",
+    "exported_triangles": 151406,
+    "embedded_textures": 49,
+    "body_length_width_height_mm": [
+      3098.86,
+      1750.0,
+      1652.24
+    ],
+    "wheelbase_mm": 2230.0,
+    "headrests": [],
+    "wheel_pivots": {
+      "FrontLeftWheel_Mesh": {
+        "origin_m": [
+          1.115,
+          0.6625,
+          0.2469
+        ],
+        "tread_width_mm": 135.0,
+        "diameter_mm": 493.8,
+        "contact_plane_mm": 0.0
+      },
+      "FrontRightWheel_Mesh": {
+        "origin_m": [
+          1.115,
+          -0.6625,
+          0.2469
+        ],
+        "tread_width_mm": 135.0,
+        "diameter_mm": 493.8,
+        "contact_plane_mm": 0.0
+      },
+      "RearLeftWheel_Mesh": {
+        "origin_m": [
+          -1.115,
+          0.6575,
+          0.25315
+        ],
+        "tread_width_mm": 155.0,
+        "diameter_mm": 506.3,
+        "contact_plane_mm": 0.0
+      },
+      "RearRightWheel_Mesh": {
+        "origin_m": [
+          -1.115,
+          -0.6575,
+          0.25315
+        ],
+        "tread_width_mm": 155.0,
+        "diameter_mm": 506.3,
+        "contact_plane_mm": 0.0
+      }
+    }
+  }
+}

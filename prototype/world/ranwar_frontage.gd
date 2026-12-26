@@ -2,6 +2,7 @@ extends RefCounted
 ## Original Ranwar-inspired frontage kit. Each lot batches its parts into one opaque surface.
 
 const Surfaces := preload("res://world/ranwar_surface_materials.gd")
+const TimberGalleryKit := preload("res://world/models/ranwar_legacy_timber_gallery.tres")
 
 const PLINTH := Color("777068")
 const TIMBER := Color("5b4235")
@@ -55,8 +56,14 @@ static func add_verandah_collisions(body: StaticBody3D, frontage: Transform3D, v
 		var center := Vector3(side * (POST_BASE_X + span * 0.5), 0.68, POST_Z)
 		_collide_box(body, frontage, center, Vector3(span, 0.80, 0.10))
 	if photo_gallery:
-		for x: float in [-POST_BASE_X, -half_width]:
-			_collide_box(body, frontage, Vector3(x, 0.75, -6.59), Vector3(0.14, 0.86, 1.13))
+		var shape := ConcavePolygonShape3D.new()
+		shape.set_faces(TimberGalleryKit.data["collision"])
+		shape.backface_collision = true
+		var collision := CollisionShape3D.new()
+		collision.name = "TimberGalleryCollision"
+		collision.transform = frontage
+		collision.shape = shape
+		body.add_child(collision)
 
 
 static func _collide_box(body: StaticBody3D, frontage: Transform3D, at: Vector3, size: Vector3) -> void:
@@ -134,7 +141,10 @@ static func _timber_gallery(surface: SurfaceTool, height: float, variant: int, w
 	_box(surface, Vector3(2.8, 1.55, -6.06), Vector3(1.56, 2.13, 0.14), TRIM)
 	_box(surface, Vector3(2.8, 1.51, -6.16), Vector3(1.31, 1.96, 0.08), Color("698274"))
 	_window(surface, 0.0, 1.88, true)
-	_box(surface, Vector3(0, gallery_floor - 0.13, -6.61), Vector3(gallery_width, 0.26, 1.37), wood, Surfaces.TIMBER)
+	# The kit supplies the central upper landing at the same gallery elevation.
+	for span: Vector2 in [Vector2(-gallery_width * 0.5, -0.33), Vector2(0.91, gallery_width * 0.5)]:
+		_box(surface, Vector3((span.x + span.y) * 0.5, gallery_floor - 0.13, -6.61),
+			Vector3(span.y - span.x, 0.26, 1.37), wood, Surfaces.TIMBER)
 	_box(surface, Vector3(0, gallery_top, -6.61), Vector3(gallery_width, 0.21, 1.34), wood, Surfaces.TIMBER)
 	_box(surface, Vector3(0, (gallery_floor + gallery_top) * 0.5, -6.16),
 		Vector3(gallery_width, gallery_top - gallery_floor, 0.13), wall_color.darkened(0.42), Surfaces.PLASTER)
@@ -143,14 +153,17 @@ static func _timber_gallery(surface: SurfaceTool, height: float, variant: int, w
 	for x: float in [-half_width, -POST_BASE_X, POST_BASE_X, half_width]:
 		_box(surface, Vector3(x, (gallery_floor + 0.28) * 0.5, POST_Z),
 			Vector3(0.17, gallery_floor - 0.28, 0.19), wood, Surfaces.TIMBER)
-	_stair_flight(surface, Vector2(-half_width + 2.62, 0.33), Vector2(-half_width + 0.42, 1.33), wood, 5)
-	_box(surface, Vector3(-half_width + 0.32, 1.31, -6.61), Vector3(0.58, 0.13, 1.05), wood, Surfaces.TIMBER)
-	_stair_flight(surface, Vector2(-half_width + 0.42, 1.33), Vector2(-1.66, gallery_floor), wood, 9)
+	_append_timber_gallery_kit(surface, wood)
 	_verandah_rail(surface, half_width, wood)
-	for x: float in [-POST_BASE_X, -half_width]:
-		_box(surface, Vector3(x, 1.05, -6.59), Vector3(0.12, 0.10, 1.15), wood)
-		for index in range(4):
-			_box(surface, Vector3(x, 0.69, -6.23 - float(index) * 0.24), Vector3(0.08, 0.62, 0.08), wood)
+
+
+static func _append_timber_gallery_kit(surface: SurfaceTool, wood: Color) -> void:
+	var colors := {"frame": wood, "tread": wood.lightened(0.12), "rail": wood.lightened(0.06), "stone": PLINTH}
+	for part: String in colors:
+		var vertices: PackedVector3Array = TimberGalleryKit.data[part]
+		var finish := Surfaces.CONCRETE if part == "stone" else Surfaces.TIMBER
+		for index in range(0, vertices.size(), 3):
+			_triangle(surface, vertices[index], vertices[index + 1], vertices[index + 2], colors[part], finish)
 
 
 static func _timber_gallery_panels(surface: SurfaceTool, half_width: float, low: float, high: float, wood: Color) -> void:
@@ -177,19 +190,6 @@ static func _timber_gallery_panels(surface: SurfaceTool, half_width: float, low:
 		_raked_strip(surface, top, right, -7.23, 0.048, metal)
 		_raked_strip(surface, right, bottom, -7.23, 0.048, metal)
 		_raked_strip(surface, bottom, left, -7.23, 0.048, metal)
-
-
-static func _stair_flight(surface: SurfaceTool, first: Vector2, last: Vector2, wood: Color, steps: int) -> void:
-	var step := (last - first) / float(steps)
-	for index in range(steps):
-		var position := first + step * float(index)
-		_box(surface, Vector3(position.x + step.x * 0.5, position.y + step.y - 0.04, -6.65),
-			Vector3(absf(step.x) + 0.045, 0.08, 0.76), wood.lightened(0.12), Surfaces.TIMBER)
-	_raked_strip(surface, first, last, -7.06, 0.20, wood)
-	_raked_strip(surface, first + Vector2(0, 0.77), last + Vector2(0, 0.77), -7.07, 0.085, wood)
-	for index in range(3):
-		var position := first.lerp(last, float(index) / 2.0)
-		_box(surface, Vector3(position.x, position.y + 0.38, -7.08), Vector3(0.065, 0.76, 0.075), wood)
 
 
 static func _raked_strip(surface: SurfaceTool, first: Vector2, last: Vector2, z: float, width: float, color: Color) -> void:

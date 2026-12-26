@@ -1,0 +1,25 @@
+{
+  "baseline": {
+    "whole_model_with_mirrors_bbox_mm": [
+      1898.76,
+      761.283,
+      1215.915
+    ]
+  },
+  "result": {
+    "whole_model_with_mirrors_bbox_mm": [
+      1898.76,
+      761.283,
+      1215.915
+    ]
+  },
+  "preserved_components": [
+    "Side_Stand",
+    "Swingarm",
+    "Wheel_Front",
+    "Wheel_Rear"
+  ],
+  "source_sha256": "2f7dd9c1aae3347f625de68ae2d61f44964c585dae6478916d2cf64bb978d133",
+  "revised_glb_sha256": "d15ab4b602ef7c9f764fdd403cf92ba4d7eea771a733cab1c093dfff925d4757",
+  "completed_runs": 3
+}

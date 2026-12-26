@@ -1,0 +1,85 @@
+{
+  "mesh_objects": 121,
+  "triangles": 95290,
+  "source_sha256": "45b839bd5978bb66fbd9d71833deb505d506b185d850305ceda680fceb4f6198",
+  "reassembled_sha256": "35ca292b32a742f74fd996c0930a54ef3d50d238df21cf69ac8e44162a56d3a4",
+  "authored_finishes": [
+    "black grip",
+    "dark vinyl",
+    "green enamel",
+    "pressed steel",
+    "red",
+    "silver roof",
+    "steel stair"
+  ],
+  "existing_material_replacements": {
+    "Body": [
+      "green enamel",
+      "red",
+      "silver roof",
+      "steel stair"
+    ]
+  },
+  "separate_parts": {
+    "BestDoubleDeckerWheelFrontLeft.glb": {
+      "sha256": "36741e6c35aad0c0a4b56aeb9f297b4a5d8c1342f5b6135111e34b95e194feb5",
+      "bytes": 1606596
+    },
+    "BestDoubleDeckerWheelFrontRight.glb": {
+      "sha256": "b00bd4ed788c0315b317df350f2020f0143becebf8bee220cdce5dfc4cd1ae29",
+      "bytes": 1606636
+    },
+    "BestDoubleDeckerWheelRearLeft.glb": {
+      "sha256": "4dee4ac25c38a69109dea5f704de9d617c105a2fb662be45288d9c949b869894",
+      "bytes": 1684068
+    },
+    "BestDoubleDeckerWheelRearRight.glb": {
+      "sha256": "8bbffdb60f879a7595dff8d157e3c045967e90885276fe511e554c0ff05f9f92",
+      "bytes": 1684064
+    },
+    "BestDoubleDeckerWiperLeft.glb": {
+      "sha256": "2004945b423e55ab328ed5598369529efce9086f5b39034135fb0c84f39695b2",
+      "bytes": 19664
+    },
+    "BestDoubleDeckerWiperRight.glb": {
+      "sha256": "9a321deec20e80399023cb1c646b24f860fd08648bde98aaa981c27b6a70a275",
+      "bytes": 19608
+    },
+    "Body.glb": {
+      "sha256": "6be4aa4c541e11c3956ac30dd88064b515193e3487af716dc1997b3660518d16",
+      "bytes": 8299520
+    }
+  },
+  "pivots_unreal_cm": {
+    "BestDoubleDeckerWheelFrontLeft": [
+      224.0,
+      -110.0,
+      46.0
+    ],
+    "BestDoubleDeckerWheelFrontRight": [
+      224.0,
+      110.0,
+      46.0
+    ],
+    "BestDoubleDeckerWheelRearLeft": [
+      -237.0,
+      -110.0,
+      46.0
+    ],
+    "BestDoubleDeckerWheelRearRight": [
+      -237.0,
+      110.0,
+      46.0
+    ],
+    "BestDoubleDeckerWiperLeft": [
+      453.3,
+      -92.9,
+      255.0
+    ],
+    "BestDoubleDeckerWiperRight": [
+      453.3,
+      92.9,
+      255.0
+    ]
+  }
+}

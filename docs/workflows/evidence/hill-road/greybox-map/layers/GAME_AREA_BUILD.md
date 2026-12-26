@@ -8,9 +8,15 @@ Run these commands from `docs/workflows/evidence/hill-road/greybox-map/layers/` 
 
 ```powershell
 $blender = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
-& $blender -b --factory-startup --threads 3 --python-exit-code 1 --python build_game_area.py
+$blenderPython = Join-Path (Split-Path -Parent $blender) '5.3/python/bin/python.exe'
+$geometryPackages = Join-Path $PWD 'out/blender-python'
+uv pip install --python $blenderPython --target $geometryPackages --no-deps 'shapely==2.1.2'
+$env:PYTHONPATH = $geometryPackages
+& $blender -b --factory-startup --threads 3 --python-use-system-env --python-exit-code 1 --python build_game_area.py
 python -B -X utf8 stage_game_area.py
 ```
+
+Install Shapely once for the selected Blender interpreter. Blender provides NumPy. The geometry passes use Shapely to clip paving against mapped parcels and check road transitions.
 
 The Blender exporter reads `out/ranwar-L5.blend`, validates `out/ranwar-L5.glb` and copies its 602 entrance and gate records from the scene. It reads the area envelope and OSM-derived layout from `../scene.json`. For the keep-outs it reads `phase1_world.gd`, `ranwar_district_edges.gd`, `bandra_facilities.gd` and `bandra_landmarks.gd` under `prototype/world/`. The source Blender file has packed images. No network requests run during a build.
 
@@ -50,7 +56,7 @@ uv run --no-project --with shapely python -B -X utf8 vaidya_context.py
 uv run --no-project --with shapely python -B -X utf8 bandra_junction.py
 uv run --no-project --with shapely --with numpy python -B -X utf8 road_frontage_caps.py
 uv run --no-project --with shapely --with numpy python -B -X utf8 ranwar_ground_surfaces.py
-& $blender -b --factory-startup --threads 3 --python-exit-code 1 --python build_game_area.py -- --inset-st-peters
+& $blender -b --factory-startup --threads 3 --python-use-system-env --python-exit-code 1 --python build_game_area.py -- --inset-st-peters
 python -B -X utf8 compact_game_area.py --inset-st-peters
 python -B -X utf8 stage_game_area.py --inset-st-peters --compact --validate-only
 ```
@@ -498,3 +504,11 @@ uv run --no-project --with numpy --with pillow --with pycairo python -X utf8 gen
 Three dual-model review rounds (Gemini 4 Neon and GPT-6 Astra, extra-high reasoning) compared review renders from `render_mural_sites.py` with the reference photographs. Third-round overall scores out of 10 (Gemini / Astra), before a last pass on their remaining fixes: 62A 7.2 / 6.9, Chapel Road 35 7.0 / 6.6, Waroda Road 7.2 / 6.8, Nagrana Lane 6.5 / 6.0, up from 4.5 / 5.3, 4.0 / 4.0, 4.7 / 4.2 and 3.8 / 3.5 in the first round. Both reviewers confirmed no protected expression is copied.
 
 The rebuilt `out/game-area-v1-visibility-inset/` pack keeps every road, closure, Nagrana footway and gate-passage result of the previous runtime pack: the clearance audit reports zero corridor overlaps and identical gate-probe results. The Nagrana wall stands 1.1 m from the footway centreline and is solid for gameplay; its rubble crest is visual only.
+
+## Reusable timber stairs and veranda rails
+
+The `mumbai-timber-stairs-v001` pack in GameDevAssets owns the editable master, portable GLBs and metric geometry. The game pins the geometry source and pack checksum in [`adoption.json`](../../../../../../assets/generated/mumbai-timber-stairs-v001/adoption.json). [`ranwar_residential_timber.py`](ranwar_residential_timber.py) uses the kit to build the covered porch and recessed stair on the historic Chapel Road frontage. [`chapel_timber_site.py`](chapel_timber_site.py) shares the mapped alignment and door geometry with the area metadata. Four original painted maps in `tex/chapel_timber_*_painted.png` supply the limewash, timber, sage paint and rail wear. [`ranwar_timber_access.py`](ranwar_timber_access.py) fits the level guard to Hetwadi’s existing veranda. Bhalla House uses the guard collision along its existing metal rail runs.
+
+For a new site, establish the approach grade, wall line and upper landing before placing the treads. Put the walking ramp ends at the supported landing elevations. Keep the guards outside the clear flight width and leave the intended doorway open. Check the visual geometry and collision against the baked asphalt, then walk the actual player capsule up and down through all turns. Where a deck projects over an approach, check standing clearance under its lowest beam and block upward movement at the underside. The focused Unreal tests are `AamchiMumbai.Ranwar.TimberAccess` and `AamchiMumbai.Ranwar.StreetFixtureCollision`.
+
+When the district tiles have already been regenerated outside the Windows packager, run `unreal/Tools/make-dev.ps1` with `-FullCook -SmokeTest`. The legacy incremental cooker can reuse architecture and collision tiles from the previous district import even when the map itself is current. Run both focused checks against the packaged executable before capturing the site.

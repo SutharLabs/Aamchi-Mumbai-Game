@@ -1,0 +1,36 @@
+[
+  {
+    "glb": "FiveSpokeRim.glb",
+    "bead_diameter_mm": 330.2,
+    "rim_nominal_inches": 13,
+    "geometry_spokes": 5,
+    "axle_blender": [
+      0,
+      1,
+      0
+    ],
+    "face_direction_blender": [
+      0,
+      -1,
+      0
+    ],
+    "kind": "Optional workshop model. The assembly keeps its prior default wheels."
+  },
+  {
+    "glb": "EightSpokeRim.glb",
+    "bead_diameter_mm": 330.2,
+    "rim_nominal_inches": 13,
+    "geometry_spokes": 8,
+    "axle_blender": [
+      0,
+      1,
+      0
+    ],
+    "face_direction_blender": [
+      0,
+      -1,
+      0
+    ],
+    "kind": "Optional workshop model. The assembly keeps its prior default wheels."
+  }
+]

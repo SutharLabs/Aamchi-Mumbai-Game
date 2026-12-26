@@ -190,16 +190,20 @@ func _gear_controls() -> void:
 	_label("2 4 R", Vector3(0.021, 0.549, -0.359), 0.031, _ink, Basis(Vector3.RIGHT, -PI * 0.5))
 	_bar("MechanicalHandbrake", Vector3(0.041, 0.245, 0.207), Vector3(0.040, 0.295, 0.037), 0.017, _rubber)
 	_bar("HandbrakeReleasePin", Vector3(0.040, 0.295, 0.038), Vector3(0.040, 0.299, 0.023), 0.006, _satin)
+	_round("PedalCarrier", Vector3(0.352, 0.273, -0.750), Vector3(0.317, 0.056, 0.050), 0.012, _console)
 	for x: float in [0.23, 0.36, 0.47]:
-		var z := -0.727 if x < 0.43 else -0.750
-		_bar("PedalArm", Vector3(x, 0.284, z - 0.058), Vector3(x, 0.139, z), 0.009, _satin)
-		var pedal := _round("TexturedFootPedal", Vector3(x, 0.141, z + 0.015),
-			Vector3(0.072 if x < 0.43 else 0.048, 0.015, 0.079 if x < 0.43 else 0.113), 0.007, _rubber)
-		pedal.rotation.x = -0.36
-		for j in 5:
-			var q := z - 0.013 + j * 0.013
-			_bar("PedalGripRidge", Vector3(x - 0.018, 0.153 + j * 0.0048, q),
-				Vector3(x + 0.018, 0.153 + j * 0.0048, q), 0.0019, _dash)
+		var accelerator := x > 0.43
+		var pad_at := Vector3(x, 0.145 if accelerator else 0.167, -0.733 if accelerator else -0.714)
+		var size := Vector3(0.038, 0.013, 0.094) if accelerator else Vector3(0.060, 0.014, 0.056)
+		var arm_at := Vector3(x, 0.281 if accelerator else 0.277, -0.744)
+		_bar("PedalArm", arm_at, pad_at, 0.0075, _console)
+		var pad := _round("TexturedFootPedal", pad_at, size, 0.005, _rubber)
+		pad.rotation.x = -0.52 if accelerator else -0.59
+		for row in 5:
+			var offset := Vector3(0, size.y * 0.52, (row - 2) * size.z * 0.15)
+			var centre := pad_at + pad.basis * offset
+			var half_width := Vector3.RIGHT * size.x * 0.39
+			_bar("PedalGripRidge", centre - half_width, centre + half_width, 0.0015, _rubber)
 
 
 func _cluster() -> void:
@@ -219,8 +223,6 @@ func _cluster() -> void:
 		var index := 0 if dial.x < -0.05 else 1 if dial.x < -0.01 else 2 if dial.x < 0.01 else 3 if dial.y > 0 else 4
 		_label(names[index], at + dial, 0.017 if index > 2 else 0.015, _readout)
 	_round("SmallMultiInformationScreen", at + Vector3(0, -0.034, 0.017), Vector3(0.074, 0.028, 0.010), 0.004, _screen)
-	_label("0.0", at + Vector3(0, -0.035, 0.024), 0.034, _readout)
-	_bar("SpeedometerNeedle", at + Vector3(0, 0, 0.021), at + Vector3(-0.049, -0.047, 0.021), 0.0018, _red)
 	_disc("NeedlePivot", at + Vector3(0, 0, 0.019), 0.009, 0.009, _satin, Basis(Vector3.RIGHT, PI * 0.5), 20)
 	for side: float in [-1.0, 1.0]:
 		for j in 3:

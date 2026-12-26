@@ -1,0 +1,226 @@
+00:05.844  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\original\MumbaiHondaActiva6G.blend"
+00:07.719  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\Scooter.blend"
+00:12.125  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\08-measured-endpoints\side.png'
+00:14.329  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\08-measured-endpoints\rear.png'
+BlenderMCP addon registered
+{
+  "source_parts_with_mirrors": {
+    "size_mm": [
+      200000.0,
+      200000.0,
+      1270.099
+    ],
+    "min_mm": [
+      -100000.0,
+      -100000.0,
+      -6.0
+    ],
+    "max_mm": [
+      100000.0,
+      100000.0,
+      1264.099
+    ]
+  },
+  "source_parts_without_mirrors": {
+    "size_mm": [
+      200000.0,
+      200000.0,
+      1270.099
+    ],
+    "min_mm": [
+      -100000.0,
+      -100000.0,
+      -6.0
+    ],
+    "max_mm": [
+      100000.0,
+      100000.0,
+      1264.099
+    ]
+  },
+  "without_mirrors_extent_parts": {
+    "frontmost": [
+      "Preview ground (excluded)",
+      {
+        "size_mm": [
+          200000.0,
+          200000.0,
+          0.0
+        ],
+        "min_mm": [
+          -100000.0,
+          -100000.0,
+          -6.0
+        ],
+        "max_mm": [
+          100000.0,
+          100000.0,
+          -6.0
+        ]
+      }
+    ],
+    "rearmost": [
+      "Preview ground (excluded)",
+      {
+        "size_mm": [
+          200000.0,
+          200000.0,
+          0.0
+        ],
+        "min_mm": [
+          -100000.0,
+          -100000.0,
+          -6.0
+        ],
+        "max_mm": [
+          100000.0,
+          100000.0,
+          -6.0
+        ]
+      }
+    ],
+    "leftmost": [
+      "Preview ground (excluded)",
+      {
+        "size_mm": [
+          200000.0,
+          200000.0,
+          0.0
+        ],
+        "min_mm": [
+          -100000.0,
+          -100000.0,
+          -6.0
+        ],
+        "max_mm": [
+          100000.0,
+          100000.0,
+          -6.0
+        ]
+      }
+    ],
+    "highest": [
+      "Steer_Mesh",
+      {
+        "size_mm": [
+          670.103,
+          714.834,
+          1049.388
+        ],
+        "min_mm": [
+          179.298,
+          -357.417,
+          214.712
+        ],
+        "max_mm": [
+          849.4,
+          357.417,
+          1264.099
+        ]
+      }
+    ]
+  },
+  "revised_without_external_mirror_mesh_clipped_to_source_mount": {
+    "size_mm": [
+      1790.3,
+      690.0,
+      1142.0
+    ],
+    "min_mm": [
+      -926.9,
+      -345.0,
+      -0.0
+    ],
+    "max_mm": [
+      863.4,
+      345.0,
+      1142.0
+    ]
+  },
+  "revised_mirrored_extents": {
+    "frontmost": [
+      "FrontWheel_Mesh",
+      {
+        "size_mm": [
+          466.8,
+          118.0,
+          466.8
+        ],
+        "min_mm": [
+          396.6,
+          -59.0,
+          -0.0
+        ],
+        "max_mm": [
+          863.4,
+          59.0,
+          466.8
+        ]
+      }
+    ],
+    "rearmost": [
+      "Body_Mesh",
+      {
+        "size_mm": [
+          1571.7,
+          447.615,
+          766.866
+        ],
+        "min_mm": [
+          -926.9,
+          -223.877,
+          171.0
+        ],
+        "max_mm": [
+          644.8,
+          223.739,
+          937.866
+        ]
+      }
+    ],
+    "leftmost": [
+      "Steer_Mesh",
+      {
+        "size_mm": [
+          670.103,
+          714.834,
+          1049.388
+        ],
+        "min_mm": [
+          179.298,
+          -357.417,
+          214.711
+        ],
+        "max_mm": [
+          849.4,
+          357.417,
+          1264.099
+        ]
+      }
+    ],
+    "highest": [
+      "Steer_Mesh",
+      {
+        "size_mm": [
+          670.103,
+          714.834,
+          1049.388
+        ],
+        "min_mm": [
+          179.298,
+          -357.417,
+          214.711
+        ],
+        "max_mm": [
+          849.4,
+          357.417,
+          1264.099
+        ]
+      }
+    ]
+  }
+}
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

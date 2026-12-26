@@ -1,0 +1,335 @@
+{
+  "variant": "classic-single",
+  "scene_clip_names": [
+    "Front passenger doors",
+    "Windscreen wipers"
+  ],
+  "animated_nodes": [
+    "BestBusDoorFront pivot",
+    "BestBusDoorRear pivot",
+    "BestBusWiperLeft pivot",
+    "BestBusWiperRight pivot"
+  ],
+  "triangles": 97526,
+  "glb_sha256": "7c327eee75a14068182cc18f583ad76f139f4797bc94f8869d7275bac8637ecc",
+  "door_clearance": [],
+  "operation_poses": {
+    "1": {
+      "BestBusDoorFront pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestBusDoorRear pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperLeft pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperRight pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "23": {
+      "BestBusDoorFront pivot": [
+        0.0,
+        0.0,
+        1.562147
+      ],
+      "BestBusDoorRear pivot": [
+        0.0,
+        0.0,
+        -1.562147
+      ],
+      "BestBusWiperLeft pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperRight pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "60": {
+      "BestBusDoorFront pivot": [
+        0.0,
+        0.0,
+        1.547898
+      ],
+      "BestBusDoorRear pivot": [
+        0.0,
+        0.0,
+        -1.547898
+      ],
+      "BestBusWiperLeft pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperRight pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "68": {
+      "BestBusDoorFront pivot": [
+        0.0,
+        0.0,
+        1.112838
+      ],
+      "BestBusDoorRear pivot": [
+        0.0,
+        0.0,
+        -1.112838
+      ],
+      "BestBusWiperLeft pivot": [
+        -0.243513,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperRight pivot": [
+        0.243513,
+        0.0,
+        0.0
+      ]
+    },
+    "76": {
+      "BestBusDoorFront pivot": [
+        0.0,
+        0.0,
+        0.457958
+      ],
+      "BestBusDoorRear pivot": [
+        0.0,
+        0.0,
+        -0.457958
+      ],
+      "BestBusWiperLeft pivot": [
+        -0.541052,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperRight pivot": [
+        0.541052,
+        0.0,
+        0.0
+      ]
+    },
+    "84": {
+      "BestBusDoorFront pivot": [
+        0.0,
+        0.0,
+        0.022898
+      ],
+      "BestBusDoorRear pivot": [
+        0.0,
+        0.0,
+        -0.022898
+      ],
+      "BestBusWiperLeft pivot": [
+        -0.243513,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperRight pivot": [
+        0.243513,
+        0.0,
+        0.0
+      ]
+    },
+    "113": {
+      "BestBusDoorFront pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestBusDoorRear pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperLeft pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "BestBusWiperRight pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "parts": {
+    "BestBusDoorFront": {
+      "triangles": 62,
+      "sha256": "1abad9626d5ddb4c9f27284a338df7ea046ab69f837def46fecd0ad11f01844b",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          4.055,
+          1.258,
+          0.0
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestBusDoorRear": {
+      "triangles": 62,
+      "sha256": "729ab9f501abc1d168a28f0896f7d82a540ca0e0ee06e96e1075db2982b88e3c",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          2.945,
+          1.258,
+          0.0
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestBusWheelFrontLeft": {
+      "triangles": 5020,
+      "sha256": "29212f8bde25860f38e8c480d6d45bcfbe05be181eb5541e454d09b4ee9bb3d3",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          2.25,
+          1.16,
+          0.47
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestBusWheelFrontRight": {
+      "triangles": 5020,
+      "sha256": "6ebaa207bcaf30990c930ab598bcba2b907f63167015c70002ed4ef7aad93226",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          2.25,
+          -1.16,
+          0.47
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestBusWheelRearLeft": {
+      "triangles": 5020,
+      "sha256": "582d0fec2a52bddd0f371af534d96ac38d7a5f12740d2c889c596a90aeac8aeb",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          -2.96,
+          1.16,
+          0.47
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestBusWheelRearRight": {
+      "triangles": 5020,
+      "sha256": "434dabd1c99b0353a5aa58a8726b830b88ff8378319334e8857efbc1e4788cdd",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          -2.96,
+          -1.16,
+          0.47
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestBusWiperLeft": {
+      "triangles": 256,
+      "sha256": "7f921d451b2996a31c0396c313673e6ccb6da28d207fcd211aa1649b66d7d60e",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          4.523,
+          0.929,
+          2.654
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "BestBusWiperRight": {
+      "triangles": 256,
+      "sha256": "cc293c918bdeba4dfdb4091d38499693c85c29eedea94e1140fcdc02dd21f868",
+      "kept_existing_mesh_bytes": true,
+      "assembly_pose": {
+        "pivot_blender_m": [
+          4.523,
+          -0.929,
+          2.654
+        ],
+        "parked_rotation_rad": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "body_sha256": "4434ce64961967aa772e702f16d829174a24dc88670e4b7cbebd5e018162888f",
+  "measured_structure": {
+    "body_extents_without_mirrors_m": [
+      [
+        -4.5352,
+        4.547
+      ],
+      [
+        -1.49,
+        1.49
+      ],
+      [
+        0.22,
+        3.32
+      ]
+    ],
+    "outer_body_span_without_mirrors_m": [
+      9.0822,
+      2.98,
+      3.1
+    ],
+    "wheelbase_m": 5.21,
+    "deck_top_m": null
+  },
+  "resized_wheel_housing_check": []
+}

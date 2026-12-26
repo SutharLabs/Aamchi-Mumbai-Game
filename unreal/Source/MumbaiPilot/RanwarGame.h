@@ -119,6 +119,7 @@ private:
 
     TWeakObjectPtr<ARanwarLandmark> NearbyLandmark;
     TWeakObjectPtr<ARanwarVehicle> NearbyVehicle;
+    TWeakObjectPtr<ARanwarVehicle> NearbyK7Door;
     FTimerHandle LandmarkScanTimer;
     FTimerHandle RecoveryTimer;
     FText InteractionDetails;

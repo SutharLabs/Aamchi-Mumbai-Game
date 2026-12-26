@@ -37,6 +37,14 @@ namespace
         return 100.0 * FVector(-GameZ, GameX, HeightM);
     }
 
+    FVector FrontagePoint(const FVector2D& Start, const FVector2D& End, double Along, double Outward, double Height)
+    {
+        const FVector2D Tangent = (End - Start).GetSafeNormal();
+        const FVector2D Normal(Tangent.Y, -Tangent.X);
+        const FVector2D Point = Start + Tangent * Along + Normal * Outward;
+        return GameMetresToUnreal(Point.X, Point.Y, Height);
+    }
+
     UWorld* FindActiveRanwarWorld()
     {
         if (!GEngine)
@@ -55,6 +63,389 @@ namespace
         }
         return nullptr;
     }
+
+    class FCheckJimmeAccess final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckJimmeAccess(FAutomationTestBase& InTest)
+            : Test(InTest), LoadDeadline(FPlatformTime::Seconds() + 60.0)
+        {
+        }
+
+        bool Update() override
+        {
+            UWorld* World = FindActiveRanwarWorld();
+            if (!World)
+            {
+                if (FPlatformTime::Seconds() < LoadDeadline) { return false; }
+                Test.AddError(TEXT("RanwarV1 did not start for the Jimme's Kitchen access check"));
+                return true;
+            }
+
+            APlayerController* Controller = World->GetFirstPlayerController();
+            ARanwarCharacter* Walker = Controller ? Cast<ARanwarCharacter>(Controller->GetPawn()) : nullptr;
+            if (!Test.TestNotNull(TEXT("Jimme's access test has a walking player"), Walker)) { return true; }
+
+            const FVector2D Corner(133.677, -472.193);
+            const FVector2D FrontCorner(144.770, -471.905);
+            const FVector2D FarCorner(144.732, -462.886);
+            const auto StairPoint = [&](double Along, double Outward, double Height)
+            {
+                return FrontagePoint(Corner, FrontCorner, Along, Outward, Height);
+            };
+            const double StairStart = (FrontCorner - Corner).Size() * 0.49;
+            const double LowerLanding = StairStart - 0.70;
+            const double UpperLanding = StairStart + 16.0 * 0.272 + 0.55;
+            constexpr double WalkCenter = -0.6775;
+            const UCapsuleComponent* Capsule = Walker->GetCapsuleComponent();
+            const float HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+
+            if (Waypoint == INDEX_NONE)
+            {
+                const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), HalfHeight);
+                const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarJimmeAccess), false, Walker);
+                FHitResult Hit;
+                const bool bWallBlocked = World->SweepSingleByChannel(Hit, StairPoint(2.2, 0.75, 1.06),
+                    StairPoint(2.2, -0.55, 1.06), FQuat::Identity, ECC_Pawn, Shape, Query);
+                Test.TestTrue(TEXT("The building wall west of the stairs blocks the full player capsule"),
+                    bWallBlocked && !Hit.bStartPenetrating && Hit.ImpactNormal.Z < 0.20);
+                const double ShopDoor = (FarCorner - FrontCorner).Size() * 0.40;
+                const bool bShopBlocked = World->SweepSingleByChannel(Hit,
+                    FrontagePoint(FrontCorner, FarCorner, ShopDoor, 0.7, 1.06),
+                    FrontagePoint(FrontCorner, FarCorner, ShopDoor, -0.5, 1.06),
+                    FQuat::Identity, ECC_Pawn, Shape, Query);
+                Test.TestFalse(TEXT("The shop entrance beside Jimme's remains passable"), bShopBlocked);
+                const bool bShopBackBlocked = World->SweepSingleByChannel(Hit,
+                    FrontagePoint(FrontCorner, FarCorner, ShopDoor, -1.75, 1.06),
+                    FrontagePoint(FrontCorner, FarCorner, ShopDoor, -2.65, 1.06),
+                    FQuat::Identity, ECC_Pawn, Shape, Query);
+                Test.TestTrue(TEXT("The shop's recessed back wall stops the player"),
+                    bShopBackBlocked && !Hit.bStartPenetrating && Hit.ImpactNormal.Z < 0.20);
+
+                const FVector Approach = StairPoint(LowerLanding, 0.75, 0.0);
+                FHitResult Floor;
+                if (!Test.TestTrue(TEXT("Stair approach has a floor"), World->LineTraceSingleByChannel(Floor,
+                    Approach + FVector(0, 0, 100), Approach - FVector(0, 0, 50), ECC_Pawn, Query)))
+                {
+                    return true;
+                }
+                SavedTransform = Walker->GetActorTransform();
+                Walker->SetActorLocation(Floor.ImpactPoint + FVector(0, 0, HalfHeight + 3),
+                    false, nullptr, ETeleportType::TeleportPhysics);
+                Walker->GetCharacterMovement()->StopMovementImmediately();
+                Waypoint = 0;
+                WalkDeadline = World->GetTimeSeconds() + 9.0;
+                return false;
+            }
+
+            const FVector Target = StairPoint(Waypoint == 0 ? LowerLanding : UpperLanding, WalkCenter, 0.0);
+            const FVector Delta = Target - Walker->GetActorLocation();
+            if (Delta.Size2D() <= 12.0)
+            {
+                Walker->GetCharacterMovement()->StopMovementImmediately();
+                if (Waypoint++ == 0) { return false; }
+                const double FootZ = Walker->GetActorLocation().Z - HalfHeight;
+                Test.TestTrue(TEXT("Walk reached the upper landing at 2.88 m"), FMath::IsNearlyEqual(FootZ, 288.0, 12.0));
+            }
+            else if (World->GetTimeSeconds() < WalkDeadline)
+            {
+                Walker->AddMovementInput(Delta.GetSafeNormal2D(), FMath::Clamp(Delta.Size2D() / 65.0, 0.35, 1.0), true);
+                return false;
+            }
+            else
+            {
+                Test.AddError(FString::Printf(TEXT("Player stopped %.1f cm short of the %s while walking the stairs"),
+                    Delta.Size2D(), Waypoint == 0 ? TEXT("lower landing") : TEXT("upper landing")));
+            }
+            Walker->SetActorTransform(SavedTransform, false, nullptr, ETeleportType::TeleportPhysics);
+            Walker->GetCharacterMovement()->StopMovementImmediately();
+            return true;
+        }
+
+    private:
+        FAutomationTestBase& Test;
+        const double LoadDeadline;
+        FTransform SavedTransform;
+        double WalkDeadline = 0.0;
+        int32 Waypoint = INDEX_NONE;
+    };
+
+    class FCheckTimberAccess final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckTimberAccess(FAutomationTestBase& InTest)
+            : Test(InTest), LoadDeadline(FPlatformTime::Seconds() + 60.0)
+        {
+        }
+
+        bool Update() override
+        {
+            UWorld* World = FindActiveRanwarWorld();
+            if (!World)
+            {
+                if (FPlatformTime::Seconds() < LoadDeadline) { return false; }
+                Test.AddError(TEXT("RanwarV1 did not start for the residential timber stair check"));
+                return true;
+            }
+            APlayerController* Controller = World->GetFirstPlayerController();
+            ARanwarCharacter* Walker = Controller ? Cast<ARanwarCharacter>(Controller->GetPawn()) : nullptr;
+            if (!Test.TestNotNull(TEXT("The timber stair test has a walking player"), Walker)) { return true; }
+
+            const UCapsuleComponent* Capsule = Walker->GetCapsuleComponent();
+            const double HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+            // Centre lines from the lane-side approach to the covered gallery.
+            const FVector Stops[] = {
+                GameMetresToUnreal(184.687, -406.205, 0.00),
+                GameMetresToUnreal(182.925, -405.748, 0.34),
+                GameMetresToUnreal(182.658, -406.660, 0.34),
+                GameMetresToUnreal(182.003, -409.187, 1.42),
+                GameMetresToUnreal(180.861, -408.891, 1.42),
+                GameMetresToUnreal(181.869, -404.999, 3.40),
+                GameMetresToUnreal(183.012, -405.295, 3.40),
+                GameMetresToUnreal(183.774, -402.353, 3.40),
+            };
+            const TCHAR* Names[] = { TEXT("the approach"), TEXT("the covered plinth"), TEXT("the stair approach"),
+                TEXT("the lower side of the return landing"), TEXT("the upper side of the return landing"),
+                TEXT("the upper stair exit"), TEXT("the veranda entrance"), TEXT("the far end of the veranda") };
+            constexpr int32 Route[] = { 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0 };
+            UCharacterMovementComponent* Movement = Walker->GetCharacterMovement();
+
+            if (RouteIndex == INDEX_NONE)
+            {
+                const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarTimberAccess), false, Walker);
+                bool bHasSupport = true;
+                for (int32 Index = 0; Index < UE_ARRAY_COUNT(Stops); ++Index)
+                {
+                    FHitResult Floor;
+                    const FVector Margin(0, 0, 8.0);
+                    bHasSupport &= Test.TestTrue(FString::Printf(TEXT("Timber floor supports %s"), Names[Index]),
+                        World->LineTraceSingleByChannel(Floor, Stops[Index] + Margin, Stops[Index] - Margin,
+                            ECC_Pawn, Query) && Floor.ImpactNormal.Z > 0.7);
+                }
+                FHitResult Guard;
+                const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), HalfHeight);
+                const FVector GuardSweepStart = Stops[7] + FVector(0, 0, HalfHeight + 3.0);
+                const FVector GuardSweepEnd = GameMetresToUnreal(184.936, -402.654) + FVector(0, 0, GuardSweepStart.Z);
+                Test.TestTrue(TEXT("The veranda guard stops the full player capsule"),
+                    World->SweepSingleByChannel(Guard, GuardSweepStart, GuardSweepEnd, FQuat::Identity,
+                        ECC_Pawn, Shape, Query) && !Guard.bStartPenetrating && FMath::Abs(Guard.ImpactNormal.Z) < 0.2);
+                FHitResult Ceiling;
+                const FVector Headroom = Stops[3] + FVector(0, 0, HalfHeight + 3.0);
+                Test.TestTrue(TEXT("The veranda underside blocks a jump and leaves standing clearance"),
+                    World->SweepSingleByChannel(Ceiling, Headroom, Headroom + FVector(0, 0, 80.0), FQuat::Identity,
+                        ECC_Pawn, Shape, Query) && !Ceiling.bStartPenetrating && Ceiling.ImpactNormal.Z < -0.7
+                        && Ceiling.Distance > 7.0 && Ceiling.Distance < 40.0);
+                if (!bHasSupport) { return true; }
+
+                SavedTransform = Walker->GetActorTransform();
+                Walker->SetActorLocation(Stops[0] + FVector(0, 0, HalfHeight + 3.0),
+                    false, nullptr, ETeleportType::TeleportPhysics);
+                Movement->StopMovementImmediately();
+                RouteIndex = 0;
+                WalkDeadline = World->GetTimeSeconds() + 12.0;
+                return false;
+            }
+
+            const int32 Stop = Route[RouteIndex];
+            const FVector Delta = Stops[Stop] - Walker->GetActorLocation();
+            if (Delta.Size2D() <= 10.0)
+            {
+                const double FootZ = Walker->GetActorLocation().Z - HalfHeight;
+                Test.TestTrue(FString::Printf(TEXT("Walking reached %s at %.2f m"), Names[Stop], Stops[Stop].Z / 100.0),
+                    FMath::IsNearlyEqual(FootZ, Stops[Stop].Z, 12.0));
+                Movement->StopMovementImmediately();
+                WalkDeadline = World->GetTimeSeconds() + 12.0;
+                if (++RouteIndex < UE_ARRAY_COUNT(Route)) { return false; }
+            }
+            else if (World->GetTimeSeconds() < WalkDeadline)
+            {
+                Walker->AddMovementInput(Delta.GetSafeNormal2D(), FMath::Clamp(Delta.Size2D() / 85.0, 0.30, 0.75), true);
+                return false;
+            }
+            else
+            {
+                Test.AddError(FString::Printf(TEXT("Walking stopped %.1f cm short of %s"), Delta.Size2D(), Names[Stop]));
+            }
+
+            Walker->SetActorTransform(SavedTransform, false, nullptr, ETeleportType::TeleportPhysics);
+            Movement->StopMovementImmediately();
+            return true;
+        }
+
+    private:
+        FAutomationTestBase& Test;
+        const double LoadDeadline;
+        FTransform SavedTransform;
+        double WalkDeadline = 0.0;
+        int32 RouteIndex = INDEX_NONE;
+    };
+
+    class FWalkAnniePassage final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FWalkAnniePassage(FAutomationTestBase& InTest)
+            : Test(InTest), LoadDeadline(FPlatformTime::Seconds() + 60.0)
+        {
+        }
+
+        bool Update() override
+        {
+            UWorld* World = FindActiveRanwarWorld();
+            if (!World)
+            {
+                if (FPlatformTime::Seconds() < LoadDeadline) { return false; }
+                Test.AddError(TEXT("RanwarV1 did not start for the Annie Villa passage check"));
+                return true;
+            }
+            const APlayerController* Controller = World->GetFirstPlayerController();
+            ARanwarCharacter* Walker = Controller ? Cast<ARanwarCharacter>(Controller->GetPawn()) : nullptr;
+            if (!Test.TestNotNull(TEXT("Annie Villa has an active walking player"), Walker)) { return true; }
+
+            const FVector Approach = GameMetresToUnreal(181.962, -441.962);
+            const FVector UnderCover = GameMetresToUnreal(184.660, -442.545, 0.38);
+            const UCapsuleComponent* Capsule = Walker->GetCapsuleComponent();
+            const double HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
+            const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarAnniePassage), false, Walker);
+            UCharacterMovementComponent* Movement = Walker->GetCharacterMovement();
+            if (!bStarted)
+            {
+                FHitResult Floor;
+                const FVector Up(0.0, 0.0, 70.0);
+                if (!Test.TestTrue(TEXT("The left passage approach has a ground surface"),
+                    World->LineTraceSingleByChannel(Floor, Approach + Up, Approach - Up, ECC_Pawn, Query)))
+                {
+                    return true;
+                }
+                SavedTransform = Walker->GetActorTransform();
+                Walker->SetActorLocation(Floor.ImpactPoint + FVector(0.0, 0.0, HalfHeight + 3.0),
+                    false, nullptr, ETeleportType::TeleportPhysics);
+                Movement->StopMovementImmediately();
+                WalkDeadline = World->GetTimeSeconds() + 10.0;
+                bStarted = true;
+                return false;
+            }
+
+            const FVector Goal = bReturning ? Approach : UnderCover;
+            const FVector Delta = Goal - Walker->GetActorLocation();
+            if (Delta.Size2D() <= 11.0)
+            {
+                Movement->StopMovementImmediately();
+                if (!bReturning)
+                {
+                    const FVector Center = Walker->GetActorLocation();
+                    const FVector Seal = GameMetresToUnreal(185.43, -442.710);
+                    const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), HalfHeight);
+                    FHitResult EndWall;
+                    Test.TestTrue(TEXT("The walking player reaches the covered landing at 0.38 m"),
+                        FMath::IsNearlyEqual(Center.Z - HalfHeight, UnderCover.Z, 11.0));
+                    Test.TestTrue(TEXT("The sealed end stops a standing capsule beyond the landing"),
+                        World->SweepSingleByChannel(EndWall, Center + FVector(0, 0, 4),
+                            FVector(Seal.X, Seal.Y, Center.Z + 4), FQuat::Identity, ECC_Pawn, Shape, Query)
+                        && !EndWall.bStartPenetrating && FMath::Abs(EndWall.ImpactNormal.Z) < 0.2);
+                    bReturning = true;
+                    WalkDeadline = World->GetTimeSeconds() + 10.0;
+                    return false;
+                }
+                Test.TestTrue(TEXT("The player walks back to Chapel Road"), Movement->IsMovingOnGround());
+            }
+            else if (World->GetTimeSeconds() < WalkDeadline)
+            {
+                Walker->AddMovementInput(Delta.GetSafeNormal2D(), FMath::Clamp(Delta.Size2D() / 75.0, 0.30, 0.75), true);
+                return false;
+            }
+            else
+            {
+                Test.AddError(FString::Printf(TEXT("The player stopped %.1f cm short of %s"), Delta.Size2D(),
+                    bReturning ? TEXT("Chapel Road") : TEXT("the covered landing")));
+            }
+            Walker->SetActorTransform(SavedTransform, false, nullptr, ETeleportType::TeleportPhysics);
+            Movement->StopMovementImmediately();
+            return true;
+        }
+
+    private:
+        FAutomationTestBase& Test;
+        const double LoadDeadline;
+        FTransform SavedTransform;
+        double WalkDeadline = 0.0;
+        bool bStarted = false;
+        bool bReturning = false;
+    };
+
+    class FCheckStreetFixtures final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckStreetFixtures(FAutomationTestBase& InTest)
+            : Test(InTest), LoadDeadline(FPlatformTime::Seconds() + 60.0)
+        {
+        }
+
+        bool Update() override
+        {
+            UWorld* World = FindActiveRanwarWorld();
+            if (!World)
+            {
+                if (FPlatformTime::Seconds() < LoadDeadline) { return false; }
+                Test.AddError(TEXT("RanwarV1 did not start for the street fixture collision check"));
+                return true;
+            }
+
+            APlayerController* Controller = World->GetFirstPlayerController();
+            const ARanwarCharacter* Walker = Controller ? Cast<ARanwarCharacter>(Controller->GetPawn()) : nullptr;
+            if (!Test.TestNotNull(TEXT("Street fixture test has a walking player"), Walker)) { return true; }
+            const UCapsuleComponent* Capsule = Walker->GetCapsuleComponent();
+            const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),
+                Capsule->GetScaledCapsuleHalfHeight());
+            const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarStreetFixtures), false, Walker);
+            const auto CheckFixture = [&](const TCHAR* Name, double GameX, double GameZ, double ClearX, double Height)
+            {
+                FHitResult Hit;
+                const auto Sweep = [&](double AtX)
+                {
+                    return World->SweepSingleByChannel(Hit, GameMetresToUnreal(AtX, GameZ - 0.85, Height),
+                        GameMetresToUnreal(AtX, GameZ + 0.85, Height), FQuat::Identity, ECC_Pawn, Shape, Query);
+                };
+                const bool bFixtureHit = Sweep(GameX);
+                Test.TestTrue(FString::Printf(TEXT("%s blocks a full player capsule"), Name),
+                    bFixtureHit && !Hit.bStartPenetrating && FMath::Abs(Hit.ImpactPoint.X + GameZ * 100.0) < 45.0);
+                Test.TestFalse(FString::Printf(TEXT("Walking past %s remains clear"), Name), Sweep(ClearX));
+            };
+            CheckFixture(TEXT("The roadside tree trunk"), 71.884, -51.221, 72.734, 1.15);
+            CheckFixture(TEXT("The utility feeder cabinet"), 70.725, -54.220, 71.735, 1.28);
+
+            const auto ProbeGuard = [&](double FromX, double FromZ, double ToX, double ToZ)
+            {
+                FHitResult Hit;
+                return World->LineTraceSingleByChannel(Hit, GameMetresToUnreal(FromX, FromZ, 0.91),
+                    GameMetresToUnreal(ToX, ToZ, 0.91), ECC_Pawn, Query);
+            };
+            Test.TestTrue(TEXT("The left Hetwadi veranda rail blocks at its visible height"),
+                ProbeGuard(111.313, -142.716, 113.482, -142.640));
+            Test.TestTrue(TEXT("The right Hetwadi veranda rail blocks at its visible height"),
+                ProbeGuard(115.041, -142.586, 119.355, -142.434));
+            FHitResult EntranceHit;
+            const FVector HetwadiEntrance = GameMetresToUnreal(114.262, -142.640, 1.05);
+            const FVector HetwadiVeranda = GameMetresToUnreal(114.242, -142.060, 1.05);
+            Test.TestFalse(TEXT("The full player capsule fits through the open centre of Hetwadi's veranda"),
+                World->SweepSingleByChannel(EntranceHit, HetwadiEntrance, HetwadiVeranda,
+                    FQuat::Identity, ECC_Pawn, Shape, Query));
+            Test.TestTrue(TEXT("The rear wall of the Hetwadi veranda stops the full player capsule"),
+                World->SweepSingleByChannel(EntranceHit, HetwadiVeranda, GameMetresToUnreal(114.234, -141.840, 1.05),
+                    FQuat::Identity, ECC_Pawn, Shape, Query) && !EntranceHit.bStartPenetrating
+                    && FMath::Abs(EntranceHit.ImpactNormal.Z) < 0.2);
+            Test.TestTrue(TEXT("The left Bhalla House veranda rail blocks at its visible height"),
+                ProbeGuard(2.393, 50.950, 3.091, 50.995));
+            Test.TestTrue(TEXT("The right Bhalla House veranda rail blocks at its visible height"),
+                ProbeGuard(2.776, 44.931, 3.475, 44.976));
+            Test.TestFalse(TEXT("The centre of Bhalla House's veranda remains open"),
+                ProbeGuard(2.629, 47.249, 3.427, 47.300));
+            return true;
+        }
+
+    private:
+        FAutomationTestBase& Test;
+        const double LoadDeadline;
+    };
 
     class FCheckRanwarCollisionContainment final : public IAutomationLatentCommand
     {
@@ -424,12 +815,74 @@ namespace
                 { TEXT("UE_M27_chapel_louver_reveal"),    { 307.9, -221.2, 1.60 }, { 310.7, -217.0, 1.55 }, 42.0f,  630.0, 12 },
                 // View Tibbs and Jimme's from beyond the sidewalk lamp, at the same time as M16.
                 { TEXT("UE_M16B_night_shopboards_closeup"), { 2.75, -468.80, 1.92 }, { 7.33, -472.15, 2.28 }, 66.0f, 1290.0, 12 },
+                { TEXT("UE_M28_jimme_stair_approach"),    { 135.8, -480.6, 2.30 }, { 141.6, -471.5, 2.50 }, 62.0f, 630.0, 12 },
+                { TEXT("UE_M29_waroda_roof_row"),         { 144.6, -442.0, 1.65 }, { 161.0, -435.6, 3.30 }, 72.0f, 630.0, 12 },
+                { TEXT("UE_M30_veronica_night_street"),   {  91.8,  -73.5, 2.00 }, { 108.0,  -87.4, 2.80 }, 74.0f, 1290.0, 12 },
             };
 
             if (!bHasShotList)
             {
                 return;
             }
+
+            Views.Append({
+                { TEXT("UE_M31_chapel_waroda_shopfront"), { 158.2, -474.2, 1.68 }, { 164.2, -471.15, 1.90 }, 70.0f, 630.0, 12 },
+                { TEXT("UE_M32_waroda_shawarma_frontage"), { 140.8, -348.7, 1.68 }, { 142.35, -340.57, 1.90 }, 68.0f, 630.0, 12 },
+                { TEXT("UE_M33_somnath_wayside_cross"), { -44.8, -190.4, 1.68 }, { -51.90, -194.40, 1.22 }, 72.0f, 630.0, 12 },
+                { TEXT("UE_M34_blue_nile_frontage"), { 107.6, -281.7, 1.68 }, { 109.7, -274.4, 2.00 }, 68.0f, 630.0, 12 },
+                { TEXT("UE_M35_chapel_timber_house_front"), { 189.669, -407.470, 4.950 }, { 183.456, -405.891, 3.160 }, 88.0f, 850.0, 12 },
+                { TEXT("UE_M36_chapel_timber_porch_detail"), { 186.813, -413.228, 1.520 }, { 182.166, -407.881, 2.160 }, 73.0f, 850.0, 12 },
+                { TEXT("UE_M37_chapel_adjacent_rooflines"), { 189.669, -407.470, 5.200 }, { 182.900, -407.860, 3.550 }, 116.0f, 850.0, 12 },
+                { TEXT("UE_M38_aryan_villa_cover_and_grilles"), { 189.669, -407.470, 5.200 }, { 181.900, -413.400, 5.300 }, 55.0f, 850.0, 12 },
+                { TEXT("UE_M39_chapel_west_screened_gallery"), { 195.250, -395.250, 4.300 }, { 188.950, -396.350, 2.950 }, 95.0f, 850.0, 12 },
+                { TEXT("UE_M40_chapel_hipped_veranda"), { 185.900, -422.350, 5.650 }, { 180.080, -423.160, 3.350 }, 106.0f, 850.0, 12 },
+                { TEXT("UE_M41_annie_villa_arched_frontage"), { 177.950, -438.220, 2.780 }, { 183.370, -438.250, 3.140 }, 91.0f, 850.0, 12 },
+                // Chapel Road reference cameras, seated in the game lane for clear sightlines.
+                { TEXT("UE_M42_cordeliers_photo_angle"), { 190.719, -406.545, 1.800 }, { 186.968, -397.275, 4.667 }, 75.0f, 655.0, 2 },
+                { TEXT("UE_M43_chapel_veranda_photo_angle"), { 179.155, -435.407, 2.450 }, { 177.505, -425.545, 4.818 }, 75.0f, 665.0, 11 },
+                { TEXT("UE_M44_chapel_hip_roof_photo_angle"), { 185.550, -413.160, 2.450 }, { 178.183, -419.922, 5.507 }, 75.0f, 665.0, 11 },
+                { TEXT("UE_M45_annie_villa_photo_angle"), { 179.112, -428.317, 1.840 }, { 180.959, -434.026, 2.577 }, 27.6f, 660.0, 10, 0.75f, 2.2f },
+                { TEXT("UE_M46_annie_villa_stair_and_passage"), { 178.150, -439.000, 1.690 }, { 183.040, -439.050, 1.760 }, 81.0f, 660.0, 10 },
+                { TEXT("UE_M47_annie_villa_crucifix_detail"), { 180.100, -435.440, 1.360 }, { 183.480, -436.570, 0.880 }, 54.0f, 660.0, 10 },
+                { TEXT("UE_M48_annie_corpus_alignment"), { 182.210, -436.310, 0.960 }, { 183.403, -436.559, 0.845 }, 25.0f, 660.0, 10, 0.75f },
+                { TEXT("UE_M49_hill_waroda_corner"), { 8.347, 2.685, 1.72 }, { 14.10, 7.20, 2.80 }, 82.0f, 705.0, 12 },
+                { TEXT("UE_M50_waroda_best_approach"), { 78.378, -170.297, 1.72 }, { 76.570, -166.959, 1.62 }, 80.0f, 705.0, 12 },
+                { TEXT("UE_M51_hill_reading_window"), { 6.159, -278.410, 1.70 }, { 1.764, -279.971, 1.39 }, 51.0f, 750.0, 12 },
+                { TEXT("UE_M52_waroda_sitting_room"), { 84.026, -157.293, 1.70 }, { 75.632, -150.235, 4.17 }, 52.0f, 750.0, 12 },
+                { TEXT("UE_M53_st_andrews_supported_portal"), { -55.60, 80.75, 1.70 }, { -54.835, 88.85, 2.72 }, 77.0f, 705.0, 12 },
+                { TEXT("UE_M54_st_peters_hill_gate"), { 6.5, -409.85, 1.72 }, { 12.24, -410.34, 1.70 }, 77.0f, 705.0, 12 },
+                { TEXT("UE_M55_waroda_kitchen_window"), { 137.266, -461.773, 1.70 }, { 137.361, -460.496, 1.45 }, 67.0f, 750.0, 12 },
+                { TEXT("UE_M56_st_andrews_full_frontage"), { -56.20, 78.85, 1.70 }, { -54.835, 88.85, 2.82 }, 77.0f, 705.0, 12 },
+                { TEXT("UE_M57_hill_corner_storefront"), { 0.75, -500.70, 1.72 }, { 5.35, -495.60, 1.73 }, 75.0f, 705.0f, 12 },
+                { TEXT("UE_M58_mehboob_bus_stop"), { 6.2, -45.2, 1.72 }, { 14.8, -42.0, 1.70 }, 72.0f, 705.0f, 12 },
+                { TEXT("UE_M59_hill_studio_waiting_shelter"), { 176.148, 230.361, 1.70 }, { 178.750, 235.350, 1.32 }, 67.0f, 705.0f, 12 },
+                { TEXT("UE_M60_bazar_mosque_road"), { 144.45, -587.50, 1.70 }, { 143.90, -609.20, 1.90 }, 68.0f, 705.0f, 12 },
+                { TEXT("UE_M61_waroda_mosque_footway"), { 155.07, -593.90, 1.70 }, { 168.75, -596.34, 1.96 }, 72.0f, 705.0f, 12 },
+                { TEXT("UE_M62_waroda_mosque_entrance"), { 172.50, -612.60, 1.70 }, { 169.50, -600.40, 2.05 }, 72.0f, 705.0f, 12 },
+                { TEXT("UE_M63_bazar_overhang_clearance"), { 145.95, -615.35, 1.70 }, { 146.75, -620.10, 3.10 }, 76.0f, 705.0f, 12 },
+                { TEXT("UE_M64_bazar_road_past_former_gate"), { 143.20, -552.0, 2.35 }, { 143.12, -573.20, 1.70 }, 78.0f, 705.0f, 12 },
+                { TEXT("UE_M65_bazar_road_junction_paving"), { 153.35, -485.1, 2.05 }, { 155.0, -479.90, 0.22 }, 74.0f, 705.0f, 12 },
+                { TEXT("UE_M66_hill_road_east_continuation"), { -6.52, -534.8, 3.00 }, { -6.38, -565.54, 1.35 }, 76.0f, 705.0f, 12 },
+                { TEXT("UE_M67_bandra_mariam_facade"), { 347.71, 132.38, 2.25 }, { 363.86, 150.05, 6.05 }, 70.0f, 705.0f, 12 },
+                { TEXT("UE_M68_st_andrew_road_glazed_block"), { -183.43, -93.4, 2.20 }, { -186.92, -69.93, 10.4 }, 78.0f, 705.0f, 12 },
+                { TEXT("UE_M69_manuel_gonsalves_raised_court"), { -168.72, -414.82, 2.15 }, { -164.98, -379.80, 6.55 }, 67.0f, 705.0f, 12 },
+                { TEXT("UE_M70_st_andrews_college_entry"), { -203.75, -326.10, 2.20 }, { -161.72, -330.97, 7.35 }, 72.0f, 705.0f, 12 },
+                { TEXT("UE_M71_mehboob_studio_north_elevation"), { 133.57, 117.81, 3.15 }, { 208.26, 139.36, 11.4 }, 62.0f, 705.0f, 12 },
+                { TEXT("UE_M72_best_k7_on_hill_road"), { 6.75, -440.40, 2.20 }, { -0.9, -431.4, 1.52 }, 68.0f, 705.0f, 12 },
+                { TEXT("UE_M73_k7_right_windscreen_seam"), { 1.83, -437.60, 2.00 }, { -.10, -435.30, 1.86 }, 38.0f, 705.0f, 12 },
+                { TEXT("UE_M74_k7_left_windscreen_seam"), { -4.20, -437.60, 2.00 }, { -2.21, -435.20, 1.86 }, 38.0f, 705.0f, 12 },
+                { TEXT("UE_M75_k7_front_wheel_fit"), { 2.92, -434.38, .74 }, { .18, -433.67, .53 }, 38.0f, 705.0f, 12 },
+                { TEXT("UE_M76_k7_rear_wheel_fit"), { 3.25, -428.83, .74 }, { .32, -429.38, .53 }, 38.0f, 705.0f, 12 },
+                { TEXT("UE_M77_k7_paint_near"), { 3.27, -432.50, .87 }, { .27, -432.28, .87 }, 40.0f, 705.0f, 12 },
+                { TEXT("UE_M78_k7_paint_far"), { 17.58, -433.53, .87 }, { .27, -432.28, .87 }, 40.0f, 705.0f, 12 },
+                { TEXT("UE_M79_k7_rear_quarter"), { 5.5, -421.1, 2.00 }, { -.9, -430.6, 1.45 }, 63.0f, 705.0f, 12 },
+                { TEXT("UE_M80_k7_passenger_aisle"), { -1.06, -434.27, 1.93 }, { -.84, -429.32, 1.50 }, 72.0f, 705.0f, 12 },
+                { TEXT("UE_M81_k7_rear_lamp_mount"), { 1.85, -424.00, 1.14 }, { .30, -427.18, .92 }, 31.0f, 705.0f, 12 },
+                { TEXT("UE_M82_k7_front_tread"), { 1.63, -434.83, 1.00 }, { .20, -433.67, .54 }, 44.0f, 705.0f, 12 },
+                { TEXT("UE_M83_k7_rear_tread"), { 2.15, -427.36, .88 }, { .30, -429.36, .51 }, 37.0f, 705.0f, 12 },
+                { TEXT("UE_M84_k7_front_cap_and_route_display"), { -1.04, -440.05, 2.65 }, { -1.04, -435.30, 2.34 }, 36.0f, 705.0f, 12 },
+                { TEXT("UE_M85_k7_pillar_and_route_display"), { 2.10, -438.00, 2.68 }, { -.70, -435.05, 2.38 }, 39.0f, 705.0f, 12 },
+            });
 
             TArray<FString> ShotTokens;
             ShotList.ParseIntoArray(ShotTokens, TEXT(","), false);
@@ -525,10 +978,13 @@ namespace
                     FCollisionQueryParams(SCENE_QUERY_STAT(RanwarShowcaseClearance), false));
                 Test.TestFalse(FString::Printf(TEXT("Showcase camera %s is clear of blocking geometry"), *V.Name), bCamBlocked);
             }
-            CamActor->SetActorLocationAndRotation(Eye, (Aim - Eye).Rotation());
+            FRotator Rotation = (Aim - Eye).Rotation();
+            Rotation.Roll = V.RollDegrees;
+            CamActor->SetActorLocationAndRotation(Eye, Rotation);
             if (UCameraComponent* CC = CamActor->GetCameraComponent())
             {
                 CC->SetFieldOfView(V.FovDeg);
+                CC->SetAspectRatio(V.AspectRatio);
             }
             if (bCutCamera)
             {
@@ -587,6 +1043,8 @@ namespace
             float FovDeg;
             double TimeMinutes;
             int32 Month;
+            float AspectRatio = 16.0f / 9.0f;
+            float RollDegrees = 0.0f;
         };
         FAutomationTestBase& Test;
         double Deadline = 0.0;
@@ -608,6 +1066,50 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(
 bool FRanwarCollisionContainmentTest::RunTest(const FString& Parameters)
 {
     ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarCollisionContainment(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FRanwarJimmeAccessTest,
+    "AamchiMumbai.Ranwar.JimmeAccess",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarJimmeAccessTest::RunTest(const FString& Parameters)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckJimmeAccess(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FRanwarTimberAccessTest,
+    "AamchiMumbai.Ranwar.TimberAccess",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarTimberAccessTest::RunTest(const FString& Parameters)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckTimberAccess(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FRanwarAnniePassageTest,
+    "AamchiMumbai.Ranwar.AnniePassage",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarAnniePassageTest::RunTest(const FString& Parameters)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(FWalkAnniePassage(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FRanwarStreetFixtureCollisionTest,
+    "AamchiMumbai.Ranwar.StreetFixtureCollision",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarStreetFixtureCollisionTest::RunTest(const FString& Parameters)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckStreetFixtures(*this));
     return true;
 }
 

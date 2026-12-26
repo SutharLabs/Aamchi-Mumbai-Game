@@ -1,82 +1,136 @@
 {
-  "sha256": "daadd7f3564f4694932ad7b5735fc50367fc4eec0a2061ac82a9da84f440a631",
+  "sha256": "99b55d8719594d2a6c2c4e1adf43ac14d5f6c89c880458b0378d04266d39c825",
   "textures_met_expected_atlas_tile": {
     "Matte Axis Grey panels": {
-      "vertices": 16260,
+      "vertices": 19202,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "apron",
+        "fender",
+        "sides",
+        "sill"
+      ]
     },
     "Knees": {
-      "vertices": 18282,
+      "vertices": 21380,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "knees"
+      ]
     },
     "Rubber trim": {
-      "vertices": 30377,
+      "vertices": 36806,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "rubber"
+      ]
     },
     "Controls": {
-      "vertices": 6348,
+      "vertices": 17380,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "controls"
+      ]
     },
     "Brightwork": {
-      "vertices": 3071,
+      "vertices": 9028,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "brightwork"
+      ]
     },
     "Steel": {
-      "vertices": 15824,
+      "vertices": 33812,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "steel"
+      ]
     },
     "Floor": {
-      "vertices": 726,
+      "vertices": 550,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "floor"
+      ]
     },
     "Tail Lens": {
-      "vertices": 528,
+      "vertices": 1196,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "tail_lens"
+      ]
     },
     "Clear molded lenses": {
-      "vertices": 1304,
+      "vertices": 3625,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "clear_lens"
+      ]
     },
     "Indicator": {
-      "vertices": 418,
+      "vertices": 1567,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "indicator"
+      ]
     },
     "Transmission": {
-      "vertices": 209,
+      "vertices": 617,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "transmission"
+      ]
     },
     "Rubber": {
-      "vertices": 2896,
+      "vertices": 4584,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "rubber"
+      ]
     },
     "Vinyl": {
-      "vertices": 1754,
+      "vertices": 1742,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "vinyl"
+      ]
     },
     "Matte Axis Grey cowl": {
-      "vertices": 804,
+      "vertices": 2518,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "cowl"
+      ]
     },
     "Silver LED reflector": {
-      "vertices": 212,
+      "vertices": 2994,
       "wrong_vertices": 0,
-      "incorrect_tiles": []
+      "incorrect_tiles": [],
+      "zones": [
+        "clear_lens"
+      ]
     }
   },
-  "status": "pass",
-  "candidate_glb": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\builds\\local\\honda-activa-front-fit\\asset\\MumbaiHondaActiva6G.glb"
+  "embedded_textures_match_source_sha256": {
+    "activa_hand_painted_atlas_normal.png": "4e180cd4dd6308a12f228c88eb88d4b89af3529f9b2e0695a770af0e6dd11480",
+    "activa_hand_painted_atlas_basecolor.png": "a534f1e9498b19c919363dce66273e5ca39edad96175e773738ff3d86e7a8f70",
+    "activa_hand_painted_atlas_mr.png": "fd7ad52bed967d99fabff048613f39d319aff90a9ff7d350e5f9005ff2aa9517",
+    "activa_analog_cluster_painted_basecolor.png": "094575530337d31602174eaebb8edba8399d8d073e2790c244750a841b01ad3f"
+  },
+  "vertices_audited": 157001,
+  "status": "pass"
 }

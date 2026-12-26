@@ -1,0 +1,82 @@
+[
+  {
+    "model": "ertiga-tour-m",
+    "parked_triangles": 165283,
+    "pose_checks": 13,
+    "glb_rotation_tracks": {
+      "DoorFrontLeft": 175,
+      "DoorFrontRight": 175,
+      "DoorRearLeft": 175,
+      "DoorRearRight": 175,
+      "GearLever": 175,
+      "Handbrake": 175,
+      "SteeringWheel": 175,
+      "WheelFrontLeftSteer": 175,
+      "WheelFrontLeft": 175,
+      "WheelFrontRightSteer": 175,
+      "WheelFrontRight": 175,
+      "WheelRearLeft": 175,
+      "WheelRearRight": 175,
+      "WiperFrontLeft": 175,
+      "WiperFrontRight": 175
+    },
+    "paint_options": [
+      {
+        "name": "Arctic White"
+      },
+      {
+        "name": "Splendid Silver"
+      },
+      {
+        "name": "Bluish Black"
+      },
+      {
+        "name": "Custom satin blue fleet wrap"
+      }
+    ],
+    "parts": 14,
+    "rim_options": 2,
+    "minimum_blade_top_rise_mm": 265.2,
+    "validated_animation_in": "Blender"
+  },
+  {
+    "model": "wagonr-taxi",
+    "parked_triangles": 144057,
+    "pose_checks": 13,
+    "glb_rotation_tracks": {
+      "DoorFrontLeft": 175,
+      "DoorFrontRight": 175,
+      "DoorRearLeft": 175,
+      "DoorRearRight": 175,
+      "GearLever": 175,
+      "Handbrake": 175,
+      "SteeringWheel": 175,
+      "WheelFrontLeftSteer": 175,
+      "WheelFrontLeft": 175,
+      "WheelFrontRightSteer": 175,
+      "WheelFrontRight": 175,
+      "WheelRearLeft": 175,
+      "WheelRearRight": 175,
+      "WiperFrontLeft": 175,
+      "WiperFrontRight": 175
+    },
+    "paint_options": [
+      {
+        "name": "Solid White"
+      },
+      {
+        "name": "Metallic Silky Silver"
+      },
+      {
+        "name": "Pearl Bluish Black"
+      },
+      {
+        "name": "Custom satin blue fleet wrap"
+      }
+    ],
+    "parts": 14,
+    "rim_options": 2,
+    "minimum_blade_top_rise_mm": 378.1,
+    "validated_animation_in": "Blender"
+  }
+]

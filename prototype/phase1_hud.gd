@@ -2,6 +2,7 @@ extends CanvasLayer
 
 signal interact_pressed
 signal vehicle_cycle_pressed
+signal refuel_pressed
 signal jump_pressed
 signal reset_pressed
 signal pause_pressed
@@ -40,6 +41,7 @@ var _brake_finger := -1
 var _stick_radius := 67.0
 var _touch_driving := false
 var _vehicle_cycle_available := false
+var _refuel_available := false
 var _canvas: Control
 var _navigation_dock: VBoxContainer
 var _live_map := MapView.new()
@@ -214,7 +216,7 @@ func _card(accented := false) -> PanelContainer:
 
 
 func update_display(driving: bool, speed: float, prompt: String, vehicle_label: String, can_interact: bool,
-		objective: String = "") -> void:
+		objective: String = "", fuel_status: String = "") -> void:
 	if touch_enabled and driving != _touch_driving:
 		_touch_driving = driving
 		_brake_finger = -1
@@ -222,6 +224,8 @@ func update_display(driving: bool, speed: float, prompt: String, vehicle_label: 
 		run_held = false
 		_touch_surface.queue_redraw()
 	var speed_text := "%s  ·  %d km/h" % [vehicle_label, roundi(speed * 3.6)] if driving else ""
+	if driving and not fuel_status.is_empty():
+		speed_text += "\n" + fuel_status
 	var show_key := can_interact and not touch_enabled
 	var hint := _interact_key.get_parent() as PanelContainer
 	var changed := (_speed.text != speed_text or _prompt.text != prompt or hint.visible != show_key
@@ -289,6 +293,17 @@ func set_vehicle_cycle_available(available: bool) -> void:
 			_touch_surface.queue_redraw()
 
 
+func refuel_hint() -> String:
+	return Controls.label("refuel_bullet", Controls.GAMEPAD if _using_gamepad else Controls.KEYBOARD)
+
+
+func set_refuel_available(available: bool) -> void:
+	if _refuel_available != available:
+		_refuel_available = available
+		if is_instance_valid(_touch_surface):
+			_touch_surface.queue_redraw()
+
+
 func _touch_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
@@ -322,6 +337,8 @@ func _start_touch(index: int, point: Vector2) -> void:
 			jump_pressed.emit()
 	elif _button_rect(2).has_point(point):
 		reset_pressed.emit()
+	elif _refuel_available and _button_rect(3).has_point(point):
+		refuel_pressed.emit()
 	elif _vehicle_cycle_available and _button_rect(3).has_point(point):
 		vehicle_cycle_pressed.emit()
 	elif point.x > _touch_surface.size.x * 0.45 and _look_finger < 0:
@@ -374,7 +391,9 @@ func _draw_touch() -> void:
 	_touch_surface.draw_arc(center, _stick_radius, 0.0, TAU, 36, rim, 3.0 if run_held else 2.0, true)
 	_touch_surface.draw_circle(center + move_axis * (_stick_radius - 16.0), 22.0, Color("6dc1cdeb"))
 	var button_text := ["Interact", "Brake" if _touch_driving else "Jump", "Reset"]
-	if _vehicle_cycle_available:
+	if _refuel_available:
+		button_text.append("Refuel")
+	elif _vehicle_cycle_available:
 		button_text.append("Next model")
 	for index in range(button_text.size()):
 		var color := Color("466c70db") if index == 1 and brake_held else Color("14283ae0")

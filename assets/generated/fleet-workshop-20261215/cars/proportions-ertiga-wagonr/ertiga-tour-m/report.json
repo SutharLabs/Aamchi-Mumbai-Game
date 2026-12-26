@@ -1,0 +1,149 @@
+{
+  "source_triangles": 155761,
+  "original_dimensions": {
+    "shell_length_mm": 4435.0,
+    "body_width_excluding_mirrors_mm": 1735.0,
+    "highest_metal_roof_mm": 1690.0,
+    "wheelbase_measured_from_tread_mm": 2740.0,
+    "nominal_oem_length_width_height_wheelbase_mm": [
+      4435,
+      1735,
+      1690,
+      2740
+    ],
+    "axles_mesh": [
+      {
+        "x_mm": -1390.0,
+        "diameter_mm": 627.504
+      },
+      {
+        "x_mm": 1350.0,
+        "diameter_mm": 627.504
+      }
+    ]
+  },
+  "vehicle": "ertiga-tour-m",
+  "input_sha256": {
+    "baseline/Workshop.blend": "202610387f50457958de1f11a032cd99efdf9673e0406e3f16cdf19c542212e7",
+    "baseline/Workshop.glb": "2b23be1ff26fa0d5592cf28b713113f17046e542c91395827ba609ef0fd8e063",
+    "original/ErtigaTourM-pivots.json": "5fdf1fd05bc3b6ebf98bd1678216dd9af18a11c07c094a08951bf50aaa02f435",
+    "original/ErtigaTourM-wipers.json": "32a5f946ca7863d61a7d4268c3ecb61791b8156cf62ced981321d43ad5cf0ba5",
+    "original/ErtigaTourM.blend": "2ea28591c4fb5dce4072d9c95c29f481291ffbe52d8debe4fad43c0955084807",
+    "original/ErtigaTourM.glb": "48fe52728389f47035d8a0de81aa4a94f71453cf82a9682998c20594dc0dd21d",
+    "original/ErtigaTourMBody.glb": "e1dd92d1995698dfa64b214af15a8b61060d432d87245e8488e78a08c852a5b8",
+    "original/ErtigaTourMDriving.glb": "972b3ceacaf3e8cc80d78362ba733686da36e6e144de3af21e8ec9d862298f3c",
+    "original/ErtigaTourMWheelFrontLeft.glb": "ee7bc0e4c93d9f7bc0e2cfe692791c900d108621ecc590117619d5d8a04103df",
+    "original/ErtigaTourMWheelFrontRight.glb": "baf989843efdea90cd59fb3bc320ae54db869969438c72def013cc8136edaac0",
+    "original/ErtigaTourMWheelRearLeft.glb": "a17ca069dba5813981b27a88148618a37397bbfd4e0c5f50ca14edef608836d3",
+    "original/ErtigaTourMWheelRearRight.glb": "9cc0bf51bee27eb38565af46ed51f16fd63d77a192d7baef20d8d3a25f19294d",
+    "original/ErtigaTourMWiperFrontLeft.glb": "6f2b559c5e2a3fd26ada01ac8403ac1931cb3abf86c410620d1517956b51f965",
+    "original/ErtigaTourMWiperFrontRight.glb": "cf1de32dd29994148ea3cae90776ff12dfbee9448a45edd1f46d1a4d26d40e79"
+  },
+  "output_triangles": 165483,
+  "revised_dimensions": {
+    "shell_length_mm": 4435.0,
+    "body_width_excluding_mirrors_mm": 1735.0,
+    "highest_metal_roof_mm": 1690.0,
+    "wheelbase_measured_from_tread_mm": 2740.0,
+    "nominal_oem_length_width_height_wheelbase_mm": [
+      4435,
+      1735,
+      1690,
+      2740
+    ],
+    "axles_mesh": [
+      {
+        "x_mm": -1390.0,
+        "diameter_mm": 627.504
+      },
+      {
+        "x_mm": 1350.0,
+        "diameter_mm": 627.504
+      }
+    ]
+  },
+  "runs": [
+    {
+      "run": 1,
+      "description": "Crowned windshield and A-pillar return",
+      "before_triangles": 155761,
+      "after_triangles": 159467,
+      "edited_points": 13669,
+      "extra_control_points": 1853,
+      "peak_movement_mm": 23.71,
+      "peak_location_blender_m": [
+        0.5994061231613159,
+        0.7000006437301636,
+        1.498525857925415
+      ]
+    },
+    {
+      "run": 2,
+      "description": "Bonnet and lamp wing sweep",
+      "before_triangles": 159467,
+      "after_triangles": 162525,
+      "edited_points": 9548,
+      "extra_control_points": 1529,
+      "peak_movement_mm": 21.34,
+      "peak_location_blender_m": [
+        1.7762975692749023,
+        -0.8124289512634277,
+        0.8014287948608398
+      ]
+    },
+    {
+      "run": 3,
+      "description": "Rear lamp quarter and lower bumper wrap",
+      "before_triangles": 162525,
+      "after_triangles": 165275,
+      "edited_points": 9038,
+      "extra_control_points": 1375,
+      "peak_movement_mm": 27.61,
+      "peak_location_blender_m": [
+        -2.1427814960479736,
+        0.774620771408081,
+        0.809503972530365
+      ]
+    },
+    {
+      "run": 4,
+      "description": "Front glass and scuttle heel blend",
+      "before_triangles": 165275,
+      "after_triangles": 165483,
+      "edited_points": 1164,
+      "extra_control_points": 104,
+      "peak_movement_mm": 11.2,
+      "peak_location_blender_m": [
+        0.9498596787452698,
+        0.7871168851852417,
+        1.0805902481079102
+      ]
+    }
+  ],
+  "glb_sha256": "9fdf2e5b5d2fbc79274d2d89b8e53e2d407bc5d127f3bae111fc76d775454058",
+  "blend_sha256": "d9d034231b0a2b5ce94bc9b5cebe48f8e8df145dd212415423b91efa263094f8",
+  "date_utc": "2026-12-16T02:05:39.214565+00:00",
+  "stock_motion": "The preserved source files retain the original pivot-local parts. The revised body is assembled vehicle-space geometry.",
+  "wheel_pivots_blender_m": [
+    [
+      -1.39,
+      -0.742,
+      0.313
+    ],
+    [
+      -1.39,
+      0.742,
+      0.313
+    ],
+    [
+      1.35,
+      -0.742,
+      0.313
+    ],
+    [
+      1.35,
+      0.742,
+      0.313
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "model": "premier-padmini",
+  "input_files_sha256": {
+    "MumbaiPremierPadminiTaxi-Parked.glb": "ec28246f468e891afb61a602bbf3ca80090d4579dcf738aee07a0e8274a87e2b",
+    "MumbaiPremierPadminiTaxi-Parked.json": "3aecbe66a736e8f3ce5e475c1895b1e5c6661dffb25fb8be06b39d3e68d9fa28",
+    "MumbaiPremierPadminiTaxi.blend": "3d0267c54488092a9daaaed77070e91b2cdc4989759d9de0e41e20c132c8ecd3",
+    "MumbaiPremierPadminiTaxi.fbx": "d94c28bbf3e7cd63ca877463cc07da310d37c353a9930638418eeba8ab480761",
+    "MumbaiPremierPadminiTaxi.glb": "4054ae45d9a6c1b4eb01bc03267dc73e15ba7187687e6c5de5f7d3f4c7c4e823"
+  },
+  "source_bounds_blender_m": [
+    [
+      -1.9739999771118164,
+      -0.9999999403953552,
+      -1.0
+    ],
+    [
+      1.9739999771118164,
+      0.9999999403953552,
+      1.5806602239608765
+    ]
+  ],
+  "output_bounds_blender_m": [
+    [
+      -1.9739999771118164,
+      -0.9999999403953552,
+      -1.0
+    ],
+    [
+      1.9739999771118164,
+      0.9999999403953552,
+      1.5806602239608765
+    ]
+  ],
+  "source_triangles": 120638,
+  "output_triangles": 130054,
+  "mesh_objects": 50,
+  "change_log": [
+    "Added removable molded floor mats with period ribbed vinyl detail, as seen on the working taxi references.",
+    "Preserved the source rig and its door, bonnet, axle and wiper articulation, along with the previously registered slim A-pillar profile."
+  ],
+  "workshop_glb_sha256": "e81d94e4868afa8c65ff6eb5678ac720c566bd71164475b96856615dbaac9381"
+}

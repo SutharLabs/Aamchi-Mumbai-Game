@@ -1,0 +1,125 @@
+00:03.953  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\revised\Vehicle.blend"
+00:10.859  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\side.png'
+00:11.812  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\front.png'
+00:14.078  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\rear.png'
+00:14.656  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\fender.png'
+00:16.219  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\seat.png'
+00:18.625  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\02-saddle\side.png'
+00:20.453  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\02-saddle\seat.png'
+00:23.016  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\03-front-returns\front.png'
+00:24.297  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\03-front-returns\side.png'
+00:27.703  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\04-rear-and-fender\rear.png'
+00:28.266  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\04-rear-and-fender\fender.png'
+00:29.516  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\04-rear-and-fender\side.png'
+00:30.453  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\04-rear-and-fender\front.png'
+00:32.141  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\04-rear-and-fender\seat.png'
+BlenderMCP addon registered
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+07:32:48 | INFO: Starting glTF 2.0 export
+07:32:48 | INFO: Extracting primitive: Body_Mesh
+07:32:48 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | INFO: Primitives created: 13
+07:32:49 | INFO: Extracting primitive: FrontWheel_Mesh
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | INFO: Primitives created: 3
+07:32:49 | INFO: Extracting primitive: RearWheel_Mesh
+07:32:49 | INFO: Primitives created: 3
+07:32:49 | INFO: Extracting primitive: Seat_Mesh
+07:32:49 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:49 | INFO: Primitives created: 4
+07:32:50 | INFO: Extracting primitive: Steer_Mesh
+07:32:50 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:50 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:32:50 | INFO: Primitives created: 13
+07:32:50 | INFO: Extracting primitive: Cylinder.005
+07:32:50 | INFO: Primitives created: 1
+07:32:50 | INFO: Extracting primitive: Cylinder.003
+07:32:50 | INFO: Primitives created: 1
+07:32:50 | INFO: Extracting primitive: Cylinder.004
+07:32:50 | INFO: Primitives created: 1
+07:32:50 | INFO: Extracting primitive: Left switch | high and low beam markings
+07:32:50 | INFO: Primitives created: 2
+07:32:50 | INFO: Extracting primitive: Right switch | combined red engine stop and starter rocker
+07:32:50 | INFO: Primitives created: 2
+07:32:50 | INFO: Extracting primitive: Cylinder.002
+07:32:50 | INFO: Primitives created: 1
+07:32:50 | INFO: Extracting primitive: Cylinder
+07:32:50 | INFO: Primitives created: 1
+07:32:50 | INFO: Extracting primitive: Cylinder.001
+07:32:50 | INFO: Primitives created: 1
+07:32:51 | INFO: Finished glTF 2.0 export in 2.9254908561706543 s
+00:37.656  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\other-two-wheelers\vinish-scooter\Workshop.blend"
+00:39.453  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\05-source\side.png'
+00:39.906  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\05-source\front.png'
+00:41.141  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\05-source\rear.png'
+00:41.562  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\05-source\fender.png'
+00:42.562  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\06-apron\front.png'
+00:43.328  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\06-apron\side.png'
+00:44.531  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\07-shield-and-tail\side.png'
+00:44.922  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\07-shield-and-tail\front.png'
+00:46.094  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\07-shield-and-tail\rear.png'
+00:46.453  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\vinish\07-shield-and-tail\fender.png'
+
+Info: Saved as "Scooter.blend"
+07:33:01 | INFO: Starting glTF 2.0 export
+07:33:01 | INFO: Extracting primitive: Body
+07:33:01 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:33:01 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:33:01 | INFO: Primitives created: 16
+07:33:01 | INFO: Extracting primitive: Fork
+07:33:01 | INFO: Primitives created: 21
+07:33:01 | INFO: Extracting primitive: Cube.012
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.013
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Wheel_Front
+07:33:01 | INFO: Primitives created: 8
+07:33:01 | INFO: Extracting primitive: Cube
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.001
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.002
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.003
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.004
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.005
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.006
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.007
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.008
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.009
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.010
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Cube.011
+07:33:01 | INFO: Primitives created: 1
+07:33:01 | INFO: Extracting primitive: Side_Stand
+07:33:01 | INFO: Primitives created: 3
+07:33:01 | INFO: Extracting primitive: Swingarm
+07:33:01 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+07:33:01 | INFO: Primitives created: 12
+07:33:01 | INFO: Extracting primitive: Wheel_Rear
+07:33:01 | INFO: Primitives created: 5
+07:33:01 | INFO: Finished glTF 2.0 export in 0.3942410945892334 s
+
+Info: Saved as "Scooter.blend"
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

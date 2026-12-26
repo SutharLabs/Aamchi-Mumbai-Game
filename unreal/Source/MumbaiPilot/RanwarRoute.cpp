@@ -7,6 +7,7 @@
 #include "Components/SceneComponent.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
+#include "EngineUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/FileHelper.h"
 #include "Misc/Paths.h"
@@ -15,9 +16,12 @@
 #include "RanwarParcelContact.h"
 #include "RanwarPlayerController.h"
 #include "RanwarProfiles.h"
+#include "RanwarTraffic.h"
 #include "RanwarVehicle.h"
 #include "Serialization/JsonSerializer.h"
 #include "TimerManager.h"
+
+void SpawnRanwarMintMinivan(UWorld& World);
 
 #define LOCTEXT_NAMESPACE "RanwarRoute"
 
@@ -44,6 +48,48 @@ namespace
         return Profile && Profile->HasValidGeometry()
             && (Profile->Family == Family ||
                 (Profile->Family == ERanwarVehicleKind::Bicycle && Family == ERanwarVehicleKind::Motorcycle));
+    }
+
+    FVector NearestRoutePoint(const TArray<FVector>& Points, const FVector& Location)
+    {
+        FVector Nearest = Location;
+        double Best = TNumericLimits<double>::Max();
+        for (int32 Index = 1; Index < Points.Num(); ++Index)
+        {
+            const FVector Start(Points[Index - 1].X, Points[Index - 1].Y, Location.Z);
+            const FVector End(Points[Index].X, Points[Index].Y, Location.Z);
+            const FVector Point = FMath::ClosestPointOnSegment(Location, Start, End);
+            const double Distance = FVector::DistSquared2D(Point, Location);
+            if (Distance < Best)
+            {
+                Best = Distance;
+                Nearest = Point;
+            }
+        }
+        return Nearest;
+    }
+
+    bool SampleCourierGround(UWorld& World, FVector& Center, const FVector& Forward)
+    {
+        const FCollisionObjectQueryParams WorldStatic(ECC_WorldStatic);
+        const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarCourierBayGround), true);
+        double Heights[3];
+        const double Offsets[] = {0.0, 65.0, -65.0};
+        for (int32 Index = 0; Index < UE_ARRAY_COUNT(Offsets); ++Index)
+        {
+            const FVector Point = Center + Forward * Offsets[Index];
+            FHitResult Hit;
+            if (!World.LineTraceSingleByObjectType(Hit, Point + FVector(0.0, 0.0, 70.0),
+                Point - FVector(0.0, 0.0, 90.0), WorldStatic, Query)
+                || Hit.bStartPenetrating || Hit.ImpactNormal.Z < 0.85)
+            {
+                return false;
+            }
+            Heights[Index] = Hit.ImpactPoint.Z;
+        }
+        Center.Z = Heights[0];
+        return FMath::Max3(Heights[0], Heights[1], Heights[2])
+            - FMath::Min3(Heights[0], Heights[1], Heights[2]) <= 12.0;
     }
 
     FString SaveSlot(int32 Revision, int32 Profile)
@@ -269,8 +315,84 @@ bool ARanwarRoute::CanFitRoadsideFleet(ERanwarVehicleKind Kind, const FTransform
     return true;
 }
 
+ARanwarVehicle* ARanwarRoute::SpawnArrivalMotorcycle(URanwarVehicleVisualProfile* Profile)
+{
+    TArray<FVector> Bays = LoanBays;
+    while (!Bays.IsEmpty())
+    {
+        const int32 Index = FMath::RandHelper(Bays.Num());
+        const FVector Spot = Bays[Index];
+        Bays.RemoveAtSwap(Index);
+        if (ARanwarVehicle* Bike = SpawnParkedVehicle(ERanwarVehicleKind::Motorcycle,
+            FTransform(FRotator(0.0, RoadHeading, 0.0), Spot), Profile, Profile != nullptr))
+        {
+            Bike->Tags.Add(TEXT("RanwarArrivalLoanMotorcycle"));
+            return Bike;
+        }
+    }
+    return nullptr;
+}
+
 void ARanwarRoute::SpawnVehicles()
 {
+    if (FitsLicensedBay(DabbaCourierVisual, ERanwarVehicleKind::Scooter))
+    {
+        const TActorIterator<ARanwarTraffic> Traffic(GetWorld());
+        const FVector Preferred = DabbaCourierBay.GetLocation();
+        const FRotator Heading(0.0, DabbaCourierBay.Rotator().Yaw, 0.0);
+        const FVector Forward = Heading.Vector();
+        ARanwarVehicle* Courier = nullptr;
+        if (Traffic && !Traffic->GetRoads().IsEmpty() && Traffic->GetMapFootway().Num() > 1)
+        {
+            const FRanwarTrafficRoad& West = Traffic->GetRoads()[0];
+            const FRanwarTrafficRoad& East = Traffic->GetHillRoadEastbound();
+            const FVector WestCenter = NearestRoutePoint(West.Points, Preferred);
+            const FVector EastCenter = NearestRoutePoint(East.Points, Preferred);
+            const bool bWest = East.Points.Num() < 2
+                || (West.Points.Num() >= 2 && FVector::DistSquared2D(Preferred, WestCenter)
+                    <= FVector::DistSquared2D(Preferred, EastCenter));
+            const FVector Outward = (Preferred - (bWest ? WestCenter : EastCenter)).GetSafeNormal2D();
+            const TArray<FVector>& Footway = Traffic->GetMapFootway();
+            for (const double Along : {0.0, -120.0, 120.0, -240.0, 240.0, -360.0, 360.0, -520.0, 520.0, -720.0, 720.0})
+            {
+                for (const double Across : {0.0, 50.0, 100.0, 165.0, 240.0})
+                {
+                    FVector Place = Preferred + Forward * Along + Outward * Across;
+                    // Keep the scooter clear of both live carriageways and the pedestrian lane mouth.
+                    if ((West.Points.Num() >= 2 && FVector::DistSquared2D(Place, NearestRoutePoint(West.Points, Place))
+                            < FMath::Square(West.Width * 0.5 + 33.0))
+                        || (East.Points.Num() >= 2 && FVector::DistSquared2D(Place, NearestRoutePoint(East.Points, Place))
+                            < FMath::Square(East.Width * 0.5 + 33.0))
+                        || FVector::DistSquared2D(Place, Footway.Last()) < FMath::Square(400.0)
+                        || FVector::DistSquared2D(Place, NearestRoutePoint(Footway, Place)) < FMath::Square(235.0)
+                        || !SampleCourierGround(*GetWorld(), Place, Forward))
+                    {
+                        continue;
+                    }
+                    Courier = SpawnParkedVehicle(ERanwarVehicleKind::Scooter,
+                        FTransform(Heading, Place), DabbaCourierVisual);
+                    if (Courier)
+                    {
+                        break;
+                    }
+                }
+                if (Courier)
+                {
+                    break;
+                }
+            }
+        }
+        if (Courier)
+        {
+            Courier->Tags.Add(TEXT("TevyDabbaScooter"));
+            UE_LOG(LogTemp, Display, TEXT("Dabba courier scooter parked at %s."), *Courier->GetActorLocation().ToCompactString());
+        }
+        else
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Dabba courier scooter could not locate clear ground at its Hill Road bay."));
+        }
+    }
+
     if (CargoRickshawVisual && CargoRickshawVisual->HasValidGeometry())
     {
         if (!SpawnParkedVehicle(ERanwarVehicleKind::CargoRickshaw, CargoRickshawBay, CargoRickshawVisual))
@@ -328,17 +450,21 @@ void ARanwarRoute::SpawnVehicles()
         }
         Parking.Append(Deferred);
     }
-    TArray<FVector> Bays = LoanBays;
-    while (!Bays.IsEmpty())
+    if (!LoanBays.IsEmpty())
     {
-        const int32 Index = FMath::RandHelper(Bays.Num());
-        const FVector Spot = Bays[Index];
-        Bays.RemoveAtSwap(Index);
-        if (ARanwarVehicle* Bike = SpawnParkedVehicle(ERanwarVehicleKind::Motorcycle,
-            FTransform(FRotator(0.0, RoadHeading, 0.0), Spot)))
+        URanwarVehicleVisualProfile* Bullet = LoadObject<URanwarVehicleVisualProfile>(nullptr,
+            TEXT("/Game/Ranwar/Vehicles/Licensed/royal_enfield_bullet_350/Profile.Profile"), nullptr, LOAD_NoWarn);
+        if (FitsLicensedBay(Bullet, ERanwarVehicleKind::Motorcycle))
         {
-            LoanVehicle = Bike;
-            break;
+            LoanVehicle = SpawnArrivalMotorcycle(Bullet);
+        }
+        if (!LoanVehicle.IsValid())
+        {
+            if (Bullet)
+            {
+                UE_LOG(LogTemp, Warning, TEXT("The Bullet 350 could not use the BEST loan bays."));
+            }
+            LoanVehicle = SpawnArrivalMotorcycle(nullptr);
         }
     }
 
@@ -368,6 +494,7 @@ void ARanwarRoute::SpawnVehicles()
         UE_LOG(LogTemp, Display, TEXT("Ranwar spawned %d / %d solid drivable curbside fleet vehicles."),
             CurbsideSpawned, CurbsideVehicles.Num());
     }
+    SpawnRanwarMintMinivan(*GetWorld());
 }
 
 bool ARanwarRoute::CanCycleParkedVehicle(const ARanwarVehicle& Vehicle) const

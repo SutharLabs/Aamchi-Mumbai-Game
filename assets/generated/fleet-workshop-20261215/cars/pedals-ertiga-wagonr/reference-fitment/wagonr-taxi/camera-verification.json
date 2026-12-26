@@ -1,0 +1,29 @@
+{
+  "driver_door_frame": 44,
+  "footwell_camera_m": [
+    0.2199999988079071,
+    -0.5799999833106995,
+    0.7379999756813049
+  ],
+  "doorway_camera_m": [
+    0.07000000029802322,
+    -0.6600000262260437,
+    1.1080000400543213
+  ],
+  "aim_m": [
+    0.7077487707138062,
+    -0.3421633541584015,
+    0.7120586633682251
+  ],
+  "first_object_on_line_to_pad": {
+    "Clutch": "Clutch | rubber grip 3",
+    "Brake": "Brake | rubber grip 3",
+    "Accelerator": "Accelerator | rubber grip 5"
+  },
+  "first_object_on_line_to_pivot": {
+    "Clutch": "Body section - Hatchback_Finish_06",
+    "Brake": "Body section - Hatchback_Finish_06",
+    "Accelerator": "Body section - Hatchback_Finish_06"
+  },
+  "all_scene_parts_retained": true
+}

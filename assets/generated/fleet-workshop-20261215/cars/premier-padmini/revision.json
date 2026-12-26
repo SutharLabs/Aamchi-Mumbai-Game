@@ -1,0 +1,53 @@
+{
+  "model": "premier-padmini",
+  "input_files_sha256": {
+    "MumbaiPremierPadminiTaxi-Parked.glb": "ec28246f468e891afb61a602bbf3ca80090d4579dcf738aee07a0e8274a87e2b",
+    "MumbaiPremierPadminiTaxi-Parked.json": "3aecbe66a736e8f3ce5e475c1895b1e5c6661dffb25fb8be06b39d3e68d9fa28",
+    "MumbaiPremierPadminiTaxi.blend": "3d0267c54488092a9daaaed77070e91b2cdc4989759d9de0e41e20c132c8ecd3",
+    "MumbaiPremierPadminiTaxi.fbx": "d94c28bbf3e7cd63ca877463cc07da310d37c353a9930638418eeba8ab480761",
+    "MumbaiPremierPadminiTaxi.glb": "4054ae45d9a6c1b4eb01bc03267dc73e15ba7187687e6c5de5f7d3f4c7c4e823"
+  },
+  "source_bounds_blender_m": [
+    [
+      -1.9739999771118164,
+      -0.859499990940094,
+      -3.1103006392640964e-08
+    ],
+    [
+      1.9739999771118164,
+      0.7611769437789917,
+      1.5806602239608765
+    ]
+  ],
+  "output_bounds_blender_m": [
+    [
+      -1.9739999771118164,
+      -0.859499990940094,
+      -3.1103006392640964e-08
+    ],
+    [
+      1.9739999771118164,
+      0.7611769437789917,
+      1.5806602239608765
+    ]
+  ],
+  "source_triangles": 120558,
+  "output_triangles": 131922,
+  "mesh_objects": 49,
+  "change_log": [
+    "Added removable molded floor mats with period ribbed vinyl detail, as seen on the working taxi references.",
+    "Repainted the taxi's separate roof enamel to keep its amber-yellow color in studio and street light.",
+    "Preserved the source rig and its door, bonnet, axle and wiper articulation, along with the previously registered slim A-pillar profile."
+  ],
+  "formed_metal": [
+    {
+      "zone": "Shallow used taxi rear-door ripple",
+      "object": "Door_RL_Mesh",
+      "finish": "Exterior | weathered black enamel",
+      "local_surface_vertices": 338,
+      "maximum_surface_displacement_mm": 3.32,
+      "source_side": "left"
+    }
+  ],
+  "workshop_glb_sha256": "4cd59b40243b738cd1d25fca8205e1393091aa34c638e8e09dda6fbbe24f2e74"
+}

@@ -1,0 +1,53 @@
+{
+  "model": "activa",
+  "original_clips_preserved": [
+    "Ride",
+    "Steering",
+    "Underseat"
+  ],
+  "verified_motion": {
+    "FuelLid/rotation": {
+      "node": "FuelLid",
+      "degrees": 53.0
+    },
+    "FuelCap/rotation": {
+      "node": "FuelCap",
+      "degrees": 154.8
+    },
+    "FuelCap/translation": {
+      "node": "FuelCap",
+      "millimetres": 27.0
+    },
+    "FuelRelease/rotation": {
+      "node": "FuelSeatRocker",
+      "degrees": 9.7403
+    },
+    "SeatRelease/rotation": {
+      "node": "FuelSeatRocker",
+      "degrees": 9.7403
+    },
+    "CentreStand/rotation": {
+      "node": "CentreStand",
+      "degrees": 65.0
+    },
+    "CentreStand/weights": {
+      "node": "CentreReturnSpring",
+      "weight_thousandths": 1000.0
+    },
+    "HighBeamSwitch/rotation": {
+      "node": "HeadlampRocker",
+      "degrees": 9.1674
+    },
+    "PassingSwitch/rotation": {
+      "node": "HeadlampRocker",
+      "degrees": 7.4485
+    }
+  },
+  "output": {
+    "sha256": "a62111c8f939653ac4c66ac32154d11b5d922c9b350265143356abda70373c01",
+    "bytes": 17504560,
+    "vertices": 118345,
+    "triangles": 141734,
+    "embedded_images": 10
+  }
+}

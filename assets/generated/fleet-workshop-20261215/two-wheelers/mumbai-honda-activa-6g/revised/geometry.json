@@ -1,0 +1,15 @@
+{
+  "original_triangles": 127400,
+  "revised_triangles_before_modifiers": 128520,
+  "new_objects": {
+    "Left switch | high and low beam markings": 284,
+    "Right switch | combined red engine stop and starter rocker": 284,
+    "Front wheel valve | threaded stem": 92,
+    "Front wheel valve | dust cap": 92,
+    "Front wheel valve | grommet": 92,
+    "Rear wheel valve | grommet": 92,
+    "Rear wheel valve | threaded stem": 92,
+    "Rear wheel valve | dust cap": 92
+  },
+  "mounts_blender_m": {}
+}

@@ -1,0 +1,154 @@
+00:07.016  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\pedals-ertiga-wagonr\reference-fitment\ertiga-tour-m\Pedals.blend"
+BlenderMCP addon registered
+MODEL ertiga-tour-m
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\cabin-fitment-maruti-ambassador-ace\probe_sources.py:13: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not mat.use_nodes:
+MATERIAL Black moulded and ribbed rubber {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL Cabin dark pebble-grain knee trim {"Base Color": {"value": [0.054, 0.061, 0.07, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.75, "linked": false}}
+MATERIAL ErtigaTourM_BrushedAndStampedSteel {"Base Color": {"value": [0.34, 0.36, 0.38, 1.0], "linked": false}, "Metallic": {"value": 0.65, "linked": false}, "Roughness": {"value": 0.41, "linked": false}}
+MATERIAL ErtigaTourM_CabinCharcoalPolypropylene {"Base Color": {"value": [0.041, 0.048, 0.055, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.69, "linked": false}}
+MATERIAL ErtigaTourM_InteriorRubberAndCarpet {"Base Color": {"value": [0.027, 0.025, 0.024, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.93, "linked": false}}
+MATERIAL Fine textured low sheen pedal rubber {"Base Color": {"value": [0.028, 0.031, 0.035, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.79, "linked": false}}
+MATERIAL Pressed dark felt footwell liner {"Base Color": {"value": [0.022, 0.024, 0.027, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.92, "linked": false}}
+MATERIAL Rubber traction ribs {"Base Color": {"value": [0.027, 0.03, 0.032, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.78, "linked": false}}
+00:08.110  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\pedals-ertiga-wagonr\reference-fitment\wagonr-taxi\Pedals.blend"
+MODEL wagonr-taxi
+MATERIAL Black moulded and ribbed rubber {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL Cabin dark pebble-grain knee trim {"Base Color": {"value": [0.054, 0.061, 0.07, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.75, "linked": false}}
+MATERIAL Fine textured low sheen pedal rubber {"Base Color": {"value": [0.028, 0.031, 0.035, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.79, "linked": false}}
+MATERIAL Hatchback_Finish_00 {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL Hatchback_Finish_01 {"Base Color": {"value": [0.009, 0.011, 0.011, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.79, "linked": false}}
+MATERIAL Hatchback_Finish_01.001 {"Base Color": {"value": [0.009, 0.011, 0.011, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.79, "linked": false}}
+MATERIAL Hatchback_Finish_01.002 {"Base Color": {"value": [0.009, 0.011, 0.011, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.79, "linked": false}}
+MATERIAL Hatchback_Finish_02 {"Base Color": {"value": [0.196, 0.33, 0.342, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.13, "linked": false}}
+MATERIAL Hatchback_Finish_03 {"Base Color": {"value": [0.753, 0.413, 0.032, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.41, "linked": false}}
+MATERIAL Hatchback_Finish_04 {"Base Color": {"value": [0.016, 0.019, 0.019, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.78, "linked": false}}
+MATERIAL Hatchback_Finish_04.001 {"Base Color": {"value": [0.016, 0.019, 0.019, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.78, "linked": false}}
+MATERIAL Hatchback_Finish_04.002 {"Base Color": {"value": [0.016, 0.019, 0.019, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.78, "linked": false}}
+MATERIAL Hatchback_Finish_05 {"Base Color": {"value": [0.018, 0.021, 0.02, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.97, "linked": false}}
+MATERIAL Hatchback_Finish_06 {"Base Color": {"value": [0.191, 0.175, 0.144, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.81, "linked": false}}
+MATERIAL Hatchback_Finish_07 {"Base Color": {"value": [0.016, 0.02, 0.021, 1.0], "linked": false}, "Metallic": {"value": 0.04, "linked": false}, "Roughness": {"value": 0.71, "linked": false}}
+MATERIAL Hatchback_Finish_08 {"Base Color": {"value": [0.644, 0.552, 0.352, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.54, "linked": false}}
+MATERIAL Hatchback_Finish_09 {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL Hatchback_Finish_10 {"Base Color": {"value": [0.03, 0.036, 0.037, 1.0], "linked": false}, "Metallic": {"value": 0.05, "linked": false}, "Roughness": {"value": 0.73, "linked": false}}
+MATERIAL Hatchback_Finish_11 {"Base Color": {"value": [0.332, 0.376, 0.392, 1.0], "linked": false}, "Metallic": {"value": 0.54, "linked": false}, "Roughness": {"value": 0.42, "linked": false}}
+MATERIAL Hatchback_Finish_12 {"Base Color": {"value": [0.06, 0.056, 0.051, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.85, "linked": false}}
+MATERIAL Hatchback_Finish_13 {"Base Color": {"value": [0.371, 0.031, 0.022, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.62, "linked": false}}
+MATERIAL Hatchback_Finish_14 {"Base Color": {"value": [0.651, 0.651, 0.533, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.68, "linked": false}}
+MATERIAL Hatchback_Finish_15 {"Base Color": {"value": [0.784, 0.296, 0.078, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.52, "linked": false}}
+MATERIAL Hatchback_Finish_16 {"Base Color": {"value": [0.051, 0.021, 0.019, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.51, "linked": false}}
+MATERIAL Hatchback_Finish_17 {"Base Color": {"value": [0.332, 0.381, 0.402, 1.0], "linked": false}, "Metallic": {"value": 0.16, "linked": false}, "Roughness": {"value": 0.57, "linked": false}}
+MATERIAL Hatchback_Finish_18 {"Base Color": {"value": [0.011, 0.005, 0.007, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.28, "linked": false}}
+MATERIAL Hatchback_Finish_19 {"Base Color": {"value": [0.913, 0.023, 0.019, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.53, "linked": false}}
+MATERIAL Hatchback_Finish_20 {"Base Color": {"value": [0.018, 0.037, 0.058, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.73, "linked": false}}
+MATERIAL Hatchback_Finish_21 {"Base Color": {"value": [0.024, 0.105, 0.067, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.69, "linked": false}}
+MATERIAL Hatchback_Finish_22 {"Base Color": {"value": [0.558, 0.337, 0.021, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.69, "linked": false}}
+MATERIAL Hatchback_Finish_23 {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.86, "linked": false}}
+MATERIAL Hatchback_Finish_24 {"Base Color": {"value": [0.25, 0.22, 0.165, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.88, "linked": false}}
+MATERIAL Hatchback_Finish_25 {"Base Color": {"value": [0.031, 0.034, 0.04, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.56, "linked": false}}
+MATERIAL Hatchback_Finish_26 {"Base Color": {"value": [0.571, 0.597, 0.631, 1.0], "linked": false}, "Metallic": {"value": 0.45, "linked": false}, "Roughness": {"value": 0.29, "linked": false}}
+MATERIAL Hatchback_Finish_27 {"Base Color": {"value": [0.22, 0.242, 0.25, 1.0], "linked": false}, "Metallic": {"value": 0.61, "linked": false}, "Roughness": {"value": 0.41, "linked": false}}
+MATERIAL Hatchback_Finish_28 {"Base Color": {"value": [0.413, 0.479, 0.503, 1.0], "linked": false}, "Metallic": {"value": 0.21, "linked": false}, "Roughness": {"value": 0.25, "linked": false}}
+MATERIAL Hatchback_Finish_29 {"Base Color": {"value": [0.497, 0.539, 0.552, 1.0], "linked": false}, "Metallic": {"value": 0.81, "linked": false}, "Roughness": {"value": 0.23, "linked": false}}
+MATERIAL Hatchback_Finish_30 {"Base Color": {"value": [0.451, 0.025, 0.034, 1.0], "linked": false}, "Metallic": {"value": 0.16, "linked": false}, "Roughness": {"value": 0.26, "linked": false}}
+MATERIAL Hatchback_Finish_33 {"Base Color": {"value": [0.479, 0.141, 0.016, 1.0], "linked": false}, "Metallic": {"value": 0.12, "linked": false}, "Roughness": {"value": 0.37, "linked": false}}
+MATERIAL Hatchback_Finish_34 {"Base Color": {"value": [0.026, 0.031, 0.032, 1.0], "linked": false}, "Metallic": {"value": 0.03, "linked": false}, "Roughness": {"value": 0.47, "linked": false}}
+MATERIAL Hatchback_Finish_35 {"Base Color": {"value": [0.784, 0.423, 0.021, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.56, "linked": false}}
+MATERIAL Hatchback_Finish_36 {"Base Color": {"value": [0.009, 0.01, 0.01, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.67, "linked": false}}
+MATERIAL Hatchback_Finish_39 {"Base Color": {"value": [0.009, 0.011, 0.014, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.94, "linked": false}}
+MATERIAL Headlamp softly recessed graphite gasket {"Base Color": {"value": [0.028, 0.035, 0.04, 1.0], "linked": false}, "Metallic": {"value": 0.1, "linked": false}, "Roughness": {"value": 0.48, "linked": false}}
+MATERIAL Main halogen reflector finished aluminium {"Base Color": {"value": [0.43, 0.48, 0.53, 1.0], "linked": false}, "Metallic": {"value": 0.54, "linked": false}, "Roughness": {"value": 0.28, "linked": false}}
+MATERIAL Pressed dark felt footwell liner {"Base Color": {"value": [0.022, 0.024, 0.027, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.92, "linked": false}}
+MATERIAL Rubber traction ribs {"Base Color": {"value": [0.027, 0.03, 0.032, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.78, "linked": false}}
+TRIM 570 145 SteeringWheel | Body section - Hatchback_Finish_10 (0.5449, -0.5967, 1.0647) (0.0649, -0.2467, -0.0753) 0
+TRIM 613 145 Body section - Hatchback_Finish_10 (0.802, -0.5661, 1.0046) (0.802, -0.5661, 1.0046) 3039
+TRIM 637 145 Body section - Hatchback_Finish_10 (0.802, -0.5993, 1.0113) (0.802, -0.5993, 1.0113) 3039
+TRIM 665 145 Body section - Hatchback_Finish_02 (0.9339, -0.608, 0.9853) (0.9339, -0.608, 0.9853) 11
+TRIM 690 145 Body section - Hatchback_Finish_02 (0.9254, -0.6447, 0.9945) (0.9254, -0.6447, 0.9945) 12
+TRIM 704 145 Body section - Hatchback_Finish_02 (0.9209, -0.6641, 0.9993) (0.9209, -0.6641, 0.9993) 12
+TRIM 570 170 SteeringWheel | Body section - Hatchback_Finish_10 (0.5344, -0.6058, 1.0399) (0.0544, -0.2558, -0.1001) 0
+TRIM 613 170 Body section - Hatchback_Finish_10 (0.802, -0.5745, 0.9663) (0.802, -0.5745, 0.9663) 3039
+TRIM 637 170 Body section - Hatchback_Finish_10 (0.802, -0.6079, 0.9742) (0.802, -0.6079, 0.9742) 3039
+TRIM 665 170 Body section - Hatchback_Finish_00 (1.7994, -0.446, 0.6889) (1.7994, -0.446, 0.6889) 1227
+TRIM 690 170 Body section - Hatchback_Finish_00 (0.875, -0.6632, 0.9692) (0.875, -0.6632, 0.9692) 1469
+TRIM 704 170 DoorFrontRight | Body section - Hatchback_Finish_10 (0.7123, -0.7042, 1.0192) (-0.035, 0.1217, 0.2742) 28
+TRIM 570 192 Body section - Hatchback_Finish_10 (0.5256, -0.6138, 1.0181) (0.5256, -0.6138, 1.0181) 3018
+TRIM 613 192 Body section - Hatchback_Finish_10 (0.7949, -0.584, 0.934) (0.7949, -0.584, 0.934) 2965
+TRIM 637 192 Body section - Hatchback_Finish_10 (0.7976, -0.6168, 0.9421) (0.7976, -0.6168, 0.9421) 2961
+TRIM 665 192 Body section - Hatchback_Finish_10 (0.7833, -0.656, 0.9567) (0.7833, -0.656, 0.9567) 2957
+TRIM 690 192 Body section - Hatchback_Finish_00 (0.875, -0.6721, 0.9352) (0.875, -0.6721, 0.9352) 3757
+TRIM 704 192 Body section - Hatchback_Finish_00 (0.875, -0.6899, 0.94) (0.875, -0.6899, 0.94) 3757
+TRIM 570 220 Body section - Hatchback_Finish_10 (0.5273, -0.6195, 0.9849) (0.5273, -0.6195, 0.9849) 3022
+TRIM 613 220 Body section - Hatchback_Finish_07 (0.6654, -0.6278, 0.9421) (0.6654, -0.6278, 0.9421) 2741
+TRIM 637 220 Body section - Hatchback_Finish_06 (0.7809, -0.6306, 0.9049) (0.7809, -0.6306, 0.9049) 845
+TRIM 665 220 Body section - Hatchback_Finish_00 (0.875, -0.6501, 0.8801) (0.875, -0.6501, 0.8801) 3757
+TRIM 690 220 DoorFrontRight | Body section - Hatchback_Finish_10 (0.7143, -0.7061, 0.9506) (-0.0355, 0.119, 0.2056) 31
+TRIM 704 220 DoorFrontRight | Body section - Hatchback_Finish_03 (0.8192, -0.7083, 0.9168) (0.0182, 0.0288, 0.1718) 39
+TRIM 570 246 Body section - Hatchback_Finish_07 (0.5318, -0.624, 0.9512) (0.5318, -0.624, 0.9512) 9731
+TRIM 613 246 Body section - Hatchback_Finish_07 (0.6714, -0.6343, 0.9027) (0.6714, -0.6343, 0.9027) 9617
+TRIM 637 246 Body section - Hatchback_Finish_06 (0.7803, -0.6403, 0.864) (0.7803, -0.6403, 0.864) 849
+TRIM 665 246 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7833, -0.6761, 0.8757) (0.0265, 0.0764, 0.1307) 113
+TRIM 690 246 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7719, -0.7079, 0.8913) (-0.0065, 0.0692, 0.1463) 816
+TRIM 704 246 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7708, -0.724, 0.8975) (-0.0208, 0.0616, 0.1525) 814
+TRIM 570 268 Body section - Hatchback_Finish_10 (0.5388, -0.6271, 0.9197) (0.5388, -0.6271, 0.9197) 3025
+TRIM 613 268 Body section - Hatchback_Finish_06 (0.7908, -0.6127, 0.8096) (0.7908, -0.6127, 0.8096) 853
+TRIM 637 268 WagonR | carpeted wheelhouse and bulkhead return (0.8333, -0.6381, 0.802) (0.8333, -0.6381, 0.802) 157
+TRIM 665 268 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7759, -0.6858, 0.8447) (0.0143, 0.0775, 0.0997) 819
+TRIM 690 268 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7555, -0.7184, 0.866) (-0.0241, 0.0775, 0.121) 819
+TRIM 704 268 DoorFrontRight | Body section - Hatchback_Finish_06 (0.7223, -0.7373, 0.8873) (-0.0577, 0.0957, 0.1423) 210
+TRIM 570 295 Body section - Hatchback_Finish_06 (0.5804, -0.621, 0.859) (0.5804, -0.621, 0.859) 777
+TRIM 613 295 Body section - Hatchback_Finish_06 (0.7606, -0.63, 0.7789) (0.7606, -0.63, 0.7789) 875
+TRIM 637 295 Body section - Hatchback_Finish_00 (1.1156, -0.5969, 0.5985) (1.1156, -0.5969, 0.5985) 519
+TRIM 665 295 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7685, -0.6975, 0.8053) (0.0005, 0.0775, 0.0603) 819
+TRIM 690 295 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7484, -0.7297, 0.829) (-0.0374, 0.0775, 0.084) 819
+TRIM 704 295 DoorFrontRight | Body section - Hatchback_Finish_06 (0.7213, -0.7476, 0.8496) (-0.067, 0.091, 0.1046) 212
+TRIM 570 324 Body section - Hatchback_Finish_06 (0.5885, -0.6268, 0.8109) (0.5885, -0.6268, 0.8109) 946
+TRIM 613 324 WagonR | carpeted wheelhouse and bulkhead return (0.8515, -0.6219, 0.6701) (0.8515, -0.6219, 0.6701) 265
+TRIM 637 324 Body section - Hatchback_Finish_00 (1.0503, -0.6247, 0.567) (1.0503, -0.6247, 0.567) 559
+TRIM 665 324 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7605, -0.7104, 0.7624) (-0.0146, 0.0775, 0.0174) 819
+TRIM 690 324 DoorFrontRight | Body section - Hatchback_Finish_06 (0.719, -0.7439, 0.8011) (-0.0651, 0.0949, 0.0561) 214
+TRIM 704 324 DoorFrontRight | Body section - Hatchback_Finish_06 (0.7179, -0.7591, 0.8093) (-0.0786, 0.0878, 0.0643) 215
+TRIM 570 353 Body section - Hatchback_Finish_06 (0.6397, -0.621, 0.7275) (0.6397, -0.621, 0.7275) 777
+TRIM 613 353 WagonR | carpeted wheelhouse and bulkhead return (0.8562, -0.6339, 0.6073) (0.8562, -0.6339, 0.6073) 265
+TRIM 637 353 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7772, -0.6837, 0.6818) (0.0168, 0.0775, -0.0632) 819
+TRIM 665 353 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7524, -0.7234, 0.7187) (-0.03, 0.0775, -0.0263) 819
+TRIM 690 353 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7329, -0.7545, 0.7477) (-0.0667, 0.0775, 0.0027) 819
+TRIM 704 353 DoorFrontRight | Body section - Hatchback_Finish_06 (0.6994, -0.7717, 0.7771) (-0.0991, 0.0968, 0.0321) 229
+TRIM 570 383 Body section - Hatchback_Finish_06 (0.6555, -0.6269, 0.6618) (0.6555, -0.6269, 0.6618) 769
+TRIM 613 383 Body section - Hatchback_Finish_05 (0.8471, -0.6497, 0.55) (0.8471, -0.6497, 0.55) 98
+TRIM 637 383 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7682, -0.698, 0.6323) (-0.0001, 0.0775, -0.1127) 819
+TRIM 665 383 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7438, -0.7371, 0.6729) (-0.0461, 0.0775, -0.0721) 819
+TRIM 690 383 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7247, -0.7677, 0.7047) (-0.0822, 0.0775, -0.0403) 819
+TRIM 704 383 DoorFrontRight | Body section - Hatchback_Finish_07 (0.7149, -0.7833, 0.721) (-0.1007, 0.0775, -0.024) 819
+00:08.828  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\pedals-ambassador-ace\hindustan-ambassador\Pedals.blend"
+MODEL hindustan-ambassador
+MATERIAL Black moulded and ribbed rubber {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL blinn1 {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL blinn1.001 {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL blinn1.002 {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL blinn1.003 {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL blinn1.004 {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.15, "linked": false}, "Roughness": {"value": 0.37, "linked": false}}
+MATERIAL Cabin · grey laminated safety glass {"Base Color": {"value": [0.32, 0.38, 0.36, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.13, "linked": false}}
+MATERIAL Dark graphite dash moulding {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL Fine textured low sheen pedal rubber {"Base Color": {"value": [0.028, 0.031, 0.035, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.79, "linked": false}}
+MATERIAL Foot control dipped low sheen black steel {"Base Color": {"value": [0.033, 0.039, 0.045, 1.0], "linked": false}, "Metallic": {"value": 0.59, "linked": false}, "Roughness": {"value": 0.49, "linked": false}}
+MATERIAL Molded rubber runner tread {"Base Color": {"value": [0.022, 0.025, 0.029, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.77, "linked": false}}
+MATERIAL Studio graphite {"Base Color": {"value": [0.065, 0.081, 0.105, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.48, "linked": false}}
+00:09.063  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\pedals-ambassador-ace\tata-ace-gold\Pedals.blend"
+MODEL tata-ace-gold
+MATERIAL Ace bed stamped galvanized steel {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.43, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL Ace Gold textured graphite bulkhead liner {"Base Color": {"value": [0.047, 0.05, 0.053, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.84, "linked": false}}
+MATERIAL Black moulded and ribbed rubber {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": true}, "Roughness": {"value": 0.5, "linked": true}}
+MATERIAL Fine textured low sheen pedal rubber {"Base Color": {"value": [0.028, 0.031, 0.035, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.79, "linked": false}}
+MATERIAL Foot control dipped low sheen black steel {"Base Color": {"value": [0.033, 0.039, 0.045, 1.0], "linked": false}, "Metallic": {"value": 0.59, "linked": false}, "Roughness": {"value": 0.49, "linked": false}}
+MATERIAL Molded rubber runner tread {"Base Color": {"value": [0.022, 0.025, 0.029, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.77, "linked": false}}
+MATERIAL Studio graphite {"Base Color": {"value": [0.065, 0.081, 0.105, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.48, "linked": false}}
+MATERIAL TataAceGold_BrushedAndStampedSteel {"Base Color": {"value": [0.34, 0.36, 0.38, 1.0], "linked": false}, "Metallic": {"value": 0.65, "linked": false}, "Roughness": {"value": 0.41, "linked": false}}
+MATERIAL TataAceGold_CabinCharcoalPolypropylene {"Base Color": {"value": [0.041, 0.048, 0.055, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.69, "linked": false}}
+MATERIAL TataAceGold_DarkGreyPaintedCommercialWheelSteel {"Base Color": {"value": [0.052, 0.059, 0.065, 1.0], "linked": false}, "Metallic": {"value": 0.42, "linked": false}, "Roughness": {"value": 0.39, "linked": false}}
+MATERIAL TataAceGold_GraphiteWindshieldScuttle {"Base Color": {"value": [0.037, 0.046, 0.06, 1.0], "linked": false}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.54, "linked": false}}
+MATERIAL TataAceGold_InteriorRubberAndCarpet {"Base Color": {"value": [0.8, 0.8, 0.8, 1.0], "linked": true}, "Metallic": {"value": 0.0, "linked": false}, "Roughness": {"value": 0.93, "linked": false}}
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -78,8 +78,9 @@ func _run() -> void:
 
 func _check_parking(game: Node3D) -> void:
 	var current: Array[Vector3] = []
-	for pose: Transform3D in game._parking_poses.values():
-		current.append(pose.origin)
+	for vehicle: Node in game._parking_poses:
+		if vehicle not in game._curbside_vehicles.values():
+			current.append(game._parking_poses[vehicle].origin)
 	var use_v1: bool = game.world.uses_v1_area()
 	var expected := (Parking.ROADSIDE_COUNT if use_v1 else Parking.LEGACY_YARD_COUNT) + Parking.BEST_BAY_COUNT
 	var recovery_clearance := 6.0 if use_v1 else 11.0

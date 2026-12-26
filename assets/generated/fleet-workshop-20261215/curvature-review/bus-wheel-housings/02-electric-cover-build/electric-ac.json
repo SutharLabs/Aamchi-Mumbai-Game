@@ -1,0 +1,73 @@
+{
+  "model": "electric-ac",
+  "stage": "02-electric-cover-build",
+  "floor_m": 0.32,
+  "minimum_aisle_between_covers_m": 1.45,
+  "housings": [
+    {
+      "object": "Closed cabin housing - FrontLeftWheel",
+      "aisle_edge_m": 0.79746,
+      "extent_x_m": [
+        1.71183,
+        2.78817
+      ],
+      "top_m": 0.99373,
+      "start_m": 0.302,
+      "side": 1,
+      "wheel": "FrontLeftWheel pivot"
+    },
+    {
+      "object": "Closed cabin housing - FrontRightWheel",
+      "aisle_edge_m": 0.79731,
+      "extent_x_m": [
+        1.71183,
+        2.78817
+      ],
+      "top_m": 0.99373,
+      "start_m": 0.302,
+      "side": -1,
+      "wheel": "FrontRightWheel pivot"
+    },
+    {
+      "object": "Closed cabin housing - RearLeftWheel",
+      "aisle_edge_m": 0.725,
+      "extent_x_m": [
+        -3.491,
+        -2.429
+      ],
+      "top_m": 0.993,
+      "start_m": 0.302,
+      "side": 1,
+      "wheel": "RearLeftWheel pivot"
+    },
+    {
+      "object": "Closed cabin housing - RearRightWheel",
+      "aisle_edge_m": 0.725,
+      "extent_x_m": [
+        -3.491,
+        -2.429
+      ],
+      "top_m": 0.993,
+      "start_m": 0.302,
+      "side": -1,
+      "wheel": "RearRightWheel pivot"
+    }
+  ],
+  "seat_adjustments": [
+    {
+      "row_m": -3.6,
+      "adjustment_x_m": -0.1,
+      "objects": 22
+    },
+    {
+      "row_m": -2.75,
+      "lift_m": 0.292,
+      "objects": 22
+    },
+    {
+      "row_m": 2.3,
+      "lift_m": 0.29273,
+      "objects": 22
+    }
+  ]
+}

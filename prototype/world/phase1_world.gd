@@ -82,6 +82,7 @@ var lane_graph: RanwarLaneGraph
 var district_edges := RanwarDistrictEdges.new()
 var spawn_at_arrival := false
 var build_v1_foundation := false
+var enable_facade_windows := false
 var hill_median_luminaires := PackedVector3Array()
 var force_legacy_area := false
 var _roads: Array[PackedVector3Array] = []
@@ -162,6 +163,8 @@ func _ready() -> void:
 	var visual_focus := _arrival_position if spawn_at_arrival else recovery_position()
 	if _v1_area != null:
 		add_child(_v1_area)
+		if enable_facade_windows:
+			_v1_area.build_facade_windows(mapped_buildings.entrances)
 		_v1_area.start(visual_focus)
 	elif not build_v1_foundation:
 		RoofProps.add_to(self)
@@ -269,6 +272,11 @@ func visual_residency_stats() -> Dictionary:
 	if _v1_area != null:
 		return _v1_area.stats()
 	return _visual_chunks.stats() if _visual_chunks != null else {}
+
+
+func set_facade_night_amount(value: float) -> void:
+	if _v1_area != null:
+		_v1_area.set_facade_night_amount(value)
 
 
 func arrival_position() -> Vector3:

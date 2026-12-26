@@ -1,0 +1,619 @@
+{
+  "samples_per_model": 61,
+  "angles_with_new_overlap_counts": [],
+  "previous": [
+    {
+      "degrees": -30,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 12.493
+    },
+    {
+      "degrees": -29,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 14.247
+    },
+    {
+      "degrees": -28,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 16.017
+    },
+    {
+      "degrees": -27,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 17.804
+    },
+    {
+      "degrees": -26,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 19.607
+    },
+    {
+      "degrees": -25,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 21.426
+    },
+    {
+      "degrees": -24,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 23.151
+    },
+    {
+      "degrees": -23,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.834
+    },
+    {
+      "degrees": -22,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.546
+    },
+    {
+      "degrees": -21,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.404
+    },
+    {
+      "degrees": -20,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.213
+    },
+    {
+      "degrees": -19,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.046
+    },
+    {
+      "degrees": -18,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.944
+    },
+    {
+      "degrees": -17,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.713
+    },
+    {
+      "degrees": -16,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.495
+    },
+    {
+      "degrees": -15,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.289
+    },
+    {
+      "degrees": -14,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.091
+    },
+    {
+      "degrees": -13,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.9
+    },
+    {
+      "degrees": -12,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.768
+    },
+    {
+      "degrees": -11,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.692
+    },
+    {
+      "degrees": -10,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.616
+    },
+    {
+      "degrees": -9,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.538
+    },
+    {
+      "degrees": -8,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.457
+    },
+    {
+      "degrees": -7,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.371
+    },
+    {
+      "degrees": -6,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.298
+    },
+    {
+      "degrees": -5,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.301
+    },
+    {
+      "degrees": -4,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.298
+    },
+    {
+      "degrees": -3,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.284
+    },
+    {
+      "degrees": -2,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.26
+    },
+    {
+      "degrees": -1,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.225
+    },
+    {
+      "degrees": 0,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.187
+    },
+    {
+      "degrees": 1,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.225
+    },
+    {
+      "degrees": 2,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.26
+    },
+    {
+      "degrees": 3,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.284
+    },
+    {
+      "degrees": 4,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.298
+    },
+    {
+      "degrees": 5,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.301
+    },
+    {
+      "degrees": 6,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.298
+    },
+    {
+      "degrees": 7,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.371
+    },
+    {
+      "degrees": 8,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.457
+    },
+    {
+      "degrees": 9,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.538
+    },
+    {
+      "degrees": 10,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.616
+    },
+    {
+      "degrees": 11,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.692
+    },
+    {
+      "degrees": 12,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.768
+    },
+    {
+      "degrees": 13,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.9
+    },
+    {
+      "degrees": 14,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.091
+    },
+    {
+      "degrees": 15,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.289
+    },
+    {
+      "degrees": 16,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.495
+    },
+    {
+      "degrees": 17,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.713
+    },
+    {
+      "degrees": 18,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.944
+    },
+    {
+      "degrees": 19,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.046
+    },
+    {
+      "degrees": 20,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.213
+    },
+    {
+      "degrees": 21,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.404
+    },
+    {
+      "degrees": 22,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.546
+    },
+    {
+      "degrees": 23,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.834
+    },
+    {
+      "degrees": 24,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 23.151
+    },
+    {
+      "degrees": 25,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 21.426
+    },
+    {
+      "degrees": 26,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 19.607
+    },
+    {
+      "degrees": 27,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 17.804
+    },
+    {
+      "degrees": 28,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 16.017
+    },
+    {
+      "degrees": 29,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 14.247
+    },
+    {
+      "degrees": 30,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 12.493
+    }
+  ],
+  "revised": [
+    {
+      "degrees": -30,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 12.493
+    },
+    {
+      "degrees": -29,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 14.247
+    },
+    {
+      "degrees": -28,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 16.017
+    },
+    {
+      "degrees": -27,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 17.804
+    },
+    {
+      "degrees": -26,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 19.607
+    },
+    {
+      "degrees": -25,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 21.426
+    },
+    {
+      "degrees": -24,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 23.151
+    },
+    {
+      "degrees": -23,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.834
+    },
+    {
+      "degrees": -22,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.546
+    },
+    {
+      "degrees": -21,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.404
+    },
+    {
+      "degrees": -20,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.213
+    },
+    {
+      "degrees": -19,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.046
+    },
+    {
+      "degrees": -18,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.944
+    },
+    {
+      "degrees": -17,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.713
+    },
+    {
+      "degrees": -16,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.495
+    },
+    {
+      "degrees": -15,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.289
+    },
+    {
+      "degrees": -14,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.091
+    },
+    {
+      "degrees": -13,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.9
+    },
+    {
+      "degrees": -12,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.768
+    },
+    {
+      "degrees": -11,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.692
+    },
+    {
+      "degrees": -10,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.616
+    },
+    {
+      "degrees": -9,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.538
+    },
+    {
+      "degrees": -8,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.457
+    },
+    {
+      "degrees": -7,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.371
+    },
+    {
+      "degrees": -6,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.298
+    },
+    {
+      "degrees": -5,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.301
+    },
+    {
+      "degrees": -4,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.298
+    },
+    {
+      "degrees": -3,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.284
+    },
+    {
+      "degrees": -2,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.26
+    },
+    {
+      "degrees": -1,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.225
+    },
+    {
+      "degrees": 0,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.187
+    },
+    {
+      "degrees": 1,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.225
+    },
+    {
+      "degrees": 2,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.26
+    },
+    {
+      "degrees": 3,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.284
+    },
+    {
+      "degrees": 4,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.298
+    },
+    {
+      "degrees": 5,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.301
+    },
+    {
+      "degrees": 6,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.298
+    },
+    {
+      "degrees": 7,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.371
+    },
+    {
+      "degrees": 8,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.457
+    },
+    {
+      "degrees": 9,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.538
+    },
+    {
+      "degrees": 10,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.616
+    },
+    {
+      "degrees": 11,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.692
+    },
+    {
+      "degrees": 12,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.768
+    },
+    {
+      "degrees": 13,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.9
+    },
+    {
+      "degrees": 14,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.091
+    },
+    {
+      "degrees": 15,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.289
+    },
+    {
+      "degrees": 16,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.495
+    },
+    {
+      "degrees": 17,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.713
+    },
+    {
+      "degrees": 18,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 25.944
+    },
+    {
+      "degrees": 19,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.046
+    },
+    {
+      "degrees": 20,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.213
+    },
+    {
+      "degrees": 21,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.404
+    },
+    {
+      "degrees": 22,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 26.546
+    },
+    {
+      "degrees": 23,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 24.834
+    },
+    {
+      "degrees": 24,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 23.151
+    },
+    {
+      "degrees": 25,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 21.426
+    },
+    {
+      "degrees": 26,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 19.607
+    },
+    {
+      "degrees": 27,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 17.804
+    },
+    {
+      "degrees": 28,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 16.017
+    },
+    {
+      "degrees": 29,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 14.247
+    },
+    {
+      "degrees": 30,
+      "overlap_pairs": 0,
+      "nearest_vertex_to_apron_mm": 12.493
+    }
+  ],
+  "measured_region": "Painted/trim outer apron versus front moving painted cowl and fender at fixed ride height"
+}

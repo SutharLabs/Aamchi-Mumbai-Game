@@ -4,6 +4,8 @@ import json
 from math import atan2, degrees, dist
 from pathlib import Path
 
+from chapel_timber_site import DOOR_PANEL_OFFSET, DOOR_STATION, DOOR_WIDTH, FRONT_INWARD, PORCH_DEPTH, WAY_ID, point_xz
+
 VERONICAS_WAY = "1019698315"
 BANKS = Path(__file__).resolve().parents[6] / "prototype/world/areas/ranwar_v1/bank-frontages.json"
 CLOSED_INFERRED = {("545339676", 136.55, -472.11), ("255362057", -23.07, 51.21)}
@@ -30,6 +32,11 @@ def with_reviewed_shop_access(points):
     result = [verified if point == bakery[0] else point for point in points
               if point != bakery[1] and (point["owner"], point["x"], point["z"]) not in CLOSED_INFERRED
               and (point["kind"] != "shop_stair_door" or point["owner"] not in REBUILT_SHOP_STAIRS)]
+    chapel = next(i for i, point in enumerate(result) if point["owner"] == str(WAY_ID))
+    x, z = point_xz(DOOR_STATION, PORCH_DEPTH - DOOR_PANEL_OFFSET)
+    heading = degrees(atan2(*FRONT_INWARD)) % 360.0
+    result[chapel] = dict(result[chapel], x=round(x, 3), z=round(z, 3), heading_deg=round(heading, 2),
+                          width=DOOR_WIDTH, kind="building_door")
     start, end = SHAMS_PALACE_FOOTPRINT[:2]
     length = dist(start, end)
     tx, tz = ((b - a) / length for a, b in zip(start, end))

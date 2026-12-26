@@ -1,0 +1,20 @@
+00:02.312  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\mumbai-honda-activa-6g\revised\Vehicle.blend"
+00:08.281  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\side.png'
+00:09.125  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\front.png'
+00:11.250  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\rear.png'
+00:11.797  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\fender.png'
+00:13.375  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\activa\01-source\seat.png'
+Traceback (most recent call last):
+  File "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\scooter_curves.py", line 238, in <module>
+    stage(model)
+    ~~~~~^^^^^^^
+  File "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\scooters\scooter_curves.py", line 222, in stage
+    raise RuntimeError(f"Expected a visible surface change at {label}")
+RuntimeError: Expected a visible surface change at 02-saddle
+BlenderMCP addon registered
+
+Error: script failed, file: '.\scooter_curves.py', exiting.
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,22 @@
+{
+  "input": "mahindra-thar",
+  "zone": "Front-door shallow stamped inset",
+  "geometry": [
+    {
+      "side": "right",
+      "points_compared": 1645,
+      "maximum_inward_mm": 4.825,
+      "maximum_outward_mm": 0.0,
+      "edge_maximum_absolute_mm": 0.016,
+      "missing_surface_samples": 0
+    },
+    {
+      "side": "left",
+      "points_compared": 1645,
+      "maximum_inward_mm": 4.854,
+      "maximum_outward_mm": 0.0,
+      "edge_maximum_absolute_mm": 0.012,
+      "missing_surface_samples": 0
+    }
+  ]
+}

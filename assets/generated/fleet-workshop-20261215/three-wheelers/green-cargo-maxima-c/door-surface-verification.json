@@ -1,0 +1,12 @@
+{
+  "right_door_peak_inward_depth_mm": 6.66,
+  "compared_vertex_count": 9641,
+  "compared_source": "original/CargoRickshaw.blend",
+  "left_door_geometry_preserved": true,
+  "other_original_components_geometry_preserved": [
+    "CargoRickshawFork",
+    "CargoRickshawLoad",
+    "CargoRickshawTailgate",
+    "CargoRickshawWiperFront"
+  ]
+}

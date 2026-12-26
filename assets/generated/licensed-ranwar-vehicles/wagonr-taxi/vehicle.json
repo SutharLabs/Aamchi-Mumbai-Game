@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "id": "wagonr-taxi",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "sutharlabs-wagonr-taxi-v001",
+  "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "creator": "SutharLabs",
+  "license": "Original project asset",
+  "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+  "source_sha256": "21435dc5ccdda842dbfa968e808035ce317bce4a198becb2eef4a6ba481687a1",
+  "bounds_m": {
+    "min": [
+      -1.8355000019073486,
+      -4.52995302380188e-09,
+      -0.9794999361038208
+    ],
+    "max": [
+      1.8313236236572266,
+      1.8420207500457764,
+      0.9795000553131104
+    ]
+  },
+  "wheelbase_m": 2.43,
+  "parts": {
+    "Body": {
+      "file": "Body.glb",
+      "bytes": 4299616,
+      "sha256": "c33cb4e9be1ee134d221c636a7b69aa9ebb08cdc9492fddffa457f170f4f1e17",
+      "triangles": 95102,
+      "pivot_gltf_m": [
+        0,
+        0,
+        0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": null
+    },
+    "FrontLeftWheel": {
+      "file": "FrontLeftWheel.glb",
+      "bytes": 126072,
+      "sha256": "7dc92b3a51c840a743d4403146ffd56e422b915835e1a08cfbde5a074c39636a",
+      "triangles": 2420,
+      "pivot_gltf_m": [
+        1.215,
+        0.289,
+        -0.715
+      ],
+      "pivot_unreal_cm": [
+        121.50000000000001,
+        -71.5,
+        28.9
+      ],
+      "parent": "Body",
+      "radius_m": 0.289,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "FrontRightWheel": {
+      "file": "FrontRightWheel.glb",
+      "bytes": 126072,
+      "sha256": "365b22f10c7b194a303f9b9fac0833ff93cff3f5ca4678ebb765e07c301c9faf",
+      "triangles": 2420,
+      "pivot_gltf_m": [
+        1.215,
+        0.289,
+        0.715
+      ],
+      "pivot_unreal_cm": [
+        121.50000000000001,
+        71.5,
+        28.9
+      ],
+      "parent": "Body",
+      "radius_m": 0.289,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearLeftWheel": {
+      "file": "RearLeftWheel.glb",
+      "bytes": 120796,
+      "sha256": "4de3227d38cb32dcd297f0a4ede952076e52225001710ba479ad2bd0e7085f6b",
+      "triangles": 2208,
+      "pivot_gltf_m": [
+        -1.215,
+        0.289,
+        -0.72
+      ],
+      "pivot_unreal_cm": [
+        -121.50000000000001,
+        -72.0,
+        28.9
+      ],
+      "parent": "Body",
+      "radius_m": 0.289,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearRightWheel": {
+      "file": "RearRightWheel.glb",
+      "bytes": 120792,
+      "sha256": "05a9bdf31a5c4f267e51662352628d9e3acc76b2a9c4e4f446a55961a6a9bb5d",
+      "triangles": 2208,
+      "pivot_gltf_m": [
+        -1.215,
+        0.289,
+        0.72
+      ],
+      "pivot_unreal_cm": [
+        -121.50000000000001,
+        72.0,
+        28.9
+      ],
+      "parent": "Body",
+      "radius_m": 0.289,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "notes": [
+    "Four independent wheels from the original procedural WagonR taxi."
+  ],
+  "road_load": {
+    "source": "https://marutistoragenew.blob.core.windows.net/msilintiwebpdf/tour/Commercial-Tour-H3%28WagonR%29-leaflet.pdf#page=2",
+    "basis": "WagonR Tour H3 petrol. The underlying taxi retains its existing livery and fare meter. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+    "kerb_mass_kg": 810,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 788.544,
+    "dry_center_unreal_cm": [
+      15.14121,
+      0.72401,
+      55.57766
+    ],
+    "fuel_capacity_l": 32,
+    "fuel_density_kg_per_l": 0.745,
+    "fuel_center_empty_unreal_cm": [
+      -74,
+      7,
+      25
+    ],
+    "fuel_center_full_unreal_cm": [
+      -72,
+      7,
+      32
+    ],
+    "low_fuel_l": 4,
+    "city_km_per_l": 17,
+    "idle_l_per_hour": 0.43,
+    "rider_mass_kg": 75,
+    "rider_center_unreal_cm": [
+      -10,
+      35,
+      83
+    ],
+    "front_drive_share": 1.0,
+    "front_brake_share": 0.68,
+    "has_front_abs": true,
+    "has_rear_abs": true,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast iron": 7200,
+      "aluminium": 2700,
+      "rubber": 1150,
+      "glass": 2500,
+      "ABS": 1050,
+      "polyurethane foam": 65,
+      "polyethylene": 950,
+      "copper": 8960,
+      "lead": 11340,
+      "oil and coolant": 1000
+    },
+    "components": [
+      {
+        "assembly": "engine and transmission",
+        "mass_kg": 116.408935,
+        "center_unreal_cm": [
+          120,
+          9,
+          51
+        ],
+        "materials": [
+          "cast iron",
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "body structure, floor and exterior steel",
+        "mass_kg": 254.075153,
+        "center_unreal_cm": [
+          -4,
+          0,
+          55
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "doors, tailgate and exterior glass",
+        "mass_kg": 107.29867,
+        "center_unreal_cm": [
+          -14,
+          0,
+          97
+        ],
+        "materials": [
+          "steel",
+          "glass",
+          "rubber",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "front axle, suspension, steering and brakes",
+        "mass_kg": 60.735096,
+        "center_unreal_cm": [
+          122,
+          0,
+          28
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear axle, suspension and brakes",
+        "mass_kg": 50.61258,
+        "center_unreal_cm": [
+          -122,
+          0,
+          28
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "front wheels and tires",
+        "mass_kg": 27.330793,
+        "center_unreal_cm": [
+          122,
+          0,
+          27
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear wheels and tires",
+        "mass_kg": 27.330793,
+        "center_unreal_cm": [
+          -122,
+          0,
+          27
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "seats, dashboard and cabin trim",
+        "mass_kg": 75.91887,
+        "center_unreal_cm": [
+          -12,
+          0,
+          80
+        ],
+        "materials": [
+          "steel",
+          "polyurethane foam",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "fuel tank shell, pump and straps",
+        "mass_kg": 7.085761,
+        "center_unreal_cm": [
+          -72,
+          7,
+          32
+        ],
+        "materials": [
+          "steel",
+          "polyethylene",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "battery, lamps and wiring",
+        "mass_kg": 14.171522,
+        "center_unreal_cm": [
+          104,
+          -28,
+          58
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "ABS",
+          "glass"
+        ]
+      },
+      {
+        "assembly": "radiator, cooling, intake and exhaust",
+        "mass_kg": 32.392051,
+        "center_unreal_cm": [
+          48,
+          -4,
+          37
+        ],
+        "materials": [
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "spare wheel, cargo deck or vehicle tools",
+        "mass_kg": 15.183774,
+        "center_unreal_cm": [
+          -155,
+          0,
+          39
+        ],
+        "materials": [
+          "steel",
+          "rubber"
+        ]
+      }
+    ]
+  },
+  "road_instruments": {
+    "max_speed_kph": 160,
+    "speed_needle_pose": {
+      "center_gltf_m": [
+        0.547,
+        1.168,
+        0.35
+      ],
+      "tip_gltf_m": [
+        0.547,
+        1.121,
+        0.301
+      ],
+      "axis_gltf": [
+        -1,
+        0,
+        0
+      ],
+      "sweep_degrees_gltf": -276,
+      "width_m": 0.0036,
+      "color_rgb": [
+        0.91,
+        0.13,
+        0.055
+      ]
+    },
+    "odometer_center_gltf_m": [
+      0.542,
+      1.133,
+      0.35
+    ],
+    "odometer_normal_gltf": [
+      -1,
+      0,
+      0
+    ],
+    "odometer_up_gltf": [
+      0,
+      1,
+      0
+    ],
+    "odometer_color_rgb": [
+      0.96,
+      0.59,
+      0.22
+    ],
+    "odometer_digit_spacing_m": 0.0076,
+    "odometer_glyph_height_m": 0.01,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 1,
+    "fuel_display_center_gltf_m": [
+      0.549,
+      1.222,
+      0.463
+    ],
+    "fuel_display_normal_gltf": [
+      -1,
+      0,
+      0
+    ],
+    "fuel_display_up_gltf": [
+      0,
+      1,
+      0
+    ],
+    "fuel_display_color_rgb": [
+      0.96,
+      0.52,
+      0.14
+    ],
+    "fuel_display_width_m": 0.034,
+    "fuel_display_height_m": 0.007,
+    "fuel_bar_count": 6
+  }
+}

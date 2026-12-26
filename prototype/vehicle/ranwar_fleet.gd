@@ -9,8 +9,10 @@ const Scooter := preload("res://vehicle/phase1_scooter.gd")
 const Activa := preload("res://vehicle/activa_6g.gd")
 const LicensedVisual := preload("res://vehicle/licensed_vehicle_visual.gd")
 const LicensedTwoWheeler := preload("res://vehicle/licensed_two_wheeler.gd")
+const LicensedBicycle := preload("res://vehicle/licensed_bicycle.gd")
 const PARKED_VARIANTS := {
-	&"hatch": [&"hindustan-ambassador", &"tata-nano", &"mahindra-thar"],
+	&"hatch": [&"hindustan-ambassador", &"tata-nano", &"mahindra-thar",
+		&"premier-padmini-taxi", &"ertiga-tour-m", &"tata-ace-gold"],
 	&"rickshaw": [&"bhushan-rickshaw", &"sai-rickshaw"],
 	&"commuter": [&"pulsar-135-ls-2", &"yamaha-rx100", &"royal-enfield-classic-350", &"indian-bicycle"],
 	&"scooter": [&"tvs-jupiter-grande"],
@@ -45,16 +47,36 @@ static func create(kind: StringName) -> Vehicle:
 	return null
 
 
+static func create_arrival_motorcycle() -> Vehicle:
+	var bullet := create_licensed(LicensedVisual.BULLET_350_ID)
+	return bullet if bullet != null else create(&"commuter")
+
+
+static func curbside_available(id: StringName) -> bool:
+	return id in [&"activa-6g", &"wagonr-taxi"] or LicensedVisual.exists_for(id)
+
+
+static func create_curbside(id: StringName) -> Vehicle:
+	match id:
+		&"activa-6g":
+			return create(&"scooter")
+		&"wagonr-taxi":
+			return create(&"hatch")
+	return create_licensed(id)
+
+
 static func create_licensed(id: StringName) -> Vehicle:
 	var prepared := LicensedVisual.try_create(id)
 	if prepared == null:
 		return null
 	match prepared.profile.get("family"):
-		"Hatchback":
+		"Hatchback", "BestBus":
 			return Car.new(false, Car.BodyStyle.SEDAN, prepared)
 		"Rickshaw":
 			return Rickshaw.new(prepared)
 		"Motorcycle", "Scooter":
 			return LicensedTwoWheeler.new(prepared)
+		"Bicycle":
+			return LicensedBicycle.new(prepared)
 	prepared.free()
 	return null

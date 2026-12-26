@@ -1,0 +1,45 @@
+{
+  "model": "hindustan-ambassador",
+  "input_files_sha256": {
+    "Body.glb": "fc63822a7da0f74b7523868c8f7e81c14f6649f1305a9bc0203b0a207971b422",
+    "FrontLeftWheel.glb": "f5c97ce3951d3ab985bc79bc6f5f1fbf721158f9b891b071ba90a6563036a194",
+    "FrontRightWheel.glb": "fa041848544edec06db03bce1046945eaec5c1aea335e6e22943911f08fda7b4",
+    "RearLeftWheel.glb": "d3ad59200b7dbc49f9d259be7f04924ba3ffc33aaa2699c085a0eefef11433a9",
+    "RearRightWheel.glb": "ce411d2880c536324a0cce709c0108f5df5251174dd48c002ee003fbc07166f8",
+    "vehicle.json": "92e8084c81ae0bc90aead9054e0c722e89cafcc5aa366b1c3917dbecf1fc07d4"
+  },
+  "source_bounds_blender_m": [
+    [
+      -2.348900318145752,
+      -0.9919851422309875,
+      -1.7881393432617188e-07
+    ],
+    [
+      1.9710997343063354,
+      0.9776106476783752,
+      1.6773972511291504
+    ]
+  ],
+  "output_bounds_blender_m": [
+    [
+      -2.348900318145752,
+      -0.9919851422309875,
+      -1.7881393432617188e-07
+    ],
+    [
+      1.9710997343063354,
+      0.9776106476783752,
+      1.6773972511291504
+    ]
+  ],
+  "source_triangles": 12298,
+  "output_triangles": 34082,
+  "mesh_objects": 37,
+  "change_log": [
+    "Reduced the original glass opacity from 96.8% to 21%. Corrected the body finish and its duplicate atlas material slots to use a controlled enamel roughness.",
+    "Added period-style headlamp retainers and individual flutes at the located optical faces where the original shape supports them.",
+    "Added visible pedal tread and a floor-shift lever to the matched right-hand-drive cabin."
+  ],
+  "formed_metal": [],
+  "workshop_glb_sha256": "a453bd5d41a567204d57b8cb2a28da63f22aeff6d5c0d23c6d940e13f0d10916"
+}

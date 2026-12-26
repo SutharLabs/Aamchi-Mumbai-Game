@@ -1,0 +1,35 @@
+{
+  "sha256": "3899054589d8b4caad533745151c78e3d1147880e7820bc63297cae4d959db5f",
+  "bytes": 1210184,
+  "vertices": 25497,
+  "triangles": 35955,
+  "embedded_images": 9,
+  "pivot_checks": [
+    "FrontWheel",
+    "RearWheel",
+    "Fork",
+    "Body"
+  ],
+  "unchanged_source_copies": [
+    {
+      "file": "Body.glb",
+      "sha256": "3edd60d3461a4e2d78b634e402e18e144b429345d98e98f9362971494dfc99e6"
+    },
+    {
+      "file": "Fork.glb",
+      "sha256": "49d7f102899b5042ff088b932b67931e38b36a84d0a76b59fe29c3850a0cffc2"
+    },
+    {
+      "file": "FrontWheel.glb",
+      "sha256": "72fe52b8c07234725080ef3bcdc5942e1339a595256ec065d23dfa9323c3dfda"
+    },
+    {
+      "file": "RearWheel.glb",
+      "sha256": "213fa4ab846557286b5db1aa7c4c4aebe448859c2300b8f05e583e62fab001a3"
+    },
+    {
+      "file": "vehicle.json",
+      "sha256": "0e31b28b84697e081bc2f536ca205f8b0673f3966cb8c9a633cd6272251f7907"
+    }
+  ]
+}

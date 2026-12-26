@@ -1,0 +1,57 @@
+{
+  "model": "classic-single",
+  "stage": "04-single-decker-housings",
+  "floor_m": 0.91,
+  "minimum_aisle_between_covers_m": 1.8498,
+  "housings": [
+    {
+      "object": "Closed cabin housing - BestBusWheelFrontLeft",
+      "aisle_edge_m": 0.9249,
+      "extent_x_m": [
+        1.93787,
+        2.56213
+      ],
+      "top_m": 0.993,
+      "start_m": 0.892,
+      "side": 1,
+      "wheel": "BestBusWheelFrontLeft pivot"
+    },
+    {
+      "object": "Closed cabin housing - BestBusWheelFrontRight",
+      "aisle_edge_m": 0.9249,
+      "extent_x_m": [
+        1.93787,
+        2.56213
+      ],
+      "top_m": 0.993,
+      "start_m": 0.892,
+      "side": -1,
+      "wheel": "BestBusWheelFrontRight pivot"
+    },
+    {
+      "object": "Closed cabin housing - BestBusWheelRearLeft",
+      "aisle_edge_m": 0.992,
+      "extent_x_m": [
+        -3.256,
+        -2.664
+      ],
+      "top_m": 0.993,
+      "start_m": 0.892,
+      "side": 1,
+      "wheel": "BestBusWheelRearLeft pivot"
+    },
+    {
+      "object": "Closed cabin housing - BestBusWheelRearRight",
+      "aisle_edge_m": 0.992,
+      "extent_x_m": [
+        -3.256,
+        -2.664
+      ],
+      "top_m": 0.993,
+      "start_m": 0.892,
+      "side": -1,
+      "wheel": "BestBusWheelRearRight pivot"
+    }
+  ],
+  "seat_adjustments": []
+}

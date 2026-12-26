@@ -1,0 +1,21 @@
+{
+  "asset": "MumbaiPremierPadminiTaxi-Parked.glb",
+  "source": "MumbaiPremierPadminiTaxi.blend",
+  "pose_frame": 1,
+  "triangles": 30732,
+  "triangle_budget": 31411,
+  "materials": 27,
+  "bounds_m_blender": [
+    [
+      -1.97286,
+      -0.85823,
+      -0.0009
+    ],
+    [
+      1.97286,
+      0.76032,
+      1.58067
+    ]
+  ],
+  "sha256": "ec28246f468e891afb61a602bbf3ca80090d4579dcf738aee07a0e8274a87e2b"
+}

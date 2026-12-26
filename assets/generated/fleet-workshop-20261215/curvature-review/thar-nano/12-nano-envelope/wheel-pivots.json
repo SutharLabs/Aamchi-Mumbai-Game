@@ -1,0 +1,42 @@
+{
+  "FrontLeftWheel_Mesh": {
+    "origin_m": [
+      1.115,
+      0.6625,
+      0.2469
+    ],
+    "tread_width_mm": 135.0,
+    "diameter_mm": 493.8,
+    "contact_plane_mm": 0.0
+  },
+  "FrontRightWheel_Mesh": {
+    "origin_m": [
+      1.115,
+      -0.6625,
+      0.2469
+    ],
+    "tread_width_mm": 135.0,
+    "diameter_mm": 493.8,
+    "contact_plane_mm": 0.0
+  },
+  "RearLeftWheel_Mesh": {
+    "origin_m": [
+      -1.115,
+      0.6575,
+      0.25315
+    ],
+    "tread_width_mm": 155.0,
+    "diameter_mm": 506.3,
+    "contact_plane_mm": 0.0
+  },
+  "RearRightWheel_Mesh": {
+    "origin_m": [
+      -1.115,
+      -0.6575,
+      0.25315
+    ],
+    "tread_width_mm": 155.0,
+    "diameter_mm": 506.3,
+    "contact_plane_mm": 0.0
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "Thar right front wiper rubber blade contact strip": {
+    "frames": 34,
+    "max_contact_gap_mm": 1.641,
+    "max_arm_anchor_span_mm": 9.487
+  },
+  "Thar left front wiper rubber blade contact strip": {
+    "frames": 34,
+    "max_contact_gap_mm": 1.359,
+    "max_arm_anchor_span_mm": 9.487
+  }
+}

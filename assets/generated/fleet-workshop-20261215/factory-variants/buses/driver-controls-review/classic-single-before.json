@@ -1,0 +1,1161 @@
+{
+  "model": "classic-single",
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\factory-variants\\buses\\classic-single\\FactoryBus.blend",
+  "footwell": {
+    "seat_x": 3.76,
+    "seat_y": -0.82,
+    "floor": 0.9
+  },
+  "sections": [
+    {
+      "xy_m": [
+        4.04,
+        -0.6
+      ],
+      "overhead": {
+        "point_m": [
+          4.04,
+          -0.6,
+          1.2266
+        ],
+        "normal": [
+          -0.848,
+          0.0,
+          -0.53
+        ],
+        "object": "BestBusBody",
+        "polygon": 36651
+      },
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.6,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 26007
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.04,
+        -0.72
+      ],
+      "overhead": {
+        "point_m": [
+          4.04,
+          -0.72,
+          1.2266
+        ],
+        "normal": [
+          -0.848,
+          -0.0,
+          -0.53
+        ],
+        "object": "BestBusBody",
+        "polygon": 36650
+      },
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.72,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 26007
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.04,
+        -0.84
+      ],
+      "overhead": {
+        "point_m": [
+          4.04,
+          -0.84,
+          1.2266
+        ],
+        "normal": [
+          -0.848,
+          -0.0,
+          -0.53
+        ],
+        "object": "BestBusBody",
+        "polygon": 36650
+      },
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.84,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 26007
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.04,
+        -0.97
+      ],
+      "overhead": {
+        "point_m": [
+          4.04,
+          -0.97,
+          1.2266
+        ],
+        "normal": [
+          -0.848,
+          -0.0,
+          -0.53
+        ],
+        "object": "BestBusBody",
+        "polygon": 36650
+      },
+      "deck": {
+        "point_m": [
+          4.04,
+          -0.97,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 26007
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.04,
+        -1.07
+      ],
+      "overhead": {
+        "point_m": [
+          4.04,
+          -1.07,
+          1.32614
+        ],
+        "normal": [
+          0.006,
+          -0.766,
+          -0.643
+        ],
+        "object": "BestBusBody",
+        "polygon": 3619
+      },
+      "deck": {
+        "point_m": [
+          4.04,
+          -1.07,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 26007
+      },
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.6
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.6,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.6,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25982
+      },
+      "toe_wall": {
+        "point_m": [
+          4.4949,
+          -0.6,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.72
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.72,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.72,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25982
+      },
+      "toe_wall": {
+        "point_m": [
+          4.49361,
+          -0.72,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.84
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.84,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.84,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25982
+      },
+      "toe_wall": {
+        "point_m": [
+          4.49232,
+          -0.84,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -0.97
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -0.97,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -0.97,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25982
+      },
+      "toe_wall": {
+        "point_m": [
+          4.49092,
+          -0.97,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.14,
+        -1.07
+      ],
+      "overhead": {
+        "point_m": [
+          4.14,
+          -1.07,
+          1.35363
+        ],
+        "normal": [
+          -0.352,
+          -0.0,
+          -0.936
+        ],
+        "object": "BestBusBody",
+        "polygon": 36541
+      },
+      "deck": {
+        "point_m": [
+          4.14,
+          -1.07,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25982
+      },
+      "toe_wall": {
+        "point_m": [
+          4.47739,
+          -1.07,
+          1.02
+        ],
+        "normal": [
+          0.731,
+          -0.683,
+          0.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 2
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.6
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.6,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.6,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25983
+      },
+      "toe_wall": {
+        "point_m": [
+          4.4949,
+          -0.6,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.72
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.72,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.72,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25983
+      },
+      "toe_wall": {
+        "point_m": [
+          4.49361,
+          -0.72,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.84
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.84,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.84,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25983
+      },
+      "toe_wall": {
+        "point_m": [
+          4.49232,
+          -0.84,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -0.97
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -0.97,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -0.97,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25983
+      },
+      "toe_wall": {
+        "point_m": [
+          4.49092,
+          -0.97,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.24,
+        -1.07
+      ],
+      "overhead": {
+        "point_m": [
+          4.24,
+          -1.07,
+          1.32936
+        ],
+        "normal": [
+          0.413,
+          0.0,
+          -0.911
+        ],
+        "object": "BestBusBody",
+        "polygon": 36517
+      },
+      "deck": {
+        "point_m": [
+          4.24,
+          -1.07,
+          0.9
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 25982
+      },
+      "toe_wall": {
+        "point_m": [
+          4.47739,
+          -1.07,
+          1.02
+        ],
+        "normal": [
+          0.731,
+          -0.683,
+          0.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 2
+      }
+    },
+    {
+      "xy_m": [
+        4.34,
+        -0.6
+      ],
+      "overhead": {
+        "point_m": [
+          4.34,
+          -0.6,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.4949,
+          -0.6,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.34,
+        -0.72
+      ],
+      "overhead": {
+        "point_m": [
+          4.34,
+          -0.72,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.49361,
+          -0.72,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.34,
+        -0.84
+      ],
+      "overhead": {
+        "point_m": [
+          4.34,
+          -0.84,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.49232,
+          -0.84,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.34,
+        -0.97
+      ],
+      "overhead": {
+        "point_m": [
+          4.34,
+          -0.97,
+          1.11
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 3361
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.49092,
+          -0.97,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.34,
+        -1.07
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.47739,
+          -1.07,
+          1.02
+        ],
+        "normal": [
+          0.731,
+          -0.683,
+          0.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 2
+      }
+    },
+    {
+      "xy_m": [
+        4.44,
+        -0.6
+      ],
+      "overhead": {
+        "point_m": [
+          4.44,
+          -0.6,
+          1.5235
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 36391
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.4949,
+          -0.6,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.44,
+        -0.72
+      ],
+      "overhead": {
+        "point_m": [
+          4.44,
+          -0.72,
+          1.5235
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 36391
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.49361,
+          -0.72,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.44,
+        -0.84
+      ],
+      "overhead": {
+        "point_m": [
+          4.44,
+          -0.84,
+          1.5235
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 36391
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.49232,
+          -0.84,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.44,
+        -0.97
+      ],
+      "overhead": {
+        "point_m": [
+          4.44,
+          -0.97,
+          1.5235
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 36391
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.49092,
+          -0.97,
+          1.02
+        ],
+        "normal": [
+          1.0,
+          -0.011,
+          0.01
+        ],
+        "object": "BestBusBody",
+        "polygon": 19311
+      }
+    },
+    {
+      "xy_m": [
+        4.44,
+        -1.07
+      ],
+      "overhead": {
+        "point_m": [
+          4.44,
+          -1.07,
+          1.5235
+        ],
+        "normal": [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 36391
+      },
+      "deck": null,
+      "toe_wall": {
+        "point_m": [
+          4.47739,
+          -1.07,
+          1.02
+        ],
+        "normal": [
+          0.731,
+          -0.683,
+          0.0
+        ],
+        "object": "BestBusBody",
+        "polygon": 2
+      }
+    },
+    {
+      "xy_m": [
+        4.54,
+        -0.6
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.54,
+        -0.72
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.54,
+        -0.84
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.54,
+        -0.97
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.54,
+        -1.07
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.64,
+        -0.6
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.64,
+        -0.72
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.64,
+        -0.84
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.64,
+        -0.97
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    },
+    {
+      "xy_m": [
+        4.64,
+        -1.07
+      ],
+      "overhead": null,
+      "deck": null,
+      "toe_wall": null
+    }
+  ],
+  "old_pedal_regions": [
+    {
+      "source_pedal_index": 0,
+      "faces": 30,
+      "bounds": [
+        [
+          4.020485877990723,
+          4.262898921966553
+        ],
+        [
+          -0.7115001678466797,
+          -0.6405001878738403
+        ],
+        [
+          0.9898530840873718,
+          1.2280223369598389
+        ]
+      ],
+      "materials": [
+        "BestBus_Classic_Finish_04",
+        "BestBus_Classic_Finish_10"
+      ]
+    },
+    {
+      "source_pedal_index": 1,
+      "faces": 30,
+      "bounds": [
+        [
+          4.020485877990723,
+          4.262898921966553
+        ],
+        [
+          -0.8305001854896545,
+          -0.7595002055168152
+        ],
+        [
+          0.9898530840873718,
+          1.2280223369598389
+        ]
+      ],
+      "materials": [
+        "BestBus_Classic_Finish_04",
+        "BestBus_Classic_Finish_10"
+      ]
+    },
+    {
+      "source_pedal_index": 2,
+      "faces": 30,
+      "bounds": [
+        [
+          4.020485877990723,
+          4.262898921966553
+        ],
+        [
+          -0.9505001902580261,
+          -0.8795002102851868
+        ],
+        [
+          0.9898530840873718,
+          1.2280223369598389
+        ]
+      ],
+      "materials": [
+        "BestBus_Classic_Finish_04",
+        "BestBus_Classic_Finish_10"
+      ]
+    }
+  ]
+}

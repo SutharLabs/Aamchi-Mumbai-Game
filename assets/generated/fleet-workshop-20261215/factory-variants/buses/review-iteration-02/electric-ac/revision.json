@@ -1,0 +1,51 @@
+{
+  "model": "electric-ac",
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\curvature-review\\bus-wheel-housings\\10-final-seams\\electric-ac\\WheelHousings.blend",
+  "appearance_slots": {
+    "paint": "electric-ac / red",
+    "wheel_geometry": "Four independent wheel pivot assemblies",
+    "wrap": "Removable body overlays using the existing body UV maps"
+  },
+  "doors": [
+    {
+      "name": "Front",
+      "opening_x_m": [
+        2.9499999999999997,
+        3.91156976744186
+      ],
+      "height_m": 2.0029999999999997,
+      "trimmed_faces": {
+        "Aerodynamic crimson cant rail": 4,
+        "Bonded glass bottom frit": 8,
+        "Bonded glass top frit": 8,
+        "Continuous flush AC glazing": 10,
+        "Contoured rocker, doors and fenders": 264,
+        "Interior recessed pillar.006": 12,
+        "Silver belt stripe": 10,
+        "Low-floor chassis deck": 4
+      }
+    },
+    {
+      "name": "Centre",
+      "opening_x_m": [
+        0.19740053050397854,
+        1.092466843501326
+      ],
+      "height_m": 2.0029999999999997,
+      "trimmed_faces": {
+        "Aerodynamic crimson cant rail": 3,
+        "Bonded glass bottom frit": 8,
+        "Bonded glass top frit": 8,
+        "Continuous flush AC glazing": 8,
+        "Contoured rocker, doors and fenders": 271,
+        "Silver belt stripe": 8,
+        "Low-floor chassis deck": 3
+      }
+    }
+  ],
+  "operations": [
+    "independent front and centre door open and close",
+    "opposed wiper sweep"
+  ],
+  "wheelbase_m": 4.4
+}

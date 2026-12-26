@@ -1,0 +1,46 @@
+{
+  "bajaj-re-v1": {
+    "source_triangles": 28772,
+    "parts": 7,
+    "render_geometry": 34548,
+    "glb": {
+      "meshes": 62,
+      "triangles": 34548,
+      "materials": 33,
+      "embedded_textures": 15
+    }
+  },
+  "bajaj-re-deluxe-v2": {
+    "source_triangles": 19522,
+    "parts": 12,
+    "render_geometry": 32859,
+    "glb": {
+      "meshes": 230,
+      "triangles": 32859,
+      "materials": 27,
+      "embedded_textures": 5
+    }
+  },
+  "bhushan-mumbai-auto": {
+    "source_triangles": 43919,
+    "parts": 7,
+    "render_geometry": 50652,
+    "glb": {
+      "meshes": 98,
+      "triangles": 50652,
+      "materials": 50,
+      "embedded_textures": 3
+    }
+  },
+  "green-cargo-maxima-c": {
+    "source_triangles": 112129,
+    "parts": 11,
+    "render_geometry": 137357,
+    "glb": {
+      "meshes": 802,
+      "triangles": 137357,
+      "materials": 39,
+      "embedded_textures": 6
+    }
+  }
+}

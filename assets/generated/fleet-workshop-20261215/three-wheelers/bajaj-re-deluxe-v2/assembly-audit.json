@@ -1,0 +1,219 @@
+{
+  "vehicle": "bajaj-re-deluxe-v2",
+  "sources": {
+    "MumbaiBajajRE_v2.glb": {
+      "source": "assets\\generated\\mumbai-bajaj-re-v002\\MumbaiBajajRE_v2.glb",
+      "sha256": "531b93deb44048868fa0dbd6cbad735a36d9da91e987ed22de6fe67cb958edef"
+    },
+    "Body.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bajaj-re-v2\\Body.glb",
+      "sha256": "2bcb0b72a9205acc678ec3c004a530837c9ee6cad107dc6d33b126a1935cf5d1"
+    },
+    "Fork.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bajaj-re-v2\\Fork.glb",
+      "sha256": "4c5c52ea29b8411f03e8ed20c231dc7c10d239883ec00cd0656dcb00e17c9243"
+    },
+    "FrontWheel.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bajaj-re-v2\\FrontWheel.glb",
+      "sha256": "183735d9622c3243e5477febd5eb248142a417fd06bb59adccd92bdaaf381208"
+    },
+    "RearLeftWheel.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bajaj-re-v2\\RearLeftWheel.glb",
+      "sha256": "1227792278078296606efd51faebcc8af8df2f732f8a06924f6b99d84cc37b10"
+    },
+    "RearRightWheel.glb": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bajaj-re-v2\\RearRightWheel.glb",
+      "sha256": "0990d34efac950cb7deabc7905c38599a9ae60922f2a2d48ed2fc42e0c1ee89a"
+    },
+    "vehicle.json": {
+      "source": "assets\\generated\\licensed-ranwar-vehicles\\bajaj-re-v2\\vehicle.json",
+      "sha256": "6b97547a8817e812ad3a02e563fdb7fbb3bff6f08983934861697e20c243d39b"
+    }
+  },
+  "before_triangles": 19522,
+  "after_triangles": 32859,
+  "added_detail_objects": [
+    "Right passenger opening pressed guard",
+    "Rounded guard edge",
+    "Top and bottom guard mounting face",
+    "Pressed guard fastener",
+    "Pressed guard fastener.001",
+    "Top and bottom guard mounting face.001",
+    "Pressed guard fastener.002",
+    "Pressed guard fastener.003",
+    "Moulded electronic fare meter",
+    "Recessed analogue red-display face",
+    "Separate meter window inset",
+    "Separate meter window inset.001",
+    "Separate meter window inset.002",
+    "FARE",
+    "TIME",
+    "KM",
+    "0.00",
+    "Meter scuttle mounting foot",
+    "Meter bracket to the scuttle",
+    "Meter scuttle mounting foot.001",
+    "Meter bracket to the scuttle.001",
+    "Meter harness behind case",
+    "Moulded twist grip",
+    "Raised transverse grip rib",
+    "Raised transverse grip rib.001",
+    "Raised transverse grip rib.002",
+    "Raised transverse grip rib.003",
+    "Raised transverse grip rib.004",
+    "Raised transverse grip rib.005",
+    "Raised transverse grip rib.006",
+    "Handlebar switch block",
+    "Thumb switch",
+    "Left clutch lever",
+    "Sleeved wiring under handlebar",
+    "Moulded twist grip.001",
+    "Raised transverse grip rib.007",
+    "Raised transverse grip rib.008",
+    "Raised transverse grip rib.009",
+    "Raised transverse grip rib.010",
+    "Raised transverse grip rib.011",
+    "Raised transverse grip rib.012",
+    "Raised transverse grip rib.013",
+    "Handlebar switch block.001",
+    "Thumb switch.001",
+    "Sleeved wiring under handlebar.001",
+    "Moulded lower instrument shelf",
+    "Folded dash return lip",
+    "Analog instrument surround",
+    "Recessed instrument face",
+    "km/h",
+    "0   20   40   60",
+    "Speedometer pointer",
+    "Odometer window",
+    "Ignition housing",
+    "Choke button",
+    "Face-contoured lamp surround",
+    "Inset rectangular indicator gasket",
+    "Paint-panel rolled vertical seam",
+    "Face-contoured lamp surround.001",
+    "Inset rectangular indicator gasket.001",
+    "Paint-panel rolled vertical seam.001",
+    "Nose centre bridging trim",
+    "Welt along sewn roof edge",
+    "Welt along sewn roof edge.001",
+    "Passenger bench front-edge sewn welt",
+    "Upholstery stitched line",
+    "Upholstery stitched line.001",
+    "Upholstery stitched line.002",
+    "Upholstery stitched line.003",
+    "Upholstery stitched line.004",
+    "Upholstery stitched line.005",
+    "Upholstery stitched line.006",
+    "Upholstery stitched line.007",
+    "Upholstery stitched line.008",
+    "Upholstery stitched line.009",
+    "Upholstery stitched line.010",
+    "Upholstery stitched line.011",
+    "Upholstery stitched line.012",
+    "Upholstery stitched line.013",
+    "Upholstery stitched line.014",
+    "Upholstery stitched line.015",
+    "Upholstery stitched line.016",
+    "Upholstery stitched line.017",
+    "Upholstery stitched line.018",
+    "Upholstery stitched line.019",
+    "Upholstery stitched line.020",
+    "Upholstery stitched line.021",
+    "Upholstery stitched line.022",
+    "Upholstery stitched line.023",
+    "Upholstery stitched line.024",
+    "Upholstery stitched line.025",
+    "Upholstery stitched line.026"
+  ],
+  "assembly_parts": [
+    {
+      "collection": "Bodywork",
+      "file": "Bodywork.glb",
+      "parts": 48,
+      "triangles": 2838,
+      "sha256": "24db8b2a37949b87898bc7d597ef1ef29313b25d4dffb11f4bec39164c9aa6c3"
+    },
+    {
+      "collection": "Canopy",
+      "file": "Canopy.glb",
+      "parts": 7,
+      "triangles": 252,
+      "sha256": "2ccdea006337f241cf504e96dba1026fe24159b7144f5e595740ed9b9bccb542"
+    },
+    {
+      "collection": "Canopy stitching and edge fittings",
+      "file": "Canopy-stitching-and-edge-fittings.glb",
+      "parts": 2,
+      "triangles": 312,
+      "sha256": "df14438bc0cdce69cb90a1aaaf2fd4cb260a0dea6cb080438cde7397eae78fbd"
+    },
+    {
+      "collection": "Driver and passenger compartment",
+      "file": "Driver-and-passenger-compartment.glb",
+      "parts": 8,
+      "triangles": 188,
+      "sha256": "a24c8646da3e54bfe34e5d7ea6a9e192a45438032614e92c86339e9e3c0b46ae"
+    },
+    {
+      "collection": "Fare meter and mount",
+      "file": "Fare-meter-and-mount.glb",
+      "parts": 14,
+      "triangles": 1963,
+      "sha256": "6fa4f5c13f3a9e071247e81c163f647d7212ba108acdc5ea3c6e0785317ac5cd"
+    },
+    {
+      "collection": "Formed scuttle and speedometer",
+      "file": "Formed-scuttle-and-speedometer.glb",
+      "parts": 10,
+      "triangles": 1578,
+      "sha256": "d5a9d7dbb0bfa213e9481b2e90b10c8a7579d426f22fc9e878de219a2167f3e7"
+    },
+    {
+      "collection": "Front headlamp surround and cowl",
+      "file": "Front-headlamp-surround-and-cowl.glb",
+      "parts": 7,
+      "triangles": 1092,
+      "sha256": "f768e56b0b37f85dc618232d633b077364ddf0ca62751fdeefafd4e31438e99c"
+    },
+    {
+      "collection": "Glazing and exterior fittings",
+      "file": "Glazing-and-exterior-fittings.glb",
+      "parts": 16,
+      "triangles": 1236,
+      "sha256": "80ec42b4ee84ea7ce6bc4354a027fd2bc65817b84a3a7c28dce5867cbbf0155a"
+    },
+    {
+      "collection": "Handlebar and driver fittings",
+      "file": "Handlebar-and-driver-fittings.glb",
+      "parts": 23,
+      "triangles": 1836,
+      "sha256": "88637d19a3884c6779a49bbe29594eccd268d1121ddc67af2225fb4671939cd7"
+    },
+    {
+      "collection": "Passenger side guard",
+      "file": "Passenger-side-guard.glb",
+      "parts": 8,
+      "triangles": 1504,
+      "sha256": "5f2f761163e2a5e163dac224b5c9ea561cc7a3f47500f4817ac14c2ff68d6c16"
+    },
+    {
+      "collection": "Passenger upholstery",
+      "file": "Passenger-upholstery.glb",
+      "parts": 28,
+      "triangles": 5172,
+      "sha256": "86fb99591ef96892f89b68706a18496b700aaebc44c7f220f5ce614c6f83c68e"
+    },
+    {
+      "collection": "Wheels and running gear",
+      "file": "Wheels-and-running-gear.glb",
+      "parts": 59,
+      "triangles": 14888,
+      "sha256": "29da02b41312ec9f767910ac49fa62ec0bd921bd66a3e8e5c2959e66a948c396"
+    }
+  ],
+  "output_sha256": "801481535d9c0833fa55260a2ddc4b4a31b93d7a476f12f7071536d7a91b4cee",
+  "axes_gltf": "+X forward, +Y up, +Z right, metres",
+  "part_exports": "Assembled vehicle-space coordinates. Source rig pieces and original pivots retained in original.",
+  "material_work": "Original maps are retained where present. Finish maps for new pieces use manually positioned brush marks rendered to embedded PBR base-color textures."
+}

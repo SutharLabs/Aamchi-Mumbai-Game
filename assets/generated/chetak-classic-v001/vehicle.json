@@ -1,0 +1,595 @@
+{
+  "schema": 1,
+  "id": "chetak-classic-v001",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "4ba0dca0adf64dd889f553f4a847c7c7",
+  "source": "https://sketchfab.com/3d-models/scooter-chetak-old-4ba0dca0adf64dd889f553f4a847c7c7",
+  "creator": "Amal.Kumar",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "480b186aca5a1fcf87178f104706799bc3c2a203dcbb0d80dbf42457112e65c5",
+  "source_geometry_reused": false,
+  "visual_target": "1996-style Indian-market petrol Chetak 12V Electronic two-stroke, with period rear spare carrier",
+  "visual_references": {
+    "owner_photo_1996": "https://commons.wikimedia.org/wiki/File:Bajaj_Chetak_1996_2_stroke.jpg",
+    "bajaj_heritage": "https://www.chetak.com/our-presence",
+    "factory_parts_catalog_later_four_stroke": "https://africanbikersworld.com/manuals/bajaj/assets/files/Bajaj_Chetak-SparePartsCatalogRevDec2004.pdf",
+    "two_stroke_mechanical_study": "https://dsource.in/dcontent/idc-archive/assets/projects/doc/rishi-soman-p2-report.pdf#page=24"
+  },
+  "bounds_m": {
+    "min": [
+      -0.92175,
+      0.0,
+      -0.344159
+    ],
+    "max": [
+      0.831,
+      1.304315,
+      0.344159
+    ]
+  },
+  "dimensions_m": {
+    "length": 1.75275,
+    "height": 1.304315,
+    "width": 0.688318
+  },
+  "wheelbase_m": 1.23,
+  "parts": {
+    "SpeedometerNeedle": {
+      "file": "SpeedometerNeedle.glb",
+      "sha256": "ac5054a287c7ee88e338c637e23ad45d17dff52730b7815c5f9fbee829f22dcc",
+      "bytes": 3540,
+      "triangles": 24,
+      "surfaces": 1
+    },
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "f316d3bf7cba0f63ddb545b1c8c416bfeb5d65a458619a6360b85e0e7c417f78",
+      "bytes": 905536,
+      "triangles": 17758,
+      "surfaces": 7,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null
+    },
+    "Fork": {
+      "file": "Fork.glb",
+      "sha256": "782736b94a6244739d4135239bc3676a40770945d06e4828ec31cd5bdee1a9b6",
+      "bytes": 486228,
+      "triangles": 8068,
+      "surfaces": 5,
+      "pivot_gltf_m": [
+        0.385,
+        0.92,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        38.5,
+        -0.0,
+        92.0
+      ],
+      "parent": "Body"
+    },
+    "FrontWheel": {
+      "file": "FrontWheel.glb",
+      "sha256": "fcd379890cdf504c8cd330adb5faece63745d4b2e5bf3cfad7a56afd529347d9",
+      "bytes": 603948,
+      "triangles": 17592,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        0.615,
+        0.216,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        61.5,
+        -0.0,
+        21.6
+      ],
+      "parent": "Fork",
+      "radius_m": 0.216,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearWheel": {
+      "file": "RearWheel.glb",
+      "sha256": "28af6c25e69ca1f08bf65f421bd699e4a5a865d1007320214278e453ea69fe35",
+      "bytes": 603944,
+      "triangles": 17592,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        -0.615,
+        0.216,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        -61.5,
+        -0.0,
+        21.6
+      ],
+      "parent": "Engine",
+      "radius_m": 0.216,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "Headlamp": {
+      "file": "Headlamp.glb",
+      "sha256": "c52967768c67516b15b118d4a7ac3da9232a0626763e339d4c4dc5fa9372374c",
+      "bytes": 163444,
+      "triangles": 2980,
+      "surfaces": 6,
+      "pivot_gltf_m": [
+        0.444,
+        1.07,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        44.400001,
+        -0.0,
+        107.000005
+      ],
+      "parent": "Fork"
+    },
+    "Mirror": {
+      "file": "Mirror.glb",
+      "sha256": "d6246782cd242e03061d99f0d99db1ed9da6d4a3432a6b73e13e2083c43aa9aa",
+      "bytes": 56136,
+      "triangles": 1088,
+      "surfaces": 3,
+      "pivot_gltf_m": [
+        0.273,
+        1.263,
+        0.263
+      ],
+      "pivot_unreal_cm": [
+        27.3,
+        26.300001,
+        126.300001
+      ],
+      "parent": "Fork"
+    },
+    "FrontFender": {
+      "file": "FrontFender.glb",
+      "sha256": "8e72cf79669d789dbe23344483aad2c51e4568dd8e682255be307c4a04ce3e4b",
+      "bytes": 61520,
+      "triangles": 1488,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        0.615,
+        0.216,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        61.5,
+        -0.0,
+        21.6
+      ],
+      "parent": "Fork"
+    },
+    "LeftCowl": {
+      "file": "LeftCowl.glb",
+      "sha256": "2bbb611a1be9fef6992ead07cf89d152913726c99ace746e16cf1a6d8da360fa",
+      "bytes": 111060,
+      "triangles": 2188,
+      "surfaces": 3,
+      "pivot_gltf_m": [
+        -0.31,
+        0.54,
+        -0.16
+      ],
+      "pivot_unreal_cm": [
+        -31.0,
+        -16.0,
+        54.0
+      ],
+      "parent": "Body"
+    },
+    "RightCowl": {
+      "file": "RightCowl.glb",
+      "sha256": "fdc542193966e64fc391e8e0b63b6d16931e3ccc5edfc878bd8d1e3461647e59",
+      "bytes": 154944,
+      "triangles": 2976,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        -0.31,
+        0.54,
+        0.16
+      ],
+      "pivot_unreal_cm": [
+        -31.0,
+        16.0,
+        54.0
+      ],
+      "parent": "Body"
+    },
+    "RiderSaddle": {
+      "file": "RiderSaddle.glb",
+      "sha256": "2f8546886b20f308eb227f26e177fd87bc7b828e2dd2fc816c13b67c1cb3121b",
+      "bytes": 83936,
+      "triangles": 1928,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        -0.158,
+        0.77,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        -15.8,
+        -0.0,
+        77.0
+      ],
+      "parent": "Body"
+    },
+    "PillionSeat": {
+      "file": "PillionSeat.glb",
+      "sha256": "3e63054c78e20e3922c2a90ffe226bf0f13e40b3f64522a0b1fe14405fdce667",
+      "bytes": 72272,
+      "triangles": 1664,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        -0.69,
+        0.76,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        -69.0,
+        -0.0,
+        76.0
+      ],
+      "parent": "Body"
+    },
+    "FuelCap": {
+      "file": "FuelCap.glb",
+      "sha256": "642f52761702572149f5023b8a5494f3bc97a676b811e183fe3b388e912d6e23",
+      "bytes": 5292,
+      "triangles": 60,
+      "surfaces": 1,
+      "pivot_gltf_m": [
+        -0.417,
+        0.792,
+        0
+      ],
+      "pivot_unreal_cm": [
+        -41.7,
+        0,
+        79.2
+      ],
+      "parent": "Body"
+    },
+    "CenterStand": {
+      "file": "CenterStand.glb",
+      "sha256": "3aab15701ed3e64107492419073f29f893774ebc2b82df60a5684b14285eb18b",
+      "bytes": 36732,
+      "triangles": 576,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        -0.067,
+        0.238,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        -6.7,
+        -0.0,
+        23.8
+      ],
+      "parent": "Body"
+    },
+    "RearSpare": {
+      "file": "RearSpare.glb",
+      "sha256": "3be74dd01cd6253ef3a187aeeb3af157b5df479a7947b00b1464fd98edc2ad06",
+      "bytes": 420532,
+      "triangles": 12656,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        -0.811,
+        0.661,
+        0
+      ],
+      "pivot_unreal_cm": [
+        -81.1,
+        0,
+        66.1
+      ],
+      "parent": "Body"
+    },
+    "Engine": {
+      "file": "Engine.glb",
+      "sha256": "66c6c8927aae4546b0bee57f807f1b970159fb8110539e831c616c3e19874a8c",
+      "bytes": 126972,
+      "triangles": 1984,
+      "surfaces": 3,
+      "pivot_gltf_m": [
+        -0.385,
+        0.253,
+        0.103
+      ],
+      "pivot_unreal_cm": [
+        -38.5,
+        10.3,
+        25.3
+      ],
+      "parent": "Body"
+    },
+    "Kickstarter": {
+      "file": "Kickstarter.glb",
+      "sha256": "56226f93ce55d8dbffe2dacc47ce9a6605e5477819ef04be35bf6055e2bff528",
+      "bytes": 42308,
+      "triangles": 640,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        -0.627,
+        0.246,
+        0.185
+      ],
+      "pivot_unreal_cm": [
+        -62.7,
+        18.5,
+        24.6
+      ],
+      "parent": "Engine"
+    },
+    "Exhaust": {
+      "file": "Exhaust.glb",
+      "sha256": "cfb4bbb63e53267c35a0499a14bc6df4dd36ba483d3d8fcbe150e80b6a56185e",
+      "bytes": 141280,
+      "triangles": 2548,
+      "surfaces": 2,
+      "pivot_gltf_m": [
+        -0.427,
+        0.235,
+        0.172
+      ],
+      "pivot_unreal_cm": [
+        -42.7,
+        17.2,
+        23.5
+      ],
+      "parent": "Engine"
+    },
+    "TailLamp": {
+      "file": "TailLamp.glb",
+      "sha256": "040a6e1fefc2e59e65ecb4a057f3c4ca897a87fed077cd55646017dcafcdb864",
+      "bytes": 64176,
+      "triangles": 1180,
+      "surfaces": 4,
+      "pivot_gltf_m": [
+        -0.81,
+        0.41,
+        0
+      ],
+      "pivot_unreal_cm": [
+        -81.0,
+        0,
+        41.0
+      ],
+      "parent": "Body"
+    }
+  },
+  "grips_unreal_cm": {
+    "left": [
+      26.4,
+      -27.5,
+      105.9
+    ],
+    "right": [
+      26.4,
+      27.5,
+      105.9
+    ]
+  },
+  "seat_unreal_cm": [
+    -24.5,
+    -0.0,
+    84.7
+  ],
+  "driver_hip_unreal_cm": [
+    -24.5,
+    -0.0,
+    93.8
+  ],
+  "driver_right_grip_unreal_cm": [
+    26.7,
+    28.2,
+    106.0
+  ],
+  "driver_right_grip_inward_unreal": [
+    0,
+    -1,
+    0
+  ],
+  "footboards_unreal_cm": {
+    "left": [
+      8.0,
+      -13.0,
+      30.1
+    ],
+    "right": [
+      8.0,
+      13.0,
+      30.1
+    ]
+  },
+  "steering_limit_deg_preview": 26,
+  "steering_axis_gltf": [
+    -0.309017,
+    0.951057,
+    0
+  ],
+  "steering_axis_unreal": [
+    -0.309017,
+    0,
+    0.951057
+  ],
+  "optics": {
+    "headlamp_offset_cm": [
+      3.1,
+      0.0,
+      0.0
+    ],
+    "reflector_slot": "Chetak_HeadlampReflector",
+    "tail_slot": "Chetak_TailStopLens",
+    "mirror": {
+      "slot": "Chetak_MirrorLens",
+      "center_fork_unreal_cm": [
+        0,
+        0,
+        0
+      ],
+      "normal_fork_unreal": [
+        -0.949204,
+        -0.149572,
+        0.276839
+      ]
+    }
+  },
+  "physics": {
+    "dry_mass_kg": 99.0,
+    "curb_fuel_fraction": 0.9,
+    "fuel_capacity_l": 6.0,
+    "fuel_density_kg_per_l": 0.745,
+    "low_fuel_l": 1.4,
+    "rider_mass_kg": 75.0,
+    "dry_center_unreal_cm": [
+      -14.0,
+      2.5,
+      49.0
+    ],
+    "fuel_center_empty_unreal_cm": [
+      -44.0,
+      0.0,
+      68.0
+    ],
+    "fuel_center_full_unreal_cm": [
+      -44.0,
+      0.0,
+      73.0
+    ],
+    "rider_center_unreal_cm": [
+      -13.0,
+      0.0,
+      108.0
+    ],
+    "front_brake_share": 0.59,
+    "has_front_abs": false,
+    "has_rear_abs": false,
+    "city_km_per_l": 42.0,
+    "idle_l_per_hour": 0.3
+  },
+  "powertrain": {
+    "rated_power_w": 5500.0,
+    "rated_power_rpm": 5500.0,
+    "peak_torque_nm": 10.8,
+    "peak_torque_rpm": 3500.0,
+    "gear_ratios": [
+      15.381,
+      10.462,
+      7.238,
+      5.397
+    ]
+  },
+  "instruments": {
+    "max_speed_kph": 120.0,
+    "needle_axis_unreal": [
+      -0.233373,
+      -0.0,
+      0.972387
+    ],
+    "needle_sweep_degrees_unreal": -200.0,
+    "odometer_normal_unreal": [
+      -0.233373,
+      -0.0,
+      0.972387
+    ],
+    "odometer_up_unreal": [
+      0.972387,
+      -0.0,
+      0.233373
+    ],
+    "odometer_digit_spacing_m": 0.0045,
+    "odometer_glyph_height_m": 0.005,
+    "odometer_digit_count": 5,
+    "odometer_units_per_kilometre": 1,
+    "odometer_ink_rgb": [
+      0.82,
+      0.78,
+      0.64
+    ],
+    "needle_center_fork_unreal_cm": [
+      -8.399999,
+      -0.0,
+      21.623999
+    ],
+    "odometer_center_fork_unreal_cm": [
+      -7.9,
+      -0.0,
+      21.533996
+    ]
+  },
+  "notes": [
+    "Round headlamp, cast steering wings, sprung split seats and fixed apron indicators follow the photographed 1996-style two-stroke. The upright rear spare is the game vehicle's period accessory.",
+    "Reference scan pavement, textures and geometry do not appear in the new mesh. All parts, finishes and hardware were constructed for gameplay.",
+    "The antique finish uses authored panel-local pigment, chip, road dirt and contact strokes with embedded albedo, roughness/metallic and normal maps.",
+    "The 1.23 m wheelbase, 216 mm tire radius and 18-degree steering axis are gameplay geometry estimates. The later four-stroke parts catalogue corroborates shared assembly construction and wheel hardware.",
+    "The four ratios are a 2T repair-donor estimate. Centers of mass, city mileage and idle fuel flow are calibrated estimates.",
+    "Removable modules have independent local pivots. Their material slots reference the shared textures in Chetak.glb.",
+    "The silencer uses the flanged Classic configuration with a short crankcase tab, a forward-running return pipe and a left rearward outlet. Routing follows period installed photos, with dimensions fitted to the existing game chassis.",
+    "The kickstarter is an independent crankcase-mounted module with a lateral shaft and a Blender stroke control.",
+    "The tailpipe follows the archival scan's leftward offset, with a smooth shoulder bend and a 24-sided thin open rim.",
+    "Steering and rolling offsets are assembly-relative. For front wheel attachment, subtract Fork pivot from FrontWheel pivot first.",
+    "Center stand and kick lever are in riding positions. Use simplified vehicle collision in engine. LODs may be produced by the native importer."
+  ],
+  "service_parts": [
+    "Headlamp",
+    "Mirror",
+    "FrontFender",
+    "LeftCowl",
+    "RightCowl",
+    "RiderSaddle",
+    "PillionSeat",
+    "FuelCap",
+    "CenterStand",
+    "RearSpare",
+    "Engine",
+    "Kickstarter",
+    "Exhaust",
+    "TailLamp"
+  ],
+  "whole": {
+    "file": "Chetak.glb",
+    "sha256": "4076506aef48660cb69ae66fdf3ca57d01fd058c381d510ed2c66f3776479df0",
+    "bytes": 14948368,
+    "triangles": 94990,
+    "surfaces": 19,
+    "reviewed_finish_slots": [
+      "Chetak_Antique_Petrol_Enamel",
+      "Chetak_Antique_Rubber",
+      "Chetak_Antique_Metal",
+      "Chetak_Antique_Exhaust",
+      "Chetak_Antique_Tire",
+      "Chetak_Antique_Wheel_Metal",
+      "Chetak_Antique_Vinyl",
+      "Chetak_Antique_Mat"
+    ],
+    "embedded_images": 3
+  }
+}

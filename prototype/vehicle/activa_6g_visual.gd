@@ -2,11 +2,16 @@ extends Node3D
 ## Maps the authored +X-forward Activa skeleton into the game's -Z vehicle frame.
 
 const MODEL := preload("res://vehicle/models/activa_6g.glb")
-const STEERING_LOCK := deg_to_rad(30.0)
-const STEERING_AXIS := Vector3(-0.4617486132, 0.8870108332, 0.0)
-const GRIP_CENTER := Vector3(0.288, 1.027, 0.279)
+const TwoWheelerInstruments := preload("res://vehicle/two_wheeler_instruments.gd")
+const Drive := preload("res://vehicle/activa_6g_dynamics.gd")
+const STEERING_AXIS := Vector3(-sin(Drive.CASTER), cos(Drive.CASTER), 0.0)
+const LEGACY_GRIP_CENTER := Vector3(0.288, 1.027, 0.279)
 const WHEEL_AXIS := Vector3.FORWARD
 
+var ride_instruments: TwoWheelerInstruments
+var _instrument_data: Dictionary
+var _grip_center := LEGACY_GRIP_CENTER
+var _grip_inward := Vector3.ZERO
 var _model: Node3D
 var _rig: Skeleton3D
 var _steer := -1
@@ -22,7 +27,12 @@ var _steer_pivot := Vector3(0.24650383, 0.875, 0.0)
 var _steer_angle := 0.0
 
 
-func _init() -> void:
+func _init(instruments := {}, grip_center: Variant = null, grip_inward: Variant = null) -> void:
+	_instrument_data = instruments
+	if grip_center is Array and grip_center.size() == 3:
+		_grip_center = Vector3(float(grip_center[0]), float(grip_center[1]), float(grip_center[2]))
+	if grip_inward is Array and grip_inward.size() == 3:
+		_grip_inward = Vector3(float(grip_inward[0]), float(grip_inward[1]), float(grip_inward[2])).normalized()
 	name = "Activa6GVisual"
 	_model = MODEL.instantiate() as Node3D
 	_model.rotation.y = PI / 2.0
@@ -54,11 +64,24 @@ func _ready() -> void:
 		(player as AnimationPlayer).stop()
 		(player as AnimationPlayer).active = false
 
+	if not _instrument_data.is_empty():
+		var attachment := BoneAttachment3D.new()
+		attachment.name = "InstrumentSteeringAttachment"
+		attachment.bone_name = "Steer"
+		_rig.add_child(attachment)
+		var cluster := Node3D.new()
+		cluster.name = "InstrumentArtFrame"
+		attachment.add_child(cluster)
+		var rest_in_art := _model.global_transform.affine_inverse() * _rig.global_transform * steer_rest
+		cluster.transform = rest_in_art.affine_inverse()
+		ride_instruments = TwoWheelerInstruments.new(cluster, _instrument_data)
+		add_child(ride_instruments)
+
 
 func set_pose(steering_radians: float, front_roll_radians: float, rear_roll_radians: float) -> void:
 	if not is_instance_valid(_rig):
 		return
-	_steer_angle = -clampf(steering_radians, -STEERING_LOCK, STEERING_LOCK)
+	_steer_angle = -clampf(steering_radians, -Drive.STEERING_LOCK, Drive.STEERING_LOCK)
 	_rig.set_bone_pose_rotation(_steer, _steer_rest * Quaternion(_steer_axis_local, _steer_angle))
 	_rig.set_bone_pose_rotation(_front, _front_rest * Quaternion(_front_axis_local, front_roll_radians))
 	_rig.set_bone_pose_rotation(_rear, _rear_rest * Quaternion(_rear_axis_local, rear_roll_radians))
@@ -71,9 +94,12 @@ func reset_motion() -> void:
 ## Returns a grip contact and its orientation in the parent lean pivot's space.
 func grip_transform(side: float) -> Transform3D:
 	var steer_basis := Basis(STEERING_AXIS, _steer_angle)
-	var grip := Vector3(GRIP_CENTER.x, GRIP_CENTER.y, side * GRIP_CENTER.z)
+	var grip := Vector3(_grip_center.x, _grip_center.y, side * _grip_center.z)
 	var moved_grip := _steer_pivot + steer_basis * (grip - _steer_pivot)
-	# Include the authored orientation for position. At rest the returned basis
-	# is the game's vehicle frame so rider bones still face local -Z.
 	var mount: Transform3D = _model.transform
-	return transform * Transform3D(mount.basis * steer_basis * mount.basis.inverse(), mount * moved_grip)
+	var hand_orientation := mount.basis * steer_basis * mount.basis.inverse()
+	if not _grip_inward.is_zero_approx():
+		var inward := Vector3(_grip_inward.x, _grip_inward.y, side * _grip_inward.z)
+		var forward := (Vector3.RIGHT - inward * inward.dot(Vector3.RIGHT)).normalized()
+		hand_orientation = Basis.looking_at(mount.basis * steer_basis * forward, mount.basis * steer_basis * Vector3.UP)
+	return transform * Transform3D(hand_orientation, mount * moved_grip)

@@ -1,0 +1,2346 @@
+{
+  "model": "classic-double",
+  "geometry_changed": false,
+  "before": {
+    "tested_mounts": 97,
+    "unmeasured": [],
+    "unsupported": [],
+    "mounts": [
+      {
+        "name": "Deck 0.78 bench -2.19 1.160 -0.214",
+        "position_m": [
+          2.404,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 1.160 0.190",
+        "position_m": [
+          2.0,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 0.650 -0.214",
+        "position_m": [
+          2.404,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 0.650 0.190",
+        "position_m": [
+          2.0,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 -0.545 -0.214",
+        "position_m": [
+          2.404,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 -0.545 0.190",
+        "position_m": [
+          2.0,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 -1.137 -0.214",
+        "position_m": [
+          2.404,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 -1.137 0.190",
+        "position_m": [
+          2.0,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 1.160 -0.214",
+        "position_m": [
+          1.494,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 1.160 0.190",
+        "position_m": [
+          1.09,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 0.650 -0.214",
+        "position_m": [
+          1.494,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 0.650 0.190",
+        "position_m": [
+          1.09,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 -0.545 -0.214",
+        "position_m": [
+          1.494,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 -0.545 0.190",
+        "position_m": [
+          1.09,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 -1.137 -0.214",
+        "position_m": [
+          1.494,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 -1.137 0.190",
+        "position_m": [
+          1.09,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 1.160 -0.214",
+        "position_m": [
+          0.584,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 1.160 0.190",
+        "position_m": [
+          0.18,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 0.650 -0.214",
+        "position_m": [
+          0.584,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 0.650 0.190",
+        "position_m": [
+          0.18,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 -0.545 -0.214",
+        "position_m": [
+          0.584,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 -0.545 0.190",
+        "position_m": [
+          0.18,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 -1.137 -0.214",
+        "position_m": [
+          0.584,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 -1.137 0.190",
+        "position_m": [
+          0.18,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 1.160 -0.214",
+        "position_m": [
+          -0.32600000000000007,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 1.160 0.190",
+        "position_m": [
+          -0.73,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 0.650 -0.214",
+        "position_m": [
+          -0.32600000000000007,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 0.650 0.190",
+        "position_m": [
+          -0.73,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 -0.545 -0.214",
+        "position_m": [
+          -0.32600000000000007,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 -0.545 0.190",
+        "position_m": [
+          -0.73,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 -1.137 -0.214",
+        "position_m": [
+          -0.32600000000000007,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 -1.137 0.190",
+        "position_m": [
+          -0.73,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 1.45 1.160 -0.214",
+        "position_m": [
+          -1.236,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 1.45 1.160 0.190",
+        "position_m": [
+          -1.64,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 1.45 0.650 -0.214",
+        "position_m": [
+          -1.236,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 1.45 0.650 0.190",
+        "position_m": [
+          -1.64,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 2.36 1.160 -0.214",
+        "position_m": [
+          -2.146,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 2.36 1.160 0.190",
+        "position_m": [
+          -2.55,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 2.36 0.650 -0.214",
+        "position_m": [
+          -2.146,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 2.36 0.650 0.190",
+        "position_m": [
+          -2.55,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 1.167 -0.214",
+        "position_m": [
+          3.9939999999999998,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 1.167 0.190",
+        "position_m": [
+          3.59,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 0.575 -0.214",
+        "position_m": [
+          3.9939999999999998,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 0.575 0.190",
+        "position_m": [
+          3.59,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 -0.575 -0.214",
+        "position_m": [
+          3.9939999999999998,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 -0.575 0.190",
+        "position_m": [
+          3.59,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 -1.167 -0.214",
+        "position_m": [
+          3.9939999999999998,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 -1.167 0.190",
+        "position_m": [
+          3.59,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 1.167 -0.214",
+        "position_m": [
+          3.124,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 1.167 0.190",
+        "position_m": [
+          2.72,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 0.575 -0.214",
+        "position_m": [
+          3.124,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 0.575 0.190",
+        "position_m": [
+          2.72,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 -0.575 -0.214",
+        "position_m": [
+          3.124,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 -0.575 0.190",
+        "position_m": [
+          2.72,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 -1.167 -0.214",
+        "position_m": [
+          3.124,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 -1.167 0.190",
+        "position_m": [
+          2.72,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 1.167 -0.214",
+        "position_m": [
+          2.264,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 1.167 0.190",
+        "position_m": [
+          1.8599999999999999,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 0.575 -0.214",
+        "position_m": [
+          2.264,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 0.575 0.190",
+        "position_m": [
+          1.8599999999999999,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 -0.575 -0.214",
+        "position_m": [
+          2.264,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 -0.575 0.190",
+        "position_m": [
+          1.8599999999999999,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 -1.167 -0.214",
+        "position_m": [
+          2.264,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 -1.167 0.190",
+        "position_m": [
+          1.8599999999999999,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 1.167 -0.214",
+        "position_m": [
+          1.394,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 1.167 0.190",
+        "position_m": [
+          0.99,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 0.575 -0.214",
+        "position_m": [
+          1.394,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 0.575 0.190",
+        "position_m": [
+          0.99,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 -0.575 -0.214",
+        "position_m": [
+          1.394,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 -0.575 0.190",
+        "position_m": [
+          0.99,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 -1.167 -0.214",
+        "position_m": [
+          1.394,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 -1.167 0.190",
+        "position_m": [
+          0.99,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 1.167 -0.214",
+        "position_m": [
+          0.524,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 1.167 0.190",
+        "position_m": [
+          0.12,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 0.575 -0.214",
+        "position_m": [
+          0.524,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 0.575 0.190",
+        "position_m": [
+          0.12,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 -0.575 -0.214",
+        "position_m": [
+          0.524,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 -0.575 0.190",
+        "position_m": [
+          0.12,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 -1.167 -0.214",
+        "position_m": [
+          0.524,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 -1.167 0.190",
+        "position_m": [
+          0.12,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 0.56 1.167 -0.214",
+        "position_m": [
+          -0.3460000000000001,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 0.56 1.167 0.190",
+        "position_m": [
+          -0.75,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 0.56 0.575 -0.214",
+        "position_m": [
+          -0.3460000000000001,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 0.56 0.575 0.190",
+        "position_m": [
+          -0.75,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 1.43 1.167 -0.214",
+        "position_m": [
+          -1.216,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 1.43 1.167 0.190",
+        "position_m": [
+          -1.6199999999999999,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 1.43 0.575 -0.214",
+        "position_m": [
+          -1.216,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 1.43 0.575 0.190",
+        "position_m": [
+          -1.6199999999999999,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 2.3 1.167 -0.214",
+        "position_m": [
+          -2.086,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 2.3 1.167 0.190",
+        "position_m": [
+          -2.4899999999999998,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 2.3 0.575 -0.214",
+        "position_m": [
+          -2.086,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 2.3 0.575 0.190",
+        "position_m": [
+          -2.4899999999999998,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 3.17 1.167 -0.214",
+        "position_m": [
+          -2.956,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 3.17 1.167 0.190",
+        "position_m": [
+          -3.36,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 3.17 0.575 -0.214",
+        "position_m": [
+          -2.956,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 3.17 0.575 0.190",
+        "position_m": [
+          -3.36,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Double-decker driver's pedestal",
+        "position_m": [
+          3.36,
+          -0.61,
+          0.784
+        ],
+        "deck_m": 0.78,
+        "driver": true,
+        "support_top_m": 0.784,
+        "gap_mm": 0.0
+      }
+    ]
+  },
+  "after": {
+    "tested_mounts": 97,
+    "unmeasured": [],
+    "unsupported": [],
+    "mounts": [
+      {
+        "name": "Deck 0.78 bench -2.19 1.160 -0.214",
+        "position_m": [
+          2.404,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 1.160 0.190",
+        "position_m": [
+          2.0,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 0.650 -0.214",
+        "position_m": [
+          2.404,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 0.650 0.190",
+        "position_m": [
+          2.0,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 -0.545 -0.214",
+        "position_m": [
+          2.404,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 -0.545 0.190",
+        "position_m": [
+          2.0,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 -1.137 -0.214",
+        "position_m": [
+          2.404,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -2.19 -1.137 0.190",
+        "position_m": [
+          2.0,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 1.160 -0.214",
+        "position_m": [
+          1.494,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 1.160 0.190",
+        "position_m": [
+          1.09,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 0.650 -0.214",
+        "position_m": [
+          1.494,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 0.650 0.190",
+        "position_m": [
+          1.09,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 -0.545 -0.214",
+        "position_m": [
+          1.494,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 -0.545 0.190",
+        "position_m": [
+          1.09,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 -1.137 -0.214",
+        "position_m": [
+          1.494,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -1.28 -1.137 0.190",
+        "position_m": [
+          1.09,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 1.160 -0.214",
+        "position_m": [
+          0.584,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 1.160 0.190",
+        "position_m": [
+          0.18,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 0.650 -0.214",
+        "position_m": [
+          0.584,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 0.650 0.190",
+        "position_m": [
+          0.18,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 -0.545 -0.214",
+        "position_m": [
+          0.584,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 -0.545 0.190",
+        "position_m": [
+          0.18,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 -1.137 -0.214",
+        "position_m": [
+          0.584,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench -0.37 -1.137 0.190",
+        "position_m": [
+          0.18,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 1.160 -0.214",
+        "position_m": [
+          -0.32600000000000007,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 1.160 0.190",
+        "position_m": [
+          -0.73,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 0.650 -0.214",
+        "position_m": [
+          -0.32600000000000007,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 0.650 0.190",
+        "position_m": [
+          -0.73,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 -0.545 -0.214",
+        "position_m": [
+          -0.32600000000000007,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 -0.545 0.190",
+        "position_m": [
+          -0.73,
+          -0.5449999999999999,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 -1.137 -0.214",
+        "position_m": [
+          -0.32600000000000007,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 0.54 -1.137 0.190",
+        "position_m": [
+          -0.73,
+          -1.137,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 1.45 1.160 -0.214",
+        "position_m": [
+          -1.236,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 1.45 1.160 0.190",
+        "position_m": [
+          -1.64,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 1.45 0.650 -0.214",
+        "position_m": [
+          -1.236,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 1.45 0.650 0.190",
+        "position_m": [
+          -1.64,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 2.36 1.160 -0.214",
+        "position_m": [
+          -2.146,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 2.36 1.160 0.190",
+        "position_m": [
+          -2.55,
+          1.15956,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.799,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 0.78 bench 2.36 0.650 -0.214",
+        "position_m": [
+          -2.146,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 0.78 bench 2.36 0.650 0.190",
+        "position_m": [
+          -2.55,
+          0.65044,
+          0.78
+        ],
+        "deck_m": 0.78,
+        "driver": false,
+        "support_top_m": 0.78,
+        "gap_mm": 0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 1.167 -0.214",
+        "position_m": [
+          3.9939999999999998,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 1.167 0.190",
+        "position_m": [
+          3.59,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 0.575 -0.214",
+        "position_m": [
+          3.9939999999999998,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 0.575 0.190",
+        "position_m": [
+          3.59,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 -0.575 -0.214",
+        "position_m": [
+          3.9939999999999998,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 -0.575 0.190",
+        "position_m": [
+          3.59,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 -1.167 -0.214",
+        "position_m": [
+          3.9939999999999998,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -3.78 -1.167 0.190",
+        "position_m": [
+          3.59,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 1.167 -0.214",
+        "position_m": [
+          3.124,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 1.167 0.190",
+        "position_m": [
+          2.72,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 0.575 -0.214",
+        "position_m": [
+          3.124,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 0.575 0.190",
+        "position_m": [
+          2.72,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 -0.575 -0.214",
+        "position_m": [
+          3.124,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 -0.575 0.190",
+        "position_m": [
+          2.72,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 -1.167 -0.214",
+        "position_m": [
+          3.124,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.91 -1.167 0.190",
+        "position_m": [
+          2.72,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 1.167 -0.214",
+        "position_m": [
+          2.264,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 1.167 0.190",
+        "position_m": [
+          1.8599999999999999,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 0.575 -0.214",
+        "position_m": [
+          2.264,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 0.575 0.190",
+        "position_m": [
+          1.8599999999999999,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 -0.575 -0.214",
+        "position_m": [
+          2.264,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 -0.575 0.190",
+        "position_m": [
+          1.8599999999999999,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 -1.167 -0.214",
+        "position_m": [
+          2.264,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -2.05 -1.167 0.190",
+        "position_m": [
+          1.8599999999999999,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 1.167 -0.214",
+        "position_m": [
+          1.394,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 1.167 0.190",
+        "position_m": [
+          0.99,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 0.575 -0.214",
+        "position_m": [
+          1.394,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 0.575 0.190",
+        "position_m": [
+          0.99,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 -0.575 -0.214",
+        "position_m": [
+          1.394,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 -0.575 0.190",
+        "position_m": [
+          0.99,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 -1.167 -0.214",
+        "position_m": [
+          1.394,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -1.18 -1.167 0.190",
+        "position_m": [
+          0.99,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 1.167 -0.214",
+        "position_m": [
+          0.524,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 1.167 0.190",
+        "position_m": [
+          0.12,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 0.575 -0.214",
+        "position_m": [
+          0.524,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 0.575 0.190",
+        "position_m": [
+          0.12,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 -0.575 -0.214",
+        "position_m": [
+          0.524,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 -0.575 0.190",
+        "position_m": [
+          0.12,
+          -0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 -1.167 -0.214",
+        "position_m": [
+          0.524,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench -0.31 -1.167 0.190",
+        "position_m": [
+          0.12,
+          -1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 0.56 1.167 -0.214",
+        "position_m": [
+          -0.3460000000000001,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 0.56 1.167 0.190",
+        "position_m": [
+          -0.75,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 0.56 0.575 -0.214",
+        "position_m": [
+          -0.3460000000000001,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 0.56 0.575 0.190",
+        "position_m": [
+          -0.75,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 1.43 1.167 -0.214",
+        "position_m": [
+          -1.216,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 1.43 1.167 0.190",
+        "position_m": [
+          -1.6199999999999999,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 1.43 0.575 -0.214",
+        "position_m": [
+          -1.216,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 1.43 0.575 0.190",
+        "position_m": [
+          -1.6199999999999999,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 2.3 1.167 -0.214",
+        "position_m": [
+          -2.086,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 2.3 1.167 0.190",
+        "position_m": [
+          -2.4899999999999998,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 2.3 0.575 -0.214",
+        "position_m": [
+          -2.086,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 2.3 0.575 0.190",
+        "position_m": [
+          -2.4899999999999998,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 3.17 1.167 -0.214",
+        "position_m": [
+          -2.956,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 3.17 1.167 0.190",
+        "position_m": [
+          -3.36,
+          1.167,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.789,
+        "gap_mm": -19.0
+      },
+      {
+        "name": "Deck 2.77 bench 3.17 0.575 -0.214",
+        "position_m": [
+          -2.956,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Deck 2.77 bench 3.17 0.575 0.190",
+        "position_m": [
+          -3.36,
+          0.575,
+          2.77
+        ],
+        "deck_m": 2.77,
+        "driver": false,
+        "support_top_m": 2.77,
+        "gap_mm": -0.0
+      },
+      {
+        "name": "Double-decker driver's pedestal",
+        "position_m": [
+          3.36,
+          -0.61,
+          0.784
+        ],
+        "deck_m": 0.78,
+        "driver": true,
+        "support_top_m": 0.784,
+        "gap_mm": 0.0
+      }
+    ]
+  }
+}

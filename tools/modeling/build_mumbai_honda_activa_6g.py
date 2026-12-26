@@ -12,8 +12,12 @@ from mathutils import Vector
 
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import build_mumbai_premier_padmini_taxi_v2 as common
-from honda_activa_6g_cockpit_paint import paint_cluster
+from honda_activa_6g_cockpit_paint import instrument_profile, paint_cluster
+from honda_activa_6g_geometry import HANDLEBAR_GRIP_ROOT, HANDLEBAR_GRIP_TIP
+from honda_activa_6g_controls import CONTROL_EXITS
+from honda_activa_6g_fork import build_front_fork
 from honda_activa_6g_geometry import build, build_front_mudguard
+from honda_activa_6g_steering_head import build_fixed_steering_head, build_steering_stem
 from honda_activa_6g_paint import atlas_materials, panel_uv
 from mumbai_street_vehicles import Vehicle, point, curve
 from padmini_taxi_surfaces import _material
@@ -28,6 +32,8 @@ CASTER = radians(27.5)
 TRAIL = .072
 NECK_HEIGHT = .875
 STEERING_AXIS = (-sin(CASTER),0,cos(CASTER))
+# Upright front tyre contact-center radius convention for Honda's 1.96 m specification.
+STEERING_LOCK_DEGREES = 44.939558
 SEAT_HINGE = (.006,0,.705)
 
 
@@ -39,6 +45,7 @@ def texture_materials(v, directory):
     atlas_materials(v, directory)
     paint_cluster(v, directory)
     v.finish["plate"]=_material("White private registration plate",(218,215,199),.53)
+    v.finish["gold_badge"] = _material("Warm enamel Activa generation emblem", (173, 99, 53), .34, metallic=.59)
 
 
 def close_fairing_panels(v):
@@ -83,17 +90,39 @@ def wheel(v, label, center, front):
     # Pressed wheel centres use an actual open slot in each aperture, then a rolled edge.
     for side in (-1,1):
         face=[]
-        sections=60
-        for band, radius in enumerate((.057, rim*.51, rim*.59, rim*.685, rim*.76, rim-.007, rim)):
-            y=side*(.030+(.004 if band<5 else 0))
-            round_end = .78 if band in (2, 4) else 1.
-            angles = [((i//10)*10 + 4 + (i%10-4)*round_end if i%10 in (2, 3, 4, 5, 6)
-                       else i) * tau/sections for i in range(sections)]
+        if front:
+            sections = 72
+            radii = (.057, rim*.515, rim*.605, rim*.633, rim*.681,
+                     rim*.729, rim*.757, rim-.007, rim)
+            sector = 12
+            first_slot, last_slot = 4, 8
+            slot_bands = range(2, 6)
+            rounded_rows = {2:.67, 3:.90, 4:1.0, 5:.90, 6:.67}
+            raised_bands = 7
+        else:
+            sections = 60
+            radii = (.057, rim*.51, rim*.59, rim*.685, rim*.76, rim-.007, rim)
+            sector = 10
+            first_slot, last_slot = 2, 6
+            slot_bands = (2, 3)
+            rounded_rows = {2:.78, 4:.78}
+            raised_bands = 5
+        slot_center = (first_slot + last_slot) / 2
+        for band, radius in enumerate(radii):
+            y = side * (.030 + (.004 if band < raised_bands else 0))
+            round_end = rounded_rows.get(band, 1.0)
+            angles = []
+            for i in range(sections):
+                local = i % sector
+                curved = i
+                if first_slot <= local <= last_slot:
+                    curved = (i // sector) * sector + slot_center + (local - slot_center) * round_end
+                angles.append(curved * tau / sections)
             face.append([(x+radius*cos(angle),y,z+radius*sin(angle)) for angle in angles])
         quads=[]
         for ring in range(len(face)-1):
             for i in range(sections):
-                if ring in (2, 3) and i%10 in (2, 3, 4, 5):
+                if ring in slot_bands and first_slot <= i % sector < last_slot:
                     continue
                 j=(i+1)%sections
                 quads.append((ring*sections+i,ring*sections+j,(ring+1)*sections+j,(ring+1)*sections+i))
@@ -107,11 +136,31 @@ def wheel(v, label, center, front):
         annular_profile(v,"Rolled rim flange",(x,y,z),
                         [(-.003,rim-.003),(.003,rim-.003),(.004,rim-.008),(-.003,rim-.008)],
                         "steel",segments=60)
-        v.ring("Brake drum hub",(x,side*.042,z),[(-.013,.057),(.013,.057)],"steel",segments=48)
-        for i in range(3):
-            a=i*tau/3+.22
-            v.ring("Hub retaining hex head",(x+.034*cos(a),side*.056,z+.034*sin(a)),[(-.003,.006),(.003,.006)],
-                   "steel",segments=6)
+        if front:
+            # Rotating drum shell. The actuating plate and axle hardware are mounted on the fork.
+            shoulder = ((.030,.058),(.033,.064),(.036,.067),(.041,.067),(.044,.061),
+                        (.0445,.054),(.043,.042),(.036,.040))
+            if side > 0:
+                # The right side is a continuous silver pressing around the spindle bore.
+                shoulder = (*shoulder[:-1], (.040,.026),(.038,.0115),(.030,.0115),(.029,.044))
+                shoulder = tuple(reversed(shoulder))
+            annular_profile(v, "Front wheel | pressed drum shoulder", center,
+                            [(side * offset, radius) for offset, radius in shoulder],
+                            "steel", segments=48)
+        else:
+            v.ring("Brake drum hub",(x,side*.042,z),[(-.013,.057),(.013,.057)],"steel",segments=48)
+            for i in range(3):
+                a=i*tau/3+.22
+                v.ring("Hub retaining hex head",(x+.034*cos(a),side*.056,z+.034*sin(a)),[(-.003,.006),(.003,.006)],
+                       "steel",segments=6)
+    if front:
+        valve_x = x + (rim - .016) * cos(-.92)
+        valve_z = z + (rim - .016) * sin(-.92)
+        v.ring("Front wheel | tubeless valve collar", (valve_x,.037,valve_z),
+               [(-.002,.0044),(.001,.0044),(.002,.0034)], "trim", segments=12)
+        v.tube("Front wheel | tubeless valve stem and cap",
+               [(valve_x,.038,valve_z), (valve_x-.003,.045,valve_z+.003)],
+               "trim", .0023, smooth=False)
     for i in range(30):
         a=i*tau/30
         # Shallow diagonal sipes are part of the rotating tire.
@@ -123,7 +172,7 @@ def wheel(v, label, center, front):
 
 def running_gear(v):
     v.group="Body"
-    v.tube("Fixed steering head tube",[(axis_x(.715),0,.715),(axis_x(.918),0,.918)],"steel",.026)
+    build_fixed_steering_head(v, axis_x, CASTER)
     v.box("Rear air-cooled engine casting",(-.444,0,.296),(.275,.257,.119),"steel",.031)
     for i in range(6):
         v.box("Cylinder cooling fin",(-.281-i*.017,0,.317),(.007,.141,.064),"steel",.002)
@@ -144,17 +193,17 @@ def running_gear(v):
     v.tube("Transmission | CVT joint at crankcase",outline,"trim",.0022,closed=True)
     for x,z in ((-.754,.245),(-.692,.308),(-.522,.320),(-.376,.307),(-.386,.244),(-.567,.222),(-.677,.216)):
         v.ring("Transmission | recessed perimeter fastener",(x,-.188,z),[(-.003,.0044),(.003,.0044)],"steel",segments=6)
-    v.tube("Period driver's side exhaust header",[(-.299,.094,.310),(-.375,.154,.233),(-.676,.180,.229)],"steel",.019)
-    v.box("Exhaust | right black stamped muffler",(-.591,.177,.248),(.369,.078,.099),"black_satin",.026,tilt=.12)
-    guard=curve([(-.771,.203,.283),(-.735,.209,.295),(-.423,.207,.265),(-.399,.201,.231),
-                 (-.459,.213,.192),(-.688,.213,.207),(-.749,.209,.224)], 2)
+    v.tube("Period driver's side exhaust header",[(-.299,.094,.310),(-.403,.142,.237),(-.663,.174,.234)],"black_satin",.0155)
+    v.box("Exhaust | right black stamped muffler",(-.614,.171,.256),(.311,.073,.095),"black_satin",.023,tilt=-.07)
+    guard=curve([(-.767,.208,.292),(-.695,.213,.299),(-.477,.212,.279),(-.457,.208,.248),
+                 (-.507,.216,.216),(-.685,.216,.210),(-.746,.213,.231)], 2)
     shield=v.panel("Exhaust | molded heat guard",guard,"plastic",smooth=False)
     shell=shield.modifiers.new("Heat guard molded thickness","SOLIDIFY")
     shell.thickness=.010
-    for x,z in ((-.716,.246),(-.613,.238),(-.460,.224)):
-        v.ring("Exhaust | heat guard button-head bolt",(x,.220,z),[(-.003,.0046),(.003,.0046)],"steel",segments=8)
-    v.tube("Exhaust | inset tailpipe outlet",[(-.741,.178,.250),(-.792,.177,.261)],"black_satin",.014,smooth=False)
-    v.box("Intake | rectangular airbox molded cover",(-.475,.137,.332),(.196,.095,.094),"plastic",.016,tilt=-.10)
+    for x,z in ((-.715,.247),(-.530,.245)):
+        v.ring("Exhaust | heat guard button-head bolt",(x,.222,z),[(-.003,.0046),(.003,.0046)],"steel",segments=8)
+    v.tube("Exhaust | inset tailpipe outlet",[(-.744,.179,.251),(-.780,.177,.270)],"black_satin",.013,smooth=False)
+    v.box("Intake | rectangular airbox molded cover",(-.487,.137,.337),(.206,.095,.084),"plastic",.021,tilt=-.12)
     for index in range(5):
         v.box("Intake | ribbed service cap",(-.387-index*.010,.185,.319),(.003,.008,.053),"trim",.001)
     start,end=Vector((-.695,-.104,.271)),Vector((-.536,-.113,.559))
@@ -175,18 +224,101 @@ def running_gear(v):
     v.tube("Stowed center stand foot bar",[(-.422,-.121,.183),(-.422,.121,.183)],"steel",.011,smooth=False)
 
     v.group="Steer"
-    v.tube("Steering shaft into handlebar",[(axis_x(.839),0,.839),(axis_x(.976),0,.976),
-                                            (.238,0,1.002),(.304,0,1.015)],"black_satin",.016)
-    v.box("Slim steering yoke above fork stanchions",(axis_x(.759),0,.759),(.061,.167,.032),"black_satin",.014,tilt=-.30)
-    for side in (-1,1):
-        y=side*.069
-        v.tube("Fork chrome sliding stanchion",[(axis_x(.758),y,.758),(axis_x(.385),y,.385)],"chrome",.013)
-        v.tube("Fork painted lower slider casting",[(axis_x(.469),y,.469),(axis_x(.268),y,.268)],"steel",.023)
-        v.tube("Fork cast offset leading axle foot",[(axis_x(.299),y,.299),(.601,y,.248),(.630,y,.2334)],"steel",.022)
-        v.ring("Front axle spindle bolt",(.630,side*.082,.2334),[(-.006,.012),(.006,.012)],"steel",segments=8)
-        v.ring("Amber fork leg reflector",(axis_x(.423),side*.096,.423),[(-.003,.016),(.003,.016)],"orange",segments=18)
-    v.tube("Front mechanical brake cable",[(.247,.105,1.008),(.370,.098,.772),(.453,.095,.549),(.589,.082,.282)],
-           "trim",.0038)
+    # Fit the cast F-10 bridge below the stationary rider shield at lock.
+    # The clamp slides along the same parallel stanchion axes to this height.
+    crown_height = .722
+    fork_offset = .038
+    build_steering_stem(v, axis_x, CASTER, crown_height, fork_offset)
+    build_front_fork(v, FRONT, axis_x, CASTER, crown_height + .009, fork_offset)
+    front_x, _, front_z = FRONT
+    v.ring("Front axle | right wheel distance collar", (front_x,.048,front_z),
+           [(-.016,.0098),(.010,.0098),(.012,.0108)], "steel", segments=20)
+
+    # The left backing plate and its combo-brake hardware steer with the fork, not the wheel.
+    plate_y = -.0515
+    v.ring("Front brake | stationary die-cast backing plate", (front_x,plate_y,front_z),
+           [(-.006,.054),(-.004,.061),(.003,.061),(.0045,.056)], "steel", segments=36)
+    for angle in (.6, 2.85, 4.7):
+        inboard = (front_x + .023*cos(angle),-.061,front_z + .023*sin(angle))
+        outboard = (front_x + .052*cos(angle),-.060,front_z + .052*sin(angle))
+        v.tube("Front brake | raised reinforcement rib", [inboard,outboard], "steel", .0033, smooth=False)
+    cam = (front_x+.027,-.065,front_z-.008)
+    arm_tip = (front_x+.050,-.073,front_z-.056)
+    v.ring("Front brake | cam boss and dust seal", cam,
+           [(-.004,.009),(.004,.009)], "trim", segments=20)
+    v.ring("Front brake | cam pinch-bolt head", (cam[0],-.072,cam[2]),
+           [(-.003,.0051),(.003,.0051)], "steel", segments=6)
+    v.tube("Front brake | stamped actuator arm", [cam,arm_tip], "steel", .006, smooth=False)
+    v.ring("Front brake | twin-cable arm joint", arm_tip, [(-.005,.006),(.005,.006)], "steel", segments=12)
+    def neck_path(radial_offset, lateral_offset):
+        # Pack the three steer-mounted jackets around the original safe pass
+        # between the fixed collar and the moving stem.
+        route = ((.953, .037, .018), (.924, .035, .002), (.904, .0355, 0),
+                 (.825, .0355, 0), (.801, .0385, .005), (.765, .052, .015))
+        return [(axis_x(height) + (forward + radial_offset) * cos(CASTER),
+                 lateral + lateral_offset, height + (forward + radial_offset) * sin(CASTER))
+                for height, forward, lateral in route]
+
+    right_brake = [CONTROL_EXITS["front_brake_rh"], (.264, .105, 1.018), (.256, .059, .993),
+                   *neck_path(.000, .000),
+                   (.423, .049, .671), (.437, .033, .624), (.438, -.014, .592), (.430, -.044, .540),
+                   (.450, -.074, .496), (.473, -.087, .464), (.498, -.097, .419),
+                   (.532, -.105, .343), (.561, -.105, .278), (.565, -.101, .218),
+                   (.607, -.090, .190)]
+    left_brake = [CONTROL_EXITS["front_brake_lh"], (.273, -.090, 1.007), (.269, -.045, .976),
+                  *neck_path(-.0039, -.00235), (.417, .037, .669), (.429, .017, .622),
+                  (.431, -.026, .589), (.424, -.058, .535), (.446, -.083, .489),
+                  (.469, -.100, .452), (.493, -.107, .417), (.525, -.112, .340),
+                  (.548, -.107, .254), (.567, -.104, .202), (.605, -.091, .179)]
+    v.tube("Steering cable | right front brake 45450-K86-D33",
+           curve(right_brake, 1, closed=False), "trim", .00245)
+    v.tube("Steering cable | left CBS front brake 45440-K86-D33",
+           curve(left_brake, 1, closed=False), "trim", .0021)
+
+    throttle_routes = (
+        ("pull", "17910-K0L-D01", CONTROL_EXITS["throttle_pull"], -.004),
+        ("return", "17920-K0L-D01", CONTROL_EXITS["throttle_return"], .004),
+    )
+    for label, part, ferrule, delta in throttle_routes:
+        route = [ferrule, (.288, .091 + delta, 1.003), (.294, .063 + delta, .991),
+                 (.280, .041 + delta, .957), (.255, .021 + delta, .931)]
+        v.tube(f"Steering cable | throttle {label} service loop {part}",
+               curve(route, 1, closed=False), "trim", .0026)
+
+    v.tube("Steering cable | rear brake steering-side loop 43450-K0L-D01",
+           curve([CONTROL_EXITS["rear_brake_lh"], (.268, -.119, 1.023), (.261, -.089, 1.019),
+                  (.268, -.060, .981), (.258, -.039, .956), (.240, -.032, .930)],
+                 1, closed=False), "trim", .0031)
+    for side, ferrule in ((1, CONTROL_EXITS["switch_rh"]), (-1, CONTROL_EXITS["switch_lh"])):
+        v.tube("Steering cable | switch and stop-switch loom",
+               curve([ferrule, (.248, side * .095, 1.025),
+                      (.274, side * .055, 1.005), (.265, -.020, .989)], 1, closed=False),
+               "black_satin", .0018)
+    v.tube("Steering cable | harness trunk with loom branch",
+           curve([(.265, -.020, .989), (.254, -.034, .985), (.248, -.041, .970),
+                  (.242, -.023, .940), (.250, -.016, .928)], 1, closed=False), "black_satin", .0038)
+    for y in (.016, -.027):
+        v.box("Steering cable | case loom clip", (.268, y, .962), (.013, .009, .008),
+              "plastic", .0012)
+    v.tube("Steering cable | folded brake guide 45160-K0L-D00",
+           [(.404, .027, .688), (.421, .041, .666), (.433, .054, .664),
+            (.436, .055, .671), (.431, .046, .677)], "steel", .0025, smooth=False)
+    for height in (.190, .179):
+        v.ring("Front brake | cable adjuster barrel", (.616,-.089,height),
+               [(-.009,.0048),(.001,.0048),(.008,.0034)], "steel", axis="front", segments=12)
+        v.tube("Front brake | exposed stainless inner cable",
+               [(.621,-.089,height),(.653,-.075,height),arm_tip], "chrome", .00115, smooth=False)
+        v.ring("Front brake | cable adjusting locknut", (.654,-.076,height),
+               [(-.002,.004),(.002,.004)], "steel", axis="front", segments=6)
+    speedometer = [(.300, -.046, .998), (.300, -.039, .971), (.292, -.024, .943),
+                   *neck_path(-.0039, .00235), (.417, .030, .677), (.426, .007, .621),
+                   (.420, -.037, .579), (.434, -.079, .515), (.464, -.102, .451),
+                   (.499, -.114, .386), (.516, -.114, .337), (.552, -.108, .288),
+                   (.607, -.099, .260)]
+    v.tube("Steering cable | mechanical speedometer drive 44830-KVT-940",
+           curve(speedometer, 1, closed=False), "trim", .00195)
+    v.ring("Front speedometer drive | axle-side zinc collar", (front_x-.023,-.099,front_z+.0266),
+           [(-.005,.0055),(.005,.0055)], "steel", axis="front", segments=12)
     build_front_mudguard(v, FRONT)
 
 
@@ -240,7 +372,8 @@ def rotations(rig, bone, axis, keys):
 
 
 def clip_steer(rig):
-    return rotations(rig,"Steer",STEERING_AXIS,((1,0),(19,30),(28,30),(54,-30),(64,-30),(83,0),(90,0)))
+    lock=STEERING_LOCK_DEGREES
+    return rotations(rig,"Steer",STEERING_AXIS,((1,0),(19,lock),(28,lock),(54,-lock),(64,-lock),(83,0),(90,0)))
 
 
 def clip_seat(rig):
@@ -248,15 +381,31 @@ def clip_seat(rig):
 
 
 def component_group(obj):
-    if obj.users_collection[0].name in {"FrontWheel", "RearWheel", "Seat"}:
-        return obj.users_collection[0].name
+    bone = obj.users_collection[0].name
+    if bone in {"FrontWheel", "RearWheel", "Seat"}:
+        return bone
     name = obj.name.casefold()
+    if name.startswith("headlamp") or (name.startswith("handlebar") and any(
+            term in name for term in ("indicator", "signal optics", "optics mounting"))):
+        return "Headlamp and indicators"
+    if name.startswith("inner shield") or any(
+            term in name for term in ("rider-facing molded leg shield", "molded inner leg shield side return")):
+        return "Rider-facing shield"
     if name.startswith("apron") or "front registration" in name or "front plate" in name:
-        return "Front apron and knee shield"
-    if any(word in name for word in ("handlebar", "mirror", "cockpit", "instrument", "speedometer")):
-        return "Steering head and cockpit"
-    if any(word in name for word in ("fork", "mudguard", "spindle bolt", "mechanical brake cable")):
-        return "Fork and front mudguard"
+        return "Front apron and wheelhouse"
+    if name.startswith("mudguard"):
+        return "Front fenders and stay"
+    if name.startswith(("f9-", "f4-30-")) or any(
+            word in name for word in ("handlebar", "mirror", "cockpit", "instruments")):
+        return "Handle covers and controls"
+    if name.startswith(("steering stem", "steering head")):
+        return "Steering head and stem"
+    if name.startswith(("fork", "amber fork", "front axle")):
+        return "Telescopic forks and axle"
+    if name.startswith("steering cable"):
+        return "Steering cable runs and guides"
+    if bone == "Steer":
+        return "Front brake and meter drive"
     if name.startswith("floorboard"):
         return "Floorboard and sill"
     if any(word in name for word in ("tail", "fuel", "underseat", "pillion", "side cover", "rear lamp")):
@@ -311,8 +460,12 @@ def proofs(scene, camera, output, source, delivery):
         scene.render.filepath=str(out/(name+".png"))
         bpy.ops.render.render(write_still=True)
 
-    clearances = {"Steering head and cockpit": (0, 0, .38), "Front apron and knee shield": (.33, -.04, .08),
-                  "Fork and front mudguard": (.16, 0, -.055), "FrontWheel": (.47, 0, -.06),
+    clearances = {"Handle covers and controls": (0, 0, .37), "Headlamp and indicators": (.31, 0, .35),
+                  "Front apron and wheelhouse": (.33, -.04, .08), "Rider-facing shield": (-.16, 0, .16),
+                  "Steering head and stem": (.13, 0, -.043), "Telescopic forks and axle": (.26, 0, -.05),
+                  "Steering cable runs and guides": (0, -.18, .04), "Front brake and meter drive": (.33, -.18, 0),
+                  "Front fenders and stay": (.30, 0, .07),
+                  "FrontWheel": (.47, 0, -.06),
                   "Floorboard and sill": (0, -.21, -.05), "Rear body, lamp and storage": (-.18, .06, .10),
                   "Seat": (-.07, 0, .39), "RearWheel": (-.27, 0, -.09)}
     layer = bpy.context.view_layer.layer_collection.children
@@ -368,13 +521,22 @@ def main(output=OUT, *, render=True):
              "units":"m","axes":{"forward":"+X","right":"-Y","up":"+Z"},
              "reference_dimensions_m":[1.833,.697,1.156],"wheelbase_m":1.260,
              "rolling_radius_m":{"FrontWheel":FRONT[2],"RearWheel":REAR[2]},"caster_deg":27.5,"trail_m":TRAIL,
-             "steering_axis_blender":STEERING_AXIS,"triangles":sum(len(o.data.loop_triangles) for o in meshes.values()),
+             "steering_axis_blender":STEERING_AXIS,"steering_lock_deg":STEERING_LOCK_DEGREES,
+             "triangles":sum(len(o.data.loop_triangles) for o in meshes.values()),
              "topology":topology,"pivots_blender_m":{n:list(point(p)) for n,(p,_) in pivots.items()},
              "editable_mesh_parts":{name:len(group.objects) for name,group in sorted(assemblies.items())},
              "paint_atlas":{"size_px":2048,"zones":16,"layer_channels":{"red":"shade","green":"polish","blue":"road dust"}},
              "parents":{n:parent for n,(_,parent) in pivots.items()},
              "clips":[{"name":track.name,"scene_start":start,"frames":end,"fps":30} for track,start,end in tracks]}
     (output/"metadata.json").write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
+    ride_profile = instrument_profile()
+    root = Vector(HANDLEBAR_GRIP_ROOT)
+    tip = Vector(HANDLEBAR_GRIP_TIP)
+    center = root.lerp(tip, .5)
+    inward = (root - tip).normalized()
+    ride_profile["right_grip_center_gltf_m"] = [center.x, center.z, center.y]
+    ride_profile["right_grip_inward_gltf"] = [inward.x, inward.z, inward.y]
+    (output/"activa_6g_instruments.json").write_text(json.dumps(ride_profile, indent=2)+"\n", encoding="utf-8")
     camera=common.studio(scene)
     common.camera_at(camera,(3.7,3.0,1.95),(.01,0,.61),ortho=2.59)
     common.select([rig])

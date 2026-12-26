@@ -78,6 +78,7 @@ def prepare():
     from bandra_peninsula import prepare_peninsula, repair_turnaround_cap
     from bandra_promenade import prepare_promenade
     from bandra_studio import STUDIO_CURB_CUT, prepare_studio
+    from ranwar_road_curves import ease_road_lines
 
     nodes, ways = source()
 
@@ -102,6 +103,9 @@ def prepare():
         ("B.J. Road", ((43.71, 168.49), (42.29, 174.16), (40.22, 182.46),
                         (37.14, 194.74), (33.8, 208.7)), 5.6),
     ]
+    parcels = [Polygon(mapped(way).coords) for way in (VIRENDRA, BAY_VIEW, 192598445)]
+    roads, eased_bends = ease_road_lines(roads, parcels)
+    print(f"[RoadCurves] Bandra junction eligible bends eased: {eased_bends}", flush=True)
     paths = [LineString(points) for _, points, _ in roads]
     lanes = unary_union([path.buffer(width / 2, quad_segs=6)
                          for path, (_, _, width) in zip(paths, roads)])

@@ -1,0 +1,95 @@
+{
+  "model": "electric-ac",
+  "stage": "10-final-seams",
+  "floor_m": 0.32,
+  "minimum_aisle_between_covers_m": 1.45,
+  "housings": [
+    {
+      "object": "Closed cabin housing - FrontLeftWheel",
+      "aisle_edge_m": 0.79746,
+      "extent_x_m": [
+        1.71183,
+        2.78817
+      ],
+      "top_m": 0.99373,
+      "start_m": 0.302,
+      "side": 1,
+      "wheel": "FrontLeftWheel pivot"
+    },
+    {
+      "object": "Closed cabin housing - FrontRightWheel",
+      "aisle_edge_m": 0.79731,
+      "extent_x_m": [
+        1.71183,
+        2.78817
+      ],
+      "top_m": 0.99373,
+      "start_m": 0.302,
+      "side": -1,
+      "wheel": "FrontRightWheel pivot"
+    },
+    {
+      "object": "Closed cabin housing - RearLeftWheel",
+      "aisle_edge_m": 0.725,
+      "extent_x_m": [
+        -3.491,
+        -2.429
+      ],
+      "top_m": 0.993,
+      "start_m": 0.302,
+      "side": 1,
+      "wheel": "RearLeftWheel pivot"
+    },
+    {
+      "object": "Closed cabin housing - RearRightWheel",
+      "aisle_edge_m": 0.725,
+      "extent_x_m": [
+        -3.491,
+        -2.429
+      ],
+      "top_m": 0.993,
+      "start_m": 0.302,
+      "side": -1,
+      "wheel": "RearRightWheel pivot"
+    }
+  ],
+  "seat_adjustments": [
+    {
+      "row_m": -3.6,
+      "adjustment_x_m": -0.1,
+      "objects": 22
+    },
+    {
+      "row_m": -2.75,
+      "lift_m": 0.292,
+      "objects": 22
+    },
+    {
+      "row_m": 2.3,
+      "lift_m": 0.29273,
+      "objects": 22
+    }
+  ],
+  "trimmed_interior_liners": [
+    {
+      "object": "Inner wheel-well return",
+      "removed_interior_faces": 124,
+      "preserved_original_wheel_lip_beyond_lateral_m": 1.236
+    },
+    {
+      "object": "Inner wheel-well return.001",
+      "removed_interior_faces": 124,
+      "preserved_original_wheel_lip_beyond_lateral_m": 1.236
+    },
+    {
+      "object": "Inner wheel-well return.002",
+      "removed_interior_faces": 124,
+      "preserved_original_wheel_lip_beyond_lateral_m": 1.236
+    },
+    {
+      "object": "Inner wheel-well return.003",
+      "removed_interior_faces": 124,
+      "preserved_original_wheel_lip_beyond_lateral_m": 1.236
+    }
+  ]
+}

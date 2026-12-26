@@ -86,6 +86,11 @@ class Ring:
 		weights = PackedFloat32Array([1.0 - blend, blend, 0.0, 0.0])
 
 
+func _init() -> void:
+	skeleton.name = "Skeleton3D"
+	add_child(skeleton)
+
+
 func _ready() -> void:
 	if not avatar_options.is_empty():
 		_apply_avatar_options()
@@ -101,8 +106,6 @@ func _ready() -> void:
 			_skin = Color("b57d5f")
 	if not _avatar_gender.is_empty():
 		_skin = Color("ac765b") if _avatar_gender == "woman" else Color("9f6d54")
-	skeleton.name = "Skeleton3D"
-	add_child(skeleton)
 	_build_rig()
 	_build_body()
 

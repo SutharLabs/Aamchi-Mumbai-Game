@@ -3,6 +3,7 @@
 #include "Algo/Reverse.h"
 #include "CollisionQueryParams.h"
 #include "CollisionShape.h"
+#include "Components/AudioComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/LODSyncComponent.h"
 #include "Components/PoseableMeshComponent.h"
@@ -17,6 +18,7 @@
 #include "GameFramework/PlayerController.h"
 #include "GroomComponent.h"
 #include "Misc/PackageName.h"
+#include "RanwarAudio.h"
 #include "RanwarRoute.h"
 #include "RanwarTrafficSignal.h"
 #include "RanwarVehicle.h"
@@ -35,6 +37,13 @@ namespace
     constexpr double ActiveRadius = 19500.0;
     const FVector TataAceExtent(190.5, 76.0, 79.0);
     const FVector ErtigaExtent(222.0, 88.0, 72.0);
+    const FVector MintTealExtent(190.0, 85.0, 74.0);
+    constexpr double MintTealRadiusCm = 30.7;
+    constexpr double MintTealWheelbaseCm = 236.9;
+    const FVector MintTealHubs[] = {{108.4, -64.7, MintTealRadiusCm}, {108.4, 64.7, MintTealRadiusCm},
+        {-128.5, -64.7, MintTealRadiusCm}, {-128.5, 64.7, MintTealRadiusCm}};
+    const FName MintTealWheelNames[] = {
+        TEXT("MintTealFrontLeft"), TEXT("MintTealFrontRight"), TEXT("MintTealRearLeft"), TEXT("MintTealRearRight")};
     const RanwarDriverPose::FAmbientCab TataAceCab{{92.0, 35.0, 80.0}, {137.0, 35.0, 110.0},
         {161.0, 47.0, 55.0}, 19.0, 37.0, 0.80};
     const RanwarDriverPose::FAmbientCab ErtigaCab{{10.0, 37.0, 72.0}, {65.0, 37.0, 105.0},
@@ -230,6 +239,9 @@ void ARanwarTrafficCar::Configure(UStaticMesh* Vehicle, TSubclassOf<AActor> Nati
 {
     Chassis->SetBoxExtent(Extent);
     Body->SetStaticMesh(Vehicle);
+    // The Bajaj shell's reduced detail changes the finish of its painted panels and lamps.
+    // A component value of 1 selects LOD 0, while 0 keeps automatic selection.
+    Body->SetForcedLodModel(Kind == ERanwarVehicleKind::Rickshaw ? 1 : 0);
     Body->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
     Body->SetRelativeLocation(FVector(0.0, 0.0, -GetRideHeight()));
     GlassWipers->Configure(*Body);
@@ -245,6 +257,53 @@ void ARanwarTrafficCar::Configure(UStaticMesh* Vehicle, TSubclassOf<AActor> Nati
     else if (FallbackDriver)
     {
         RanwarDriverPose::FitAmbient(*SeatedDriver, *FallbackDriver, Kind, Cab);
+    }
+}
+
+const UStaticMeshComponent* ARanwarTrafficCar::GetBodyMesh() const
+{
+    return Body.Get();
+}
+
+void ARanwarTrafficCar::InstallMintTealWheels(UStaticMesh& Wheel)
+{
+    for (int32 Index = 0; Index < UE_ARRAY_COUNT(MintTealHubs); ++Index)
+    {
+        UStaticMeshComponent* Part = NewObject<UStaticMeshComponent>(this, MintTealWheelNames[Index]);
+        AddInstanceComponent(Part);
+        Part->SetupAttachment(Body);
+        Part->SetStaticMesh(&Wheel);
+        Part->SetMobility(EComponentMobility::Movable);
+        Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Part->SetGenerateOverlapEvents(false);
+        Part->SetCanEverAffectNavigation(false);
+        Part->SetRelativeLocation(MintTealHubs[Index]);
+        Part->RegisterComponent();
+        RollingWheels.Add(Part);
+    }
+    UpdateWheelMotion(0.0, 0.0);
+}
+
+void ARanwarTrafficCar::UpdateWheelMotion(double TravelCm, double LaneCurvature)
+{
+    if (!HasRollingWheels())
+    {
+        return;
+    }
+    WheelRotationRadians = FMath::Fmod(WheelRotationRadians + TravelCm / MintTealRadiusCm, 2.0 * UE_DOUBLE_PI);
+    const FQuat Roll(FVector::RightVector, WheelRotationRadians);
+    constexpr double SteeringLimit = UE_DOUBLE_PI / 6.0;
+    for (int32 Index = 0; Index < RollingWheels.Num(); ++Index)
+    {
+        const double Lateral = MintTealHubs[Index].Y;
+        // Ackermann front hubs take different steering angles about the lane's instantaneous turn centre.
+        const double Steer = Index < 2
+            ? FMath::Clamp(FMath::Atan2(MintTealWheelbaseCm * LaneCurvature, 1.0 - Lateral * LaneCurvature),
+                -SteeringLimit, SteeringLimit) : 0.0;
+        const FQuat SteerRotation(FVector::UpVector, Steer);
+        // The exported wheel's outside face is on negative Unreal Y.
+        const FQuat FaceOut(FVector::UpVector, Lateral > 0.0 ? UE_DOUBLE_PI : 0.0);
+        RollingWheels[Index]->SetRelativeRotation(SteerRotation * Roll * FaceOut);
     }
 }
 
@@ -321,12 +380,43 @@ bool ARanwarTrafficCar::InstallNativeDriver(TSubclassOf<AActor> DriverClass, ERa
 
 void ARanwarTrafficCar::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+    if (IsValid(EngineAudio.Get()))
+    {
+        EngineAudio->Stop();
+    }
     if (IsValid(NativeDriverVisual)
         && (EndPlayReason == EEndPlayReason::Destroyed || EndPlayReason == EEndPlayReason::RemovedFromWorld))
     {
         NativeDriverVisual->Destroy();
     }
     Super::EndPlay(EndPlayReason);
+}
+
+void ARanwarTrafficCar::UpdateAmbientAudio(const FVector* ListenerLocation, float Load)
+{
+    // Start inside the voice's audible radius and leave a margin before releasing it.
+    constexpr double StartDistance = 1750.0;
+    constexpr double StopDistance = 2250.0;
+    const double DistanceSquared = ListenerLocation ? FVector::DistSquared(GetActorLocation(), *ListenerLocation)
+        : TNumericLimits<double>::Max();
+    if (IsValid(EngineAudio.Get()))
+    {
+        if (DistanceSquared > FMath::Square(StopDistance))
+        {
+            EngineAudio->Stop();
+            EngineAudio = nullptr;
+        }
+    }
+    else if (DistanceSquared <= FMath::Square(StartDistance) && GetWorld()->GetTimeSeconds() >= NextEngineAudioAttempt)
+    {
+        EngineAudio = RanwarAudio::StartVehicleEngine(*this, AudioVoice, true);
+        if (!EngineAudio)
+        {
+            NextEngineAudioAttempt = GetWorld()->GetTimeSeconds() + 0.5;
+        }
+    }
+    const float Kph = static_cast<float>(GetVelocity().Size2D() * 0.036);
+    RanwarAudio::UpdateVehicleEngine(EngineAudio, Kph, Load);
 }
 
 double ARanwarTrafficCar::GetRideHeight() const
@@ -343,8 +433,12 @@ void ARanwarTraffic::BeginPlay()
 {
     Super::BeginPlay();
     HatchbackMesh = LoadTrafficAsset<UStaticMesh>(TEXT("/Game/Ranwar/Vehicles/Hatchback"), TEXT("Hatchback"));
+    MintTealBody = LoadTrafficAsset<UStaticMesh>(TEXT("/Game/ModelLibrary/MintTealHatchback/MintTealHatchbackBody"),
+        TEXT("MintTealHatchbackBody"));
+    MintTealWheel = LoadTrafficAsset<UStaticMesh>(TEXT("/Game/ModelLibrary/MintTealHatchback/MintTealHatchbackWheel"),
+        TEXT("MintTealHatchbackWheel"));
     RickshawMesh = LoadTrafficAsset<UStaticMesh>(TEXT("/Game/Ranwar/Vehicles/Rickshaw"), TEXT("Rickshaw"));
-    if (CivilianLimit <= 0 || !(HatchbackMesh || RickshawMesh) || !BuildRoute())
+    if (CivilianLimit <= 0 || !(HatchbackMesh || RickshawMesh || (MintTealBody && MintTealWheel)) || !BuildRoute())
     {
         SetActorTickEnabled(false);
         return;
@@ -448,24 +542,35 @@ bool ARanwarTraffic::BuildRoute()
 void ARanwarTraffic::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+    const bool bHasLocalPlayer = Player && Player->IsLocalController() && Player->GetPawn();
     RefreshTime -= DeltaSeconds;
     if (RefreshTime <= 0.0)
     {
         RefreshTime = 0.7;
-        if (const APlayerController* Player = GetWorld()->GetFirstPlayerController())
+        if (bHasLocalPlayer)
         {
-            if (Player->IsLocalController() && Player->GetPawn())
-            {
-                RefreshPopulation(*Player);
-            }
+            RefreshPopulation(*Player);
         }
+    }
+    FVector ListenerLocation = FVector::ZeroVector;
+    if (bHasLocalPlayer && !ActiveCars.IsEmpty())
+    {
+        FVector ListenerFront;
+        FVector ListenerRight;
+        Player->GetAudioListenerPosition(ListenerLocation, ListenerFront, ListenerRight);
     }
     const double Step = FMath::Min(static_cast<double>(DeltaSeconds), 0.05);
     for (FTrafficState& State : ActiveCars)
     {
-        if (State.Car.IsValid())
+        if (ARanwarTrafficCar* Car = State.Car.Get())
         {
+            const double PreviousSpeed = State.Speed;
             Advance(State, Step);
+            const double CruisingLoad = State.Speed > 3.0 ? .12 : 0.0;
+            const double Acceleration = (State.Speed - PreviousSpeed) / FMath::Max(Step, UE_SMALL_NUMBER);
+            const float Load = static_cast<float>(FMath::Clamp(CruisingLoad + Acceleration / 460.0, 0.0, 1.0));
+            Car->UpdateAmbientAudio(bHasLocalPlayer ? &ListenerLocation : nullptr, Load);
         }
     }
 }
@@ -539,6 +644,13 @@ bool ARanwarTraffic::TrySpawnTraffic(const FVector& PawnPosition, TFunctionRef<b
     FVector Extent = TrafficExtent(bRickshaw);
     ERanwarVehicleKind Kind = bRickshaw ? ERanwarVehicleKind::Rickshaw : ERanwarVehicleKind::Hatchback;
     const RanwarDriverPose::FAmbientCab* Cab = nullptr;
+    const bool bMintTeal = !bEastbound && MintTealBody && MintTealWheel && (LoopSpawnCount % 3 == 0 || !Mesh);
+    if (bMintTeal)
+    {
+        Mesh = MintTealBody.Get();
+        Extent = MintTealExtent;
+        Kind = ERanwarVehicleKind::Hatchback;
+    }
     if (bEastbound)
     {
         // The passenger van and cargo truck stay on the wider Hill Road carriageway.
@@ -559,6 +671,10 @@ bool ARanwarTraffic::TrySpawnTraffic(const FVector& PawnPosition, TFunctionRef<b
         {
             Kind = ERanwarVehicleKind::Hatchback;
         }
+    }
+    if (!Mesh)
+    {
+        return false;
     }
     const double NearDistance = Path.ClosestDistance(PawnPosition);
     constexpr double SpawnOffsets[] = {4400.0, -4800.0, -7100.0, 7300.0, -9800.0, 10400.0, 13000.0, -13400.0};
@@ -594,17 +710,49 @@ bool ARanwarTraffic::TrySpawnTraffic(const FVector& PawnPosition, TFunctionRef<b
         Parameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
         if (ARanwarTrafficCar* Car = GetWorld()->SpawnActor<ARanwarTrafficCar>(Location, Heading, Parameters))
         {
-            Car->Configure(Mesh, NativeDriverClass, FallbackDriverMesh.Get(), Kind, Extent, Cab);
+            ERanwarVehicleVoice Voice = RanwarAudio::ResolveVehicleVoice(Kind, nullptr);
+            if (bMintTeal)
+            {
+                Voice = ERanwarVehicleVoice::MintTeal;
+            }
+            else if (Mesh == TataAceGoldMesh.Get())
+            {
+                Voice = ERanwarVehicleVoice::Ace;
+            }
+            else if (Mesh == ErtigaTourMMesh.Get())
+            {
+                Voice = ERanwarVehicleVoice::Ertiga;
+            }
+            else if (Mesh == HatchbackMesh.Get())
+            {
+                Voice = ERanwarVehicleVoice::WagonR;
+            }
+            else if (Mesh == RickshawMesh.Get())
+            {
+                Voice = ERanwarVehicleVoice::Bajaj;
+            }
+            Car->SetAudioVoice(Voice);
+            // The compact uses a closed tinted cabin, with no separately rendered driver.
+            Car->Configure(Mesh, bMintTeal ? TSubclassOf<AActor>() : NativeDriverClass,
+                bMintTeal ? nullptr : FallbackDriverMesh.Get(), Kind, Extent, Cab);
+            if (bMintTeal)
+            {
+                Car->Tags.Add(TEXT("MintTealTraffic"));
+                Car->InstallMintTealWheels(*MintTealWheel.Get());
+            }
             ActiveCars.Add({Car, Distance, 0.0, 0.0, bEastbound});
             ++SpawnCount;
-            if (bEastbound)
-            {
-                ++EastboundSpawnCount;
-            }
+            int32& RouteSpawnCount = bEastbound ? EastboundSpawnCount : LoopSpawnCount;
+            ++RouteSpawnCount;
             return true;
         }
     }
     return false;
+}
+
+void ARanwarTrafficCar::SetBraking(bool bBraking)
+{
+    Headlamps->SetBrakePressed(bBraking);
 }
 
 void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
@@ -653,9 +801,12 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
     {
         Target = FMath::Min(Target, FMath::Sqrt(2.0 * BrakeRate * SignalRoom));
     }
+    const double PreviousSpeed = State.Speed;
     State.Speed = FMath::FInterpConstantTo(State.Speed, Target, DeltaSeconds, Target < State.Speed ? BrakeRate : 380.0);
+    const bool bDecelerating = State.Speed + 0.1 < PreviousSpeed;
     if (State.Speed < 3.0)
     {
+        Car->SetBraking(bDecelerating || Target < 3.0);
         State.StoppedSeconds += DeltaSeconds;
         return;
     }
@@ -666,6 +817,7 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
     if (GetWorld()->OverlapBlockingTestByChannel(Origin, Heading.Quaternion(), Channel, Footprint, Query, Responses))
     {
         State.Speed = 0.0;
+        Car->SetBraking(true);
         State.StoppedSeconds += DeltaSeconds;
         return;
     }
@@ -673,7 +825,16 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
     const FVector TargetLocation = Path.PositionAt(NextDistance) + Rise;
     const double StepSeconds = FMath::Max(DeltaSeconds, UE_SMALL_NUMBER);
     Car->SetActorLocationAndRotation(TargetLocation, Heading, true, &Hit);
-    Car->SetLaneVelocity((Car->GetActorLocation() - Origin) / StepSeconds);
+    const FVector Displacement = Car->GetActorLocation() - Origin;
+    Car->SetLaneVelocity(Displacement / StepSeconds);
+    if (Car->HasRollingWheels())
+    {
+        constexpr double CurveSampleCm = 180.0;
+        const FVector From = Path.DirectionAt(NextDistance - 0.5 * CurveSampleCm);
+        const FVector To = Path.DirectionAt(NextDistance + 0.5 * CurveSampleCm);
+        const double Curve = FMath::Atan2(FVector::CrossProduct(From, To).Z, FVector::DotProduct(From, To)) / CurveSampleCm;
+        Car->UpdateWheelMotion(Displacement.Size2D(), Curve);
+    }
     if (Hit.bBlockingHit)
     {
         if (ARanwarVehicle* Vehicle = Cast<ARanwarVehicle>(Hit.GetActor()); Vehicle && !Hit.bStartPenetrating)
@@ -682,11 +843,13 @@ void ARanwarTraffic::Advance(FTrafficState& State, double DeltaSeconds)
         }
         State.Distance = Path.ResolveDistance(State.Distance + Travel * Hit.Time);
         State.Speed = 0.0;
+        Car->SetBraking(true);
         State.StoppedSeconds += DeltaSeconds;
         return;
     }
     State.Distance = NextDistance;
     State.StoppedSeconds = 0.0;
+    Car->SetBraking(bDecelerating);
 }
 
 bool ARanwarTraffic::FTrafficPath::SetPoints(TArray<FVector> InPoints, bool bInClosed)

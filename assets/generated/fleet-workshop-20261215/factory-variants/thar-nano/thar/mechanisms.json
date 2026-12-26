@@ -1,0 +1,312 @@
+{
+  "clips": [
+    "Left front door",
+    "Left power window",
+    "Right front door",
+    "Right power window",
+    "Rear swing gate then lift glass",
+    "Left rear seat fold",
+    "Right rear seat fold",
+    "Left co-driver tip and slide",
+    "Driver seat slide and height",
+    "Twin windshield wipe",
+    "Transfer range 2H 4H N 4L",
+    "Thar gear selector | N to 1",
+    "Thar gear selector | N to 2",
+    "Thar gear selector | N to 3",
+    "Thar gear selector | N to 4",
+    "Thar gear selector | N to 5",
+    "Thar gear selector | N to 6",
+    "Thar gear selector | N to R",
+    "Clutch pedal press and return",
+    "Brake pedal press and return",
+    "Accelerator pedal press and return",
+    "Parking brake ratchet apply and release",
+    "Steering left and right",
+    "Wheel roll"
+  ],
+  "wheel_origins_blender_m": {
+    "FrontLeftWheel": [
+      1.3799999952316284,
+      0.7599999904632568,
+      0.39434999227523804
+    ],
+    "FrontRightWheel": [
+      1.3799999952316284,
+      -0.7599999904632568,
+      0.39434999227523804
+    ],
+    "RearLeftWheel": [
+      -1.0700000524520874,
+      0.7599999904632568,
+      0.39434999227523804
+    ],
+    "RearRightWheel": [
+      -1.0700000524520874,
+      -0.7599999904632568,
+      0.39434999227523804
+    ]
+  },
+  "pedals": {
+    "Clutch": {
+      "pivot": [
+        0.5519999861717224,
+        -0.26100000739097595,
+        0.8960000276565552
+      ],
+      "rest_pad": [
+        0.37599998712539673,
+        -0.296999990940094,
+        0.6389999985694885
+      ],
+      "pitch_up_deg": 36,
+      "face_dimensions_mm": [
+        50.0,
+        62.0
+      ],
+      "sweep_deg": 20,
+      "pad_travel_mm": 108.18,
+      "smallest_sampled_pad_clearance_mm": 12.834,
+      "linkage": "master cylinder"
+    },
+    "Brake": {
+      "pivot": [
+        0.5569999814033508,
+        -0.39100000262260437,
+        0.906000018119812
+      ],
+      "rest_pad": [
+        0.3880000114440918,
+        -0.39100000262260437,
+        0.6259999871253967
+      ],
+      "pitch_up_deg": 34,
+      "face_dimensions_mm": [
+        51.0,
+        62.0
+      ],
+      "sweep_deg": 15,
+      "pad_travel_mm": 85.38,
+      "smallest_sampled_pad_clearance_mm": 12.139,
+      "linkage": "booster pushrod"
+    },
+    "Accelerator": {
+      "pivot": [
+        0.5410000085830688,
+        -0.4880000054836273,
+        0.8299999833106995
+      ],
+      "rest_pad": [
+        0.4090000092983246,
+        -0.48899999260902405,
+        0.6200000047683716
+      ],
+      "pitch_up_deg": 42,
+      "face_dimensions_mm": [
+        34.0,
+        79.0
+      ],
+      "sweep_deg": 11,
+      "pad_travel_mm": 47.55,
+      "smallest_sampled_pad_clearance_mm": 15.553,
+      "linkage": "throttle sensor"
+    }
+  },
+  "seat_support_stations": [
+    {
+      "name": "Thar left front rail +0.282",
+      "xy_m": [
+        -0.405,
+        0.282
+      ],
+      "floor_m": 0.5210317373275757,
+      "fixed_rail_top_m": 0.577
+    },
+    {
+      "name": "Thar left front rail +0.282",
+      "xy_m": [
+        -0.16,
+        0.282
+      ],
+      "floor_m": 0.5001916885375977,
+      "fixed_rail_top_m": 0.577
+    },
+    {
+      "name": "Thar left front rail +0.536",
+      "xy_m": [
+        -0.405,
+        0.536
+      ],
+      "floor_m": 0.5271837711334229,
+      "fixed_rail_top_m": 0.577
+    },
+    {
+      "name": "Thar left front rail +0.536",
+      "xy_m": [
+        -0.16,
+        0.536
+      ],
+      "floor_m": 0.5060746669769287,
+      "fixed_rail_top_m": 0.577
+    },
+    {
+      "name": "Thar right front rail -0.536",
+      "xy_m": [
+        -0.405,
+        -0.536
+      ],
+      "floor_m": 0.5271627306938171,
+      "fixed_rail_top_m": 0.577
+    },
+    {
+      "name": "Thar right front rail -0.536",
+      "xy_m": [
+        -0.16,
+        -0.536
+      ],
+      "floor_m": 0.5060675144195557,
+      "fixed_rail_top_m": 0.577
+    },
+    {
+      "name": "Thar right front rail -0.282",
+      "xy_m": [
+        -0.405,
+        -0.282
+      ],
+      "floor_m": 0.5210269093513489,
+      "fixed_rail_top_m": 0.577
+    },
+    {
+      "name": "Thar right front rail -0.282",
+      "xy_m": [
+        -0.16,
+        -0.282
+      ],
+      "floor_m": 0.5001897811889648,
+      "fixed_rail_top_m": 0.577
+    },
+    {
+      "name": "Thar left rear rail +0.142",
+      "xy_m": [
+        -1.277,
+        0.14200000000000002
+      ],
+      "floor_m": 0.6613132357597351,
+      "seat_contact_m": 0.778
+    },
+    {
+      "name": "Thar left rear rail +0.142",
+      "xy_m": [
+        -1.06,
+        0.14200000000000002
+      ],
+      "floor_m": 0.6585442423820496,
+      "seat_contact_m": 0.778
+    },
+    {
+      "name": "Thar left rear rail +0.396",
+      "xy_m": [
+        -1.277,
+        0.396
+      ],
+      "floor_m": 0.6628204584121704,
+      "seat_contact_m": 0.778
+    },
+    {
+      "name": "Thar left rear rail +0.396",
+      "xy_m": [
+        -1.06,
+        0.396
+      ],
+      "floor_m": 0.6600631475448608,
+      "seat_contact_m": 0.778
+    },
+    {
+      "name": "Thar right rear rail -0.396",
+      "xy_m": [
+        -1.277,
+        -0.396
+      ],
+      "floor_m": 0.6628239750862122,
+      "seat_contact_m": 0.778
+    },
+    {
+      "name": "Thar right rear rail -0.396",
+      "xy_m": [
+        -1.06,
+        -0.396
+      ],
+      "floor_m": 0.6600615978240967,
+      "seat_contact_m": 0.778
+    },
+    {
+      "name": "Thar right rear rail -0.142",
+      "xy_m": [
+        -1.277,
+        -0.14200000000000002
+      ],
+      "floor_m": 0.6613134145736694,
+      "seat_contact_m": 0.778
+    },
+    {
+      "name": "Thar right rear rail -0.142",
+      "xy_m": [
+        -1.06,
+        -0.14200000000000002
+      ],
+      "floor_m": 0.6585441827774048,
+      "seat_contact_m": 0.778
+    }
+  ],
+  "closed_front_doors": 2,
+  "rear_access": "right-hand swing door and upward hardtop glass",
+  "shift_positions": [
+    "2H",
+    "4H",
+    "N",
+    "4L"
+  ],
+  "factory_driveline": {
+    "engine": "2184 cc mHawk 130 diesel",
+    "gearbox": "6-speed manual",
+    "transfer": "part-time selectable 4WD"
+  },
+  "vehicle": "Mahindra Thar 2020 LX hardtop mHawk 130 4WD six-speed manual",
+  "references": [
+    "https://www.mahindra.com/resources/investor-reports/FY21/Announcements/Press-Release-15-08-2020-New-Thar-Unveil.pdf",
+    "https://mvault-cloudfront.mahindra.com/Owner%27s-Manual/All_NewThar_RWD_4WD/All_New_Thar_4WD_and_RWD.html",
+    "https://www.youtube.com/watch?v=VfzNpz_QD0Y"
+  ],
+  "source_model": "curvature-review\\thar-nano\\15-thar-controls\\Vehicle.blend",
+  "export": {
+    "glb_sha256": "c7a6379f99c7de21a90dc410beb0004b69323883484366ff912e9e4047cb4d0f",
+    "triangles": 421766,
+    "animation_channels_per_clip": {
+      "Steering left and right": 3,
+      "Wheel roll": 4,
+      "Accelerator pedal press and return": 1,
+      "Brake pedal press and return": 4,
+      "Clutch pedal press and return": 4,
+      "Rear swing gate then lift glass": 14,
+      "Left front door": 1,
+      "Left power window": 1,
+      "Twin windshield wipe": 6,
+      "Left co-driver tip and slide": 2,
+      "Transfer range 2H 4H N 4L": 2,
+      "Parking brake ratchet apply and release": 2,
+      "Left rear seat fold": 1,
+      "Right rear seat fold": 1,
+      "Right front door": 1,
+      "Right power window": 1,
+      "Driver seat slide and height": 2,
+      "Thar gear selector | N to 1": 1,
+      "Thar gear selector | N to 2": 1,
+      "Thar gear selector | N to 3": 1,
+      "Thar gear selector | N to 4": 1,
+      "Thar gear selector | N to 5": 1,
+      "Thar gear selector | N to 6": 1,
+      "Thar gear selector | N to R": 2
+    },
+    "images": 197
+  }
+}

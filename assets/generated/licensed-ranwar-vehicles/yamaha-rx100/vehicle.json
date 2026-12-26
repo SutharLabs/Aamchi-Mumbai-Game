@@ -16,79 +16,34 @@
   "source_sha256": "76ae334a195f0eab0361d6d8a0a81981c31deb0c7e44979cc8a4e5345345a77d",
   "bounds_m": {
     "min": [
-      -1.0039,
+      -0.958569,
       0.0,
-      -0.393608
+      -0.393611
     ],
     "max": [
-      0.9611,
-      1.263017,
-      0.418823
+      0.9121,
+      1.192243,
+      0.41882
     ]
   },
   "dimensions_m": {
-    "length": 1.965,
+    "length": 1.870668,
     "width": 0.812431,
-    "height": 1.263017
+    "height": 1.192242
   },
-  "wheelbase_m": 1.29864,
+  "wheelbase_m": 1.24,
   "assembly": {
     "file": "Vehicle.glb",
-    "sha256": "4fb9ba40c25866f7ccbe910e7e604e186043d90c150946c87903c1c0b49b864f",
-    "bytes": 4026072
+    "sha256": "761fe138ede9bfcbe84d1167e5ceb2d82dca6888e52d81c67cc63e30cb4c2619",
+    "bytes": 4303228
   },
   "parts": {
-    "FrontWheel": {
-      "file": "FrontWheel.glb",
-      "sha256": "cba68dfa9e6e8698e1ede83924c9f4036c6785697615383af5e088dd920777fb",
-      "bytes": 2547924,
-      "triangles": 2908,
-      "pivot_gltf_m": [
-        0.64932,
-        0.311779,
-        3e-06
-      ],
-      "pivot_unreal_cm": [
-        64.93203,
-        0.000295,
-        31.177858
-      ],
-      "parent": "Body",
-      "radius_m": 0.311779,
-      "roll_axis_gltf": [
-        0,
-        0,
-        1
-      ]
-    },
-    "RearWheel": {
-      "file": "RearWheel.glb",
-      "sha256": "2ffe55098d77109a8a02e71e2a134f3d7a2d4e4d8e270e1cc3b2301c9ce65c16",
-      "bytes": 2548048,
-      "triangles": 2908,
-      "pivot_gltf_m": [
-        -0.649322,
-        0.311779,
-        0.000107
-      ],
-      "pivot_unreal_cm": [
-        -64.932159,
-        0.010672,
-        31.177858
-      ],
-      "parent": "Body",
-      "radius_m": 0.311779,
-      "roll_axis_gltf": [
-        0,
-        0,
-        1
-      ]
-    },
     "Body": {
       "file": "Body.glb",
-      "sha256": "89a571728dc6fe120ea2ea973fa2d082a3f919a8269218e7bf551fa4b83cdf95",
-      "bytes": 3717604,
-      "triangles": 39565,
+      "sha256": "ac93088f9e158eeb437a16a4dcac1ba40bcbed49992389ad9bdfce3b89e36a32",
+      "bytes": 3201048,
+      "triangles": 23443,
+      "parent": null,
       "pivot_gltf_m": [
         0.0,
         0.0,
@@ -98,14 +53,383 @@
         0.0,
         -0.0,
         0.0
+      ]
+    },
+    "Fork": {
+      "file": "Fork.glb",
+      "sha256": "b88fc7019777ab4ef41b59074788ecff906221eac3f49e110a38f8bc194ee51b",
+      "bytes": 3128384,
+      "triangles": 18469,
+      "parent": "Body",
+      "pivot_gltf_m": [
+        0.245674,
+        0.913482,
+        -3e-06
       ],
-      "parent": null
+      "pivot_unreal_cm": [
+        24.567434,
+        -0.0003,
+        91.348152
+      ]
+    },
+    "SpeedometerNeedle": {
+      "file": "SpeedometerNeedle.glb",
+      "sha256": "9aba3ff148e61e7cdd826761010ea519a0869b709c73c4af5a3ba6b290d80064",
+      "bytes": 2284,
+      "triangles": 24,
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.329823,
+        1.000627,
+        0.001251
+      ],
+      "pivot_unreal_cm": [
+        32.982342,
+        0.125054,
+        100.062737
+      ]
+    },
+    "OdometerNumerals": {
+      "file": "OdometerNumerals.glb",
+      "sha256": "1ad7042c7c57ab7a26ca5bee2d76bcdcbc0b189f657aaa61a6b4f5cbfb8b38a8",
+      "bytes": 23164,
+      "triangles": 576,
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.341403,
+        1.006107,
+        0.001251
+      ],
+      "pivot_unreal_cm": [
+        34.140285,
+        0.125075,
+        100.61071
+      ]
+    },
+    "FrontWheel": {
+      "file": "FrontWheel.glb",
+      "sha256": "5bfcc37eea62ae1edc50730166a8baba52b3ffe732fad01a4f8379473a3692cc",
+      "bytes": 2556808,
+      "triangles": 2908,
+      "parent": "Fork",
+      "pivot_gltf_m": [
+        0.62,
+        0.2921,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        62.0,
+        -0.0,
+        29.210001
+      ],
+      "radius_m": 0.2921,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearWheel": {
+      "file": "RearWheel.glb",
+      "sha256": "c8d6121eef6838d0da2d93b121dad567905acd0c98bf7dda2e70c07031127c0f",
+      "bytes": 2548872,
+      "triangles": 2908,
+      "parent": "Body",
+      "pivot_gltf_m": [
+        -0.62,
+        0.29845,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        -62.0,
+        -0.0,
+        29.844999
+      ],
+      "radius_m": 0.29845,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
     }
   },
   "notes": [
-    "The original front and rear tire, rim, hub and spoke groups are complete and can rotate as independent assemblies.",
-    "The fork and bars are part of the unmodified body geometry. This assembly supports stationary use until the steering parts can move together.",
-    "The static kickstand remains attached.",
-    "Promoted to rig_ready with independent rotating front and rear wheels and steering front wheel pivot."
-  ]
+    "Reviewed Indian RX100 fork and tire placement using Yamaha's workshop and parts references.",
+    "Separated the front mudguard, fork, lamps, controls and meters as complete islands from the textured CC BY model.",
+    "Corrected wheelbase to 1240 mm and steering head caster to 27.5 degrees. The modeled fork offset and trail are estimates.",
+    "Front 2.50-18 and rear 2.75-18 road tire sizes inform the unloaded design radii and widths.",
+    "Folded the center stand and removed the accessory crash guard seen in the original model.",
+    "The original fuel tank paint and decals, seat, rear body silhouette and baked finishes are retained with local front fit adjustments.",
+    "Rebuilt the 0\u2013140 km/h dial, flasher lenses, ignition key slot and panel markings with a separate fork-mounted needle and rolling odometer. The fuel reserve cue is shown in the HUD."
+  ],
+  "instruments": {
+    "source": "https://www.team-bhp.com/forum/attachments/motorbikes/2457908d1685600295-yamaha-rx100-full-owners-manual-pdf-yamaha-rx100-owners-manual.pdf#page=20",
+    "needle_center_fork_gltf_m": [
+      0.084149,
+      0.087146,
+      0.001254
+    ],
+    "needle_center_fork_unreal_cm": [
+      8.414907,
+      0.125354,
+      8.714588
+    ],
+    "needle_axis_gltf": [
+      -0.464085,
+      0.885791,
+      -0.000404
+    ],
+    "needle_axis_unreal": [
+      -0.464085,
+      -0.000404,
+      0.885791
+    ],
+    "needle_sweep_degrees_gltf": -246,
+    "needle_sweep_degrees_unreal": 246,
+    "max_speed_kph": 140,
+    "odometer_center_fork_gltf_m": [
+      0.095729,
+      0.092626,
+      0.001254
+    ],
+    "odometer_center_fork_unreal_cm": [
+      9.572851,
+      0.125375,
+      9.262556
+    ],
+    "odometer_normal_gltf": [
+      -0.464085,
+      0.885791,
+      -0.000404
+    ],
+    "odometer_up_gltf": [
+      0.885791,
+      0.464085,
+      -0.0
+    ],
+    "odometer_up_unreal": [
+      0.885791,
+      -0.0,
+      0.464085
+    ],
+    "odometer_digit_spacing_m": 0.0044,
+    "odometer_glyph_height_m": 0.0042,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 10,
+    "odometer_ink_rgb": [
+      0.86,
+      0.88,
+      0.79
+    ]
+  },
+  "physics": {
+    "source": "https://www.team-bhp.com/forum/attachments/motorbikes/2458003d1685627399-yamaha-rx100-full-owners-manual-pdf-rx_100_workshop_manual_compressed.pdf#page=74",
+    "basis": "Workshop weight includes full petrol and oil. Low fuel is a HUD reserve cue. Assembly mass and centers, consumption and brake share are modeling estimates.",
+    "fuel_density_source": "https://bis.gov.in/wp-content/uploads/2022/04/IndianStandardsforpetroleumproducts.pdf#page=43",
+    "kerb_mass_kg": 103,
+    "curb_fuel_fraction": 1.0,
+    "dry_mass_kg": 95.1775,
+    "dry_center_unreal_cm": [
+      -3.23077,
+      0.69231,
+      43.87197
+    ],
+    "fuel_capacity_l": 10.5,
+    "fuel_density_kg_per_l": 0.745,
+    "fuel_center_empty_unreal_cm": [
+      -4,
+      0,
+      73
+    ],
+    "fuel_center_full_unreal_cm": [
+      0,
+      0,
+      81
+    ],
+    "low_fuel_l": 2.0,
+    "city_km_per_l": 35.0,
+    "idle_l_per_hour": 0.29,
+    "rider_mass_kg": 75.0,
+    "rider_center_unreal_cm": [
+      -26,
+      0,
+      98
+    ],
+    "front_brake_share": 0.64,
+    "has_front_abs": false,
+    "has_rear_abs": false,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast aluminium": 2700,
+      "cast iron": 7200,
+      "tire rubber": 1150,
+      "ABS plastic": 1050,
+      "seat foam": 65,
+      "copper": 8960,
+      "lead": 11340,
+      "service oil": 870
+    },
+    "components": [
+      {
+        "assembly": "engine and gearbox",
+        "mass_kg": 25.380667,
+        "center_unreal_cm": [
+          -1,
+          0,
+          35
+        ],
+        "materials": [
+          "cast aluminium",
+          "steel",
+          "cast iron"
+        ]
+      },
+      {
+        "assembly": "steel frame and stand",
+        "mass_kg": 13.666513,
+        "center_unreal_cm": [
+          -9,
+          0,
+          51
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "front fork and controls",
+        "mass_kg": 11.714154,
+        "center_unreal_cm": [
+          43,
+          0,
+          63
+        ],
+        "materials": [
+          "steel",
+          "cast aluminium"
+        ]
+      },
+      {
+        "assembly": "front wheel and drum",
+        "mass_kg": 8.785615,
+        "center_unreal_cm": [
+          62,
+          0,
+          29.21
+        ],
+        "materials": [
+          "steel",
+          "cast aluminium",
+          "tire rubber"
+        ]
+      },
+      {
+        "assembly": "rear wheel and drum",
+        "mass_kg": 9.273705,
+        "center_unreal_cm": [
+          -62,
+          0,
+          29.845
+        ],
+        "materials": [
+          "steel",
+          "tire rubber"
+        ]
+      },
+      {
+        "assembly": "rear suspension and chain drive",
+        "mass_kg": 7.809436,
+        "center_unreal_cm": [
+          -44,
+          0,
+          37
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "tank shell and mounts",
+        "mass_kg": 4.29519,
+        "center_unreal_cm": [
+          4,
+          0,
+          75
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "exhaust and heat shield",
+        "mass_kg": 4.392808,
+        "center_unreal_cm": [
+          -11,
+          15,
+          25
+        ],
+        "materials": [
+          "steel"
+        ]
+      },
+      {
+        "assembly": "seat, covers and mudguards",
+        "mass_kg": 6.345167,
+        "center_unreal_cm": [
+          -29,
+          0,
+          66
+        ],
+        "materials": [
+          "steel",
+          "seat foam",
+          "ABS plastic"
+        ]
+      },
+      {
+        "assembly": "electrical parts and service fluids",
+        "mass_kg": 3.514246,
+        "center_unreal_cm": [
+          -21,
+          0,
+          51
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "service oil"
+        ]
+      }
+    ]
+  },
+  "steering_axis_gltf": [
+    -0.461749,
+    0.887011,
+    -0.0
+  ],
+  "steering_axis_unreal": [
+    -0.461749,
+    -0.0,
+    0.887011
+  ],
+  "headlamp_fork_unreal_cm": [
+    27.222284,
+    -0.0,
+    -0.913906
+  ],
+  "reference_fit": {
+    "handbook": "https://www.manualslib.com/manual/4061043/Yamaha-Rx100.html?page=65",
+    "workshop_manual": "https://www.team-bhp.com/forum/attachments/motorbikes/2458003d1685627399-yamaha-rx100-full-owners-manual-pdf-rx_100_workshop_manual_compressed.pdf#page=85",
+    "parts_catalogue": "https://safexbikes.com/parts_catalog/yamaha%20rx100.pdf",
+    "caster_deg": 27.5,
+    "wheelbase_m": 1.24,
+    "handbook_trail_m": 0.09,
+    "handbook_envelope_m": {
+      "length": 2.04,
+      "width": 0.74,
+      "height": 1.05
+    },
+    "estimated_trail_m": 0.1012,
+    "stand_fold_deg": 100
+  }
 }

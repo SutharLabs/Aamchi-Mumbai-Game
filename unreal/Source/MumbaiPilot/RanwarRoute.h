@@ -148,6 +148,7 @@ private:
     void LoadProgress();
     void SpawnVehicles();
     bool CanFitRoadsideFleet(ERanwarVehicleKind Kind, const FTransform& Bay);
+    ARanwarVehicle* SpawnArrivalMotorcycle(URanwarVehicleVisualProfile* Profile);
     ARanwarVehicle* SpawnParkedVehicle(ERanwarVehicleKind Kind, const FTransform& Bay,
         URanwarVehicleVisualProfile* Profile = nullptr, bool bAllowBayAdjustment = false);
     void AdvanceDabbaDelivery();
@@ -192,6 +193,12 @@ private:
 
     UPROPERTY(EditAnywhere, Category = "Ranwar")
     TObjectPtr<URanwarVehicleVisualProfile> CargoRickshawVisual;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    FTransform DabbaCourierBay = FTransform::Identity;
+
+    UPROPERTY(EditAnywhere, Category = "Ranwar")
+    TObjectPtr<URanwarVehicleVisualProfile> DabbaCourierVisual;
 
     UPROPERTY(EditAnywhere, Category = "Ranwar")
     TArray<FRanwarCurbsideVehicleSpec> CurbsideVehicles;

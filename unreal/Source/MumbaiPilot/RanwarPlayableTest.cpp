@@ -16,11 +16,13 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Dom/JsonObject.h"
 #include "Engine/Engine.h"
 #include "Engine/Light.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
+#include "Engine/TextureRenderTarget2D.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -28,12 +30,15 @@
 #include "GameFramework/WorldSettings.h"
 #include "GameFramework/PlayerInput.h"
 #include "GameFramework/PlayerStart.h"
+#include "HAL/FileManager.h"
 #include "HAL/PlatformTime.h"
 #include "InputKeyEventArgs.h"
+#include "ImageUtils.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/App.h"
 #include "Misc/AutomationTest.h"
 #include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
 #include "Misc/PackageName.h"
 #include "Misc/Parse.h"
 #include "Misc/Paths.h"
@@ -56,6 +61,9 @@
 #include "RanwarVehicle.h"
 #include "RanwarVehicleHeadlamps.h"
 #include "RanwarVehicleWipers.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "TextureResource.h"
 #include "UnrealClient.h"
 #include "UObject/Package.h"
 
@@ -154,6 +162,33 @@ namespace
             if (!Test.TestNotNull(TEXT("Cooked roadside catalog"), Fleet))
             {
                 return true;
+            }
+
+            const URanwarVehicleVisualProfile* Electric = LoadObject<URanwarVehicleVisualProfile>(nullptr,
+                TEXT("/Game/Ranwar/Vehicles/Licensed/best_electric_ac_bus/Profile.Profile"));
+            if (Test.TestNotNull(TEXT("K7 electric bus profile is cooked"), Electric)
+                && Test.TestNotNull(TEXT("K7 electric bus body is cooked"), Electric->Body.Get()))
+            {
+                const FBox BodyBounds = Electric->Body->GetBoundingBox();
+                Test.TestTrue(TEXT("K7 body imports at approximately 8.9 m long and 2.93 m tall"),
+                    FMath::IsNearlyEqual(BodyBounds.GetSize().X, 892.3, 4.0) && FMath::IsNearlyEqual(BodyBounds.Max.Z, 293.0, 4.0));
+                if (Test.TestEqual(TEXT("Independent K7 wheel pivots"), Electric->RoadWheelPivots.Num(), 4))
+                {
+                    Test.TestTrue(TEXT("The cooked K7 steering and visual axles share the 4.4 m wheelbase"),
+                        Electric->SteeredWheelCount == 2 && FMath::IsNearlyEqual(Electric->WheelbaseCm, 440.0, 0.1)
+                        && FMath::IsNearlyEqual(Electric->RoadWheelPivots[0].X - Electric->RoadWheelPivots[2].X, 440.0, 0.1));
+                }
+                bool bParkedElectric = false;
+                for (TActorIterator<ARanwarVehicle> It(World); It; ++It)
+                {
+                    const UStaticMeshComponent* NativeBody = It->GetVehicleMesh();
+                    if (NativeBody && NativeBody->GetStaticMesh() == Electric->Body.Get())
+                    {
+                        bParkedElectric = true;
+                        break;
+                    }
+                }
+                Test.TestTrue(TEXT("The K7 body is displayed by a placed Ranwar vehicle"), bParkedElectric);
             }
 
             TArray<TWeakObjectPtr<ARanwarVehicle>> Bays;
@@ -507,6 +542,16 @@ namespace
         Test.TestEqual(TEXT("Default-profile legacy slots still hold completed payouts"), Route.GetCash(), DefaultCash);
     }
 
+    FName ParkedVehicleMeshKey(const UStaticMesh& Mesh)
+    {
+        // The articulated stock WagonR uses the same cabin contact points as the legacy hatchback.
+        if (Mesh.GetOutermost()->GetName().StartsWith(TEXT("/Game/Ranwar/Vehicles/Licensed/wagonr_taxi/")))
+        {
+            return FName(TEXT("Hatchback"));
+        }
+        return Mesh.GetFName();
+    }
+
     void CheckSeatedContacts(FAutomationTestBase& Test, ARanwarVehicle& Vehicle, FName Mesh,
         const USkeletalMeshComponent& AvatarBody, bool bMetaHuman)
     {
@@ -516,9 +561,10 @@ namespace
             FVector RightGrip;
             FVector RightGripInward;
             double GripRadius;
-            FVector RightAnkle;
+            FVector RightFootContact;
             double CenterY;
             bool bMovingFork = false;
+            bool bFootBallSupport = false;
         };
         static const FContactFixture Fixtures[] = {
             { TEXT("Hatchback"), FVector(50.05, 13.2, 120.17), FVector(0.283, -0.442, 0.852), 1.8,
@@ -533,8 +579,9 @@ namespace
                 FVector(-27.0, 21.0, 39.5), 0.0, true },
             { TEXT("ScooterVinishBody"), FVector(20.88, 28.8, 97.55), FVector(0.31, -1.0, 0.01), 1.8,
                 FVector(-4.0, 14.8, 41.6), 0.0, true },
-            { TEXT("Activa6GBody"), FVector(28.8, 27.9, 102.7), FVector(0.02, -0.119, 0.002), 1.7,
-                FVector(17.0, 13.8, 33.4), 0.0, true }
+            // The Activa targets the ball of each shoe over the measured floor mat.
+            { TEXT("Activa6GBody"), FVector(15.25, 27.85, 106.15), FVector(0.456050, -0.889671, 0.022429), 1.7,
+                FVector(17.5, 12.1, 28.7), 0.0, true, true }
         };
         const FContactFixture* Fixture = nullptr;
         for (const FContactFixture& Candidate : Fixtures)
@@ -582,16 +629,28 @@ namespace
                 FVector LocalGrip = Fixture->RightGrip;
                 LocalGrip.Y = Fixture->CenterY + Side * LocalGrip.Y;
                 const FVector Grip = GripTransform.TransformPosition(LocalGrip - GripPivot);
-                FVector LocalAnkle = Fixture->RightAnkle;
-                LocalAnkle.Y = Fixture->CenterY + Side * LocalAnkle.Y;
-                LocalAnkle.Z += bMetaHuman ? 1.4 : 0.0;
-                FVector Ankle;
-                const FName AnkleBone(bMetaHuman ? (bRight ? TEXT("foot_r") : TEXT("foot_l"))
-                                                 : (bRight ? TEXT("RightFoot") : TEXT("LeftFoot")));
-                if (ReadBone(AnkleBone, Ankle))
+                FVector LocalFootContact = Fixture->RightFootContact;
+                LocalFootContact.Y = Fixture->CenterY + Side * LocalFootContact.Y;
+                FName FootBone(bMetaHuman ? (bRight ? TEXT("foot_r") : TEXT("foot_l"))
+                                          : (bRight ? TEXT("RightFoot") : TEXT("LeftFoot")));
+                if (Fixture->bFootBallSupport)
                 {
-                    const double Error = FVector::Distance(Ankle, Chassis.TransformPosition(LocalAnkle));
-                    Test.TestTrue(FString::Printf(TEXT("%s ankle stays at its support (%.2f cm)"), *Label, Error), Error <= 6.0);
+                    // The toe joint is inside the shoe, 2.2 cm above the sole contact.
+                    LocalFootContact.Z += 2.2;
+                    FootBone = FName(bMetaHuman ? (bRight ? TEXT("ball_r") : TEXT("ball_l"))
+                                               : (bRight ? TEXT("RightToes") : TEXT("LeftToes")));
+                }
+                else if (bMetaHuman)
+                {
+                    LocalFootContact.Z += 1.4;
+                }
+                FVector Contact;
+                if (ReadBone(FootBone, Contact))
+                {
+                    const double Error = FVector::Distance(Contact, Chassis.TransformPosition(LocalFootContact));
+                    const TCHAR* ContactName = Fixture->bFootBallSupport ? TEXT("shoe ball") : TEXT("ankle");
+                    Test.TestTrue(FString::Printf(TEXT("%s %s stays at its support (%.2f cm)"), *Label, ContactName, Error),
+                        Error <= 6.0);
                 }
 
                 FVector Wrist;
@@ -687,7 +746,14 @@ namespace
             const UStaticMesh* Mesh = Vehicle->GetVehicleMesh()->GetStaticMesh();
             if (!Body || !Mesh || Vehicle->IsCargoRickshaw()
                 || Vehicle->ActorHasTag(TEXT("RanwarCurbsideFleet"))
-                || CheckedFamilies.Contains(Mesh->GetFName()))
+                || (Vehicle->ActorHasTag(TEXT("RanwarArrivalLoanMotorcycle"))
+                    && Vehicle->GetVehicleName().ToString() == TEXT("Royal Enfield Bullet 350")))
+            {
+                continue;
+            }
+            const FName MeshKey = ParkedVehicleMeshKey(*Mesh);
+            const bool bDabbaCourier = Vehicle->ActorHasTag(TEXT("TevyDabbaScooter"));
+            if (!bDabbaCourier && CheckedFamilies.Contains(MeshKey))
             {
                 continue;
             }
@@ -715,7 +781,10 @@ namespace
                             && !AvatarBody->IsComponentTickEnabled()
                             && AvatarBody->GetAnimationMode() == EAnimationMode::AnimationCustomMode);
                 }
-                CheckSeatedContacts(Test, *Vehicle, Mesh->GetFName(), *AvatarBody, IsValid(Walker.GetMetaHumanVisual()));
+                if (!bDabbaCourier)
+                {
+                    CheckSeatedContacts(Test, *Vehicle, MeshKey, *AvatarBody, IsValid(Walker.GetMetaHumanVisual()));
+                }
                 if (!Test.TestTrue(TEXT("Omkar exits the stationary vehicle into clear space"), Vehicle->ExitDriver()))
                 {
                     return;
@@ -730,7 +799,14 @@ namespace
                             && AvatarBody->IsComponentTickEnabled() == bBodyTickEnabledOnFoot
                             && Cast<URanwarStrideAnimation>(AvatarBody->GetAnimInstance()) != nullptr);
                 }
-                CheckedFamilies.Add(Mesh->GetFName());
+                if (bDabbaCourier)
+                {
+                    Test.AddInfo(TEXT("Omkar boarded and exited the Dabba Delivery Scooter."));
+                }
+                else
+                {
+                    CheckedFamilies.Add(MeshKey);
+                }
                 break;
             }
         }
@@ -749,8 +825,38 @@ namespace
                 continue;
             }
             const UBoxComponent* Body = Cast<UBoxComponent>(Vehicle->GetRootComponent());
+            bool bBlocksPawn = Body && Body->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block;
+            if (Vehicle->HasWalkableK7Cabin())
+            {
+                // A walkable K7 uses a collision shell with door apertures. Probe all four
+                // fixed walls on the vehicle's own components, clear of the two doorways.
+                const FTransform Frame = Vehicle->GetVehicleMesh()->GetComponentTransform();
+                TInlineComponentArray<UBoxComponent*> CabinBoxes(Vehicle);
+                const TPair<FVector, FVector> WallProbes[] = {
+                    {FVector(-180, -142, 140), FVector(-180, -94, 140)},
+                    {FVector(-180, 142, 140), FVector(-180, 94, 140)},
+                    {FVector(444, 0, 140), FVector(397, 0, 140)},
+                    {FVector(-432, 0, 140), FVector(-382, 0, 140)},
+                };
+                const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarCurbsideK7Shell), false);
+                bBlocksPawn = Algo::AllOf(WallProbes, [&](const TPair<FVector, FVector>& Probe)
+                {
+                    for (UBoxComponent* Box : CabinBoxes)
+                    {
+                        FHitResult Hit;
+                        if (Box->GetCollisionEnabled() != ECollisionEnabled::NoCollision
+                            && Box->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block
+                            && Box->LineTraceComponent(Hit, Frame.TransformPosition(Probe.Key),
+                                Frame.TransformPosition(Probe.Value), Query))
+                        {
+                            return true;
+                        }
+                    }
+                    return false;
+                });
+            }
             if (Body && Body->GetCollisionEnabled() != ECollisionEnabled::NoCollision
-                && Body->GetCollisionResponseToChannel(ECC_Pawn) == ECR_Block
+                && bBlocksPawn
                 && Body->GetCollisionResponseToChannel(ECC_WorldDynamic) == ECR_Block)
             {
                 ++SolidCurbsideCount;
@@ -797,8 +903,8 @@ namespace
     class FCheckRanwarRiderPhoto final : public IAutomationLatentCommand
     {
     public:
-        FCheckRanwarRiderPhoto(FAutomationTestBase& InTest, FName InBike)
-            : Test(InTest), Bike(InBike), Deadline(FPlatformTime::Seconds() + 12.0)
+        FCheckRanwarRiderPhoto(FAutomationTestBase& InTest, FName InBike, UStaticMesh* InProfileBody)
+            : Test(InTest), Bike(InBike), ProfileBody(InProfileBody), Deadline(FPlatformTime::Seconds() + 12.0)
         {
         }
 
@@ -822,7 +928,7 @@ namespace
                     return true;
                 }
 
-                if (const FInputAxisBinding* Steer = Vehicle->InputComponent
+                if (const FInputAxisBinding* Steer = Bike != TEXT("Bullet350Mirrors") && Vehicle->InputComponent
                     ? Vehicle->InputComponent->AxisBindings.FindByPredicate([](const FInputAxisBinding& Binding)
                         { return Binding.AxisName == TEXT("MoveRight"); }) : nullptr)
                 {
@@ -831,6 +937,10 @@ namespace
                 }
                 if (Now >= FrameAt)
                 {
+                    if (Bike == TEXT("Bullet350Mirrors"))
+                    {
+                        CheckMirrorImages(*Vehicle);
+                    }
                     FScreenshotRequest::RequestScreenshot(false);
                     bRequested = true;
                 }
@@ -860,31 +970,48 @@ namespace
                 ARanwarVehicle* Vehicle = *It;
                 const UStaticMesh* Mesh = Vehicle->GetVehicleMesh()->GetStaticMesh();
                 const UBoxComponent* Chassis = Cast<UBoxComponent>(Vehicle->GetRootComponent());
-                if (!Mesh || Mesh->GetFName() != Bike || !Chassis)
+                const bool bMirrors = Bike == TEXT("Bullet350Mirrors");
+                const bool bBulletPhoto = Bike == TEXT("Bullet350") || bMirrors;
+                const bool bMatches = bBulletPhoto
+                    ? Vehicle->ActorHasTag(TEXT("RanwarArrivalLoanMotorcycle"))
+                        && Vehicle->GetVehicleName().ToString() == TEXT("Royal Enfield Bullet 350")
+                    : Mesh && (ProfileBody.IsValid() ? Mesh == ProfileBody.Get() : Mesh->GetFName() == Bike);
+                if (!Mesh || !Chassis || !bMatches)
                 {
                     continue;
                 }
                 const double Clearance = Chassis->GetScaledBoxExtent().Y
                     + Walker->GetCapsuleComponent()->GetScaledCapsuleRadius() + 45.0;
-                const FVector Stand = Vehicle->GetActorLocation() - Vehicle->GetActorRightVector() * Clearance;
-                if (!PlaceWalkerOnClearGround(*World, *Walker, Stand) || !Vehicle->TryEnter(Walker))
+                bool bMounted = false;
+                for (const double Side : {-1.0, 1.0})
+                {
+                    const FVector Stand = Vehicle->GetActorLocation() + Vehicle->GetActorRightVector() * Clearance * Side;
+                    if (PlaceWalkerOnClearGround(*World, *Walker, Stand) && Vehicle->TryEnter(Walker))
+                    {
+                        bMounted = true;
+                        break;
+                    }
+                }
+                if (!bMounted)
                 {
                     continue;
                 }
                 const FTransform& Rig = Vehicle->GetVehicleMesh()->GetComponentTransform();
-                const FVector Eye = Rig.TransformPosition(FVector(160.0, -247.0, 164.0));
-                const FVector Focus = Rig.TransformPosition(FVector(0.0, 0.0, 85.0));
+                const FVector Eye = Rig.TransformPosition(bMirrors ? FVector(-123.0, 0.0, 194.0)
+                    : FVector(160.0, -247.0, 164.0));
+                const FVector Focus = Rig.TransformPosition(bMirrors ? FVector(34.0, 0.0, 125.0)
+                    : FVector(0.0, 0.0, 85.0));
                 ACameraActor* View = World->SpawnActor<ACameraActor>(Eye, (Focus - Eye).Rotation());
                 if (!Test.TestNotNull(TEXT("The rider verification camera spawns"), View))
                 {
                     Vehicle->ExitDriver();
                     return true;
                 }
-                View->GetCameraComponent()->SetFieldOfView(51.0f);
+                View->GetCameraComponent()->SetFieldOfView(bMirrors ? 46.0f : 51.0f);
                 Player->SetViewTargetWithBlend(View, 0.0f);
                 Camera = View;
                 Mounted = Vehicle;
-                FrameAt = Now + 1.0;
+                FrameAt = Now + (bMirrors ? 2.0 : 1.0);
                 return false;
             }
             Test.AddError(TEXT("No detailed parked bike had a clear boarding side for the screenshot."));
@@ -892,8 +1019,48 @@ namespace
         }
 
     private:
+        void CheckMirrorImages(ARanwarVehicle& Vehicle)
+        {
+            TInlineComponentArray<UStaticMeshComponent*> Parts(&Vehicle);
+            UStaticMeshComponent** Fork = Parts.FindByPredicate([](const UStaticMeshComponent* Part)
+                { return Part->GetFName() == TEXT("VisualFork"); });
+            if (!Test.TestNotNull(TEXT("The Bullet has an articulated mirror mount"), Fork ? *Fork : nullptr))
+            {
+                return;
+            }
+            TArray<FColor> Images[2];
+            const FName Slots[] = {TEXT("MirrorGlassLeft"), TEXT("MirrorGlassRight")};
+            const FString OutputDir = FPaths::ScreenShotDir();
+            IFileManager::Get().MakeDirectory(*OutputDir, true);
+            for (int32 Side = 0; Side < UE_ARRAY_COUNT(Slots); ++Side)
+            {
+                const int32 Index = (*Fork)->GetMaterialIndex(Slots[Side]);
+                UMaterialInstanceDynamic* Lens = Cast<UMaterialInstanceDynamic>((*Fork)->GetMaterial(Index));
+                UTextureRenderTarget2D* Target = Lens ? Cast<UTextureRenderTarget2D>(
+                    Lens->K2_GetTextureParameterValue(TEXT("RearViewTexture"))) : nullptr;
+                FTextureRenderTargetResource* Resource = Target ? Target->GameThread_GetRenderTargetResource() : nullptr;
+                const bool bRead = Resource && Resource->ReadPixels(Images[Side]);
+                for (FColor& Pixel : Images[Side])
+                {
+                    Pixel.A = 255;
+                }
+                Test.TestTrue(FString::Printf(TEXT("%s receives a live rear camera image"), *Slots[Side].ToString()),
+                    bRead && Images[Side].Num() == Target->SizeX * Target->SizeY
+                    && Images[Side].ContainsByPredicate([&Image = Images[Side]](const FColor& Pixel) { return Pixel != Image[0]; }));
+                if (bRead)
+                {
+                    TArray64<uint8> Png;
+                    FImageUtils::PNGCompressImageArray(Target->SizeX, Target->SizeY, Images[Side], Png);
+                    Test.TestTrue(FString::Printf(TEXT("%s scene image is saved"), *Slots[Side].ToString()),
+                        FFileHelper::SaveArrayToFile(Png, *(OutputDir / (Slots[Side].ToString() + TEXT(".png")))));
+                }
+            }
+            Test.TestTrue(TEXT("The two Bullet mirrors show different views"), Images[0] != Images[1]);
+        }
+
         FAutomationTestBase& Test;
         FName Bike;
+        TWeakObjectPtr<UStaticMesh> ProfileBody;
         const double Deadline;
         double FrameAt = 0.0;
         bool bRequested = false;
@@ -1438,11 +1605,38 @@ namespace
             }
 
             TMap<FName, ARanwarVehicle*> ParkedMeshes;
+            ARanwarVehicle* ArrivalMotorcycle = nullptr;
             for (TActorIterator<ARanwarVehicle> It(World); It; ++It)
             {
                 if (const UStaticMesh* Asset = It->GetVehicleMesh()->GetStaticMesh())
                 {
-                    ParkedMeshes.Add(Asset->GetFName(), *It);
+                    ParkedMeshes.Add(ParkedVehicleMeshKey(*Asset), *It);
+                }
+                if (It->ActorHasTag(TEXT("RanwarArrivalLoanMotorcycle")))
+                {
+                    ArrivalMotorcycle = *It;
+                }
+            }
+            const FString BulletRoot(TEXT("/Game/Ranwar/Vehicles/Licensed/royal_enfield_bullet_350/"));
+            if (FPackageName::DoesPackageExist(BulletRoot + TEXT("Profile"), nullptr, false)
+                && Test.TestNotNull(TEXT("The BEST arrival has a parked loan motorcycle"), ArrivalMotorcycle))
+            {
+                const UStaticMesh* Body = ArrivalMotorcycle->GetVehicleMesh()->GetStaticMesh();
+                Test.TestTrue(TEXT("The arrival motorcycle uses the authored Bullet 350 body"),
+                    Body && Body->GetOutermost()->GetName().StartsWith(BulletRoot)
+                        && ArrivalMotorcycle->GetVehicleName().ToString() == TEXT("Royal Enfield Bullet 350"));
+                if (Body && FApp::CanEverRender())
+                {
+                    Test.TestTrue(TEXT("The Bullet keeps its close-range detail and distance LODs"),
+                        Body->GetNumTriangles(0) > 20000 && Body->GetNumLODs() >= 2);
+                }
+                for (const TCHAR* Part : {TEXT("Fork"), TEXT("FrontWheel"), TEXT("RearWheel")})
+                {
+                    const auto* Component = Cast<UStaticMeshComponent>(
+                        ArrivalMotorcycle->GetDefaultSubobjectByName(FName(FString(TEXT("Visual")) + Part)));
+                    const UStaticMesh* Mesh = Component ? Component->GetStaticMesh() : nullptr;
+                    Test.TestTrue(FString::Printf(TEXT("The Bullet retains its independent %s"), Part),
+                        Mesh && Mesh->GetOutermost()->GetName().StartsWith(BulletRoot));
                 }
             }
             for (const TCHAR* Family : {TEXT("Hatchback"), TEXT("Rickshaw"), TEXT("Motorcycle"), TEXT("Scooter")})
@@ -2131,7 +2325,7 @@ namespace
         }
         if (SelectedRoad >= DistrictCoreSurvey)
         {
-            Test.AddError(TEXT("District-wide survey groups use StreetWalk."));
+            Test.AddError(TEXT("District-wide survey groups use StreetRouteAudit with a RanwarStreetRoute JSON file."));
             return false;
         }
         if (SelectedRoad == VaidyaSurveyRoad)
@@ -4688,6 +4882,8 @@ namespace
         double BrakePhaseAt = -1.0;
     };
 
+    #include "RanwarBulletTourCapture.inl"
+
     class FCheckRanwarFareMeterDrive final : public IAutomationLatentCommand
     {
     public:
@@ -6014,6 +6210,33 @@ bool FRanwarStreetDrive::RunTest(const FString&)
     return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarBulletTour, "AamchiMumbai.Ranwar.BulletTour",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarBulletTour::RunTest(const FString&)
+{
+    FString PlanFile;
+    FString Profile;
+    FString Input;
+    TSharedPtr<FJsonObject> Plan;
+    const TCHAR* CommandLine = FCommandLine::Get();
+    if (!FParse::Value(CommandLine, TEXT("UserDir="), Profile) || Profile.IsEmpty()
+        || !FParse::Value(CommandLine, TEXT("RanwarTourPlan="), PlanFile)
+        || !FFileHelper::LoadFileToString(Input, *PlanFile)
+        || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Input), Plan) || !Plan.IsValid())
+    {
+        AddError(TEXT("BulletTour requires an isolated -UserDir and a readable -RanwarTourPlan JSON object."));
+        return false;
+    }
+    TArray<FBulletTourShot> Shots;
+    if (!LoadBulletTourPlan(*this, *Plan, Shots))
+    {
+        return false;
+    }
+    ADD_LATENT_AUTOMATION_COMMAND(FRecordBulletTour(*this, MoveTemp(Shots)));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarCargoRickshaw, "AamchiMumbai.Ranwar.CargoRickshaw",
     EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
 
@@ -6196,12 +6419,32 @@ bool FRanwarRiderPhoto::RunTest(const FString&)
 {
     FString Selection;
     FParse::Value(FCommandLine::Get(), TEXT("RanwarRiderPhoto="), Selection);
-    if (!IsFreshSmokeProfile() || !FApp::CanEverRender() || (Selection != TEXT("Motorcycle") && Selection != TEXT("Scooter")))
+    const bool bBulletPhoto = Selection == TEXT("Bullet350") || Selection == TEXT("Bullet350Mirrors");
+    const bool bLegacyPhoto = Selection == TEXT("Motorcycle") || Selection == TEXT("Scooter");
+    static const TMap<FString, const TCHAR*> Profiles = {
+        {TEXT("Activa"), TEXT("/Game/Ranwar/Vehicles/Activa6GProfile.Activa6GProfile")},
+        {TEXT("RX100"), TEXT("/Game/Ranwar/Vehicles/Licensed/yamaha_rx100/Profile.Profile")},
+        {TEXT("Bicycle"), TEXT("/Game/Ranwar/Vehicles/Licensed/indian_bicycle/Profile.Profile")},
+    };
+    const TCHAR* const* ProfilePath = Profiles.Find(Selection);
+    if (!IsFreshSmokeProfile() || !FApp::CanEverRender() || (!bBulletPhoto && !bLegacyPhoto && !ProfilePath))
     {
-        AddError(TEXT("Use a rendered launch with a fresh -UserDir and -RanwarRiderPhoto=Motorcycle or Scooter."));
+        AddError(TEXT("Use a rendered launch with a fresh -UserDir and -RanwarRiderPhoto=Activa, RX100, Bicycle, Bullet350, Bullet350Mirrors, Motorcycle or Scooter."));
         return false;
     }
-    ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarRiderPhoto(*this, FName(Selection + TEXT("VinishBody"))));
+    UStaticMesh* ProfileBody = nullptr;
+    if (ProfilePath)
+    {
+        const URanwarVehicleVisualProfile* Profile = LoadObject<URanwarVehicleVisualProfile>(nullptr, *ProfilePath);
+        if (!Profile || !Profile->Body)
+        {
+            AddError(FString::Printf(TEXT("The cooked rider photo profile has no body geometry: %s"), *Selection));
+            return false;
+        }
+        ProfileBody = Profile->Body.Get();
+    }
+    const FName Bike(bLegacyPhoto ? Selection + TEXT("VinishBody") : Selection);
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarRiderPhoto(*this, Bike, ProfileBody));
     return true;
 }
 

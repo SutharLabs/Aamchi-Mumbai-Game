@@ -165,51 +165,60 @@ def register_wanton_cargo_rickshaw(route, axes, root):
     unreal.log(f"Ranwar v1 registered the Wanton House cargo rickshaw bay at {location}.")
 
 
-def register_bandra_curbside_fleet(route, axes, assets):
-    """Register all newly staged CC BY 4.0 and original SutharLabs vehicles as solid drivable curbside actors."""
-    base = "/Game/Ranwar/Vehicles/Licensed"
-    # (profile_asset_path_or_None, fallback_kind, game_x, game_z, godot_yaw_deg)
-    curbside_specs = (
-        (f"{base}/best_electric_ac_bus/Profile.Profile",        "BEST_BUS",   26.2,  299.6, 178.0),
-        (f"{base}/premier_padmini_taxi/Profile.Profile",        "HATCHBACK",  14.2, -365.5,   3.5),
-        (f"{base}/premier_padmini_taxi/Profile.Profile",        "HATCHBACK",  27.4,  283.0, 178.0),
-        (f"{base}/bajaj_re_v2/Profile.Profile",                 "RICKSHAW",   13.8, -359.5,   3.5),
-        (f"{base}/bajaj_re_v2/Profile.Profile",                 "RICKSHAW",   28.2,  274.0, 178.0),
-        (f"{base}/bajaj_re_v2/Profile.Profile",                 "RICKSHAW",   79.5, -166.5,  10.0),
-        (f"{base}/mahindra_thar/Profile.Profile",               "HATCHBACK",  19.2, -252.0,   3.5),
-        (f"{base}/mahindra_thar/Profile.Profile",               "HATCHBACK",  31.0,  248.0, 178.0),
-        (f"{base}/yamaha_rx100/Profile.Profile",                "MOTORCYCLE", 123.5, -145.5,  65.0),
-        (f"{base}/yamaha_rx100/Profile.Profile",                "MOTORCYCLE", 76.8, -164.0,   5.0),
-        (f"{base}/indian_bicycle/Profile.Profile",              "BICYCLE",    126.8, -144.8,  70.0),
-        (f"{base}/indian_bicycle/Profile.Profile",              "BICYCLE",    311.5, -227.5,  60.0),
-        (f"{base}/tata_ace_gold/Profile.Profile",               "HATCHBACK",  29.8,  264.0, 178.0),
-        (f"{base}/ertiga_tour_m/Profile.Profile",               "HATCHBACK",   4.8, -128.0, 180.0),
-        (f"{base}/hindustan_ambassador/Profile.Profile",        "HATCHBACK",  19.4, -238.0,   2.0),
-        (f"{base}/tata_nano/Profile.Profile",                   "HATCHBACK",  71.5,  -81.0,  82.0),
-        (f"{base}/royal_enfield_classic_350/Profile.Profile",   "MOTORCYCLE", 234.0, -264.0,  55.0),
-        (f"{base}/pulsar_135_ls_2/Profile.Profile",             "MOTORCYCLE", 14.9, -354.5,   3.5),
-        (f"{base}/bhushan_rickshaw/Profile.Profile",            "RICKSHAW",   94.8, -256.2, 175.0),
-        ("/Game/Ranwar/Vehicles/Activa6GProfile.Activa6GProfile", "SCOOTER",  29.2,  289.0, 178.0),
-        ("/Game/Ranwar/Vehicles/Activa6GProfile.Activa6GProfile", "SCOOTER",  15.2, -362.0,   3.5),
-    )
+def register_bandra_curbside_fleet(route, axes, assets, layout):
+    """Register the reviewed vehicles at the shared map's curbside positions."""
+    base = "/Game/Ranwar/Vehicles"
     entries = []
-    for pkg, kind_name, gx, gz, godot_yaw in curbside_specs:
-        profile = assets.load_asset(pkg) if assets.does_asset_exist(pkg.split(".")[0]) else None
+    for bay in layout["curbside"]:
+        if not isinstance(bay, list) or len(bay) != 4:
+            raise ValueError(f"Invalid curbside parking entry: {bay}")
+        model, gx, gz, godot_yaw = bay
+        if (not isinstance(model, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", model)
+                or not all(type(value) in (int, float) and math.isfinite(value) for value in bay[1:])):
+            raise ValueError(f"Invalid model or pose for curbside parking: {bay}")
+        is_activa = model == "activa-6g"
+        package = (f"{base}/Activa6GProfile" if is_activa
+                   else f"{base}/Licensed/{model.replace('-', '_')}/Profile")
+        profile = assets.load_asset(package) if assets.does_asset_exist(package) else None
         if profile is None:
-            unreal.log_warning(f"Curbside vehicle profile missing (skipping): {pkg}")
+            unreal.log_warning(f"Curbside vehicle profile missing (skipping): {package}")
             continue
         angle = math.radians(godot_yaw)
         dx, dy, _ = axes.position((math.cos(angle), math.sin(angle), 0.0))
         rotation = unreal.Rotator(yaw=math.degrees(math.atan2(dy, dx)))
         location = unreal.Vector(*axes.position((-gz, -gx, 0.55)))
         spec = unreal.RanwarCurbsideVehicleSpec()
-        spec.set_editor_property("kind", getattr(unreal.RanwarVehicleKind, kind_name))
+        kind = unreal.RanwarVehicleKind.SCOOTER if is_activa else profile.get_editor_property("family")
+        spec.set_editor_property("kind", kind)
         spec.set_editor_property("bay", unreal.Transform(location=location, rotation=rotation))
         spec.set_editor_property("profile", profile)
         entries.append(spec)
+
+    # The historic scooter has a dedicated Bandstand kerb bay. Keep the
+    # existing parked fleet locations intact and use normal launch clearance.
+    chetak_package = "/Game/Ranwar/Vehicles/Licensed/chetak_classic_v001/Profile"
+    if assets.does_asset_exist(chetak_package):
+        chetak = unreal.RanwarCurbsideVehicleSpec()
+        x, z, yaw_deg = 28.6, 293.0, 178.0
+        angle = math.radians(yaw_deg)
+        dx, dy, _ = axes.position((math.cos(angle), math.sin(angle), 0.0))
+        heading = unreal.Rotator(yaw=math.degrees(math.atan2(dy, dx)))
+        location = unreal.Vector(*axes.position((-z, -x, 0.55)))
+        chetak.set_editor_property("kind", unreal.RanwarVehicleKind.SCOOTER)
+        chetak.set_editor_property("bay", unreal.Transform(location=location, rotation=heading))
+        chetak.set_editor_property("profile", assets.load_asset(chetak_package))
+        entries.append(chetak)
+
     route.set_editor_property("curbside_vehicles", entries)
     unreal.log(f"Ranwar v1 registered {len(entries)} solid drivable Bandra curbside fleet vehicles.")
+    return len(entries)
 
+
+def register_intake_placement(route, axes, assets):
+    delivery_package = "/Game/Ranwar/Vehicles/TevyDeliveryScooter/Profile"
+    if assets.does_asset_exist(delivery_package):
+        from import_tevy_delivery_scooter import register
+        register(route, axes, assets.load_asset(delivery_package))
 
 def place_eastbound_pedestrians(actors, eastbound, westbound, half_width):
     """Move the inherited north-side cast and patrols onto the restored road's outer pavement."""
@@ -366,7 +375,7 @@ def register_wanton_lights(actors, axes, root):
         # Tucked interior warm tube lights strictly inside each of our 4 real 3D BEST Bus Shelter canopies!
         ( 15.8, 2.55, -352.0, 1100.0, 620.0, (255, 228, 186)),  # St. Peter's Church shelter
         (-13.4, 2.55,   28.8, 1100.0, 620.0, (255, 228, 186)),  # Wanton House / Holy Family Hospital shelter
-        ( 30.8, 2.55,  294.0, 1100.0, 620.0, (255, 228, 186)),  # Bandstand SmartDigital shelter
+        (29.516, 2.55, 294.842, 1100.0, 620.0, (255, 228, 186)),  # Bandstand SmartDigital shelter
         ( 14.4, 2.55,  -42.0, 1050.0, 600.0, (255, 224, 178)),  # Mehboob Heritage Red shelter
     )
     for idx_p, (x_p, h_p, z_p, lm_p, rad_p, col_p) in enumerate(promenade_and_shelter_lamps, 1):
@@ -922,9 +931,10 @@ def main():
     move_v1_arrival_bay(route, axes, manifest)
     register_v1_stop_bus(route, axes, root, safe_source)
     parking_source = safe_source(root, "prototype/world/areas/ranwar_v1/parking.json")
-    register_v1_parking(route, axes, json.loads(parking_source.read_text(encoding="utf-8")))
+    parking = json.loads(parking_source.read_text(encoding="utf-8"))
+    register_v1_parking(route, axes, parking)
     register_wanton_cargo_rickshaw(route, axes, root)
-    register_bandra_curbside_fleet(route, axes, assets)
+    register_bandra_curbside_fleet(route, axes, assets, parking)
     import_feeder_pillar(root, mesh_editor)
     if import_detailed_vehicles(root, library_only=True, models=("ErtigaTourM",)) != 1:
         raise RuntimeError("The Ertiga model library import did not produce its driving body and wipers.")
@@ -948,6 +958,7 @@ def main():
     install_street_furniture(actors, axes, root, manifest, metadata)
     register_wanton_lights(actors, axes, root)
     install_ranwar_banks(actors, axes, root)
+    register_intake_placement(route, axes, assets)
 
     if not assets.save_directory(CONTENT, only_if_is_dirty=True, recursive=True) or not editor.save_map(world, LEVEL):
         raise RuntimeError(f"Could not save {LEVEL} and its tile assets.")

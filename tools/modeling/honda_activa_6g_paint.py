@@ -10,27 +10,28 @@ from padmini_taxi_surfaces import _material, _save_texture_set, _surface_grid, _
 TILE = 512
 GRID = 4
 PADDING = 12
+AXIS_GREY_METALLIC = ((78, 80, 81), .49, .17)
 
 # Each dab is a start and end in the panel's UV painter coordinates, brush radius,
 # and opacity. Soft streaks follow real contact zones and panel edges.
 PALETTE = {
-    "apron": ((78, 80, 80), .49, .17, .038,
+    "apron": (*AXIS_GREY_METALLIC, .038,
               ((.09,.27,.12,.64,.045,.50), (.91,.27,.88,.61,.046,.55)),
               ((.30,.83,.66,.86,.048,.26),),
               ((.22,.12,.72,.16,.07,.61), (.61,.27,.65,.33,.025,.21))),
-    "cowl": ((81, 82, 82), .50, .14, .035,
+    "cowl": (*AXIS_GREY_METALLIC, .035,
              ((.13,.44,.30,.32,.048,.54), (.71,.31,.88,.42,.05,.50)),
              ((.40,.82,.65,.82,.048,.35), (.11,.52,.18,.57,.018,.25)),
              ((.45,.30,.57,.29,.07,.30),)),
-    "fender": ((78, 79, 79), .49, .18, .040,
+    "fender": (*AXIS_GREY_METALLIC, .040,
                ((.11,.18,.16,.84,.05,.44), (.89,.18,.85,.84,.05,.46)),
                ((.48,.34,.49,.49,.033,.34),),
                ((.12,.07,.72,.09,.09,.73), (.19,.76,.67,.89,.07,.58), (.79,.19,.85,.54,.04,.52))),
-    "sides": ((77, 80, 81), .49, .17, .036,
+    "sides": (*AXIS_GREY_METALLIC, .036,
               ((.08,.53,.18,.65,.053,.50), (.61,.84,.94,.80,.06,.39)),
               ((.34,.66,.52,.67,.032,.25), (.73,.52,.85,.50,.020,.19)),
               ((.16,.18,.76,.27,.08,.63), (.16,.30,.22,.38,.045,.46))),
-    "sill": ((72, 74, 73), .58, .12, .035,
+    "sill": (*AXIS_GREY_METALLIC, .035,
              ((.08,.26,.90,.24,.080,.55),), ((.27,.48,.41,.47,.027,.48),),
              ((.15,.43,.86,.36,.11,.62), (.73,.42,.88,.48,.055,.57))),
     "vinyl": ((37, 37, 35), .65, .00, .09,
@@ -93,6 +94,35 @@ def brush_layer(u, v, strokes):
     return layer
 
 
+def _floor_molding(u, v):
+    pad = PADDING / TILE
+    x = .75 * (u - pad) / (1 - 2 * pad) - .38
+    y = .48 * ((v - pad) / (1 - 2 * pad) - .5)
+    side = np.abs(y)
+
+    # Honda shows a single removable molded mat covering the screwed battery lid.
+    # Its shallow channels follow the front and rear sweep of the rubber.
+    pad_edge = ((-.076, .030), (-.073, .127), (-.051, .150), (.137, .149),
+                (.188, .123), (.163, .086), (.133, .061), (.116, .034),
+                (.082, .022), (.017, .028), (-.029, .043))
+
+    def seams(y_coordinate, outline, radius):
+        strokes = [(*a, *b, radius, 1.0) for a, b in zip(outline, outline[1:] + outline[:1])]
+        return brush_layer(x, y_coordinate, strokes)
+
+    edge = seams(side, pad_edge, .0019)
+    groove = brush_layer(x, side, ((-.003,.052,.031,.070,.0021,.80),
+                                    (.031,.070,.083,.062,.0021,.80),
+                                    (.083,.062,.131,.086,.0021,.73),
+                                    (.131,.086,.151,.116,.0021,.73),
+                                    (.006,.080,.038,.095,.0017,.55),
+                                    (.038,.095,.087,.087,.0017,.55),
+                                    (.087,.087,.119,.108,.0017,.55)))
+    dots = np.exp(-((x % .011 - .0055)**2 + (side % .010 - .005)**2) / .00145**2)
+    grip = dots * (side > .080) * (side < .145) * (x > -.045) * (x < .154)
+    return np.maximum(edge, groove * .72), grip
+
+
 def paint_atlas(directory):
     directory.mkdir(parents=True, exist_ok=True)
     size = GRID * TILE
@@ -116,6 +146,11 @@ def paint_atlas(directory):
         roughness[window] = matte + .13*dust - .14*polish + .013*grit
         metal[window] = metallic * (1 - .31*dust)
         height[window] = grain_scale * (grit + satin) + .09*dust
+        if key == "floor":
+            groove, grip = _floor_molding(u, v)
+            color[window] += (3.0 * grip - 24.0 * groove)[:, :, None]
+            roughness[window] += .06 * grip - .06 * groove
+            height[window] += .12 * grip - .49 * groove
     _write_png(directory / "activa_artist_brush_layers.png", _to_bytes(255 * layout))
     return _save_texture_set(directory, "activa_hand_painted_atlas", color, roughness, metal, height)
 
@@ -165,15 +200,21 @@ def panel_uv(obj, vehicle):
     for face in obj.data.polygons:
         axis = max(range(3), key=lambda i: abs(face.normal[i]))
         horizontal, vertical = ((1, 2), (0, 2), (0, 1))[axis]
+        # Wrap the same painted tiles onto side returns and cap faces. A
+        # projection viewed edge-on would discard the surface normal detail.
+        front_apron = zone == "apron" and abs(face.normal.x) >= .22
+        front_cowl = zone == "cowl" and abs(face.normal.x + .45 * face.normal.z) >= .20
+        fender_crown = zone == "fender" and abs(face.normal.y) < .88
         loops = list(face.loop_indices)
         for index in loops:
             x, y, z = p = vertices[obj.data.loops[index].vertex_index]
-            if zone == "apron":
-                u, v = .5 + y/.46, (z-.47)/.47
-            elif zone == "cowl":
-                u, v = .5 + y/.56, (z-.935 + .45*(.435-x))/.205
-            elif zone == "fender":
-                u, v = .5 + y/.16, (atan2(z-.2334, x-.630)-.18)/1.93
+            if front_apron:
+                u, v = .5 + y / .46, (z - .235) / .74
+            elif front_cowl:
+                # Leave room for the upper rearward crown in the tilted chart.
+                u, v = .5 + y / .56, (z - .923 + .45 * (.435 - x)) / .33
+            elif fender_crown:
+                u, v = .5 + y / .20, (atan2(z - .2334, x - .630) - .16) / 2.59
             elif zone in {"sides", "sill"}:
                 u, v = (x+.90)/1.11, (z-.235)/.50
             elif zone == "floor":

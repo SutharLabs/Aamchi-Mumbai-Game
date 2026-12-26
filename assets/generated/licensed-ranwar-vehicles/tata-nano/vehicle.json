@@ -127,9 +127,9 @@
     },
     "Body": {
       "file": "Body.glb",
-      "sha256": "6f136678817a3700bfcb8eaf512cb2da22ad2d8cd35d4ef2158685a209dc8365",
-      "bytes": 42479240,
-      "triangles": 124384,
+      "sha256": "4ef9369dcf337a5dbc0d2b51546df025b8712a5bd5077b1a54a5288feae4f00f",
+      "bytes": 42503724,
+      "triangles": 124340,
       "pivot_gltf_m": [
         0.0,
         0.0,
@@ -140,7 +140,10 @@
         -0.0,
         0.0
       ],
-      "parent": null
+      "parent": null,
+      "reviewed_finish_slots": [
+        "carpaint"
+      ]
     }
   },
   "notes": [
@@ -152,5 +155,313 @@
     10.8849,
     39.596729,
     69.646408
-  ]
+  ],
+  "assembly": {
+    "file": "Vehicle.glb",
+    "bytes": 50139160,
+    "sha256": "52e6e52f02996e128fff234b6e956c52a270ff58a306b0cdb919496c2b50752a"
+  },
+  "exterior_paint_review": {
+    "finish": "Papaya Orange metallic",
+    "source": "https://www.autocarindia.com/car-reviews/tata-nano-2012-review-test-drive-281048",
+    "detail": "One orange metallic paint is shared by the hood, roof, door skins and body-colored bumper covers."
+  },
+  "road_instruments": {
+    "max_speed_kph": 120,
+    "speed_needle_pose": {
+      "center_gltf_m": [
+        0.881,
+        1.17826,
+        -0.03653
+      ],
+      "tip_gltf_m": [
+        0.881,
+        1.157061,
+        -0.064043
+      ],
+      "axis_gltf": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "sweep_degrees_gltf": -238,
+      "width_m": 0.0017,
+      "color_rgb": [
+        1.0,
+        0.3,
+        0.055
+      ]
+    },
+    "odometer_center_gltf_m": [
+      0.8822,
+      1.16734,
+      0.060222
+    ],
+    "odometer_normal_gltf": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "odometer_up_gltf": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "odometer_color_rgb": [
+      1.0,
+      0.54,
+      0.16
+    ],
+    "odometer_digit_spacing_m": 0.0065,
+    "odometer_glyph_height_m": 0.01,
+    "odometer_digit_count": 6,
+    "odometer_units_per_kilometre": 1,
+    "fuel_display_center_gltf_m": [
+      0.8822,
+      1.18729,
+      0.060222
+    ],
+    "fuel_display_normal_gltf": [
+      -1.0,
+      0.0,
+      0.0
+    ],
+    "fuel_display_up_gltf": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "fuel_display_color_rgb": [
+      1.0,
+      0.54,
+      0.16
+    ],
+    "fuel_display_width_m": 0.05,
+    "fuel_display_height_m": 0.0083,
+    "fuel_bar_count": 6,
+    "reference": "https://www.team-bhp.com/forum/attachments/technical-stuff/895270d1330526540-download-owners-manual-indian-cars-pdf-format-tata-nano-owners-manual.pdf#page=16"
+  },
+  "road_load": {
+    "source": "https://hysonmotors.com/wp-content/uploads/2013/08/Nano-2013-Celebrate2-Awesomeness.pdf#page=1",
+    "basis": "Nano LX petrol. The owner's manual identifies the low-fuel threshold at about 3 L. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+    "kerb_mass_kg": 635,
+    "curb_fuel_fraction": 0.9,
+    "dry_mass_kg": 624.9425,
+    "dry_center_unreal_cm": [
+      -16.29469,
+      -1.51047,
+      50.37198
+    ],
+    "fuel_capacity_l": 15,
+    "fuel_density_kg_per_l": 0.745,
+    "fuel_center_empty_unreal_cm": [
+      21,
+      32,
+      25
+    ],
+    "fuel_center_full_unreal_cm": [
+      22,
+      32,
+      31
+    ],
+    "low_fuel_l": 3,
+    "city_km_per_l": 18,
+    "idle_l_per_hour": 0.37,
+    "rider_mass_kg": 75,
+    "rider_center_unreal_cm": [
+      10.8849,
+      39.596729,
+      84.646
+    ],
+    "front_drive_share": 0.0,
+    "front_brake_share": 0.58,
+    "has_front_abs": false,
+    "has_rear_abs": false,
+    "material_density_kg_per_m3": {
+      "steel": 7850,
+      "cast iron": 7200,
+      "aluminium": 2700,
+      "rubber": 1150,
+      "glass": 2500,
+      "ABS": 1050,
+      "polyurethane foam": 65,
+      "polyethylene": 950,
+      "copper": 8960,
+      "lead": 11340,
+      "oil and coolant": 1000
+    },
+    "components": [
+      {
+        "assembly": "engine and transmission",
+        "mass_kg": 88.55868,
+        "center_unreal_cm": [
+          -105,
+          -8,
+          38
+        ],
+        "materials": [
+          "cast iron",
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "body structure, floor and exterior steel",
+        "mass_kg": 187.180845,
+        "center_unreal_cm": [
+          1,
+          0,
+          53
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "doors, tailgate and exterior glass",
+        "mass_kg": 79.501542,
+        "center_unreal_cm": [
+          0,
+          0,
+          89
+        ],
+        "materials": [
+          "steel",
+          "glass",
+          "rubber",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "front axle, suspension, steering and brakes",
+        "mass_kg": 32.203156,
+        "center_unreal_cm": [
+          113,
+          0,
+          26
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear axle, suspension and brakes",
+        "mass_kg": 50.317432,
+        "center_unreal_cm": [
+          -113,
+          0,
+          26
+        ],
+        "materials": [
+          "steel",
+          "cast iron",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "front wheels and tires",
+        "mass_kg": 24.152367,
+        "center_unreal_cm": [
+          113,
+          0,
+          24
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "rear wheels and tires",
+        "mass_kg": 27.171413,
+        "center_unreal_cm": [
+          -113,
+          0,
+          24
+        ],
+        "materials": [
+          "steel",
+          "aluminium",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "seats, dashboard and cabin trim",
+        "mass_kg": 79.501542,
+        "center_unreal_cm": [
+          2,
+          0,
+          68
+        ],
+        "materials": [
+          "steel",
+          "polyurethane foam",
+          "ABS"
+        ]
+      },
+      {
+        "assembly": "fuel tank shell, pump and straps",
+        "mass_kg": 6.038092,
+        "center_unreal_cm": [
+          22,
+          32,
+          30
+        ],
+        "materials": [
+          "steel",
+          "polyethylene",
+          "rubber"
+        ]
+      },
+      {
+        "assembly": "battery, lamps and wiring",
+        "mass_kg": 13.082532,
+        "center_unreal_cm": [
+          100,
+          -18,
+          51
+        ],
+        "materials": [
+          "lead",
+          "copper",
+          "ABS",
+          "glass"
+        ]
+      },
+      {
+        "assembly": "radiator, cooling, intake and exhaust",
+        "mass_kg": 24.152367,
+        "center_unreal_cm": [
+          -80,
+          -8,
+          35
+        ],
+        "materials": [
+          "aluminium",
+          "steel",
+          "oil and coolant"
+        ]
+      },
+      {
+        "assembly": "spare wheel, cargo deck or vehicle tools",
+        "mass_kg": 13.082532,
+        "center_unreal_cm": [
+          126,
+          0,
+          49
+        ],
+        "materials": [
+          "steel",
+          "rubber"
+        ]
+      }
+    ]
+  }
 }

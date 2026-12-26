@@ -1,0 +1,13 @@
+00:06.078  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\ertiga-tour-m\Mechanisms.blend"
+00:25.078  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\ertiga-tour-m\doors-parked.png'
+00:43.937  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\ertiga-tour-m\doors-open.png'
+01:08.375  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\ertiga-tour-m\wipers-at-end.png'
+01:08.375  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\wagonr-taxi\Mechanisms.blend"
+01:29.047  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\wagonr-taxi\doors-parked.png'
+01:51.391  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\wagonr-taxi\doors-open.png'
+02:25.687  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\wagonr-taxi\wipers-at-end.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

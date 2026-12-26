@@ -1,0 +1,117 @@
+{
+  "vehicle": "bajaj-re-v1",
+  "sources": {
+    "README.md": {
+      "source": "assets\\generated\\mumbai-bajaj-re-v001\\README.md",
+      "sha256": "0dcaeecf255f9ac992fb87edb54381643e55f2eba8ac2da945db182f08996cc0"
+    },
+    "Rickshaw-wipers.json": {
+      "source": "assets\\generated\\mumbai-bajaj-re-v001\\Rickshaw-wipers.json",
+      "sha256": "acb2b39797a670023c3d1897daca8a1dc9a5501c99ab074893dc12111089a0a6"
+    },
+    "Rickshaw.glb": {
+      "source": "assets\\generated\\mumbai-bajaj-re-v001\\Rickshaw.glb",
+      "sha256": "75785a155d0de358e139d98f86974c0af44070d1645eee6ad2c5773d1caedb04"
+    },
+    "RickshawDriving.glb": {
+      "source": "assets\\generated\\mumbai-bajaj-re-v001\\RickshawDriving.glb",
+      "sha256": "1f565c8b44518062dd258e4491014e431002a5c9b6499c44a025e70a5d722e70"
+    },
+    "RickshawWiperFront.glb": {
+      "source": "assets\\generated\\mumbai-bajaj-re-v001\\RickshawWiperFront.glb",
+      "sha256": "adb82ae4e183fb857fa0a1d179d46311691c8ba66164309a5d6099792236da65"
+    }
+  },
+  "before_triangles": 28772,
+  "after_triangles": 34548,
+  "added_detail_objects": [
+    "Stamped original meter foot",
+    "Stamped original meter foot.001",
+    "New meter lead",
+    "Driver step rubber edge",
+    "Driver step rubber edge.001",
+    "Passenger bench front-edge sewn welt",
+    "Upholstery stitched line",
+    "Upholstery stitched line.001",
+    "Upholstery stitched line.002",
+    "Upholstery stitched line.003",
+    "Upholstery stitched line.004",
+    "Upholstery stitched line.005",
+    "Upholstery stitched line.006",
+    "Upholstery stitched line.007",
+    "Upholstery stitched line.008",
+    "Upholstery stitched line.009",
+    "Upholstery stitched line.010",
+    "Upholstery stitched line.011",
+    "Upholstery stitched line.012",
+    "Upholstery stitched line.013",
+    "Upholstery stitched line.014",
+    "Upholstery stitched line.015",
+    "Upholstery stitched line.016",
+    "Upholstery stitched line.017",
+    "Upholstery stitched line.018",
+    "Upholstery stitched line.019",
+    "Upholstery stitched line.020",
+    "Upholstery stitched line.021",
+    "Upholstery stitched line.022",
+    "Upholstery stitched line.023",
+    "Upholstery stitched line.024",
+    "Upholstery stitched line.025",
+    "Upholstery stitched line.026"
+  ],
+  "assembly_parts": [
+    {
+      "collection": "Bodywork",
+      "file": "Bodywork.glb",
+      "parts": 17,
+      "triangles": 23111,
+      "sha256": "c9ef69415039ac6a4a170d8916ac234be073d84218dc5a1afa4b31663042447d"
+    },
+    {
+      "collection": "Canopy",
+      "file": "Canopy.glb",
+      "parts": 1,
+      "triangles": 527,
+      "sha256": "3134299db864fbd6f7c211b4ba516c68673fff6edae3151da6dc5833998aa382"
+    },
+    {
+      "collection": "Driver and passenger compartment",
+      "file": "Driver-and-passenger-compartment.glb",
+      "parts": 10,
+      "triangles": 3454,
+      "sha256": "b17ddeca6f96a8faa943c20ad8c11227862e0e8a47b0a2c30ed36a41039d1f25"
+    },
+    {
+      "collection": "Fare meter and mount",
+      "file": "Fare-meter-and-mount.glb",
+      "parts": 3,
+      "triangles": 452,
+      "sha256": "c4ce071495d021bef2de994b80b719b1b22b713d0e807441dcdea6a077f51011"
+    },
+    {
+      "collection": "Passenger upholstery",
+      "file": "Passenger-upholstery.glb",
+      "parts": 28,
+      "triangles": 5172,
+      "sha256": "7f4956427559f7faba613e6058876da7e0d335ae4a1d2a9af4642001e68e1151"
+    },
+    {
+      "collection": "Rolled driver opening seals",
+      "file": "Rolled-driver-opening-seals.glb",
+      "parts": 2,
+      "triangles": 152,
+      "sha256": "88d5770133bea8065dfed1a4127d07e9870ff736a9e48a07f357aa2d5ba24155"
+    },
+    {
+      "collection": "Wheels and running gear",
+      "file": "Wheels-and-running-gear.glb",
+      "parts": 1,
+      "triangles": 1680,
+      "sha256": "c9872340592a3d774201e318398a6abbed148fc4daf330969c8936f336907bde"
+    }
+  ],
+  "output_sha256": "e40daa03f2754d0e968105aa5a72d0837304e54057b84ecae49fd635d2fb4fe3",
+  "axes_gltf": "+X forward, +Y up, +Z right, metres",
+  "part_exports": "Assembled vehicle-space coordinates. Source rig pieces and original pivots retained in original.",
+  "material_work": "Original maps are retained where present. Finish maps for new pieces use manually positioned brush marks rendered to embedded PBR base-color textures."
+}

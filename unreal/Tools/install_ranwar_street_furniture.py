@@ -18,6 +18,12 @@ LEGACY_LAMP = re.compile(r"Bandra lamp \d+(?: (?:pole|head|lens))?$")
 GROUND_REFINEMENTS = {
     (-11.65, -188.96): (-11.5214, -188.8068),  # Somnath Lane
     (295.42, -500.14): (295.62, -500.14),     # Vaidya Marg
+    (80.85, -126.51): (73.15, -124.91),       # Phillips Cottage footway, opposite Waroda curb
+}
+
+# Aim across Waroda Road from the supported curb on its other side.
+CURB_AIM_REFINEMENTS = {
+    (80.85, -126.51): (0.99459, 0.10384),
 }
 
 
@@ -115,8 +121,9 @@ def install_lights(actors, axes, root, manifest, metadata, environment):
         raise ValueError("The Hill Road median requires two surveyed fixtures per pole.")
     placed_curbs = 0
     for site in metadata["roadside_lights"]:
-        x, z = GROUND_REFINEMENTS.get(tuple(site["xz"]), site["xz"])
-        aim_x, aim_z = site["arm_dir"]
+        source_point = tuple(site["xz"])
+        x, z = GROUND_REFINEMENTS.get(source_point, source_point)
+        aim_x, aim_z = CURB_AIM_REFINEMENTS.get(source_point, site["arm_dir"])
         ground = contact(environment, world_vector(axes, x, z))
         if ground is None:
             continue

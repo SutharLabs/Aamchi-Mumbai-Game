@@ -1,0 +1,78 @@
+{
+  "run": "08-thar-seating-qa",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\05-thar-surfaces\\Vehicle.blend",
+  "changes": [
+    {
+      "seat_center_clearance": [
+        {
+          "row": "front",
+          "side": -1,
+          "obstructions": []
+        },
+        {
+          "row": "front",
+          "side": 1,
+          "obstructions": []
+        },
+        {
+          "row": "rear",
+          "side": -1,
+          "obstructions": []
+        },
+        {
+          "row": "rear",
+          "side": 1,
+          "obstructions": []
+        }
+      ],
+      "axle_and_tire_measurements": {
+        "FrontLeftWheel": {
+          "origin_m": [
+            1.38,
+            0.76,
+            0.39435
+          ],
+          "tread_width_mm": 255.0,
+          "diameter_mm": 788.7,
+          "contact_plane_mm": 0.0
+        },
+        "FrontRightWheel": {
+          "origin_m": [
+            1.38,
+            -0.76,
+            0.39435
+          ],
+          "tread_width_mm": 255.0,
+          "diameter_mm": 788.7,
+          "contact_plane_mm": 0.0
+        },
+        "RearLeftWheel": {
+          "origin_m": [
+            -1.07,
+            0.76,
+            0.39435
+          ],
+          "tread_width_mm": 255.0,
+          "diameter_mm": 788.7,
+          "contact_plane_mm": 0.0
+        },
+        "RearRightWheel": {
+          "origin_m": [
+            -1.07,
+            -0.76,
+            0.39435
+          ],
+          "tread_width_mm": 255.0,
+          "diameter_mm": 788.7,
+          "contact_plane_mm": 0.0
+        }
+      },
+      "infotainment_active_diagonal_mm": 177.8,
+      "display_aspect_ratio_assumed": "16:9 based on the period photographs"
+    }
+  ],
+  "review_view": "all-seats",
+  "render": "review.png",
+  "duration_seconds": 101.37
+}

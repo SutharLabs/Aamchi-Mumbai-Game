@@ -1,0 +1,12 @@
+{
+  "affected_primitives": 10,
+  "options": [
+    "Solid White",
+    "Metallic Silky Silver",
+    "Pearl Bluish Black",
+    "Custom satin blue fleet wrap"
+  ],
+  "selected_by_default": "Existing fleet/game paint",
+  "shade_precision": "Material values are artist approximations of published color names.",
+  "shared_geometry_and_animation_sha256": "dfd1864cf137d712e1dc94ed2b424f437cc81417a285b4ddaf721b1147dabf60"
+}

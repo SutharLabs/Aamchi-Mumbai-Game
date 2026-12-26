@@ -1,0 +1,18 @@
+{
+  "run": "03-thar-rear",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\02-thar-front\\Vehicle.blend",
+  "changes": [
+    {
+      "rear_seats": [
+        "Thar rear left | tapered back and shoulder bolsters",
+        "Thar rear right | tapered back and shoulder bolsters"
+      ],
+      "split_backrests": "50:50 independent hinge origins",
+      "result": "Added two forward-facing rear seats and closed the open rear wheel arches seen in run 02."
+    }
+  ],
+  "review_view": "rear-seats",
+  "render": "review.png",
+  "duration_seconds": 48.77
+}

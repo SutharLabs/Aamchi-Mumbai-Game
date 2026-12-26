@@ -1,0 +1,448 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:57:01 | INFO: Data are loaded, start creating Blender stuff
+00:57:01 | INFO: Blender create Mesh node Body
+00:57:01 | INFO: glTF import finished in 0.42s
+00:57:01 | INFO: Data are loaded, start creating Blender stuff
+00:57:01 | INFO: Blender create Mesh node FrontWheel
+00:57:01 | INFO: glTF import finished in 0.07s
+00:57:01 | INFO: Data are loaded, start creating Blender stuff
+00:57:01 | INFO: Blender create Mesh node RearLeftWheel
+00:57:01 | INFO: glTF import finished in 0.07s
+00:57:01 | INFO: Data are loaded, start creating Blender stuff
+00:57:01 | INFO: Blender create Mesh node RearRightWheel
+00:57:01 | INFO: glTF import finished in 0.06s
+00:57:01 | INFO: Data are loaded, start creating Blender stuff
+00:57:01 | INFO: Blender create Mesh node Fork
+00:57:01 | INFO: glTF import finished in 0.20s
+Info: Saved as "revised.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+00:57:07 | INFO: Starting glTF 2.0 export
+00:57:07 | INFO: Extracting primitive: 0  20  40  60
+00:57:07 | INFO: Primitives created: 1
+00:57:07 | INFO: Extracting primitive: 0.00
+00:57:07 | INFO: Primitives created: 1
+00:57:07 | INFO: Extracting primitive: Deep scuttle with a rolled upper edge
+00:57:07 | INFO: Primitives created: 1
+00:57:07 | INFO: Extracting primitive: FARE
+00:57:07 | INFO: Primitives created: 1
+00:57:07 | INFO: Extracting primitive: Fork
+00:57:07 | INFO: Primitives created: 4
+00:57:07 | INFO: Extracting primitive: Formed steering neck cover
+00:57:07 | INFO: Primitives created: 1
+00:57:07 | INFO: Extracting primitive: FrontWheel
+00:57:07 | INFO: Primitives created: 2
+00:57:08 | INFO: Extracting primitive: Handlebar fastener seal
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Handlebar switch block
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Handlebar switch block.001
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: KM
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: km/h
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Left clutch lever
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.027
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.001
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.002
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.003
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.008
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.004
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.005
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.017
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.007
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.029
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.009
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.011
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.012
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.010
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.014
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.015
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.018
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.019
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.013
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.021
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.022
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.020
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.016
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.023
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.024
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.028
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.025
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.026
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.030
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.031
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.032
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body.006
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Body
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Meter bracket to the scuttle
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Meter bracket to the scuttle.001
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Meter harness behind case
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Meter scuttle mounting foot
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Meter scuttle mounting foot.001
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Moulded electronic fare meter
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Moulded twist grip
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Moulded twist grip.001
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Pressed guard fastener
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Pressed guard fastener.001
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Pressed guard fastener.002
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Pressed guard fastener.003
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.001
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.002
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.003
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.004
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.005
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.006
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.007
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.008
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.009
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.010
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.011
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.012
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised transverse grip rib.013
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised tread strip
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised tread strip.001
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised tread strip.002
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised tread strip.003
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised tread strip.004
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised tread strip.005
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: Raised tread strip.006
+00:57:08 | INFO: Primitives created: 1
+00:57:08 | INFO: Extracting primitive: RearLeftWheel
+00:57:09 | INFO: Primitives created: 2
+00:57:09 | INFO: Extracting primitive: RearRightWheel
+00:57:09 | INFO: Primitives created: 2
+00:57:09 | INFO: Extracting primitive: Recessed red-display face
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Right passenger opening pressed guard
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Rounded guard edge
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Separate meter window inset
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Separate meter window inset.001
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Separate meter window inset.002
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Separate speedometer cowl
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Sleeved wiring under handlebar
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Sleeved wiring under handlebar.001
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Speedometer instrument face
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Speedometer needle
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Swept steel steering bar
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Thumb switch
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Thumb switch.001
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: TIME
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Top and bottom guard mounting face
+00:57:09 | INFO: Primitives created: 1
+00:57:09 | INFO: Extracting primitive: Top and bottom guard mounting face.001
+00:57:09 | INFO: Primitives created: 1
+00:57:10 | INFO: Finished glTF 2.0 export in 2.8124442100524902 s
+
+00:57:10 | INFO: Starting glTF 2.0 export
+00:57:10 | INFO: Extracting primitive: Body.027
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.001
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.002
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.003
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.008
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.004
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.005
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.017
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.007
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.029
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.009
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.011
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.012
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.010
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.014
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.015
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.018
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.019
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.013
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.021
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.022
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.020
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.016
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.023
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.024
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.028
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.025
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.026
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.030
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.031
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.032
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body.006
+00:57:10 | INFO: Primitives created: 1
+00:57:10 | INFO: Extracting primitive: Body
+00:57:10 | INFO: Primitives created: 1
+00:57:11 | INFO: Finished glTF 2.0 export in 1.2955777645111084 s
+
+00:57:11 | INFO: Starting glTF 2.0 export
+00:57:11 | INFO: Extracting primitive: 0  20  40  60
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Deep scuttle with a rolled upper edge
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: km/h
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Separate speedometer cowl
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Speedometer instrument face
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Speedometer needle
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Finished glTF 2.0 export in 0.18351459503173828 s
+
+00:57:11 | INFO: Starting glTF 2.0 export
+00:57:11 | INFO: Extracting primitive: 0.00
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: FARE
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: KM
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Meter bracket to the scuttle
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Meter bracket to the scuttle.001
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Meter harness behind case
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Meter scuttle mounting foot
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Meter scuttle mounting foot.001
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Moulded electronic fare meter
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Recessed red-display face
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Separate meter window inset
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Separate meter window inset.001
+00:57:11 | INFO: Primitives created: 1
+00:57:11 | INFO: Extracting primitive: Separate meter window inset.002
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: TIME
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Finished glTF 2.0 export in 0.2710995674133301 s
+
+00:57:12 | INFO: Starting glTF 2.0 export
+00:57:12 | INFO: Extracting primitive: Formed steering neck cover
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Handlebar fastener seal
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Handlebar switch block
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Handlebar switch block.001
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Left clutch lever
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Moulded twist grip
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Moulded twist grip.001
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.001
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.002
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.003
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.004
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.005
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.006
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.007
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.008
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.009
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.010
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.011
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.012
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised transverse grip rib.013
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Sleeved wiring under handlebar
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Sleeved wiring under handlebar.001
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Swept steel steering bar
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Thumb switch
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Thumb switch.001
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Finished glTF 2.0 export in 0.4063277244567871 s
+
+00:57:12 | INFO: Starting glTF 2.0 export
+00:57:12 | INFO: Extracting primitive: Raised tread strip
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised tread strip.001
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised tread strip.002
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised tread strip.003
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised tread strip.004
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised tread strip.005
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Extracting primitive: Raised tread strip.006
+00:57:12 | INFO: Primitives created: 1
+00:57:12 | INFO: Finished glTF 2.0 export in 0.1531233787536621 s
+
+00:57:13 | INFO: Starting glTF 2.0 export
+00:57:13 | INFO: Extracting primitive: Pressed guard fastener
+00:57:13 | INFO: Primitives created: 1
+00:57:13 | INFO: Extracting primitive: Pressed guard fastener.001
+00:57:13 | INFO: Primitives created: 1
+00:57:13 | INFO: Extracting primitive: Pressed guard fastener.002
+00:57:13 | INFO: Primitives created: 1
+00:57:13 | INFO: Extracting primitive: Pressed guard fastener.003
+00:57:13 | INFO: Primitives created: 1
+00:57:13 | INFO: Extracting primitive: Right passenger opening pressed guard
+00:57:13 | INFO: Primitives created: 1
+00:57:13 | INFO: Extracting primitive: Rounded guard edge
+00:57:13 | INFO: Primitives created: 1
+00:57:13 | INFO: Extracting primitive: Top and bottom guard mounting face
+00:57:13 | INFO: Primitives created: 1
+00:57:13 | INFO: Extracting primitive: Top and bottom guard mounting face.001
+00:57:13 | INFO: Primitives created: 1
+00:57:13 | INFO: Finished glTF 2.0 export in 0.3309192657470703 s
+
+00:57:13 | INFO: Starting glTF 2.0 export
+00:57:13 | INFO: Extracting primitive: Fork
+00:57:13 | INFO: Primitives created: 4
+00:57:13 | INFO: Extracting primitive: FrontWheel
+00:57:13 | INFO: Primitives created: 2
+00:57:13 | INFO: Extracting primitive: RearLeftWheel
+00:57:13 | INFO: Primitives created: 2
+00:57:13 | INFO: Extracting primitive: RearRightWheel
+00:57:13 | INFO: Primitives created: 2
+00:57:14 | INFO: Finished glTF 2.0 export in 0.4442574977874756 s
+
+ASSEMBLED bhushan-mumbai-auto | 43919 -> 50652 triangles | 7 part groups
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\build_rickshaw_copies.py:499: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes=True
+01:24.891  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bhushan-mumbai-auto\after-exterior.png'
+RENDER bhushan-mumbai-auto after-exterior.png
+02:27.422  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bhushan-mumbai-auto\after-cabin.png'
+RENDER bhushan-mumbai-auto after-cabin.png
+03:09.031  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\three-wheelers\bhushan-mumbai-auto\after-right-entry.png'
+RENDER bhushan-mumbai-auto after-right-entry.png
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

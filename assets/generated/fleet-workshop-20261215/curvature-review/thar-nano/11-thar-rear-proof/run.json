@@ -1,0 +1,14 @@
+{
+  "run": "11-thar-rear-proof",
+  "model": "mahindra-thar",
+  "input": "curvature-review\\thar-nano\\13-thar-envelope\\Vehicle.blend",
+  "changes": [
+    {
+      "legacy_peg_vertices_in_occupant_zone": 0,
+      "result": "Matched the rear seat view from run 03 after removing protruding original pegs."
+    }
+  ],
+  "review_view": "rear-seats",
+  "render": "review.png",
+  "duration_seconds": 203.47
+}

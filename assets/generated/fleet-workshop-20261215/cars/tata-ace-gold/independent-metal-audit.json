@@ -1,0 +1,22 @@
+{
+  "input": "tata-ace-gold",
+  "zone": "Low-deck pressed sideboard channel",
+  "geometry": [
+    {
+      "side": "right",
+      "points_compared": 2021,
+      "maximum_inward_mm": 4.37,
+      "maximum_outward_mm": 0.0,
+      "edge_maximum_absolute_mm": 0.146,
+      "missing_surface_samples": 0
+    },
+    {
+      "side": "left",
+      "points_compared": 2021,
+      "maximum_inward_mm": 4.374,
+      "maximum_outward_mm": 0.0,
+      "edge_maximum_absolute_mm": 0.077,
+      "missing_surface_samples": 0
+    }
+  ]
+}

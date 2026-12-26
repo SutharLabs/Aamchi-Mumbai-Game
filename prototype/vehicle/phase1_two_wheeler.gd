@@ -5,11 +5,15 @@ const Geometry := preload("res://vehicle/vehicle_body_mesh.gd")
 const Character := preload("res://character/player_character.gd")
 const LimbPose := preload("res://character/limb_pose.gd")
 const PROFILE_SIDES := 12
+const TwoWheelerLoad := preload("res://vehicle/two_wheeler_load.gd")
+const TwoWheelerInstruments := preload("res://vehicle/two_wheeler_instruments.gd")
 
 var rider := Node3D.new()
 var lean_visual := Node3D.new()
 var max_lean_radians := deg_to_rad(22.0)
 var lean_response := 8.0
+var ride_load: TwoWheelerLoad
+var ride_instruments: TwoWheelerInstruments
 var avatar_options: Dictionary = {}:
 	set(options):
 		avatar_options = options
@@ -66,6 +70,55 @@ func _ready() -> void:
 func set_driver_active(active: bool) -> void:
 	super.set_driver_active(active)
 	rider.visible = active
+	if ride_load != null:
+		ride_load.set_rider_active(active)
+		chassis_mass = ride_load.mass_kg
+	_update_ride_readout(0.0, 0.0)
+
+
+func _configure_ride_load(physics: Dictionary, bullet_legacy := false) -> void:
+	var load := TwoWheelerLoad.new()
+	if load.configure(physics, bullet_legacy):
+		ride_load = load
+		chassis_mass = ride_load.mass_kg
+
+
+func _apply_stationary_pose(pose: Transform3D) -> bool:
+	if not super._apply_stationary_pose(pose):
+		return false
+	_update_ride_readout(0.0, 0.0)
+	return true
+
+
+func get_fuel_load() -> FuelLoad:
+	return ride_load
+
+
+func refuel() -> bool:
+	if not super():
+		return false
+	_update_ride_readout(0.0, 0.0)
+	return true
+
+
+func _fueled_throttle(throttle: float) -> float:
+	if ride_load != null and ride_load.fuel_l <= 0.0 and throttle > 0.0:
+		return 0.0
+	return throttle
+
+
+func _advance_ride(front_metres: float, forward_powered: bool, delta: float, engine_running := true) -> void:
+	if ride_load == null:
+		return
+	ride_load.update_travel(front_metres, forward_powered, delta, engine_running)
+	chassis_mass = ride_load.mass_kg
+	_update_ride_readout(absf(front_metres) / delta * 3.6, delta)
+
+
+func _update_ride_readout(speed_kph: float, delta: float) -> void:
+	if ride_load != null and ride_instruments != null:
+		ride_instruments.update_readout(speed_kph, ride_load.odometer_m, driver_active and ride_load.is_low_fuel(),
+			delta, ride_load.fuel_fraction(), ride_load.fuel_l)
 
 
 func reset_to(pose: Transform3D) -> void:
@@ -112,7 +165,7 @@ func _set_rider_pitch(label: String, angle: float) -> void:
 
 func _pose_grip() -> void:
 	var rig: Skeleton3D = _rider_model.skeleton
-	var pitch := Quaternion(Vector3.RIGHT, -0.46 if _step_through else -0.52)
+	var pitch := Quaternion(Vector3.RIGHT, _rider_spine_pitch())
 	var twist := Quaternion(Vector3.UP, _cockpit.rotation.y * 0.85)
 	rig.set_bone_pose_rotation(rig.find_bone("Spine"), twist * pitch)
 	for i in range(_arm_joints.size()):
@@ -121,6 +174,10 @@ func _pose_grip() -> void:
 		var facing := grip.basis * Vector3.FORWARD
 		LimbPose.aim(rig, _arm_joints[i], grip.origin - rider.position, Vector3(side * 0.65, -1.0, 0.2),
 			Quaternion(side * Vector3.RIGHT, facing))
+
+
+func _rider_spine_pitch() -> float:
+	return -0.46 if _step_through else -0.52
 
 
 func _rider_grip(side: float) -> Transform3D:
@@ -176,7 +233,7 @@ func _visual_wheel(at: Vector3, tire: Material, rim: Material, front: bool, widt
 	return wheel
 
 
-func _build_handlebars(half_width: float, metal: Material, rubber: Material, glass: Material, sweep := 0.0) -> void:
+func _build_handlebars(half_width: float, metal: Material, rubber: Material, glass: Material, sweep := 0.0, manual_clutch := false) -> void:
 	_grip_half_width = half_width
 	_grip_sweep = sweep
 	var switches: Array[Array] = []
@@ -193,8 +250,15 @@ func _build_handlebars(half_width: float, metal: Material, rubber: Material, gla
 		Geometry.bar(_cockpit, "ControlCable", control - Vector3(0, 0.019, 0), strain_relief, 0.0048, rubber)
 		Geometry.bar(_cockpit, "ControlCableReturn", strain_relief,
 			Vector3(side * 0.106, -0.089, sweep - 0.087), 0.0048, rubber)
-		Geometry.bar(_cockpit, "BrakeLever", outside + Vector3(0, 0.0, -0.025),
-			Vector3(side * (half_width + 0.006), 0.003, sweep - 0.047), 0.005, metal)
+		var lever_label := "FrontBrakeLever" if side > 0.0 else ("ClutchLever" if manual_clutch else "RearBrakeLever")
+		var hinge := control + Vector3(0, -0.005, -0.020)
+		var bend := Vector3(side * (half_width - 0.021), -0.007, sweep - 0.045)
+		var tip := Vector3(side * (half_width + 0.015), -0.005, sweep - 0.039)
+		Geometry.bar(_cockpit, lever_label + "Pivot", hinge - Vector3.UP * 0.009,
+			hinge + Vector3.UP * 0.008, 0.008, rubber)
+		Geometry.bar(_cockpit, lever_label, hinge, bend, 0.0054, metal)
+		Geometry.bar(_cockpit, lever_label + "End", bend, tip, 0.0045, metal)
+		_round_part(_cockpit, lever_label + "RoundedTip", Vector3(0.0065, 0.005, 0.0055), tip, metal)
 		var mirror := Vector3(side * (half_width + 0.017), 0.178, -0.047)
 		Geometry.bar(_cockpit, "MirrorStem", outside, mirror, 0.0065, metal)
 		_round_part(_cockpit, "MirrorHousing", Vector3(0.067, 0.035, 0.018), mirror, rubber)

@@ -1,0 +1,12 @@
+[
+  {
+    "operation": "Front wheel roll",
+    "part_displacement_m": 0.060424,
+    "static_displacement_m": 0.0
+  },
+  {
+    "operation": "Rear wheel roll",
+    "part_displacement_m": 0.056848,
+    "static_displacement_m": 0.0
+  }
+]

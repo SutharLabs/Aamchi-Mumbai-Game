@@ -1,0 +1,52 @@
+{
+  "model": "bhushan-mumbai-auto",
+  "source": "three-wheelers/bhushan-mumbai-auto/revised.blend",
+  "animated_control_pivots": [
+    "Right foot brake pivot",
+    "Left hand clutch pivot"
+  ],
+  "glb_clips": {
+    "Left hand clutch": 1,
+    "Right foot brake": 1
+  },
+  "rubber_material": "bhushan-mumbai-auto | molded charcoal elastomer",
+  "rubber_normal_map": true,
+  "references": {
+    "floor_surface_m": 0.2608,
+    "gasket_overlap_m": 0.0015,
+    "pad_rest_m": [
+      0.687,
+      -0.325,
+      0.354
+    ],
+    "finish": "molded rubber over painted stamped steel",
+    "service_brake": "Removed the two red placeholder blocks and fitted one right service-brake pad"
+  },
+  "glb_mesh_triangle_count": 63853,
+  "independent_glb_check": {
+    "Right foot brake pivot": {
+      "glb_center_m": [
+        0.687,
+        0.354,
+        0.325
+      ],
+      "max_rotation_degrees": 24.0
+    },
+    "Left hand clutch pivot": {
+      "glb_center_m": [
+        0.6243,
+        0.8105,
+        -0.2483
+      ],
+      "max_rotation_degrees": 14.0
+    }
+  },
+  "glb_coordinates": "X forward, Y up, Z toward seated rider's right",
+  "tread_fit_check": {
+    "visible_rib_halves": 12,
+    "grip_rib_height_min_mm": 1.45,
+    "grip_rib_height_max_mm": 1.45,
+    "embedded_normal_png": true,
+    "measured_floor_overlap_mm": 1.5
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "id": "mahindra-thar",
+  "status": "rig_ready",
+  "axes_gltf": {
+    "forward": "+X",
+    "up": "+Y",
+    "right": "+Z",
+    "units": "metres"
+  },
+  "source_uid": "66ee970b18014c98a1750064b65657b0",
+  "source": "https://sketchfab.com/3d-models/thar-4x4-66ee970b18014c98a1750064b65657b0",
+  "creator": "MB_Mahesh",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source_sha256": "a73a6a634a97400f5cdb025061af2071a91aa4147af1fe78be498461426a6b84",
+  "bounds_m": {
+    "min": [
+      -1.9925,
+      0.0,
+      -1.000713
+    ],
+    "max": [
+      1.9925,
+      1.879097,
+      1.000713
+    ]
+  },
+  "dimensions_m": {
+    "length": 3.985,
+    "width": 2.001426,
+    "height": 1.879097,
+    "body_width": 1.855
+  },
+  "wheelbase_m": 2.401144,
+  "driver_hip_unreal_cm": [
+    -12.0,
+    38.0,
+    82.0
+  ],
+  "parts": {
+    "Body": {
+      "file": "Body.glb",
+      "sha256": "033c68ff04b4c9b57c4382e1007a9867ca659e47385e2be6cd01a0bbfc34bd90",
+      "bytes": 17254992,
+      "triangles": 114999,
+      "pivot_gltf_m": [
+        0.0,
+        0.0,
+        -0.0
+      ],
+      "pivot_unreal_cm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "parent": null
+    },
+    "FrontLeftWheel": {
+      "file": "FrontLeftWheel.glb",
+      "sha256": "2a1a9a8660bf7663731f414f44dfac41fdac9fd075012d96e9a09b3b732cba32",
+      "bytes": 3290008,
+      "triangles": 9000,
+      "pivot_gltf_m": [
+        1.354562,
+        0.425498,
+        -0.799783
+      ],
+      "pivot_unreal_cm": [
+        135.456216,
+        -79.978347,
+        42.549804
+      ],
+      "parent": "Body",
+      "radius_m": 0.425498,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "FrontRightWheel": {
+      "file": "FrontRightWheel.glb",
+      "sha256": "1e08968b8983bab7c42fac045179602c7d2f5d4dae96223433028c43b4d8484c",
+      "bytes": 3295392,
+      "triangles": 9000,
+      "pivot_gltf_m": [
+        1.359619,
+        0.435471,
+        0.835633
+      ],
+      "pivot_unreal_cm": [
+        135.96195,
+        83.56334,
+        43.547076
+      ],
+      "parent": "Body",
+      "radius_m": 0.417644,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearLeftWheel": {
+      "file": "RearLeftWheel.glb",
+      "sha256": "6894ff5036c5e24d65281d9037a8e6d01fb21f8d17c922d25a64695a620d50e8",
+      "bytes": 2984204,
+      "triangles": 8999,
+      "pivot_gltf_m": [
+        -1.04168,
+        0.427385,
+        -0.753754
+      ],
+      "pivot_unreal_cm": [
+        -104.167962,
+        -75.37536,
+        42.738456
+      ],
+      "parent": "Body",
+      "radius_m": 0.425615,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    },
+    "RearRightWheel": {
+      "file": "RearRightWheel.glb",
+      "sha256": "f3a28880825586804cb400a192045b7929f230ea91c82875b181e42bbae87f74",
+      "bytes": 2986868,
+      "triangles": 9000,
+      "pivot_gltf_m": [
+        -1.046427,
+        0.428243,
+        0.798107
+      ],
+      "pivot_unreal_cm": [
+        -104.642725,
+        79.810709,
+        42.824301
+      ],
+      "parent": "Body",
+      "radius_m": 0.426161,
+      "roll_axis_gltf": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "notes": [
+    "Separated all four road wheels from the Thar 4x4 mesh while preserving the rear-mounted spare tire on Body.",
+    "Normalized length to 3.985 m and reduced mesh density for DX11 real-time driving."
+  ]
+}

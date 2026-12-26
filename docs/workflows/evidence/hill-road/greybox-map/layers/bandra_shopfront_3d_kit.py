@@ -19,14 +19,74 @@ import re
 import bmesh
 import bpy
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 import numpy as np
 
 from common import pbr
+from ranwar_east_retail_frontages import MISU_WAY
 from ranwar_mural_sites import reserved_wall
 
 
 PROTECTED_WAYS = {357472313, 360291657, 511064344, 1227731049, 255362025, 1019698315, 541428940}
 SHELL_RE = re.compile(r"^T\d+_\d+(?:_|$)")
+
+# Each listed bay is fitted along its mapped facade edge. Its full sill, room
+# display and signage clear the exported carriageway and the 16 cm edge margin.
+# The neighboring bays keep their original openings and widths.
+ROAD_FIT_BAYS = {
+    255363737: (0, ((8.20, 6.45), (6.43, 13.76)), 2.45, 7.09, 0.24),       # Hill Road / Kobe
+    255363746: (2, ((15.10, -497.15), (1.95, -495.04)), 8.86, 11.08, 0.22), # Hill Road / clipped corner storefront
+    636625088: (0, ((161.93, -470.41), (170.41, -473.18)), 2.14, 4.37, 0.20),  # Jeff Caterers side frontage
+    913464148: (0, ((139.64, -341.80), (149.94, -337.12)), 2.19, 5.57, 0.24),  # Waroda / Van-des Villa approach
+    1421889453: (0, ((208.48, -295.83), (208.80, -302.92)), 0.40, 5.51, 0.24), # Vessaoker Villa
+}
+
+
+def _fit_shop_bay(way, index, a_xz, b_xz, start, end):
+    fit = ROAD_FIT_BAYS.get(way)
+    if fit is None or index != fit[0]:
+        return start, end, 1.0
+    _, edge, fit_start, fit_end, depth_scale = fit
+    if max(math.dist(a_xz, edge[0]), math.dist(b_xz, edge[1])) > 0.03:
+        raise ValueError(f"Review the road clearance for the changed storefront edge on way {way}.")
+    if fit_start < start - 0.04 or fit_end > end + 0.04:
+        raise ValueError(f"Review the clear storefront span on way {way} against the neighboring bay.")
+    return fit_start, fit_end, depth_scale
+
+
+def _compress_shop_projection(bm, first_vertex, a_xz, normal, scale):
+    """Fit a complete bay to its surveyed curb without changing its wall plane or UVs."""
+    bm.verts.ensure_lookup_table()
+    nx, ny = normal
+    for index in range(first_vertex, len(bm.verts)):
+        point = bm.verts[index].co
+        depth = (point.x - a_xz[0]) * nx + (point.y + a_xz[1]) * ny
+        if depth > 0.0:
+            shift = depth * (1.0 - scale)
+            point.x -= nx * shift
+            point.y -= ny * shift
+
+
+def _balcony_door_has_wall(shell, center, tangent, outward, sill, roads, clearance):
+    """Keep the complete door and threshold on its surviving wall run."""
+    span = np.array((-.65, 0.0, .65))[:, None]
+    jambs = np.asarray(center) + span * tangent
+    bounds = np.concatenate((jambs - .022 * outward, jambs + .18 * outward))
+    distance = roads.batch_edge_distance(bounds)
+    if np.any(distance < .12):
+        return False
+    if clearance is not None and np.min(distance) < 2.5 and any(clearance.contains_point(point) for point in bounds):
+        return False
+    inverse = shell.matrix_world.inverted_safe()
+    normal = Vector((outward[0], -outward[1], 0.0))
+    inward = (inverse.to_3x3() @ -normal).normalized()
+    for x, z in jambs:
+        # Check the fitted position above the slab, clear of the top and step caps.
+        station = Vector((x, -z, sill + .24)) + normal * .10
+        hit, point, _, _ = shell.ray_cast(inverse @ station, inward, distance=.24)
+        if not hit or abs((shell.matrix_world @ point - station).dot(normal) + .10) > .025:
+            return False
+    return True
 
 
 def _add_quad(bm, uv, coords, mat_idx, uvs=((0, 0), (1, 0), (1, 1), (0, 1))):
@@ -276,6 +336,70 @@ def _import_glb_template(glb_path, before_set, decimate_ratio=None):
     return mesh_data
 
 
+def _roof_mount_height(shell, base_points, center, nominal_height, yaw, roof_clearance):
+    """Seat every contact point on the same visible roof slab."""
+    transform = shell.matrix_world
+    positions = [transform @ vertex.co for vertex in shell.data.vertices]
+    roof = BVHTree.FromPolygons(positions, [face.vertices[:] for face in shell.data.polygons])
+    x, z = center
+    cosine, sine = math.cos(yaw), math.sin(yaw)
+    supports = []
+    for a, b in base_points:
+        px = x + cosine * a - sine * b
+        py = -z + sine * a + cosine * b
+        if roof_clearance is not None and roof_clearance.contains_point(np.array((px, -py))):
+            return None
+        contact, normal, _, _ = roof.ray_cast(Vector((px, py, nominal_height + .08)), Vector((0, 0, -1)), 1.50)
+        if contact is None or normal.z < .98:
+            return None
+        supports.append(contact.z)
+    if max(supports) - min(supports) > .03:
+        return None
+    return min(supports)
+
+
+def _build_supported_rooftop_props(originals, buildings, tank, condenser, collection, roof_clearance):
+    shells = {obj.get("osm_way"): obj for obj in originals if obj.type == "MESH"
+              and SHELL_RE.match(obj.name) and not obj.get("superseded_by") and not obj.hide_render}
+    feet = {mesh: list({(v.co.x, v.co.y) for v in mesh.vertices if v.co.z < .005} | {(0.0, 0.0)})
+            for mesh in (tank, condenser) if mesh is not None}
+    rng = random.Random(20261212)
+    placed, omitted = [], []
+    slot = 0
+    for building in buildings:
+        if slot >= 65:
+            break
+        footprint = building.get("fp", [])
+        way = int(building["way"])
+        height = float(building.get("h") or 0.0)
+        if (building.get("roof") != "flat" or len(footprint) < 3 or way in PROTECTED_WAYS
+                or way % 3 != 0 or not 5.5 <= height <= 22.0):
+            continue
+        template = tank if slot % 2 == 0 and tank else condenser
+        if template is None:
+            continue
+        # Consume the original slot and orientation even when the shell was retired.
+        name = f"V1_ReusedRoofProp_{slot:03d}"
+        yaw = rng.uniform(0, math.tau)
+        slot += 1
+        shell = shells.get(way)
+        if shell is None:
+            omitted.append(way)
+            continue
+        x, z = np.asarray(footprint, dtype=float).mean(axis=0)
+        deck = _roof_mount_height(shell, feet[template], (x, z), height, yaw, roof_clearance)
+        if deck is None:
+            omitted.append(way)
+            continue
+        prop = bpy.data.objects.new(name, template)
+        prop.location = (x, -z, deck - .005)
+        prop.rotation_euler.z = yaw
+        prop["bandra_section"] = "props"
+        collection.objects.link(prop)
+        placed.append(prop)
+    return placed, omitted
+
+
 def repair_all_balconies_geometry(originals, scene, profiles, collection):
     """Spatial slab-anchored geometric repair pass on `L2_frames_and_balconies_*` & paired
     `L2_grilles_and_railings_*` baked in `ranwar-L5.blend` (Fix #14):
@@ -349,8 +473,13 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
         ("chapel_frontages", "WAY_IDS"),
         ("waroda_junction_frontages", "WAY_IDS"),
         ("anzar_villa_frontage", "WAY_ID"),
+        ("aryan_villa_frontage", "WAY_ID"),
+        ("annie_villa_frontage", "WAY_ID"),
+        ("chapel_aryan_neighbor", "WAY_ID"),
+        ("chapel_west_gallery", "WAY_ID"),
         ("ranwar_village_frontage", "WAY_IDS"),
         ("ranwar_square_cottage", "WAY_ID"),
+        ("ranwar_residential_timber", "WAY_ID"),
         ("hearsch_frontage", "WAY_IDS"),
         ("hill_east_retail", "WAY_IDS"),
         ("royal_manor", "WAY_ID"),
@@ -731,7 +860,8 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
     return out_side, {"seen": balconies_seen, "walls_shifted": walls_uniformly_shifted, "lifted": lifted_cnt, "removed": removed_cnt, "side_walls_closed": sidewalls_added}
 
 
-def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, access, collection, all_roads=None):
+def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, access, collection, all_roads=None,
+                                         roof_clearance=None, retired_shop_shells=()):
     """Build true 3D Mumbai shopfront signboards/shutters + place existing GameDevAssets/repo props."""
     from bandra_realism_kit import collect_existing_opening_xy, wall_has_existing_openings
 
@@ -873,6 +1003,11 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
     # Pre-index ALL horizontal balcony slabs from `L2_frames_and_balconies_*` (Phase 3 Fix #9!)
     # Gives exact `(gx, gz, z, width)` for: (a) clamping shopboards below low z=2.95m balconies, AND
     # (b) generating real 3D recessed glazed French balcony access doors behind upper-floor balconies!
+    from chapel_timber_site import FOOTPRINT as TIMBER_HOUSE_FOOTPRINT
+    from ranwar_residential_timber import facade_mask as replaced_timber_facade
+    timber_outline = np.asarray(TIMBER_HOUSE_FOOTPRINT)
+    timber_min = timber_outline.min(axis=0) - 1.25
+    timber_max = timber_outline.max(axis=0) + 1.25
     balcony_slabs = []
     for o in originals:
         if o.type != "MESH" or not o.name.startswith("L2_frames_and_balconies_"):
@@ -893,7 +1028,15 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
                     w_x = max(xs) - min(xs)
                     w_y = max(ys) - min(ys)
                     if max(w_x, w_y) >= 1.15 and min(w_x, w_y) >= 0.40:
-                        balcony_slabs.append((0.5 * (min(xs) + max(xs)), -0.5 * (min(ys) + max(ys)), zc, w_x, w_y))
+                        center_x = 0.5 * (min(xs) + max(xs))
+                        center_z = -0.5 * (min(ys) + max(ys))
+                        # The Chapel house already owns its veranda doors and collision.
+                        if (timber_min[0] <= center_x <= timber_max[0]
+                                and timber_min[1] <= center_z <= timber_max[1]
+                                and replaced_timber_facade(
+                                    np.asarray([[(p.x, -p.y) for p in wpts]]), np.asarray([zs])).item()):
+                            continue
+                        balcony_slabs.append((center_x, center_z, zc, w_x, w_y))
     balc_arr = np.asarray([(b[0], b[1], b[2]) for b in balcony_slabs], dtype=np.float32) if balcony_slabs else np.zeros((0, 3), dtype=np.float32)
 
     existing_xy = collect_existing_opening_xy(originals)
@@ -905,6 +1048,7 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
     gullies_skipped = 0
     balcony_clamps = 0
     balcony_doors_built = 0
+    balcony_doors_unfitted = 0
     sign_anchors = []
     used_signs_by_loc = []  # (sign_id, gx, gz, street) -> enforces ZERO repeats on same street or within 130 m!
     used_osm_pois = set()
@@ -981,9 +1125,12 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
             (pa_g[0] + nx * 0.085, pa_g[1] + ny * 0.085, z_slab + dh - 0.10),
         ), 19)
 
-    for obj in originals:
-        if obj.type != "MESH" or not SHELL_RE.match(obj.name):
-            continue
+    # Retired shells participate only in sign allocation, so later shops keep their sign choices.
+    retired = set(retired_shop_shells)
+    shop_shells = sorted((obj for obj in (*originals, *retired_shop_shells)
+                          if obj.type == "MESH" and SHELL_RE.match(obj.name)), key=lambda obj: obj.name)
+    for obj in shop_shells:
+        catalog_only = obj in retired
         way = obj.get("osm_way")
         if not way or int(way) in PROTECTED_WAYS:
             continue
@@ -1002,7 +1149,7 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         way_int = int(way)
 
         # First: place recessed 3D French balcony access doors behind EVERY real upper-floor balcony slab!
-        if len(balc_arr) > 0:
+        if not catalog_only and len(balc_arr) > 0:
             for i in range(len(fp)):
                 a_xz, b_xz = fp[i], fp[(i + 1) % len(fp)]
                 if reserved_wall(a_xz, b_xz):
@@ -1024,8 +1171,14 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
                     continue
                 hits = np.column_stack((along[mask_b], balc_arr[mask_b, 2]))
                 placed_here = []
+                tangent = np.array((tx, tz))
+                outward = np.array((nx_g, nz_g))
                 for sc_b, zb_b in hits:
                     if any(abs(sc_b - ps) < 1.8 and abs(zb_b - pz) < 1.5 for ps, pz in placed_here):
+                        continue
+                    center = np.asarray(a_xz) + tangent * sc_b
+                    if not _balcony_door_has_wall(obj, center, tangent, outward, zb_b, all_roads, roof_clearance):
+                        balcony_doors_unfitted += 1
                         continue
                     append_balcony_access_door(a_xz, tx, tz, n_b, float(sc_b), float(zb_b), variant=way_int + i)
                     placed_here.append((sc_b, zb_b))
@@ -1094,20 +1247,21 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         n_bays = max(1, min(3, int(usable // 3.8)))
         bay_w = usable / n_bays
         has_openings = wall_has_existing_openings(existing_xy, a_xz, b_xz, nx_g, nz_g)
-        wa_ap = (a_xz[0], -a_xz[1])
-        wb_ap = (b_xz[0], -b_xz[1])
-        # Only build a footpath apron up to available safe clearance before road keep_out!
-        apron_d = min(2.60, max(0.0, road_edge_d - 0.35))
-        if apron_d >= 1.10 and not keep_out.mask(np.array([[mx + nx_g * apron_d, mz + nz_g * apron_d]])).any():
-            _add_box(bm, uv, wa_ap, wb_ap, n_b, 0.0, 0.11, 0.0, apron_d, 5)
-        if eave_z >= 4.5:
-            _add_box(bm, uv, wa_ap, wb_ap, n_b, eave_z - 0.18, eave_z + 0.04, 0.0, 0.24, 4)
-        for bi in range(n_bays + 1):
-            sp_p = 0.26 + bi * bay_w
-            if sp_p < length - 0.15:
-                pa_p = (a_xz[0] + tx * (sp_p - 0.08), -(a_xz[1] + tz * (sp_p - 0.08)))
-                pb_p = (a_xz[0] + tx * (sp_p + 0.08), -(a_xz[1] + tz * (sp_p + 0.08)))
-                _add_box(bm, uv, pa_p, pb_p, n_b, 0.11, min(eave_z - 0.16, 6.2), 0.0, 0.12, 4)
+        if not catalog_only and way_int not in ROAD_FIT_BAYS and way_int != MISU_WAY:
+            wa_ap = (a_xz[0], -a_xz[1])
+            wb_ap = (b_xz[0], -b_xz[1])
+            # Only build a footpath apron up to available safe clearance before road keep_out!
+            apron_d = min(2.60, max(0.0, road_edge_d - 0.35))
+            if apron_d >= 1.10 and not keep_out.mask(np.array([[mx + nx_g * apron_d, mz + nz_g * apron_d]])).any():
+                _add_box(bm, uv, wa_ap, wb_ap, n_b, 0.0, 0.11, 0.0, apron_d, 5)
+            if eave_z >= 4.5:
+                _add_box(bm, uv, wa_ap, wb_ap, n_b, eave_z - 0.18, eave_z + 0.04, 0.0, 0.24, 4)
+            for bi in range(n_bays + 1):
+                sp_p = 0.26 + bi * bay_w
+                if sp_p < length - 0.15:
+                    pa_p = (a_xz[0] + tx * (sp_p - 0.08), -(a_xz[1] + tz * (sp_p - 0.08)))
+                    pb_p = (a_xz[0] + tx * (sp_p + 0.08), -(a_xz[1] + tz * (sp_p + 0.08)))
+                    _add_box(bm, uv, pa_p, pb_p, n_b, 0.11, min(eave_z - 0.16, 6.2), 0.0, 0.12, 4)
         for bi in range(n_bays):
             s0 = 0.30 + bi * bay_w + 0.08
             s1 = 0.30 + (bi + 1) * bay_w - 0.08
@@ -1116,6 +1270,13 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
             sc_mid = 0.5 * (s0 + s1)
             bay_gx, bay_gz = a_xz[0] + tx * sc_mid, a_xz[1] + tz * sc_mid
             sign_id = pick_unique_bandra_sign(bay_gx, bay_gz, street, way_int, bi)
+            if catalog_only or way_int == MISU_WAY:
+                # The photo-led frontage or Blue Nile already has dedicated geometry.
+                continue
+            s0, s1, depth_scale = _fit_shop_bay(way_int, bi, a_xz, b_xz, s0, s1)
+            sc_mid = 0.5 * (s0 + s1)
+            bay_gx, bay_gz = a_xz[0] + tx * sc_mid, a_xz[1] + tz * sc_mid
+            first_vertex = len(bm.verts)
             sign_mat_idx = 21 + sign_id
             int_mat_idx = 6 + CATALOG_INTERIORS[sign_id]
             append_3d_signboard_cabinet(bm, uv, a_xz, tx, tz, n_b, s0, s1, z_bot, z_top, 0, sign_mat_idx, 2)
@@ -1137,6 +1298,8 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
                 elif not has_openings:
                     append_3d_corrugated_shutter(bm, uv, a_xz, tx, tz, n_b, sh0, sh1, 0.24, sh_top, 0, 1, step_idx=4)
                     shutters_3d += 1
+            if depth_scale < 1.0:
+                _compress_shop_projection(bm, first_vertex, a_xz, n_b, depth_scale)
 
     (Path(__file__).with_name("out") / "shopfront_3d_anchors.json").write_text(json.dumps(sign_anchors, indent=2), encoding="utf-8")
 
@@ -1182,32 +1345,10 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
     cond_tpl = _import_glb_template(cond_glb, {o.name for o in bpy.data.objects}) if cond_glb.is_file() else None
     feeder_tpl = _import_glb_template(feeder_glb, {o.name for o in bpy.data.objects}) if feeder_glb.is_file() else None
 
-    rng = random.Random(20261212)
-    rooftop_placed = 0
-    for b in scene.get("buildings", []):
-        if rooftop_placed >= 65:
-            break
-        if b.get("roof") == "pitched" or len(b.get("fp", [])) < 3:
-            continue
-        way = int(b["way"])
-        if way in PROTECTED_WAYS or (way % 3 != 0):
-            continue
-        h = float(b.get("h") or 0.0)
-        if h < 5.5 or h > 22.0:
-            continue
-        fp = np.asarray(b["fp"], dtype=float)
-        cx, cz = float(fp[:, 0].mean()), float(fp[:, 1].mean())
-        tpl = tank_tpl if (rooftop_placed % 2 == 0 and tank_tpl) else cond_tpl
-        if tpl is None:
-            continue
-        ro = bpy.data.objects.new(f"V1_ReusedRoofProp_{rooftop_placed:03d}", tpl)
-        ro.location = (cx, -cz, h + 0.02)
-        ro.rotation_euler.z = rng.uniform(0, math.tau)
-        ro["bandra_section"] = "props"
-        collection.objects.link(ro)
-        out_objs.append(ro)
-        rooftop_placed += 1
-        reused_count += 1
+    rooftop_props, omitted_roofs = _build_supported_rooftop_props(
+        originals, scene.get("buildings", []), tank_tpl, cond_tpl, collection, roof_clearance)
+    out_objs.extend(rooftop_props)
+    reused_count += len(rooftop_props)
 
     # Place reusable BEST outdoor electrical feeder pillars + approved Poly Haven CC0 `utility_box_01`
     # along safe sidewalk setbacks (with SOLID collision!)
@@ -1219,10 +1360,15 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         # Hill Road, Waroda Road, Chapel Road & all OSM carriageways -> ZERO boxes on roads!)
         feeder_spots = [
             (11.0, -92.0, 1.57), (14.5, -240.0, 1.57), (64.0, -96.0, 0.4),
-            (132.0, -146.0, 0.2), (186.0, -412.0, 1.2), (33.6, 260.0, 1.5),
+            (132.0, -146.0, 0.2),
+            None,  # Retired Chapel Road placement. Keep the later prop IDs and model choices stable.
+            (33.6, 260.0, 1.5),
             (15.2, -165.0, 1.57), (15.8, -310.0, 1.57), (34.4, 220.0, 1.5),
         ]
-        for idx_f, (fx, fz, fyaw) in enumerate(feeder_spots):
+        for idx_f, spot in enumerate(feeder_spots):
+            if spot is None:
+                continue
+            fx, fz, fyaw = spot
             # Push cleanly onto verified sidewalk (>= 0.85 m outside EVERY active & OSM road!)
             pushed = all_roads.push_outside_road(fx, fz, min_margin=0.85, max_shift=5.0)
             if pushed is None:
@@ -1275,7 +1421,10 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         "gullies_skipped": gullies_skipped,
         "balcony_board_clamps": balcony_clamps,
         "balcony_access_doors": balcony_doors_built,
+        "balcony_doors_missing_fit_omitted": balcony_doors_unfitted,
         "cc0_aircons": ac_placed,
+        "reused_roof_props": len(rooftop_props),
+        "unsupported_roof_props_omitted": omitted_roofs,
         "reused_repo_props": reused_count,
     }
     print(f"[BandraShopfront3DKit] {stats}", flush=True)

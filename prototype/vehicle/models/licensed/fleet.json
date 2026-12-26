@@ -65,10 +65,320 @@
       "creator": "rSquare",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "assembly_sha256": "37fc356d15243e757015a3e8cd3e394d0a7bdb50b05d565303757a777e6d938d",
+      "assembly_sha256": "e68cd0e4a4ea45ab0faaa4cd3396856efecf001ba9c1f9aa80020e65eef0a3f1",
       "source_sha256": "d079508c3950990ab84d11977adfd9e96562ebddf0513907b2819d6117662362",
       "changes": [
         "Uniformly scaled to a 4.32 m overall length. Original separately authored wheels, chassis and glazing preserved."
+      ],
+      "driver_hip_unreal_cm": [
+        4.0,
+        41.0,
+        82.0
+      ],
+      "road_instruments": {
+        "max_speed_kph": 140,
+        "speed_needle_pose": {
+          "center_gltf_m": [
+            0.581,
+            1.215225,
+            0.362288
+          ],
+          "tip_gltf_m": [
+            0.581,
+            1.190851,
+            0.330063
+          ],
+          "axis_gltf": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "sweep_degrees_gltf": -255,
+          "width_m": 0.0017,
+          "color_rgb": [
+            0.95,
+            0.8,
+            0.42
+          ]
+        },
+        "fuel_needle_pose": {
+          "center_gltf_m": [
+            0.581,
+            1.212975,
+            0.479303
+          ],
+          "tip_gltf_m": [
+            0.581,
+            1.221951,
+            0.460968
+          ],
+          "axis_gltf": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "sweep_degrees_gltf": -128,
+          "width_m": 0.0014,
+          "color_rgb": [
+            0.93,
+            0.73,
+            0.32
+          ]
+        },
+        "odometer_center_gltf_m": [
+          0.5822,
+          1.197675,
+          0.362288
+        ],
+        "odometer_normal_gltf": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "odometer_up_gltf": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "odometer_color_rgb": [
+          0.79,
+          0.74,
+          0.56
+        ],
+        "odometer_digit_spacing_m": 0.0088,
+        "odometer_glyph_height_m": 0.0094,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 1,
+        "reference": "https://www.youtube.com/watch?v=zBk3DWev7SY"
+      },
+      "road_load": {
+        "source": "https://sb952effb4c14a0dc.jimcontent.com/download/version/1700345579/module/9690882382/name/Hindustan%20Ambassador%20Specs.pdf#page=2",
+        "basis": "Ambassador Classic 1.5 BS III diesel. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+        "kerb_mass_kg": 1200,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 1159.419,
+        "dry_center_unreal_cm": [
+          13.98338,
+          0.01662,
+          57.95101
+        ],
+        "fuel_capacity_l": 54,
+        "fuel_density_kg_per_l": 0.835,
+        "fuel_center_empty_unreal_cm": [
+          -155,
+          -24,
+          33
+        ],
+        "fuel_center_full_unreal_cm": [
+          -153,
+          -24,
+          44
+        ],
+        "low_fuel_l": 6,
+        "city_km_per_l": 11,
+        "idle_l_per_hour": 0.75,
+        "rider_mass_kg": 75,
+        "rider_center_unreal_cm": [
+          4.0,
+          41.0,
+          97.0
+        ],
+        "front_drive_share": 0.0,
+        "front_brake_share": 0.64,
+        "has_front_abs": false,
+        "has_rear_abs": false,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast iron": 7200,
+          "aluminium": 2700,
+          "rubber": 1150,
+          "glass": 2500,
+          "ABS": 1050,
+          "polyurethane foam": 65,
+          "polyethylene": 950,
+          "copper": 8960,
+          "lead": 11340,
+          "oil and coolant": 1000
+        },
+        "components": [
+          {
+            "assembly": "engine and transmission",
+            "mass_kg": 226.203357,
+            "center_unreal_cm": [
+              116,
+              1,
+              57
+            ],
+            "materials": [
+              "cast iron",
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "body structure, floor and exterior steel",
+            "mass_kg": 380.386811,
+            "center_unreal_cm": [
+              -7,
+              0,
+              58
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "doors, tailgate and exterior glass",
+            "mass_kg": 139.982346,
+            "center_unreal_cm": [
+              -22,
+              0,
+              94
+            ],
+            "materials": [
+              "steel",
+              "glass",
+              "rubber",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "front axle, suspension, steering and brakes",
+            "mass_kg": 79.120457,
+            "center_unreal_cm": [
+              126,
+              0,
+              32
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear axle, suspension and brakes",
+            "mass_kg": 87.235375,
+            "center_unreal_cm": [
+              -126,
+              0,
+              34
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "front wheels and tires",
+            "mass_kg": 33.474039,
+            "center_unreal_cm": [
+              126,
+              0,
+              33
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear wheels and tires",
+            "mass_kg": 33.474039,
+            "center_unreal_cm": [
+              -126,
+              0,
+              33
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "seats, dashboard and cabin trim",
+            "mass_kg": 93.321564,
+            "center_unreal_cm": [
+              -29,
+              0,
+              78
+            ],
+            "materials": [
+              "steel",
+              "polyurethane foam",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "fuel tank shell, pump and straps",
+            "mass_kg": 11.158013,
+            "center_unreal_cm": [
+              -153,
+              -24,
+              44
+            ],
+            "materials": [
+              "steel",
+              "polyethylene",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "battery, lamps and wiring",
+            "mass_kg": 18.258567,
+            "center_unreal_cm": [
+              123,
+              -28,
+              65
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "ABS",
+              "glass"
+            ]
+          },
+          {
+            "assembly": "radiator, cooling, intake and exhaust",
+            "mass_kg": 37.531499,
+            "center_unreal_cm": [
+              53,
+              6,
+              36
+            ],
+            "materials": [
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "spare wheel, cargo deck or vehicle tools",
+            "mass_kg": 19.272932,
+            "center_unreal_cm": [
+              -160,
+              18,
+              55
+            ],
+            "materials": [
+              "steel",
+              "rubber"
+            ]
+          }
+        ]
+      },
+      "road_wheel_radii_m": [
+        0.332219,
+        0.332221,
+        0.332219,
+        0.332221
       ]
     },
     "pulsar-135-ls-2": {
@@ -99,12 +409,306 @@
       "creator": "e-restrepo1114",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "assembly_sha256": "11b5b6517696f12ab2fa9beefa146673cde4ce268d3aa25c5fae790d50ac5681",
+      "assembly_sha256": "40d737174ad6938490174c9e2dd2218935a0bdc72649565f2150b7ed4da09d67",
       "source_sha256": "ce543a1bce8842cb39b49f8204a40f0b50ceb16b289e6396052fbefddcd7822c",
       "changes": [
         "A Pulsar 135 LS, so keep its model name distinct from a Pulsar 150.",
         "The front wheel and rear wheel use complete source tire and hub islands. The original fork, steering bars and headlight assembly turn together.",
-        "Rigid pitch correction brings the motorcycle's two tire contact patches onto the same plane."
+        "Rigid pitch correction brings the motorcycle's two tire contact patches onto the same plane.",
+        "Indian 2017 BS IV visual reference with a continuous bench, round single grab rail, heel-toe shift and fitted red accents.",
+        "Reviewed analogue tachometer, LCD face and molded lamp revisions follow the original fork and body pivots.",
+        "The front hose, fender flap and caliper fittings were moved from the fixed body to the steering fork.",
+        "Period comparison: https://www.zigwheels.com/reviews-advice/reviews/2017-bajaj-pulsar-135-ls-first-ride-review/27364/"
+      ],
+      "steering_axis_gltf": [
+        -0.451061,
+        0.892493,
+        0.000294
+      ],
+      "instruments": {
+        "max_speed_kph": 160,
+        "digital_speed_center_fork_gltf_m": [
+          0.058188,
+          0.061982,
+          0.037737
+        ],
+        "digital_speed_center_fork_unreal_cm": [
+          5.818838,
+          3.7737,
+          6.19818
+        ],
+        "digital_speed_normal_gltf": [
+          -0.766826,
+          0.641855,
+          -0.0
+        ],
+        "digital_speed_normal_unreal": [
+          -0.766826,
+          -0.0,
+          0.641855
+        ],
+        "digital_speed_up_gltf": [
+          0.641855,
+          0.766826,
+          -0.0
+        ],
+        "digital_speed_up_unreal": [
+          0.641855,
+          -0.0,
+          0.766826
+        ],
+        "digital_speed_glyph_height_m": 0.012,
+        "digital_speed_ink_rgb": [
+          0.105,
+          0.061,
+          0.031
+        ],
+        "odometer_center_fork_gltf_m": [
+          0.046763,
+          0.048332,
+          0.036737
+        ],
+        "odometer_center_fork_unreal_cm": [
+          4.676339,
+          3.6737,
+          4.833221
+        ],
+        "odometer_normal_gltf": [
+          -0.766826,
+          0.641855,
+          -0.0
+        ],
+        "odometer_normal_unreal": [
+          -0.766826,
+          -0.0,
+          0.641855
+        ],
+        "odometer_up_gltf": [
+          0.641855,
+          0.766826,
+          -0.0
+        ],
+        "odometer_up_unreal": [
+          0.641855,
+          -0.0,
+          0.766826
+        ],
+        "odometer_digit_spacing_m": 0.0037,
+        "odometer_glyph_height_m": 0.0045,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 1,
+        "odometer_ink_rgb": [
+          0.105,
+          0.061,
+          0.031
+        ],
+        "fuel_bar_slots": [
+          "PulsarFuelBar1",
+          "PulsarFuelBar2",
+          "PulsarFuelBar3",
+          "PulsarFuelBar4",
+          "PulsarFuelBar5",
+          "PulsarFuelBar6"
+        ],
+        "fuel_bar_off_rgb": [
+          0.68,
+          0.53,
+          0.36
+        ],
+        "fuel_bar_start_litres": [
+          0.8,
+          1.8,
+          3.0,
+          4.0,
+          5.2,
+          6.4
+        ]
+      },
+      "physics": {
+        "source": "https://www.bajajauto.com/pdf/pulsar_135.pdf#page=3",
+        "basis": "Published kerb weight and reserve. Reference kerb fuel fraction is estimated. Assembly mass and centers, consumption and brake share are modeling estimates.",
+        "fuel_density_source": "https://bis.gov.in/wp-content/uploads/2022/04/IndianStandardsforpetroleumproducts.pdf#page=43",
+        "kerb_mass_kg": 122,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 116.636,
+        "dry_center_unreal_cm": [
+          -5.09322,
+          0.81356,
+          45.70178
+        ],
+        "fuel_capacity_l": 8.0,
+        "fuel_density_kg_per_l": 0.745,
+        "fuel_center_empty_unreal_cm": [
+          1,
+          0,
+          75
+        ],
+        "fuel_center_full_unreal_cm": [
+          4,
+          0,
+          85
+        ],
+        "low_fuel_l": 2.5,
+        "city_km_per_l": 45.0,
+        "idle_l_per_hour": 0.27,
+        "rider_mass_kg": 75.0,
+        "rider_center_unreal_cm": [
+          -25,
+          0,
+          101
+        ],
+        "front_brake_share": 0.71,
+        "has_front_abs": false,
+        "has_rear_abs": false,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast aluminium": 2700,
+          "cast iron": 7200,
+          "tire rubber": 1150,
+          "ABS plastic": 1050,
+          "seat foam": 65,
+          "copper": 8960,
+          "lead": 11340,
+          "service oil": 870
+        },
+        "components": [
+          {
+            "assembly": "engine and gearbox",
+            "mass_kg": 34.595424,
+            "center_unreal_cm": [
+              -3,
+              0,
+              39
+            ],
+            "materials": [
+              "cast aluminium",
+              "steel",
+              "cast iron"
+            ]
+          },
+          {
+            "assembly": "steel frame, crash tabs and stand",
+            "mass_kg": 17.791932,
+            "center_unreal_cm": [
+              -7,
+              0,
+              51
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "fork, headlight and controls",
+            "mass_kg": 11.861288,
+            "center_unreal_cm": [
+              44,
+              0,
+              68
+            ],
+            "materials": [
+              "steel",
+              "cast aluminium",
+              "ABS plastic"
+            ]
+          },
+          {
+            "assembly": "front alloy wheel and disc",
+            "mass_kg": 9.884407,
+            "center_unreal_cm": [
+              65,
+              0,
+              30.24
+            ],
+            "materials": [
+              "cast aluminium",
+              "steel",
+              "tire rubber"
+            ]
+          },
+          {
+            "assembly": "rear alloy wheel and drum",
+            "mass_kg": 10.872847,
+            "center_unreal_cm": [
+              -68,
+              0,
+              30.31
+            ],
+            "materials": [
+              "cast aluminium",
+              "steel",
+              "tire rubber"
+            ]
+          },
+          {
+            "assembly": "swingarm, shocks and chain drive",
+            "mass_kg": 9.884407,
+            "center_unreal_cm": [
+              -44,
+              0,
+              41
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "tank shell and mounts",
+            "mass_kg": 4.942203,
+            "center_unreal_cm": [
+              2,
+              0,
+              80
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "exhaust and heat shield",
+            "mass_kg": 5.930644,
+            "center_unreal_cm": [
+              -17,
+              16,
+              29
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "seat, fairings and rear lamp",
+            "mass_kg": 6.424864,
+            "center_unreal_cm": [
+              -26,
+              0,
+              67
+            ],
+            "materials": [
+              "seat foam",
+              "ABS plastic",
+              "steel"
+            ]
+          },
+          {
+            "assembly": "battery, loom and service fluids",
+            "mass_kg": 4.447983,
+            "center_unreal_cm": [
+              -22,
+              0,
+              53
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "service oil"
+            ]
+          }
+        ]
+      },
+      "model_wheel_radii_m": [
+        0.302397,
+        0.302711
       ]
     },
     "royal-enfield-classic-350": {
@@ -112,15 +716,15 @@
         "label": "Royal Enfield Classic 350",
         "family": "Motorcycle",
         "dimensions_m": [
-          2.145,
-          0.785,
+          2.16,
+          0.79,
           1.09
         ],
         "mass_kg": 195,
         "wheelbase_m": 1.39,
         "wheel_radii_m": [
-          0.3313,
-          0.3246
+          0.3223,
+          0.3276
         ],
         "speed_kph": 115,
         "reverse_kph": 5,
@@ -128,19 +732,276 @@
         "brake_mps2": 6.6,
         "grip": 0.84,
         "steer_degrees": 29,
-        "reference": "https://www.royalenfield.com/content/dam/open-pdf/royal-enfield-classic-350-technical-specifications-india-eng.pdf",
-        "note": "J-series road geometry and running mass. Speed and launch are calibrated gameplay targets."
+        "reference": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/classic/classic-350/dual-channel/specifications/classic-350-dual-channel.pdf#page=2",
+        "note": "Indian 2020 BS6 UCE Classic Black dual-channel ABS with spokes. Mass includes 90 percent fuel and oil. Speed and launch are gameplay calibration."
       },
       "source": "https://sketchfab.com/3d-models/royal-enfield-classic-350-f6495bfbffe443e89c499a2ba8766c88",
       "creator": "Mansoor",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "assembly_sha256": "c53b763970d1dc72a88c4d294a022c21b89e433925f714511d78e6dd05a471a4",
+      "assembly_sha256": "99ac2ca7e1d1b9d8bf89f4d0356c56b898d1dadc805544560bbda1a9f2fc09e2",
       "source_sha256": "04781076994978cd767b38500fd7b1b13e74a5d2fdc01c4b3853246d1f12ac97",
       "changes": [
-        "The original tires, rims, spokes and brake disks form complete independent front and rear wheels. The entire original moving front assembly is grouped under its steering pivot.",
-        "The authored high-poly mesh is reduced by part to a 40,500-triangle ceiling while keeping the existing textures and shape bounds.",
-        "Rigid pitch correction levels the tires. The profile targets the Classic 350 manufacturer length and validates reconstructed wheelbase."
+        "Existing CC BY workshop assembly retained with credit and revised against Indian-market BS6 UCE factory specifications.",
+        "Corrected nominal spoke-wheel and brake-rotor dimensions, wheelbase, separate pivot transforms, handlebar width and sprung seat height.",
+        "Re-fitted exhaust clearance, fork-mounted front brake hose, rear tyre guard, black finish, bronze badges, mechanical speedometer artwork and separate warning/ignition hardware.",
+        "Fork-relative speed needle and parked mechanical odometer digits have independent pivots. The isolated amber lens represents the BS6 low-fuel telltale.",
+        "The valve stems belong to the individual rolling wheels. The foot pedals use their authored rest pose in the runtime mesh."
+      ],
+      "driver_hip_unreal_cm": [
+        -35.5,
+        0,
+        81.7
+      ],
+      "driver_right_grip_unreal_cm": [
+        17.85,
+        32.61327,
+        104.76747
+      ],
+      "driver_right_grip_inward_unreal": [
+        0.5465416,
+        -0.8329005,
+        -0.0870005
+      ],
+      "steering_axis_gltf": [
+        -0.516749,
+        0.856121,
+        -0.005285
+      ],
+      "instruments": {
+        "needle_center_fork_unreal_cm": [
+          11.9420414,
+          0.3612,
+          10.1446924
+        ],
+        "needle_axis_gltf": [
+          -0.340135,
+          0.940376,
+          0.0
+        ],
+        "needle_axis_unreal": [
+          -0.3401355,
+          0.0,
+          0.9403765
+        ],
+        "needle_sweep_degrees_gltf": -244.0,
+        "needle_sweep_degrees_unreal": 244.0,
+        "max_speed_kph": 160.0,
+        "odometer_center_fork_gltf_m": [
+          0.127989,
+          0.104217,
+          0.003612
+        ],
+        "odometer_center_fork_unreal_cm": [
+          12.7989235,
+          0.3612,
+          10.4216518
+        ],
+        "odometer_normal_gltf": [
+          -0.340135,
+          0.940376,
+          0.0
+        ],
+        "odometer_up_gltf": [
+          0.940376,
+          0.340135,
+          -0.0
+        ],
+        "odometer_up_unreal": [
+          0.9403765,
+          -0.0,
+          0.3401355
+        ],
+        "odometer_digit_spacing_m": 0.00455,
+        "odometer_glyph_height_m": 0.00445,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 10,
+        "fuel_lamp_material": "ClassicFuelWarning"
+      },
+      "physics": {
+        "source": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/classic/classic-350/dual-channel/specifications/classic-350-dual-channel.pdf#page=2",
+        "basis": "Factory kerb mass includes 90 percent fuel and oil. Low fuel uses the BS6 UCE warning threshold. Assembly mass and centers, consumption and brake share are modeling estimates.",
+        "fuel_density_source": "https://bis.gov.in/wp-content/uploads/2022/04/IndianStandardsforpetroleumproducts.pdf#page=43",
+        "kerb_mass_kg": 195,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 185.94825,
+        "dry_center_unreal_cm": [
+          -3.39396,
+          0.43681,
+          47.44016
+        ],
+        "fuel_capacity_l": 13.5,
+        "fuel_density_kg_per_l": 0.745,
+        "fuel_center_empty_unreal_cm": [
+          5,
+          0,
+          75
+        ],
+        "fuel_center_full_unreal_cm": [
+          7,
+          0,
+          84
+        ],
+        "low_fuel_l": 4.0,
+        "city_km_per_l": 35.0,
+        "idle_l_per_hour": 0.35,
+        "rider_mass_kg": 75.0,
+        "rider_center_unreal_cm": [
+          -25,
+          0,
+          102
+        ],
+        "front_brake_share": 0.7,
+        "has_front_abs": true,
+        "has_rear_abs": true,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast aluminium": 2700,
+          "cast iron": 7200,
+          "tire rubber": 1150,
+          "ABS plastic": 1050,
+          "seat foam": 65,
+          "copper": 8960,
+          "lead": 11340,
+          "service oil": 870
+        },
+        "components": [
+          {
+            "assembly": "engine and gearbox",
+            "mass_kg": 60.279927,
+            "center_unreal_cm": [
+              -2,
+              0,
+              42
+            ],
+            "materials": [
+              "cast aluminium",
+              "steel",
+              "cast iron"
+            ]
+          },
+          {
+            "assembly": "steel frame and stands",
+            "mass_kg": 26.564036,
+            "center_unreal_cm": [
+              -9,
+              0,
+              54
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "fork, casquette and controls",
+            "mass_kg": 20.433874,
+            "center_unreal_cm": [
+              46,
+              0,
+              69
+            ],
+            "materials": [
+              "steel",
+              "cast aluminium"
+            ]
+          },
+          {
+            "assembly": "front spoke wheel and disc",
+            "mass_kg": 15.325405,
+            "center_unreal_cm": [
+              69.5,
+              0,
+              32.23
+            ],
+            "materials": [
+              "steel",
+              "tire rubber",
+              "cast aluminium"
+            ]
+          },
+          {
+            "assembly": "rear spoke wheel and disc",
+            "mass_kg": 16.347099,
+            "center_unreal_cm": [
+              -69.5,
+              0,
+              32.76
+            ],
+            "materials": [
+              "steel",
+              "tire rubber",
+              "cast aluminium"
+            ]
+          },
+          {
+            "assembly": "swingarm, shocks and chain drive",
+            "mass_kg": 10.727784,
+            "center_unreal_cm": [
+              -45,
+              0,
+              41
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "tank shell and mounts",
+            "mass_kg": 6.641009,
+            "center_unreal_cm": [
+              7,
+              0,
+              81
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "exhaust and silencer",
+            "mass_kg": 8.480058,
+            "center_unreal_cm": [
+              -15,
+              17,
+              28
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "seats, mudguards and side covers",
+            "mass_kg": 13.282018,
+            "center_unreal_cm": [
+              -31,
+              0,
+              59
+            ],
+            "materials": [
+              "steel",
+              "seat foam",
+              "ABS plastic"
+            ]
+          },
+          {
+            "assembly": "battery, loom and service fluids",
+            "mass_kg": 7.867041,
+            "center_unreal_cm": [
+              -21,
+              -8,
+              53
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "service oil"
+            ]
+          }
+        ]
+      },
+      "model_wheel_radii_m": [
+        0.3223,
+        0.3276
       ]
     },
     "tata-nano": {
@@ -171,7 +1032,7 @@
       "creator": "BumpkinCZ",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "assembly_sha256": "feb308ed0005febb38dbc922768d99799e3802f859620b2c531c49ad3ee04e71",
+      "assembly_sha256": "52e6e52f02996e128fff234b6e956c52a270ff58a306b0cdb919496c2b50752a",
       "source_sha256": "1665bc9c5efd1356a5e1db7e612c425290838e6b88332e300e79eaaaa9169534",
       "changes": [
         "Four original wheel assemblies are separated by complete rim, logo and tire islands. Each wheel was simplified to 3,000 triangles.",
@@ -182,6 +1043,2750 @@
         10.8849,
         39.596729,
         69.646408
+      ],
+      "road_instruments": {
+        "max_speed_kph": 120,
+        "speed_needle_pose": {
+          "center_gltf_m": [
+            0.881,
+            1.17826,
+            -0.03653
+          ],
+          "tip_gltf_m": [
+            0.881,
+            1.157061,
+            -0.064043
+          ],
+          "axis_gltf": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "sweep_degrees_gltf": -238,
+          "width_m": 0.0017,
+          "color_rgb": [
+            1.0,
+            0.3,
+            0.055
+          ]
+        },
+        "odometer_center_gltf_m": [
+          0.8822,
+          1.16734,
+          0.060222
+        ],
+        "odometer_normal_gltf": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "odometer_up_gltf": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "odometer_color_rgb": [
+          1.0,
+          0.54,
+          0.16
+        ],
+        "odometer_digit_spacing_m": 0.0065,
+        "odometer_glyph_height_m": 0.01,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 1,
+        "fuel_display_center_gltf_m": [
+          0.8822,
+          1.18729,
+          0.060222
+        ],
+        "fuel_display_normal_gltf": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "fuel_display_up_gltf": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fuel_display_color_rgb": [
+          1.0,
+          0.54,
+          0.16
+        ],
+        "fuel_display_width_m": 0.05,
+        "fuel_display_height_m": 0.0083,
+        "fuel_bar_count": 6,
+        "reference": "https://www.team-bhp.com/forum/attachments/technical-stuff/895270d1330526540-download-owners-manual-indian-cars-pdf-format-tata-nano-owners-manual.pdf#page=16"
+      },
+      "road_load": {
+        "source": "https://hysonmotors.com/wp-content/uploads/2013/08/Nano-2013-Celebrate2-Awesomeness.pdf#page=1",
+        "basis": "Nano LX petrol. The owner's manual identifies the low-fuel threshold at about 3 L. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+        "kerb_mass_kg": 635,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 624.9425,
+        "dry_center_unreal_cm": [
+          -16.29469,
+          -1.51047,
+          50.37198
+        ],
+        "fuel_capacity_l": 15,
+        "fuel_density_kg_per_l": 0.745,
+        "fuel_center_empty_unreal_cm": [
+          21,
+          32,
+          25
+        ],
+        "fuel_center_full_unreal_cm": [
+          22,
+          32,
+          31
+        ],
+        "low_fuel_l": 3,
+        "city_km_per_l": 18,
+        "idle_l_per_hour": 0.37,
+        "rider_mass_kg": 75,
+        "rider_center_unreal_cm": [
+          10.8849,
+          39.596729,
+          84.646
+        ],
+        "front_drive_share": 0.0,
+        "front_brake_share": 0.58,
+        "has_front_abs": false,
+        "has_rear_abs": false,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast iron": 7200,
+          "aluminium": 2700,
+          "rubber": 1150,
+          "glass": 2500,
+          "ABS": 1050,
+          "polyurethane foam": 65,
+          "polyethylene": 950,
+          "copper": 8960,
+          "lead": 11340,
+          "oil and coolant": 1000
+        },
+        "components": [
+          {
+            "assembly": "engine and transmission",
+            "mass_kg": 88.55868,
+            "center_unreal_cm": [
+              -105,
+              -8,
+              38
+            ],
+            "materials": [
+              "cast iron",
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "body structure, floor and exterior steel",
+            "mass_kg": 187.180845,
+            "center_unreal_cm": [
+              1,
+              0,
+              53
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "doors, tailgate and exterior glass",
+            "mass_kg": 79.501542,
+            "center_unreal_cm": [
+              0,
+              0,
+              89
+            ],
+            "materials": [
+              "steel",
+              "glass",
+              "rubber",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "front axle, suspension, steering and brakes",
+            "mass_kg": 32.203156,
+            "center_unreal_cm": [
+              113,
+              0,
+              26
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear axle, suspension and brakes",
+            "mass_kg": 50.317432,
+            "center_unreal_cm": [
+              -113,
+              0,
+              26
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "front wheels and tires",
+            "mass_kg": 24.152367,
+            "center_unreal_cm": [
+              113,
+              0,
+              24
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear wheels and tires",
+            "mass_kg": 27.171413,
+            "center_unreal_cm": [
+              -113,
+              0,
+              24
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "seats, dashboard and cabin trim",
+            "mass_kg": 79.501542,
+            "center_unreal_cm": [
+              2,
+              0,
+              68
+            ],
+            "materials": [
+              "steel",
+              "polyurethane foam",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "fuel tank shell, pump and straps",
+            "mass_kg": 6.038092,
+            "center_unreal_cm": [
+              22,
+              32,
+              30
+            ],
+            "materials": [
+              "steel",
+              "polyethylene",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "battery, lamps and wiring",
+            "mass_kg": 13.082532,
+            "center_unreal_cm": [
+              100,
+              -18,
+              51
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "ABS",
+              "glass"
+            ]
+          },
+          {
+            "assembly": "radiator, cooling, intake and exhaust",
+            "mass_kg": 24.152367,
+            "center_unreal_cm": [
+              -80,
+              -8,
+              35
+            ],
+            "materials": [
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "spare wheel, cargo deck or vehicle tools",
+            "mass_kg": 13.082532,
+            "center_unreal_cm": [
+              126,
+              0,
+              49
+            ],
+            "materials": [
+              "steel",
+              "rubber"
+            ]
+          }
+        ]
+      },
+      "road_wheel_radii_m": [
+        0.241655,
+        0.241655,
+        0.241655,
+        0.241655
+      ]
+    },
+    "royal-enfield-bullet-350": {
+      "spec": {
+        "label": "Royal Enfield Bullet 350",
+        "family": "Motorcycle",
+        "dimensions_m": [
+          2.17,
+          0.81,
+          1.12
+        ],
+        "mass_kg": 186,
+        "wheelbase_m": 1.395,
+        "wheel_radii_m": [
+          0.325,
+          0.325
+        ],
+        "speed_kph": 110,
+        "reverse_kph": 5,
+        "launch_mps2": 2.8,
+        "brake_mps2": 6.6,
+        "grip": 0.84,
+        "steer_degrees": 29,
+        "reference": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/specifications/royal-enfield-bullet-350-technical-specifications.pdf",
+        "note": "Indian Bullet 350 Standard Black BS6 UCE specification. Wheel radii reflect the 3D assembly. Performance and steering limits are tuned for gameplay."
+      },
+      "source": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/specifications/royal-enfield-bullet-350-technical-specifications.pdf",
+      "creator": "SutharLabs",
+      "license": "Original SutharLabs game asset",
+      "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "assembly_sha256": "7ff840e572fb35886253b3044e42117d97b4f3e242fb54f36550314c9f5cca28",
+      "source_sha256": "3ce833df28564935737f1f994042ed13e047bc2769a77a0b9fbe370c4e481d94",
+      "changes": [
+        "Original authored geometry and generated finish maps from photo and brochure references.",
+        "The compact GLBs use wheel centers as spin pivots and the headstock axis for steering.",
+        "Overall envelope includes mirrors. The factory width and height exclude mirrors."
+      ],
+      "driver_hip_unreal_cm": [
+        -32.0,
+        0.0,
+        87.5
+      ],
+      "driver_right_grip_unreal_cm": [
+        13.8,
+        33.8,
+        107.450008
+      ],
+      "driver_right_grip_inward_unreal": [
+        0.6182299,
+        -0.7795073,
+        0.1007983
+      ],
+      "steering_axis_gltf": [
+        -0.4861965,
+        0.8738495,
+        -0.0
+      ],
+      "mirror_lenses": [
+        {
+          "slot": "MirrorGlassLeft",
+          "center_fork_unreal_cm": [
+            -22.899999,
+            -37.3,
+            30.700004
+          ],
+          "normal_fork_unreal": [
+            -0.9304846,
+            0.260412,
+            0.2576508
+          ]
+        },
+        {
+          "slot": "MirrorGlassRight",
+          "center_fork_unreal_cm": [
+            -22.899999,
+            37.3,
+            30.700004
+          ],
+          "normal_fork_unreal": [
+            -0.9304846,
+            -0.260412,
+            0.2576508
+          ]
+        }
+      ],
+      "instruments": {
+        "needle_center_fork_unreal_cm": [
+          1.700002,
+          -0.0,
+          14.200008
+        ],
+        "needle_axis_gltf": [
+          -0.2419219,
+          0.9702957,
+          -0.0
+        ],
+        "needle_axis_unreal": [
+          -0.2419219,
+          -0.0,
+          0.9702957
+        ],
+        "needle_sweep_degrees_gltf": -211.0,
+        "needle_sweep_degrees_unreal": 211.0,
+        "max_speed_kph": 160.0,
+        "odometer_center_fork_unreal_cm": [
+          2.655807,
+          -0.0,
+          14.541376
+        ],
+        "odometer_normal_gltf": [
+          -0.2419219,
+          0.9702957,
+          -0.0
+        ],
+        "odometer_up_gltf": [
+          0.9702957,
+          0.2419219,
+          -0.0
+        ],
+        "odometer_up_unreal": [
+          0.9702957,
+          -0.0,
+          0.2419219
+        ],
+        "odometer_digit_spacing_m": 0.00478,
+        "odometer_glyph_height_m": 0.0046,
+        "fuel_lamp_material": "BulletFuelWarning"
+      },
+      "physics": {
+        "design": "Royal Enfield Bullet 350 Standard Black BS6 UCE, kick-start",
+        "source": "https://www.royalenfield.com/content/dam/royal-enfield/india/motorcycles/bullet/bullet-350/specifications/bullet-350-ks.pdf#page=2",
+        "fuel_density_source": "https://iea-amf.org/content/fuel_information/diesel_gasoline/fuel_properties",
+        "basis": "Factory kerb mass at 90% fuel and oil; component masses, centers, material densities and brake bias are modelling estimates.",
+        "kerb_mass_kg": 186.0,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 176.94825,
+        "dry_center_unreal_cm": [
+          -3.18225,
+          0.40181,
+          48.15862
+        ],
+        "fuel_capacity_l": 13.5,
+        "fuel_density_kg_per_l": 0.745,
+        "fuel_center_empty_unreal_cm": [
+          8.0,
+          0.0,
+          73.5
+        ],
+        "fuel_center_full_unreal_cm": [
+          7.0,
+          0.0,
+          83.0
+        ],
+        "rider_mass_kg": 75.0,
+        "rider_center_unreal_cm": [
+          -24.0,
+          0.0,
+          102.0
+        ],
+        "front_brake_share": 0.72,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast aluminium": 2700,
+          "cast iron": 7200,
+          "tyre rubber": 1150,
+          "lead": 11340,
+          "ABS plastic": 1050,
+          "seat foam": 65,
+          "copper": 8960,
+          "service oils": 870
+        },
+        "components": [
+          {
+            "assembly": "engine and gearbox",
+            "mass_kg": 57.3,
+            "center_unreal_cm": [
+              -3.0,
+              0.0,
+              42.0
+            ],
+            "materials": [
+              "cast aluminium",
+              "steel",
+              "cast iron"
+            ]
+          },
+          {
+            "assembly": "frame, stands and brackets",
+            "mass_kg": 24.3,
+            "center_unreal_cm": [
+              -5.0,
+              0.0,
+              55.0
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "fork, triple clamps, controls and nacelle",
+            "mass_kg": 18.2,
+            "center_unreal_cm": [
+              47.0,
+              0.0,
+              70.0
+            ],
+            "materials": [
+              "steel",
+              "cast aluminium"
+            ]
+          },
+          {
+            "assembly": "front tyre, tube, rim, hub, spokes and rotor",
+            "mass_kg": 14.5,
+            "center_unreal_cm": [
+              69.75,
+              0.0,
+              32.5
+            ],
+            "materials": [
+              "tyre rubber",
+              "steel",
+              "cast aluminium"
+            ]
+          },
+          {
+            "assembly": "rear tyre, tube, rim, hub, spokes and drum",
+            "mass_kg": 15.6,
+            "center_unreal_cm": [
+              -69.75,
+              0.0,
+              32.5
+            ],
+            "materials": [
+              "tyre rubber",
+              "steel",
+              "cast aluminium"
+            ]
+          },
+          {
+            "assembly": "swingarm, rear springs and final drive",
+            "mass_kg": 9.7,
+            "center_unreal_cm": [
+              -45.0,
+              0.0,
+              40.0
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "header and silencer",
+            "mass_kg": 8.1,
+            "center_unreal_cm": [
+              -17.0,
+              18.0,
+              29.0
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "empty tank and mounting hardware",
+            "mass_kg": 6.4,
+            "center_unreal_cm": [
+              7.0,
+              0.0,
+              83.0
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "battery, airbox and side covers",
+            "mass_kg": 8.3,
+            "center_unreal_cm": [
+              -22.0,
+              -9.0,
+              56.0
+            ],
+            "materials": [
+              "lead",
+              "steel",
+              "ABS plastic"
+            ]
+          },
+          {
+            "assembly": "seat, seat pan and seat mounting",
+            "mass_kg": 4.0,
+            "center_unreal_cm": [
+              -52.0,
+              0.0,
+              80.0
+            ],
+            "materials": [
+              "steel",
+              "seat foam"
+            ]
+          },
+          {
+            "assembly": "mudguards, stays and tail lighting",
+            "mass_kg": 6.1,
+            "center_unreal_cm": [
+              -27.0,
+              0.0,
+              61.0
+            ],
+            "materials": [
+              "steel",
+              "ABS plastic"
+            ]
+          },
+          {
+            "assembly": "wiring, tools and smaller fasteners",
+            "mass_kg": 2.1,
+            "center_unreal_cm": [
+              5.0,
+              0.0,
+              60.0
+            ],
+            "materials": [
+              "copper",
+              "steel",
+              "ABS plastic"
+            ]
+          },
+          {
+            "assembly": "engine, fork and brake fluids",
+            "mass_kg": 2.34825,
+            "center_unreal_cm": [
+              11.0,
+              0.0,
+              38.0
+            ],
+            "materials": [
+              "service oils"
+            ]
+          }
+        ]
+      }
+    },
+    "yamaha-rx100": {
+      "spec": {
+        "label": "Yamaha RX100",
+        "family": "Motorcycle",
+        "dimensions_m": [
+          1.975,
+          0.745,
+          1.08
+        ],
+        "mass_kg": 103,
+        "wheelbase_m": 1.24,
+        "wheel_radii_m": [
+          0.2921,
+          0.29845
+        ],
+        "speed_kph": 104,
+        "reverse_kph": 5,
+        "launch_mps2": 3.15,
+        "brake_mps2": 5.4,
+        "grip": 0.79,
+        "steer_degrees": 28,
+        "reference": "https://www.manualslib.com/manual/4061043/Yamaha-Rx100.html?page=65",
+        "note": "Indian RX100 handbook wheelbase and workshop wet mass. The 2.50-18 and 2.75-18 nominal tire sizes inform the modeled radii. Envelope and performance are gameplay approximations. Reverse is low-speed foot paddling."
+      },
+      "source": "https://sketchfab.com/3d-models/yamaha-rx100-7615fba3db6e4e1ebd0d11eac80a0050",
+      "creator": "Kamesh.Hamare",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "assembly_sha256": "761fe138ede9bfcbe84d1167e5ceb2d82dca6888e52d81c67cc63e30cb4c2619",
+      "source_sha256": "76ae334a195f0eab0361d6d8a0a81981c31deb0c7e44979cc8a4e5345345a77d",
+      "changes": [
+        "Reviewed Indian RX100 fork and tire placement using Yamaha's workshop and parts references.",
+        "Separated the front mudguard, fork, lamps, controls and meters as complete islands from the textured CC BY model.",
+        "Corrected wheelbase to 1240 mm and steering head caster to 27.5 degrees. The modeled fork offset and trail are estimates.",
+        "Front 2.50-18 and rear 2.75-18 road tire sizes inform the unloaded design radii and widths.",
+        "Folded the center stand and removed the accessory crash guard seen in the original model.",
+        "The original fuel tank paint and decals, seat, rear body silhouette and baked finishes are retained with local front fit adjustments.",
+        "Rebuilt the 0\u2013140 km/h dial, flasher lenses, ignition key slot and panel markings with a separate fork-mounted needle and rolling odometer. The fuel reserve cue is shown in the HUD."
+      ],
+      "steering_axis_gltf": [
+        -0.461749,
+        0.887011,
+        -0.0
+      ],
+      "instruments": {
+        "source": "https://www.team-bhp.com/forum/attachments/motorbikes/2457908d1685600295-yamaha-rx100-full-owners-manual-pdf-yamaha-rx100-owners-manual.pdf#page=20",
+        "needle_center_fork_gltf_m": [
+          0.084149,
+          0.087146,
+          0.001254
+        ],
+        "needle_center_fork_unreal_cm": [
+          8.414907,
+          0.125354,
+          8.714588
+        ],
+        "needle_axis_gltf": [
+          -0.464085,
+          0.885791,
+          -0.000404
+        ],
+        "needle_axis_unreal": [
+          -0.464085,
+          -0.000404,
+          0.885791
+        ],
+        "needle_sweep_degrees_gltf": -246,
+        "needle_sweep_degrees_unreal": 246,
+        "max_speed_kph": 140,
+        "odometer_center_fork_gltf_m": [
+          0.095729,
+          0.092626,
+          0.001254
+        ],
+        "odometer_center_fork_unreal_cm": [
+          9.572851,
+          0.125375,
+          9.262556
+        ],
+        "odometer_normal_gltf": [
+          -0.464085,
+          0.885791,
+          -0.000404
+        ],
+        "odometer_up_gltf": [
+          0.885791,
+          0.464085,
+          -0.0
+        ],
+        "odometer_up_unreal": [
+          0.885791,
+          -0.0,
+          0.464085
+        ],
+        "odometer_digit_spacing_m": 0.0044,
+        "odometer_glyph_height_m": 0.0042,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 10,
+        "odometer_ink_rgb": [
+          0.86,
+          0.88,
+          0.79
+        ]
+      },
+      "physics": {
+        "source": "https://www.team-bhp.com/forum/attachments/motorbikes/2458003d1685627399-yamaha-rx100-full-owners-manual-pdf-rx_100_workshop_manual_compressed.pdf#page=74",
+        "basis": "Workshop weight includes full petrol and oil. Low fuel is a HUD reserve cue. Assembly mass and centers, consumption and brake share are modeling estimates.",
+        "fuel_density_source": "https://bis.gov.in/wp-content/uploads/2022/04/IndianStandardsforpetroleumproducts.pdf#page=43",
+        "kerb_mass_kg": 103,
+        "curb_fuel_fraction": 1.0,
+        "dry_mass_kg": 95.1775,
+        "dry_center_unreal_cm": [
+          -3.23077,
+          0.69231,
+          43.87197
+        ],
+        "fuel_capacity_l": 10.5,
+        "fuel_density_kg_per_l": 0.745,
+        "fuel_center_empty_unreal_cm": [
+          -4,
+          0,
+          73
+        ],
+        "fuel_center_full_unreal_cm": [
+          0,
+          0,
+          81
+        ],
+        "low_fuel_l": 2.0,
+        "city_km_per_l": 35.0,
+        "idle_l_per_hour": 0.29,
+        "rider_mass_kg": 75.0,
+        "rider_center_unreal_cm": [
+          -26,
+          0,
+          98
+        ],
+        "front_brake_share": 0.64,
+        "has_front_abs": false,
+        "has_rear_abs": false,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast aluminium": 2700,
+          "cast iron": 7200,
+          "tire rubber": 1150,
+          "ABS plastic": 1050,
+          "seat foam": 65,
+          "copper": 8960,
+          "lead": 11340,
+          "service oil": 870
+        },
+        "components": [
+          {
+            "assembly": "engine and gearbox",
+            "mass_kg": 25.380667,
+            "center_unreal_cm": [
+              -1,
+              0,
+              35
+            ],
+            "materials": [
+              "cast aluminium",
+              "steel",
+              "cast iron"
+            ]
+          },
+          {
+            "assembly": "steel frame and stand",
+            "mass_kg": 13.666513,
+            "center_unreal_cm": [
+              -9,
+              0,
+              51
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "front fork and controls",
+            "mass_kg": 11.714154,
+            "center_unreal_cm": [
+              43,
+              0,
+              63
+            ],
+            "materials": [
+              "steel",
+              "cast aluminium"
+            ]
+          },
+          {
+            "assembly": "front wheel and drum",
+            "mass_kg": 8.785615,
+            "center_unreal_cm": [
+              62,
+              0,
+              29.21
+            ],
+            "materials": [
+              "steel",
+              "cast aluminium",
+              "tire rubber"
+            ]
+          },
+          {
+            "assembly": "rear wheel and drum",
+            "mass_kg": 9.273705,
+            "center_unreal_cm": [
+              -62,
+              0,
+              29.845
+            ],
+            "materials": [
+              "steel",
+              "tire rubber"
+            ]
+          },
+          {
+            "assembly": "rear suspension and chain drive",
+            "mass_kg": 7.809436,
+            "center_unreal_cm": [
+              -44,
+              0,
+              37
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "tank shell and mounts",
+            "mass_kg": 4.29519,
+            "center_unreal_cm": [
+              4,
+              0,
+              75
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "exhaust and heat shield",
+            "mass_kg": 4.392808,
+            "center_unreal_cm": [
+              -11,
+              15,
+              25
+            ],
+            "materials": [
+              "steel"
+            ]
+          },
+          {
+            "assembly": "seat, covers and mudguards",
+            "mass_kg": 6.345167,
+            "center_unreal_cm": [
+              -29,
+              0,
+              66
+            ],
+            "materials": [
+              "steel",
+              "seat foam",
+              "ABS plastic"
+            ]
+          },
+          {
+            "assembly": "electrical parts and service fluids",
+            "mass_kg": 3.514246,
+            "center_unreal_cm": [
+              -21,
+              0,
+              51
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "service oil"
+            ]
+          }
+        ]
+      },
+      "model_wheel_radii_m": [
+        0.2921,
+        0.29845
+      ]
+    },
+    "ertiga-tour-m": {
+      "spec": {
+        "label": "Maruti Ertiga Tour M Cab",
+        "family": "Hatchback",
+        "dimensions_m": [
+          4.435,
+          1.735,
+          1.69
+        ],
+        "mass_kg": 1190,
+        "wheelbase_m": 2.74,
+        "wheel_radii_m": [
+          0.313,
+          0.313
+        ],
+        "speed_kph": 135,
+        "reverse_kph": 18,
+        "launch_mps2": 2.85,
+        "brake_mps2": 6.8,
+        "grip": 0.83,
+        "steer_degrees": 34,
+        "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+        "note": "Original SutharLabs Maruti Ertiga Tour M fleet cab staged for player driving."
+      },
+      "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "creator": "SutharLabs",
+      "license": "Original project asset",
+      "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "assembly_sha256": "b2466a9d1a50f5c0e6b8bda2c8233309b0e9a04fc51437d593e374781a7e7884",
+      "source_sha256": "6c00a2e152a0309331e045687a01dd5e964c6664db32c66d4c5cb164d2bb22fe",
+      "changes": [
+        "Original SutharLabs ErtigaTourM staged with four independent wheels for player driving."
+      ],
+      "driver_hip_unreal_cm": [
+        10.0,
+        37.0,
+        72.0
+      ],
+      "road_instruments": {
+        "max_speed_kph": 180,
+        "speed_needle_pose": {
+          "center_gltf_m": [
+            0.685,
+            1.157,
+            0.436
+          ],
+          "tip_gltf_m": [
+            0.685,
+            1.141,
+            0.415
+          ],
+          "axis_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "sweep_degrees_gltf": -250,
+          "width_m": 0.0023,
+          "color_rgb": [
+            0.97,
+            0.38,
+            0.15
+          ]
+        },
+        "odometer_center_gltf_m": [
+          0.687,
+          1.14,
+          0.37
+        ],
+        "odometer_normal_gltf": [
+          -1,
+          0,
+          0
+        ],
+        "odometer_up_gltf": [
+          0,
+          1,
+          0
+        ],
+        "odometer_color_rgb": [
+          0.68,
+          0.88,
+          0.97
+        ],
+        "odometer_digit_spacing_m": 0.0034,
+        "odometer_glyph_height_m": 0.004,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 1,
+        "fuel_display_center_gltf_m": [
+          0.686,
+          1.151,
+          0.37
+        ],
+        "fuel_display_normal_gltf": [
+          -1,
+          0,
+          0
+        ],
+        "fuel_display_up_gltf": [
+          0,
+          1,
+          0
+        ],
+        "fuel_display_color_rgb": [
+          0.41,
+          0.75,
+          0.98
+        ],
+        "fuel_display_width_m": 0.028,
+        "fuel_display_height_m": 0.005,
+        "fuel_bar_count": 6
+      },
+      "road_load": {
+        "source": "https://www.marutisuzukicommercial.com/content/dam/msil/commercial/in/en/assets/vehicles/ertiga-tour-m/documents/MS_Ertiga_Tour_M_Leaflet.pdf#page=2",
+        "basis": "Ertiga Tour M K15C petrol, in the 4,435 mm body configuration. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+        "kerb_mass_kg": 1190,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 1159.8275,
+        "dry_center_unreal_cm": [
+          15.71858,
+          0.50708,
+          60.57965
+        ],
+        "fuel_capacity_l": 45,
+        "fuel_density_kg_per_l": 0.745,
+        "fuel_center_empty_unreal_cm": [
+          -113,
+          0,
+          29
+        ],
+        "fuel_center_full_unreal_cm": [
+          -110,
+          0,
+          35
+        ],
+        "low_fuel_l": 6,
+        "city_km_per_l": 15,
+        "idle_l_per_hour": 0.58,
+        "rider_mass_kg": 75,
+        "rider_center_unreal_cm": [
+          10.0,
+          37.0,
+          87.0
+        ],
+        "front_drive_share": 1.0,
+        "front_brake_share": 0.71,
+        "has_front_abs": true,
+        "has_rear_abs": true,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast iron": 7200,
+          "aluminium": 2700,
+          "rubber": 1150,
+          "glass": 2500,
+          "ABS": 1050,
+          "polyurethane foam": 65,
+          "polyethylene": 950,
+          "copper": 8960,
+          "lead": 11340,
+          "oil and coolant": 1000
+        },
+        "components": [
+          {
+            "assembly": "engine and transmission",
+            "mass_kg": 173.460927,
+            "center_unreal_cm": [
+              137,
+              8,
+              55
+            ],
+            "materials": [
+              "cast iron",
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "body structure, floor and exterior steel",
+            "mass_kg": 384.898507,
+            "center_unreal_cm": [
+              -3,
+              0,
+              61
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "doors, tailgate and exterior glass",
+            "mass_kg": 146.774631,
+            "center_unreal_cm": [
+              -23,
+              0,
+              104
+            ],
+            "materials": [
+              "steel",
+              "glass",
+              "rubber",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "front axle, suspension, steering and brakes",
+            "mass_kg": 94.428434,
+            "center_unreal_cm": [
+              135,
+              0,
+              33
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear axle, suspension and brakes",
+            "mass_kg": 72.874117,
+            "center_unreal_cm": [
+              -139,
+              0,
+              33
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "front wheels and tires",
+            "mass_kg": 33.871069,
+            "center_unreal_cm": [
+              135,
+              0,
+              31
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear wheels and tires",
+            "mass_kg": 33.871069,
+            "center_unreal_cm": [
+              -139,
+              0,
+              31
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "seats, dashboard and cabin trim",
+            "mass_kg": 130.352294,
+            "center_unreal_cm": [
+              -31,
+              0,
+              80
+            ],
+            "materials": [
+              "steel",
+              "polyurethane foam",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "fuel tank shell, pump and straps",
+            "mass_kg": 10.26396,
+            "center_unreal_cm": [
+              -110,
+              0,
+              35
+            ],
+            "materials": [
+              "steel",
+              "polyethylene",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "battery, lamps and wiring",
+            "mass_kg": 17.448732,
+            "center_unreal_cm": [
+              141,
+              -31,
+              68
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "ABS",
+              "glass"
+            ]
+          },
+          {
+            "assembly": "radiator, cooling, intake and exhaust",
+            "mass_kg": 43.108633,
+            "center_unreal_cm": [
+              60,
+              -6,
+              42
+            ],
+            "materials": [
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "spare wheel, cargo deck or vehicle tools",
+            "mass_kg": 18.475128,
+            "center_unreal_cm": [
+              -182,
+              0,
+              31
+            ],
+            "materials": [
+              "steel",
+              "rubber"
+            ]
+          }
+        ]
+      },
+      "road_wheel_radii_m": [
+        0.313,
+        0.313,
+        0.313,
+        0.313
+      ]
+    },
+    "premier-padmini-taxi": {
+      "spec": {
+        "label": "Premier Padmini Kaali-Peeli Taxi",
+        "family": "Hatchback",
+        "dimensions_m": [
+          3.95,
+          1.46,
+          1.58
+        ],
+        "mass_kg": 895,
+        "wheelbase_m": 2.34,
+        "wheel_radii_m": [
+          0.296,
+          0.296
+        ],
+        "speed_kph": 115,
+        "reverse_kph": 16,
+        "launch_mps2": 2.45,
+        "brake_mps2": 6.4,
+        "grip": 0.8,
+        "steer_degrees": 35,
+        "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+        "note": "Original SutharLabs Mumbai Premier Padmini Kaali-Peeli taxi model with four independent wheels."
+      },
+      "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "creator": "SutharLabs",
+      "license": "Original project asset",
+      "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "assembly_sha256": "98e577dd0f7004aa2aa554146ca6d07499efe6fd4986564c60745fe284544e70",
+      "source_sha256": "4054ae45d9a6c1b4eb01bc03267dc73e15ba7187687e6c5de5f7d3f4c7c4e823",
+      "changes": [
+        "Original SutharLabs Mumbai Kaali-Peeli Premier Padmini taxi staged with four independent wheels."
+      ],
+      "driver_hip_unreal_cm": [
+        -16.0,
+        34.0,
+        56.0
+      ],
+      "road_instruments": {
+        "max_speed_kph": 100,
+        "speed_marker_pose": {
+          "center_gltf_m": [
+            0.339,
+            0.842,
+            0.216
+          ],
+          "tip_gltf_m": [
+            0.339,
+            0.861,
+            0.216
+          ],
+          "travel_gltf_m": [
+            0,
+            0,
+            0.205
+          ],
+          "axis_gltf": [
+            -1,
+            0,
+            0
+          ],
+          "width_m": 0.003,
+          "color_rgb": [
+            0.92,
+            0.24,
+            0.12
+          ]
+        },
+        "odometer_center_gltf_m": [
+          0.345,
+          0.826,
+          0.314
+        ],
+        "odometer_normal_gltf": [
+          -1,
+          0,
+          0
+        ],
+        "odometer_up_gltf": [
+          0,
+          1,
+          0
+        ],
+        "odometer_color_rgb": [
+          0.81,
+          0.77,
+          0.62
+        ],
+        "odometer_digit_spacing_m": 0.007,
+        "odometer_glyph_height_m": 0.009,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 1,
+        "fuel_display_center_gltf_m": [
+          0.345,
+          0.83,
+          0.404
+        ],
+        "fuel_display_normal_gltf": [
+          -1,
+          0,
+          0
+        ],
+        "fuel_display_up_gltf": [
+          0,
+          1,
+          0
+        ],
+        "fuel_display_color_rgb": [
+          0.84,
+          0.65,
+          0.3
+        ],
+        "fuel_display_width_m": 0.037,
+        "fuel_display_height_m": 0.005,
+        "fuel_bar_count": 5
+      },
+      "road_load": {
+        "source": "https://manuals.plus/m/8aebbfda434ab0b2b68af450a80c4b8a81a36b56dc4e7248ee1e289ffa3c3848",
+        "basis": "Premier Padmini 1100 petrol taxi, using 895 kg historical kerb mass. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+        "kerb_mass_kg": 895,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 869.521,
+        "dry_center_unreal_cm": [
+          10.64564,
+          0.15826,
+          52.15367
+        ],
+        "fuel_capacity_l": 38,
+        "fuel_density_kg_per_l": 0.745,
+        "fuel_center_empty_unreal_cm": [
+          -152,
+          -13,
+          36
+        ],
+        "fuel_center_full_unreal_cm": [
+          -151,
+          -13,
+          44
+        ],
+        "low_fuel_l": 5,
+        "city_km_per_l": 10,
+        "idle_l_per_hour": 0.64,
+        "rider_mass_kg": 75,
+        "rider_center_unreal_cm": [
+          -16.0,
+          34.0,
+          71.0
+        ],
+        "front_drive_share": 0.0,
+        "front_brake_share": 0.62,
+        "has_front_abs": false,
+        "has_rear_abs": false,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast iron": 7200,
+          "aluminium": 2700,
+          "rubber": 1150,
+          "glass": 2500,
+          "ABS": 1050,
+          "polyurethane foam": 65,
+          "polyethylene": 950,
+          "copper": 8960,
+          "lead": 11340,
+          "oil and coolant": 1000
+        },
+        "components": [
+          {
+            "assembly": "engine and transmission",
+            "mass_kg": 156.553666,
+            "center_unreal_cm": [
+              103,
+              1,
+              50
+            ],
+            "materials": [
+              "cast iron",
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "body structure, floor and exterior steel",
+            "mass_kg": 270.229577,
+            "center_unreal_cm": [
+              -7,
+              0,
+              51
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "doors, tailgate and exterior glass",
+            "mass_kg": 107.692968,
+            "center_unreal_cm": [
+              -13,
+              0,
+              90
+            ],
+            "materials": [
+              "steel",
+              "glass",
+              "rubber",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "front axle, suspension, steering and brakes",
+            "mass_kg": 59.829427,
+            "center_unreal_cm": [
+              117,
+              0,
+              30
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear axle, suspension and brakes",
+            "mass_kg": 68.803841,
+            "center_unreal_cm": [
+              -117,
+              0,
+              31
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "front wheels and tires",
+            "mass_kg": 28.917556,
+            "center_unreal_cm": [
+              117,
+              0,
+              30
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear wheels and tires",
+            "mass_kg": 28.917556,
+            "center_unreal_cm": [
+              -117,
+              0,
+              30
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "seats, dashboard and cabin trim",
+            "mass_kg": 74.786783,
+            "center_unreal_cm": [
+              -24,
+              0,
+              68
+            ],
+            "materials": [
+              "steel",
+              "polyurethane foam",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "fuel tank shell, pump and straps",
+            "mass_kg": 8.974414,
+            "center_unreal_cm": [
+              -151,
+              -13,
+              44
+            ],
+            "materials": [
+              "steel",
+              "polyethylene",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "battery, lamps and wiring",
+            "mass_kg": 15.954514,
+            "center_unreal_cm": [
+              114,
+              -27,
+              59
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "ABS",
+              "glass"
+            ]
+          },
+          {
+            "assembly": "radiator, cooling, intake and exhaust",
+            "mass_kg": 31.909028,
+            "center_unreal_cm": [
+              47,
+              7,
+              36
+            ],
+            "materials": [
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "spare wheel, cargo deck or vehicle tools",
+            "mass_kg": 16.951671,
+            "center_unreal_cm": [
+              -159,
+              18,
+              48
+            ],
+            "materials": [
+              "steel",
+              "rubber"
+            ]
+          }
+        ]
+      },
+      "road_wheel_radii_m": [
+        0.296,
+        0.296,
+        0.296,
+        0.296
+      ]
+    },
+    "tata-ace-gold": {
+      "spec": {
+        "label": "Tata Ace Gold Mini-Truck",
+        "family": "Hatchback",
+        "dimensions_m": [
+          3.8,
+          1.5,
+          1.85
+        ],
+        "mass_kg": 935,
+        "wheelbase_m": 2.1,
+        "wheel_radii_m": [
+          0.292,
+          0.292
+        ],
+        "speed_kph": 78,
+        "reverse_kph": 14,
+        "launch_mps2": 2.05,
+        "brake_mps2": 6.0,
+        "grip": 0.78,
+        "steer_degrees": 36,
+        "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+        "note": "Original SutharLabs Tata Ace Gold commercial mini-truck staged for player driving."
+      },
+      "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "creator": "SutharLabs",
+      "license": "Original project asset",
+      "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "assembly_sha256": "040db0dd1f6fb35074894277b39ea560ddcc6888cc63fdc673430b44c9288e94",
+      "source_sha256": "bcf9dff87d8858cd72ee50fa02f7c8ae109e8f047416e9da875ea3d70ba39bb5",
+      "changes": [
+        "Original SutharLabs TataAceGold staged with four independent wheels for player driving."
+      ],
+      "driver_hip_unreal_cm": [
+        92.0,
+        35.0,
+        80.0
+      ],
+      "road_instruments": {
+        "max_speed_kph": 100,
+        "digital_speed_center_gltf_m": [
+          1.373,
+          1.218,
+          0.381
+        ],
+        "digital_speed_normal_gltf": [
+          -1,
+          0,
+          0
+        ],
+        "digital_speed_up_gltf": [
+          0,
+          1,
+          0
+        ],
+        "digital_speed_color_rgb": [
+          1,
+          0.26,
+          0.071
+        ],
+        "digital_speed_glyph_height_m": 0.024,
+        "odometer_center_gltf_m": [
+          1.375,
+          1.176,
+          0.307
+        ],
+        "odometer_normal_gltf": [
+          -1,
+          0,
+          0
+        ],
+        "odometer_up_gltf": [
+          0,
+          1,
+          0
+        ],
+        "odometer_color_rgb": [
+          0.12,
+          0.14,
+          0.08
+        ],
+        "odometer_digit_spacing_m": 0.007,
+        "odometer_glyph_height_m": 0.008,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 1,
+        "fuel_display_center_gltf_m": [
+          1.374,
+          1.206,
+          0.294
+        ],
+        "fuel_display_normal_gltf": [
+          -1,
+          0,
+          0
+        ],
+        "fuel_display_up_gltf": [
+          0,
+          1,
+          0
+        ],
+        "fuel_display_color_rgb": [
+          0.79,
+          0.87,
+          0.45
+        ],
+        "fuel_display_width_m": 0.057,
+        "fuel_display_height_m": 0.008,
+        "fuel_bar_count": 6
+      },
+      "road_load": {
+        "source": "https://smalltrucks.tatamotors.com/assets/smalltrucks/files/2025-01/ACE%20GOLD%20DIESEL.pdf#page=2",
+        "basis": "Ace Gold Diesel BS6 Phase 2 low deck, unladen. Assembly budget includes the cargo deck. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+        "kerb_mass_kg": 935,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 912.455,
+        "dry_center_unreal_cm": [
+          16.37758,
+          0.51795,
+          53.58215
+        ],
+        "fuel_capacity_l": 30,
+        "fuel_density_kg_per_l": 0.835,
+        "fuel_center_empty_unreal_cm": [
+          -43,
+          -53,
+          32
+        ],
+        "fuel_center_full_unreal_cm": [
+          -40,
+          -52,
+          41
+        ],
+        "low_fuel_l": 4,
+        "city_km_per_l": 16,
+        "idle_l_per_hour": 0.53,
+        "rider_mass_kg": 75,
+        "rider_center_unreal_cm": [
+          92,
+          35,
+          95
+        ],
+        "front_drive_share": 0.0,
+        "front_brake_share": 0.64,
+        "has_front_abs": false,
+        "has_rear_abs": false,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast iron": 7200,
+          "aluminium": 2700,
+          "rubber": 1150,
+          "glass": 2500,
+          "ABS": 1050,
+          "polyurethane foam": 65,
+          "polyethylene": 950,
+          "copper": 8960,
+          "lead": 11340,
+          "oil and coolant": 1000
+        },
+        "components": [
+          {
+            "assembly": "engine and transmission",
+            "mass_kg": 142.97445,
+            "center_unreal_cm": [
+              73,
+              0,
+              46
+            ],
+            "materials": [
+              "cast iron",
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "body structure, floor and exterior steel",
+            "mass_kg": 197.582748,
+            "center_unreal_cm": [
+              -7,
+              0,
+              48
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "doors, tailgate and exterior glass",
+            "mass_kg": 95.3163,
+            "center_unreal_cm": [
+              117,
+              0,
+              102
+            ],
+            "materials": [
+              "steel",
+              "glass",
+              "rubber",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "front axle, suspension, steering and brakes",
+            "mass_kg": 84.394641,
+            "center_unreal_cm": [
+              92,
+              0,
+              29
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear axle, suspension and brakes",
+            "mass_kg": 104.252203,
+            "center_unreal_cm": [
+              -118,
+              0,
+              31
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "front wheels and tires",
+            "mass_kg": 29.786344,
+            "center_unreal_cm": [
+              92,
+              0,
+              29
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear wheels and tires",
+            "mass_kg": 29.786344,
+            "center_unreal_cm": [
+              -118,
+              0,
+              29
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "seats, dashboard and cabin trim",
+            "mass_kg": 45.672394,
+            "center_unreal_cm": [
+              121,
+              0,
+              94
+            ],
+            "materials": [
+              "steel",
+              "polyurethane foam",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "fuel tank shell, pump and straps",
+            "mass_kg": 9.928781,
+            "center_unreal_cm": [
+              -40,
+              -52,
+              40
+            ],
+            "materials": [
+              "steel",
+              "polyethylene",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "battery, lamps and wiring",
+            "mass_kg": 15.88605,
+            "center_unreal_cm": [
+              62,
+              29,
+              38
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "ABS",
+              "glass"
+            ]
+          },
+          {
+            "assembly": "radiator, cooling, intake and exhaust",
+            "mass_kg": 37.729369,
+            "center_unreal_cm": [
+              54,
+              14,
+              39
+            ],
+            "materials": [
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "spare wheel, cargo deck or vehicle tools",
+            "mass_kg": 119.145375,
+            "center_unreal_cm": [
+              -68,
+              0,
+              75
+            ],
+            "materials": [
+              "steel",
+              "rubber"
+            ]
+          }
+        ]
+      },
+      "road_wheel_radii_m": [
+        0.292,
+        0.292,
+        0.292,
+        0.292
+      ]
+    },
+    "mahindra-thar": {
+      "spec": {
+        "label": "Mahindra Thar 4\u00d74",
+        "family": "Hatchback",
+        "dimensions_m": [
+          3.985,
+          1.855,
+          1.844
+        ],
+        "mass_kg": 1760,
+        "wheelbase_m": 2.45,
+        "wheel_radii_m": [
+          0.39435,
+          0.39435
+        ],
+        "speed_kph": 148,
+        "reverse_kph": 20,
+        "launch_mps2": 3.25,
+        "brake_mps2": 7,
+        "grip": 0.84,
+        "steer_degrees": 34,
+        "reference": "https://auto.mahindra.com/on/demandware.static/-/Sites-amc-Library/default/dwa8e64060/brochure/Thar%20Brochure.pdf",
+        "note": "LX wheelbase and 255/65 R18 tires from the brochure. Mass and performance represent a tuned diesel 4WD approximation."
+      },
+      "source": "https://sketchfab.com/3d-models/thar-4x4-66ee970b18014c98a1750064b65657b0",
+      "creator": "MB_Mahesh",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "assembly_sha256": "4eab5e13fc2ce0e00aeb3e1e297b490f4cd2dca1f17ca87b5eec05f28912c8b6",
+      "source_sha256": "a73a6a634a97400f5cdb025061af2071a91aa4147af1fe78be498461426a6b84",
+      "changes": [
+        "Separated all four road wheels from the Thar 4x4 mesh while preserving the rear-mounted spare tire on Body.",
+        "Normalized length to 3.985 m and reduced mesh density for DX11 real-time driving.",
+        "Red Rage panel review matched clearcoat response on the hood, front wings, painted door and jamb sections, preserving the original texture and wheel geometry."
+      ],
+      "driver_hip_unreal_cm": [
+        -30.5,
+        41.3,
+        78.5
+      ],
+      "road_instruments": {
+        "max_speed_kph": 180,
+        "speed_needle_pose": {
+          "center_gltf_m": [
+            0.089,
+            1.24,
+            0.495
+          ],
+          "tip_gltf_m": [
+            0.089,
+            1.216023,
+            0.465391
+          ],
+          "axis_gltf": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "sweep_degrees_gltf": -258,
+          "width_m": 0.0017,
+          "color_rgb": [
+            0.95,
+            0.23,
+            0.075
+          ]
+        },
+        "odometer_center_gltf_m": [
+          0.0902,
+          1.219,
+          0.4203
+        ],
+        "odometer_normal_gltf": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "odometer_up_gltf": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "odometer_color_rgb": [
+          0.78,
+          0.91,
+          1.0
+        ],
+        "odometer_digit_spacing_m": 0.0037,
+        "odometer_glyph_height_m": 0.0065,
+        "odometer_digit_count": 6,
+        "odometer_units_per_kilometre": 1,
+        "fuel_display_center_gltf_m": [
+          0.0902,
+          1.2505,
+          0.42
+        ],
+        "fuel_display_normal_gltf": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "fuel_display_up_gltf": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "fuel_display_color_rgb": [
+          0.78,
+          0.91,
+          1.0
+        ],
+        "fuel_display_width_m": 0.021,
+        "fuel_display_height_m": 0.0045,
+        "fuel_bar_count": 8,
+        "reference": "https://images.autox.com/uploads/cars/brochure/2020/10/mahindra-thar-brochure.pdf#page=13"
+      },
+      "road_load": {
+        "source": "https://images.autox.com/uploads/cars/brochure/2020/10/mahindra-thar-brochure.pdf#page=19",
+        "basis": "2020 LX 4WD diesel hardtop; kerb mass is a trim estimate. Assembly masses, centers, curb fuel fraction and consumption are simulation estimates.",
+        "kerb_mass_kg": 1760,
+        "curb_fuel_fraction": 0.9,
+        "dry_mass_kg": 1717.1645,
+        "dry_center_unreal_cm": [
+          9.02712,
+          -0.13864,
+          62.55756
+        ],
+        "fuel_capacity_l": 57,
+        "fuel_density_kg_per_l": 0.835,
+        "fuel_center_empty_unreal_cm": [
+          -57,
+          -25,
+          36
+        ],
+        "fuel_center_full_unreal_cm": [
+          -53,
+          -24,
+          46
+        ],
+        "low_fuel_l": 8,
+        "city_km_per_l": 11,
+        "idle_l_per_hour": 0.95,
+        "rider_mass_kg": 75,
+        "rider_center_unreal_cm": [
+          -30.5,
+          41.3,
+          93.5
+        ],
+        "front_drive_share": 0.0,
+        "front_brake_share": 0.64,
+        "has_front_abs": true,
+        "has_rear_abs": true,
+        "material_density_kg_per_m3": {
+          "steel": 7850,
+          "cast iron": 7200,
+          "aluminium": 2700,
+          "rubber": 1150,
+          "glass": 2500,
+          "ABS": 1050,
+          "polyurethane foam": 65,
+          "polyethylene": 950,
+          "copper": 8960,
+          "lead": 11340,
+          "oil and coolant": 1000
+        },
+        "components": [
+          {
+            "assembly": "engine and transmission",
+            "mass_kg": 279.466193,
+            "center_unreal_cm": [
+              88,
+              2,
+              61
+            ],
+            "materials": [
+              "cast iron",
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "body structure, floor and exterior steel",
+            "mass_kg": 496.828788,
+            "center_unreal_cm": [
+              -10,
+              0,
+              57
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "doors, tailgate and exterior glass",
+            "mass_kg": 199.766575,
+            "center_unreal_cm": [
+              -25,
+              0,
+              105
+            ],
+            "materials": [
+              "steel",
+              "glass",
+              "rubber",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "front axle, suspension, steering and brakes",
+            "mass_kg": 160.434296,
+            "center_unreal_cm": [
+              135,
+              0,
+              43
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear axle, suspension and brakes",
+            "mass_kg": 164.574536,
+            "center_unreal_cm": [
+              -104,
+              0,
+              44
+            ],
+            "materials": [
+              "steel",
+              "cast iron",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "front wheels and tires",
+            "mass_kg": 71.419138,
+            "center_unreal_cm": [
+              135,
+              0,
+              43
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "rear wheels and tires",
+            "mass_kg": 71.419138,
+            "center_unreal_cm": [
+              -104,
+              0,
+              43
+            ],
+            "materials": [
+              "steel",
+              "aluminium",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "seats, dashboard and cabin trim",
+            "mass_kg": 123.172137,
+            "center_unreal_cm": [
+              -19,
+              0,
+              83
+            ],
+            "materials": [
+              "steel",
+              "polyurethane foam",
+              "ABS"
+            ]
+          },
+          {
+            "assembly": "fuel tank shell, pump and straps",
+            "mass_kg": 16.56096,
+            "center_unreal_cm": [
+              -53,
+              -24,
+              46
+            ],
+            "materials": [
+              "steel",
+              "polyethylene",
+              "rubber"
+            ]
+          },
+          {
+            "assembly": "battery, lamps and wiring",
+            "mass_kg": 31.051799,
+            "center_unreal_cm": [
+              100,
+              -25,
+              81
+            ],
+            "materials": [
+              "lead",
+              "copper",
+              "ABS",
+              "glass"
+            ]
+          },
+          {
+            "assembly": "radiator, cooling, intake and exhaust",
+            "mass_kg": 53.823119,
+            "center_unreal_cm": [
+              50,
+              7,
+              47
+            ],
+            "materials": [
+              "aluminium",
+              "steel",
+              "oil and coolant"
+            ]
+          },
+          {
+            "assembly": "spare wheel, cargo deck or vehicle tools",
+            "mass_kg": 48.647819,
+            "center_unreal_cm": [
+              -174,
+              0,
+              98
+            ],
+            "materials": [
+              "steel",
+              "rubber"
+            ]
+          }
+        ]
+      },
+      "road_wheel_radii_m": [
+        0.425498,
+        0.417644,
+        0.425615,
+        0.426161
+      ]
+    },
+    "bajaj-re-v2": {
+      "spec": {
+        "label": "Bajaj RE Auto-Rickshaw (Deluxe)",
+        "family": "Rickshaw",
+        "dimensions_m": [
+          2.64,
+          1.3,
+          1.72
+        ],
+        "mass_kg": 378,
+        "wheelbase_m": 2.0,
+        "wheel_radii_m": [
+          0.212,
+          0.212
+        ],
+        "speed_kph": 65,
+        "reverse_kph": 12,
+        "launch_mps2": 1.95,
+        "brake_mps2": 5.7,
+        "grip": 0.74,
+        "steer_degrees": 38,
+        "reference": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+        "note": "Original SutharLabs Mumbai Bajaj RE Auto-Rickshaw v2 with articulated front fork and three wheels."
+      },
+      "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "creator": "SutharLabs",
+      "license": "Original project asset",
+      "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "source_sha256": "531b93deb44048868fa0dbd6cbad735a36d9da91e987ed22de6fe67cb958edef",
+      "changes": [
+        "Original SutharLabs Mumbai Bajaj RE Auto-Rickshaw v2 staged with articulated fork and three independent wheels."
+      ],
+      "model_parts": [
+        {
+          "name": "Body",
+          "parent": null,
+          "pivot": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "sha256": "2bcb0b72a9205acc678ec3c004a530837c9ee6cad107dc6d33b126a1935cf5d1"
+        },
+        {
+          "name": "Fork",
+          "parent": "Body",
+          "pivot": [
+            0.83,
+            0.78,
+            -0.0
+          ],
+          "sha256": "4c5c52ea29b8411f03e8ed20c231dc7c10d239883ec00cd0656dcb00e17c9243"
+        },
+        {
+          "name": "FrontWheel",
+          "parent": "Fork",
+          "pivot": [
+            1.0,
+            0.212,
+            -0.0
+          ],
+          "sha256": "183735d9622c3243e5477febd5eb248142a417fd06bb59adccd92bdaaf381208"
+        },
+        {
+          "name": "RearLeftWheel",
+          "parent": "Body",
+          "pivot": [
+            -1.0,
+            0.212,
+            -0.54
+          ],
+          "sha256": "1227792278078296606efd51faebcc8af8df2f732f8a06924f6b99d84cc37b10"
+        },
+        {
+          "name": "RearRightWheel",
+          "parent": "Body",
+          "pivot": [
+            -1.0,
+            0.212,
+            0.54
+          ],
+          "sha256": "0990d34efac950cb7deabc7905c38599a9ae60922f2a2d48ed2fc42e0c1ee89a"
+        }
+      ],
+      "driver_hip_unreal_cm": [
+        24.0,
+        0.0,
+        62.0
+      ],
+      "steering_axis_gltf": [
+        -0.24018,
+        0.970728,
+        0.0
+      ]
+    },
+    "best-electric-ac-bus": {
+      "spec": {
+        "label": "BEST Electric AC Bus (A-211)",
+        "family": "BestBus",
+        "dimensions_m": [
+          8.9,
+          2.465,
+          2.93
+        ],
+        "mass_kg": 10600,
+        "wheelbase_m": 4.4,
+        "wheel_radii_m": [
+          0.47,
+          0.47
+        ],
+        "speed_kph": 62,
+        "reverse_kph": 12,
+        "launch_mps2": 2.1,
+        "brake_mps2": 5.2,
+        "grip": 0.75,
+        "steer_degrees": 32,
+        "reference": "https://www.urbanmobilityindia.in/Upload/Conference/cc66d6c0-5212-4669-9ba1-ec0d1aca44e7.pdf#page=6",
+        "note": "Original K7-inspired BEST A-211 electric coach. The model uses the reference envelope and wheelbase, paired with the existing game handling tune."
+      },
+      "source": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "creator": "SutharLabs",
+      "license": "Original project asset",
+      "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
+      "source_sha256": "d2b6cc6de0e6b0e014093936a4159c48cf51b500656af568db2b28d7393e59ce",
+      "changes": [
+        "Original K7-influenced A-211 coach with a fitted windscreen, bonded rear lamps and a baked body finish.",
+        "Fixed workshop assemblies share the game body mesh. Front and center boarding doors retain four independent hinges.",
+        "Wipers are parked in the runtime.",
+        "Four independent wheel assemblies contain the modeled grooves, separate rims and twin rear tires."
+      ],
+      "model_parts": [
+        {
+          "name": "Body",
+          "parent": null,
+          "pivot": [
+            0.0,
+            0.0,
+            -0.0
+          ],
+          "sha256": "6a5fe2c308a6151b11d239049d62d510ad7acbd943428c016376944d19c5662a"
+        },
+        {
+          "name": "FrontLeftWheel",
+          "parent": "Body",
+          "pivot": [
+            2.26,
+            0.47,
+            -1.121333
+          ],
+          "sha256": "16098b7298653fc936a7d26276636fc983082d23f75bb18bca49cd20156bc6c3"
+        },
+        {
+          "name": "FrontRightWheel",
+          "parent": "Body",
+          "pivot": [
+            2.26,
+            0.47,
+            1.121333
+          ],
+          "sha256": "0595e2fd07406df7b8889b4cedf011f6531eca55a0b7a15d666a428a98f5bd4d"
+        },
+        {
+          "name": "RearLeftWheel",
+          "parent": "Body",
+          "pivot": [
+            -2.14,
+            0.47,
+            -0.9715
+          ],
+          "sha256": "d5269e8dabad48539c300358b3a4aa3ac4780646ae84bfc2698296d635a863b6"
+        },
+        {
+          "name": "RearRightWheel",
+          "parent": "Body",
+          "pivot": [
+            -2.14,
+            0.47,
+            0.9715
+          ],
+          "sha256": "c6096bd6f4d0ee39ad4438e4742e3ea99a00dcec5f8fd2414d778350870536fd"
+        },
+        {
+          "name": "FrontDoorForwardLeaf",
+          "parent": "Body",
+          "pivot": [
+            3.88657,
+            0.0,
+            -1.236
+          ],
+          "sha256": "5a4ba4081971f9dc1fe287687101b3fd97b806bd4ec223a214f59c3039c01f21"
+        },
+        {
+          "name": "FrontDoorRearLeaf",
+          "parent": "Body",
+          "pivot": [
+            2.975,
+            0.0,
+            -1.236
+          ],
+          "sha256": "476c0de0633f39aa5850881a509e07266c8a692e9c9cdfa2ebb01af58b5f4c62"
+        },
+        {
+          "name": "CenterDoorForwardLeaf",
+          "parent": "Body",
+          "pivot": [
+            1.067467,
+            0.0,
+            -1.236
+          ],
+          "sha256": "c3605cb4f4f54787665650be953b9dc09ca297c0f0c19e49db9dc2de5c7b99b9"
+        },
+        {
+          "name": "CenterDoorRearLeaf",
+          "parent": "Body",
+          "pivot": [
+            0.222401,
+            0.0,
+            -1.236
+          ],
+          "sha256": "01eb1a6c8cf13821f4d764dc903735412585dd6ce3e173739f163ba182f62a90"
+        }
+      ],
+      "model_body_m": [
+        2.465,
+        2.93,
+        8.928
+      ],
+      "driver_hip_unreal_cm": [
+        314.51,
+        63.8,
+        128.0
+      ],
+      "road_wheel_radii_m": [
+        0.47,
+        0.47,
+        0.47,
+        0.47
+      ]
+    },
+    "indian-bicycle": {
+      "spec": {
+        "label": "Utility Roadster Bicycle",
+        "family": "Bicycle",
+        "dimensions_m": [
+          1.85,
+          0.58,
+          1.08
+        ],
+        "mass_kg": 18.2,
+        "wheelbase_m": 1.083,
+        "wheel_radii_m": [
+          0.343,
+          0.343
+        ],
+        "speed_kph": 26,
+        "reverse_kph": 4,
+        "launch_mps2": 1.15,
+        "brake_mps2": 3.9,
+        "grip": 0.68,
+        "steer_degrees": 34,
+        "pedal": true,
+        "reference": "https://5.imimg.com/data5/SW/TT/MY-4134064/hero-jet-ss-gold-28t-city-cycle.pdf",
+        "note": "Steel 28-inch utility roadster comparison. Rider-limited speed and pedal acceleration are simulation targets."
+      },
+      "source": "https://sketchfab.com/3d-models/vintage-bicycle-1795f6e907634afda88fdaf45f67b279",
+      "creator": "VladNeko",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_sha256": "ffde0f6971b8d302adea691468c74c41fbe82d4b05c67eea27a439eaadac37f1",
+      "changes": [
+        "Generic vintage step-through bicycle with the donor's materials and proportion.",
+        "Fork, handlebar, front brake, front mudguard and the front wheel steer together.",
+        "The opposed donor crank arms and chainrings spin around the bottom bracket. The leveled pedal cages have independent spindle pivots.",
+        "The wheel reflectors roll with their wheels. The donor chain and rear derailleur remain in their seated shape.",
+        "Cadence uses an estimated 44-tooth chainring and 18-tooth rear sprocket."
+      ],
+      "assembly_sha256": "299ebea0d7ccd1f915eaa7ad2a8cb17e759aa5cea2aacc8ed616669d969e228e",
+      "driver_hip_unreal_cm": [
+        -27.000002,
+        -0.0,
+        90.900002
+      ],
+      "driver_right_grip_unreal_cm": [
+        19.156,
+        25.121,
+        98.672005
+      ],
+      "driver_right_grip_inward_unreal": [
+        0.893287,
+        -0.448188,
+        0.03414
+      ],
+      "steering_axis_gltf": [
+        -0.378875,
+        0.925448,
+        -0.0
+      ],
+      "bicycle_drive": {
+        "chainring_teeth": 44,
+        "rear_sprocket_teeth": 18,
+        "pedal_contact_offset_gltf_m": [
+          0,
+          0.008846,
+          0
+        ],
+        "pedal_contact_offset_unreal_cm": [
+          0,
+          0,
+          0.8846
+        ]
+      },
+      "bicycle_dynamics": {
+        "mass_reference": "https://5.imimg.com/data5/SW/TT/MY-4134064/hero-jet-ss-gold-28t-city-cycle.pdf",
+        "basis": "Hero Jet SS Gold 28T reference for 18.2 kg curb mass and rigid roadster layout. Component masses, seated rider center, speed and shock response are game estimates.",
+        "dry_mass_kg": 18.2,
+        "rider_mass_kg": 72.0,
+        "dry_center_gltf_m": [
+          -0.057618,
+          0.495064,
+          0.002967
+        ],
+        "rider_center_gltf_m": [
+          -0.15,
+          1.04,
+          0.0
+        ],
+        "dry_center_unreal_cm": [
+          -5.7618,
+          0.2967,
+          49.5064
+        ],
+        "rider_center_unreal_cm": [
+          -15.0,
+          0.0,
+          104.0
+        ],
+        "speed_limit_kph": 26,
+        "reverse_limit_kph": 4,
+        "launch_acceleration_mps2": 1.15,
+        "brake_deceleration_mps2": 3.9,
+        "dry_grip": 0.68,
+        "front_brake_share": 0.68,
+        "max_rider_power_w": 190.0,
+        "rolling_resistance": 0.008,
+        "drag_area_m2": 0.6,
+        "max_curb_rise_m": 0.075,
+        "saddle_frequency_hz": 4.5,
+        "saddle_damping_ratio": 0.82,
+        "saddle_travel_m": 0.024,
+        "tire_deflection_m": 0.014,
+        "reference_occupied_mass_kg": 90.2,
+        "reference_occupied_center_gltf_m": [
+          -0.13136,
+          0.930046,
+          0.000599
+        ],
+        "reference_static_front_share": 0.38286,
+        "assembly_mass_budget": [
+          {
+            "assembly": "Steel frame, rigid fork and stand",
+            "mass_kg": 7.8,
+            "center_gltf_m": [
+              -0.04,
+              0.52,
+              0.0
+            ]
+          },
+          {
+            "assembly": "Front wheel and tire",
+            "mass_kg": 2.4,
+            "center_gltf_m": [
+              0.560765,
+              0.341309,
+              0.0
+            ]
+          },
+          {
+            "assembly": "Rear wheel and tire",
+            "mass_kg": 2.7,
+            "center_gltf_m": [
+              -0.560737,
+              0.341308,
+              0.0
+            ]
+          },
+          {
+            "assembly": "Crank, pedals and drivetrain",
+            "mass_kg": 1.8,
+            "center_gltf_m": [
+              -0.16,
+              0.32,
+              0.03
+            ]
+          },
+          {
+            "assembly": "Rear rack and mudguard",
+            "mass_kg": 0.95,
+            "center_gltf_m": [
+              -0.63,
+              0.67,
+              0.0
+            ]
+          },
+          {
+            "assembly": "Front mudguard and stays",
+            "mass_kg": 0.55,
+            "center_gltf_m": [
+              0.54,
+              0.56,
+              0.0
+            ]
+          },
+          {
+            "assembly": "Handlebar and brake controls",
+            "mass_kg": 1.1,
+            "center_gltf_m": [
+              0.24,
+              0.86,
+              0.0
+            ]
+          },
+          {
+            "assembly": "Sprung saddle and seatpost",
+            "mass_kg": 0.9,
+            "center_gltf_m": [
+              -0.27,
+              0.83,
+              0.0
+            ]
+          }
+        ]
+      },
+      "model_wheel_radii_m": [
+        0.341308,
+        0.341308
       ]
     }
   }

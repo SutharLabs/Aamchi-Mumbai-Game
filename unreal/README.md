@@ -14,7 +14,7 @@ Install the Windows edition of Unreal Engine 5.8 through Epic Games Launcher, wi
 powershell -NoProfile -File .\unreal\Tools\make-dev.ps1 -SmokeTest
 ```
 
-Launch `builds/local/unreal-windows/Windows/AamchiMumbaiUnreal.exe` from its complete `Windows` folder. The build command updates that installation after staging and optional automated gameplay validation. Use `-RefreshMap` after updating the level or exchange assets, `-FullCook` to reset the cook, `-Plan` for a read-only preflight, and `-EngineRoot` if the script cannot locate Unreal. [Build, log and release paths](../docs/BUILD_WORKFLOW.md#unreal-windows-playtest)
+Launch `builds/local/unreal-windows/Windows/AamchiMumbaiUnreal.exe` from its complete `Windows` folder. Development builds cook fresh content by default and update this installation after staging and optional gameplay validation. Use `-RefreshMap` when an exchange change needs a native level import, `-IterativeCook` to opt into a faster Development cook, `-Plan` for a read-only preflight, and `-EngineRoot` if the script cannot locate Unreal. [Build, log and release paths](../docs/BUILD_WORKFLOW.md#unreal-windows-playtest)
 
 The Windows playtest defaults to DirectX 11 and Shader Model 5. Its graphics quality and VSync settings are available from the startup and pause menus. Verify rendered performance on the intended Windows 10 device.
 

@@ -1,0 +1,118 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:57:05 | INFO: Data are loaded, start creating Blender stuff
+00:57:05 | INFO: Blender create Mesh node Body_Mesh
+00:57:07 | INFO: Blender create Mesh node FrontWheel_Mesh
+00:57:07 | INFO: Blender create Mesh node RearWheel_Mesh
+00:57:07 | INFO: Blender create Mesh node Seat_Mesh
+00:57:07 | INFO: Blender create Mesh node Steer_Mesh
+00:57:08 | INFO: glTF import finished in 3.65s
+ANCHOR mumbai-honda-activa-6g
+ANCHOR 02-front-assembly (307, 259) ('Body_Mesh', [0.4544, -0.0202, 0.9087], [0.584, -0.044, 0.811])
+ANCHOR 02-front-assembly (274, 250) ('Body_Mesh', [0.4364, -0.0538, 0.9177], [0.528, -0.111, 0.842])
+ANCHOR 02-front-assembly (349, 254) ('Body_Mesh', [0.4501, 0.0307, 0.911], [0.576, 0.073, 0.814])
+ANCHOR 05-formed-panel (327, 190) ('Body_Mesh', [-0.4583, -0.1953, 0.6806], [0.135, -0.918, 0.373])
+ANCHOR 05-formed-panel (300, 278) ('Body_Mesh', [-0.4848, -0.2141, 0.5848], [0.055, -0.992, -0.113])
+ANCHOR 06-seat-and-access (182, 202) ('Seat_Mesh', [-0.0871, -0.0433, 0.7777], [-0.087, -0.049, 0.995])
+ANCHOR 06-seat-and-access (342, 255) ('Seat_Mesh', [-0.3656, 0.1278, 0.7935], [0.145, 0.174, 0.974])
+ANCHOR 06-seat-and-access (395, 286) ('Body_Mesh', [-0.3887, -0.1036, 0.6509], [-0.033, 0.979, 0.201])
+ANCHOR 08-rear-assembly (305, 264) ('Body_Mesh', [-0.9052, -0.0617, 0.5999], [-0.997, -0.072, -0.009])
+ANCHOR 08-rear-assembly (264, 230) ('Body_Mesh', [-0.9219, -0.0163, 0.6419], [-0.952, -0.15, 0.267])
+ANCHOR 08-rear-assembly (355, 233) ('Body_Mesh', [-0.9057, -0.1241, 0.6433], [-0.975, -0.144, 0.171])
+00:57:09 | INFO: Data are loaded, start creating Blender stuff
+00:57:09 | INFO: Blender create Mesh node FrontWheel
+00:57:09 | INFO: glTF import finished in 0.11s
+00:57:09 | INFO: Data are loaded, start creating Blender stuff
+00:57:09 | INFO: Blender create Mesh node RearWheel
+00:57:09 | INFO: glTF import finished in 0.07s
+00:57:09 | INFO: Data are loaded, start creating Blender stuff
+00:57:09 | INFO: Blender create Mesh node Fork
+00:57:10 | INFO: glTF import finished in 0.20s
+00:57:10 | INFO: Data are loaded, start creating Blender stuff
+00:57:10 | INFO: Blender create Mesh node Body
+00:57:10 | INFO: glTF import finished in 0.36s
+ANCHOR pulsar-135-ls-2
+ANCHOR 02-front-assembly (303, 247) ('Fork_Mesh', [0.5984, -0.0231, 0.9016], [0.688, -0.465, 0.557])
+ANCHOR 02-front-assembly (275, 254) ('Fork_Mesh', [0.5836, -0.0517, 0.8925], [0.786, -0.607, 0.113])
+ANCHOR 02-front-assembly (355, 247) ('Fork_Mesh', [0.5916, 0.0404, 0.897], [0.687, 0.466, 0.557])
+ANCHOR 05-formed-panel (318, 202) ('Body_Mesh', [0.0605, -0.1599, 0.8346], [-0.177, -0.911, -0.372])
+ANCHOR 05-formed-panel (315, 100) ('Body_Mesh', [0.0445, -0.0966, 0.9372], [-0.006, -0.683, 0.73])
+ANCHOR 05-formed-panel (360, 245) ('Body_Mesh', [0.1051, -0.1476, 0.7862], [-0.143, -0.914, -0.38])
+ANCHOR 06-seat-and-access (234, 202) ('Body_Mesh', [-0.1932, 0.0771, 0.8383], [-0.064, 0.09, 0.994])
+ANCHOR 06-seat-and-access (366, 239) ('Body_Mesh', [-0.3897, 0.0798, 0.801], [0.042, 0.832, 0.553])
+ANCHOR 08-rear-assembly (300, 280) ('Body_Mesh', [-0.8656, -0.0423, 0.5685], [-0.313, -0.734, 0.602])
+ANCHOR 08-rear-assembly (256, 241) ('Body_Mesh', [-0.9802, -0.0258, 0.6442], [-0.982, -0.001, 0.187])
+ANCHOR 08-rear-assembly (353, 250) ('RearWheel_Mesh', [-0.6836, -0.0476, 0.5588], [-0.01, -0.966, 0.258])
+ANCHOR 09-lower-assembly (279, 225) ('Body_Mesh', [-0.1684, -0.094, 0.3539], [0.001, -1.0, 0.0])
+ANCHOR 09-lower-assembly (386, 222) ('Body_Mesh', [0.0412, -0.0901, 0.3553], [0.001, -1.0, 0.0])
+00:57:11 | INFO: Data are loaded, start creating Blender stuff
+00:57:11 | INFO: Blender create Mesh node FrontWheel
+00:57:12 | INFO: glTF import finished in 0.17s
+00:57:12 | INFO: Data are loaded, start creating Blender stuff
+00:57:12 | INFO: Blender create Mesh node RearWheel
+00:57:12 | INFO: glTF import finished in 0.21s
+00:57:12 | INFO: Data are loaded, start creating Blender stuff
+00:57:12 | INFO: Blender create Mesh node Fork
+00:57:12 | INFO: glTF import finished in 0.27s
+00:57:12 | INFO: Data are loaded, start creating Blender stuff
+00:57:12 | INFO: Blender create Mesh node Body
+00:57:13 | INFO: glTF import finished in 0.73s
+ANCHOR royal-enfield-classic-350
+ANCHOR 02-front-assembly (303, 236) ('Fork_Mesh', [0.5321, -0.0151, 0.9092], [0.998, -0.059, 0.028])
+ANCHOR 02-front-assembly (285, 264) ('Fork_Mesh', [0.5264, -0.0347, 0.8771], [0.95, -0.19, -0.247])
+ANCHOR 02-front-assembly (326, 268) ('Fork_Mesh', [0.5288, 0.0131, 0.8704], [0.971, 0.111, -0.214])
+ANCHOR 05-formed-panel (355, 75) miss
+ANCHOR 05-formed-panel (294, 232) ('Body_Mesh', [0.0093, -0.128, 0.8565], [-0.181, -0.983, 0.033])
+ANCHOR 05-formed-panel (376, 206) ('Body_Mesh', [0.1006, -0.1252, 0.8881], [-0.157, -0.897, 0.413])
+ANCHOR 06-seat-and-access (170, 219) ('Body_Mesh', [-0.1057, 0.1083, 0.8159], [-0.455, 0.674, 0.582])
+ANCHOR 06-seat-and-access (244, 248) ('Body_Mesh', [-0.2051, 0.065, 0.7623], [0.093, 0.75, 0.655])
+ANCHOR 08-rear-assembly (299, 258) ('Body_Mesh', [-0.8834, -0.047, 0.6004], [-0.299, -0.867, 0.399])
+ANCHOR 08-rear-assembly (309, 216) ('Body_Mesh', [-0.8339, -0.043, 0.6387], [-0.119, -0.857, 0.502])
+ANCHOR 08-rear-assembly (297, 299) ('Body_Mesh', [-0.9132, -0.0545, 0.5585], [-0.651, 0.274, 0.708])
+ANCHOR 09-lower-assembly (300, 289) ('Body_Mesh', [-0.1259, -0.086, 0.2289], [0.6, -0.004, -0.8])
+ANCHOR 09-lower-assembly (404, 275) ('Body_Mesh', [0.0769, -0.0869, 0.2521], [-0.008, -0.999, -0.039])
+00:57:16 | INFO: Data are loaded, start creating Blender stuff
+00:57:16 | INFO: Blender create Mesh node FrontWheel
+00:57:17 | INFO: glTF import finished in 0.17s
+00:57:17 | INFO: Data are loaded, start creating Blender stuff
+00:57:17 | INFO: Blender create Mesh node RearWheel
+00:57:17 | INFO: glTF import finished in 0.18s
+00:57:17 | INFO: Data are loaded, start creating Blender stuff
+00:57:17 | INFO: Blender create Mesh node Body
+00:57:18 | INFO: glTF import finished in 1.01s
+ANCHOR yamaha-rx100
+ANCHOR 02-front-assembly (307, 259) ('Body_Mesh', [0.6038, -0.0261, 0.9123], [0.949, -0.281, -0.142])
+ANCHOR 02-front-assembly (284, 249) ('Body_Mesh', [0.5959, -0.0509, 0.9238], [0.898, -0.435, -0.069])
+ANCHOR 02-front-assembly (335, 249) ('Body_Mesh', [0.6078, 0.0058, 0.9228], [0.998, 0.027, -0.056])
+ANCHOR 05-formed-panel (468, 96) ('Body_Mesh', [0.1969, -0.0314, 0.9396], [-0.094, -0.75, 0.655])
+ANCHOR 05-formed-panel (296, 245) ('Body_Mesh', [0.0233, -0.1269, 0.7837], [-0.067, -0.995, 0.077])
+ANCHOR 05-formed-panel (170, 248) ('Body_Mesh', [-0.1214, -0.1089, 0.7726], [-0.267, -0.963, 0.032])
+ANCHOR 06-seat-and-access (208, 221) ('Body_Mesh', [-0.1569, 0.0869, 0.809], [-0.69, 0.583, 0.429])
+ANCHOR 06-seat-and-access (369, 239) ('Body_Mesh', [-0.399, 0.1003, 0.8105], [0.092, 0.986, 0.141])
+ANCHOR 08-rear-assembly (303, 264) ('Body_Mesh', [-0.9808, -0.0844, 0.6213], [-0.921, 0.001, 0.39])
+ANCHOR 08-rear-assembly (283, 229) ('Body_Mesh', [-0.9654, -0.0544, 0.6575], [-0.921, 0.001, 0.39])
+ANCHOR 08-rear-assembly (346, 225) ('RearWheel_Mesh', [-0.6935, -0.0422, 0.5915], [-0.059, -0.808, 0.586])
+ANCHOR 09-lower-assembly (283, 292) ('Body_Mesh', [-0.1725, -0.1578, 0.2312], [-1.0, 0.001, 0.0])
+ANCHOR 09-lower-assembly (363, 224) ('Body_Mesh', [-0.0045, -0.0942, 0.3527], [-0.001, -1.0, -0.0])
+00:57:25 | INFO: Data are loaded, start creating Blender stuff
+00:57:25 | INFO: Blender create Mesh node FrontWheel
+00:57:25 | INFO: glTF import finished in 0.14s
+00:57:25 | INFO: Data are loaded, start creating Blender stuff
+00:57:25 | INFO: Blender create Mesh node RearWheel
+00:57:25 | INFO: glTF import finished in 0.08s
+00:57:25 | INFO: Data are loaded, start creating Blender stuff
+00:57:25 | INFO: Blender create Mesh node Body
+00:57:26 | INFO: glTF import finished in 1.10s
+ANCHOR indian-bicycle
+ANCHOR 02-front-assembly (307, 244) ('Body_Mesh', [0.4227, 0.0107, 0.7067], [0.919, -0.091, 0.385])
+ANCHOR 02-front-assembly (307, 260) ('Body_Mesh', [0.3894, 0.0208, 0.682], [0.91, -0.005, 0.415])
+ANCHOR 04-rider-controls (302, 235) ('FrontWheel_Mesh', [0.6887, -0.002, 0.6578], [0.383, -0.002, 0.924])
+ANCHOR 04-rider-controls (196, 239) miss
+ANCHOR 04-rider-controls (401, 251) miss
+ANCHOR 08-rear-assembly (305, 240) ('Body_Mesh', [-0.7116, 0.0028, 0.6639], [-0.409, -0.161, 0.898])
+ANCHOR 08-rear-assembly (302, 260) ('Body_Mesh', [-0.7411, -0.0033, 0.6476], [-0.497, -0.194, 0.846])
+ANCHOR 09-lower-assembly (283, 275) ('Body_Mesh', [-0.153, -0.0536, 0.3131], [-0.02, -1.0, 0.01])
+ANCHOR 09-lower-assembly (363, 265) miss
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

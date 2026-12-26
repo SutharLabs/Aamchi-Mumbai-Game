@@ -1,0 +1,647 @@
+{
+  "FrontLeftWheel_Mesh": {
+    "bounds_mm": [
+      [
+        868.1,
+        593.53,
+        0.0
+      ],
+      [
+        1361.9,
+        747.17,
+        493.8
+      ]
+    ],
+    "triangles": 3000
+  },
+  "FrontRightWheel_Mesh": {
+    "bounds_mm": [
+      [
+        868.1,
+        -747.17,
+        0.0
+      ],
+      [
+        1361.9,
+        -593.53,
+        493.8
+      ]
+    ],
+    "triangles": 3000
+  },
+  "RearLeftWheel_Mesh": {
+    "bounds_mm": [
+      [
+        -1368.15,
+        578.28,
+        0.0
+      ],
+      [
+        -861.85,
+        754.75,
+        506.3
+      ]
+    ],
+    "triangles": 3000
+  },
+  "RearRightWheel_Mesh": {
+    "bounds_mm": [
+      [
+        -1368.15,
+        -754.75,
+        0.0
+      ],
+      [
+        -861.85,
+        -578.31,
+        506.3
+      ]
+    ],
+    "triangles": 3000
+  },
+  "Body section - Dark graphite dash moulding": {
+    "bounds_mm": [
+      [
+        488.96,
+        -97.58,
+        815.65
+      ],
+      [
+        499.61,
+        102.04,
+        843.48
+      ]
+    ],
+    "triangles": 20
+  },
+  "Body section - chrome.001": {
+    "bounds_mm": [
+      [
+        -1486.28,
+        -865.5,
+        218.02
+      ],
+      [
+        1430.51,
+        868.85,
+        1452.63
+      ]
+    ],
+    "triangles": 10756
+  },
+  "Body section - carpaint": {
+    "bounds_mm": [
+      [
+        -1519.34,
+        -871.33,
+        215.91
+      ],
+      [
+        1574.66,
+        874.68,
+        1652.24
+      ]
+    ],
+    "triangles": 48606
+  },
+  "Body section - outdoor_plastic": {
+    "bounds_mm": [
+      [
+        -1381.94,
+        -738.86,
+        853.56
+      ],
+      [
+        1099.27,
+        748.77,
+        1244.71
+      ]
+    ],
+    "triangles": 1804
+  },
+  "Body section - Architectural_Glass": {
+    "bounds_mm": [
+      [
+        -1516.78,
+        -671.51,
+        310.65
+      ],
+      [
+        1432.32,
+        675.97,
+        1386.94
+      ]
+    ],
+    "triangles": 1108
+  },
+  "Body section - plastic_mat": {
+    "bounds_mm": [
+      [
+        -1502.09,
+        -770.73,
+        215.91
+      ],
+      [
+        1579.52,
+        774.08,
+        1624.92
+      ]
+    ],
+    "triangles": 22620
+  },
+  "Body section - chrome_red": {
+    "bounds_mm": [
+      [
+        -1516.78,
+        -666.53,
+        373.74
+      ],
+      [
+        -1148.96,
+        671.0,
+        1377.74
+      ]
+    ],
+    "triangles": 8114
+  },
+  "Body section - Transparent_Glass": {
+    "bounds_mm": [
+      [
+        -1346.61,
+        -690.21,
+        987.78
+      ],
+      [
+        1046.65,
+        694.67,
+        1562.8
+      ]
+    ],
+    "triangles": 1352
+  },
+  "Body section - red_glass": {
+    "bounds_mm": [
+      [
+        1124.75,
+        -628.25,
+        897.2
+      ],
+      [
+        1300.52,
+        632.71,
+        1004.77
+      ]
+    ],
+    "triangles": 46
+  },
+  "Body section - chrome_orage": {
+    "bounds_mm": [
+      [
+        1054.2,
+        -636.5,
+        898.01
+      ],
+      [
+        1300.35,
+        640.96,
+        1005.15
+      ]
+    ],
+    "triangles": 1178
+  },
+  "Body section - Nano LX sand polypropylene": {
+    "bounds_mm": [
+      [
+        -924.19,
+        -671.99,
+        313.55
+      ],
+      [
+        1031.68,
+        676.46,
+        1511.34
+      ]
+    ],
+    "triangles": 10160
+  },
+  "Body section - Nano LX taupe cross-weave seat": {
+    "bounds_mm": [
+      [
+        -976.92,
+        -660.55,
+        542.88
+      ],
+      [
+        906.0,
+        665.01,
+        1374.93
+      ]
+    ],
+    "triangles": 3308
+  },
+  "Body section - speaker": {
+    "bounds_mm": [
+      [
+        761.02,
+        -580.76,
+        1037.3
+      ],
+      [
+        882.9,
+        585.22,
+        1104.08
+      ]
+    ],
+    "triangles": 448
+  },
+  "Body section - Nano LX satin silver centre moulding": {
+    "bounds_mm": [
+      [
+        472.13,
+        -477.78,
+        796.32
+      ],
+      [
+        892.73,
+        118.03,
+        1258.22
+      ]
+    ],
+    "triangles": 8870
+  },
+  "Body section - kuze_nova": {
+    "bounds_mm": [
+      [
+        -942.74,
+        -664.5,
+        538.27
+      ],
+      [
+        673.65,
+        668.96,
+        1063.06
+      ]
+    ],
+    "triangles": 1288
+  },
+  "Body section - carpet": {
+    "bounds_mm": [
+      [
+        -1063.76,
+        -637.01,
+        307.25
+      ],
+      [
+        1003.8,
+        641.47,
+        1635.51
+      ]
+    ],
+    "triangles": 1266
+  },
+  "Body section - centralni_display": {
+    "bounds_mm": [
+      [
+        878.51,
+        -102.13,
+        1111.98
+      ],
+      [
+        888.92,
+        106.59,
+        1240.61
+      ]
+    ],
+    "triangles": 46
+  },
+  "Body section - plastic_mat_red": {
+    "bounds_mm": [
+      [
+        67.81,
+        -76.26,
+        592.15
+      ],
+      [
+        786.37,
+        84.69,
+        1117.8
+      ]
+    ],
+    "triangles": 506
+  },
+  "Body section - kuze_nova_cerna": {
+    "bounds_mm": [
+      [
+        -1056.29,
+        -636.25,
+        579.43
+      ],
+      [
+        584.55,
+        640.71,
+        1378.69
+      ]
+    ],
+    "triangles": 5510
+  },
+  "Body section - perfored_leadher": {
+    "bounds_mm": [
+      [
+        -980.04,
+        -632.97,
+        701.7
+      ],
+      [
+        560.87,
+        637.43,
+        1162.24
+      ]
+    ],
+    "triangles": 1464
+  },
+  "Body section - Dark graphite dash moulding.001": {
+    "bounds_mm": [
+      [
+        512.09,
+        -91.91,
+        874.68
+      ],
+      [
+        512.35,
+        96.37,
+        941.18
+      ]
+    ],
+    "triangles": 24
+  },
+  "Original-style radio face plate": {
+    "bounds_mm": [
+      [
+        492.5,
+        -84.98,
+        882.5
+      ],
+      [
+        513.5,
+        84.98,
+        937.5
+      ]
+    ],
+    "triangles": 428
+  },
+  "Recessed LCD window": {
+    "bounds_mm": [
+      [
+        489.0,
+        -50.14,
+        913.5
+      ],
+      [
+        493.0,
+        50.14,
+        928.5
+      ]
+    ],
+    "triangles": 428
+  },
+  "Radio frequency markings": {
+    "bounds_mm": [
+      [
+        487.64,
+        -13.42,
+        919.53
+      ],
+      [
+        488.36,
+        13.42,
+        925.13
+      ]
+    ],
+    "triangles": 2168
+  },
+  "Raised radio preset 1": {
+    "bounds_mm": [
+      [
+        489.0,
+        -57.53,
+        891.0
+      ],
+      [
+        493.0,
+        -42.75,
+        901.0
+      ]
+    ],
+    "triangles": 428
+  },
+  "Raised radio preset 2": {
+    "bounds_mm": [
+      [
+        489.0,
+        -37.48,
+        891.0
+      ],
+      [
+        493.0,
+        -22.69,
+        901.0
+      ]
+    ],
+    "triangles": 428
+  },
+  "Raised radio preset 3": {
+    "bounds_mm": [
+      [
+        489.0,
+        -17.42,
+        891.0
+      ],
+      [
+        493.0,
+        -2.63,
+        901.0
+      ]
+    ],
+    "triangles": 428
+  },
+  "Raised radio preset 4": {
+    "bounds_mm": [
+      [
+        489.0,
+        2.63,
+        891.0
+      ],
+      [
+        493.0,
+        17.42,
+        901.0
+      ]
+    ],
+    "triangles": 428
+  },
+  "Raised radio preset 5": {
+    "bounds_mm": [
+      [
+        489.0,
+        22.69,
+        891.0
+      ],
+      [
+        493.0,
+        37.48,
+        901.0
+      ]
+    ],
+    "triangles": 428
+  },
+  "Raised radio preset 6": {
+    "bounds_mm": [
+      [
+        489.0,
+        42.75,
+        891.0
+      ],
+      [
+        493.0,
+        57.53,
+        901.0
+      ]
+    ],
+    "triangles": 428
+  },
+  "Nano heater dial FAN": {
+    "bounds_mm": [
+      [
+        477.5,
+        -75.34,
+        815.0
+      ],
+      [
+        488.5,
+        -42.26,
+        851.0
+      ]
+    ],
+    "triangles": 956
+  },
+  "Nano heater dial FAN indicator": {
+    "bounds_mm": [
+      [
+        476.0,
+        -60.09,
+        839.66
+      ],
+      [
+        478.0,
+        -57.51,
+        845.78
+      ]
+    ],
+    "triangles": 428
+  },
+  "Nano heater legend FAN": {
+    "bounds_mm": [
+      [
+        474.64,
+        -64.32,
+        855.96
+      ],
+      [
+        475.36,
+        -53.29,
+        860.62
+      ]
+    ],
+    "triangles": 116
+  },
+  "Nano heater dial TEMP": {
+    "bounds_mm": [
+      [
+        477.5,
+        -16.54,
+        815.0
+      ],
+      [
+        488.5,
+        16.54,
+        851.0
+      ]
+    ],
+    "triangles": 956
+  },
+  "Nano heater dial TEMP indicator": {
+    "bounds_mm": [
+      [
+        476.0,
+        -1.29,
+        839.66
+      ],
+      [
+        478.0,
+        1.29,
+        845.78
+      ]
+    ],
+    "triangles": 428
+  },
+  "Nano heater legend TEMP": {
+    "bounds_mm": [
+      [
+        474.64,
+        -7.42,
+        855.96
+      ],
+      [
+        475.36,
+        7.38,
+        860.6
+      ]
+    ],
+    "triangles": 352
+  },
+  "Nano heater dial MODE": {
+    "bounds_mm": [
+      [
+        477.5,
+        42.26,
+        815.0
+      ],
+      [
+        488.5,
+        75.34,
+        851.0
+      ]
+    ],
+    "triangles": 956
+  },
+  "Nano heater dial MODE indicator": {
+    "bounds_mm": [
+      [
+        476.0,
+        57.51,
+        839.66
+      ],
+      [
+        478.0,
+        60.09,
+        845.78
+      ]
+    ],
+    "triangles": 428
+  },
+  "Nano heater legend MODE": {
+    "bounds_mm": [
+      [
+        474.64,
+        50.07,
+        855.9
+      ],
+      [
+        475.36,
+        67.26,
+        860.66
+      ]
+    ],
+    "triangles": 700
+  }
+}

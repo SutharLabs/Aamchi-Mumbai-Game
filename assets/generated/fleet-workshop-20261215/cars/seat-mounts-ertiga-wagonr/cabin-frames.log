@@ -1,0 +1,13 @@
+00:04.031  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\ertiga-tour-m\Mechanisms.blend"
+00:20.656  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\seat-mounts-ertiga-wagonr\ertiga-tour-m\before-cabin-cutaway.png'
+00:20.656  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\seat-mounts-ertiga-wagonr\ertiga-tour-m\SeatMounts.blend"
+00:37.219  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\seat-mounts-ertiga-wagonr\ertiga-tour-m\after-cabin-cutaway.png'
+00:37.234  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\mechanisms-ertiga-wagonr\wagonr-taxi\Mechanisms.blend"
+00:52.594  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\seat-mounts-ertiga-wagonr\wagonr-taxi\before-cabin-cutaway.png'
+00:52.609  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\seat-mounts-ertiga-wagonr\wagonr-taxi\SeatMounts.blend"
+01:11.547  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\cars\seat-mounts-ertiga-wagonr\wagonr-taxi\after-cabin-cutaway.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

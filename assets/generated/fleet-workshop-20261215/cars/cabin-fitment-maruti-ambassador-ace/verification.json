@@ -1,0 +1,89 @@
+[
+  {
+    "model": "ertiga-tour-m",
+    "preserved_animation_tracks": 18,
+    "preserved_pedal_component_geometries": 32,
+    "preserved_seat_mount_meshes": 128,
+    "pedal_joint_transforms_unchanged": true,
+    "previous_triangles": 199463,
+    "revised_triangles": 199279,
+    "embedded_albedo_and_normal_maps_checked": {
+      "Satin black pedal lever enamel": 1,
+      "Dull phosphate fasteners": 2,
+      "Traction rib and pedal edge": 2,
+      "Black molded pedal rubber": 2,
+      "Cabin toe carpet and seals": 2,
+      "Interior graphite molded edging": 2
+    },
+    "seating_overlap_mm": [
+      5.0,
+      24.59
+    ],
+    "wagonr_restored_dash_faces": 0
+  },
+  {
+    "model": "wagonr-taxi",
+    "preserved_animation_tracks": 18,
+    "preserved_pedal_component_geometries": 30,
+    "preserved_seat_mount_meshes": 60,
+    "pedal_joint_transforms_unchanged": true,
+    "previous_triangles": 168138,
+    "revised_triangles": 168138,
+    "embedded_albedo_and_normal_maps_checked": {
+      "Satin black pedal lever enamel": 1,
+      "Dull phosphate fasteners": 2,
+      "Traction rib and pedal edge": 2,
+      "Black molded pedal rubber": 2,
+      "Interior graphite molded edging": 2,
+      "Cabin toe carpet and seals": 2
+    },
+    "floor_overlap_mm": [
+      3.0,
+      3.0
+    ],
+    "wagonr_restored_dash_faces": 54
+  },
+  {
+    "model": "hindustan-ambassador",
+    "preserved_animation_tracks": 3,
+    "preserved_pedal_component_geometries": 30,
+    "preserved_seat_mount_meshes": 0,
+    "pedal_joint_transforms_unchanged": true,
+    "previous_triangles": 43488,
+    "revised_triangles": 45560,
+    "embedded_albedo_and_normal_maps_checked": {
+      "Satin black pedal lever enamel": 1,
+      "Dull phosphate fasteners": 2,
+      "Traction rib and pedal edge": 2,
+      "Black molded pedal rubber": 2,
+      "Cabin toe carpet and seals": 2
+    },
+    "floor_overlap_mm": [
+      0.9,
+      0.9
+    ],
+    "wagonr_restored_dash_faces": 0
+  },
+  {
+    "model": "tata-ace-gold",
+    "preserved_animation_tracks": 3,
+    "preserved_pedal_component_geometries": 30,
+    "preserved_seat_mount_meshes": 0,
+    "pedal_joint_transforms_unchanged": true,
+    "previous_triangles": 131373,
+    "revised_triangles": 131389,
+    "embedded_albedo_and_normal_maps_checked": {
+      "Satin black pedal lever enamel": 1,
+      "Dull phosphate fasteners": 2,
+      "Traction rib and pedal edge": 2,
+      "Black molded pedal rubber": 2,
+      "Cabin toe carpet and seals": 2,
+      "Interior graphite molded edging": 2
+    },
+    "floor_overlap_mm": [
+      2.0,
+      2.0
+    ],
+    "wagonr_restored_dash_faces": 0
+  }
+]

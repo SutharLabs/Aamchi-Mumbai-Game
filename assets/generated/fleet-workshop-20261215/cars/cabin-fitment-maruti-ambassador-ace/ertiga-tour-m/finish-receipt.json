@@ -1,0 +1,17 @@
+{
+  "carrier_contact_bridges_mm": {
+    "Brake": 40.02
+  },
+  "duplicate_liner_removed": true,
+  "source": "C:\\Suresh\\Software\\Labs_Apks\\Aamchi-Mumbai-Game\\assets\\generated\\fleet-workshop-20261215\\cars\\pedals-ertiga-wagonr\\reference-fitment\\ertiga-tour-m\\Pedals.blend",
+  "source_sha256": "f477705411c8ec1dfa53939b845376566cdb323c54750d6c756edcecb60ce458",
+  "output_sha256": "9f7908bf060e4fc9f7742e6805e1bead118f29171d32f462ccb4c78bdb1a0bcc",
+  "material_use": {
+    "Interior graphite molded edging": 5,
+    "Cabin toe carpet and seals": 3,
+    "Black molded pedal rubber": 4,
+    "Traction rib and pedal edge": 29,
+    "Satin black pedal lever enamel": 13,
+    "Dull phosphate fasteners": 17
+  }
+}

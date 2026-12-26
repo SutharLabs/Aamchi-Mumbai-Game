@@ -1,0 +1,308 @@
+{
+  "audited_count": 21,
+  "vehicles": {
+    "classic-single": {
+      "sha256": "e42bbb74d507445874a1d0e15294d482dc98b429a5d36b14c227d7c7da1f7f3a",
+      "glb_triangles": 93722,
+      "meshes": 104,
+      "embedded_images": 88,
+      "clips": [],
+      "glb": "buses/classic-single/BestBus-revised.glb",
+      "blend": "buses/classic-single/BestBus-workshop.blend",
+      "frames": [
+        "buses/classic-single/before-cabin.png",
+        "buses/classic-single/after-cabin.png",
+        "buses/classic-single/after-exterior.png"
+      ]
+    },
+    "classic-double": {
+      "sha256": "35ca292b32a742f74fd996c0930a54ef3d50d238df21cf69ac8e44162a56d3a4",
+      "glb_triangles": 101098,
+      "meshes": 121,
+      "embedded_images": 66,
+      "clips": [],
+      "glb": "buses/classic-double/BestDoubleDecker-revised.glb",
+      "blend": "buses/classic-double/BestDoubleDecker-workshop.blend",
+      "frames": [
+        "buses/classic-double/before-cabin.png",
+        "buses/classic-double/after-cabin.png",
+        "buses/classic-double/after-exterior.png"
+      ]
+    },
+    "electric-ac": {
+      "sha256": "766f5d6ec0799f52166e57e762ef9db58f7cc662447ce8c076d0e25d9cb0e6e3",
+      "glb_triangles": 100638,
+      "meshes": 522,
+      "embedded_images": 30,
+      "clips": [],
+      "glb": "buses/electric-ac/BestElectricACBus-revised.glb",
+      "blend": "buses/electric-ac/BestElectricACBus-workshop.blend",
+      "frames": [
+        "buses/electric-ac/before-cabin.png",
+        "buses/electric-ac/after-cabin.png",
+        "buses/electric-ac/after-exterior.png"
+      ]
+    },
+    "bajaj-re-v1": {
+      "sha256": "e40daa03f2754d0e968105aa5a72d0837304e54057b84ecae49fd635d2fb4fe3",
+      "glb_triangles": 34548,
+      "meshes": 62,
+      "embedded_images": 15,
+      "clips": [],
+      "glb": "three-wheelers/bajaj-re-v1/Reassembled.glb",
+      "blend": "three-wheelers/bajaj-re-v1/revised.blend",
+      "frames": [
+        "three-wheelers/bajaj-re-v1/before-cabin.png",
+        "three-wheelers/bajaj-re-v1/after-cabin.png",
+        "three-wheelers/bajaj-re-v1/after-exterior.png"
+      ]
+    },
+    "bajaj-re-deluxe-v2": {
+      "sha256": "801481535d9c0833fa55260a2ddc4b4a31b93d7a476f12f7071536d7a91b4cee",
+      "glb_triangles": 32859,
+      "meshes": 230,
+      "embedded_images": 5,
+      "clips": [],
+      "glb": "three-wheelers/bajaj-re-deluxe-v2/Reassembled.glb",
+      "blend": "three-wheelers/bajaj-re-deluxe-v2/revised.blend",
+      "frames": [
+        "three-wheelers/bajaj-re-deluxe-v2/before-cabin.png",
+        "three-wheelers/bajaj-re-deluxe-v2/after-cabin.png",
+        "three-wheelers/bajaj-re-deluxe-v2/after-exterior.png"
+      ]
+    },
+    "bhushan-mumbai-auto": {
+      "sha256": "9a8f871e0ddb6d01ed8517e796eea6e552144036cebcf87d69b2e7adc8319695",
+      "glb_triangles": 50652,
+      "meshes": 98,
+      "embedded_images": 3,
+      "clips": [],
+      "glb": "three-wheelers/bhushan-mumbai-auto/Reassembled.glb",
+      "blend": "three-wheelers/bhushan-mumbai-auto/revised.blend",
+      "frames": [
+        "three-wheelers/bhushan-mumbai-auto/before-cabin.png",
+        "three-wheelers/bhushan-mumbai-auto/after-cabin.png",
+        "three-wheelers/bhushan-mumbai-auto/after-exterior.png"
+      ]
+    },
+    "green-cargo-maxima-c": {
+      "sha256": "db9de5cc930066b9c3eb816a18f53ed3630d90d2c08a5f22c7a5e1e6c39d2c99",
+      "glb_triangles": 137357,
+      "meshes": 802,
+      "embedded_images": 6,
+      "clips": [],
+      "glb": "three-wheelers/green-cargo-maxima-c/Reassembled.glb",
+      "blend": "three-wheelers/green-cargo-maxima-c/revised.blend",
+      "frames": [
+        "three-wheelers/green-cargo-maxima-c/before-cabin.png",
+        "three-wheelers/green-cargo-maxima-c/after-cabin.png",
+        "three-wheelers/green-cargo-maxima-c/after-exterior.png"
+      ]
+    },
+    "mumbai-honda-activa-6g": {
+      "sha256": "a88d0ad84b8ba5535888db0f34e967d5c6f9ebfa8bea55d5c2bf1b62b05771ca",
+      "glb_triangles": 130168,
+      "meshes": 13,
+      "embedded_images": 9,
+      "clips": [
+        "Ride",
+        "Steering",
+        "Underseat"
+      ],
+      "glb": "two-wheelers/mumbai-honda-activa-6g/revised/Vehicle.glb",
+      "blend": "two-wheelers/mumbai-honda-activa-6g/revised/Vehicle.blend",
+      "frames": [
+        "two-wheelers/mumbai-honda-activa-6g/images/before-cockpit.png",
+        "two-wheelers/mumbai-honda-activa-6g/images/after-cockpit.png",
+        "two-wheelers/mumbai-honda-activa-6g/images/after-front.png"
+      ]
+    },
+    "pulsar-135-ls-2": {
+      "sha256": "3899054589d8b4caad533745151c78e3d1147880e7820bc63297cae4d959db5f",
+      "glb_triangles": 35955,
+      "meshes": 18,
+      "embedded_images": 9,
+      "clips": [],
+      "glb": "two-wheelers/pulsar-135-ls-2/revised/Vehicle.glb",
+      "blend": "two-wheelers/pulsar-135-ls-2/revised/Vehicle.blend",
+      "frames": [
+        "two-wheelers/pulsar-135-ls-2/images/before-cockpit.png",
+        "two-wheelers/pulsar-135-ls-2/images/after-cockpit.png",
+        "two-wheelers/pulsar-135-ls-2/images/after-front.png"
+      ]
+    },
+    "royal-enfield-classic-350": {
+      "sha256": "43c644238769b5b53072ce42813ff5891cb1b333ff41a9613729b15df7ff75af",
+      "glb_triangles": 60220,
+      "meshes": 24,
+      "embedded_images": 11,
+      "clips": [],
+      "glb": "two-wheelers/royal-enfield-classic-350/revised/Vehicle.glb",
+      "blend": "two-wheelers/royal-enfield-classic-350/revised/Vehicle.blend",
+      "frames": [
+        "two-wheelers/royal-enfield-classic-350/images/before-cockpit.png",
+        "two-wheelers/royal-enfield-classic-350/images/after-cockpit.png",
+        "two-wheelers/royal-enfield-classic-350/images/after-front.png"
+      ]
+    },
+    "yamaha-rx100": {
+      "sha256": "39dff14198fe0630090d4d76783466351ba8d6037b6ce33c3f1ecda0ef51071d",
+      "glb_triangles": 57109,
+      "meshes": 15,
+      "embedded_images": 25,
+      "clips": [],
+      "glb": "two-wheelers/yamaha-rx100/revised/Vehicle.glb",
+      "blend": "two-wheelers/yamaha-rx100/revised/Vehicle.blend",
+      "frames": [
+        "two-wheelers/yamaha-rx100/images/before-cockpit.png",
+        "two-wheelers/yamaha-rx100/images/after-cockpit.png",
+        "two-wheelers/yamaha-rx100/images/after-front.png"
+      ]
+    },
+    "indian-bicycle": {
+      "sha256": "e5e62bbe1a19db5fba80a8425668e0cb20f4f0d8bc2d763791219d1108ace42d",
+      "glb_triangles": 50136,
+      "meshes": 11,
+      "embedded_images": 19,
+      "clips": [],
+      "glb": "two-wheelers/indian-bicycle/revised/Vehicle.glb",
+      "blend": "two-wheelers/indian-bicycle/revised/Vehicle.blend",
+      "frames": [
+        "two-wheelers/indian-bicycle/images/before-cockpit.png",
+        "two-wheelers/indian-bicycle/images/after-cockpit.png",
+        "two-wheelers/indian-bicycle/images/after-front.png"
+      ]
+    },
+    "premier-padmini": {
+      "sha256": "4cd59b40243b738cd1d25fca8205e1393091aa34c638e8e09dda6fbbe24f2e74",
+      "glb_triangles": 131922,
+      "meshes": 49,
+      "embedded_images": 21,
+      "clips": [
+        "Access",
+        "Drive",
+        "Wipers"
+      ],
+      "glb": "cars/premier-padmini/Workshop.glb",
+      "blend": "cars/premier-padmini/Workshop.blend",
+      "frames": [
+        "cars/premier-padmini/before/cabin.png",
+        "cars/premier-padmini/after/cabin.png",
+        "cars/premier-padmini/after/front.png"
+      ]
+    },
+    "wagonr-taxi": {
+      "sha256": "42d684ca69fc1064489424867959279ede93bdbd362bf39dc5cfa5072c47d0b4",
+      "glb_triangles": 124636,
+      "meshes": 84,
+      "embedded_images": 9,
+      "clips": [],
+      "glb": "cars/wagonr-taxi/Workshop.glb",
+      "blend": "cars/wagonr-taxi/Workshop.blend",
+      "frames": [
+        "cars/wagonr-taxi/before/cabin.png",
+        "cars/wagonr-taxi/after/cabin.png",
+        "cars/wagonr-taxi/after/front.png"
+      ]
+    },
+    "ertiga-tour-m": {
+      "sha256": "2b23be1ff26fa0d5592cf28b713113f17046e542c91395827ba609ef0fd8e063",
+      "glb_triangles": 155761,
+      "meshes": 111,
+      "embedded_images": 8,
+      "clips": [],
+      "glb": "cars/ertiga-tour-m/Workshop.glb",
+      "blend": "cars/ertiga-tour-m/Workshop.blend",
+      "frames": [
+        "cars/ertiga-tour-m/before/cabin.png",
+        "cars/ertiga-tour-m/after/cabin.png",
+        "cars/ertiga-tour-m/after/front.png"
+      ]
+    },
+    "tata-ace-gold": {
+      "sha256": "9d8d6ec25b619a716b6691ff16203c77245c81d31c795fe220b8b087def40479",
+      "glb_triangles": 118791,
+      "meshes": 53,
+      "embedded_images": 11,
+      "clips": [],
+      "glb": "cars/tata-ace-gold/Workshop.glb",
+      "blend": "cars/tata-ace-gold/Workshop.blend",
+      "frames": [
+        "cars/tata-ace-gold/before/cabin.png",
+        "cars/tata-ace-gold/after/cabin.png",
+        "cars/tata-ace-gold/after/front.png"
+      ]
+    },
+    "hindustan-ambassador": {
+      "sha256": "a453bd5d41a567204d57b8cb2a28da63f22aeff6d5c0d23c6d940e13f0d10916",
+      "glb_triangles": 34082,
+      "meshes": 37,
+      "embedded_images": 25,
+      "clips": [],
+      "glb": "cars/hindustan-ambassador/Workshop.glb",
+      "blend": "cars/hindustan-ambassador/Workshop.blend",
+      "frames": [
+        "cars/hindustan-ambassador/before/cabin.png",
+        "cars/hindustan-ambassador/after/cabin.png",
+        "cars/hindustan-ambassador/after/front.png"
+      ]
+    },
+    "mahindra-thar": {
+      "sha256": "bdf2b353d64b9b69450f8051f4cdbaa74793cbbae8d1cc1286ef24dda781ccf3",
+      "glb_triangles": 243582,
+      "meshes": 194,
+      "embedded_images": 171,
+      "clips": [],
+      "glb": "cars/mahindra-thar/Workshop.glb",
+      "blend": "cars/mahindra-thar/Workshop.blend",
+      "frames": [
+        "cars/mahindra-thar/before/cabin.png",
+        "cars/mahindra-thar/after/cabin.png",
+        "cars/mahindra-thar/after/front.png"
+      ]
+    },
+    "tata-nano": {
+      "sha256": "20ded84eed37ee32a11cb3210cbc48ec0eda7f03498344322731ac49a9c5231d",
+      "glb_triangles": 147296,
+      "meshes": 43,
+      "embedded_images": 49,
+      "clips": [],
+      "glb": "cars/tata-nano/Workshop.glb",
+      "blend": "cars/tata-nano/Workshop.blend",
+      "frames": [
+        "cars/tata-nano/before/cabin.png",
+        "cars/tata-nano/after/cabin.png",
+        "cars/tata-nano/after/front.png"
+      ]
+    },
+    "vinish-scooter": {
+      "sha256": "6c243541dd35a4a147c72474ccb5f9ea8e6dec6dc5732b8d560989c4e968e18c",
+      "glb_triangles": 63342,
+      "meshes": 20,
+      "embedded_images": 16,
+      "clips": [],
+      "glb": "other-two-wheelers/vinish-scooter/Workshop.glb",
+      "blend": "other-two-wheelers/vinish-scooter/Workshop.blend",
+      "frames": [
+        "other-two-wheelers/vinish-scooter/before/controls.png",
+        "other-two-wheelers/vinish-scooter/after/controls.png",
+        "other-two-wheelers/vinish-scooter/after/front.png"
+      ]
+    },
+    "vinish-street-motorcycle": {
+      "sha256": "d460fe9661ef0c7ca666655c8e5a2d352f5151feefc064891c5c38035b146990",
+      "glb_triangles": 90743,
+      "meshes": 13,
+      "embedded_images": 20,
+      "clips": [],
+      "glb": "other-two-wheelers/vinish-street-motorcycle/Workshop.glb",
+      "blend": "other-two-wheelers/vinish-street-motorcycle/Workshop.blend",
+      "frames": [
+        "other-two-wheelers/vinish-street-motorcycle/before/controls.png",
+        "other-two-wheelers/vinish-street-motorcycle/after/controls.png",
+        "other-two-wheelers/vinish-street-motorcycle/after/front.png"
+      ]
+    }
+  },
+  "issues": {}
+}

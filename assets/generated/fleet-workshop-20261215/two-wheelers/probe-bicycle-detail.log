@@ -1,0 +1,31 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+01:06:32 | INFO: Data are loaded, start creating Blender stuff
+01:06:32 | INFO: Blender create Mesh node FrontWheel
+01:06:33 | INFO: glTF import finished in 0.07s
+01:06:33 | INFO: Data are loaded, start creating Blender stuff
+01:06:33 | INFO: Blender create Mesh node RearWheel
+01:06:33 | INFO: glTF import finished in 0.08s
+01:06:33 | INFO: Data are loaded, start creating Blender stuff
+01:06:33 | INFO: Blender create Mesh node Body
+01:06:33 | INFO: glTF import finished in 0.78s
+ANCHOR indian-bicycle
+ANCHOR 02-front-assembly (307, 244) ('Body_Mesh', [0.4227, 0.0107, 0.7067], [0.919, -0.091, 0.385], 'brake')
+ANCHOR 02-front-assembly (307, 260) ('Body_Mesh', [0.3894, 0.0208, 0.682], [0.91, -0.005, 0.415], 'frame')
+ANCHOR 04-rider-controls (302, 235) ('FrontWheel_Mesh', [0.6887, -0.002, 0.6578], [0.383, -0.002, 0.924], 'whell')
+ANCHOR 04-rider-controls (196, 239) miss
+ANCHOR 04-rider-controls (401, 251) miss
+ANCHOR 05-formed-panel (103, 308) ('Body_Mesh', [-0.5355, -0.0839, 0.2841], [0.105, -0.992, 0.063], 'detail')
+ANCHOR 05-formed-panel (121, 334) ('Body_Mesh', [-0.5201, -0.0598, 0.2517], [-0.01, -1.0, -0.003], 'detail')
+ANCHOR 05-formed-panel (126, 339) ('Body_Mesh', [-0.5137, -0.0639, 0.247], [-0.005, -1.0, 0.0], 'detail')
+ANCHOR 05-formed-panel (131, 320) ('Body_Mesh', [-0.509, -0.0597, 0.2676], [0.313, -0.841, 0.442], 'detail')
+ANCHOR 05-formed-panel (380, 351) ('Body_Mesh', [-0.2302, -0.0591, 0.2422], [0.011, -1.0, 0.006], 'gear')
+ANCHOR 05-formed-panel (477, 277) ('Body_Mesh', [-0.1224, -0.0547, 0.3275], [-0.166, -0.985, -0.039], 'gear')
+ANCHOR 05-formed-panel (241, 355) ('Body_Mesh', [-0.3854, -0.0616, 0.233], [0.016, -1.0, 0.021], 'gear')
+ANCHOR 08-rear-assembly (305, 240) ('Body_Mesh', [-0.7116, 0.0028, 0.6639], [-0.409, -0.161, 0.898], 'other')
+ANCHOR 08-rear-assembly (302, 260) ('Body_Mesh', [-0.7411, -0.0033, 0.6476], [-0.497, -0.194, 0.846], 'other')
+ANCHOR 09-lower-assembly (283, 275) ('Body_Mesh', [-0.153, -0.0536, 0.3131], [-0.02, -1.0, 0.01], 'gear')
+ANCHOR 09-lower-assembly (363, 265) miss
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

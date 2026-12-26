@@ -1,0 +1,14 @@
+00:03.375  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\buses\electric-ac\BestElectricACBus-workshop.blend"
+00:17.531  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\bus-wheel-housings\06-matched-baselines\electric-ac\original-front.png'
+00:30.875  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\bus-wheel-housings\06-matched-baselines\electric-ac\original-rear.png'
+00:30.922  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\buses\classic-double\BestDoubleDecker-workshop.blend"
+00:45.343  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\bus-wheel-housings\06-matched-baselines\classic-double\original-front.png'
+01:01.031  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\bus-wheel-housings\06-matched-baselines\classic-double\original-rear.png'
+01:01.062  blend            | Read blend: "C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\buses\classic-single\BestBus-workshop.blend"
+01:15.890  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\bus-wheel-housings\06-matched-baselines\classic-single\original-front.png'
+01:28.515  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\curvature-review\bus-wheel-housings\06-matched-baselines\classic-single\original-rear.png'
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

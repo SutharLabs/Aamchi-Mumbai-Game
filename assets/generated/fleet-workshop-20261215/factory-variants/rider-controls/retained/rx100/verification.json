@@ -1,0 +1,20 @@
+{
+  "source": "two-wheelers/yamaha-rx100/revised/Vehicle.blend",
+  "factory_gear_contact": "Single ribbed toe contact on rider's left",
+  "brake_traction_diamonds": 35,
+  "unmodified_right_arm_clearance": {
+    "brake/collector": {
+      "triangle_intersections": 0,
+      "nearest_sampled_surface_mm": 17.214
+    },
+    "brake_arm/collector": {
+      "triangle_intersections": 0,
+      "nearest_sampled_surface_mm": 11.827
+    },
+    "brake_arm/muffler": {
+      "triangle_intersections": 0,
+      "nearest_sampled_surface_mm": 50.364
+    }
+  },
+  "rubber_normal_map_embedded": true
+}

@@ -1,0 +1,35 @@
+{
+  "original_triangles": 45381,
+  "revised_triangles_before_modifiers": 54805,
+  "new_objects": {
+    "Left instrument wing | turn neutral and high-beam pilot lenses": 284,
+    "Rear wheel valve | threaded stem": 92,
+    "Rear wheel valve | grommet": 92,
+    "Ignition lock | central key slot": 92,
+    "Speedometer | original-style square 140 km/h face": 284,
+    "Right instrument wing | main switch legend": 284,
+    "Ignition lock | machined key barrel": 92,
+    "Round headlamp | smoothly formed vertical glass flutes": 8064,
+    "Front wheel valve | grommet": 92,
+    "Front wheel valve | threaded stem": 92,
+    "Front wheel valve | dust cap": 92,
+    "Rear wheel valve | dust cap": 92
+  },
+  "mounts_blender_m": {
+    "FrontWheel mount": [
+      0.6493200063705444,
+      -3.000000106112566e-06,
+      0.3117789924144745
+    ],
+    "RearWheel mount": [
+      -0.649321973323822,
+      -0.00010699999984353781,
+      0.3117789924144745
+    ],
+    "Body mount": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

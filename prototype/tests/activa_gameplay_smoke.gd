@@ -32,6 +32,10 @@ func _run() -> void:
 		await _finish()
 		return
 	var rig := skeleton[0] as Skeleton3D
+	await _steering_locks(rig)
+	await _turning_circle(rig, -1.0)
+	await _turning_circle(rig, 1.0)
+	await _place(Vector3.ZERO)
 	await _drive_and_brake(rig)
 	await _corner_and_slide()
 	await _curb_pass()
@@ -50,6 +54,115 @@ func _finish() -> void:
 	_yard.queue_free()
 	await process_frame
 	quit(1 if _failures else 0)
+
+
+func _steering_locks(rig: Skeleton3D) -> void:
+	var steer := rig.find_bone("Steer")
+	var front := rig.find_bone("FrontWheel")
+	_scooter.set_controls(0.0, 1.0, true)
+	await _ticks(35)
+	var right_lock := _scooter.steering_radians
+	var right_heading := _scooter.global_basis.inverse() * _front_heading(rig)
+	_scooter.set_controls(0.0, -1.0, true)
+	var previous := right_lock
+	var monotonic := true
+	var crossed_centre := false
+	for tick in range(52):
+		await physics_frame
+		var shaft := _scooter.steering_radians
+		monotonic = monotonic and shaft <= previous + 0.00001
+		crossed_centre = crossed_centre or (previous >= 0.0 and shaft < 0.0)
+		previous = shaft
+	var left_heading := _scooter.global_basis.inverse() * _front_heading(rig)
+	_check(monotonic and crossed_centre and absf(rad_to_deg(right_lock) - 44.939558) < 0.01
+		and absf(rad_to_deg(previous) + 44.939558) < 0.01,
+		"normal controls sweep from %.4f to %.4f degrees through centre" % [rad_to_deg(right_lock), rad_to_deg(previous)])
+	_check(absf(rad_to_deg(atan2(right_heading.x, -right_heading.z)) - 41.513371) < 0.02
+		and absf(rad_to_deg(atan2(left_heading.x, -left_heading.z)) + 41.513371) < 0.02,
+		"the imported wheel reaches both 41.513-degree road headings")
+	var steer_rest := rig.get_bone_global_rest(steer)
+	var steer_delta := rig.get_bone_global_pose(steer).basis * steer_rest.basis.inverse()
+	var axis := steer_delta.get_rotation_quaternion().get_axis()
+	var caster := rad_to_deg(atan2(-axis.x, axis.y))
+	var trail := steer_rest.origin.x - steer_rest.origin.y * axis.x / axis.y - rig.get_bone_global_rest(front).origin.x
+	_check(absf(caster - 27.5) < 0.01 and absf(trail - 0.072) < 0.0002,
+		"imported steering pivot retains %.3f degrees caster and %.2fmm trail" % [caster, trail * 1000.0])
+	_scooter.set_controls(0.0, 1.0, true)
+	await _ticks(52)
+	_check(absf(_scooter.steering_radians - right_lock) < 0.0001,
+		"normal controls return from left to right lock at a standstill")
+
+
+func _wheel_frame(rig: Skeleton3D) -> Transform3D:
+	# Measure the imported rig on the physics chassis, with display-only lean and pitch removed.
+	var lean := _scooter.lean_visual
+	return _scooter.global_transform * Transform3D(Basis.IDENTITY, lean.position) \
+		* lean.global_transform.affine_inverse() * rig.global_transform
+
+
+func _front_axle(rig: Skeleton3D) -> Vector3:
+	var front := rig.find_bone("FrontWheel")
+	var local_axle := rig.get_bone_global_rest(front).basis.inverse() * Vector3.FORWARD
+	return (_wheel_frame(rig).basis * rig.get_bone_global_pose(front).basis * local_axle).normalized()
+
+
+func _front_heading(rig: Skeleton3D) -> Vector3:
+	var direction := Vector3.UP.cross(_front_axle(rig)).normalized()
+	return direction if direction.dot(-_scooter.global_basis.z) > 0.0 else -direction
+
+
+func _front_contact_xz(rig: Skeleton3D) -> Vector2:
+	var hub := _wheel_frame(rig) * rig.get_bone_global_pose(rig.find_bone("FrontWheel")).origin
+	var patch := hub - Vector3.UP.slide(_front_axle(rig)).normalized() * Spec.FRONT_RADIUS_M
+	return Vector2(patch.x, patch.z)
+
+
+func _turning_circle(rig: Skeleton3D, direction: float) -> void:
+	await _place(Vector3(18.0 * direction, 0.0, 10.0))
+	var points := PackedVector2Array()
+	var sweep := 0.0
+	var last_yaw := 0.0
+	var heading_samples := PackedVector2Array()
+	var peak_slip := 0.0
+	var peak_speed := 0.0
+	for tick in range(900):
+		# Feed ordinary analogue throttle and hold 4.5 km/h on level dry ground.
+		var speed := _scooter.get_speed_mps()
+		_scooter.set_controls(clampf(0.09 + 0.7 * (1.25 - speed), 0.02, 0.65), direction, false)
+		await physics_frame
+		if tick < 120:
+			last_yaw = _scooter.rotation.y
+			continue
+		sweep -= direction * angle_difference(last_yaw, _scooter.rotation.y)
+		last_yaw = _scooter.rotation.y
+		var patch := _front_contact_xz(rig)
+		if sweep >= heading_samples.size() * TAU / 3.0 and heading_samples.size() < 3:
+			heading_samples.append(patch)
+		points.append(patch)
+		peak_slip = maxf(peak_slip, absf(_scooter.side_slip_mps))
+		peak_speed = maxf(peak_speed, speed)
+		if sweep >= TAU:
+			break
+	var side := "right" if direction > 0.0 else "left"
+	if not _check(sweep >= TAU and heading_samples.size() == 3, "%s lock completes a driven 360-degree turn" % side):
+		return
+	var a := heading_samples[0]
+	var b := heading_samples[1] - a
+	var c := heading_samples[2] - a
+	var det := 2.0 * b.cross(c)
+	if absf(det) < 0.001:
+		_check(false, "%s lock contact samples form a circle" % side)
+		return
+	var centre := a + Vector2(b.length_squared() * c.y - c.length_squared() * b.y,
+		b.x * c.length_squared() - c.x * b.length_squared()) / det
+	var radius := centre.distance_to(a)
+	var residual := 0.0
+	for point in points:
+		residual = maxf(residual, absf(point.distance_to(centre) - radius))
+	_check(absf(radius - 1.96) < 0.015 and residual < 0.01 and peak_slip < 0.02
+		and _scooter.front_wheel_speed_mps > _scooter.rear_wheel_speed_mps and _scooter.condition_percent() == 100,
+		"%s lock follows %.4fm radius at %.2fkm/h (%.1fmm max fit error, %.3fm/s rear slip)"
+		% [side, radius, peak_speed * 3.6, residual * 1000.0, peak_slip])
 
 
 func _drive_and_brake(rig: Skeleton3D) -> void:

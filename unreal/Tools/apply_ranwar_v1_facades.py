@@ -1,6 +1,8 @@
 """Apply the Windows facade finish to the imported Ranwar v1 materials."""
 
+import json
 import math
+import sys
 from pathlib import Path
 
 import unreal
@@ -9,6 +11,14 @@ import unreal
 GENERATED = "/Game/Ranwar/V1"
 IMPORTED = f"{GENERATED}/Tiles/ranwar-v1/Materials"
 GLAZING_NAME = "M_RanwarWindowGlazing"
+FAR_GLASS_NAME = "M_RanwarDistantWindows"
+FAR_CARD = "mat_L2_facade_lod1_card"
+FAR_ATLAS = f"{GENERATED}/Tiles/ranwar-v1/Textures/gen_L2_lod1_atlas"
+FAR_ATLAS_TINT = (1.04, 1.06, 1.06)
+NON_WINDOW_GLAZING = (
+    "mat_L2_bandra_Coastal_Apartments_Window_Trim_and_Rail",
+    "mat_L2_balcony_glass",
+)
 # Match the relative tint and reflectance of the February 2026 street elevations.
 # Tuples contain the shaded tint, sky tint, roughness and low-light contribution.
 VAIDYA_GLAZING = {
@@ -20,6 +30,12 @@ VAIDYA_GLAZING = {
 }
 ANZAR_GLAZING = ("mat_L2_Anzar_Curtain_Glass",
                  ((0.044, 0.108, 0.166), (0.20, 0.455, 0.69), 0.27, 0.17))
+# The mural-site panes and the chemist's upstairs windows are opaque scenery.
+# Retain their authored dark day tint rather than applying the apartment tint.
+EXTERIOR_WINDOW_FINISHES = {
+    "mat_L2_mural_site_glass": ((0.0132, 0.0230, 0.0290), (0.052, 0.090, 0.116), 0.18, 0.10),
+    "mat_L2_waroda_chemist_glass": ((0.040, 0.060, 0.090), (0.130, 0.190, 0.260), 0.08, 0.13),
+}
 WALL_NORMAL_STRENGTHS = {
     "cobalt": 0.42,
     "cream": 0.48,
@@ -36,6 +52,57 @@ WALL_NORMAL_STRENGTHS = {
     "warm_sand": 0.48,
     "weathered_white": 0.48,
 }
+
+# Positions are in the authored Ranwar XZ coordinates. The two legacy shop
+# anchors come from the mapped entrances. Additional fitted interiors follow
+# the existing V1 practical-light placements.
+WALK_IN_FRONTAGES = (
+    (-0.70, -334.54, 24.0, 18.0),  # Hill Road Tea Room
+    (161.73, -449.46, 19.0, 15.0),  # Chapel Corner Grocer
+    (74.0, -70.0, 15.0, 15.0),  # Veronica's two interior fixtures
+    (127.49, -470.83, 15.0, 15.0),  # Jimme's Kitchen
+    (115.38, -286.79, 15.0, 15.0),  # Mr MISU
+    (-41.65, -104.55, 18.0, 18.0),  # Hearsch Bakery
+)
+
+# Use the same world-space seed and palette on the pane and the distant card.
+ROOM_OCCUPANCY_SHADER = """
+    float2 wallNormal = normalize(NormalWS.xy);
+    float2 across = float2(-wallNormal.y, wallNormal.x);
+    float2 roomGrid = float2(dot(WPos.xy, across) / 245.0, (WPos.z + 36.0) / 280.0);
+    float wallBand = floor(dot(WPos.xy, wallNormal) / 235.0 + 0.5);
+    float3 seed = frac(float3(floor(roomGrid), wallBand) * float3(0.1031, 0.1030, 0.0973));
+    seed += dot(seed, seed.yzx + 33.33);
+    float3 random = frac((seed.xxy + seed.yzz) * seed.zyx);
+    float lit = step(0.14, random.x) * night;
+    float3 warm = lerp(float3(155.0, 78.0, 31.0), float3(280.0, 192.0, 104.0), random.y);
+    float3 lamp = lerp(warm, float3(188.0, 224.0, 270.0), step(0.88, random.y));
+"""
+
+
+def protected_frontage_shader_code():
+    root = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve().parent
+    area_path = root / "prototype/world/areas/ranwar_v1/area.json"
+    area = json.loads(area_path.read_text(encoding="utf-8-sig"))
+    access = [entry for entry in area["access_points"]
+              if entry["kind"] in {"public_shop_door", "scheduled_bank_door"}]
+    if not access:
+        raise RuntimeError("Ranwar V1 has no recorded public entrances for its glazing protection.")
+    boxes = list(WALK_IN_FRONTAGES)
+    for entry in access:
+        if entry.get("entrance") == "wanton-house":
+            boxes.append((-25.0, 13.0, 20.0, 20.0))
+        else:
+            boxes.append((entry["x"], entry["z"], 19.0, 19.0))
+
+    # Unreal uses (-game Z, game X, height) in centimeters. Keep the whole
+    # protected frontage on the previous glass, including its upper floors.
+    lines = ["float2 gameXZ = float2(WPos.y, -WPos.x) * 0.01;",
+             "bool preserve = RoomProjection < 0.5;"]
+    for x, z, half_x, half_z in boxes:
+        lines.append(f"preserve = preserve || all(abs(gameXZ - float2({x:.4f}, {z:.4f})) "
+                     f"<= float2({half_x:.4f}, {half_z:.4f}));")
+    return "\n".join(lines)
 
 
 def glazing_material(assets, asset_tools, editor):
@@ -94,39 +161,75 @@ def glazing_material(assets, asset_tools, editor):
     connect(tint, shade_floor, "A")
     connect(light_floor, shade_floor, "B")
 
-    # Nocturnal Bandra residential window warmth (~28% of rooms lit warm 2700K-3600K amber at night, 0% in daylight!)
-    # CRITICAL: Read the LIVE `WetSurfaces/RanwarSurfaceWeather` MPC bound to `Environment->SurfaceWeather`!
+    # Read the same clock value as the street fixtures. The tile glazing has no
+    # pane UVs, so project the virtual rooms along the glass rather than world X.
     from install_ranwar_wet_surfaces import weather_collection
     weather_mpc = weather_collection(assets, asset_tools, f"{GENERATED}/WetSurfaces")
     nw_param = node(unreal.MaterialExpressionCollectionParameter, -540, 480,
                     collection=weather_mpc, parameter_name="NightWindows")
     wp_win = node(unreal.MaterialExpressionWorldPosition, -540, 620)
-    win_glow_code = """
-    // Authentic multi-CCT Mumbai night apartment rooms (1.8m x 2.2m room grid so NO giant full-storey slabs!):
-    // ~30% lit across 4 real Indian household light temperatures (2400K dim bedroom, 2700K warm amber,
-    // 3400K soft cream, and 10% iconic Indian 6000K cool fluorescent tubelight!) + curtain & mullion breakup!
-    float3 roomCell = floor(WPos / float3(185.0, 185.0, 220.0));
-    float h1 = frac(sin(dot(roomCell, float3(127.1, 311.7, 74.7))) * 43758.5453);
-    float h2 = frac(sin(dot(roomCell, float3(269.5, 183.3, 246.1))) * 43758.5453);
-    float h3 = frac(sin(dot(roomCell, float3(419.2, 371.9, 128.5))) * 43758.5453);
-    float3 localR = frac(WPos / float3(185.0, 185.0, 220.0));
-    // Curtain & interior mullion darkening at edges so each lit window reads as a real furnished room, not a flat card
-    float curtain = smoothstep(0.02, 0.14, localR.z) * (0.52 + 0.48 * localR.z);
-    float horizMod = 0.78 + 0.22 * sin(localR.x * 6.283 + h3 * 6.283);
-    float isLit = step(0.70, h1) * saturate(NightW);
-    float3 c2400 = float3(165.0,  82.0,  24.0);
-    float3 c2700 = float3(295.0, 162.0,  52.0);
-    float3 c3400 = float3(340.0, 242.0, 134.0);
-    float3 c6000 = float3(245.0, 285.0, 345.0);
-    float3 roomCol = (h2 < 0.25) ? c2400 : ((h2 < 0.62) ? c2700 : ((h2 < 0.88) ? c3400 : c6000));
-    float dimLvl = lerp(0.52, 1.12, h3);
-    return BaseEmissive * (1.0 - 0.82 * saturate(NightW)) + roomCol * dimLvl * curtain * horizMod * isLit;
+    view_win = node(unreal.MaterialExpressionCameraVectorWS, -540, 740)
+    normal_win = node(unreal.MaterialExpressionPixelNormalWS, -540, 860)
+    projection = node(unreal.MaterialExpressionScalarParameter, -540, 1100,
+                      parameter_name="RoomProjection", default_value=1.0)
+    win_glow_code = protected_frontage_shader_code() + """
+    float night = saturate(NightW);
+    if (preserve)
+    {
+        float3 roomCell = floor(WPos / float3(185.0, 185.0, 220.0));
+        float h1 = frac(sin(dot(roomCell, float3(127.1, 311.7, 74.7))) * 43758.5453);
+        float h2 = frac(sin(dot(roomCell, float3(269.5, 183.3, 246.1))) * 43758.5453);
+        float h3 = frac(sin(dot(roomCell, float3(419.2, 371.9, 128.5))) * 43758.5453);
+        float3 localR = frac(WPos / float3(185.0, 185.0, 220.0));
+        float curtain = smoothstep(0.02, 0.14, localR.z) * (0.52 + 0.48 * localR.z);
+        float horizMod = 0.78 + 0.22 * sin(localR.x * 6.283 + h3 * 6.283);
+        float3 c2400 = float3(165.0,  82.0,  24.0);
+        float3 c2700 = float3(295.0, 162.0,  52.0);
+        float3 c3400 = float3(340.0, 242.0, 134.0);
+        float3 c6000 = float3(245.0, 285.0, 345.0);
+        float3 roomCol = (h2 < 0.25) ? c2400 : ((h2 < 0.62) ? c2700 : ((h2 < 0.88) ? c3400 : c6000));
+        return BaseEmissive * (1.0 - 0.82 * night)
+            + roomCol * lerp(0.52, 1.12, h3) * curtain * horizMod * (step(0.70, h1) * night);
+    }
+
+    // Opaque angled glass retains the existing sky tint. Horizontal sills and
+    // caps that share this material keep that tint without a projected room.
+    float3 exterior = BaseEmissive * lerp(1.0, 0.32, night);
+    if (abs(NormalWS.z) > 0.55)
+        return exterior;
+
+    """ + ROOM_OCCUPANCY_SHADER + """
+    float2 paneUV = frac(roomGrid);
+    float distanceFade = smoothstep(1800.0, 4200.0, ViewDistance);
+
+    // Intersect the sightline with the first side, floor, ceiling or back
+    // surface. A curtain closer to the glass gives the eye a second depth cue.
+    float normalView = max(abs(dot(ViewWS.xy, wallNormal)), 0.12);
+    float depth = lerp(100.0, 160.0, random.z);
+    float2 ray = -float2(dot(ViewWS.xy, across) / 245.0, ViewWS.z / 280.0) * (depth / normalView);
+    float2 start = lerp(float2(0.04, 0.04), float2(0.96, 0.96), paneUV);
+    float2 target = step(0.0, ray);
+    float2 travel = abs(target - start) / max(abs(ray), float2(0.0001, 0.0001));
+    float hit = min(1.0, min(travel.x, travel.y));
+    float2 room = saturate(start + ray * hit);
+    float backWall = smoothstep(0.80, 1.0, hit);
+    float overhead = 0.60 + 0.40 * smoothstep(0.16, 0.88, room.y);
+    float pool = 1.0 - smoothstep(0.14, 0.7, length((room - float2(0.56, 0.79)) * float2(1.2, 0.8)));
+    float2 curtainUV = start + ray * min(hit, 0.17);
+    float curtainX = lerp(curtainUV.x, 1.0 - curtainUV.x, step(0.50, random.z));
+    float curtain = lerp(0.45, 1.0, smoothstep(0.13, 0.33, curtainX));
+    float lowerFurnishing = lerp(0.48, 1.0, smoothstep(0.18, 0.31, room.y));
+    float interior = (lerp(0.55, 0.86, backWall) * overhead + 0.20 * pool) * curtain * lowerFurnishing;
+    interior = lerp(interior, 0.58, distanceFade);
+    float reflection = lerp(0.97, 0.51, smoothstep(0.32, 0.94, SkyMix));
+    float dayDepth = (interior - 0.58) * (1.0 - night) * 0.43 * reflection;
+    return exterior * (1.0 + dayDepth) + lamp * interior * reflection * lerp(0.70, 1.10, random.z) * lit;
     """
     win_glow = node(unreal.MaterialExpressionCustom, 240, 140)
     win_glow.set_editor_property("output_type", unreal.CustomMaterialOutputType.CMOT_FLOAT3)
     win_glow.set_editor_property("code", win_glow_code)
     wg_in = []
-    for nm in ("BaseEmissive", "NightW", "WPos"):
+    for nm in ("BaseEmissive", "NightW", "WPos", "ViewWS", "NormalWS", "SkyMix", "ViewDistance", "RoomProjection"):
         ci = unreal.CustomInput()
         ci.set_editor_property("input_name", nm)
         wg_in.append(ci)
@@ -134,6 +237,15 @@ def glazing_material(assets, asset_tools, editor):
     connect(shade_floor, win_glow, "BaseEmissive")
     connect(nw_param, win_glow, "NightW")
     connect(wp_win, win_glow, "WPos")
+    connect(view_win, win_glow, "ViewWS")
+    connect(normal_win, win_glow, "NormalWS")
+    connect(sky_amount, win_glow, "SkyMix")
+    connect(projection, win_glow, "RoomProjection")
+    camera_position = node(unreal.MaterialExpressionCameraPositionWS, -540, 980)
+    view_distance = node(unreal.MaterialExpressionDistance, -300, 930)
+    connect(camera_position, view_distance, "A")
+    connect(wp_win, view_distance, "B")
+    connect(view_distance, win_glow, "ViewDistance")
 
     for expression, prop in (
         (tint, unreal.MaterialProperty.MP_BASE_COLOR),
@@ -148,6 +260,80 @@ def glazing_material(assets, asset_tools, editor):
     if not assets.save_loaded_asset(material):
         raise RuntimeError(f"Could not save the Ranwar facade glazing at {path}.")
     return material
+
+
+def apply_far_window_material(assets, asset_tools, editor, cards):
+    texture = assets.load_asset(FAR_ATLAS)
+    if not isinstance(texture, unreal.Texture2D):
+        raise RuntimeError("Ranwar's distant facade atlas is not a 2D texture.")
+    directory = f"{GENERATED}/FacadeMaterials"
+    path = f"{directory}/{FAR_GLASS_NAME}"
+    material = (assets.load_asset(path) if assets.does_asset_exist(path)
+                else asset_tools.create_asset(FAR_GLASS_NAME, directory, unreal.Material, unreal.MaterialFactoryNew()))
+    if not isinstance(material, unreal.Material):
+        raise RuntimeError(f"Could not create Ranwar's distant window material at {path}.")
+    editor.delete_all_material_expressions(material)
+    material.set_editor_property("blend_mode", unreal.BlendMode.BLEND_OPAQUE)
+    material.set_editor_property("two_sided", True)
+
+    def node(kind, x, y, **properties):
+        expression = editor.create_material_expression(material, kind, x, y)
+        for key, value in properties.items():
+            expression.set_editor_property(key, value)
+        return expression
+
+    atlas = node(unreal.MaterialExpressionTextureSample, -800, -120, texture=texture)
+    uv = node(unreal.MaterialExpressionTextureCoordinate, -1000, -120)
+    tint = node(unreal.MaterialExpressionConstant3Vector, -750, -290, constant=unreal.LinearColor(*FAR_ATLAS_TINT, 1))
+    color = node(unreal.MaterialExpressionMultiply, -400, -240)
+    roughness = node(unreal.MaterialExpressionConstant, -400, -120, r=0.60)
+    from install_ranwar_wet_surfaces import weather_collection
+    weather = weather_collection(assets, asset_tools, f"{GENERATED}/WetSurfaces")
+    clock = node(unreal.MaterialExpressionCollectionParameter, -750, 130, collection=weather,
+                 parameter_name="NightWindows")
+    world = node(unreal.MaterialExpressionWorldPosition, -750, 260)
+    normal = node(unreal.MaterialExpressionPixelNormalWS, -750, 390)
+    emission_code = "float RoomProjection = 1.0;\n" + protected_frontage_shader_code() + """
+    float night = saturate(NightW);
+    if (preserve || abs(NormalWS.z) > 0.55 || Uv.x >= 0.5)
+        return 0.0;
+    // The blue glazing pixels are confined to the atlas's left half. Chroma
+    // also keeps the light off the pale sashes when the texture is minified.
+    float pane = smoothstep(0.013, 0.034, Atlas.b - Atlas.r)
+               * smoothstep(0.005, 0.019, Atlas.g - Atlas.r);
+    """ + ROOM_OCCUPANCY_SHADER + """
+    return lamp * lit * pane * 0.40 * lerp(0.70, 1.10, random.z);
+    """
+    glow = node(unreal.MaterialExpressionCustom, -360, 80, output_type=unreal.CustomMaterialOutputType.CMOT_FLOAT3,
+                code=emission_code)
+    inputs = []
+    for name in ("Atlas", "Uv", "NightW", "WPos", "NormalWS"):
+        item = unreal.CustomInput()
+        item.set_editor_property("input_name", name)
+        inputs.append(item)
+    glow.set_editor_property("inputs", inputs)
+
+    for source, output, target, pin in (
+        (atlas, "RGB", color, "A"), (tint, "", color, "B"),
+        (atlas, "RGB", glow, "Atlas"), (uv, "", glow, "Uv"), (clock, "", glow, "NightW"),
+        (world, "", glow, "WPos"), (normal, "", glow, "NormalWS"),
+    ):
+        if not editor.connect_material_expressions(source, output, target, pin):
+            raise RuntimeError(f"Could not connect the distant window shading input {pin}.")
+    for expression, prop in ((color, unreal.MaterialProperty.MP_BASE_COLOR),
+                             (roughness, unreal.MaterialProperty.MP_ROUGHNESS),
+                             (glow, unreal.MaterialProperty.MP_EMISSIVE_COLOR)):
+        if not editor.connect_material_property(expression, "", prop):
+            raise RuntimeError(f"Could not connect distant window material property {prop}.")
+    editor.recompile_material(material)
+    if not assets.save_loaded_asset(material):
+        raise RuntimeError("Could not save Ranwar's distant window material.")
+    if cards.get_editor_property("parent") != material:
+        editor.set_material_instance_parent(cards, material)
+        editor.clear_all_material_instance_parameters(cards)
+        editor.update_material_instance(cards)
+    if cards.get_editor_property("parent") != material or not assets.save_loaded_asset(cards):
+        raise RuntimeError("Could not bind the distant window atlas to Ranwar's far facade cards.")
 
 
 def bus_stop_glass_material(assets, asset_tools, editor):
@@ -432,6 +618,22 @@ def plaster_material(assets, asset_tools, editor):
     return material
 
 
+def apply_window_finish(editor, material, finish):
+    room, sky, roughness, light_floor = finish
+    for name, rgb in (("RoomTint", room), ("SkyTint", sky)):
+        editor.set_material_instance_vector_parameter_value(material, name, unreal.LinearColor(*rgb, 1.0))
+        applied = editor.get_material_instance_vector_parameter_value(material, name)
+        if any(not math.isclose(getattr(applied, channel), value, abs_tol=1e-5)
+               for channel, value in zip(("r", "g", "b"), rgb)):
+            raise RuntimeError(f"Could not apply {name} to {material.get_name()}.")
+    for name, value in (("PaneRoughness", roughness), ("LightFloor", light_floor)):
+        editor.set_material_instance_scalar_parameter_value(material, name, value)
+        applied = editor.get_material_instance_scalar_parameter_value(material, name)
+        if not math.isclose(applied, value, abs_tol=1e-5):
+            raise RuntimeError(f"Could not apply {name} to {material.get_name()}.")
+    editor.update_material_instance(material)
+
+
 def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
     def instance(name):
         path = f"{IMPORTED}/{name}"
@@ -442,7 +644,7 @@ def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
 
     editor = unreal.MaterialEditingLibrary
     glass = instance("mat_L2_glass")
-    cards = instance("mat_L2_facade_lod1_card")
+    cards = instance(FAR_CARD)
     walls = [(instance(f"mat_L2_wall_{color}"), strength)
              for color, strength in WALL_NORMAL_STRENGTHS.items()
              if assets.does_asset_exist(f"{IMPORTED}/mat_L2_wall_{color}")]
@@ -455,9 +657,11 @@ def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
     anzar_name, anzar_finish = ANZAR_GLAZING
     if assets.does_asset_exist(f"{IMPORTED}/{anzar_name}"):
         variants.append((instance(anzar_name), anzar_finish))
+    variants.extend((instance(name), finish) for name, finish in EXTERIOR_WINDOW_FINISHES.items()
+                    if assets.does_asset_exist(f"{IMPORTED}/{name}"))
     glazing = glazing_material(assets, asset_tools, editor)
-    # Also wire ALL Bandra Hill Road, Bandstand, Waroda & Chapel residential/commercial apartment window
-    # materials onto M_RanwarWindowGlazing so ~28% of real Mumbai apartment rooms glow warmly at night!
+    # Bind the authored opaque windows around Hill Road, Bandstand, Waroda and
+    # Chapel Road to the clock-driven glazing master.
     bandra_win_mats = []
     explicit_done = {glass.get_name(), *(m.get_name() for m, _ in variants)}
     bandra_win_allow = (
@@ -483,31 +687,24 @@ def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
         editor.set_material_instance_parent(material, glazing)
         # Clear the Interchange parameters whose names and types belong to the old glTF parent.
         editor.clear_all_material_instance_parameters(material)
+        if material.get_name() in NON_WINDOW_GLAZING:
+            editor.set_material_instance_scalar_parameter_value(material, "RoomProjection", 0.0)
         editor.update_material_instance(material)
         if material.get_editor_property("parent") != glazing:
             raise RuntimeError(f"Could not assign Ranwar glazing to {material.get_name()}.")
 
-    for material, (room, sky, roughness, light_floor) in variants:
-        for name, rgb in (("RoomTint", room), ("SkyTint", sky)):
-            editor.set_material_instance_vector_parameter_value(material, name, unreal.LinearColor(*rgb, 1.0))
-            applied = editor.get_material_instance_vector_parameter_value(material, name)
-            if any(not math.isclose(getattr(applied, channel), value, abs_tol=1e-5)
-                   for channel, value in zip(("r", "g", "b"), rgb)):
-                raise RuntimeError(f"Could not apply {name} to {material.get_name()}.")
-        for name, value in (("PaneRoughness", roughness), ("LightFloor", light_floor)):
-            editor.set_material_instance_scalar_parameter_value(material, name, value)
-            applied = editor.get_material_instance_scalar_parameter_value(material, name)
-            if not math.isclose(applied, value, abs_tol=1e-5):
-                raise RuntimeError(f"Could not apply {name} to {material.get_name()}.")
-        editor.update_material_instance(material)
+    for material, finish in variants:
+        apply_window_finish(editor, material, finish)
 
-    # UE 5.8.4's editor setters return false even after writing the value.
-    atlas_tint = unreal.LinearColor(1.04, 1.06, 1.06, 1.0)
-    editor.set_material_instance_vector_parameter_value(cards, "BaseColorFactor", atlas_tint)
-    applied_tint = editor.get_material_instance_vector_parameter_value(cards, "BaseColorFactor")
-    if any(not math.isclose(getattr(applied_tint, channel), getattr(atlas_tint, channel), abs_tol=1e-5)
-           for channel in ("r", "g", "b", "a")):
-        raise RuntimeError("Could not set the Ranwar facade LOD atlas tint.")
+    if assets.does_asset_exist(FAR_ATLAS):
+        apply_far_window_material(assets, asset_tools, editor, cards)
+    else:
+        atlas_tint = unreal.LinearColor(*FAR_ATLAS_TINT, 1.0)
+        editor.set_material_instance_vector_parameter_value(cards, "BaseColorFactor", atlas_tint)
+        applied = editor.get_material_instance_vector_parameter_value(cards, "BaseColorFactor")
+        if any(not math.isclose(getattr(applied, channel), getattr(atlas_tint, channel), abs_tol=1e-5)
+               for channel in ("r", "g", "b", "a")):
+            raise RuntimeError("Could not set the Ranwar facade LOD atlas tint.")
 
     # Reparent all 14 Bandra painted plaster wall materials onto dual-scale world-aligned M_RanwarBandraPlaster
     # preserving each material's authored Bandra wall color tint while 100% eliminating repeating plaster tiling!
@@ -606,9 +803,52 @@ def apply_facade_materials(assets, asset_tools, *, require_vaidya=False):
                f"{len(sign_lamp_mats)} emissive sign lamps, the facade LOD tint and {len(walls)} painted wall adjustments.")
 
 
+def refresh_window_lighting(assets, asset_tools):
+    # Refresh the facade material assets without loading or regenerating the map.
+    glazing_path = f"{GENERATED}/FacadeMaterials/{GLAZING_NAME}"
+    if not assets.does_asset_exist(glazing_path):
+        raise RuntimeError("Import Ranwar V1 facade materials before refreshing its windows.")
+    editor = unreal.MaterialEditingLibrary
+    glazing = glazing_material(assets, asset_tools, editor)
+    for name, finish in EXTERIOR_WINDOW_FINISHES.items():
+        material_path = f"{IMPORTED}/{name}"
+        if not assets.does_asset_exist(material_path):
+            continue
+        material = assets.load_asset(material_path)
+        if not isinstance(material, unreal.MaterialInstanceConstant):
+            raise RuntimeError(f"Unexpected material type for {name}.")
+        if material.get_editor_property("parent") != glazing:
+            editor.set_material_instance_parent(material, glazing)
+            editor.clear_all_material_instance_parameters(material)
+            editor.update_material_instance(material)
+        apply_window_finish(editor, material, finish)
+        if material.get_editor_property("parent") != glazing or not assets.save_loaded_asset(material):
+            raise RuntimeError(f"Could not save the exterior lighting for {name}.")
+    for name in NON_WINDOW_GLAZING:
+        material_path = f"{IMPORTED}/{name}"
+        material = assets.load_asset(material_path) if assets.does_asset_exist(material_path) else None
+        if isinstance(material, unreal.MaterialInstanceConstant) and material.get_editor_property("parent") == glazing:
+            editor.set_material_instance_scalar_parameter_value(material, "RoomProjection", 0.0)
+            editor.update_material_instance(material)
+            if (editor.get_material_instance_scalar_parameter_value(material, "RoomProjection") != 0.0
+                    or not assets.save_loaded_asset(material)):
+                raise RuntimeError(f"Could not retain the original shading for {name}.")
+    if assets.does_asset_exist(FAR_ATLAS):
+        cards = assets.load_asset(f"{IMPORTED}/{FAR_CARD}")
+        if not isinstance(cards, unreal.MaterialInstanceConstant):
+            raise RuntimeError("The distant Ranwar facade cards are missing their imported material instance.")
+        apply_far_window_material(assets, asset_tools, editor, cards)
+    unreal.log("Refreshed Ranwar V1 exterior-only window interiors.")
+
+
 if __name__ == "__main__":
     project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
     if project.name != "unreal" or not (project / "AamchiMumbaiUnreal.uproject").is_file():
         raise RuntimeError("Run the Ranwar facade pass from the game Unreal project.")
-    apply_facade_materials(unreal.get_editor_subsystem(unreal.EditorAssetSubsystem),
-                           unreal.AssetToolsHelpers.get_asset_tools())
+    sys.path.insert(0, str(project / "Tools"))
+    assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
+    asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
+    if "-RanwarRefreshWindowLighting" in unreal.SystemLibrary.get_command_line().split():
+        refresh_window_lighting(assets, asset_tools)
+    else:
+        apply_facade_materials(assets, asset_tools)

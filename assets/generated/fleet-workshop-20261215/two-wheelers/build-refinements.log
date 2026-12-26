@@ -1,0 +1,163 @@
+BlenderMCP addon registered
+BlenderMCP addon unregistered
+00:47:30 | INFO: Data are loaded, start creating Blender stuff
+00:47:30 | INFO: Blender create Mesh node FrontWheel
+00:47:30 | INFO: glTF import finished in 0.02s
+00:47:30 | INFO: Data are loaded, start creating Blender stuff
+00:47:30 | INFO: Blender create Mesh node RearWheel
+00:47:30 | INFO: glTF import finished in 0.02s
+00:47:30 | INFO: Data are loaded, start creating Blender stuff
+00:47:30 | INFO: Blender create Mesh node Fork
+00:47:30 | INFO: glTF import finished in 0.04s
+00:47:30 | INFO: Data are loaded, start creating Blender stuff
+00:47:30 | INFO: Blender create Mesh node Body
+00:47:30 | INFO: glTF import finished in 0.10s
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py:20: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+00:47:31 | INFO: Starting glTF 2.0 export
+00:47:31 | INFO: Extracting primitive: Body
+00:47:31 | INFO: Primitives created: 6
+00:47:31 | INFO: Extracting primitive: Analogue tachometer | numbered left dial
+00:47:31 | INFO: Primitives created: 2
+00:47:31 | INFO: Extracting primitive: Cylinder
+00:47:31 | INFO: Primitives created: 1
+00:47:31 | INFO: Extracting primitive: Cylinder.001
+00:47:31 | INFO: Primitives created: 1
+00:47:31 | INFO: Extracting primitive: Digital speedometer | segmented LCD face
+00:47:31 | INFO: Primitives created: 2
+00:47:31 | INFO: Extracting primitive: Fork
+00:47:31 | INFO: Primitives created: 7
+00:47:31 | INFO: Extracting primitive: FrontWheel
+00:47:31 | INFO: Primitives created: 3
+00:47:31 | INFO: Extracting primitive: RearWheel
+00:47:31 | INFO: Primitives created: 3
+00:47:31 | INFO: Finished glTF 2.0 export in 0.38021039962768555 s
+
+00:47:31 | INFO: Starting glTF 2.0 export
+00:47:31 | INFO: Extracting primitive: Body
+00:47:31 | INFO: Primitives created: 6
+00:47:31 | INFO: Finished glTF 2.0 export in 0.07752513885498047 s
+
+00:47:31 | INFO: Starting glTF 2.0 export
+00:47:31 | INFO: Extracting primitive: FrontWheel
+00:47:31 | INFO: Primitives created: 3
+00:47:31 | INFO: Finished glTF 2.0 export in 0.022925376892089844 s
+
+00:47:31 | INFO: Starting glTF 2.0 export
+00:47:31 | INFO: Extracting primitive: RearWheel
+00:47:31 | INFO: Primitives created: 3
+00:47:31 | INFO: Finished glTF 2.0 export in 0.02710556983947754 s
+
+00:47:31 | INFO: Starting glTF 2.0 export
+00:47:31 | INFO: Extracting primitive: Analogue tachometer | numbered left dial
+00:47:31 | INFO: Primitives created: 2
+00:47:31 | INFO: Extracting primitive: Cylinder
+00:47:31 | INFO: Primitives created: 1
+00:47:31 | INFO: Extracting primitive: Cylinder.001
+00:47:31 | INFO: Primitives created: 1
+00:47:31 | INFO: Extracting primitive: Digital speedometer | segmented LCD face
+00:47:31 | INFO: Primitives created: 2
+00:47:31 | INFO: Extracting primitive: Fork
+00:47:31 | INFO: Primitives created: 7
+00:47:31 | INFO: Finished glTF 2.0 export in 0.10754656791687012 s
+00:12.703  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-front.png'
+00:13.016  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-rear.png'
+00:13.406  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-side.png'
+00:13.688  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-cockpit.png'
+00:14.266  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-exploded.png'
+C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\rework_fleet.py:274: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+00:34.984  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\pulsar-135-ls-2\images\after-painted-detail.png'
+
+Info: Saved as "Vehicle.blend"
+00:47:57 | INFO: Data are loaded, start creating Blender stuff
+00:47:57 | INFO: Blender create Mesh node FrontWheel
+00:47:57 | INFO: glTF import finished in 0.09s
+00:47:57 | INFO: Data are loaded, start creating Blender stuff
+00:47:57 | INFO: Blender create Mesh node RearWheel
+00:47:57 | INFO: glTF import finished in 0.08s
+00:47:57 | INFO: Data are loaded, start creating Blender stuff
+00:47:57 | INFO: Blender create Mesh node Fork
+00:47:57 | INFO: glTF import finished in 0.09s
+00:47:57 | INFO: Data are loaded, start creating Blender stuff
+00:47:57 | INFO: Blender create Mesh node Body
+00:47:58 | INFO: glTF import finished in 0.28s
+00:47:58 | INFO: Starting glTF 2.0 export
+00:47:58 | INFO: Extracting primitive: Body
+00:47:59 | INFO: Primitives created: 8
+00:47:59 | INFO: Extracting primitive: Cylinder.003
+00:47:59 | INFO: Primitives created: 1
+00:47:59 | INFO: Extracting primitive: Cylinder.004
+00:47:59 | INFO: Primitives created: 1
+00:47:59 | INFO: Extracting primitive: Separate sprung-style passenger saddle | cushion
+00:47:59 | INFO: Primitives created: 2
+00:47:59 | INFO: Extracting primitive: Casquette | round mechanical speedometer and chrome bezel
+00:47:59 | INFO: Primitives created: 2
+00:47:59 | INFO: Extracting primitive: Casquette | separate ignition lock surround
+00:47:59 | INFO: Primitives created: 2
+00:47:59 | INFO: Extracting primitive: Fork
+00:47:59 | INFO: Primitives created: 9
+00:47:59 | INFO: Extracting primitive: Ignition keyway
+00:47:59 | INFO: Primitives created: 2
+00:47:59 | INFO: Extracting primitive: Cylinder
+00:47:59 | INFO: Primitives created: 1
+00:47:59 | INFO: Extracting primitive: Cylinder.001
+00:47:59 | INFO: Primitives created: 1
+00:47:59 | INFO: Extracting primitive: Cylinder.002
+00:47:59 | INFO: Primitives created: 1
+00:47:59 | INFO: Extracting primitive: FrontWheel
+00:47:59 | INFO: Primitives created: 3
+00:47:59 | INFO: Extracting primitive: RearWheel
+00:47:59 | INFO: Primitives created: 3
+00:47:59 | INFO: Finished glTF 2.0 export in 1.40327787399292 s
+
+00:47:59 | INFO: Starting glTF 2.0 export
+00:47:59 | INFO: Extracting primitive: FrontWheel
+00:47:59 | INFO: Primitives created: 3
+00:47:59 | INFO: Finished glTF 2.0 export in 0.05311250686645508 s
+
+00:47:59 | INFO: Starting glTF 2.0 export
+00:47:59 | INFO: Extracting primitive: RearWheel
+00:48:00 | INFO: Primitives created: 3
+00:48:00 | INFO: Finished glTF 2.0 export in 0.1038367748260498 s
+
+00:48:00 | INFO: Starting glTF 2.0 export
+00:48:00 | INFO: Extracting primitive: Casquette | round mechanical speedometer and chrome bezel
+00:48:00 | INFO: Primitives created: 2
+00:48:00 | INFO: Extracting primitive: Casquette | separate ignition lock surround
+00:48:00 | INFO: Primitives created: 2
+00:48:00 | INFO: Extracting primitive: Fork
+00:48:00 | INFO: Primitives created: 9
+00:48:00 | INFO: Extracting primitive: Ignition keyway
+00:48:00 | INFO: Primitives created: 2
+00:48:00 | INFO: Extracting primitive: Cylinder
+00:48:00 | INFO: Primitives created: 1
+00:48:00 | INFO: Extracting primitive: Cylinder.001
+00:48:00 | INFO: Primitives created: 1
+00:48:00 | INFO: Extracting primitive: Cylinder.002
+00:48:00 | INFO: Primitives created: 1
+00:48:00 | INFO: Finished glTF 2.0 export in 0.8363981246948242 s
+
+00:48:00 | INFO: Starting glTF 2.0 export
+00:48:00 | INFO: Extracting primitive: Body
+00:48:01 | INFO: Primitives created: 8
+00:48:01 | INFO: Extracting primitive: Cylinder.003
+00:48:01 | INFO: Primitives created: 1
+00:48:01 | INFO: Extracting primitive: Cylinder.004
+00:48:01 | INFO: Primitives created: 1
+00:48:01 | INFO: Extracting primitive: Separate sprung-style passenger saddle | cushion
+00:48:01 | INFO: Primitives created: 2
+00:48:01 | INFO: Finished glTF 2.0 export in 0.6264379024505615 s
+00:41.969  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-front.png'
+00:42.609  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-rear.png'
+00:44.125  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-side.png'
+00:44.484  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-cockpit.png'
+00:45.609  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-exploded.png'
+01:02.000  render           | Saved: 'C:\Suresh\Software\Labs_Apks\Aamchi-Mumbai-Game\assets\generated\fleet-workshop-20261215\two-wheelers\royal-enfield-classic-350\images\after-painted-detail.png'
+
+Info: Saved as "Vehicle.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,86 @@
+{
+  "classic-single": {
+    "original_assembled_glb_sha256": "e42bbb74d507445874a1d0e15294d482dc98b429a5d36b14c227d7c7da1f7f3a",
+    "revised_assembled_glb_sha256": "e9ce12053811dafe67ba04b6cfa001f58ac839e5d6ef638763500f9349b49996",
+    "body_sha256": "1a2f7b194044ee499a2b39a571518ce0c8e1b993ababfcd22465eeca498346db",
+    "before": {
+      "triangles": 93722,
+      "meshes": 104,
+      "images": 88,
+      "materials": 81
+    },
+    "after": {
+      "triangles": 97258,
+      "meshes": 108,
+      "images": 88,
+      "materials": 81
+    },
+    "unchanged_component_files": [
+      "BestBusDoorFront.glb",
+      "BestBusDoorRear.glb",
+      "BestBusWheelFrontLeft.glb",
+      "BestBusWheelFrontRight.glb",
+      "BestBusWheelRearLeft.glb",
+      "BestBusWheelRearRight.glb",
+      "BestBusWiperLeft.glb",
+      "BestBusWiperRight.glb"
+    ],
+    "verified_pivots": 8,
+    "verified_body_housings": 4,
+    "tire_positions_checked": 1684
+  },
+  "classic-double": {
+    "original_assembled_glb_sha256": "35ca292b32a742f74fd996c0930a54ef3d50d238df21cf69ac8e44162a56d3a4",
+    "revised_assembled_glb_sha256": "aa2f0c691a01606469187ffbcdc7de76d850f3172f0290f86ef78e92b5e76e7e",
+    "body_sha256": "5d093874d94885942a1ae807ff13b8e9df205da9cce9280c2fe8209e89852896",
+    "before": {
+      "triangles": 101098,
+      "meshes": 121,
+      "images": 66,
+      "materials": 65
+    },
+    "after": {
+      "triangles": 104778,
+      "meshes": 121,
+      "images": 66,
+      "materials": 65
+    },
+    "unchanged_component_files": [
+      "BestDoubleDeckerWheelFrontLeft.glb",
+      "BestDoubleDeckerWheelFrontRight.glb",
+      "BestDoubleDeckerWheelRearLeft.glb",
+      "BestDoubleDeckerWheelRearRight.glb",
+      "BestDoubleDeckerWiperLeft.glb",
+      "BestDoubleDeckerWiperRight.glb"
+    ],
+    "verified_pivots": 6,
+    "verified_body_housings": 4,
+    "tire_positions_checked": 4937
+  },
+  "electric-ac": {
+    "original_assembled_glb_sha256": "766f5d6ec0799f52166e57e762ef9db58f7cc662447ce8c076d0e25d9cb0e6e3",
+    "revised_assembled_glb_sha256": "558fa0a49bb1f91253b6cd7118eaaead91a7b34ff36f09a5dd4140ae9715fa3e",
+    "body_sha256": "b5f447379ed257caa53ccdfe837ee7986cc7ed150565770aa28c36e871928ba8",
+    "before": {
+      "triangles": 100638,
+      "meshes": 522,
+      "images": 30,
+      "materials": 34
+    },
+    "after": {
+      "triangles": 105070,
+      "meshes": 526,
+      "images": 30,
+      "materials": 34
+    },
+    "unchanged_component_files": [
+      "FrontLeftWheel.glb",
+      "FrontRightWheel.glb",
+      "RearLeftWheel.glb",
+      "RearRightWheel.glb"
+    ],
+    "verified_pivots": 4,
+    "verified_body_housings": 4,
+    "tire_positions_checked": 8500
+  }
+}

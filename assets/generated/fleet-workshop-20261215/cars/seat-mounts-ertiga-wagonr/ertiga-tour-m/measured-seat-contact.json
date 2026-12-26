@@ -1,0 +1,194 @@
+[
+  {
+    "row": "Front",
+    "seat": "driver",
+    "x_m": 0.01,
+    "y_m": -0.506,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "driver",
+    "x_m": 0.268,
+    "y_m": -0.506,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "driver",
+    "x_m": 0.01,
+    "y_m": -0.235,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "driver",
+    "x_m": 0.268,
+    "y_m": -0.235,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "passenger",
+    "x_m": 0.01,
+    "y_m": 0.235,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "passenger",
+    "x_m": 0.268,
+    "y_m": 0.235,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "passenger",
+    "x_m": 0.01,
+    "y_m": 0.506,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Front",
+    "seat": "passenger",
+    "x_m": 0.268,
+    "y_m": 0.506,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Middle",
+    "seat": "right split",
+    "x_m": -0.894,
+    "y_m": -0.609,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Middle",
+    "seat": "right split",
+    "x_m": -0.645,
+    "y_m": -0.609,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Middle",
+    "seat": "right split",
+    "x_m": -0.894,
+    "y_m": -0.317,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Middle",
+    "seat": "right split",
+    "x_m": -0.645,
+    "y_m": -0.317,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Middle",
+    "seat": "left split",
+    "x_m": -0.894,
+    "y_m": -0.043,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Middle",
+    "seat": "left split",
+    "x_m": -0.645,
+    "y_m": -0.043,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Middle",
+    "seat": "left split",
+    "x_m": -0.894,
+    "y_m": 0.476,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Middle",
+    "seat": "left split",
+    "x_m": -0.645,
+    "y_m": 0.476,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Third",
+    "seat": "right seat",
+    "x_m": -1.547,
+    "y_m": -0.425,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Third",
+    "seat": "right seat",
+    "x_m": -1.314,
+    "y_m": -0.425,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Third",
+    "seat": "right seat",
+    "x_m": -1.547,
+    "y_m": -0.213,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Third",
+    "seat": "right seat",
+    "x_m": -1.314,
+    "y_m": -0.213,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Third",
+    "seat": "left seat",
+    "x_m": -1.547,
+    "y_m": 0.213,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Third",
+    "seat": "left seat",
+    "x_m": -1.314,
+    "y_m": 0.213,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Third",
+    "seat": "left seat",
+    "x_m": -1.547,
+    "y_m": 0.425,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  },
+  {
+    "row": "Third",
+    "seat": "left seat",
+    "x_m": -1.314,
+    "y_m": 0.425,
+    "added_mesh_below_floor_mm": 2.0,
+    "added_mesh_into_seat_mm": 3.5
+  }
+]

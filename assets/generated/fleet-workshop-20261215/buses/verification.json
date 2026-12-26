@@ -1,0 +1,212 @@
+{
+  "classic-single": {
+    "original_files_matching_production": 11,
+    "original_bounding_dimensions_m": [
+      9.0995,
+      2.98,
+      3.32
+    ],
+    "wheelbase_m": 5.21,
+    "verified_pivots": 8,
+    "before": {
+      "triangles": 57262,
+      "meshes": 1,
+      "images": 63,
+      "materials": 60
+    },
+    "after": {
+      "triangles": 93722,
+      "meshes": 104,
+      "images": 88,
+      "materials": 81
+    },
+    "parts": {
+      "BestBusDoorFront.glb": {
+        "triangles": 62,
+        "meshes": 1,
+        "images": 3,
+        "materials": 4
+      },
+      "BestBusDoorRear.glb": {
+        "triangles": 62,
+        "meshes": 1,
+        "images": 3,
+        "materials": 4
+      },
+      "BestBusWheelFrontLeft.glb": {
+        "triangles": 5020,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "BestBusWheelFrontRight.glb": {
+        "triangles": 5020,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "BestBusWheelRearLeft.glb": {
+        "triangles": 5020,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "BestBusWheelRearRight.glb": {
+        "triangles": 5020,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "BestBusWiperLeft.glb": {
+        "triangles": 256,
+        "meshes": 1,
+        "images": 0,
+        "materials": 3
+      },
+      "BestBusWiperRight.glb": {
+        "triangles": 256,
+        "meshes": 1,
+        "images": 0,
+        "materials": 3
+      },
+      "Body.glb": {
+        "triangles": 73006,
+        "meshes": 88,
+        "images": 61,
+        "materials": 52
+      }
+    },
+    "panel_press_review": {
+      "front apron off-centre press": {
+        "source_faces": 13,
+        "displaced_vertices": 1005,
+        "maximum_depth_mm": 10.86
+      },
+      "rear lower skin shallow knock": {
+        "source_faces": 21,
+        "displaced_vertices": 2059,
+        "maximum_depth_mm": 4.46
+      }
+    }
+  },
+  "classic-double": {
+    "original_files_matching_production": 9,
+    "original_bounding_dimensions_m": [
+      9.149,
+      2.9266,
+      4.7
+    ],
+    "wheelbase_m": 4.61,
+    "verified_pivots": 6,
+    "before": {
+      "triangles": 91386,
+      "meshes": 1,
+      "images": 37,
+      "materials": 46
+    },
+    "after": {
+      "triangles": 101098,
+      "meshes": 121,
+      "images": 66,
+      "materials": 65
+    },
+    "parts": {
+      "BestDoubleDeckerWheelFrontLeft.glb": {
+        "triangles": 5020,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "BestDoubleDeckerWheelFrontRight.glb": {
+        "triangles": 5020,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "BestDoubleDeckerWheelRearLeft.glb": {
+        "triangles": 8092,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "BestDoubleDeckerWheelRearRight.glb": {
+        "triangles": 8092,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "BestDoubleDeckerWiperLeft.glb": {
+        "triangles": 256,
+        "meshes": 1,
+        "images": 0,
+        "materials": 3
+      },
+      "BestDoubleDeckerWiperRight.glb": {
+        "triangles": 256,
+        "meshes": 1,
+        "images": 0,
+        "materials": 3
+      },
+      "Body.glb": {
+        "triangles": 74362,
+        "meshes": 107,
+        "images": 39,
+        "materials": 42
+      }
+    }
+  },
+  "electric-ac": {
+    "original_files_matching_production": 8,
+    "original_bounding_dimensions_m": [
+      9.3275,
+      3.06,
+      3.2737
+    ],
+    "wheelbase_m": 5.21,
+    "verified_pivots": 4,
+    "before": {
+      "triangles": 34718,
+      "meshes": 240,
+      "images": 0,
+      "materials": 22
+    },
+    "after": {
+      "triangles": 100638,
+      "meshes": 522,
+      "images": 30,
+      "materials": 34
+    },
+    "parts": {
+      "Body.glb": {
+        "triangles": 84006,
+        "meshes": 510,
+        "images": 30,
+        "materials": 24
+      },
+      "FrontLeftWheel.glb": {
+        "triangles": 4424,
+        "meshes": 3,
+        "images": 9,
+        "materials": 6
+      },
+      "FrontRightWheel.glb": {
+        "triangles": 4424,
+        "meshes": 3,
+        "images": 9,
+        "materials": 6
+      },
+      "RearLeftWheel.glb": {
+        "triangles": 3892,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      },
+      "RearRightWheel.glb": {
+        "triangles": 3892,
+        "meshes": 3,
+        "images": 12,
+        "materials": 6
+      }
+    }
+  }
+}
