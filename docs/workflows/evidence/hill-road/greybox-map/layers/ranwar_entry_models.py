@@ -250,3 +250,40 @@ def build_entry(frame, width, bottom, top, style, palette, materials):
             door.box(palette, 0.075, 0.925, edge, edge + 0.019, face, 0.034)
         _weathered_edges(door, 0.0345)
     RECIPES[style](door)
+
+
+def build_movable_leaf(width, height, style, palette):
+    """Export the same modeled leaves in hinge-local along, up, outward coordinates."""
+    from mathutils import Vector
+    from mathutils.geometry import normal as polygon_normal, tessellate_polygon
+
+    from L2_facades import Frame
+
+    buckets = entry_buckets()
+    build_entry(Frame((0.0, 0.0), (1.0, 0.0), (0.0, 1.0)), width, 0.0, height, style, palette, buckets)
+    sections = []
+    for bucket in buckets.values():
+        if not bucket.f:
+            continue
+        positions = [(x, y, -z) for x, z, y in bucket.v]
+        normals = [None] * len(positions)
+        indices = []
+        for face in bucket.f:
+            polygon = [Vector(positions[i]) for i in face]
+            triangles = tessellate_polygon([polygon])
+            if not triangles:
+                raise ValueError(f"No triangles in movable entry material {bucket.name}.")
+            normal = polygon_normal(polygon)
+            for index in face:
+                normals[index] = tuple(normal)
+            for a, b, c in triangles:
+                if (polygon[b] - polygon[a]).cross(polygon[c] - polygon[a]).dot(normal) < 0.0:
+                    b, c = c, b
+                indices.extend((face[a], face[b], face[c]))
+        shader = bucket.mat.node_tree.nodes.get("Principled BSDF")
+        sections.append({"material": bucket.mat.name, "color": list(shader.inputs["Base Color"].default_value),
+                         "roughness": shader.inputs["Roughness"].default_value,
+                         "metallic": shader.inputs["Metallic"].default_value,
+                         "vertices": positions, "normals": normals,
+                         "uvs": [(u, 1.0 - v) for u, v in bucket.l], "triangles": indices})
+    return sections

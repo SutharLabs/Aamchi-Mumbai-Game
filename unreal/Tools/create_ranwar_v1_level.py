@@ -889,6 +889,7 @@ def main():
     from install_ranwar_road_sediment import install_road_sediment
     from install_ranwar_sea_link_lighting import install as install_sea_link_lighting
     from install_ranwar_street_furniture import install_street_furniture
+    from install_ranwar_vestibule_doors import install_vestibule_doors
     from install_ranwar_wet_surfaces import install_wet_surfaces
 
     root = project.parent
@@ -946,6 +947,7 @@ def main():
     install_road_sediment(tile_source, source / "ranwar-source.json", CONTENT, axes)
     alignment, placements = align_tiles(tiles, points, axes)
     counts = configure_tiles(actors, assets, mesh_editor, tiles, placements, points)
+    install_vestibule_doors(actors, receipt, metadata)
     register_v1_routes(actors, route, traffic, axes, manifest, ground_arrival_civilian)
     register_vaidya_layout(traffic, axes, root, manifest, metadata, safe_source)
     register_bandra_junction(traffic, axes, metadata)

@@ -17,6 +17,7 @@ class UAnimSequence;
 class ARanwarRoute;
 class ARanwarVehicle;
 class ARanwarBus;
+class ARanwarVestibuleDoor;
 
 UCLASS()
 class MUMBAIPILOT_API ARanwarLandmark : public AActor
@@ -120,6 +121,7 @@ private:
     TWeakObjectPtr<ARanwarLandmark> NearbyLandmark;
     TWeakObjectPtr<ARanwarVehicle> NearbyVehicle;
     TWeakObjectPtr<ARanwarVehicle> NearbyK7Door;
+    TWeakObjectPtr<ARanwarVestibuleDoor> NearbyVestibuleDoor;
     FTimerHandle LandmarkScanTimer;
     FTimerHandle RecoveryTimer;
     FText InteractionDetails;

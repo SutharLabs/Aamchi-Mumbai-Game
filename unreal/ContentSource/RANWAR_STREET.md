@@ -43,6 +43,12 @@ The importer checks each FBX hash, verifies the Unreal axis registration and cen
 
 The importer registers mission waypoints, parking bays, the bus and arrival cast against the same streets. It brings over the source road directions for the native ambient traffic. The game saves parcel checkpoints in its own Unreal save directory.
 
+### Interactive Ranwar v1 vestibules
+
+The shared Ranwar area export pairs the street tiles with `vestibule-doors.json`. The area manifest records the door file checksum. The fixed jambs, thresholds, and inner walls are part of the normal tiles. The door file carries the fitted hinge, collision dimensions, and original modeled leaf for each of the 14 vestibules.
+
+The Ranwar v1 importer places those leaves as movable actors. Each starts closed and opens inward on the existing Interact action. Run `AamchiMumbai.Ranwar.VestibuleDoors` in the Windows Development build to check the starting collision, both input bindings, and foot access through every opening. A new v1 map import reads the door file automatically when it stages the shared tiles.
+
 Ravi and Kavita each use the original 21-joint cast rig, one skinned surface and a separate breathing loop and handover motion in `/Game/Ranwar/Characters/Contacts/`. The exporter samples the project's existing idle pose and uses weighted shoe vertices to place both motion clips on the same ground plane. The native contact capsule follows the authored map position and the appearance turns toward nearby visitors. A successful interaction triggers the temporary handover gesture. The saved mission and voiced dialogue still use the common route transitions. The earlier posed contact meshes supply a fallback for existing maps. [Grounded pose generation](../../prototype/character/parcel_contact_motion.gd) · [Native contact actor](../Source/MumbaiPilot/RanwarParcelContact.cpp)
 
 ## SandbarCity street furniture and facade finish

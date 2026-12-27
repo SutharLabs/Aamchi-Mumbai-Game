@@ -1432,6 +1432,10 @@ def main():
                 if point["owner"] in SITE_ACCESS_HEADINGS:
                     point["heading_deg"] = SITE_ACCESS_HEADINGS[point["owner"]]
             manifest["access_points"].append(point)
+    if entry_rework is not None and entry_rework.movable_doors:
+        door_geometry = OUT / "vestibule-doors.json"
+        entry_rework.write_movable_doors(door_geometry)
+        manifest["vestibule_doors_sha256"] = hashlib.sha256(door_geometry.read_bytes()).hexdigest()
     (OUT / "area.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (OUT / "source-omissions.json").write_text(json.dumps(accounting, indent=2) + "\n", encoding="utf-8")
     if entry_rework is not None:

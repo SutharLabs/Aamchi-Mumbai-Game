@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import shutil
 import struct
 
 
@@ -109,6 +110,11 @@ def main(source_pack, target_pack):
         stream.write(struct.pack("<2I", len(buffer), BIN_CHUNK))
         stream.write(buffer)
     manifest = json.loads((source_pack / "area.json").read_text(encoding="utf-8"))
+    if manifest.get("vestibule_doors_sha256"):
+        leaf_source = source_pack / "vestibule-doors.json"
+        if digest(leaf_source) != manifest["vestibule_doors_sha256"]:
+            raise ValueError("Ranwar vestibule geometry differs from its source manifest.")
+        shutil.copyfile(leaf_source, target_pack / leaf_source.name)
     manifest["asset_sha256"] = digest(output)
     (target_pack / "area.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     report = {"uv_streams_removed": dropped, "old_bytes": source.stat().st_size,

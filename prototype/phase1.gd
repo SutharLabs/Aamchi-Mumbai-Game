@@ -3,6 +3,7 @@ extends Node3D
 signal pause_requested
 
 const World := preload("res://world/phase1_world.gd")
+const VestibuleDoor := preload("res://world/ranwar_vestibule_door.gd")
 const Traffic := preload("res://world/ambient_traffic.gd")
 const Vehicle := preload("res://vehicle/phase1_vehicle.gd")
 const Car := preload("res://vehicle/phase1_car.gd")
@@ -349,6 +350,10 @@ func _physics_process(delta: float) -> void:
 			can_interact = true
 	elif player.can_interact():
 		prompt = _special_interaction()
+		if prompt.is_empty():
+			var door := _nearby_vestibule_door()
+			if door != null:
+				prompt = door.interaction_prompt()
 		if prompt.is_empty():
 			var nearby := _nearby_interaction()
 			if nearby is Pedestrian:
@@ -721,6 +726,12 @@ func _can_reach(target: PhysicsBody3D, offset: Vector3) -> bool:
 	return get_world_3d().direct_space_state.intersect_ray(reach).is_empty()
 
 
+func _nearby_vestibule_door() -> VestibuleDoor:
+	if world._v1_area == null:
+		return null
+	return world._v1_area.vestibule_door_for(player, STREET_SOLIDS)
+
+
 func _try_interact() -> void:
 	if driving:
 		if active_vehicle.get_speed_mps() > EXIT_SPEED:
@@ -751,6 +762,11 @@ func _try_interact() -> void:
 		if career.cash >= Career.TREATMENT_PRICE:
 			message = "Treated · −₹%d" % Career.TREATMENT_PRICE if career.treat() else "Treatment could not be saved."
 		_show_message(message, 3.0)
+		return
+	var door := _nearby_vestibule_door()
+	if door != null:
+		if not door.toggle():
+			_show_message("Step clear of the doorway")
 		return
 	var target := _nearby_interaction()
 	if target is Pedestrian:

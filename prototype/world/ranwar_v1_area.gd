@@ -2,12 +2,16 @@ extends Node3D
 ## The v1 tiles share the original game frame. Render detail and collision have independent lifetimes.
 
 const FacadeWindows := preload("res://world/ranwar_facade_windows.gd")
+const VestibuleDoor := preload("res://world/ranwar_vestibule_door.gd")
 const ASSET_PATH := "res://world/areas/ranwar_v1/ranwar-v1.glb"
 const MANIFEST_PATH := "res://world/areas/ranwar_v1/area.json"
 const VAIDYA_LAYOUT_PATH := "res://world/areas/ranwar_v1/vaidya-roads.json"
 const ASSET_NAME := "ranwar-v1.glb"
 const TILE_PREFIX := "V1_Tile_"
 const MANIFEST_MAX_BYTES := 1024 * 1024
+const VESTIBULE_DOORS_PATH := "res://world/areas/ranwar_v1/vestibule-doors.json"
+const VESTIBULE_DOORS_MAX_BYTES := 4 * 1024 * 1024
+const DOOR_REACH := 1.65
 const FACADE_RANGE := 120.0
 const PROP_RANGE := 125.0
 const TREE_RANGE := 180.0
@@ -38,6 +42,7 @@ var _last_focus := Vector2.INF
 var _next_refresh := 0.0
 var _range_factor := 1.0
 var _facade_windows: FacadeWindows
+var _vestibule_doors: Array[VestibuleDoor] = []
 
 
 func load_tiles() -> bool:
@@ -52,6 +57,9 @@ func load_tiles() -> bool:
 				or FileAccess.get_sha256(VAIDYA_LAYOUT_PATH) != layout_hash:
 			return false
 		has_vaidya_extension = true
+	var vestibule_hash: Variant = manifest.get("vestibule_doors_sha256", "")
+	if not vestibule_hash is String:
+		return false
 	var bounds: Array = manifest["bounds_xz"]
 	var minimum := Vector2(float(bounds[0]), float(bounds[1]))
 	var maximum := Vector2(float(bounds[2]), float(bounds[3]))
@@ -97,7 +105,7 @@ func load_tiles() -> bool:
 	name = "RanwarV1"
 	add_child(source)
 	_range_factor = MOBILE_RANGE_FACTOR if OS.has_feature("mobile") else 1.0
-	return true
+	return _load_vestibule_doors(vestibule_hash)
 
 
 func start(initial_focus: Vector3) -> void:
@@ -124,11 +132,61 @@ func stats() -> Dictionary:
 		"active_meshes": _active_meshes,
 		"peak_active_meshes": _peak_active_meshes,
 		"collision_tiles": _collision_tiles,
+		"vestibule_doors": _vestibule_doors.size(),
 		"facade_windows": _facade_windows.pane_count if _facade_windows != null else 0,
 		"lit_facade_windows": _facade_windows.lit_pane_count if _facade_windows != null else 0,
 		"facade_window_batches": _facade_windows.batch_count if _facade_windows != null else 0,
 		"protected_facade_panes": _facade_windows.protected_pane_count if _facade_windows != null else 0,
 	}
+
+
+func vestibule_door_for(player: CharacterBody3D, collision_mask: int) -> VestibuleDoor:
+	var from := player.global_position + Vector3.UP
+	var best_distance := DOOR_REACH * DOOR_REACH
+	var best: VestibuleDoor
+	var space := get_world_3d().direct_space_state
+	for door: VestibuleDoor in _vestibule_doors:
+		var to := door.interaction_point()
+		var distance := from.distance_squared_to(to)
+		if distance >= best_distance or absf(from.y - to.y) > 0.8:
+			continue
+		var reach := PhysicsRayQueryParameters3D.create(from, to, collision_mask, [player.get_rid(), door.leaf_rid()])
+		if not from.is_equal_approx(to) and not space.intersect_ray(reach).is_empty():
+			continue
+		best = door
+		best_distance = distance
+	return best
+
+
+func _load_vestibule_doors(expected_sha256: String) -> bool:
+	if expected_sha256.is_empty():
+		return true
+	var file := FileAccess.open(VESTIBULE_DOORS_PATH, FileAccess.READ)
+	if file == null or file.get_length() > VESTIBULE_DOORS_MAX_BYTES \
+			or FileAccess.get_sha256(VESTIBULE_DOORS_PATH) != expected_sha256:
+		push_error("Could not read the Ranwar vestibule door manifest.")
+		return false
+	var definition: Variant = JSON.parse_string(file.get_as_text())
+	if not definition is Dictionary or not definition.get("doors") is Array:
+		push_error("Invalid Ranwar vestibule door manifest.")
+		return false
+	var unique := {}
+	for value: Variant in definition["doors"]:
+		if not value is Dictionary:
+			push_error("Invalid Ranwar vestibule door entry.")
+			return false
+		var id := str(value.get("id", ""))
+		var door := VestibuleDoor.new()
+		if id.is_empty() or unique.has(id) or not door.configure(value):
+			door.free()
+			push_error("Invalid or duplicate Ranwar vestibule door: %s" % id)
+			return false
+		door.name = "VestibuleDoor_%s" % id.validate_node_name()
+		door.set_meta("vestibule_door_id", id)
+		add_child(door, true)
+		_vestibule_doors.append(door)
+		unique[id] = true
+	return true
 
 
 func _process(delta: float) -> void:

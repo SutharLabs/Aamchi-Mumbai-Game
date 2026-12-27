@@ -2,7 +2,7 @@
 
 namespace
 {
-    constexpr double Gravity = 9.80665;
+    constexpr double ChetakGravityMetresPerSecondSquared = 9.80665;
     constexpr double RollingResistance = 0.015;
     constexpr double TransmissionEfficiency = 0.82;
 
@@ -50,8 +50,8 @@ double RanwarChetakDynamics::LongitudinalAcceleration(const FRanwarChetakDrivePr
 {
     const double Speed = FMath::Abs(SpeedMps);
     const double RatedTopForce = WheelForce(Profile, TopSpeedMps, RearRadiusM, Profile.GearRatios.Last());
-    const double RollingForce = MassKg * Gravity * RollingResistance;
-    const double DragCoefficient = FMath::Max(0.02, (RatedTopForce - ReferenceMassKg * Gravity * RollingResistance)
+    const double RollingForce = MassKg * ChetakGravityMetresPerSecondSquared * RollingResistance;
+    const double DragCoefficient = FMath::Max(0.02, (RatedTopForce - ReferenceMassKg * ChetakGravityMetresPerSecondSquared * RollingResistance)
         / FMath::Square(TopSpeedMps));
     const double RoadResistance = RollingForce + DragCoefficient * FMath::Square(Speed);
     if (bBraking)

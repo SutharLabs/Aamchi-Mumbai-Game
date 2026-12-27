@@ -196,7 +196,7 @@ function Move-WindowsPayload {
 
 function Invoke-StagedSmokeTest {
     param([string]$Executable, [string]$UserDir, [string]$Log, [int]$TimeoutSeconds,
-        [switch]$IncludeFleet, [switch]$IncludeK7Boarding)
+        [switch]$IncludeFleet, [switch]$IncludeK7Boarding, [switch]$IncludeVestibuleDoors)
 
     [IO.Directory]::CreateDirectory($UserDir) | Out-Null
     $info = [Diagnostics.ProcessStartInfo]::new()
@@ -213,6 +213,7 @@ function Invoke-StagedSmokeTest {
         $requiredTests += @('AamchiMumbai.Ranwar.LicensedRoadside', 'AamchiMumbai.Ranwar.VehicleRoadDynamics')
     }
     if ($IncludeK7Boarding) { $requiredTests += 'AamchiMumbai.Ranwar.K7Boarding' }
+    if ($IncludeVestibuleDoors) { $requiredTests += 'AamchiMumbai.Ranwar.VestibuleDoors' }
     $info.Arguments = '-unattended -NullRHI -nosound -NoSplash -UseFixedTimeStep -FPS=30 -RanwarV1Smoke -RanwarLedgerSmoke -UserDir="' + $UserDir + '" -abslog="' + $Log + '" ' +
         '-ReportExportPath="' + $reportDir + '" -ExecCmds="Automation RunTests ' + ($requiredTests -join '+') +
         '" -TestExit="Automation Test Queue Empty"'
@@ -869,8 +870,15 @@ try {
     }
     if ($SmokeTest) {
         Write-Host 'Running the staged Ranwar gameplay smoke test with isolated save data'
+        $areaManifest = Join-Path $root 'prototype/world/areas/ranwar_v1/area.json'
+        $hasVestibuleDoors = $false
+        if (Test-NonemptyFile $areaManifest) {
+            $area = Get-Content -LiteralPath $areaManifest -Raw | ConvertFrom-Json
+            $hasVestibuleDoors = $null -ne $area.PSObject.Properties['vestibule_doors_sha256']
+        }
         Invoke-StagedSmokeTest $nativeExe $smokeProfile (Join-Path $logs 'ranwar-smoke.log') $SmokeTimeoutSeconds `
-            -IncludeFleet:($fleetManifests.Count -gt 0) -IncludeK7Boarding:$hasK7Boarding
+            -IncludeFleet:($fleetManifests.Count -gt 0) -IncludeK7Boarding:$hasK7Boarding `
+            -IncludeVestibuleDoors:$hasVestibuleDoors
     }
 
     $notices = Join-Path $staged 'Notices'

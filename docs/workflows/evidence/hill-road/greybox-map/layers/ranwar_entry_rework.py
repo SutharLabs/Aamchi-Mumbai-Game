@@ -8,7 +8,7 @@ import zlib
 import numpy as np
 
 from L2_facades import Bucket, Frame, M, WEA, planar_uv
-from ranwar_entry_models import build_entry, entry_buckets
+from ranwar_entry_models import build_entry, build_movable_leaf, entry_buckets
 
 
 LEGACY = "mat_L2_door_timber"
@@ -43,6 +43,7 @@ class EntranceRework:
         self.fallback = M("entry_painted_return", (0.20, 0.24, 0.23), 0.78, **WEA).name
         self.entries = []
         self.open_thresholds = []
+        self.movable_doors = []
         self.finished = set()
         self.fitted_anchors = set()
         self.counts = Counter()
@@ -143,7 +144,7 @@ class EntranceRework:
         plaster = Bucket("entry_foyer_limewash", M("entry_foyer_limewash", (.56, .49, .38), .85, **WEA))
         stone = Bucket("entry_foyer_stone", M("entry_foyer_stone", (.35, .31, .26), .79, **WEA))
         backing = Bucket("entry_foyer_inner_door", M("entry_foyer_inner_door", (.18, .21, .17), .72, **WEA))
-        collision = Bucket("entry_foyer_open_leaf_collision", plaster.mat)
+        leaf_geometry = {}
         removals = defaultdict(set)
         edited = set()
         road_groups = [iter(sorted(rows, key=lambda row: row[0])) for rows in candidates.values()]
@@ -179,18 +180,23 @@ class EntranceRework:
                 frame.box(stone, -half, half, low - .05, low, -depth, .026, "FT")
                 frame.quad(backing, -.36, .36, low + .014, high - .09, -depth + .004)
 
-                # Swing the leaf inward so it cannot sweep across the lane.
+                # The engines build the door on this hinge and swing it inward.
+                # Only the surrounding structure belongs in the static export.
                 tangent, outward = np.asarray(frame.t), np.asarray(frame.n)
-                angle = math.radians(85)
-                along = tangent * math.cos(angle) - outward * math.sin(angle)
-                normal = outward * math.cos(angle) + tangent * math.sin(angle)
                 leaf_width = pane.width - .064
+                leaf_height = high - low - .035
                 hinge = frame.o - tangent * (half - .028) - outward * .039
-                leaf = Frame(tuple(hinge), tuple(along), tuple(normal))
                 style, palette = (("panel", "sage"), ("fanlight", "blue"), ("panel", "oxblood"),
                                   ("panel", "teak"))[seed % 4]
-                build_entry(leaf, leaf_width, low, high - .035, style, palette, self.buckets)
-                leaf.box(collision, 0.0, leaf_width, low, high - .035, -.012, .03, "FKLRTB")
+                key = (round(leaf_width, 6), round(leaf_height, 6), style, palette)
+                if key not in leaf_geometry:
+                    leaf_geometry[key] = build_movable_leaf(*key)
+                owner = anchor["owner"]
+                self.movable_doors.append({"id": f"ranwar_entry_{owner}", "owner": owner, "street": road,
+                                           "hinge": [float(hinge[0]), low, float(hinge[1])],
+                                           "along_xz": tangent.tolist(), "outward_xz": outward.tolist(),
+                                           "width_m": leaf_width, "height_m": leaf_height, "swing_degrees": 85,
+                                           "sections": leaf_geometry[key]})
                 removals[pane.actor].add(pane.index)
                 edited.add(actor)
                 self.open_thresholds.append((frame.o, outward, half - .009))
@@ -204,10 +210,10 @@ class EntranceRework:
 
         remove_panels(removals)
         results = []
-        for bucket in (plaster, stone, backing, collision):
+        for bucket in (plaster, stone, backing):
             obj = bucket.build(collection)
             if obj is not None:
-                obj["bandra_section"] = "collision" if bucket is collision else "architecture"
+                obj["bandra_section"] = "architecture"
                 obj["bandra_collision"] = bucket is not backing
                 results.append(obj)
         return results
@@ -320,3 +326,7 @@ class EntranceRework:
         path.write_text(json.dumps({"styles": self.counts, "entry_count": len(self.entries),
                                     "registered_owners": len({row["owner"] for row in self.entries if row["owner"]}),
                                     "entrances": self.entries}, indent=2) + "\n", encoding="utf-8")
+
+    def write_movable_doors(self, path):
+        path.write_text(json.dumps({"doors": self.movable_doors}, separators=(",", ":")) + "\n",
+                        encoding="utf-8", newline="\n")

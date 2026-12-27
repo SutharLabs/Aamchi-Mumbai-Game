@@ -35,6 +35,7 @@
 #include "RanwarRoute.h"
 #include "RanwarTraffic.h"
 #include "RanwarVehicle.h"
+#include "RanwarVestibuleDoor.h"
 #include "SeaLinkGame.h"
 #include "TimerManager.h"
 #include "UObject/ConstructorHelpers.h"
@@ -862,6 +863,7 @@ void ARanwarCharacter::UnPossessed()
     NearbyLandmark.Reset();
     NearbyVehicle.Reset();
     NearbyK7Door.Reset();
+    NearbyVestibuleDoor.Reset();
     Super::UnPossessed();
 }
 
@@ -902,6 +904,7 @@ void ARanwarCharacter::UpdateLandmarkFocus()
     NearbyLandmark.Reset();
     NearbyVehicle.Reset();
     NearbyK7Door.Reset();
+    NearbyVestibuleDoor.Reset();
     if (!IsLocallyControlled())
     {
         return;
@@ -927,6 +930,16 @@ void ARanwarCharacter::UpdateLandmarkFocus()
                 NearbyK7Door = *Vehicle;
                 ClosestDoorSquared = DoorSquared;
             }
+        }
+    }
+    double ClosestVestibuleSquared = TNumericLimits<double>::Max();
+    for (TActorIterator<ARanwarVestibuleDoor> Door(World); Door; ++Door)
+    {
+        const double DistanceSquared = FVector::DistSquared2D(GetActorLocation(), Door->GetInteractionPoint());
+        if (DistanceSquared < ClosestVestibuleSquared && Door->CanInteractWith(*this))
+        {
+            NearbyVestibuleDoor = *Door;
+            ClosestVestibuleSquared = DistanceSquared;
         }
     }
     const FVector Eyes = GetPawnViewLocation();
@@ -972,6 +985,10 @@ void ARanwarCharacter::Interact()
         return;
     }
     if (DoubleDecker && DoubleDecker->Interact(*this))
+    {
+        return;
+    }
+    if (ARanwarVestibuleDoor* Door = NearbyVestibuleDoor.Get(); Door && Door->TryToggle(*this))
     {
         return;
     }
@@ -1058,6 +1075,10 @@ FText ARanwarCharacter::GetInteractionPrompt() const
         {
             return Prompt;
         }
+    }
+    if (const ARanwarVestibuleDoor* Door = NearbyVestibuleDoor.Get(); Door && Door->CanInteractWith(*this))
+    {
+        return Door->GetPrompt();
     }
     if (const ARanwarVehicle* Vehicle = NearbyVehicle.Get())
     {

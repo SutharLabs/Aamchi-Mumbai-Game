@@ -91,6 +91,10 @@ def stage(pack, validate_only):
     if manifest.get("asset_sha256", asset_digest) != asset_digest:
         raise ValueError("The compiled GLB checksum did not match the manifest.")
     manifest["asset_sha256"] = asset_digest
+    leaf_source = pack / "vestibule-doors.json"
+    leaf_digest = manifest.get("vestibule_doors_sha256")
+    if leaf_digest and sha256(leaf_source) != leaf_digest:
+        raise ValueError("Ranwar vestibule geometry differs from its area manifest.")
     manifest["source_blend_sha256"] = sha256(LAYERS / "out" / "ranwar-L5.blend")
     print(f"Validated {len(manifest['tiles'])} tiles and {len(seen)} mesh sections")
     print("RUNTIME_GLB_SHA256", manifest["asset_sha256"])
@@ -106,6 +110,12 @@ def stage(pack, validate_only):
     if sha256(incoming_asset) != manifest["asset_sha256"]:
         raise ValueError("The staged runtime asset differs from the verified export.")
     incoming_json.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    if leaf_digest:
+        incoming_leaves = RUNTIME / "vestibule-doors.json.stage"
+        shutil.copyfile(leaf_source, incoming_leaves)
+        if sha256(incoming_leaves) != leaf_digest:
+            raise ValueError("The staged vestibule geometry differs from the verified export.")
+        incoming_leaves.replace(RUNTIME / leaf_source.name)
     incoming_asset.replace(RUNTIME / compiled.name)
     incoming_json.replace(RUNTIME / "area.json")
     print(f"Staged in {RUNTIME}")
