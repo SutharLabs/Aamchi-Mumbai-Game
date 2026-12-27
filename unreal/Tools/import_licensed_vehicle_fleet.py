@@ -78,12 +78,14 @@ def load_parts(assets, tools, directory, destination, parts, names):
         if source.stat().st_size != receipt["bytes"]:
             raise ValueError(f"Source size changed for {name}.")
         # The restored Thar adds fitted cabin and seat fabrics to the road shell.
-        triangle_budget, material_budget = (270_000, 64) if (directory.name, name) == ("mahindra-thar", "Body") else (240_000, 54)
+        thar_body = (directory.name, name) == ("mahindra-thar", "Body")
+        triangle_budget, material_budget = (270_000, 64) if thar_body else (240_000, 54)
         result[name] = _import_visual_part(
             tools, assets, directory, name, receipt, destination=destination,
             triangle_budget=triangle_budget, material_budget=material_budget, allow_cpu_access=name == "Body", require_images=False,
             finish_slots=receipt.get("reviewed_finish_slots", ()),
             k7_baked_finishes=directory.name == "best-electric-ac-bus",
+            thar_paint_slots=receipt.get("resident_paint_slots", ()) if thar_body else (),
         )
     return result
 
@@ -641,7 +643,7 @@ def apply_vehicle_specs(profile, spec, manifest):
         profile.set_editor_property(name, amount)
 
 
-def run(root, *, electric_bus_only=False):
+def run(root, *, refresh_models=()):
     source = (root / "assets/generated/licensed-ranwar-vehicles").resolve(strict=True)
     specifications = read_json(source / "specifications.json")
     if specifications["schema_version"] != 1 or len(specifications["vehicles"]) > 40:
@@ -651,14 +653,15 @@ def run(root, *, electric_bus_only=False):
     vehicle_class = unreal.load_class(None, "/Script/MumbaiPilot.RanwarVehicleVisualProfile")
     if vehicle_class is None:
         raise RuntimeError("Build the Unreal editor module before importing vehicles.")
-    if electric_bus_only:
-        model = "best-electric-ac-bus"
-        spec = specifications["vehicles"][model]
-        manifest = read_json(source / model / "vehicle.json")
-        if spec["family"] != "BestBus" or not electric_bus_doors(manifest, model):
-            raise ValueError("The standalone K7 boarding rig is missing from the staged fleet.")
-        make_profile(assets, tools, vehicle_class, source, model, spec)
-        unreal.log("Saved verified K7 boarding profile.")
+    if refresh_models:
+        for model in refresh_models:
+            spec = specifications["vehicles"][model]
+            if model == "best-electric-ac-bus":
+                manifest = read_json(source / model / "vehicle.json")
+                if spec["family"] != "BestBus" or not electric_bus_doors(manifest, model):
+                    raise ValueError("The standalone K7 boarding rig is missing from the staged fleet.")
+            make_profile(assets, tools, vehicle_class, source, model, spec)
+            unreal.log(f"Saved verified vehicle refresh for {model}.")
         return
     fleet_class = unreal.load_class(None, "/Script/MumbaiPilot.RanwarLicensedFleet")
     if fleet_class is None:
@@ -687,4 +690,8 @@ def run(root, *, electric_bus_only=False):
 
 if __name__ == "__main__":
     project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())).resolve()
-    run(project.parent, electric_bus_only=os.environ.get("AMG_REFRESH_LICENSED_K7") == "1")
+    selected = tuple(model for flag, model in (
+        ("AMG_REFRESH_LICENSED_K7", "best-electric-ac-bus"),
+        ("AMG_REFRESH_LICENSED_THAR", "mahindra-thar"),
+    ) if os.environ.get(flag) == "1")
+    run(project.parent, refresh_models=selected)

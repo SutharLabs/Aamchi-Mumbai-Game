@@ -24,6 +24,7 @@ class URanwarEngineSoundWave final : public USoundWaveProcedural
 public:
     void Initialize(ERanwarVehicleVoice Voice);
     void SetOperatingPoint(float SpeedKph, float Throttle);
+    bool HasDriveRecordings() const { return !IdleRecording.IsEmpty() && !LoadedRecording.IsEmpty(); }
 
 protected:
     int32 OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 NumSamples) override;
@@ -32,6 +33,7 @@ private:
     ERanwarVehicleVoice VoiceId = ERanwarVehicleVoice::Hatchback;
     TArray<int16> IdleRecording;
     TArray<int16> LoadedRecording;
+    TArray<int16> HighRecording;
     TArray<float> PulseCycle;
     TAtomic<float> RequestedSpeed{0.0f};
     TAtomic<float> RequestedLoad{0.0f};
@@ -39,8 +41,10 @@ private:
     int32 Gear = 0;
     float IdleCursor = 0.0f;
     float LoadedCursor = 0.0f;
+    float HighCursor = 0.0f;
     float PulseCursor = 0.0f;
     float DrivePhase = 0.0f;
+    float SecondaryPhase = 0.0f;
     float FilteredRevs = 0.0f;
     float FilteredSpeed = 0.0f;
     float FilteredLoad = 0.0f;

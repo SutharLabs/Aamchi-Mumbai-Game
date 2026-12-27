@@ -13,7 +13,7 @@
   "creator": "SutharLabs",
   "license": "Original project asset",
   "license_url": "https://github.com/SutharLabs/Aamchi-Mumbai-Game",
-  "source_sha256": "1072de75585b007793b165169cd4cd6f461d8ca4752d60bfb5ee16b02587d520",
+  "source_sha256": "ebbb2e7363c10e7cd896cc80aa479fa4cb3b9306dfce95f656e76990d722ab33",
   "bounds_m": {
     "min": [
       -4.455,
@@ -41,9 +41,9 @@
   "parts": {
     "Body": {
       "file": "Body.glb",
-      "sha256": "d3df634e769c6b64a5542f36e92aa8a10547a8810d65968040c42c2a2ad1483b",
-      "bytes": 20653936,
-      "triangles": 205532,
+      "sha256": "21e5e83a497e76d065f4f1f6da86111d8c212d3ed76c2b16652ea9181cae8aad",
+      "bytes": 20713964,
+      "triangles": 209606,
       "pivot_gltf_m": [
         0.0,
         0.0,

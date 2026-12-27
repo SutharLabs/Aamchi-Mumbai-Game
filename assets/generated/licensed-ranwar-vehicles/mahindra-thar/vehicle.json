@@ -41,8 +41,8 @@
   "parts": {
     "Body": {
       "file": "Body.glb",
-      "sha256": "b84c4f611df5cf5572892f1c249c1e0fd0108af2fd017bc77c142fc17169957b",
-      "bytes": 26158580,
+      "sha256": "dae6dc6f1d3f33e00406b769ca6bb241a96f5ea88684899305c143b0db55d478",
+      "bytes": 26172880,
       "triangles": 259953,
       "pivot_gltf_m": [
         0.0,
@@ -69,6 +69,16 @@
         "aiStandardSurface4SG",
         "aiStandardSurface5SG",
         "aiStandardSurface7SG"
+      ],
+      "resident_paint_slots": [
+        "aiStandardSurface1SG",
+        "aiStandardSurface21SG",
+        "aiStandardSurface2SG",
+        "aiStandardSurface33SG",
+        "aiStandardSurface3SG",
+        "aiStandardSurface43SG",
+        "aiStandardSurface44SG",
+        "aiStandardSurface4SG"
       ]
     },
     "FrontLeftWheel": {
@@ -469,7 +479,7 @@
   },
   "assembly": {
     "file": "Vehicle.glb",
-    "bytes": 38714844,
-    "sha256": "4eab5e13fc2ce0e00aeb3e1e297b490f4cd2dca1f17ca87b5eec05f28912c8b6"
+    "bytes": 38729144,
+    "sha256": "4e3210c4058e45cafecfd40fef6679f865187adffb80b462c495fd767014bbd1"
   }
 }

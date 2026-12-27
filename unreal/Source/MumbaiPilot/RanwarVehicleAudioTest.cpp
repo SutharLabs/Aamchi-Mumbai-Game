@@ -79,6 +79,14 @@ bool FRanwarVehicleAudioTest::RunTest(const FString& Parameters)
         AddInfo(FString::Printf(TEXT("%s idle/rolling/driving RMS %.4f / %.4f / %.4f, driving PCM %08x"),
             *Name, Energy(Idle), Energy(Rolling), Energy(Driven), Signature));
     }
+    for (const EVoice Voice : { EVoice::BestElectric, EVoice::BestDiesel, EVoice::Thar,
+        EVoice::Chetak, EVoice::Classic, EVoice::Bullet, EVoice::Rx100, EVoice::Activa, EVoice::Bajaj })
+    {
+        URanwarEngineSoundWave* Wave = NewObject<URanwarEngineSoundWave>();
+        Wave->Initialize(Voice);
+        TestTrue(FString::Printf(TEXT("Recorded engine layer staged for voice %d"), static_cast<int32>(Voice)),
+            Wave->HasDriveRecordings());
+    }
 
     struct FProfileCase
     {
@@ -95,6 +103,7 @@ bool FRanwarVehicleAudioTest::RunTest(const FString& Parameters)
         { TEXT("/Game/Ranwar/Vehicles/Licensed/yamaha_rx100/Profile.Profile"), ERanwarVehicleKind::Motorcycle, EVoice::Rx100, true },
         { TEXT("/Game/Ranwar/Vehicles/Licensed/premier_padmini_taxi/Profile.Profile"), ERanwarVehicleKind::Hatchback, EVoice::Padmini, true },
         { TEXT("/Game/Ranwar/Vehicles/Licensed/best_electric_ac_bus/Profile.Profile"), ERanwarVehicleKind::BestBus, EVoice::BestElectric, true },
+        { TEXT("/Game/Ranwar/Vehicles/Licensed/mahindra_thar/Profile.Profile"), ERanwarVehicleKind::Hatchback, EVoice::Thar, true },
     };
     const bool bDistrictSmoke = FParse::Param(FCommandLine::Get(), TEXT("RanwarV1Smoke"));
     const bool bRequireFleet = bDistrictSmoke
@@ -135,6 +144,25 @@ bool FRanwarVehicleAudioTest::RunTest(const FString& Parameters)
         TArray<uint8> Wav;
         SerializeWaveFile(Wav, Preview.GetData(), Preview.Num(), 1, 24000);
         TestTrue(TEXT("Write the requested PCM preview"), FFileHelper::SaveArrayToFile(Wav, *PreviewPath));
+    }
+    if (FParse::Value(FCommandLine::Get(), TEXT("RanwarElectricBusAudioPreview="), PreviewPath))
+    {
+        URanwarEngineSoundWave* Bus = NewObject<URanwarEngineSoundWave>();
+        Bus->Initialize(EVoice::BestElectric);
+        TArray<uint8> Preview = Render(*Bus, 0, 0, 18);
+        for (int32 Step = 1; Step <= 26; ++Step)
+        {
+            Preview.Append(Render(*Bus, Step * 1.65f, .80f, 4));
+        }
+        Preview.Append(Render(*Bus, 43, .20f, 32));
+        for (int32 Step = 25; Step >= 0; --Step)
+        {
+            Preview.Append(Render(*Bus, Step * 1.65f, 0.0f, 4));
+        }
+        Preview.Append(Render(*Bus, 0, 0, 12));
+        TArray<uint8> Wav;
+        SerializeWaveFile(Wav, Preview.GetData(), Preview.Num(), 1, 24000);
+        TestTrue(TEXT("Write the requested electric bus preview"), FFileHelper::SaveArrayToFile(Wav, *PreviewPath));
     }
     return true;
 }

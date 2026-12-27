@@ -4,6 +4,7 @@ param(
     [string]$EngineRoot,
     [switch]$RefreshMap,
     [switch]$RefreshLicensedK7,
+    [switch]$RefreshLicensedThar,
     [switch]$FullCook,
     [switch]$SmokeTest,
     [ValidateRange(30, 600)]
@@ -451,19 +452,23 @@ function Test-LicensedFleetCurrent([string]$ProfileFile) {
 }
 $needsFleetImport = $fleetManifests.Count -gt 0 -and
     ($needsImport -or -not (Test-LicensedFleetCurrent (Join-Path $assetRoot $fleetProfile)))
-if ($RefreshLicensedK7) {
+$selectedFleetRefresh = @()
+if ($RefreshLicensedK7) { $selectedFleetRefresh += 'best-electric-ac-bus' }
+if ($RefreshLicensedThar) { $selectedFleetRefresh += 'mahindra-thar' }
+if ($selectedFleetRefresh.Count) {
     $nativeFleet = Join-Path $assetRoot $fleetProfile
-    if ($needsImport -or -not $hasK7Boarding -or -not (Test-NonemptyFile $nativeFleet) -or
+    if ($needsImport -or ($RefreshLicensedK7 -and -not $hasK7Boarding) -or -not (Test-NonemptyFile $nativeFleet) -or
         -not (Test-NonemptyFile $fleetReceipt)) {
-        throw 'A standalone K7 refresh needs an installed fleet and four staged boarding leaves. Use the full build for a new project.'
+        throw 'A selected vehicle refresh needs an installed fleet and complete staged parts. Use the full build for a new project.'
     }
     $previousFleet = Get-Content -LiteralPath $fleetReceipt -Raw | ConvertFrom-Json
     $previousDigests = $previousFleet.source_fingerprint -split ':'
     if ($previousDigests.Count -ne $fleetDigests.Count -or
         $previousFleet.profile_sha256 -ne (Get-Sha256FileDigest $nativeFleet)) {
-        throw 'The installed fleet must be refreshed in full before an individual K7 refresh.'
+        throw 'The installed fleet must be refreshed in full before refreshing selected vehicles.'
     }
-    $allowed = @($k7Manifest, (Join-Path $PSScriptRoot 'import_licensed_vehicle_fleet.py'))
+    $allowed = @((Join-Path $PSScriptRoot 'import_licensed_vehicle_fleet.py'))
+    $allowed += @($selectedFleetRefresh | ForEach-Object { Join-Path $fleetSource "$_\vehicle.json" })
     for ($index = 0; $index -lt $orderedFleetInputs.Count; $index++) {
         if ($previousDigests[$index] -ne $fleetDigests[$index] -and $orderedFleetInputs[$index] -notin $allowed) {
             throw "Run a full fleet refresh for changed input $($orderedFleetInputs[$index])."
@@ -557,8 +562,12 @@ foreach ($line in $dialogueRows) {
 }
 Assert-PlainPath (Join-Path $content 'Audio')
 Assert-PlainPath $audio
-foreach ($family in $vehicleNames) {
-    foreach ($state in @('idle','loaded')) {
+$engineRecordingFamilies = @($vehicleNames) + @('activa','chetak','enfield','rx100','bajaj','pulsar',
+    'light-diesel','diesel-bus','thar','best-electric')
+foreach ($family in $engineRecordingFamilies) {
+    $states = @('idle','loaded')
+    if ($family -in @('activa','rx100','thar')) { $states += 'high' }
+    foreach ($state in $states) {
         $sample = Join-Path $audio ('{0}-{1}.wav' -f $family.ToLowerInvariant(), $state)
         Assert-PlainPath $sample
         if (-not (Test-NonemptyFile $sample)) { throw "Missing recorded vehicle audio at $sample" }
@@ -687,23 +696,30 @@ try {
                 '-WaitMutex', "-Log=$editorLog")
             $editorBuilt = $true
         }
-        if ($RefreshLicensedK7) { Write-Host 'Importing the revised standalone K7 boarding profile' }
+        if ($selectedFleetRefresh.Count) { Write-Host "Refreshing licensed vehicle profiles $($selectedFleetRefresh -join ', ')" }
         else { Write-Host 'Importing the licensed roadside fleet and vehicle specification profiles' }
         $fleetLog = Join-Path $logs 'licensed-fleet-import.log'
         $fleetImporter = Join-Path $PSScriptRoot 'import_licensed_vehicle_fleet.py'
-        $expectedFleetMessage = "Saved licensed roadside fleet with $($fleetManifests.Count) drivable models."
-        $previousRefresh = $env:AMG_REFRESH_LICENSED_K7
+        $expectedFleetMessages = @("Saved licensed roadside fleet with $($fleetManifests.Count) drivable models.")
+        $previousK7Refresh = $env:AMG_REFRESH_LICENSED_K7
+        $previousTharRefresh = $env:AMG_REFRESH_LICENSED_THAR
         try {
             $env:AMG_REFRESH_LICENSED_K7 = if ($RefreshLicensedK7) { '1' } else { '0' }
-            if ($RefreshLicensedK7) { $expectedFleetMessage = 'Saved verified K7 boarding profile.' }
+            $env:AMG_REFRESH_LICENSED_THAR = if ($RefreshLicensedThar) { '1' } else { '0' }
+            if ($selectedFleetRefresh.Count) {
+                $expectedFleetMessages = @($selectedFleetRefresh | ForEach-Object { "Saved verified vehicle refresh for $_." })
+            }
             Invoke-UnrealTool $editor @($project, '-run=pythonscript', "-script=$fleetImporter",
                 '-unattended', '-nosound', '-NoP4', '-NullRHI', '-stdout', '-FullStdOutLogOutput', "-abslog=$fleetLog")
         } finally {
-            $env:AMG_REFRESH_LICENSED_K7 = $previousRefresh
+            $env:AMG_REFRESH_LICENSED_K7 = $previousK7Refresh
+            $env:AMG_REFRESH_LICENSED_THAR = $previousTharRefresh
         }
         $nativeFleetProfile = Join-Path $ranwar $fleetProfile
-        if (-not (Test-NonemptyFile $nativeFleetProfile) -or
-            -not (Select-String -LiteralPath $fleetLog -Pattern $expectedFleetMessage -SimpleMatch -Quiet)) {
+        $missingFleetMessages = @($expectedFleetMessages | Where-Object {
+            -not (Select-String -LiteralPath $fleetLog -Pattern $_ -SimpleMatch -Quiet)
+        })
+        if (-not (Test-NonemptyFile $nativeFleetProfile) -or $missingFleetMessages.Count) {
             throw "The licensed fleet importer did not save each driving profile. See $fleetLog."
         }
         @{

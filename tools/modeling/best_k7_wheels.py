@@ -18,7 +18,7 @@ REAR_TYRE_SPACING = 0.258
 SEGMENTS = 64
 VENT_COUNT = 8
 LUG_COUNT = 10
-BODY_APERTURE_PARTS = ("Low-floor chassis deck", "Silver belt stripe", "Wheel arch flare")
+BODY_APERTURE_PARTS = ("Low-floor chassis deck", "Silver belt stripe")
 STEERING_CLEARANCE_DEG = 42.0
 SUSPENSION_CLEARANCE_M = .035
 TREAD_CHANNELS = (-.192, 0.0, .192)
@@ -318,15 +318,179 @@ def swept_clearance_cutter(anchor, name):
     return cutter
 
 
-def intersects_meshes(a, b):
-    def tree(obj):
-        mesh = obj.data
-        mesh.calc_loop_triangles()
-        points = [obj.matrix_world @ vertex.co for vertex in mesh.vertices]
-        return BVHTree.FromPolygons(points, [triangle.vertices for triangle in mesh.loop_triangles],
-                                    all_triangles=True)
+def world_mesh_tree(obj):
+    mesh = obj.data
+    mesh.calc_loop_triangles()
+    points = [obj.matrix_world @ vertex.co for vertex in mesh.vertices]
+    return BVHTree.FromPolygons(points, [triangle.vertices for triangle in mesh.loop_triangles],
+                                all_triangles=True)
 
-    return bool(tree(a).overlap(tree(b)))
+
+def intersects_meshes(a, b):
+    return bool(world_mesh_tree(a).overlap(world_mesh_tree(b)))
+
+
+# Profiles are (radius from the true axle, distance beyond the painted skin).
+# The thin exposed shoulder is backed by the two rows set inside the fender.
+ARCH_PROFILE = (
+    (.534, -.009), (.534, .006), (.539, .010), (.548, .012), (.553, .009), (.557, .008),
+    (.563, .006), (.568, .002), (.568, -.009), (.557, -.011),
+)
+ARCH_SECTIONS = 73
+BELT_TO_FLARE_CLEARANCE_M = .0015
+ARCH_LIP_SUPPORT_RADIUS_M = .553
+
+
+def mount_arch_flare(obj, skin, center, side):
+    """Trace the steel opening and make a closed rubber trim with a seating flange."""
+    transform = obj.matrix_world
+    inverse = transform.inverted_safe()
+    old_gaps = [skin.find_nearest(transform @ v.co)[3] for v in obj.data.vertices]
+    old_mesh = obj.data
+    material = next(material for material in old_mesh.materials if material is not None)
+    outward = Vector((0, side, 0))
+    vertices, faces = [], []
+
+    for index in range(ARCH_SECTIONS):
+        angle = math.pi * index / (ARCH_SECTIONS - 1)
+        radial = Vector((math.cos(angle), 0, math.sin(angle)))
+        # The face nearest the opening blends around the steel edge into the
+        # wheel well. It shares the measured plane of the first supported row.
+        supported_lip = None
+        for radius, projection in ARCH_PROFILE:
+            point = center + radial * radius
+            point.y = side * 1.39
+            hit = skin.ray_cast(point, -outward, .32)[0]
+            if hit is None and radius >= ARCH_LIP_SUPPORT_RADIUS_M:
+                raise ValueError(f"The {obj.name} flange has no fender at {math.degrees(angle):.1f} degrees.")
+            if hit is None:
+                if supported_lip is None:
+                    sample = center + radial * ARCH_LIP_SUPPORT_RADIUS_M
+                    sample.y = side * 1.39
+                    supported_lip = skin.ray_cast(sample, -outward, .32)[0]
+                if supported_lip is None:
+                    raise ValueError(f"No painted wheel opening behind {obj.name}.")
+                distance = abs(supported_lip.y)
+            else:
+                distance = abs(hit.y)
+            point.y = side * (distance + projection)
+            vertices.append(tuple(inverse @ point))
+
+    profile_count = len(ARCH_PROFILE)
+    for row in range(ARCH_SECTIONS - 1):
+        start = row * profile_count
+        for section in range(profile_count):
+            after = (section + 1) % profile_count
+            faces.append((start + section, start + after, start + after + profile_count, start + section + profile_count))
+    faces.append(tuple(reversed(range(profile_count))))
+    faces.append(tuple(range(len(vertices) - profile_count, len(vertices))))
+
+    mesh = bpy.data.meshes.new(obj.name + " bonded molding")
+    mesh.from_pydata(vertices, [], faces)
+    mesh.materials.append(material)
+    uv = mesh.uv_layers.new(name="UVMap")
+    for polygon in mesh.polygons:
+        polygon.use_smooth = len(polygon.vertices) == 4
+        for loop in polygon.loop_indices:
+            row, section = divmod(mesh.loops[loop].vertex_index, profile_count)
+            if section == 0 and any(v % profile_count == profile_count - 1 for v in polygon.vertices):
+                section = profile_count
+            uv.uv[loop].vector = (row / (ARCH_SECTIONS - 1), section / profile_count)
+    closed = bmesh.new()
+    closed.from_mesh(mesh)
+    bmesh.ops.recalc_face_normals(closed, faces=list(closed.faces))
+    if not all(e.is_manifold for e in closed.edges) or closed.calc_volume(signed=True) <= 0:
+        closed.free()
+        raise ValueError(f"Invalid enclosed wheel-arch molding geometry: {obj.name}")
+    closed.to_mesh(mesh)
+    closed.free()
+    mesh.update()
+    obj.data = mesh
+    if old_mesh.users == 0:
+        bpy.data.meshes.remove(old_mesh)
+    return {"supported_mount_sections": ARCH_SECTIONS,
+            "original_max_gap_to_side_skin_mm": round(1000 * max(old_gaps), 1)}
+
+
+def relieve_belt_at_arch(stripe, flare, center, side):
+    """Cut the stripe along the outside of the mounted wheel arch."""
+    clearance_radius = max(radius for radius, _ in ARCH_PROFILE) + BELT_TO_FLARE_CLEARANCE_M
+    skin_depths = [(stripe.matrix_world @ vertex.co).y for vertex in stripe.data.vertices]
+    depths = (min(skin_depths) - .02, max(skin_depths) + .02)
+    sides = 144
+    points = [axial_point(1, depth, clearance_radius, math.tau * i / sides, (center.x, center.z))
+              for depth in depths for i in range(sides)]
+    faces = [(i, i + sides, (i + 1) % sides + sides, (i + 1) % sides) for i in range(sides)]
+    faces += [tuple(range(sides)), tuple(reversed(range(sides, 2 * sides)))]
+    mesh = bpy.data.meshes.new("K7 belt arch relief volume")
+    mesh.from_pydata(points, [], faces)
+    mesh.update()
+    cutter = bpy.data.objects.new(mesh.name, mesh)
+    stripe.users_collection[0].objects.link(cutter)
+    bpy.context.view_layer.update()
+    try:
+        if not intersects_meshes(stripe, cutter):
+            if intersects_meshes(stripe, flare):
+                raise ValueError(f"The K7 belt still intersects {flare.name}.")
+            return False
+        modifier = stripe.modifiers.new("K7 belt clearance to mounted arch", "BOOLEAN")
+        modifier.object = cutter
+        modifier.operation = "DIFFERENCE"
+        modifier.solver = "EXACT"
+        graph = bpy.context.evaluated_depsgraph_get()
+        replacement = bpy.data.meshes.new_from_object(stripe.evaluated_get(graph), preserve_all_data_layers=True,
+                                                       depsgraph=graph)
+        stripe.modifiers.remove(modifier)
+        if not replacement.polygons:
+            bpy.data.meshes.remove(replacement)
+            raise ValueError(f"Arch relief removed the entire K7 belt on side {side}.")
+        old_mesh = stripe.data
+        stripe.data = replacement
+        if old_mesh.users == 0:
+            bpy.data.meshes.remove(old_mesh)
+        bpy.context.view_layer.update()
+        if intersects_meshes(stripe, flare):
+            raise ValueError(f"The K7 belt still intersects {flare.name}.")
+        return True
+    finally:
+        bpy.data.objects.remove(cutter, do_unlink=True)
+        bpy.data.meshes.remove(mesh)
+
+
+def fit_k7_arch_flares():
+    """Mount each external arch trim and verify the full front and rear tyre sweep."""
+    flares = [o for o in bpy.context.scene.objects if o.name.startswith("Wheel arch flare")]
+    skins = [o for o in bpy.context.scene.objects if o.name.startswith("Contoured rocker, doors and fenders")]
+    stripes = [o for o in bpy.context.scene.objects if o.name.startswith("Silver belt stripe")]
+    if len(flares) != 4 or len(skins) != 2 or len(stripes) != 2:
+        raise ValueError("Expected four outer K7 arch moldings, two belt panels and two painted sides.")
+    skin_trees = {1 if (obj.matrix_world @ obj.data.vertices[0].co).y > 0 else -1:
+                  world_mesh_tree(obj) for obj in skins}
+    belt_sides = {1 if (obj.matrix_world @ obj.data.vertices[0].co).y > 0 else -1: obj for obj in stripes}
+    result = {}
+    available = set(flares)
+    for name, anchor in anchors().items():
+        center = anchor.matrix_world.translation
+        side = 1 if center.y > 0 else -1
+        flare = min(available, key=lambda obj: (
+            sum((obj.matrix_world @ Vector(p) for p in obj.bound_box), Vector()) / 8 - center).length_squared)
+        available.remove(flare)
+        clearance = swept_clearance_cutter(anchor, name)
+        clearance_mesh = clearance.data
+        try:
+            result[name] = mount_arch_flare(flare, skin_trees[side], center, side)
+            bpy.context.view_layer.update()
+            if intersects_meshes(flare, clearance):
+                raise ValueError(f"{name} contacts the mounted arch trim at full wheel movement.")
+            result[name]["swept_tyre_contacts"] = 0
+            result[name]["belt_relief_cut"] = relieve_belt_at_arch(belt_sides[side], flare, center, side)
+        finally:
+            bpy.data.objects.remove(clearance, do_unlink=True)
+            bpy.data.meshes.remove(clearance_mesh)
+    return {"openings": result, "steering_sweep_degrees": STEERING_CLEARANCE_DEG,
+            "suspension_compression_mm": SUSPENSION_CLEARANCE_M * 1000,
+            "inner_lip_radius_mm": 1000 * min(radius for radius, _ in ARCH_PROFILE),
+            "belt_to_flare_clearance_mm": BELT_TO_FLARE_CLEARANCE_M * 1000}
 
 
 def drop_trim_fragments(obj):
@@ -353,7 +517,7 @@ def drop_trim_fragments(obj):
 
 
 def relieve_k7_wheel_apertures():
-    """Open only the fixed deck, silver stripe and arch faces crossed by the tyres."""
+    """Open only the fixed deck and belt faces crossed by the tyres."""
     affected = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"
                 and obj.name.startswith(BODY_APERTURE_PARTS)]
     changes = {}
@@ -412,6 +576,7 @@ def rebuild_k7_wheels():
     bpy.context.view_layer.update()
     receipt = verify_k7_wheels()
     receipt["aperture_clearance"] = relieve_k7_wheel_apertures()
+    receipt["bonded_arch_flares"] = fit_k7_arch_flares()
     return receipt
 
 

@@ -326,6 +326,7 @@ def runtime_parts(output, assemblies):
 def main():
     from best_k7_boarding import prepare_k7_boarding
     from best_k7_handpaint import paint_workshop
+    from best_k7_livery import fit_k7_livery_stripe, fit_k7_side_best_badges
     from best_k7_modular import export_k7_assemblies, modularize_k7
     from best_k7_perimeter import fit_perimeter
     from best_k7_tail_lamps import fit_k7_tail_lamps
@@ -355,6 +356,7 @@ def main():
     finishes = Finishes(output / "paint")
     parts = Pieces(body.users_collection[0], body, finishes)
     update_materials(finishes)
+    livery = fit_k7_livery_stripe()
     exterior(parts)
     cabin(parts)
     windshield = fit_windshield(parts)
@@ -363,6 +365,7 @@ def main():
     tail_lamps = fit_k7_tail_lamps(parts)
     wheels = rebuild_k7_wheels()
     boarding = prepare_k7_boarding(parts)
+    side_badges = fit_k7_side_best_badges()
     bpy.context.view_layer.update()
     repaired_uvs = repair_relief_uvs(finishes.finish)
     bake = bake_relief(output / "paint", finishes.finish, reuse=args.reuse_normal_bakes)
@@ -380,7 +383,8 @@ def main():
     modules = export_k7_assemblies(output / "assemblies", assemblies, export)
     high_poly = high_detail_master(output / "FactoryBus-high-poly.blend", finishes.finish)
     audit.json_receipt(output / "detail-verification.json", {
-        "windshield": windshield, "front_route_display": route_display,
+        "windshield": windshield, "front_route_display": route_display, "livery_stripe": livery,
+        "side_best_badges": side_badges,
         "perimeter": perimeter, "tail_lamps": tail_lamps, "wheels": wheels,
         "boarding": boarding, "surface_normal_bakes": bake,
         "modular_assembly": modules, "handpainted_finishes": handpaint,

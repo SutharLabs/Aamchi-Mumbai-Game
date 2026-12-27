@@ -87,7 +87,7 @@ def _verified_visual_glb(directory, name, receipt, *, triangle_budget=50000, mat
 
 def _import_visual_part(asset_tools, assets, directory, name, receipt, *, destination=None,
                         triangle_budget=50000, material_budget=10, allow_cpu_access=False, require_images=True,
-                        finish_slots=(), k7_baked_finishes=False):
+                        finish_slots=(), k7_baked_finishes=False, thar_paint_slots=()):
     path = _verified_visual_glb(directory, name, receipt, triangle_budget=triangle_budget,
                                 material_budget=material_budget, require_images=require_images)
     destination = destination or f"{DESTINATION}/{name}"
@@ -109,8 +109,10 @@ def _import_visual_part(asset_tools, assets, directory, name, receipt, *, destin
     mesh.set_editor_property("nanite_settings", nanite)
     if allow_cpu_access:
         mesh.set_editor_property("allow_cpu_access", True)
-    if k7_baked_finishes:
-        _restore_k7_baked_finishes(mesh, path, receipt["sha256"], name, destination, assets, asset_tools)
+    if k7_baked_finishes or thar_paint_slots:
+        family = "K7" if k7_baked_finishes else "Thar"
+        _restore_baked_finishes(mesh, path, receipt["sha256"], name, destination, assets, asset_tools,
+                                family=family, paint_slots=thar_paint_slots)
     else:
         # The built-in group applies during commandlet imports as well as in the editor.
         mesh.set_editor_property("lod_group", "SmallProp")
@@ -120,7 +122,7 @@ def _import_visual_part(asset_tools, assets, directory, name, receipt, *, destin
     triangle_count = mesh.get_num_triangles(0)
     if triangle_count < receipt["triangles"] * 0.95:
         raise RuntimeError(f"DX11 near geometry lost detail on {name}: {triangle_count} triangles.")
-    if finish_slots and not k7_baked_finishes:
+    if finish_slots and not (k7_baked_finishes or thar_paint_slots):
         _bind_reviewed_finishes(mesh, path, finish_slots, name, destination, assets, asset_tools)
     if not assets.save_directory(destination):
         raise RuntimeError(f"Could not save the visual geometry and materials for {name}.")
@@ -139,23 +141,23 @@ def _k7_slot_key(slot, expected):
     return imported if imported in expected else _k7_finish_key(str(slot.get_editor_property("material_slot_name")))
 
 
-def _k7_import_slot_keys(mesh, editor, lod, expected):
+def _baked_import_slot_keys(mesh, editor, lod, expected):
     section_slots = set()
     slots = mesh.get_editor_property("static_materials")
     for section in range(mesh.get_num_sections(lod)):
         index = editor.get_lod_material_slot(mesh, lod, section)
         if not 0 <= index < len(slots):
-            raise RuntimeError(f"K7 {mesh.get_name()} LOD {lod} has invalid material slot {index}.")
+            raise RuntimeError(f"{mesh.get_name()} LOD {lod} has invalid material slot {index}.")
         key = _k7_slot_key(slots[index], expected)
         if key not in expected:
-            raise RuntimeError(f"K7 {mesh.get_name()} LOD {lod} uses retired material slot {key!r}.")
+            raise RuntimeError(f"{mesh.get_name()} LOD {lod} uses retired material slot {key!r}.")
         section_slots.add((index, key))
     if not section_slots:
-        raise RuntimeError(f"K7 {mesh.get_name()} LOD {lod} has no rendered sections.")
+        raise RuntimeError(f"{mesh.get_name()} LOD {lod} has no rendered sections.")
     return section_slots
 
 
-def _keep_k7_appearance_maps_resident(material, descriptor, owner, textures, kinds):
+def _keep_baked_appearance_maps_resident(material, descriptor, owner, textures, kinds):
     pbr = descriptor.get("pbrMetallicRoughness", {})
     mappings = (
         (pbr.get("baseColorTexture"), ("basecolortexture", "diffusetexture"), "color"),
@@ -179,11 +181,11 @@ def _keep_k7_appearance_maps_resident(material, descriptor, owner, textures, kin
             continue
         texture = next((parameters[key] for key in aliases if isinstance(parameters.get(key), unreal.Texture2D)), None)
         if texture is None or not texture.get_path_name().startswith(owner + "/"):
-            raise RuntimeError(f"Missing private K7 {usage} map on {material.get_name()}: {aliases}.")
+            raise RuntimeError(f"Missing private {usage} map on {material.get_name()}: {aliases}.")
         path = texture.get_path_name()
         if previous := kinds.get(path):
             if previous != usage:
-                raise RuntimeError(f"K7 texture {path} serves incompatible map types.")
+                raise RuntimeError(f"Texture {path} serves incompatible map types.")
             continue
         kinds[path] = usage
         settings = {"srgb": usage == "color", "virtual_texture_streaming": False, "never_stream": True}
@@ -193,11 +195,11 @@ def _keep_k7_appearance_maps_resident(material, descriptor, owner, textures, kin
             if texture.get_editor_property(property_name) != value:
                 texture.set_editor_property(property_name, value)
         if any(texture.get_editor_property(property_name) != value for property_name, value in settings.items()):
-            raise RuntimeError(f"Could not configure K7 {usage} texture {path}.")
+            raise RuntimeError(f"Could not configure {usage} texture {path}.")
         textures[path] = texture
 
 
-def _write_k7_material_exchange(path, output, data, material_indices):
+def _write_baked_material_exchange(path, output, data, material_indices):
     """Import the source finishes on separate swatches so geometry is built only once."""
     with path.open("rb") as source:
         source.seek(12)
@@ -205,7 +207,7 @@ def _write_k7_material_exchange(path, output, data, material_indices):
         source.seek(json_length, 1)
         length, tag = struct.unpack("<I4s", source.read(8))
         if tag != b"BIN\x00":
-            raise ValueError(f"Missing embedded K7 material data in {path}.")
+            raise ValueError(f"Missing embedded vehicle material data in {path}.")
         binary = bytearray(source.read(length))
     preview = {key: data[key] for key in
                ("materials", "images", "samplers", "textures", "extensionsUsed", "extensionsRequired")
@@ -246,7 +248,7 @@ def _write_k7_material_exchange(path, output, data, material_indices):
         target.write(binary)
 
 
-def _restore_k7_baked_finishes(mesh, path, digest, name, destination, assets, tools):
+def _restore_baked_finishes(mesh, path, digest, name, destination, assets, tools, *, family, paint_slots=()):
     from import_ranwar_arrival import _import_mesh
 
     data = _read_glb(path)
@@ -254,7 +256,10 @@ def _restore_k7_baked_finishes(mesh, path, digest, name, destination, assets, to
     descriptors = [data["materials"][index] for index in sorted(indices)]
     expected = {_k7_finish_key(descriptor["name"]): descriptor for descriptor in descriptors}
     if len(expected) != len(descriptors):
-        raise ValueError(f"K7 {name} has ambiguous imported finish names.")
+        raise ValueError(f"{family} {name} has ambiguous imported finish names.")
+    painted = {_k7_finish_key(slot) for slot in paint_slots}
+    if not painted <= expected.keys():
+        raise ValueError(f"{family} {name} has unknown painted finish slots.")
     unreal.load_module("StaticMeshEditor")
     editor = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 
@@ -270,42 +275,48 @@ def _restore_k7_baked_finishes(mesh, path, digest, name, destination, assets, to
             if isinstance(material, unreal.MaterialInterface):
                 finishes[key] = material
     if finishes.keys() != expected.keys():
-        with tempfile.TemporaryDirectory(prefix="ranwar-k7-finishes-") as temporary:
+        with tempfile.TemporaryDirectory(prefix="ranwar-baked-finishes-") as temporary:
             exchange = Path(temporary) / path.name
-            _write_k7_material_exchange(path, exchange, data, indices)
+            _write_baked_material_exchange(path, exchange, data, indices)
             staging_mesh, _ = _import_mesh(exchange, owner, tools)
         finishes = {_k7_slot_key(slot, expected): slot.get_editor_property("material_interface")
                     for slot in staging_mesh.get_editor_property("static_materials")}
     if (finishes.keys() != expected.keys()
             or any(not isinstance(material, unreal.MaterialInterface)
                    or not material.get_path_name().startswith(owner + "/") for material in finishes.values())):
-        raise RuntimeError(f"Could not import every baked K7 {name} finish in its source package.")
+        raise RuntimeError(f"Could not import every baked {family} {name} finish in its source package.")
 
     # Reimport only replaces source LOD 0. Remove its old reductions before the same
     # asset regenerates the package's distance levels from the new geometry and slots.
     if (not editor.set_lod_group(mesh, "None", False)
             or (mesh.get_num_lods() > 1 and not editor.remove_lods(mesh))):
-        raise RuntimeError(f"Could not clear stale K7 {name} distance LODs.")
-    near = _k7_import_slot_keys(mesh, editor, 0, expected)
+        raise RuntimeError(f"Could not clear stale {family} {name} distance LODs.")
+    near = _baked_import_slot_keys(mesh, editor, 0, expected)
     if len(near) != len(expected) or {key for _, key in near} != expected.keys():
-        raise RuntimeError(f"K7 {name} near sections do not match its baked finishes.")
+        raise RuntimeError(f"{family} {name} near sections do not match its baked finishes.")
     for index, key in sorted(near):
         mesh.set_material(index, finishes[key])
     if not editor.set_lod_group(mesh, "SmallProp", True):
-        raise RuntimeError(f"Could not regenerate K7 {name} distance LODs.")
+        raise RuntimeError(f"Could not regenerate {family} {name} distance LODs.")
+    stripe = _k7_finish_key("K7 / cream livery stripe")
     for lod in range(mesh.get_num_lods()):
-        for index, key in _k7_import_slot_keys(mesh, editor, lod, expected):
+        sections = _baked_import_slot_keys(mesh, editor, lod, expected)
+        if stripe in expected and not any(key == stripe for _, key in sections):
+            raise RuntimeError(f"K7 {name} LOD {lod} lost the cream livery stripe.")
+        if not painted <= {key for _, key in sections}:
+            raise RuntimeError(f"{family} {name} LOD {lod} lost a painted body section.")
+        for index, key in sections:
             if mesh.get_material(index) != finishes[key]:
-                raise RuntimeError(f"K7 {name} LOD {lod} did not retain baked finish {key}.")
+                raise RuntimeError(f"{family} {name} LOD {lod} did not retain baked finish {key}.")
 
     textures, kinds = {}, {}
-    for key, material in finishes.items():
-        _keep_k7_appearance_maps_resident(material, expected[key], owner, textures, kinds)
+    for key in sorted(painted or finishes.keys()):
+        _keep_baked_appearance_maps_resident(finishes[key], expected[key], owner, textures, kinds)
     for asset in (*textures.values(), *finishes.values()):
         if not assets.save_loaded_asset(asset):
-            raise RuntimeError(f"Could not save the baked K7 asset {asset.get_path_name()}.")
-    assets.set_metadata_tag(mesh, "K7BakedFinishSourceSHA256", digest)
-    unreal.log(f"K7 {name}: bound {len(finishes)} baked finishes across {mesh.get_num_lods()} LODs; "
+            raise RuntimeError(f"Could not save the baked {family} asset {asset.get_path_name()}.")
+    assets.set_metadata_tag(mesh, f"{family}BakedFinishSourceSHA256", digest)
+    unreal.log(f"{family} {name}: bound {len(finishes)} baked finishes across {mesh.get_num_lods()} LODs; "
                f"{len(textures)} resident maps ({sum(usage == 'normal' for usage in kinds.values())} normal maps).")
 
 

@@ -44,6 +44,10 @@ namespace
         float ExhaustBody;
         float Attack;
         float Unevenness;
+        float RecordedIdleRpm = 0;
+        float RecordedLoadRpm = 0;
+        float RecordedHighRpm = 0;
+        float RecordingBlend = .46f;
     };
 
     using EVoice = ERanwarVehicleVoice;
@@ -57,26 +61,26 @@ namespace
         { EDrive::Geared,     TEXT("rickshaw"), 1130,  4850, 14,   48,  4,    1,  2,    .58f, .50f, .21f }, // Cargo rickshaw
         { EDrive::Geared,   TEXT("motorcycle"), 1280,  7400, 28,   80,  5,    1,  2,    .56f, .50f, .10f }, // Generic motorcycle
         { EDrive::Continuous,  TEXT("scooter"), 1550,  7550,  0,   67,  1,    1,  2,    .43f, .35f, .07f }, // Generic scooter
-        { EDrive::Geared,             nullptr,  670,  2450, 13,   60,  5,    6,  2,    .79f, .48f, .13f }, // BEST diesel coach
-        { EDrive::Geared,             nullptr,  625,  2280, 11,   55,  5,    6,  2,    .91f, .62f, .24f }, // BEST double-decker
-        { EDrive::Electric,           nullptr,   67,   645,  0,   63,  1,    0,  1,    .65f, .33f, .01f }, // BEST electric AC
+        { EDrive::Geared,  TEXT("diesel-bus"),  670,  2450, 13,   60,  5,    6,  2,    .79f, .48f, .13f, 945, 1390, 0, .66f }, // BEST diesel coach
+        { EDrive::Geared,  TEXT("diesel-bus"),  625,  2280, 11,   55,  5,    6,  2,    .91f, .62f, .24f, 945, 1390, 0, .53f }, // BEST double-decker
+        { EDrive::Electric, TEXT("best-electric"), 36, 468, 0,   63,  1,    0,  1,    .65f, .33f, .01f }, // BEST electric AC
         { EDrive::Bicycle,            nullptr,    0,   129,  0,   43,  1,    0,  1,    .30f, .88f, .00f }, // Bicycle drivetrain
-        { EDrive::Continuous,  TEXT("scooter"), 1640,  7750,  0,   73,  1,    1,  2,    .39f, .28f, .04f }, // Activa 6G
-        { EDrive::Geared,    TEXT("rickshaw"), 1090,  6300, 23,   73,  4,    1,  1,    .57f, .66f, .21f }, // Classic Chetak
+        { EDrive::Continuous,  TEXT("activa"), 1640,  7750,  0,   73,  1,    1,  2,    .39f, .28f, .04f, 1450, 2220, 3840, .82f }, // Activa 6G
+        { EDrive::Geared,    TEXT("chetak"),   1090,  6300, 23,   73,  4,    1,  1,    .57f, .66f, .21f, 1360, 4210, 0, .74f }, // Classic Chetak
         { EDrive::Continuous,  TEXT("scooter"), 1720,  7050,  0,   60,  1,    1,  2,    .47f, .47f, .13f }, // Dabba delivery scooter
-        { EDrive::Geared,   TEXT("motorcycle"),  920,  6050, 26,   93,  5,    1,  2,    .99f, .30f, .19f }, // Bullet 350
-        { EDrive::Geared,   TEXT("motorcycle"), 1040,  6250, 28,   93,  5,    1,  2,    .81f, .39f, .06f }, // Classic 350
-        { EDrive::Geared,   TEXT("motorcycle"), 1450,  8750, 27,   87,  5,    1,  2,    .38f, .76f, .08f }, // Pulsar 135
-        { EDrive::Geared,   TEXT("motorcycle"), 1350,  8050, 25,   84,  4,    1,  1,    .29f, .95f, .18f }, // Yamaha RX100
-        { EDrive::Geared,     TEXT("rickshaw"), 1320,  5550, 18,   53,  4,    1,  2,    .35f, .68f, .10f }, // Bajaj RE
+        { EDrive::Geared,     TEXT("enfield"),  920,  6050, 26,   93,  5,    1,  2,    .99f, .30f, .19f, 925, 3540, 0, .73f }, // Bullet 350
+        { EDrive::Geared,     TEXT("enfield"), 1040,  6250, 28,   93,  5,    1,  2,    .81f, .39f, .06f, 925, 3540, 0, .81f }, // Classic 350
+        { EDrive::Geared,      TEXT("pulsar"), 1450,  9000, 27,   87,  5,    1,  2,    .38f, .64f, .08f, 1580, 7800, 0, .70f }, // Pulsar 135
+        { EDrive::Geared,       TEXT("rx100"), 1350,  8050, 25,   84,  4,    1,  1,    .29f, .95f, .18f, 1600, 3640, 5890, .84f }, // Yamaha RX100
+        { EDrive::Geared,       TEXT("bajaj"), 1320,  5550, 18,   53,  4,    1,  2,    .35f, .68f, .10f, 1220, 2780, 0, .78f }, // Bajaj RE
         { EDrive::Geared,     TEXT("rickshaw"), 1160,  4750, 15,   49,  4,    1,  2,    .63f, .60f, .24f }, // Bhushan auto
         { EDrive::Geared,     TEXT("hatchback"), 870,  6050, 25,   89,  5,    3,  2,    .44f, .36f, .13f }, // WagonR taxi
         { EDrive::Geared,     TEXT("hatchback"), 950,  5820, 22,   72,  4,    2,  2,    .48f, .67f, .20f }, // Tata Nano
         { EDrive::Geared,     TEXT("hatchback"), 780,  6200, 29,   94,  5,    4,  2,    .58f, .22f, .03f }, // Ertiga
         { EDrive::Geared,     TEXT("hatchback"), 710,  4950, 24,   77,  4,    4,  2,    .64f, .58f, .22f }, // Padmini taxi
-        { EDrive::Geared,             nullptr,  770,  3800, 20,   72,  4,    4,  2,    .77f, .54f, .32f }, // Ambassador diesel voice
-        { EDrive::Geared,             nullptr,  810,  4150, 20,   82,  6,    4,  2,    .70f, .65f, .12f }, // Thar diesel voice
-        { EDrive::Geared,             nullptr,  895,  3450, 16,   63,  5,    2,  2,    .80f, .74f, .30f }, // Ace Gold diesel voice
+        { EDrive::Geared,  TEXT("light-diesel"), 770,  3800, 20,   72,  4,    4,  2,    .77f, .54f, .32f, 850, 1110, 0, .62f }, // Ambassador diesel voice
+        { EDrive::Geared,       TEXT("thar"),   810,  4200, 20,   82,  6,    4,  2,    .70f, .53f, .08f, 840, 1480, 2550, .82f }, // Thar diesel voice
+        { EDrive::Geared,  TEXT("light-diesel"), 895,  3450, 16,   63,  5,    2,  2,    .80f, .74f, .30f, 850, 1110, 0, .42f }, // Ace Gold diesel voice
         { EDrive::Continuous, TEXT("hatchback"), 805,  5550,  0,   75,  1,    3,  2,    .38f, .27f, .06f }, // Mint Teal compact
     };
     static_assert(UE_ARRAY_COUNT(EngineVoices) == static_cast<int32>(EVoice::Count));
@@ -341,6 +345,10 @@ void URanwarEngineSoundWave::Initialize(ERanwarVehicleVoice Voice)
     {
         LoadEngineRecording(Profile.Recording, TEXT("idle"), IdleRecording);
         LoadEngineRecording(Profile.Recording, TEXT("loaded"), LoadedRecording);
+        if (Profile.RecordedHighRpm > 0)
+        {
+            LoadEngineRecording(Profile.Recording, TEXT("high"), HighRecording);
+        }
     }
     if (Profile.Cylinders > 0)
     {
@@ -390,7 +398,7 @@ void URanwarEngineSoundWave::SetOperatingPoint(float SpeedKph, float Throttle)
             FMath::Clamp(FMath::Sqrt(Speed) * .48f + Load * (.33f + .18f * Speed), 0.0f, 1.0f));
         break;
     case EDrive::Electric:
-        Revs = FMath::Lerp(Voice.IdleHzOrRpm, Voice.MaximumHzOrRpm, FMath::Clamp(Speed * .93f + Load * .07f, 0.0f, 1.0f));
+        Revs = FMath::Lerp(Voice.IdleHzOrRpm, Voice.MaximumHzOrRpm, Speed);
         break;
     case EDrive::Bicycle:
         Revs = Speed * Voice.MaximumHzOrRpm;
@@ -408,13 +416,14 @@ int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 
     const float Load = RequestedLoad.Load();
     const float Revs = RequestedRevs.Load();
     constexpr float Response = 0.00062f;
+    const float RevsResponse = Voice.Drive == EDrive::Electric ? .0014f : .00030f + .00058f * Voice.Attack;
     constexpr float FadePerSample = 1.0f / (0.04f * RanwarSampleRate);
     OutAudio.SetNumUninitialized(NumSamples * static_cast<int32>(sizeof(int16)));
     for (int32 Index = 0; Index < NumSamples; ++Index)
     {
         FilteredSpeed += Response * (Speed - FilteredSpeed);
         FilteredLoad += Response * (Load - FilteredLoad);
-        FilteredRevs += Response * (Revs - FilteredRevs);
+        FilteredRevs += RevsResponse * (Revs - FilteredRevs);
         FadeInGain = FMath::Min(1.0f, FadeInGain + FadePerSample);
         const float Noise = NextNoise(NoiseState);
         RoadNoise += (.08f + .19f * FilteredSpeed) * (Noise - RoadNoise);
@@ -426,27 +435,71 @@ int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 
             const float Pulse = ReadPulse(PulseCycle, PulseCursor);
             const float Edge = Pulse - ReadPulse(PulseCycle, FMath::Frac(1.0f + PulseCursor - .018f));
             const float Rev = FMath::Clamp((FilteredRevs - Voice.IdleHzOrRpm) / (Voice.MaximumHzOrRpm - Voice.IdleHzOrRpm), 0.0f, 1.0f);
-            Sound += Pulse * (.35f + .36f * FilteredLoad + .13f * Rev)
+            const float Combustion = Pulse * (.35f + .36f * FilteredLoad + .13f * Rev)
                 + Edge * Voice.Attack * (.09f + .29f * FilteredLoad)
                 + RoadNoise * Voice.Attack * FMath::Abs(Pulse) * (.12f + .26f * FilteredLoad);
-            // The original recordings provide a quiet intake/exhaust texture. Firing rate,
-            // cylinder count, shift response and the dominant pulse sound come from the model voice.
-            if (!IdleRecording.IsEmpty() && !LoadedRecording.IsEmpty())
+            float Engine = Combustion;
+            if (HasDriveRecordings())
             {
-                const float Idle = ReadLoop(IdleRecording, IdleCursor, .82f + .47f * Rev + .12f * Voice.ExhaustBody);
-                const float Loaded = ReadLoop(LoadedRecording, LoadedCursor, .66f + .63f * Rev + .12f * Voice.Attack);
-                Sound += FMath::Lerp(Idle, Loaded, FMath::SmoothStep(.10f, .82f, Rev * .55f + FilteredLoad * .7f)) * .27f;
+                if (Voice.RecordedIdleRpm > 0)
+                {
+                    // Match the recorded firing rate to the live operating RPM.
+                    // Keep large pitch shifts quiet and let the engine-order model fill the ends.
+                    auto Recorded = [this](const TArray<int16>& Loop, float& Cursor, float Reference, float& Confidence)
+                    {
+                        const float Ratio = FilteredRevs / Reference;
+                        Confidence = FMath::SmoothStep(.43f, .70f, Ratio) * (1.0f - FMath::SmoothStep(1.40f, 2.10f, Ratio));
+                        return ReadLoop(Loop, Cursor, FMath::Clamp(Ratio, .48f, 1.90f));
+                    };
+                    float IdleFit, LoadFit;
+                    const float Idle = Recorded(IdleRecording, IdleCursor, Voice.RecordedIdleRpm, IdleFit);
+                    const float Loaded = Recorded(LoadedRecording, LoadedCursor, Voice.RecordedLoadRpm, LoadFit);
+                    const float LoadMix = FMath::SmoothStep(Voice.RecordedIdleRpm * 1.17f,
+                        Voice.RecordedLoadRpm, FilteredRevs);
+                    float Recording = FMath::Lerp(Idle, Loaded, LoadMix);
+                    float Fit = FMath::Lerp(IdleFit, LoadFit, LoadMix);
+                    if (!HighRecording.IsEmpty())
+                    {
+                        float HighFit;
+                        const float High = Recorded(HighRecording, HighCursor, Voice.RecordedHighRpm, HighFit);
+                        const float HighMix = FMath::SmoothStep(Voice.RecordedLoadRpm, Voice.RecordedHighRpm, FilteredRevs);
+                        Recording = FMath::Lerp(Recording, High, HighMix);
+                        Fit = FMath::Lerp(Fit, HighFit, HighMix);
+                    }
+                    const float Level = .44f + .52f * FilteredLoad + .22f * Rev;
+                    Engine = FMath::Lerp(Combustion, Recording * Level, Voice.RecordingBlend * Fit);
+                }
+                else
+                {
+                    const float Idle = ReadLoop(IdleRecording, IdleCursor, .82f + .47f * Rev + .12f * Voice.ExhaustBody);
+                    const float Loaded = ReadLoop(LoadedRecording, LoadedCursor, .66f + .63f * Rev + .12f * Voice.Attack);
+                    Engine += FMath::Lerp(Idle, Loaded,
+                        FMath::SmoothStep(.10f, .82f, Rev * .55f + FilteredLoad * .7f)) * Voice.RecordingBlend;
+                }
             }
+            Sound += Engine;
         }
         else
         {
             DrivePhase = FMath::Frac(DrivePhase + FilteredRevs / RanwarSampleRate);
             if (Voice.Drive == EDrive::Electric)
             {
-                const float Motion = FMath::Clamp(FilteredSpeed * .68f + FilteredLoad * .55f, 0.0f, 1.0f);
-                const float Motor = .115f * FMath::Sin(TwoPi * DrivePhase)
-                    + .035f * FMath::Sin(4.0f * TwoPi * DrivePhase) + .023f * FMath::Sin(7.0f * TwoPi * DrivePhase);
-                Sound += (Motor + .04f * RoadNoise) * Motion;
+                const float Rolling = FMath::SmoothStep(.003f, .20f, FilteredSpeed);
+                const float Regen = FMath::Clamp((FilteredSpeed - Speed) * 8.0f, 0.0f, 1.0f) * (1.0f - FilteredLoad);
+                const float MotorOrder = TwoPi * DrivePhase;
+                SecondaryPhase = FMath::Frac(SecondaryPhase + FilteredRevs * 1.018f / RanwarSampleRate);
+                const float Torque = .07f + .71f * FilteredLoad + .22f * Regen;
+                const float Motors = .042f * (FMath::Sin(MotorOrder) + .69f * FMath::Sin(TwoPi * SecondaryPhase))
+                    + (.011f + .014f * Regen) * FMath::Sin(3.0f * MotorOrder)
+                    + .013f * FilteredLoad * FMath::Sin(5.0f * MotorOrder);
+                Sound += Motors * Torque * Rolling;
+                if (HasDriveRecordings())
+                {
+                    const float Low = ReadLoop(IdleRecording, IdleCursor, .93f + .12f * FilteredSpeed);
+                    const float High = ReadLoop(LoadedRecording, LoadedCursor, .86f + .20f * FilteredSpeed);
+                    Sound += FMath::Lerp(Low, High, FMath::SmoothStep(.16f, .72f, FilteredSpeed))
+                        * (.42f + .41f * FilteredLoad + .17f * Regen) * Rolling;
+                }
             }
             else
             {

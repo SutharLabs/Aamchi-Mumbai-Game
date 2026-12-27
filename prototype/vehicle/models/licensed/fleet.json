@@ -3035,13 +3035,13 @@
       "creator": "MB_Mahesh",
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
-      "assembly_sha256": "4eab5e13fc2ce0e00aeb3e1e297b490f4cd2dca1f17ca87b5eec05f28912c8b6",
       "source_sha256": "a73a6a634a97400f5cdb025061af2071a91aa4147af1fe78be498461426a6b84",
       "changes": [
         "Separated all four road wheels from the Thar 4x4 mesh while preserving the rear-mounted spare tire on Body.",
         "Normalized length to 3.985 m and reduced mesh density for DX11 real-time driving.",
         "Red Rage panel review matched clearcoat response on the hood, front wings, painted door and jamb sections, preserving the original texture and wheel geometry."
       ],
+      "assembly_sha256": "4e3210c4058e45cafecfd40fef6679f865187adffb80b462c495fd767014bbd1",
       "driver_hip_unreal_cm": [
         -30.5,
         41.3,
