@@ -24,6 +24,7 @@ import numpy as np
 
 from common import pbr
 from ranwar_east_retail_frontages import MISU_WAY
+from ranwar_junction_shop_signs import JEFF_WAY
 from ranwar_mural_sites import reserved_wall
 
 
@@ -36,7 +37,6 @@ SHELL_RE = re.compile(r"^T\d+_\d+(?:_|$)")
 ROAD_FIT_BAYS = {
     255363737: (0, ((8.20, 6.45), (6.43, 13.76)), 2.45, 7.09, 0.24),       # Hill Road / Kobe
     255363746: (2, ((15.10, -497.15), (1.95, -495.04)), 8.86, 11.08, 0.22), # Hill Road / clipped corner storefront
-    636625088: (0, ((161.93, -470.41), (170.41, -473.18)), 2.14, 4.37, 0.20),  # Jeff Caterers side frontage
     913464148: (0, ((139.64, -341.80), (149.94, -337.12)), 2.19, 5.57, 0.24),  # Waroda / Van-des Villa approach
     1421889453: (0, ((208.48, -295.83), (208.80, -302.92)), 0.40, 5.51, 0.24), # Vessaoker Villa
 }
@@ -1052,7 +1052,7 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
     sign_anchors = []
     used_signs_by_loc = []  # (sign_id, gx, gz, street) -> enforces ZERO repeats on same street or within 130 m!
     used_osm_pois = set()
-    shop_streets = {"Hill Road", "Waroda Road", "Chapel Road", "Bazar Road", "Veronica Street", "Veronica Road"}
+    shop_streets = {"Hill Road", "Waroda Road", "Chapel Road", "Veronica Street", "Veronica Road"}
 
     def pick_unique_bandra_sign(gx, gz, street, way_int, bi):
         """Match nearest real OSM Bandra shop within 28 m first; otherwise pick a unique unused catalog shop
@@ -1184,7 +1184,9 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
                     placed_here.append((sc_b, zb_b))
                     balcony_doors_built += 1
 
-        if not prof:
+        # Bazar's observed shops are fitted explicitly to their parcels. The
+        # stock residential doors and genuinely open L2 bays remain available.
+        if not prof or street == "Bazar Road" or way_int == JEFF_WAY:
             continue
         is_shop = (prof.get("facade_kit") == "shopfront_awning") or (street in shop_streets and prof.get("type_code") in ("T6", "T4", "T2"))
         if not is_shop:

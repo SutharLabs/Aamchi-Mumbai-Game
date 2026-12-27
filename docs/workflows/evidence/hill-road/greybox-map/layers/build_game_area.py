@@ -193,6 +193,10 @@ class KeepOut:
 
         district_source = (WORLD / "ranwar_district_edges.gd").read_text(encoding="utf-8")
         for name, path, width in side_road_stubs(district_source, self.roads, include_chapel=not self.vaidya):
+            if include_vaidya and name == "Bazar Road":
+                # The expanded map has the public road and both rows of parcels.
+                # Its inherited eight-metre stub cut back the mapped façades.
+                continue
             self.paths.append((path, width / 2 + 1.35))
             self.path_half_widths.append(width / 2)
             self.path_names.append(f"{name} closure")
@@ -771,7 +775,7 @@ class Batch:
 
 
 def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, ground_clearances,
-                 batches, omitted, accounting):
+                 batches, omitted, accounting, entry_rework=None, entry_trim=None):
     mesh = obj.data
     coords, corners, faces, transform = world_geometry(obj)
     if LANDMARK_LAYOUT:
@@ -966,6 +970,21 @@ def collect_mesh(obj, section, bounds, keep_out, clearance, gate_clearances, gro
     polygon_materials = np.empty(len(mesh.polygons), dtype=np.int32)
     mesh.polygons.foreach_get("material_index", polygon_materials)
     names = material_slots[np.minimum(polygon_materials[poly_ids], len(material_slots) - 1)]
+    if entry_rework is not None and section == "near":
+        names = entry_rework.replace_faces(triangles, poly_ids, names, render_kept)
+    if entry_trim is not None and obj.name.startswith(("V1_BandraFacadeKits", "V1_BandraAlleyMicroDetails")):
+        skirting = np.isin(names, ("mat_V1_mat_bandra_plinth_dark", "mat_V1_mat_alley_moss_skirt"))
+        visible = render_kept.copy()
+        visible[list(partial)] = True
+        candidates = np.flatnonzero(visible & skirting)
+        removed, clipped = entry_trim.candidates(triangles[candidates])
+        render_kept[candidates[removed]] = False
+        for face in candidates[removed]:
+            partial.pop(face, None)
+        for index, masks in clipped.items():
+            face = candidates[index]
+            render_kept[face] = False
+            partial.setdefault(face, []).extend(masks)
 
     if planted_tree:
         add_low_fixture_faces(render_kept & np.isin(names, TRUNK_MATERIALS), triangles, tile_indices,
@@ -1262,6 +1281,8 @@ def main():
         from bandra_roads_and_shoreline_kit import apply_roads_and_shoreline_kit
         from bandra_mural_and_alley_kit import build_bandra_murals_and_alleys
         from bandra_shopfront_3d_kit import build_3d_shopfronts_and_reused_assets
+        from bazar_chapel import build_bazar_chapel
+        from bazar_frontages import build_bazar_frontages, remove_bazar_stock_frontages
         from best_bus_stop_kit import build_all_best_bus_stops
         all_roads = AllRoadsClearance(scene, keep_out, bandra_junction)
         # Drop the reviewed lane props before exporting either visuals or collision.
@@ -1299,19 +1320,39 @@ def main():
         mural_alley_objs, _ = build_bandra_murals_and_alleys(originals, scene, profiles, keep_out, access, result, all_roads=all_roads)
         originals.extend(mural_alley_objs)
         from bandra_compound_lights_kit import build_compound_light_fixtures
+        # The photographed chapel frontage supersedes this inferred garden gate.
+        chapel_gate = "L2_gate_garden_gate_28"
+        originals = [obj for obj in originals if obj.name != chapel_gate]
         compound_gate_access = [
             point for point in access if str(point.get("owner", "")) not in RETIRED_ST_STANISLAUS_PITCH_GATES
+            and point.get("gate_object") != chapel_gate
         ]
         compound_light_objs, _ = build_compound_light_fixtures(
             scene, keep_out, compound_gate_access, result, all_roads=all_roads)
         originals.extend(compound_light_objs)
         fitted_headers = compact_stock_headers(originals, scene)
         print(f"[DistrictStreets] Fitted stock frontage vertices by OSM way: {fitted_headers}", flush=True)
+        bazar_retired = remove_bazar_stock_frontages(originals, scene)
+        originals.extend(build_bazar_frontages(result, scene, all_roads))
+        originals.extend(build_bazar_chapel(result, scene))
+        print(f"[BazarRoad] Retired {bazar_retired} stock frontage polygons on the two photographed parcels", flush=True)
     bpy.context.view_layer.update()
     batches = defaultdict(Batch)
     excluded = Counter()
     omitted = Counter()
     accounting = []
+    entry_rework = None
+    entry_trim = None
+    if INSET_ST_PETERS:
+        from ranwar_entry_rework import EntranceRework
+        entry_rework = EntranceRework(access, scene["buildings"])
+        originals.extend(entry_rework.fit_recesses(originals, scene, keep_out, visual_clearance,
+                                                    playable_outline, result))
+        entry_trim = WallClearance(())
+        # Stop the visual-only façade skirting at each open jamb.
+        for center, outward, half_width in entry_rework.open_thresholds:
+            entry_trim._strip(center - .03 * outward, center + .10 * outward, half_width)
+        bpy.context.view_layer.update()
     scenic_bounds = np.array((*bounds[:2], 710.0 if playable_outline else 510.0, source_bounds[3]))
     bandra_bounds = np.array((*bounds[:2], bounds[2], max(bounds[3], 246.0)))
     peninsula_bounds = np.asarray(bandra_junction["peninsula"]["scenery_bounds_xz"]) if bandra_junction else bandra_bounds
@@ -1326,7 +1367,16 @@ def main():
                        bandra_bounds if obj.get("bandra_section") else
                        scenic_bounds if obj.get("vaidya_section") else source_bounds)
         collect_mesh(obj, section, tile_bounds, keep_out, visual_clearance, gate_clearances, ground_clearances,
-                     batches, omitted, accounting)
+                     batches, omitted, accounting, entry_rework, entry_trim)
+
+    if entry_rework is not None:
+        entry_rework.fit_caps(originals, frontage_plan["buildings"])
+        entries = entry_rework.build(result)
+        bpy.context.view_layer.update()
+        for obj in entries:
+            collect_mesh(obj, "near", bandra_bounds, keep_out, visual_clearance, gate_clearances,
+                         ground_clearances, batches, omitted, accounting)
+        print(f"[RanwarEntries] Built {len(entry_rework.entries)} fitted doors: {dict(entry_rework.counts)}", flush=True)
 
     bpy.ops.object.select_all(action="DESELECT")
     tile_records = {}
@@ -1384,6 +1434,8 @@ def main():
             manifest["access_points"].append(point)
     (OUT / "area.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     (OUT / "source-omissions.json").write_text(json.dumps(accounting, indent=2) + "\n", encoding="utf-8")
+    if entry_rework is not None:
+        entry_rework.write_report(OUT / "entrance-rework.json")
     report = {
         "bounds_xz": bounds.tolist(), "bytes": glb.stat().st_size, "tiles": len(tile_records),
         "sections": counts, "protected_triangles_removed": omitted,

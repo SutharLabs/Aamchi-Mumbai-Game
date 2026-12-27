@@ -759,7 +759,8 @@ def build_reusable_facade_kits(originals, scene, profiles, keep_out, mats, colle
             # 3. Sloped corrugated tin shopfront rain-hood STRICTLY ABOVE the 2.50..3.20m shutter-header signboard
             #    and ONLY on blank walls without native L2 canopies & eave_z >= 4.2m (ZERO roof-through-board clipping!)
             has_awning = False
-            if kit == "shopfront_awning" and not already_fenestrated and length >= 4.4 and eave_z >= 4.2:
+            if (kit == "shopfront_awning" and prof.get("street") != "Bazar Road"
+                    and not already_fenestrated and length >= 4.4 and eave_z >= 4.2):
                 probe_far = np.array([[mx + nx_g * 1.15, mz + nz_g * 1.15], [mx + nx_g * 1.85, mz + nz_g * 1.85]])
                 if not keep_out.mask(probe_far).any():
                     awn_mat = 2 if (way_int + i) % 3 != 0 else 3
@@ -916,7 +917,9 @@ def build_compound_wall_kit(access, keep_out, mats, collection, all_roads=None):
 
     # The main campus now has a continuous perimeter. The retired interior
     # gates must not spawn replacement wings on the same compound.
-    skip_owners = {"152632013", *RETIRED_ST_STANISLAUS_PITCH_GATES}
+    # St. Joseph's Chapel uses its photographed low porch rails in place of
+    # the legacy inferred gateline and its stock compound wall wings.
+    skip_owners = {"152632013", "1225441926", *RETIRED_ST_STANISLAUS_PITCH_GATES}
 
     for ap in access:
         if ap.get("kind") not in gate_kinds or str(ap.get("owner", "")) in skip_owners:

@@ -69,16 +69,35 @@ def approach_surfaces(scene):
     }
 
 
-def bazar_junction_apron(scene):
-    """Join the two paved ends across the small dirt gap on the mapped axis."""
+def bazar_road_repairs(scene):
+    """Fit the playable road around mapped walls at the bend and junction."""
     from shapely import LineString, Polygon, box, union_all
 
-    road = next(line for line in scene["road_lines"] if line["name"] == "Bazar Road")
-    limits = box(152.70, -481.12, 156.95, -478.86)
-    travel_strip = LineString(road["xz"]).buffer(1.65, cap_style="flat").intersection(limits)
-    walls = (Polygon(building["fp"]).buffer(0.12) for building in scene["buildings"]
+    bazar = next(line for line in scene["road_lines"] if line["name"] == "Bazar Road")
+    half_width = bazar["w"] / 2
+    axis = LineString(bazar["xz"])
+    paved = axis.buffer(half_width, cap_style="flat")
+    # Use the available width at the Chapel tie-in. The connecting foundation
+    # already owns the far end, so only fill the seam on the Bazar approach.
+    junction = paved.intersection(box(152.30, -481.12, 158.05, -478.86))
+
+    # Kapasi's mapped corner approaches the axis. Taper into the open side
+    # opposite the corner so the usable width does not disappear at the bend.
+    # These dimensions fit the game's mapped geometry and are not survey data.
+    start, stop = np.asarray(bazar["xz"][-2:], dtype=float)
+    along = (stop - start) / np.linalg.norm(stop - start)
+    normal = np.array((-along[1], along[0]))
+    stations = ((11.5, 0.0), (17.0, 0.58), (19.6, 0.58), (24.2, 0.0))
+    outer = [start + along * s + normal * (half_width + extra) for s, extra in stations]
+    inner = [start + along * s + normal * (half_width - 0.08) for s, _ in reversed(stations)]
+    pinch = Polygon([*outer, *inner])
+
+    limits = junction.union(pinch).envelope
+    masks = (Polygon(building["fp"]).buffer(0.08) for building in scene["buildings"]
              if len(building.get("fp", ())) >= 3)
-    return travel_strip.difference(union_all([wall for wall in walls if wall.intersects(limits)]))
+    footways = (Polygon(face) for key in ("footway", "sidewalk") for face in scene["roads"][key])
+    occupied = union_all([shape for shapes in (masks, footways) for shape in shapes if shape.intersects(limits)])
+    return junction.difference(occupied), pinch.difference(occupied)
 
 
 def build_mosque_approach(scene, collection):
@@ -100,15 +119,19 @@ def build_mosque_approach(scene, collection):
         obj["bandra_section"] = "ground"
         obj["bandra_collision"] = True
         objects.append(obj)
-    apron = Bucket("WarodaBazarJunctionPavement", bpy.data.materials["mat_L1_asphalt_lane"], uv=4.0)
-    for face in constrained_delaunay_triangles(bazar_junction_apron(scene)).geoms:
-        points = [(x, -z, float(np.interp(z, (-481.12, -478.86), (0.041, 0.030))))
-                  for x, z in list(face.exterior.coords)[:-1]]
-        apron.face(points, (0, 0, 1))
-    pavement = apron.build(collection)
-    pavement["bandra_section"] = "ground"
-    pavement["bandra_collision"] = True
-    objects.append(pavement)
+    junction, pinch = bazar_road_repairs(scene)
+    for name, patch, heights in (
+        ("WarodaBazarJunctionPavement", junction, ((-481.12, -478.86), (0.041, 0.030))),
+        ("BazarKapasiCarriageway", pinch, ((-506.0, -486.0), (0.042, 0.042))),
+    ):
+        apron = Bucket(name, bpy.data.materials["mat_L1_asphalt_lane"], uv=4.0)
+        for face in constrained_delaunay_triangles(patch).geoms:
+            points = [(x, -z, float(np.interp(z, *heights))) for x, z in list(face.exterior.coords)[:-1]]
+            apron.face(points, (0, 0, 1))
+        pavement = apron.build(collection)
+        pavement["bandra_section"] = "ground"
+        pavement["bandra_collision"] = True
+        objects.append(pavement)
     return objects
 
 
@@ -142,6 +165,6 @@ def mosque_frontage_mask(name, triangles):
     # All balusters, returns and fascia of the affected projections are
     # removed together. The adjoining windows and doors use separate faces.
     return (
-        within(145.79, 147.47, -620.75, -617.47, 3.55, 4.74)
+        within(145.79, 147.47, -620.75, -617.47, 3.55, 4.80)
         | within(146.38, 149.15, -596.01, -594.62, 1.70, 2.00)
     )

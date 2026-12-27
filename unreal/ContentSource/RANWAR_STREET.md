@@ -55,6 +55,12 @@ Stage the credited CC0 input packages before refreshing the map. The game resolv
 
 The importer places a timber bench and service cabinet behind the BEST shelter using their DirectX 11 fallback geometry and simple collision. Blender separates photographed plaster, stucco and tower concrete surfaces from the authored palette. Unreal binds each texture set at a maximum 1024 pixels per map. The same exchange plans roof fittings inside the actual footprint polygons, leaves space around authored equipment, and marks street-facing positions for awnings and rain decals. The importer duplicates reviewed Sandbar meshes into the Ranwar namespace and assigns native DirectX 11 materials. The source packages remain byte-for-byte intact. [Third-party ledger](../../docs/THIRD_PARTY.md#sandbarcity-unreal-intake)
 
+### Ranwar road aggregate and sediment
+
+The Ranwar v1 importer adds fine aggregate and patchy gray-brown sand deposits after installing the road weather materials. A world-space edge mask is baked from the paved triangles in the shared tile GLB and the foundation carriageways. The main-road materials, local asphalt and village lanes receive different strengths. Concrete and pavers get a lighter treatment where they meet the roadway. The material softens fine grain with distance, darkens sediment in rain and retains the existing normal maps and wetness response. The reference shows grit concentrated around paved edges and shop thresholds. [November 2024 Bazar Road panorama](https://www.google.com/maps/@?api=1&map_action=pano&pano=0-ByN11hjb2-p3fTPfSJPw&heading=84&pitch=0)
+
+With the level already imported, run `unreal/Tools/install_ranwar_road_sediment.py` in the Unreal Python commandlet for a material-only refresh. Finish with `unreal/Tools/make-dev.ps1 -IterativeCook -SmokeTest` and check the road in DirectX 11 in the Windows package.
+
 ## Owned Fab street dressing and Kavita's ponytail
 
 The 25 November Fab intake came from the project owner's My Library on epyc24. Stage the three prepared Quixel GLBs in the ignored `builds/local/unreal-ranwar/street-life/` directory. Match the `fab_wood_ladder`, `fab_canvas_sandbags`, and `fab_coconut` manifest entries to the respective GLB filenames and SHA-256 digests. All three meshes use floor-centered pivots and embedded 1024 px base color, normal and packed occlusion, roughness and metallic maps. The map importer grounds the shopfront dressing against the Ranwar floor and gives it no collision.

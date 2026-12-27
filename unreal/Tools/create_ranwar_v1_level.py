@@ -886,6 +886,7 @@ def main():
     from install_ranwar_banks import install_ranwar_banks
     from install_ranwar_clear_sky import install_clear_sky
     from install_ranwar_headlamp_optics import install_ranwar_headlamp_optics
+    from install_ranwar_road_sediment import install_road_sediment
     from install_ranwar_sea_link_lighting import install as install_sea_link_lighting
     from install_ranwar_street_furniture import install_street_furniture
     from install_ranwar_wet_surfaces import install_wet_surfaces
@@ -942,6 +943,7 @@ def main():
     apply_facade_materials(assets, asset_tools, require_vaidya=bool(manifest.get("vaidya_layout_sha256")))
     install_wet_surfaces(actors, axes, tile_source, CONTENT)
     install_bandra_surface_detail(assets, CONTENT)
+    install_road_sediment(tile_source, source / "ranwar-source.json", CONTENT, axes)
     alignment, placements = align_tiles(tiles, points, axes)
     counts = configure_tiles(actors, assets, mesh_editor, tiles, placements, points)
     register_v1_routes(actors, route, traffic, axes, manifest, ground_arrival_civilian)
