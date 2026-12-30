@@ -1,10 +1,11 @@
-"""Author a representative low-rise heritage frontage beside Ranwar Square."""
+"""Fit the two-level square cottage to the November 2024 Veronica Street reference."""
 
 import numpy as np
 
 from L2_facades import Bucket, M, WEA
 from hill113_frontage import wall_frame
-from ranwar_timber_access import TimberPlacement, append_level_guard, tag_collision
+from ranwar_timber_access import (TimberPlacement, append_flight, append_landing,
+                                  append_level_guard_collision, tag_collision, timber_kit)
 
 
 WAY_ID = 792086721
@@ -12,10 +13,12 @@ WAY_IDS = frozenset({WAY_ID})
 # Reviewed scene.json footprint, rotated to put the square-facing wall first.
 FOOTPRINT = ((109.99, -142.94), (120.53, -142.57), (120.09, -132.13), (109.1, -132.74))
 ROOF_RECTANGLE = ((109.1, -132.74), (120.09, -132.13), (120.67, -142.56), (109.68, -143.17))
-EAVE = 3.40
-ROOF_RISE = 1.90
+ORIGINAL_EAVE = 3.40
+EAVE = 5.52
+UPPER_FLOOR = 2.97
+ROOF_RISE = 1.47
 ROOF_OVERHANG = 0.45
-PORCH_DEPTH = -1.23
+PORCH_DEPTH = -1.56
 
 
 def perimeter():
@@ -23,12 +26,12 @@ def perimeter():
 
 
 def facade_mask(vertices_xz, heights):
-    """Discard only the generic façade details belonging to this cottage."""
+    """Discard only the generic faÃ§ade details belonging to this cottage."""
     center = vertices_xz.mean(axis=1)
     outline = np.asarray(FOOTPRINT)
     nearby = np.flatnonzero(
         np.all((center >= outline.min(axis=0) - 0.85) & (center <= outline.max(axis=0) + 0.85), axis=1)
-        & (heights.min(axis=1) < EAVE + 0.35)
+        & (heights.min(axis=1) < ORIGINAL_EAVE + 0.35)
     )
     result = np.zeros(len(center), dtype=bool)
     for frame, length in perimeter():
@@ -47,6 +50,8 @@ def buckets():
         "wood": M("ranwar_square_weathered_timber", (0.42, 0.28, 0.19), 0.80, tex="timber.jpg"),
         "paint": M("ranwar_square_patinated_wood", (0.44, 0.63, 0.56), 0.86, **WEA),
         "shadow": M("ranwar_square_deep_openings", (0.19, 0.22, 0.18), 0.80),
+        "blue": M("ranwar_square_upper_door_blue", (0.17, 0.32, 0.50), 0.84, **WEA),
+        "canopy": M("ranwar_square_corrugated_canopy", (0.48, 0.52, 0.51), 0.69, metal=0.38),
         "clay": M("ranwar_square_clay_eaves", (0.82, 0.61, 0.48), 0.85, tex="clay_tile.jpg"),
     }
     result = {key: Bucket(f"RanwarCottage_{key}", mat, 2.2) for key, mat in materials.items()}
@@ -90,41 +95,100 @@ def shutter(frame, mats, center, width, low, high, depth):
 
 
 def porch(frame, length, mats):
-    left, right = 1.24, length - 1.08
-    # Recessed structure, with entry treads wholly inside the OSM lot.
-    frame.quad(mats["recess"], left, right, 0.015, EAVE, PORCH_DEPTH)
-    for start, end in ((0, left), (right, length)):
-        frame.quad(mats["plaster"], start, end, 0.37, EAVE, 0)
-        frame.quad(mats["stone"], start, end, 0.015, 0.37, 0)
-    frame.box(mats["plaster"], left - 0.095, left, 0.015, EAVE, PORCH_DEPTH, -0.001, "LRT")
-    frame.box(mats["plaster"], right, right + 0.095, 0.015, EAVE, PORCH_DEPTH, -0.001, "LRT")
-    frame.box(mats["stone"], left, right, 0.015, 0.176, PORCH_DEPTH, -0.30)
-    door = left + 3.04
-    frame.box(mats["stone"], door - 0.76, door + 0.76, 0.015, 0.088, -0.31, -0.035)
+    right = length - 0.39
+    # Keep the stair, upper landing and ground colonnade inside the mapped lot.
+    frame.quad(mats["recess"], 0.0, right, 0.015, EAVE, PORCH_DEPTH)
+    frame.quad(mats["plaster"], right, length, 0.31, EAVE, 0.0)
+    frame.quad(mats["stone"], right, length, 0.015, 0.31, 0.0)
+    for end in (0.0, right):
+        frame.box(mats["plaster"], end, end + 0.09, 0.015, EAVE, PORCH_DEPTH, -0.002, "LRT")
 
-    frame.box(mats["wood"], left, right, 2.85, 3.12, -0.34, -0.038)
-    for post in (left + 0.08, door - 0.78, door + 0.78, right - 0.095):
-        frame.box(mats["stone"], post - 0.10, post + 0.10, 0.08, 0.33, -0.323, -0.083)
-        frame.box(mats["posts"], post - 0.066, post + 0.066, 0.33, 2.96, -0.30, -0.104)
-        frame.box(mats["wood"], post - 0.081, post + 0.081, 2.74, 2.89, -0.31, -0.067)
-    for start, end in ((left + 0.09, door - 0.78), (door + 0.78, right - 0.09)):
-        x, y, _ = frame.p(start, 0.0, -0.178)
-        placement = TimberPlacement((x, -y), tuple(frame.t), 0.176)
-        append_level_guard(placement, end - start, {"frame": mats["wood"], "rail": mats["paint"]},
-                           mats["rail_collision"], rail_height=0.744)
-    for at in np.arange(left + 0.17, right, 0.39):
-        frame.box(mats["wood"], at - 0.032, at + 0.032, 3.11, 3.34, -0.69, -0.018)
+    base = 0.055
+    run_start = 0.88
+    steps = 17
+    stair = timber_kit().StairSpec(steps=steps, rise=(UPPER_FLOOR - base) / steps,
+                                  going=0.266, clear_width=0.98)
+    center = -0.76
+    x, y, _ = frame.p(run_start, 0.0, center)
+    approach = TimberPlacement((x, -y), tuple(frame.t), base)
+    timber = {"frame": mats["wood"], "rail": mats["wood"], "tread": mats["wood"]}
+    collision = mats["rail_collision"]
+    append_flight(approach, stair, timber, collision)
+    landing = approach.at(stair.run, 0.0, stair.total_rise)
+    deck_right = right - 0.82
+    landing_length = deck_right - run_start - stair.run
+    append_landing(landing, 1.34, landing_length, timber, collision)
+    deck_start = run_start + stair.run
+    frame.box(mats["wood"], deck_start, deck_right, UPPER_FLOOR - 0.18, UPPER_FLOOR - 0.06, -1.5, -0.075)
+    frame.box(mats["wood"], deck_start, deck_right, UPPER_FLOOR + 0.88, UPPER_FLOOR + 0.95, -0.15, -0.05)
+    frame.box(mats["wood"], deck_start, deck_right, UPPER_FLOOR + 0.071, UPPER_FLOOR + 0.12, -0.15, -0.05)
+    rail_x, rail_y, _ = frame.p(deck_start, 0.0, -0.10)
+    rail = TimberPlacement((rail_x, -rail_y), tuple(frame.t), UPPER_FLOOR)
+    append_level_guard_collision(rail, landing_length, 0.94, 0.09, collision)
+    stair_edge = center + stair.clear_width / 2
+    frame.box(mats["wood"], deck_start - 0.028, deck_start + 0.028,
+              UPPER_FLOOR + 0.88, UPPER_FLOOR + 0.96, stair_edge, -0.08)
+    frame.box(collision, deck_start - 0.021, deck_start + 0.021,
+              UPPER_FLOOR, UPPER_FLOOR + 0.94, stair_edge, -0.08, "LR")
 
-    frame.quad(mats["shadow"], door - 0.59, door + 0.59, 0.17, 2.54, PORCH_DEPTH + 0.037)
-    frame.box(mats["wood"], door - 0.51, door + 0.51, 0.185, 2.16, PORCH_DEPTH + 0.04, PORCH_DEPTH + 0.079)
-    for edge in (door - 0.57, door, door + 0.57):
-        frame.box(mats["paint"], edge - 0.032, edge + 0.032, 0.18, 2.51, PORCH_DEPTH + 0.055, PORCH_DEPTH + 0.099)
-    shutter(frame, mats, left + 1.10, 1.20, 0.97, 2.37, PORCH_DEPTH + 0.015)
-    shutter(frame, mats, right - 1.49, 1.31, 0.96, 2.39, PORCH_DEPTH + 0.015)
+    balcony_lattice(frame, mats["wood"], deck_start, deck_right)
+    frame.box(mats["wood"], deck_right - 0.05, deck_right + 0.03,
+              UPPER_FLOOR + 0.07, UPPER_FLOOR + 0.95, -1.43, -0.08, "LRTB")
+    frame.box(collision, deck_right - 0.026, deck_right + 0.018,
+              UPPER_FLOOR, UPPER_FLOOR + 0.95, PORCH_DEPTH, -0.08, "LR")
+    for at in (deck_start + 0.05, deck_start + 1.35, deck_right - 0.07):
+        frame.box(mats["posts"], at - 0.064, at + 0.064, 0.155, UPPER_FLOOR - 0.12, -0.28, -0.14)
+        frame.box(mats["wood"], at - 0.042, at + 0.042, UPPER_FLOOR, 5.11, -0.17, -0.076)
+        frame.box(mats["stone"], at - 0.08, at + 0.08, 0.015, 0.16, -0.32, -0.11)
+
+    door_left, door_right = deck_start + 0.17, deck_start + 1.10
+    frame.box(mats["wood"], door_left - 0.07, door_right + 0.06, UPPER_FLOOR, 5.11,
+              PORCH_DEPTH, PORCH_DEPTH + 0.052)
+    frame.box(mats["blue"], door_left, door_right, UPPER_FLOOR + 0.08, 5.025,
+              PORCH_DEPTH + 0.048, PORCH_DEPTH + 0.076)
+    for center_a in (door_left + 0.19, door_right - 0.19):
+        frame.box(mats["blue"], center_a - 0.15, center_a + 0.15, UPPER_FLOOR + 0.23, 4.86,
+                  PORCH_DEPTH + 0.075, PORCH_DEPTH + 0.10)
+
+    for at in (deck_start + 1.94, deck_right - 0.49):
+        shutter(frame, mats, at, 0.92, UPPER_FLOOR + 0.87, 4.88, PORCH_DEPTH + 0.012)
+    for at in (deck_start + 0.86, deck_start + 2.20):
+        frame.box(mats["paint"], at - 0.59, at + 0.59, 0.14, 2.42, PORCH_DEPTH, PORCH_DEPTH + 0.048)
+        frame.quad(mats["shadow"], at - 0.50, at + 0.50, 0.25, 2.30, PORCH_DEPTH + 0.051)
+        for a in (at - 0.50, at, at + 0.50):
+            frame.box(mats["paint"], a - 0.028, a + 0.028, 0.21, 2.33,
+                      PORCH_DEPTH + 0.049, PORCH_DEPTH + 0.078)
+    frame.box(mats["stone"], deck_start, right, 0.015, 0.12, PORCH_DEPTH, -0.13)
+    balcony_canopy(frame, mats["canopy"], deck_start + 0.78, deck_right + 0.27)
+
+
+def balcony_lattice(frame, wood, start, end):
+    count = round((end - start) / 0.23)
+    cell = (end - start) / count
+    for i in range(count):
+        a = start + i * cell
+        lo, hi = UPPER_FLOOR + 0.12, UPPER_FLOOR + 0.88
+        for rise, top, depth in ((lo, hi, -0.126), (hi, lo, -0.100)):
+            frame.prism(wood, [(a, rise), (a + cell, top), (a + cell, top + 0.028), (a, rise + 0.028)],
+                        depth, depth + 0.023)
+
+
+def balcony_canopy(frame, mesh, start, end):
+    count = round((end - start) / 0.23)
+    step = (end - start) / count
+    for i in range(count):
+        a = start + i * step
+        ribs = ((0.0, 0.0), (0.27, 0.026), (0.49, 0.042), (0.72, 0.026), (1.0, 0.0))
+        for (u, h), (v, next_h) in zip(ribs, ribs[1:]):
+            left, right = a + step * u, a + step * v
+            mesh.face([frame.p(left, 5.22 + h, PORCH_DEPTH), frame.p(right, 5.22 + next_h, PORCH_DEPTH),
+                       frame.p(right, 4.93 + next_h, -0.042), frame.p(left, 4.93 + h, -0.042)],
+                      (0.0, 0.0, 1.0))
+    frame.box(mesh, start, end, 4.896, 4.94, -0.073, -0.038)
 
 
 def build(collection):
-    """Replace the generic shell while preserving the mapped lot and gable scale."""
+    """Retain the parcel outline and match the square-facing two-storey silhouette."""
     mats = buckets()
     walls = perimeter()
     porch(*walls[0], mats)
@@ -138,6 +202,8 @@ def build(collection):
             shutter(frame, mats, 4.56, 0.91, 1.06, 2.35, 0.002)
         else:
             shutter(frame, mats, length * 0.52, 0.87, 1.15, 2.3, 0.002)
+        for a in (0.33, 0.67):
+            shutter(frame, mats, length * a, 0.92, 3.82, 5.04, 0.002)
     roof(mats["clay"])
 
     objects = []

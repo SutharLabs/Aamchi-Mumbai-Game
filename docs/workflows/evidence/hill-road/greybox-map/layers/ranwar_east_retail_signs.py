@@ -32,6 +32,11 @@ def write_marathi(frame, ink, key, center, bottom, depth, width, height):
     sign = baked_signs()[key]
     if sign["nfc"] != TEXT[key]:
         raise ValueError(f"Regenerate the east Ranwar Marathi sign for {key}")
+    write_outline(frame, ink, sign, center, bottom, depth, width, height)
+
+
+def write_outline(frame, ink, sign, center, bottom, depth, width, height):
+    """Place shaped glyph triangles in the outward reading direction of a façade."""
     left, low, right, high = sign["bounds"]
     scale = min(width / (right - left), height / (high - low))
     reading = 1 if frame.tb[1] * frame.nb[0] >= frame.tb[0] * frame.nb[1] else -1

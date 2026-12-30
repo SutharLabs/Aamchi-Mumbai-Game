@@ -174,7 +174,7 @@ def sample_polyline(pts, step_m):
             seg_idx += 1
 
 
-def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection):
+def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection, *, median_runs=None):
     """Build Phase-3 realistic Mumbai road markings, coastal kerbs & Hill Road precast BMC divider:
       - B.J. Road near the Arabian Sea is UNDIVIDED (zero central kerb wall!) with flush white
         lane markings and our dual-approved weathered black-and-white coastal kerbs ONLY on the
@@ -377,7 +377,8 @@ def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection)
                     return x0 + (x1 - x0) * ((z_val - z0) / dz)
             return None
 
-        median_runs = ((-495.0, -432.0), (-395.0, -252.0), (-228.0, -196.0), (-168.0, -88.0), (-64.0, -24.0))
+        if median_runs is None:
+            median_runs = ((-495.0, -432.0), (-395.0, -252.0), (-228.0, -196.0), (-168.0, -88.0), (-64.0, -24.0))
         for z_lo, z_hi in median_runs:
             z_cur = z_lo
             step_z = 1.00
@@ -415,17 +416,22 @@ def build_roads_curbs_crossings_kit(keep_out, bandra_junction, mats, collection)
                     blk_idx += 1
                     continue
                 mat_i = 0 if (blk_idx % 2 == 0) else 1
+                low_hill_market_run = z_lo == -495.0
                 # Approved 3-tier battered BMC precast median profile (base 0.42m -> waist 0.34m -> coping 0.24m!)
-                add_box_world(bm_div, uv_div, p0_b, p1_b, nb, 0.00, 0.14, -0.21, 0.21, mat_i)
-                add_box_world(bm_div, uv_div, p0_b, p1_b, nb, 0.14, 0.23, -0.17, 0.17, mat_i)
-                add_box_world(bm_div, uv_div, p0_b, p1_b, nb, 0.23, 0.28, -0.12, 0.12, mat_i)
+                if low_hill_market_run:
+                    add_box_world(bm_div, uv_div, p0_b, p1_b, nb, 0.00, 0.115, -0.21, 0.21, mat_i)
+                    add_box_world(bm_div, uv_div, p0_b, p1_b, nb, 0.115, 0.15, -0.17, 0.17, mat_i)
+                else:
+                    add_box_world(bm_div, uv_div, p0_b, p1_b, nb, 0.00, 0.14, -0.21, 0.21, mat_i)
+                    add_box_world(bm_div, uv_div, p0_b, p1_b, nb, 0.14, 0.23, -0.17, 0.17, mat_i)
+                    add_box_world(bm_div, uv_div, p0_b, p1_b, nb, 0.23, 0.28, -0.12, 0.12, mat_i)
                 # Flush embedded amber reflector stud on shoulder of yellow blocks
-                if blk_idx % 2 == 0:
+                if blk_idx % 2 == 0 and not low_hill_market_run:
                     rm0 = (0.5 * (p0_b[0] + p1_b[0]) - dx_b * 0.05, 0.5 * (p0_b[1] + p1_b[1]) - dy_b * 0.05)
                     rm1 = (0.5 * (p0_b[0] + p1_b[0]) + dx_b * 0.05, 0.5 * (p0_b[1] + p1_b[1]) + dy_b * 0.05)
                     add_box_world(bm_div, uv_div, rm0, rm1, nb, 0.22, 0.255, -0.15, 0.15, 7)
                 # Level bullnose end-plinth + flush-bolted striped hazard bollard at start & end of each median island!
-                if blk_idx == 0 or (z_cur + step_z * 2.0 > z_hi):
+                if not low_hill_market_run and (blk_idx == 0 or z_cur + step_z * 2.0 > z_hi):
                     end_p = (p0_b[0] + dx_b * 0.20, p0_b[1] + dy_b * 0.20)
                     add_box_world(bm_div, uv_div, p0_b, end_p, nb, 0.28, 0.305, -0.11, 0.11, 4)
                     add_box_world(bm_div, uv_div, p0_b, end_p, nb, 0.305, 0.50, -0.072, 0.072, 1)

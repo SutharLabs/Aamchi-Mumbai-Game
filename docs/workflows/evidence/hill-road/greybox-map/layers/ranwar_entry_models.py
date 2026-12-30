@@ -17,6 +17,15 @@ PAINT = {
 PALETTES = tuple(PAINT)
 STYLES = ("panel", "fanlight", "louvre", "grille", "lobby", "steel", "civic")
 
+# Reference-fitted finishes are kept outside the district's randomized palette.
+BAZAR_PAINT = {
+    "laxmi_timber": (0.163, 0.077, 0.053),
+    "bandra_red": (0.38, 0.17, 0.15),
+    "bandra_slats": (0.45, 0.205, 0.177),
+    "stair_brown": (0.146, 0.103, 0.075),
+    "variety_iron": (0.154, 0.146, 0.125),
+}
+
 
 def entry_buckets():
     """Share finishes and mesh buckets district-wide, independent of parcel count."""
@@ -30,7 +39,7 @@ def entry_buckets():
         "glass": ((0.195, 0.267, 0.280), 0.30, 0.0),
         "frosted": ((0.301, 0.365, 0.364), 0.53, 0.0),
     }
-    for name, tone in PAINT.items():
+    for name, tone in (PAINT | BAZAR_PAINT).items():
         finishes[name] = (tone, 0.79, 0.0)
         finishes[f"{name}_worn"] = (tuple(channel * 0.91 + 0.057 for channel in tone), 0.86, 0.0)
     return {
@@ -205,6 +214,77 @@ def _civic(door):
     door.handle(0.552, "brass", pull=True)
 
 
+def _laxmi_timber(door):
+    # The narrow entrance in the close-up sits in shadow between orange-red jambs.
+    door.face("reveal", 0.075, 0.924, 0.063, 0.948, 0.022)
+    for i in range(6):
+        left = 0.097 + i * 0.134
+        door.box(door.palette, left, left + 0.130, 0.069, 0.942, 0.023, 0.030)
+    for y in (0.091, 0.775):
+        door.box(door.palette, 0.098, 0.893, y, y + 0.032, 0.030, 0.036)
+    door.handle(0.818, "iron")
+
+
+def _bandra_service(door):
+    # Preserve the service entrance within the closed red shutter frontage.
+    door.face(door.palette, 0.086, 0.91, 0.057, 0.95, 0.023)
+    # Continue the adjacent maroon shutter's horizontal pitch across the leaf.
+    for index in range(30):
+        low = (0.162 + index * 0.075 - door.bottom) / door.height
+        ridge = low + .018 / door.height
+        end = ridge + .009 / door.height
+        if low < .057 or end > .95:
+            continue
+        points = ((0.095, low, .024), (0.906, low, .024),
+                  (0.906, ridge, .037), (0.095, ridge, .037))
+        back = tuple(door.frame.p(x * door.width, door.height_at(y), depth) for x, y, depth in points)
+        door.materials["bandra_slats"].face(back, door.frame.nb)
+        points = ((0.095, ridge, .037), (0.906, ridge, .037),
+                  (0.906, end, .024), (0.095, end, .024))
+        front = tuple(door.frame.p(x * door.width, door.height_at(y), depth) for x, y, depth in points)
+        door.materials[door.palette].face(front, door.frame.nb)
+    door.box("iron", 0.736, 0.869, 0.421, 0.512, 0.032, 0.040)
+    door.handle(0.794, "alloy", pull=True)
+
+
+def _bazar_stair_gate(door):
+    door.face("reveal", 0.079, 0.924, 0.051, 0.951, 0.020)
+    for level in (0.188, 0.629, 0.900):
+        door.box(door.palette, 0.087, 0.913, level, level + 0.015, 0.023, 0.046)
+    for i in range(12):
+        center = 0.110 + 0.071 * i
+        door.box(door.palette, center - 0.010, center + 0.010, 0.137, 0.918, 0.024, 0.050)
+    door.box(door.palette, 0.089, 0.920, 0.063, 0.144, 0.023, 0.038)
+    door.handle(0.824, "iron", pull=True)
+
+
+def _variety_gate(door):
+    door.face("reveal", 0.080, 0.920, 0.152, 0.936, 0.020)
+    door.bevel(door.palette, 0.091, 0.902, 0.061, 0.152, 0.023, 0.034)
+    for i in range(-4, 8):
+        left, right = 0.093, 0.904
+        left_y = 0.245 + i * 0.110
+        rise_per_width = 0.43
+        left = max(left, left + (0.161 - left_y) / rise_per_width)
+        right = min(right, 0.093 + (0.911 - left_y) / rise_per_width)
+        if right - left < 0.025:
+            continue
+        first_y = left_y + (left - 0.093) * rise_per_width
+        last_y = left_y + (right - 0.093) * rise_per_width
+        door.polygon(door.palette, ((left, first_y), (right, last_y),
+                                    (right, last_y + 0.012), (left, first_y + 0.012)), 0.045)
+    for level in (0.152, 0.500, 0.930):
+        door.box(door.palette, 0.085, 0.914, level, level + 0.014, 0.027, 0.052)
+    door.handle(0.860, "alloy", pull=True)
+
+
+def _salon_glass(door):
+    door.pane(0.084, 0.910, 0.223, 0.949, far=0.026)
+    door.bevel(door.palette, 0.092, 0.906, 0.065, 0.211, 0.022, 0.036)
+    door.box("alloy", 0.089, 0.908, 0.215, 0.231, 0.025, 0.043)
+    door.handle(0.827, "alloy", pull=True)
+
+
 def _weathered_edges(door, base):
     # A thin run of rubbed paint on the kick edge and asymmetric stile chips.
     phase = math.sin(door.frame.o[0] * 3.6 - door.frame.o[1] * 5.3) * 0.5 + 0.5
@@ -229,6 +309,11 @@ RECIPES = {
     "lobby": _lobby,
     "steel": _steel,
     "civic": _civic,
+    "laxmi_timber": _laxmi_timber,
+    "bandra_service": _bandra_service,
+    "bazar_stair_gate": _bazar_stair_gate,
+    "variety_gate": _variety_gate,
+    "salon_glass": _salon_glass,
 }
 
 
@@ -254,15 +339,19 @@ def build_entry(frame, width, bottom, top, style, palette, materials):
 
 def build_movable_leaf(width, height, style, palette):
     """Export the same modeled leaves in hinge-local along, up, outward coordinates."""
-    from mathutils import Vector
-    from mathutils.geometry import normal as polygon_normal, tessellate_polygon
-
     from L2_facades import Frame
 
     buckets = entry_buckets()
     build_entry(Frame((0.0, 0.0), (1.0, 0.0), (0.0, 1.0)), width, 0.0, height, style, palette, buckets)
+    return export_movable_sections(buckets.values())
+
+
+def export_movable_sections(buckets):
+    from mathutils import Vector
+    from mathutils.geometry import normal as polygon_normal, tessellate_polygon
+
     sections = []
-    for bucket in buckets.values():
+    for bucket in buckets:
         if not bucket.f:
             continue
         positions = [(x, y, -z) for x, z, y in bucket.v]

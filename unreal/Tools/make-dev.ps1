@@ -15,7 +15,8 @@ param(
     [ValidatePattern('\A[0-9]+\.[0-9]+\.[0-9]+(?:-[a-zA-Z0-9]+(?:[.-][a-zA-Z0-9]+)*)?\z')]
     [ValidateLength(5, 50)]
     [string]$ReleaseVersion,
-    [switch]$IterativeCook
+    [switch]$IterativeCook,
+    [switch]$PreviewInstall
 )
 
 Set-StrictMode -Version Latest
@@ -208,7 +209,7 @@ function Invoke-StagedSmokeTest {
     if (Test-Path -LiteralPath $reportDir) { Remove-Item -LiteralPath $reportDir -Recurse -Force }
     [IO.Directory]::CreateDirectory($reportDir) | Out-Null
     $requiredTests = @('AamchiMumbai.Ranwar.Playable', 'AamchiMumbai.Ranwar.CollisionContainment',
-        'AamchiMumbai.Ranwar.VehicleAudio')
+        'AamchiMumbai.Ranwar.VehicleAudio', 'AamchiMumbai.Ranwar.RoadDust')
     if ($IncludeFleet) {
         $requiredTests += @('AamchiMumbai.Ranwar.LicensedRoadside', 'AamchiMumbai.Ranwar.VehicleRoadDynamics')
     }
@@ -257,6 +258,9 @@ function Invoke-StagedSmokeTest {
 if ([Environment]::OSVersion.Platform -ne [PlatformID]::Win32NT) {
     throw 'Run this packaging script on a Windows host.'
 }
+if ($PreviewInstall -and (-not $VerificationName -or $ReleaseVersion)) {
+    throw 'PreviewInstall requires a VerificationName and uses a Development build.'
+}
 if ($FullCook -and $IterativeCook) { throw 'Use either FullCook or IterativeCook.' }
 if ($ReleaseVersion -and $VerificationName) { throw 'Use either VerificationName or ReleaseVersion.' }
 if ($ReleaseVersion -and $IterativeCook) { throw 'Shipping packages require a full cook.' }
@@ -298,8 +302,8 @@ $smokeProfile = Join-Path $work 'smoke-profile'
 $configuration = 'Development'
 $outputParent = $local
 $releaseRoot = Join-Path $builds 'release'
-if ($VerificationName) {
-    Write-Warning 'VerificationName now labels the receipt. Development builds use the stable Windows installation.'
+if ($PreviewInstall) {
+    Write-Warning 'PreviewInstall is accepted for compatibility. All Development builds use builds/local/unreal-windows/Windows.'
 }
 if ($ReleaseVersion) {
     if ($SmokeTest) { throw 'The packaged automation suite is available only in Development builds.' }
@@ -307,6 +311,7 @@ if ($ReleaseVersion) {
     $outputParent = Join-Path $releaseRoot $ReleaseVersion
 }
 $output = Join-Path $outputParent 'unreal-windows'
+$separateInstall = [bool]$ReleaseVersion
 $lockPath = Join-Path $local '.unreal-windows.lock'
 $unrealProject = Join-Path $root 'unreal'
 $content = Join-Path $unrealProject 'Content'
@@ -362,10 +367,10 @@ foreach ($path in @($builds, $local, $work, $logs, $uatLogs, $lockPath, $incomin
         $ranwarBackup, $smokeProfile, $output, $unrealProject, $content, $ranwar)) {
     Assert-PlainPath $path
 }
-if ($ReleaseVersion) {
-    Assert-PlainPath $releaseRoot
+if ($separateInstall) {
+    if ($ReleaseVersion) { Assert-PlainPath $releaseRoot }
     Assert-PlainPath $outputParent
-    if (Test-Path -LiteralPath $output) { throw "That release already has a Windows package at $output" }
+    if (Test-Path -LiteralPath $output) { throw "A Windows package already exists at $output" }
 } else {
     Assert-PlainPath (Join-Path $output 'Windows')
 }
@@ -612,8 +617,8 @@ try {
     Assert-PlainPath (Join-Path $unrealProject 'Config')
     Assert-PlainPath $engineConfigPath
     $engineConfigBefore = [IO.File]::ReadAllBytes($engineConfigPath)
-    if ($ReleaseVersion) {
-        if (Test-Path -LiteralPath $output) { throw "That release already has a Windows package at $output" }
+    if ($separateInstall) {
+        if (Test-Path -LiteralPath $output) { throw "A Windows package already exists at $output" }
         [IO.Directory]::CreateDirectory($outputParent) | Out-Null
     } else {
         Assert-PlainPath $output
@@ -916,7 +921,7 @@ try {
         native_exe_sha256 = Get-Sha256FileDigest $nativeExe
     } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $staged 'BuildReceipt.json') -Encoding UTF8
 
-    if ($ReleaseVersion) {
+    if ($separateInstall) {
         try {
             [IO.Directory]::Move($incoming, $output)
         } catch {
@@ -947,7 +952,7 @@ try {
     }
     $ranwarChanged = $false
     $discardedBuilds = @($ranwarBackup)
-    if (-not $ReleaseVersion) { $discardedBuilds += $previous }
+    if (-not $separateInstall) { $discardedBuilds += $previous }
     foreach ($discard in $discardedBuilds) {
         try {
             Remove-BuildDirectory $discard $work

@@ -16,6 +16,8 @@ VENTED_FLOOR = 3.12
 EAVE = 5.92
 RIDGE = 7.66
 UPPER_RECESS = 0.50
+OLPERS_NEIGHBOR_WAY = 1421889464  # Shah Villa
+OLPERS_NEIGHBOR_FACE = ((151.93, -374.35), (151.10, -368.50))
 
 
 def geometry():
@@ -37,6 +39,89 @@ def facade_mask(vertices_xz, heights):
     along, depth = relative @ tangent, relative @ outward
     return ((along >= 0.08) & (along <= length - 0.08) & (depth >= -0.28) & (depth <= 0.73)
             & (heights.min(axis=1) >= 2.75) & (heights.min(axis=1) < 6.8))
+
+
+def build_olpers_neighbor_frontage(collection, scene):
+    """Fit the photographed Shah Villa lattice and shutters to its existing street wall."""
+    from L2_facades import Bucket, Frame, M
+
+    building = next(row for row in scene["buildings"] if row["way"] == OLPERS_NEIGHBOR_WAY)
+    start, finish = OLPERS_NEIGHBOR_FACE
+    outline = tuple(map(tuple, building["fp"]))
+    if start not in outline or outline[(outline.index(start) + 1) % len(outline)] != finish:
+        raise ValueError("Shah Villa's photographed wall no longer matches the pinned footprint.")
+    width = math.dist(start, finish)
+    dx, dz = ((b - a) / width for a, b in zip(start, finish))
+    front = Frame(start, (dx, dz), (-dz, dx))
+    materials = {
+        "plaster": M("shah_villa_peach", (0.84, 0.56, 0.45), 0.92, tex="weathered_paint.jpg",
+                     normal="plaster_normal.png", normal_strength=0.38),
+        "lattice": M("shah_villa_lattice_cement", (0.86, 0.85, 0.78), 0.92,
+                     tex="gen_L2_plaster_soft.png", normal="plaster_normal.png", normal_strength=0.3),
+        "timber": M("shah_villa_weathered_timber", (0.48, 0.36, 0.25), 0.88, tex="timber.jpg"),
+        "recess": M("shah_villa_screen_shadow", (0.29, 0.29, 0.25), 0.96),
+    }
+    buckets = {name: Bucket(f"V1_ShahVilla_{name}", mat, uv=2.0) for name, mat in materials.items()}
+    plaster, lattice, timber, recess = (buckets[key] for key in ("plaster", "lattice", "timber", "recess"))
+    left, right, bottom, top = 0.10, 4.41, 0.34, 1.72
+    # Leave the existing entrance and its concealed right return clear beyond 4.41 m.
+    front.quad(plaster, left + 0.015, right - 0.015, top + 0.06, 3.24, 0.009)
+    front.box(lattice, left, right, top - 0.016, top + 0.10, 0.004, 0.115)
+    front.box(lattice, left, right, bottom - 0.17, bottom, 0.004, 0.104)
+    front.quad(recess, left, right, bottom, top, 0.006)
+
+    # The breeze blocks use a repeated eight-spoke pattern with open apertures.
+    # One triangulated front rosette and short inner reveals give real depth.
+    rays = tuple((math.cos(i * math.tau / 16), math.sin(i * math.tau / 16)) for i in range(16))
+    rows = 7
+    posts = (left, 1.54, 2.97, right)
+    for position in posts:
+        front.box(timber, position - 0.046, position + 0.046, bottom - 0.03, top + 0.04, 0.008, 0.11)
+    for a, b in zip(posts, posts[1:]):
+        columns = 7
+        x0 = a + 0.046
+        x1 = b - 0.046
+        pitch_x = (x1 - x0) / columns
+        pitch_y = (top - bottom) / rows
+        for row in range(rows + 1):
+            y = bottom + row * pitch_y
+            front.box(lattice, x0, x1, y - 0.008, y + 0.008, 0.025, 0.091)
+        for column in range(columns + 1):
+            x = x0 + column * pitch_x
+            front.box(lattice, x - 0.008, x + 0.008, bottom, top, 0.025, 0.091)
+        for row in range(rows):
+            y = bottom + (row + 0.5) * pitch_y
+            for column in range(columns):
+                x = x0 + (column + 0.5) * pitch_x
+                corners = tuple((x + u * pitch_x * (0.5 if i % 2 == 0 else 0.147),
+                                 y + v * pitch_y * (0.5 if i % 2 == 0 else 0.147))
+                                for i, (u, v) in enumerate(rays))
+                center = front.p(x, y, 0.091)
+                for p, q in zip(corners, (*corners[1:], corners[0])):
+                    pa, pb = front.p(*p, 0.091), front.p(*q, 0.091)
+                    lattice.face((center, pa, pb), front.nb)
+                    normal = (-(q[1] - p[1]) * front.tb[0], -(q[1] - p[1]) * front.tb[1], q[0] - p[0])
+                    lattice.face((pa, front.p(*p, 0.025), front.p(*q, 0.025), pb), normal)
+
+    for center in (1.08, 3.50):
+        a, b = center - 0.43, center + 0.43
+        low, high = 1.87, 3.01
+        front.box(recess, a - 0.022, b + 0.022, low - 0.018, high + 0.024, 0.012, 0.019)
+        for x0, x1 in ((a, center - 0.008), (center + 0.008, b)):
+            front.box(timber, x0, x1, low, high, 0.018, 0.043)
+            for y in (low + 0.05, low + 0.54, high - 0.05):
+                front.box(timber, x0 + 0.036, x1 - 0.036, y - 0.021, y + 0.021, 0.042, 0.054)
+            for x in (x0 + 0.024, x1 - 0.024):
+                front.box(timber, x - 0.018, x + 0.018, low, high, 0.042, 0.054)
+        front.box(lattice, a - 0.050, b + 0.050, low - 0.058, low - 0.015, 0.008, 0.078)
+
+    additions = []
+    for bucket in buckets.values():
+        obj = bucket.build(collection)
+        obj["bandra_section"] = "architecture"
+        obj["source_osm_way"] = OLPERS_NEIGHBOR_WAY
+        additions.append(obj)
+    return additions
 
 
 def replace_olpers(originals, scene, collection):
@@ -148,5 +233,6 @@ def replace_olpers(originals, scene, collection):
                 obj["clip_to_frontage"] = True
             obj["source_osm_way"] = WAY_ID
             additions.append(obj)
+    additions.extend(build_olpers_neighbor_frontage(collection, scene))
     print("OLPERS_FRONTAGE", WAY_ID, "deck recessed 0.50 m, exterior timber and two gables", flush=True)
     return [obj for obj in originals if obj not in legacy and not obj.name.startswith(f"L3_tank_{WAY_ID}_")] + additions

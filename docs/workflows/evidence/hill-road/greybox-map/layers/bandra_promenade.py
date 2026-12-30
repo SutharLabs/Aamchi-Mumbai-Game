@@ -596,6 +596,14 @@ def build_buildings(buildings, bucket, add, edge):
                         for at in (start, center, end):
                             facade.box(rail, at - 0.018, at + 0.018, level + 0.53, level + 1.14,
                                        0.61, 0.65, "FLR")
+                        for at in (start - 0.093, end + 0.093):
+                            facade.box(trim, at - 0.037, at + 0.037, level + 0.24, level + 0.54,
+                                       -0.012, 0.53, "FKLRTB")
+                            facade.box(rail, at - 0.029, at + 0.029, level + 1.11, level + 1.16,
+                                       -0.012, 0.60, "FKLRTB")
+                            for depth in (0.10, 0.29, 0.48):
+                                facade.box(rail, at - 0.018, at + 0.018, level + 0.53, level + 1.14,
+                                           depth - 0.018, depth + 0.018, "FKLRTB")
                     if street_side and not balcony and (bay + floor) % (2 if retail else 5) == 0:
                         facade.box(trim, start + 0.16, start + 0.71, level + 0.29, level + 0.64,
                                    0.035, 0.27, "FLRTB")

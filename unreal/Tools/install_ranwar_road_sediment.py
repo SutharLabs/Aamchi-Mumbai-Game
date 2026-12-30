@@ -8,6 +8,8 @@ import sys
 from tempfile import TemporaryDirectory
 import zlib
 
+from ranwar_junction_sediment import add_junction_deposits
+
 ROAD = {
     "mat_L1_asphalt": (0.87, 0.44),
     "mat_L1_asphalt_lane": (1.00, 0.82),
@@ -62,7 +64,7 @@ return saturate(WeatherRoughness + (Deposit.x * 0.12 + Deposit.y * 0.085) * dry)
 """
 
 
-def road_faces(tile):
+def road_faces(tile, airborne=False):
     from ranwar_rain_cover import read_accessor, read_tiles
 
     with tile.open("rb") as stream:
@@ -73,7 +75,7 @@ def road_faces(tile):
             ox, oy, oz = node["translation"]
             for primitive in model["meshes"][node["mesh"]]["primitives"]:
                 material = model["materials"][primitive["material"]]["name"]
-                if material not in ROAD:
+                if material not in ROAD and not (airborne and material in APRON):
                     continue
                 positions = read_accessor(stream, model, start, size, primitive["attributes"]["POSITION"],
                                           {("VEC3", 5126): "<fff"})
@@ -81,7 +83,7 @@ def road_faces(tile):
                                         {("SCALAR", 5123): "<H", ("SCALAR", 5125): "<I"})
                 for group in zip(indices[::3], indices[1::3], indices[2::3], strict=True):
                     points = [positions[index] for index, in group]
-                    if max(y + oy for _, y, _ in points) <= 0.32:
+                    if max(y + oy for _, y, _ in points) <= 0.32 or (airborne and material in ROAD):
                         yield tuple((x + ox, z + oz) for x, _, z in points)
 
 
@@ -90,14 +92,16 @@ def foundation_faces(source):
         level = json.loads(source.with_name("ranwar-level.json").read_text(encoding="utf-8-sig"))
         for route in (*level["roads"], level["hill_eastbound"], level["hill_west_exit"]):
             half = float(route.get("width_m", 6.5)) / 2.0
-            for a, b in zip(route["points"], route["points"][1:]):
-                dx, dz = b[0] - a[0], b[2] - a[2]
+            # Invert exchange_position for the FBX manifest's XY coordinates.
+            points = [(-p[1], -p[0]) for p in route["points"]]
+            for a, b in zip(points, points[1:]):
+                dx, dz = b[0] - a[0], b[1] - a[1]
                 length = math.hypot(dx, dz)
                 if length <= 1e-6:
                     continue
                 x, z = -dz * half / length, dx * half / length
-                first, second = (a[0] - x, a[2] - z), (a[0] + x, a[2] + z)
-                third, fourth = (b[0] + x, b[2] + z), (b[0] - x, b[2] - z)
+                first, second = (a[0] - x, a[1] - z), (a[0] + x, a[1] + z)
+                third, fourth = (b[0] + x, b[1] + z), (b[0] - x, b[1] - z)
                 yield first, second, third
                 yield first, third, fourth
         return
@@ -109,10 +113,18 @@ def foundation_faces(source):
             yield tuple((vertices[i][0], vertices[i][2]) for i in indices[index:index + 3])
 
 
-def bake_sediment(tile, foundation, output):
+def write_grayscale_png(output, width, height, rows):
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    output.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0))
+                       + chunk(b"IDAT", zlib.compress(b"".join(rows))) + chunk(b"IEND", b""))
+
+
+def bake_sediment(tile, foundation, output, *, airborne=False):
     from ranwar_rain_cover import rasterize
 
-    faces = [*road_faces(tile), *foundation_faces(foundation)]
+    faces = [*road_faces(tile, airborne), *foundation_faces(foundation)]
     if not faces:
         raise ValueError("The road sediment mask requires the paved Ranwar district.")
     points = [point for face in faces for point in face]
@@ -140,20 +152,41 @@ def bake_sediment(tile, foundation, output):
                      for previous, mid, following in zip(rows, rows[1:], rows[2:])), 0]
 
     covered = shrink(grow(packed))  # close tiny breaks between separately tiled road meshes
-    inside = shrink(covered)
-    center = shrink(inside)
-    outside = grow(covered)
-    weights = [int.from_bytes(bytes([level]) * width, "little") for level in (44, 240, 133)]
-    rows = b"".join(b"\0" + (((a ^ b) & weights[0]) | ((b ^ c) & weights[1])
-                              | ((c ^ d) & weights[2])).to_bytes(width, "little")
-                    for a, b, c, d in zip(outside, covered, inside, center, strict=True))
-
-    def chunk(kind, data):
-        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
-
-    output.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 0, 0, 0, 0))
-                       + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+    if airborne:
+        # Keep paved alleys and pedestrian approaches, including roads surfaced in concrete.
+        step_x, step_y = max(1, width // 2048), max(1, height // 2048)
+        rows = (b"\0" + row.to_bytes(width, "little")[step_x // 2::step_x]
+                for row in covered[step_y // 2::step_y])
+        write_grayscale_png(output, width // step_x, height // step_y, rows)
+    else:
+        inside = shrink(covered)
+        center = shrink(inside)
+        outside = grow(covered)
+        weights = [int.from_bytes(bytes([level]) * width, "little") for level in (44, 240, 133)]
+        rows = (b"\0" + (((a ^ b) & weights[0]) | ((b ^ c) & weights[1])
+                         | ((c ^ d) & weights[2])).to_bytes(width, "little")
+                for a, b, c, d in zip(outside, covered, inside, center, strict=True))
+        write_grayscale_png(output, width, height, add_junction_deposits(bounds, width, height, rows))
     return bounds, (width, height, len(faces))
+
+
+def sediment_basis(unreal, textured, bounds, axes=None):
+    from install_ranwar_wet_surfaces import coverage_basis
+
+    if axes is not None:
+        return coverage_basis(axes, bounds)
+    xmin, xmax, zmin, zmax = bounds
+    world_axes = []
+    for name in ("MaskU", "MaskV"):
+        value = unreal.MaterialEditingLibrary.get_material_default_vector_parameter_value(textured, name)
+        length = math.hypot(value.r, value.g)
+        if length <= 1e-9:
+            raise RuntimeError("The wet pavement is missing its registered XY basis.")
+        world_axes.append((value.r / length, value.g / length))
+    u, v = world_axes
+    return (tuple(100.0 * (a * xmin + b * zmin) for a, b in zip(u, v, strict=True)),
+            tuple(a / (100.0 * (xmax - xmin)) for a in u),
+            tuple(b / (100.0 * (zmax - zmin)) for b in v))
 
 
 def attach_detail(unreal, material, mask, basis, strengths):
@@ -227,7 +260,8 @@ def attach_detail(unreal, material, mask, basis, strengths):
 def install_road_sediment(tile, foundation, directory, axes=None):
     import unreal
     from create_ranwar_level import import_task, imported
-    from install_ranwar_wet_surfaces import IMPORTED_MATERIALS, coverage_basis
+    from install_ranwar_road_dust import MASK_NAME as DUST_MASK_NAME, install_road_dust_material
+    from install_ranwar_wet_surfaces import IMPORTED_MATERIALS
 
     assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
     asset_tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -237,7 +271,11 @@ def install_road_sediment(tile, foundation, directory, axes=None):
     plain = assets.load_asset(f"{output}/M_RanwarRainPavementPlain")
     with TemporaryDirectory(prefix="ranwar-road-sediment-") as work:
         image = Path(work) / f"{MASK_NAME}.png"
+        dust_coverage = Path(work) / f"{DUST_MASK_NAME}.png"
         bounds, (width, height, faces) = bake_sediment(tile, foundation, image)
+        dust_bounds, _ = bake_sediment(tile, foundation, dust_coverage, airborne=True)
+        basis = sediment_basis(unreal, textured, bounds, axes)
+        install_road_dust_material(dust_coverage, sediment_basis(unreal, textured, dust_bounds, axes))
         task = import_task(image, output, MASK_NAME)
         asset_tools.import_asset_tasks([task])
         mask = imported(task, unreal.Texture2D)
@@ -248,23 +286,6 @@ def install_road_sediment(tile, foundation, directory, axes=None):
     mask.set_editor_property("never_stream", True)
     if not assets.save_loaded_asset(mask):
         raise RuntimeError("Could not save the Ranwar road edge mask.")
-
-    if axes is None:
-        xmin, xmax, zmin, zmax = bounds
-        # The installed rain mask stores the actual interchange axis order and signs.
-        world_axes = []
-        for name in ("MaskU", "MaskV"):
-            value = editing.get_material_default_vector_parameter_value(textured, name)
-            length = math.hypot(value.r, value.g)
-            if length <= 1e-9:
-                raise RuntimeError("The wet pavement is missing its registered XY basis.")
-            world_axes.append((value.r / length, value.g / length))
-        u, v = world_axes
-        basis = (tuple(100.0 * (a * xmin + b * zmin) for a, b in zip(u, v, strict=True)),
-                 tuple(a / (100.0 * (xmax - xmin)) for a in u),
-                 tuple(b / (100.0 * (zmax - zmin)) for b in v))
-    else:
-        basis = coverage_basis(axes, bounds)
 
     masters = [(textured, None), (plain, None)]
     masters.extend((assets.load_asset(f"{directory}/BaseMaterials/{name}"), strength) for name, strength in (

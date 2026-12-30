@@ -30,6 +30,8 @@ protected:
     int32 OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 NumSamples) override;
 
 private:
+    friend class FRanwarVehicleAudioTest;
+
     ERanwarVehicleVoice VoiceId = ERanwarVehicleVoice::Hatchback;
     TArray<int16> IdleRecording;
     TArray<int16> LoadedRecording;
@@ -38,7 +40,10 @@ private:
     TAtomic<float> RequestedSpeed{0.0f};
     TAtomic<float> RequestedLoad{0.0f};
     TAtomic<float> RequestedRevs{0.0f};
+    TAtomic<int32> RequestedGear{0};
     int32 Gear = 0;
+    int32 RenderedGear = 0;
+    int32 ShiftSamples = 0;
     float IdleCursor = 0.0f;
     float LoadedCursor = 0.0f;
     float HighCursor = 0.0f;
@@ -49,6 +54,7 @@ private:
     float FilteredSpeed = 0.0f;
     float FilteredLoad = 0.0f;
     float RoadNoise = 0.0f;
+    float ExhaustPressure = 0.0f;
     uint32 NoiseState = 0x81F1A64Du;
     float FadeInGain = 0.0f;
 };

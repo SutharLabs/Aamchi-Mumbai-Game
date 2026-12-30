@@ -5,6 +5,7 @@ import math
 
 from vaidya_frontages import PAVEMENT_LEVEL, PLAN
 from vaidya_roads import source
+from waroda_holy_cross import build_junction_holy_cross
 
 
 # Replace the seven identical blockout monuments and their detached decoration.
@@ -22,8 +23,6 @@ SITES = (
     (14316627006, 411094964, 1.45, 0.0, "Sheltered"),
     (13067345266, 411094964, 0.22, 0.0, "Canopied"),
     (13067345316, 31152970, 0.0, 0.0, "Waroda"),
-    # The widened Waroda carriageway and Chapel road separate in this wedge.
-    (13067345320, 411094964, 0.56, 3.10, "Junction"),
 )
 
 
@@ -77,7 +76,6 @@ def build(collection):
         "Sheltered": (0.76, 0.64, 1.68, 0.16, tile),
         "Canopied": (0.90, 0.67, 1.72, 0.16, corrugated),
         "Waroda": (1.02, 0.72, 1.87, 0.13, corrugated),
-        "Junction": (1.56, 0.92, 1.99, 0.16, corrugated),
     }
     made = []
 
@@ -124,11 +122,6 @@ def build(collection):
             frame.prism(base, [(-0.30, ground + 0.12), (0.30, ground + 0.12),
                                (0.19, ground + 0.74), (-0.19, ground + 0.74)], -0.22, 0.22)
             cruciform(0.56, 0.74, 1.52, 1.32, 0.10)
-        else:  # Bazaar, Chapel and Waroda junction oratory
-            box(base, 0, 1.27, -0.025, 0.12, 0.76)
-            box(base, 0, 0.61, 0.12, 0.33, 0.40)
-            box(base, 0, 0.38, 0.33, 0.53, 0.31)
-            cruciform(0.56, 0.53, 1.48, 1.24, 0.10)
 
         if model in covers:
             cover_width, depth, height, rise, material = covers[model]
@@ -164,7 +157,7 @@ def build(collection):
                 for d in (-d_half + 0.075, d_half - 0.075):
                     frame.box(frame_metal, x - 0.022, x + 0.022, ground - 0.035,
                               roof_y(d) - 0.024, d - 0.022, d + 0.022, "FKLRTB")
-            if model in ("Canopied", "Junction"):
+            if model == "Canopied":
                 # A sparse iron screen keeps the devotional fixture visible.
                 mesh_half = half - 0.075
                 d = d_half - 0.075
@@ -182,4 +175,5 @@ def build(collection):
             finish(roof, False)
         finish(base, True)
         finish(cross, True)
+    made.extend(build_junction_holy_cross(collection))
     return made

@@ -22,6 +22,7 @@ from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 import numpy as np
 
+from chapel_dental_frontage import WAY_ID as DENTAL_WAY
 from common import pbr
 from ranwar_east_retail_frontages import MISU_WAY
 from ranwar_junction_shop_signs import JEFF_WAY
@@ -401,19 +402,10 @@ def _build_supported_rooftop_props(originals, buildings, tank, condenser, collec
 
 
 def repair_all_balconies_geometry(originals, scene, profiles, collection):
-    """Spatial slab-anchored geometric repair pass on `L2_frames_and_balconies_*` & paired
-    `L2_grilles_and_railings_*` baked in `ranwar-L5.blend` (Fix #14):
-      1. Detects every protruding balcony from its horizontal top-slab quad (`area >= 0.45 m²`,
-         `wn.z > 0.85`, `d_max >= 0.72 m`, `bw >= 1.15 m`) in host-wall local frame `(along, depth, z)`.
-      2. Lifts low first-floor balconies (`slab_z < 3.55 m`) above ground-floor shopfronts cleanly
-         to `slab_z = 3.68 m` — moving BOTH masonry (`L2_frames_and_balconies_*`) AND iron railings
-         (`L2_grilles_and_railings_*`) together so ZERO balconies clip or cross shop signboards!
-         (Omits colliding balconies on short buildings with `eave_z < 5.75 m`.)
-      3. Detects EVERY open-sided balcony (from `L2_facades.py`'s `solid=False` branch that omitted
-         side walls & side balusters) and appends matching Bandra masonry side return dwarf walls
-         (`0.01..0.36 m`) + 3 vertical dark-iron side balusters (`0.36..0.98 m`) + top side rail
-         on BOTH left and right sides back to the host building wall.
-    """
+    """Keep stock shopfront heights coherent and fit missing balcony returns from the front faces."""
+    from balcony_returns import BalconyReturns
+    from L2_facades import Frame
+
     shop_streets = {"Hill Road", "Waroda Road", "Chapel Road", "Bazar Road", "Veronica Street", "Veronica Road"}
     wall_index = []
     # Pre-index ALL actual ground-floor L2 shop fascia / shutter polygons so ZERO shop buildings are missed!
@@ -467,6 +459,7 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
     # Old Street, Chapel, Waroda Junction, Anzar Villa, Hearsch, Royal Manor) whose legacy L2 balconies
     # are later masked out by build_game_area.py — prevents orphaned V1_BandraBalconySideWalls bars!
     replaced_ways = set(mural_ways) | {str(w) for w in PROTECTED_WAYS}
+    return_exclusions = set(replaced_ways)
     for mod_name, attr_name in (
         ("hill113_frontage", "WAY_IDS"),
         ("old_street_frontage", "WAY_IDS"),
@@ -487,12 +480,24 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
         try:
             mod_x = __import__(mod_name)
             val_x = getattr(mod_x, attr_name, None)
-            if isinstance(val_x, (set, list, tuple)):
-                replaced_ways.update(str(w) for w in val_x)
+            if isinstance(val_x, (set, list, tuple, frozenset)):
+                owners = {str(w) for w in val_x}
+                return_exclusions.update(owners)
+                if not isinstance(val_x, frozenset):
+                    replaced_ways.update(owners)
             elif val_x is not None:
+                return_exclusions.add(str(val_x))
                 replaced_ways.add(str(val_x))
         except Exception:
             pass
+
+    # Preserve the pre-existing slab removal scope while suppressing returns
+    # at facades where the old owner exclusion missed an immutable ID set.
+    for module_name in ("olpers_frontage", "waroda_junction_frontage"):
+        module = __import__(module_name)
+        return_exclusions.update(map(str, getattr(module, "WAY_IDS", ())))
+        if hasattr(module, "WAY_ID"):
+            return_exclusions.add(str(module.WAY_ID))
 
     for b in scene.get("buildings", []):
         fp = b.get("fp")
@@ -555,6 +560,8 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
                     best = w
         return best
 
+    returns = BalconyReturns()
+
     plaster_mat = bpy.data.materials.get("mat_L2_wall_off_white") or pbr("V1_mat_balcony_side_plaster", (0.78, 0.75, 0.69), 0.86, tex="plaster.jpg")
     iron_mat = bpy.data.materials.get("mat_L2_iron") or pbr("V1_mat_balcony_side_iron", (0.10, 0.11, 0.12), 0.55, metal=0.65)
     bm_sides = bmesh.new()
@@ -564,6 +571,7 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
     lifted_cnt = 0
     removed_cnt = 0
     sidewalls_added = 0
+    legacy_sides_added = 0
     balconies_seen = 0
     walls_uniformly_shifted = 0
 
@@ -588,6 +596,9 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
     for o in originals:
         if o.type != "MESH" or not o.name.startswith("L2_frames_and_balconies_"):
             continue
+        if o.get("ranwar_balcony_geometry_repaired"):
+            continue
+        o["ranwar_balcony_geometry_repaired"] = True
         sfx = o.name[len("L2_frames_and_balconies_"):]
         iron_o = by_name.get(f"L2_grilles_and_railings_{sfx}")
         glass_o = by_name.get(f"L2_window_glass_{sfx}")
@@ -632,7 +643,6 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
         balconies_seen += len(tile_balconies)
 
         me, co_b, wco_b, pc_b = _mesh_arrays(o)
-        loc_b = mw.translation
         iron_me, co_i, wco_i, pc_i = _mesh_arrays(iron_o)
         glass_me, co_g, wco_g, pc_g = _mesh_arrays(glass_o)
         chajja_me, co_c, wco_c, pc_c = _mesh_arrays(chajja_o)
@@ -782,7 +792,9 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
                 removed_cnt += 1
                 continue
 
-            # 2b. Check left (a0..a0+0.10) & right (a1-0.10..a1) side masonry return walls + iron side rails!
+            # Keep the existing hybrid returns. Their middle balusters are
+            # separate from the stock top rail and must survive this pass.
+            legacy_sides = []
             n_b = (nx, -nz)
             for side_a0, side_a1 in ((a0, a0 + 0.10), (a1 - 0.10, a1)):
                 side_mask = (
@@ -791,7 +803,9 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
                     & (dp_b >= 0.14) & (dp_b <= d_max - 0.16)
                     & (pc_b[:, 2] >= slab_z + 0.06) & (pc_b[:, 2] <= slab_z + 0.92)
                 )
-                if int(np.count_nonzero(side_mask)) < 2:
+                legacy = int(np.count_nonzero(side_mask)) < 2
+                legacy_sides.append(legacy)
+                if legacy:
                     pa = (ax + tx * side_a0, -(az + tz * side_a0))
                     pb = (ax + tx * side_a1, -(az + tz * side_a1))
                     _add_box(bm_sides, uv_sides, pa, pb, n_b, slab_z + 0.01, slab_z + 0.36, 0.0, d_max - 0.04, 0)
@@ -801,7 +815,24 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
                     for frac_d in (0.24, 0.50, 0.76):
                         dc = frac_d * (d_max - 0.08)
                         _add_box(bm_sides, uv_sides, pa_r, pb_r, n_b, slab_z + 0.36, slab_z + 0.96, dc - 0.018, dc + 0.018, 1)
-                    sidewalls_added += 1
+                    legacy_sides_added += 1
+
+            if own_way in return_exclusions:
+                continue
+            frame = Frame(np.array((ax, az)), np.array((tx, tz)), np.array((nx, nz)))
+            iron = None
+            if pc_i is not None:
+                relative = pc_i[:, (0, 1)] * (1.0, -1.0) - frame.o
+                along = relative @ frame.t
+                depth = relative @ frame.n
+                in_guard = (
+                    (along >= a0 - 0.13) & (along <= a1 + 0.13)
+                    & (depth >= -0.025) & (depth <= d_max + 0.12)
+                    & (pc_i[:, 2] >= slab_z + 0.10) & (pc_i[:, 2] <= slab_z + 1.25)
+                )
+                iron = (iron_me, wco_i, np.flatnonzero(in_guard))
+            sidewalls_added += returns.add(frame, a0, a1, d_max, slab_z,
+                                           (me, wco_b, np.flatnonzero(in_balc_b)), iron, legacy_sides)
 
         if modified_b:
             me.vertices.foreach_set("co", co_b.ravel())
@@ -844,7 +875,7 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
             chajja_me.update()
 
     out_side = []
-    if sidewalls_added > 0:
+    if legacy_sides_added > 0:
         sm = bpy.data.meshes.new("V1_BandraBalconySideWalls")
         bm_sides.to_mesh(sm)
         bm_sides.free()
@@ -856,7 +887,8 @@ def repair_all_balconies_geometry(originals, scene, profiles, collection):
         out_side.append(so)
     else:
         bm_sides.free()
-    print(f"[BalconyRepair] balconies_seen={balconies_seen}, walls_shifted={walls_uniformly_shifted}, lifted_above_shops={lifted_cnt}, removed_clipping={removed_cnt}, side_walls_closed={sidewalls_added}", flush=True)
+    out_side.extend(returns.build(collection))
+    print(f"[BalconyRepair] balconies_seen={balconies_seen}, walls_shifted={walls_uniformly_shifted}, lifted_above_shops={lifted_cnt}, removed_clipping={removed_cnt}, legacy_guards={legacy_sides_added}, fitted_extensions={sidewalls_added}", flush=True)
     return out_side, {"seen": balconies_seen, "walls_shifted": walls_uniformly_shifted, "lifted": lifted_cnt, "removed": removed_cnt, "side_walls_closed": sidewalls_added}
 
 
@@ -870,7 +902,7 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         all_roads = AllRoadsClearance(scene, keep_out)
 
     # Balcony repair already ran BEFORE enhance_frontages in build_game_area.py; only run here if not yet built!
-    if any(o.name == "V1_BandraBalconySideWalls" for o in originals):
+    if any(o.get("ranwar_balcony_geometry_repaired") for o in originals):
         balcony_side_objs = []
     else:
         balcony_side_objs, _ = repair_all_balconies_geometry(originals, scene, profiles, collection)
@@ -1249,7 +1281,8 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
         n_bays = max(1, min(3, int(usable // 3.8)))
         bay_w = usable / n_bays
         has_openings = wall_has_existing_openings(existing_xy, a_xz, b_xz, nx_g, nz_g)
-        if not catalog_only and way_int not in ROAD_FIT_BAYS and way_int != MISU_WAY:
+        dedicated_frontage = way_int in (MISU_WAY, DENTAL_WAY)
+        if not catalog_only and way_int not in ROAD_FIT_BAYS and not dedicated_frontage:
             wa_ap = (a_xz[0], -a_xz[1])
             wb_ap = (b_xz[0], -b_xz[1])
             # Only build a footpath apron up to available safe clearance before road keep_out!
@@ -1272,8 +1305,8 @@ def build_3d_shopfronts_and_reused_assets(originals, scene, profiles, keep_out, 
             sc_mid = 0.5 * (s0 + s1)
             bay_gx, bay_gz = a_xz[0] + tx * sc_mid, a_xz[1] + tz * sc_mid
             sign_id = pick_unique_bandra_sign(bay_gx, bay_gz, street, way_int, bi)
-            if catalog_only or way_int == MISU_WAY:
-                # The photo-led frontage or Blue Nile already has dedicated geometry.
+            if catalog_only or dedicated_frontage:
+                # Use dedicated geometry while retaining this bay's sign allocation.
                 continue
             s0, s1, depth_scale = _fit_shop_bay(way_int, bi, a_xz, b_xz, s0, s1)
             sc_mid = 0.5 * (s0 + s1)

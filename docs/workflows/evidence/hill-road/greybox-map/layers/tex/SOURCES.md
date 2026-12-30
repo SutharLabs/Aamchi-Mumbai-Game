@@ -37,6 +37,8 @@ Every `gen_L<n>_*.png` comes from `gen_texture()` in `../common.py`, seeded from
 
 The shared `Ranwar_Tree_Leaves_and_Fronds_1024` atlas is generated directly in Blender by `ranwar_v1_trees.py`. Its compound, oval and elongated foliage cards and pinnate coconut fronds use original leaf shapes and veins. The reference images informed canopy patterns and proportions. [BMC rain-tree study](https://crmapp.mcgm.gov.in/irj/go/km/docs/documents/MCGM%20Department%20List/Gardens%20and%20Tree%20Authority/Docs/Rain%20Tree%20Attack%20in%20Melybug%20in%20Mumbai.pdf#page=2) · [NParks coconut field description](https://www.nparks.gov.sg/florafaunaweb/flora/5/6/5618)
 
+The `waroda_shop_*`, `waroda_bazar_*` and `waroda_island_*` material maps are original procedural assets for the Waroda junction. The supplied street views inform the color, scale and distribution of weathering. [Albedo generator](../generate_waroda_shop_finishes.py) · [Normal and roughness generator](../generate_waroda_wall_relief.py)
+
 ## Not used
 
 Google Maps and Street View captures in `../../reference/` are study references only. They were never sampled, traced into textures or projected onto geometry.

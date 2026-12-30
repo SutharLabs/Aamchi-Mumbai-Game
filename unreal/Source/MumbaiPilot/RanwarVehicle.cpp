@@ -2128,11 +2128,15 @@ void ARanwarVehicle::Tick(float DeltaSeconds)
         Player->GetPlayerViewPoint(ViewOrigin, ViewRotation);
         RearViewMirrors->Update(DeltaSeconds, RiderEye, ViewOrigin, ViewRotation.Vector());
     }
-    // Scooter and bicycle reverse is a rider paddling the vehicle backward. Road load
-    // follows longitudinal travel, so a sideways impact does not rev the engine.
-    const bool bPaddlesBackward = VehicleKind == ERanwarVehicleKind::Scooter || VehicleKind == ERanwarVehicleKind::Bicycle;
-    const double MotorThrottle = bPaddlesBackward ? FMath::Max(0.0, Throttle) : FMath::Abs(Throttle);
-    RanwarAudio::UpdateVehicleEngine(EngineAudio, static_cast<float>(ForwardSpeed * 0.036), static_cast<float>(MotorThrottle));
+    // Two-wheelers are paddled backward. Opposing input and the brake close the
+    // throttle while wheel speed still drives the sound during engine braking.
+    const bool bPaddlesBackward = VehicleKind == ERanwarVehicleKind::Scooter
+        || VehicleKind == ERanwarVehicleKind::Motorcycle || VehicleKind == ERanwarVehicleKind::Bicycle;
+    const bool bDriving = !bBrakePressed && ForwardSpeed * Throttle >= 0.0;
+    const double MotorThrottle = bDriving ? (bPaddlesBackward ? FMath::Max(0.0, Throttle) : FMath::Abs(Throttle)) : 0.0;
+    const double DrivenSpeed = bPaddlesBackward ? FMath::Max(0.0, ForwardSpeed) : ForwardSpeed;
+    RanwarAudio::UpdateVehicleEngine(EngineAudio, static_cast<float>(DrivenSpeed * 0.036),
+        static_cast<float>(MotorThrottle));
 }
 
 void ARanwarVehicle::UpdateActivaBalance(double DeltaSeconds)

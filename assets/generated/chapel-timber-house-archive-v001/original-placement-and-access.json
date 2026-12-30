@@ -1,0 +1,16 @@
+{
+  "map_sha256": "492b75ce2288460ae27811a82705841ed82c71494204d46b52ad144d3566871e",
+  "access": [
+    {
+      "x": 181.553,
+      "z": -403.399,
+      "heading_deg": 284.53,
+      "width": 1.07,
+      "kind": "building_door",
+      "owner": "357472050",
+      "layer": 2,
+      "entrance": "main"
+    }
+  ],
+  "doors": []
+}

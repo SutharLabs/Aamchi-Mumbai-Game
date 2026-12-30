@@ -1,0 +1,113 @@
+{
+  "original_game_pivot_xz_m": [
+    184.77,
+    -401.5
+  ],
+  "map_footprint_xz_m": [
+    [
+      184.77,
+      -401.5
+    ],
+    [
+      182.51,
+      -410.22
+    ],
+    [
+      168.24,
+      -406.02
+    ],
+    [
+      167.91,
+      -399.26
+    ]
+  ],
+  "historic_model_footprint_xz_m": [
+    [
+      184.77,
+      -401.5
+    ],
+    [
+      182.51,
+      -410.22
+    ],
+    [
+      170.5314038889973,
+      -406.69441459942453
+    ],
+    [
+      172.30681501751627,
+      -399.84415573186453
+    ]
+  ],
+  "objects": [
+    {
+      "name": "L2_V1_ChapelTimber_plaster",
+      "faces": 9,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_recess",
+      "faces": 1,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_stone",
+      "faces": 52,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_tread",
+      "faces": 890,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_frame",
+      "faces": 1862,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_rail",
+      "faces": 8390,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_panel",
+      "faces": 50,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_glass",
+      "faces": 6,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_tile",
+      "faces": 2,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_ridge",
+      "faces": 169,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_roof_board",
+      "faces": 14,
+      "collision": false
+    },
+    {
+      "name": "L2_V1_ChapelTimber_collision",
+      "faces": 85,
+      "collision": true
+    }
+  ],
+  "packed_textures": [
+    "bandra_clay_tile.png",
+    "bandra_clay_tile_normal.png",
+    "chapel_timber_limewash_painted.png",
+    "chapel_timber_rail_painted.png",
+    "chapel_timber_sage_painted.png",
+    "chapel_timber_timber_painted.png",
+    "concrete.jpg"
+  ]
+}

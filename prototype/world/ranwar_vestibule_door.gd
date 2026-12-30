@@ -1,17 +1,23 @@
 extends Node3D
-## A residential leaf whose glazed or panelled surfaces and hinge come from the district bake.
+## A swing door or gate whose surfaces and hinge come from the district bake.
 
 const SWING_SPEED := 2.2
+const SHUTTER_SPEED := 1.6
 const SWEEP_STEP := 0.055
 const STREET_SOLIDS := 1 | 2 | 4
 
 var _body: AnimatableBody3D
+var _model: MeshInstance3D
 var _shape: CollisionShape3D
 var _width := 0.0
 var _height := 0.0
 var _open_angle := 0.0
 var _angle := 0.0
 var _target := 0.0
+var _is_gate := false
+var _is_shutter := false
+var _shutter_lift := 0.0
+var _shutter_target := 0.0
 
 
 func configure(record: Dictionary) -> bool:
@@ -24,15 +30,18 @@ func configure(record: Dictionary) -> bool:
 		return false
 	var width_value: Variant = record.get("width_m")
 	var height_value: Variant = record.get("height_m")
-	var swing_value: Variant = record.get("swing_degrees")
+	_is_shutter = record.get("kind", "") == "shutter"
+	var swing_value: Variant = 90.0 if _is_shutter else record.get("swing_degrees")
 	if not _number(width_value) or not _number(height_value) or not _number(swing_value):
 		return false
 	_width = float(width_value)
 	_height = float(height_value)
 	var swing := float(swing_value)
-	if _width <= 0.0 or _height <= 0.0 or swing <= 0.0 or swing > 100.0:
+	if _width <= 0.0 or _height <= 0.0 or is_zero_approx(swing) or absf(swing) > 100.0:
 		return false
-	var local_frame := Basis(Vector3(along.x, 0.0, along.y), Vector3.UP, Vector3(-outward.x, 0.0, -outward.y))
+	_is_gate = record.get("kind", "") == "gate"
+	var local_depth := outward * -signf(swing)
+	var local_frame := Basis(Vector3(along.x, 0.0, along.y), Vector3.UP, Vector3(local_depth.x, 0.0, local_depth.y))
 	if not is_equal_approx(local_frame.determinant(), 1.0):
 		return false
 	var leaf := _leaf_mesh(record.get("sections"))
@@ -45,9 +54,9 @@ func configure(record: Dictionary) -> bool:
 	_body.name = "DoorLeaf"
 	_body.sync_to_physics = false
 	add_child(_body)
-	var model := MeshInstance3D.new()
-	model.mesh = leaf
-	_body.add_child(model)
+	_model = MeshInstance3D.new()
+	_model.mesh = leaf
+	_body.add_child(_model)
 	var bounds := leaf.get_aabb()
 	var box := BoxShape3D.new()
 	box.size = Vector3(_width, _height, maxf(0.035, bounds.size.z))
@@ -68,11 +77,19 @@ func leaf_rid() -> RID:
 
 
 func interaction_prompt() -> String:
-	return "Close front door" if _target < 0.0 else "Open front door"
+	if _is_shutter:
+		return "Lower shutter" if _shutter_target > 0.0 else "Raise shutter"
+	if _is_gate:
+		return "Close gate" if not is_zero_approx(_target) else "Open gate"
+	return "Close front door" if not is_zero_approx(_target) else "Open front door"
 
 
 func toggle() -> bool:
-	var next_target := 0.0 if _target < 0.0 else _open_angle
+	if _is_shutter:
+		_shutter_target = 0.0 if _shutter_target > 0.0 else _height
+		set_physics_process(true)
+		return true
+	var next_target := _open_angle if is_zero_approx(_target) else 0.0
 	if _sweep_is_blocked(_angle, next_target):
 		return false
 	_target = next_target
@@ -81,12 +98,46 @@ func toggle() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	if _is_shutter:
+		_move_shutter(delta)
+		return
 	var next := move_toward(_angle, _target, SWING_SPEED * delta)
 	if _sweep_is_blocked(_angle, next):
 		return
 	_angle = next
 	_body.rotation.y = _angle
 	if is_equal_approx(_angle, _target):
+		set_physics_process(false)
+
+
+func _move_shutter(delta: float) -> void:
+	var next := move_toward(_shutter_lift, _shutter_target, SHUTTER_SPEED * minf(delta, 0.08))
+	var exposed := _height - next
+	var box := _shape.shape as BoxShape3D
+	var size := Vector3(_width, exposed, box.size.z)
+	var center := Vector3(_width * 0.5, next + exposed * 0.5, _shape.position.z)
+	if next < _shutter_lift:
+		var probe := BoxShape3D.new()
+		probe.size = size
+		var query := PhysicsShapeQueryParameters3D.new()
+		query.shape = probe
+		query.collision_mask = STREET_SOLIDS
+		query.exclude = [_body.get_rid()]
+		query.transform = global_transform * Transform3D(Basis.IDENTITY, center)
+		for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(query, 16):
+			var collider: Variant = hit.get("collider")
+			if collider is CharacterBody3D or collider is RigidBody3D:
+				_shutter_target = _height
+				return
+	_shutter_lift = next
+	_model.visible = not is_zero_approx(exposed)
+	_shape.disabled = not _model.visible
+	if _model.visible:
+		_model.position.y = next
+		_model.scale.y = exposed / _height
+		box.size = size
+		_shape.position = center
+	if is_equal_approx(_shutter_lift, _shutter_target):
 		set_physics_process(false)
 
 

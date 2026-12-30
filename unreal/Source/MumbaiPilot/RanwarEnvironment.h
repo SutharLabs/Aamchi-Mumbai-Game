@@ -18,6 +18,7 @@ class UMaterialInstanceDynamic;
 class UMaterialInterface;
 class UMaterialParameterCollection;
 class UProceduralMeshComponent;
+class URanwarRoadDustComponent;
 class UStaticMeshComponent;
 
 UCLASS()
@@ -78,6 +79,9 @@ private:
 
     UPROPERTY(EditAnywhere, Category = "Ranwar surfaces")
     TObjectPtr<UMaterialParameterCollection> SurfaceWeather;
+
+    UPROPERTY(VisibleAnywhere, Category = "Ranwar surfaces")
+    TObjectPtr<URanwarRoadDustComponent> RoadDust;
 
     UPROPERTY(EditAnywhere, Category = "Ranwar sky")
     TArray<TObjectPtr<ALight>> Streets;

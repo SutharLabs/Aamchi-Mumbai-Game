@@ -95,12 +95,7 @@ def compact(document, data):
     return buffer, dropped
 
 
-def main(source_pack, target_pack):
-    filename = "ranwar-v1.glb"
-    source = source_pack / filename
-    target_pack.mkdir(parents=True, exist_ok=True)
-    output = target_pack / filename
-    document, data = read_glb(source)
+def write_compacted_glb(output, document, data):
     buffer, dropped = compact(document, data)
     chunk = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     chunk += b" " * (-len(chunk) % 4)
@@ -109,6 +104,16 @@ def main(source_pack, target_pack):
         stream.write(chunk)
         stream.write(struct.pack("<2I", len(buffer), BIN_CHUNK))
         stream.write(buffer)
+    return dropped
+
+
+def main(source_pack, target_pack):
+    filename = "ranwar-v1.glb"
+    source = source_pack / filename
+    target_pack.mkdir(parents=True, exist_ok=True)
+    output = target_pack / filename
+    document, data = read_glb(source)
+    dropped = write_compacted_glb(output, document, data)
     manifest = json.loads((source_pack / "area.json").read_text(encoding="utf-8"))
     if manifest.get("vestibule_doors_sha256"):
         leaf_source = source_pack / "vestibule-doors.json"

@@ -4,10 +4,7 @@ from collections import Counter
 import hashlib
 
 from L2_facades import Bucket, M
-
-
-ROOM_STYLES = ("timber sitting room", "pale green kitchen", "family dining room",
-               "reading room", "cotton bedroom")
+from ranwar_entry_rooms import ROOM_STYLES
 
 
 def room_seed(way, station, height):

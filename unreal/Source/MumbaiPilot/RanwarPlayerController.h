@@ -36,6 +36,8 @@ protected:
     void UpdateCameraManager(float DeltaSeconds) override;
 
 private:
+    friend class FRanwarNewGameSmoke;
+
     enum class EMenuPage : uint8
     {
         Main,
@@ -104,6 +106,8 @@ private:
     int32 ActiveProfile = 1;
     EMenuPage CurrentPage = EMenuPage::Main;
     bool bStartedPlaying = false;
+    bool bHasEnteredGameplay = false;
+    bool bCanResumeSession = false;
     bool bPausedByMenu = false;
     bool bMapFromGameplay = false;
     bool bFocusRanwar = false;

@@ -3161,11 +3161,11 @@
       "entrance": "side"
     },
     {
-      "x": 181.553,
-      "z": -403.399,
+      "x": 184.649,
+      "z": -409.521,
       "heading_deg": 284.53,
-      "width": 1.07,
-      "kind": "building_door",
+      "width": 1.45,
+      "kind": "society_gate",
       "owner": "357472050",
       "layer": 2,
       "entrance": "main"
@@ -4391,9 +4391,9 @@
       "entrance": "main"
     },
     {
-      "x": 168.19,
-      "z": -472.46,
-      "heading_deg": 198.1,
+      "x": 165.16,
+      "z": -469.65,
+      "heading_deg": 130.87,
       "width": 1.1,
       "kind": "shop_stair_door",
       "owner": "636625088",
@@ -5431,16 +5431,6 @@
       "entrance": "side"
     },
     {
-      "x": 176.93,
-      "z": -432.3,
-      "heading_deg": 286.3,
-      "width": 1.0,
-      "kind": "building_door",
-      "owner": "913464144",
-      "layer": 2,
-      "entrance": "main"
-    },
-    {
       "x": 170.52,
       "z": -453.09,
       "heading_deg": 297.9,
@@ -5531,9 +5521,9 @@
       "entrance": "main"
     },
     {
-      "x": 183.26,
-      "z": -438.25,
-      "heading_deg": 102.2,
+      "x": 179.336,
+      "z": -447.174,
+      "heading_deg": 106.29,
       "width": 1.0,
       "kind": "building_door",
       "owner": "913464153",
@@ -5651,9 +5641,9 @@
       "entrance": "main"
     },
     {
-      "x": 142.03,
+      "x": 145.83,
       "z": -453.13,
-      "heading_deg": 271.3,
+      "heading_deg": 268.3,
       "width": 1.0,
       "kind": "building_door",
       "owner": "913464162",
@@ -11243,7 +11233,20 @@
       "source": "kit"
     }
   ],
-  "asset_sha256": "a992fe8da2d8fe5409775868fa44d737d511bb5f6c39d7726040a65bfec42d47",
-  "vestibule_doors_sha256": "ae3bf209766b0f100754b050044c1f39b8fd88f10dd0b90027000ff2301d7f95",
-  "source_blend_sha256": "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b"
+  "vestibule_doors_sha256": "adf88e8f687963839da1e84b20ecf516abc326c9e72d63335d56fa0fd6ad67d4",
+  "asset_sha256": "935b11f268935b94aa55a5f8758055e48ae480c72060b7d223ec249d439bbee8",
+  "source_blend_sha256": "031f654fdb5f1082f4147c00e81f78a33509ab3c913d312d81dc027b67b9228b",
+  "chapel_window_replacement": true,
+  "chapel_market_return_anchor": {
+    "x": 165.16,
+    "z": -469.65,
+    "heading_deg": 130.87
+  },
+  "scarlett_heritage_gate_anchor": {
+    "x": 184.649,
+    "z": -409.521,
+    "width": 1.45,
+    "heading_deg": 284.53,
+    "kind": "society_gate"
+  }
 }

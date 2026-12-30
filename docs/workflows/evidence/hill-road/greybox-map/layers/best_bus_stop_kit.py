@@ -9,6 +9,7 @@ Each bus stop instance accepts a clean configuration dict:
   - advert_tex:   configurable backlit advert lightbox poster texture
   - game_xz:      (x, z) placement in game metres
   - yaw_deg:      heading so shelter front opens toward the carriageway
+  - footway_y:    optional finished pavement elevation for the heritage shelter without its plinth
 
 Produces true 3D curved ribbed stainless-steel roof canopy, translucent polycarbonate
 skylights, bolted tubular columns, mullioned tempered-glass wind-screen, 3D contoured
@@ -33,6 +34,7 @@ if _MODELING_DIR not in sys.path:
     sys.path.insert(0, _MODELING_DIR)
 from build_best_bus_stop_v2 import build_best_bus_stop_v2_meshes
 from build_best_bus_stop_variants import (
+    HERITAGE_PLINTH_HEIGHT_M,
     build_variant_heritage_red,
     build_variant_compact_pole,
     build_variant_smart_digital,
@@ -46,12 +48,16 @@ def build_best_bus_stop(collection, cfg):
     variant = cfg.get("variant", "modern_canopy")
     gx, gz = cfg["game_xz"]
     yaw_rad = math.radians(cfg["yaw_deg"])
-    # Seat plinth directly on z = 0.0 so walkable footpath top is at exact z = +0.14 m (ZERO sunken feet!)
-    xform = Matrix.Translation(Vector((gx, -gz, 0.0))) @ Euler((0.0, 0.0, yaw_rad), "XYZ").to_matrix().to_4x4()
+    footway_y = cfg.get("footway_y")
+    if footway_y is not None and variant != "heritage_red":
+        raise ValueError("A finished footway elevation is supported by the Heritage Red variant.")
+    elevation = float(footway_y) - HERITAGE_PLINTH_HEIGHT_M if footway_y is not None else 0.0
+    xform = Matrix.Translation(Vector((gx, -gz, elevation))) @ Euler((0.0, 0.0, yaw_rad), "XYZ").to_matrix().to_4x4()
 
     if variant == "heritage_red":
         vis_obj, col_obj, _rep = build_variant_heritage_red(
-            collection=collection, header_tex=cfg["header_tex"], advert_tex=cfg["advert_tex"])
+            collection=collection, header_tex=cfg["header_tex"], advert_tex=cfg["advert_tex"],
+            material_prefix=cfg.get("material_prefix", "V_Heritage"), include_plinth=footway_y is None)
         vis_obj.name = f"BestBusStop_HeritageRed_{slug}"
         col_obj.name = f"BestBusStop_HeritageRed_{slug}_col"
     elif variant == "compact_pole":

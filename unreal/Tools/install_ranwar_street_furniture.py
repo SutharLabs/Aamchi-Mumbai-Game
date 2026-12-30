@@ -13,9 +13,22 @@ from import_mumbai_traffic_signals import import_mumbai_traffic_signals
 
 FURNITURE_MATERIALS = "/Game/ModelLibrary/MumbaiTrafficSignal/LiveMaterials"
 LEGACY_LAMP = re.compile(r"Bandra lamp \d+(?: (?:pole|head|lens))?$")
+MOTA_CURB_SOURCE = (5.43, -475.96)
+MOTA_CURB_REFERENCE = (5.52, -470.0)
+COURT_CURB_PROCEDURAL = (29.76, -494.07)
+# Game-frame position under the baked head in hill_waroda_plaza_reference.py.
+CELL_CITY_LIGHT_FOOT = (4.40, -511.15, .15)
+CELL_CITY_LIGHT_ORIGIN = (3.166, -511.158, 6.277)
+MANUEL_GONSALVES_SIGNAL_SITES = (
+    ("Hill Road Manuel Gonsalves approach signal", (10.7, -423.0), (-1.0, 0.0), (0.0, 1.0),
+     False, 33.0, "roadside", (7.4, -426.2)),
+    ("Manuel Gonsalves Road side approach signal", (-7.7, -412.8), (1.0, 0.0), (1.0, 0.0),
+     True, 33.0, "roadside", None),
+)
 
 # Full footing clearance measured in the exported road surface, in game metres.
 GROUND_REFINEMENTS = {
+    MOTA_CURB_SOURCE: MOTA_CURB_REFERENCE,
     (-11.65, -188.96): (-11.5214, -188.8068),  # Somnath Lane
     (295.42, -500.14): (295.62, -500.14),     # Vaidya Marg
     (80.85, -126.51): (73.15, -124.91),       # Phillips Cottage footway, opposite Waroda curb
@@ -122,6 +135,8 @@ def install_lights(actors, axes, root, manifest, metadata, environment):
     placed_curbs = 0
     for site in metadata["roadside_lights"]:
         source_point = tuple(site["xz"])
+        if source_point == COURT_CURB_PROCEDURAL:
+            continue
         x, z = GROUND_REFINEMENTS.get(source_point, source_point)
         aim_x, aim_z = CURB_AIM_REFINEMENTS.get(source_point, site["arm_dir"])
         ground = contact(environment, world_vector(axes, x, z))
@@ -162,6 +177,71 @@ def install_lights(actors, axes, root, manifest, metadata, environment):
     return fixtures
 
 
+def update_hill_waroda_corner_lights(actors, axes, environment):
+    """Apply the local curb fixture revision to an installed Ranwar level."""
+    fixtures = [actor for actor in actors.get_all_level_actors() if actor.actor_has_tag("RanwarStreetFixture")]
+    all_actors = actors.get_all_level_actors()
+
+    def housing(xz):
+        point = world_vector(axes, *xz)
+        for actor in fixtures:
+            delta = actor.get_actor_location() - point
+            if math.hypot(delta.x, delta.y) < 65:
+                return actor
+        return None
+
+    def assembly(actor):
+        label = actor.get_actor_label()
+        return [part for part in all_actors if part == actor or part.get_actor_label() == f"{label} optics"
+                or part.get_actor_label().startswith(f"{label} pool ")]
+
+    mota = housing(MOTA_CURB_SOURCE)
+    if mota:
+        ground = contact(environment, world_vector(axes, *MOTA_CURB_REFERENCE))
+        if ground is None:
+            raise RuntimeError("The Mota’s curb luminaire has no supported reference footing.")
+        delta = ground - mota.get_actor_location()
+        for part in assembly(mota):
+            if not part.set_actor_location(part.get_actor_location() + delta, False, True):
+                raise RuntimeError(f"Could not move {part.get_actor_label()} to the reference footing.")
+        unreal.log(f"HILL_WARODA_LAMP_MOVED {MOTA_CURB_SOURCE} -> {MOTA_CURB_REFERENCE}")
+    elif housing(MOTA_CURB_REFERENCE) is None:
+        raise RuntimeError("Could not find the installed Hill Road curb luminaire to refit.")
+
+    court = housing(COURT_CURB_PROCEDURAL)
+    if court:
+        obsolete = assembly(court)
+        for field in ("streets", "lamp_lenses"):
+            environment.set_editor_property(field, [part for part in environment.get_editor_property(field)
+                                                     if part not in obsolete])
+        if not actors.destroy_actors(obsolete):
+            raise RuntimeError("Could not remove the procedural lamp assembly outside the sports court.")
+        unreal.log(f"HILL_WARODA_LAMP_REMOVED {COURT_CURB_PROCEDURAL}")
+
+
+def ensure_cell_city_streetlight(actors, axes, root, environment):
+    """Register the light pool of the fitted Cell City streetlight mesh."""
+    label = "Cell City Hill Road streetlight pool"
+    origin = world_vector(axes, *CELL_CITY_LIGHT_ORIGIN)
+    arm = origin - world_vector(axes, *CELL_CITY_LIGHT_FOOT)
+    profile = import_roadway_profile(root)
+    existing = [actor for actor in actors.get_all_level_actors() if actor.get_actor_label() == label]
+    if len(existing) > 1:
+        raise RuntimeError("Duplicate Cell City streetlight pool.")
+    if existing:
+        light = existing[0]
+        if not light.set_actor_location(origin, False, True):
+            raise RuntimeError("Could not place the Cell City streetlight pool under its optical head.")
+    else:
+        light = practical_light(actors, spawn, unreal.SpotLight, label, STREET_TAG,
+                                (origin.x, origin.y, origin.z), 1700.0, roadway_radius(arm.z), (255, 231, 194))
+    configure_roadway_spot(light, profile, arm)
+    registered = list(environment.get_editor_property("streets"))
+    if light not in registered:
+        environment.set_editor_property("streets", [*registered, light])
+    unreal.log("HILL_WARODA_CELL_CITY_STREETLIGHT_READY")
+
+
 def signal_finish(color, texture):
     assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
     editor = unreal.MaterialEditingLibrary
@@ -193,7 +273,7 @@ def signal_finish(color, texture):
     return finish
 
 
-def place_signal(actors, axes, env, bundle, finishes, site):
+def place_signal(actors, axes, env, bundle, finishes, site, unit=None):
     label, xz, arm, travel, cross, offset, mast_style, stop = site
     base = contact(env, world_vector(axes, *xz))
     if base is None:
@@ -201,7 +281,11 @@ def place_signal(actors, axes, env, bundle, finishes, site):
     mast_yaw = heading(world_vector(axes, *arm))
     travel_vector = world_vector(axes, *travel) / (100.0 * math.hypot(*travel))
     lens_yaw = heading(travel_vector * -1.0) + 90.0 - mast_yaw
-    unit = spawn(actors, unreal.RanwarTrafficSignal, label, (base.x, base.y, base.z), unreal.Rotator(yaw=mast_yaw))
+    mast_rotation = unreal.Rotator(yaw=mast_yaw)
+    if unit is None:
+        unit = spawn(actors, unreal.RanwarTrafficSignal, label, (base.x, base.y, base.z), mast_rotation)
+    elif (not unit.set_actor_location(base, False, True) or not unit.set_actor_rotation(mast_rotation, True)):
+        raise RuntimeError(f"Could not move the existing {label} to its curb footing.")
     unit.set_editor_property("cross_street", cross)
     unit.set_editor_property("phase_offset_seconds", offset)
     if stop is not None:
@@ -238,8 +322,7 @@ def install_signals(actors, axes, root, environment):
         ("St Andrews Road side approach signal", (-7.3, -82.1), (0.0, 1.0), (1.0, 0.08), True, 9.0, "roadside", None),
         ("Hill Road St Paul approach signal", (-14.8, 67.0), (0.91, 0.40), (0.0, -1.0), False, 20.0, "roadside", (-11.65, 72.0)),
         ("St Paul Road side approach signal", (-15.05, 73.75), (0.25, -0.96), (0.99, -0.12), True, 20.0, "roadside", None),
-        ("Hill Road Manuel Gonsalves approach signal", (14.3, -423.0), (-1.0, 0.0), (0.0, 1.0), False, 33.0, "cantilever", (7.4, -426.2)),
-        ("Manuel Gonsalves Road side approach signal", (-7.7, -417.7), (1.0, 0.0), (1.0, 0.0), True, 33.0, "roadside", None),
+        *MANUEL_GONSALVES_SIGNAL_SITES,
     )
     for site in sites:
         place_signal(actors, axes, environment, bundle, finishes, site)
@@ -254,5 +337,6 @@ def install_street_furniture(actors, axes, root, manifest, metadata):
     from import_mumbai_street_furniture_blueprints import import_mumbai_street_furniture_blueprints
 
     lamps = install_lights(actors, axes, root, manifest, metadata, environments[0])
+    ensure_cell_city_streetlight(actors, axes, root, environments[0])
     signals = install_signals(actors, axes, root, environments[0])
     import_mumbai_street_furniture_blueprints(root, lamps=lamps, signals=signals)

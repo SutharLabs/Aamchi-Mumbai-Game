@@ -22,6 +22,7 @@ public:
     bool TryToggle(ARanwarCharacter& Character);
     FText GetPrompt() const;
     FVector GetInteractionPoint() const;
+    FVector GetInwardDirection() const;
     const FString& GetDoorIdentifier() const { return DoorIdentifier; }
     bool IsFullyOpen() const;
     bool IsFullyClosed() const;
@@ -48,7 +49,7 @@ private:
     TObjectPtr<UBoxComponent> LeafCollider;
 
     // Editor construction retains the resolved materials as hard cook references.
-    UPROPERTY()
+    UPROPERTY(EditInstanceOnly, Category = "Ranwar")
     TMap<FString, TObjectPtr<UMaterialInterface>> SurfaceMaterials;
 
     FString DoorIdentifier;
@@ -56,9 +57,13 @@ private:
     double LeafHeight = 0.0;
     double SwingDegrees = 85.0;
     double CurrentYaw = 0.0;
+    double ShutterLift = 0.0;
     bool bConfigured = false;
     bool bWantsOpen = false;
+    bool bGate = false;
+    bool bShutter = false;
 
     UMaterialInterface* ResolveMaterial(const FString& Name);
     bool IsSwingClear(double Yaw) const;
+    void MoveShutter(float DeltaSeconds);
 };

@@ -123,17 +123,23 @@ def _append_walkable_plinth(ws, wc, w=6.0, d=2.05, h=0.14):
     wc.chamfer_box((0.0, 0.0, h * 0.5), (w - 0.02, d - 0.02, h), "col")
 
 
-def build_variant_heritage_red(collection=None, header_tex="best_stop_header_mehboob.png", advert_tex="best_stop_advert_mehboob.png"):
+HERITAGE_PLINTH_HEIGHT_M = 0.14
+
+
+def build_variant_heritage_red(collection=None, header_tex="best_stop_header_mehboob.png",
+                               advert_tex="best_stop_advert_mehboob.png", *,
+                               material_prefix="V_Heritage", include_plinth=True):
     """Variant 2 (Round 2): Classic Mumbai Heritage Red Barrel-Arch Corrugated BEST Bus Shelter.
     Addresses every Round-1 finding: deep BEST signal crimson + cream trim, thick 55mm barrel-arched
     corrugated roof with folded fascia & full gutter + spouted downspout, bolted 220mm anchor plates
     with hex bolts & base rust collar, angled stainless truss brackets for hanging Marathi route board,
     and authentic stainless BEST commuter bench."""
-    mats = _common_mats("V_Heritage", header_tex=header_tex, advert_tex=advert_tex)
+    mats = _common_mats(material_prefix, header_tex=header_tex, advert_tex=advert_tex)
     ws = MumbaiWorkshop(mats, seed=511)
     wc = MumbaiWorkshop([("col", make_pbr_material("V_Her_col", "#808080"))], seed=512)
-    H_P = 0.14
-    _append_walkable_plinth(ws, wc, w=5.80, d=2.05, h=H_P)
+    H_P = HERITAGE_PLINTH_HEIGHT_M
+    if include_plinth:
+        _append_walkable_plinth(ws, wc, w=5.80, d=2.05, h=H_P)
 
     # 4 heavy signal-crimson tubular columns + 220mm bolted anchor plates + 4 hex bolts + weathered base rust ring!
     for cx in (-2.25, -0.75, 0.75, 2.25):

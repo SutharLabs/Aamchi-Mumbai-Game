@@ -39,15 +39,37 @@ namespace
         return Render(*Wave, Kph, Load, Blocks);
     }
 
+    double PcmSample(const TArray<uint8>& Data, int32 Offset)
+    {
+        return static_cast<int16>(Data[Offset] | (static_cast<uint16>(Data[Offset + 1]) << 8)) / 32768.0;
+    }
+
     double Energy(const TArray<uint8>& Data)
     {
         double Sum = 0.0;
         for (int32 Index = 0; Index + 1 < Data.Num(); Index += 2)
         {
-            const int16 Sample = static_cast<int16>(Data[Index] | (static_cast<uint16>(Data[Index + 1]) << 8));
-            Sum += FMath::Square(static_cast<double>(Sample) / 32768.0);
+            Sum += FMath::Square(PcmSample(Data, Index));
         }
         return FMath::Sqrt(2.0 * Sum / FMath::Max(1, Data.Num()));
+    }
+
+    double FiringCycleAgreement(const TArray<uint8>& Data, float Rpm)
+    {
+        const int32 CycleBytes = 2 * FMath::RoundToInt(24000.0f * 120.0f / Rpm);
+        double Shared = 0.0;
+        double FirstEnergy = 0.0;
+        double SecondEnergy = 0.0;
+        // Skip the throttle transient. At steady RPM successive exhaust pulses should agree.
+        for (int32 Index = (Data.Num() / 4) * 2; Index + CycleBytes + 1 < Data.Num(); Index += 2)
+        {
+            const double First = PcmSample(Data, Index);
+            const double Second = PcmSample(Data, Index + CycleBytes);
+            Shared += First * Second;
+            FirstEnergy += FMath::Square(First);
+            SecondEnergy += FMath::Square(Second);
+        }
+        return Shared / FMath::Sqrt(FMath::Max(1e-12, FirstEnergy * SecondEnergy));
     }
 }
 
@@ -126,6 +148,58 @@ bool FRanwarVehicleAudioTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("Attached BEST double-decker uses the double-decker voice"),
         RanwarAudio::ResolveVehicleVoice(ERanwarVehicleKind::BestBus, nullptr, true) == EVoice::BestDoubleDecker);
 
+    URanwarEngineSoundWave* Bullet = NewObject<URanwarEngineSoundWave>();
+    Bullet->Initialize(EVoice::Bullet);
+    TestTrue(TEXT("Bullet layers include a separate fast exhaust recording"), !Bullet->HighRecording.IsEmpty());
+    Bullet->SetOperatingPoint(0, 0);
+    TestEqual(TEXT("Bullet settled idle"), Bullet->RequestedRevs.Load(), 1000.0f);
+    Bullet->SetOperatingPoint(34, .90f);
+    const float FirstGearRpm = Bullet->RequestedRevs.Load();
+    TestEqual(TEXT("Bullet pulls through first before its shift point"), Bullet->RequestedGear.Load(), 0);
+    Bullet->SetOperatingPoint(35, .90f);
+    TestEqual(TEXT("Bullet upshifts into second"), Bullet->RequestedGear.Load(), 1);
+    TestTrue(TEXT("Bullet drops RPM when it shifts up under acceleration"),
+        FirstGearRpm - Bullet->RequestedRevs.Load() > 1300.0f);
+    Bullet->SetOperatingPoint(55, .90f);
+    const int32 GearBeforeLift = Bullet->RequestedGear.Load();
+    const float RevsBeforeLift = Bullet->RequestedRevs.Load();
+    Bullet->SetOperatingPoint(55, 0);
+    TestEqual(TEXT("Lifting the throttle in third does not trigger an upshift"),
+        Bullet->RequestedGear.Load(), GearBeforeLift);
+    TestEqual(TEXT("Bullet keeps its firing cadence when the rider first lifts off"),
+        Bullet->RequestedRevs.Load(), RevsBeforeLift);
+    Bullet->SetOperatingPoint(90, .90f);
+    TestEqual(TEXT("Bullet reaches fifth in a high-speed pull"), Bullet->RequestedGear.Load(), 4);
+    const float FifthGearRpm = Bullet->RequestedRevs.Load();
+    TestTrue(TEXT("Bullet fifth gear RPM follows rear-wheel speed through the UCE reductions"),
+        FMath::IsNearlyEqual(FifthGearRpm, 4127.0f, 12.0f));
+    Bullet->SetOperatingPoint(90, 0);
+    TestEqual(TEXT("Bullet stays coupled at speed with the throttle closed"), Bullet->RequestedRevs.Load(), FifthGearRpm);
+    const TArray<uint8> FastCoastAudio = Render(*Bullet, 90, 0, 32);
+    const double FastCoast = Energy(FastCoastAudio);
+    const TArray<uint8> FastPullAudio = Render(*Bullet, 90, .86f, 24);
+    const double FastPull = Energy(FastPullAudio);
+    const double CoastAgreement = FiringCycleAgreement(FastCoastAudio, FifthGearRpm);
+    const double PullAgreement = FiringCycleAgreement(FastPullAudio, FifthGearRpm);
+    TestTrue(TEXT("Bullet fast exhaust is substantially quieter on overrun"), FastCoast * 1.35 < FastPull);
+    TestTrue(TEXT("Bullet exhaust stays coherent at steady speed without a broadband hiss"),
+        FMath::Min(CoastAgreement, PullAgreement) > .998);
+    Bullet->SetOperatingPoint(20, 0);
+    TestTrue(TEXT("Bullet downshifts as speed falls"), Bullet->RequestedGear.Load() < 4);
+    AddInfo(FString::Printf(TEXT("Bullet fifth at 90 km/h: %.0f RPM, coast/pull RMS %.4f / %.4f, pulse agreement %.4f / %.4f"),
+        FifthGearRpm, FastCoast, FastPull, CoastAgreement, PullAgreement));
+
+    URanwarEngineSoundWave* WagonR = NewObject<URanwarEngineSoundWave>();
+    WagonR->Initialize(EVoice::WagonR);
+    WagonR->SetOperatingPoint(40, .8f);
+    const float WagonRRevs = WagonR->RequestedRevs.Load();
+    const int32 WagonRGear = WagonR->RequestedGear.Load();
+    WagonR->SetOperatingPoint(40, .28f);
+    TestEqual(TEXT("WagonR holds its selected gear on a small reduction in throttle"),
+        WagonR->RequestedGear.Load(), WagonRGear);
+    TestTrue(TEXT("Geared voices keep the same pitch when throttle changes in a locked gear"),
+        FMath::IsNearlyEqual(WagonR->RequestedRevs.Load(), WagonRRevs, .05f));
+
     FString PreviewPath;
     if (FParse::Value(FCommandLine::Get(), TEXT("RanwarVehicleAudioPreview="), PreviewPath))
     {
@@ -163,6 +237,26 @@ bool FRanwarVehicleAudioTest::RunTest(const FString& Parameters)
         TArray<uint8> Wav;
         SerializeWaveFile(Wav, Preview.GetData(), Preview.Num(), 1, 24000);
         TestTrue(TEXT("Write the requested electric bus preview"), FFileHelper::SaveArrayToFile(Wav, *PreviewPath));
+    }
+    if (FParse::Value(FCommandLine::Get(), TEXT("RanwarBulletAudioPreview="), PreviewPath))
+    {
+        URanwarEngineSoundWave* Ride = NewObject<URanwarEngineSoundWave>();
+        Ride->Initialize(EVoice::Bullet);
+        TArray<uint8> Preview = Render(*Ride, 0, 0, 25);
+        for (int32 Kph = 0; Kph <= 90; ++Kph)
+        {
+            Preview.Append(Render(*Ride, static_cast<float>(Kph), .91f, Kph < 55 ? 2 : 3));
+        }
+        Preview.Append(Render(*Ride, 90, .28f, 28));
+        for (int32 Kph = 89; Kph >= 0; --Kph)
+        {
+            Preview.Append(Render(*Ride, static_cast<float>(Kph), 0.0f, 2));
+        }
+        Preview.Append(Render(*Ride, 0, 0, 23));
+        TArray<uint8> Wav;
+        SerializeWaveFile(Wav, Preview.GetData(), Preview.Num(), 1, 24000);
+        TestTrue(TEXT("Write the requested Bullet acceleration and coast preview"),
+            FFileHelper::SaveArrayToFile(Wav, *PreviewPath));
     }
     return true;
 }

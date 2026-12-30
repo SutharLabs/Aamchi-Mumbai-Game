@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 import struct
 
-from reviewed_access import with_reviewed_shop_access
+from reviewed_access import with_chapel_market_return, with_reviewed_shop_access, with_scarlett_gate, without_chapel_window_access
 
 
 LAYERS = Path(__file__).resolve().parent
@@ -45,6 +45,14 @@ def stage(pack, validate_only):
         for section in tile["sections"]:
             expected[f"V1_Tile_{tile['x']}_{tile['z']}_{section}"] = (x, 0, z)
 
+    if "scarlett_heritage_gate_anchor" in manifest:
+        from scarlett_heritage import gate_anchor
+
+        if manifest["scarlett_heritage_gate_anchor"] != gate_anchor():
+            raise ValueError("The Scarlett Heritage gate differs from its authored placement.")
+        if manifest["access_points"] != with_scarlett_gate(manifest["access_points"]):
+            raise ValueError("The Scarlett Heritage gate was not applied to the access records.")
+
     if source.is_file():
         source_scene = gltf_json(source)["scenes"][0]
         source_access = json.loads(source_scene["extras"]["access_points"])
@@ -64,6 +72,17 @@ def stage(pack, validate_only):
                 if point["owner"] in site_headings:
                     point["heading_deg"] = site_headings[point["owner"]]
             expected_access.append(point)
+        if manifest.get("chapel_window_replacement"):
+            expected_access = without_chapel_window_access(expected_access)
+        if "chapel_market_return_anchor" in manifest:
+            from chapel_junction_lane_shops import fern_access_anchor
+
+            anchor = fern_access_anchor()
+            if anchor != manifest["chapel_market_return_anchor"]:
+                raise ValueError("The Chapel market entrance differs from its authored placement.")
+            expected_access = with_chapel_market_return(expected_access, anchor)
+        if "scarlett_heritage_gate_anchor" in manifest:
+            expected_access = with_scarlett_gate(expected_access)
         if len(source_access) != 602 or expected_access != manifest["access_points"]:
             raise ValueError("The original access data did not survive staging.")
         if sha256(source) != manifest["source_glb_sha256"]:

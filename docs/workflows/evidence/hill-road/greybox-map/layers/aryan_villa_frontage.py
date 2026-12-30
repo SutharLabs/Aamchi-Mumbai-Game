@@ -73,6 +73,26 @@ def _grille(frame, iron, left, right, sill, head, depth):
         iron.face((p(a, sill, depth), p(b, sill, depth), p(b, head, depth), p(a, head, depth)), frame.nb)
 
 
+def _terrace_guard_returns(front, width, side_walls, guard):
+    """Join the raised front grille to the side parapets at the terrace corners."""
+    left, right = side_walls
+    # Tie in past the front deck chamfer so the rail feet stay over the slab.
+    attachment = .19
+    for station, (wall, _), wall_station in ((.33, left, left[1] - attachment),
+                                           (width - .34, right, attachment)):
+        px, py, _ = front.p(station, 0.0, .23)
+        qx, qy, _ = wall.p(wall_station, 0.0, -.080)
+        length = math.hypot(qx - px, py - qy)
+        tangent = ((qx - px) / length, (py - qy) / length)
+        side = Frame((px, -py), tangent, (tangent[1], -tangent[0]))
+        for low in (DECK, DECK + .925):
+            side.box(guard, 0.0, length, low, low + .035, -.017, .017, "FKLRTB")
+        count = math.ceil(length / .13)
+        for index in range(count + 1):
+            a = index * length / count
+            side.box(guard, a - .011, a + .011, DECK, DECK + .96, -.011, .011, "FKLRTB")
+
+
 def _place_modules(frame, finishes, parts, station, depth, elevation):
     mirrored = frame.tb[0] * frame.nb[1] - frame.tb[1] * frame.nb[0] < 0
     for part in parts:
@@ -183,6 +203,7 @@ def build(collection):
 
     front.box(mesh["teal"], 0.17, width - 0.17, DECK - 0.28, DECK, -0.15, 0.37, "FKLRTB")
     _grille(front, mesh["guard"], 0.32, width - 0.35, DECK, DECK + 0.96, 0.23)
+    _terrace_guard_returns(front, width, (walls[-1], walls[1]), mesh["guard"])
     _terrace_cover(front, mesh, width)
 
     result = []

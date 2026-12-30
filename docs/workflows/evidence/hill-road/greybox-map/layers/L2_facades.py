@@ -35,6 +35,7 @@ Own generated textures: tex/gen_L2_plaster_soft.png (plaster.jpg, contrast reduc
 import math
 import bpy
 import common as C
+from waroda_junction_wall_finishes import FINISHES as WARODA_WALL_FINISHES, relief_filenames
 
 FLOOR = 3.05
 SIDE_GAP = 5.0          # m from wall to road edge for a side entrance on a second street / lane
@@ -102,8 +103,15 @@ def _fascia(np, n, r):
     return img * (0.92 + 0.08 * C.value_noise(np, n, r, 8, 3))[..., None]
 
 # ------------------------------------------------------------------ materials
-def M(name, *a, **k):
-    m = C.pbr("L2_" + name, *a, **k)
+def M(name, color=(0.5, 0.5, 0.5), *a, **k):
+    finish = WARODA_WALL_FINISHES.get("mat_L2_" + name)
+    if finish is not None:
+        texture, tint = finish
+        color = tuple(channel ** (1.0 / 2.2) for channel in tint)
+        k["tex"] = texture
+        k["normal"], k["roughness_texture"] = relief_filenames(texture)
+        k["normal_strength"] = 1.0
+    m = C.pbr("L2_" + name, color, *a, **k)
     if m not in NEW_MATS: NEW_MATS.append(m)
     return m
 

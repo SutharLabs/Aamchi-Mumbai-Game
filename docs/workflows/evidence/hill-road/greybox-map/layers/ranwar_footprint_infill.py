@@ -170,6 +170,49 @@ def shell_faces(footprint, floors, *, roof_height=None, ridge=None):
             yield [(x, -z, elevation(x, z)) for x, z in ring], (0.0, 0.0, 1.0), True
 
 
+BALCONY_RAIL_HEIGHTS = {"paired_balconies": 1.02, "caged_balconies": 1.50}
+
+
+def balcony_spans(length, style):
+    spans = ((0.13, 0.43), (0.57, 0.87)) if style == "paired_balconies" else ((0.13, 0.87),)
+    return [(start * length, end * length) for start, end in spans]
+
+
+def build_reference_balcony_returns(record, collection, iron_material):
+    """Join both ends of each projected rail to the building in the existing finish."""
+    from L2_facades import Bucket, Frame
+
+    style = record.get("facade_style")
+    depth = record.get("front_depth", 0.0)
+    if style not in BALCONY_RAIL_HEIGHTS or depth <= 0.0 or record["floors"] < 2:
+        return None
+    first, second = record["front_edge"]
+    length = math.dist(first, second)
+    dx, dz = ((b - a) / length for a, b in zip(first, second))
+    frame = Frame(first, (dx, dz), (dz, -dx))
+    name = f"V1_FootprintInfill_{record['osm_way']}_balcony_returns"
+    rails = Bucket(name, iron_material)
+    floors = record["floors"]
+    storey = record.get("roof_height_m", floors * FLOOR_HEIGHT) / floors
+    rail_height = BALCONY_RAIL_HEIGHTS[style]
+    back, front = 0.003, depth - 0.028
+    for floor in range(1, floors):
+        base = floor * storey
+        for start, end in balcony_spans(length, style):
+            for left in (start, end - 0.037):
+                right = left + 0.037
+                frame.box(rails, left, right, base + rail_height, base + rail_height + 0.036, back, front, "FKLRTB")
+                frame.box(rails, left, right, base + 0.17, base + 0.203, back, front, "FKLRTB")
+                post_count = max(2, 1 + math.ceil((front - back) / 0.19))
+                for index in range(post_count):
+                    d = back + 0.017 + (front - back - 0.034) * index / (post_count - 1)
+                    frame.box(rails, left, right, base + 0.08, base + rail_height, d - 0.017, d + 0.017, "FKLRTB")
+    obj = rails.build(collection)
+    obj["bandra_section"] = "architecture"
+    obj["source_osm_way"] = record["osm_way"]
+    return obj
+
+
 def reference_frontage(frame, length, record, trim, accent, iron, glass):
     """Use only the façade features resolved by the dated public view."""
     style, depth, floors = (record[key] for key in ("facade_style", "front_depth", "floors"))
@@ -207,7 +250,7 @@ def reference_frontage(frame, length, record, trim, accent, iron, glass):
                            base + 0.91, base + storey - 0.43, 0.032)
                 frame.quad(glass, left + 0.16, left + step - 0.16,
                            base + 1.01, base + storey - 0.53, 0.041)
-        elif style in {"paired_balconies", "caged_balconies"}:
+        elif style in BALCONY_RAIL_HEIGHTS:
             if floor == 0:
                 if style == "caged_balconies":
                     frame.quad(glass, start, end, 0.15, 2.5, 0.043)
@@ -215,10 +258,9 @@ def reference_frontage(frame, length, record, trim, accent, iron, glass):
                         x = fraction * length
                         frame.box(trim, x - 0.10, x + 0.10, 0.08, 2.55, 0.045, min(depth, 0.22))
                 continue
-            spans = ((start, 0.43 * length), (0.57 * length, end)) if style == "paired_balconies" else ((start, end),)
-            for a, b in spans:
+            for a, b in balcony_spans(length, style):
                 frame.box(trim, a, b, base - 0.11, base + 0.08, 0.0, depth)
-                high = 1.02 if style == "paired_balconies" else 1.50
+                high = BALCONY_RAIL_HEIGHTS[style]
                 frame.box(iron, a, b, base + high, base + high + 0.036, depth - 0.045, depth)
                 frame.box(iron, a, b, base + 0.17, base + 0.203, depth - 0.045, depth)
                 count = max(3, math.ceil((b - a) / 0.26))
@@ -302,10 +344,11 @@ def reference_court(footprint, top, marking, fencing):
 
 
 def build_footprint_infill(scene, keep_out, bandra_junction, playable_outline, access, collection):
-    import bmesh
     import bpy
     from L2_facades import Bucket, Frame
     from district_review_paint import facade_paint_materials
+    from kgn_palace_gate import KGN_PALACE_WAY, build_kgn_palace_gate
+    from solid_architecture import mark_closed_solid
 
     sites, rejected = plan_infill(scene, keep_out, bandra_junction, playable_outline, access)
     objects = []
@@ -350,18 +393,8 @@ def build_footprint_infill(scene, keep_out, bandra_junction, playable_outline, a
         reference_roof_cap(roof, footprint, height, record.get("facade_style"))
         if record.get("roof_court"):
             reference_court(footprint, height, trim, iron)
-        solid = shell.build(collection)
-        mesh = bmesh.new()
-        mesh.from_mesh(solid.data)
-        bmesh.ops.remove_doubles(mesh, verts=list(mesh.verts), dist=0.00005)
-        if not all(edge.is_manifold for edge in mesh.edges):
-            mesh.free()
-            raise ValueError(f"Footprint infill {way} did not yield a closed building shell.")
-        mesh.to_mesh(solid.data)
-        mesh.free()
+        solid = mark_closed_solid(shell.build(collection))
         solid["osm_way"] = way
-        solid["bandra_section"] = "architecture"
-        solid["bandra_collision"] = True
         objects.append(solid)
         for detail in (roof, trim, glass, accent, iron):
             obj = detail.build(collection)
@@ -369,6 +402,11 @@ def build_footprint_infill(scene, keep_out, bandra_junction, playable_outline, a
                 obj["bandra_section"] = "architecture"
                 obj["source_osm_way"] = way
                 objects.append(obj)
+        balcony_returns = build_reference_balcony_returns(record, collection, iron.mat)
+        if balcony_returns is not None:
+            objects.append(balcony_returns)
+        if way == KGN_PALACE_WAY:
+            objects.extend(build_kgn_palace_gate(collection))
     print("RANWAR_FOOTPRINT_INFILL", json.dumps({"built_ways": [row["osm_way"] for row, _ in sites],
                                                  "rejected": rejected}), flush=True)
     return objects

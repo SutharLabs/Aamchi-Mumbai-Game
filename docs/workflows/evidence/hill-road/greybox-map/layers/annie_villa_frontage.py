@@ -8,13 +8,26 @@ from L2_facades import Bucket, Frame, M, WEA
 from anzar_villa_frontage import lettering
 from aryan_villa_frontage import _place_modules, terrace_kit
 from chapel_frontages import edges
+from chapel_junction_lane_houses import ARCH_HOUSE, front_frame
 from ranwar_timber_access import tag_collision
 
 
 WAY_ID = 913464153
-# The road-facing edge comes first, from photo-left to photo-right.
-FOOTPRINT = ((182.58, -441.42), (183.95, -435.07), (192.08, -436.98),
-             (191.98, -441.45), (186.36, -439.86), (186.91, -442.52))
+# The tiled arch in the Chapel Road survey is the frontage between the
+# separate Madheshwari shop and the yellow house. Build the authored façade
+# in that frame while retaining its original heights and opening sizes.
+ORIGIN, TANGENT, OUTWARD = front_frame(ARCH_HOUSE)
+FRONTAGE = ARCH_HOUSE.width
+ARCH_CENTER = FRONTAGE / 2
+
+
+def site_point(station, outward):
+    return tuple(origin + station * along + outward * normal
+                 for origin, along, normal in zip(ORIGIN, TANGENT, OUTWARD, strict=True))
+
+
+FOOTPRINT = (site_point(0.0, 0.0), site_point(FRONTAGE, 0.0),
+             site_point(FRONTAGE, -5.75), site_point(0.0, -5.85))
 EAVE = 6.04
 SPRING, RISE, HALF_ARCH = 1.86, 0.94, 0.93
 STONE_TOP = 3.67
@@ -890,11 +903,12 @@ def build(collection):
     mesh = {key: Bucket(f"V1_AnnieVilla_{key}", value, 2.6) for key, value in finishes.items()}
     frames = [(Frame(start, along, normal), span) for start, span, along, normal in edges(FOOTPRINT)]
     front, width = frames[0]
-    tiled_entry(front, mesh, width, width * .56)
+    tiled_entry(front, mesh, width, ARCH_CENTER)
     gallery(front, mesh, width)
-    wayside_shrine(front, mesh, width * .56 + 1.28)
+    shrine = Frame(site_point(0.0, -.03), TANGENT, OUTWARD)
+    wayside_shrine(shrine, mesh, ARCH_CENTER + 1.28)
     exterior_passage(front, mesh)
-    plaque = width * .56 - .26
+    plaque = ARCH_CENTER - .26
     front.box(mesh["step"], plaque - .24, plaque + .24, 3.37, 3.59, .008, .038)
     front.box(mesh["cream"], plaque - .214, plaque + .214, 3.39, 3.571, .035, .043)
     for index, (frame, span) in enumerate(frames):

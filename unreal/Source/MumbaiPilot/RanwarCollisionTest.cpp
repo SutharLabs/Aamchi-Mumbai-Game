@@ -78,25 +78,27 @@ namespace
             if (!World)
             {
                 if (FPlatformTime::Seconds() < LoadDeadline) { return false; }
-                Test.AddError(TEXT("RanwarV1 did not start for the Jimme's Kitchen access check"));
+                Test.AddError(TEXT("RanwarV1 did not start for the Care-N-Cure access check"));
                 return true;
             }
 
             APlayerController* Controller = World->GetFirstPlayerController();
             ARanwarCharacter* Walker = Controller ? Cast<ARanwarCharacter>(Controller->GetPawn()) : nullptr;
-            if (!Test.TestNotNull(TEXT("Jimme's access test has a walking player"), Walker)) { return true; }
+            if (!Test.TestNotNull(TEXT("Care-N-Cure access test has a walking player"), Walker)) { return true; }
 
-            const FVector2D Corner(133.677, -472.193);
-            const FVector2D FrontCorner(144.770, -471.905);
-            const FVector2D FarCorner(144.732, -462.886);
-            const auto StairPoint = [&](double Along, double Outward, double Height)
+            const FVector2D Corner(133.677, -472.041);
+            const FVector2D FrontCorner(151.538, -472.826);
+            const FVector2D FarCorner(150.941, -462.700);
+            // Check the long side wall separately from the stair opening on the Waroda return.
+            const auto StairPoint = [&](double Depth, double Height)
             {
-                return FrontagePoint(Corner, FrontCorner, Along, Outward, Height);
+                constexpr double MouthCenter = (0.18 + 1.52) * 0.5;
+                const FVector2D Tangent = (FarCorner - FrontCorner).GetSafeNormal();
+                const FVector2D Point = FrontCorner + Tangent * MouthCenter + FVector2D(Depth, 0.0);
+                return GameMetresToUnreal(Point.X, Point.Y, Height);
             };
-            const double StairStart = (FrontCorner - Corner).Size() * 0.49;
-            const double LowerLanding = StairStart - 0.70;
-            const double UpperLanding = StairStart + 16.0 * 0.272 + 0.55;
-            constexpr double WalkCenter = -0.6775;
+            constexpr double LowerLanding = -0.22;
+            constexpr double UpperLanding = LowerLanding - 16.0 * 0.272 - 0.50;
             const UCapsuleComponent* Capsule = Walker->GetCapsuleComponent();
             const float HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
 
@@ -105,16 +107,17 @@ namespace
                 const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), HalfHeight);
                 const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarJimmeAccess), false, Walker);
                 FHitResult Hit;
-                const bool bWallBlocked = World->SweepSingleByChannel(Hit, StairPoint(2.2, 0.75, 1.06),
-                    StairPoint(2.2, -0.55, 1.06), FQuat::Identity, ECC_Pawn, Shape, Query);
-                Test.TestTrue(TEXT("The building wall west of the stairs blocks the full player capsule"),
+                const bool bWallBlocked = World->SweepSingleByChannel(Hit,
+                    FrontagePoint(Corner, FrontCorner, 2.2, 0.75, 1.06),
+                    FrontagePoint(Corner, FrontCorner, 2.2, -0.55, 1.06), FQuat::Identity, ECC_Pawn, Shape, Query);
+                Test.TestTrue(TEXT("The long side wall blocks the full player capsule"),
                     bWallBlocked && !Hit.bStartPenetrating && Hit.ImpactNormal.Z < 0.20);
                 const double ShopDoor = (FarCorner - FrontCorner).Size() * 0.40;
                 const bool bShopBlocked = World->SweepSingleByChannel(Hit,
                     FrontagePoint(FrontCorner, FarCorner, ShopDoor, 0.7, 1.06),
                     FrontagePoint(FrontCorner, FarCorner, ShopDoor, -0.5, 1.06),
                     FQuat::Identity, ECC_Pawn, Shape, Query);
-                Test.TestFalse(TEXT("The shop entrance beside Jimme's remains passable"), bShopBlocked);
+                Test.TestFalse(TEXT("The adjoining shop entrance permits the player capsule"), bShopBlocked);
                 const bool bShopBackBlocked = World->SweepSingleByChannel(Hit,
                     FrontagePoint(FrontCorner, FarCorner, ShopDoor, -1.75, 1.06),
                     FrontagePoint(FrontCorner, FarCorner, ShopDoor, -2.65, 1.06),
@@ -122,7 +125,7 @@ namespace
                 Test.TestTrue(TEXT("The shop's recessed back wall stops the player"),
                     bShopBackBlocked && !Hit.bStartPenetrating && Hit.ImpactNormal.Z < 0.20);
 
-                const FVector Approach = StairPoint(LowerLanding, 0.75, 0.0);
+                const FVector Approach = StairPoint(1.50, 0.0);
                 FHitResult Floor;
                 if (!Test.TestTrue(TEXT("Stair approach has a floor"), World->LineTraceSingleByChannel(Floor,
                     Approach + FVector(0, 0, 100), Approach - FVector(0, 0, 50), ECC_Pawn, Query)))
@@ -138,7 +141,7 @@ namespace
                 return false;
             }
 
-            const FVector Target = StairPoint(Waypoint == 0 ? LowerLanding : UpperLanding, WalkCenter, 0.0);
+            const FVector Target = StairPoint(Waypoint == 0 ? LowerLanding : UpperLanding, 0.0);
             const FVector Delta = Target - Walker->GetActorLocation();
             if (Delta.Size2D() <= 12.0)
             {
@@ -170,10 +173,10 @@ namespace
         int32 Waypoint = INDEX_NONE;
     };
 
-    class FCheckTimberAccess final : public IAutomationLatentCommand
+    class FCheckExteriorSolids final : public IAutomationLatentCommand
     {
     public:
-        explicit FCheckTimberAccess(FAutomationTestBase& InTest)
+        explicit FCheckExteriorSolids(FAutomationTestBase& InTest)
             : Test(InTest), LoadDeadline(FPlatformTime::Seconds() + 60.0)
         {
         }
@@ -184,100 +187,127 @@ namespace
             if (!World)
             {
                 if (FPlatformTime::Seconds() < LoadDeadline) { return false; }
-                Test.AddError(TEXT("RanwarV1 did not start for the residential timber stair check"));
+                Test.AddError(TEXT("RanwarV1 did not start for the exterior roof checks"));
                 return true;
             }
-            APlayerController* Controller = World->GetFirstPlayerController();
-            ARanwarCharacter* Walker = Controller ? Cast<ARanwarCharacter>(Controller->GetPawn()) : nullptr;
-            if (!Test.TestNotNull(TEXT("The timber stair test has a walking player"), Walker)) { return true; }
 
-            const UCapsuleComponent* Capsule = Walker->GetCapsuleComponent();
-            const double HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
-            // Centre lines from the lane-side approach to the covered gallery.
-            const FVector Stops[] = {
-                GameMetresToUnreal(184.687, -406.205, 0.00),
-                GameMetresToUnreal(182.925, -405.748, 0.34),
-                GameMetresToUnreal(182.658, -406.660, 0.34),
-                GameMetresToUnreal(182.003, -409.187, 1.42),
-                GameMetresToUnreal(180.861, -408.891, 1.42),
-                GameMetresToUnreal(181.869, -404.999, 3.40),
-                GameMetresToUnreal(183.012, -405.295, 3.40),
-                GameMetresToUnreal(183.774, -402.353, 3.40),
+            const struct
+            {
+                const TCHAR* Name;
+                double X;
+                double Z;
+                double RoofHeight;
+            } Roofs[] = {
+                { TEXT("Balaji Hill Road pitched roof"), 10.50, -489.60, 9.792 },
+                { TEXT("Sarkar Plaza shop roof"), 6.00, -519.00, 4.77 },
+                { TEXT("Bazar 131 stair block roof"), 157.00, -509.00, 8.93 },
+                { TEXT("Bazar worksite roof"), 143.27, -491.60, 7.199 },
+                { TEXT("Chapel clay roof beside Aryan Villa"), 175.91697, -424.69681, 7.004 },
+                { TEXT("White Rose Cleaners hip roof"), 159.77, -457.52, 8.549 },
             };
-            const TCHAR* Names[] = { TEXT("the approach"), TEXT("the covered plinth"), TEXT("the stair approach"),
-                TEXT("the lower side of the return landing"), TEXT("the upper side of the return landing"),
-                TEXT("the upper stair exit"), TEXT("the veranda entrance"), TEXT("the far end of the veranda") };
-            constexpr int32 Route[] = { 1, 2, 3, 4, 5, 6, 7, 6, 5, 4, 3, 2, 1, 0 };
-            UCharacterMovementComponent* Movement = Walker->GetCharacterMovement();
-
-            if (RouteIndex == INDEX_NONE)
+            const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarExteriorSolids), true);
+            for (const auto& Roof : Roofs)
             {
-                const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarTimberAccess), false, Walker);
-                bool bHasSupport = true;
-                for (int32 Index = 0; Index < UE_ARRAY_COUNT(Stops); ++Index)
-                {
-                    FHitResult Floor;
-                    const FVector Margin(0, 0, 8.0);
-                    bHasSupport &= Test.TestTrue(FString::Printf(TEXT("Timber floor supports %s"), Names[Index]),
-                        World->LineTraceSingleByChannel(Floor, Stops[Index] + Margin, Stops[Index] - Margin,
-                            ECC_Pawn, Query) && Floor.ImpactNormal.Z > 0.7);
-                }
-                FHitResult Guard;
-                const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), HalfHeight);
-                const FVector GuardSweepStart = Stops[7] + FVector(0, 0, HalfHeight + 3.0);
-                const FVector GuardSweepEnd = GameMetresToUnreal(184.936, -402.654) + FVector(0, 0, GuardSweepStart.Z);
-                Test.TestTrue(TEXT("The veranda guard stops the full player capsule"),
-                    World->SweepSingleByChannel(Guard, GuardSweepStart, GuardSweepEnd, FQuat::Identity,
-                        ECC_Pawn, Shape, Query) && !Guard.bStartPenetrating && FMath::Abs(Guard.ImpactNormal.Z) < 0.2);
-                FHitResult Ceiling;
-                const FVector Headroom = Stops[3] + FVector(0, 0, HalfHeight + 3.0);
-                Test.TestTrue(TEXT("The veranda underside blocks a jump and leaves standing clearance"),
-                    World->SweepSingleByChannel(Ceiling, Headroom, Headroom + FVector(0, 0, 80.0), FQuat::Identity,
-                        ECC_Pawn, Shape, Query) && !Ceiling.bStartPenetrating && Ceiling.ImpactNormal.Z < -0.7
-                        && Ceiling.Distance > 7.0 && Ceiling.Distance < 40.0);
-                if (!bHasSupport) { return true; }
-
-                SavedTransform = Walker->GetActorTransform();
-                Walker->SetActorLocation(Stops[0] + FVector(0, 0, HalfHeight + 3.0),
-                    false, nullptr, ETeleportType::TeleportPhysics);
-                Movement->StopMovementImmediately();
-                RouteIndex = 0;
-                WalkDeadline = World->GetTimeSeconds() + 12.0;
-                return false;
+                FHitResult Hit;
+                const bool bBlocksPawn = World->LineTraceSingleByChannel(Hit,
+                    GameMetresToUnreal(Roof.X, Roof.Z, Roof.RoofHeight + 1.0),
+                    GameMetresToUnreal(Roof.X, Roof.Z, Roof.RoofHeight - 0.4), ECC_Pawn, Query);
+                Test.TestTrue(FString::Printf(TEXT("%s blocks at its visible height"), Roof.Name),
+                    bBlocksPawn && FMath::IsNearlyEqual(Hit.ImpactPoint.Z, Roof.RoofHeight * 100.0, 6.0));
             }
-
-            const int32 Stop = Route[RouteIndex];
-            const FVector Delta = Stops[Stop] - Walker->GetActorLocation();
-            if (Delta.Size2D() <= 10.0)
-            {
-                const double FootZ = Walker->GetActorLocation().Z - HalfHeight;
-                Test.TestTrue(FString::Printf(TEXT("Walking reached %s at %.2f m"), Names[Stop], Stops[Stop].Z / 100.0),
-                    FMath::IsNearlyEqual(FootZ, Stops[Stop].Z, 12.0));
-                Movement->StopMovementImmediately();
-                WalkDeadline = World->GetTimeSeconds() + 12.0;
-                if (++RouteIndex < UE_ARRAY_COUNT(Route)) { return false; }
-            }
-            else if (World->GetTimeSeconds() < WalkDeadline)
-            {
-                Walker->AddMovementInput(Delta.GetSafeNormal2D(), FMath::Clamp(Delta.Size2D() / 85.0, 0.30, 0.75), true);
-                return false;
-            }
-            else
-            {
-                Test.AddError(FString::Printf(TEXT("Walking stopped %.1f cm short of %s"), Delta.Size2D(), Names[Stop]));
-            }
-
-            Walker->SetActorTransform(SavedTransform, false, nullptr, ETeleportType::TeleportPhysics);
-            Movement->StopMovementImmediately();
             return true;
         }
 
     private:
         FAutomationTestBase& Test;
         const double LoadDeadline;
-        FTransform SavedTransform;
-        double WalkDeadline = 0.0;
-        int32 RouteIndex = INDEX_NONE;
+    };
+
+    class FCheckScarlettAccess final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckScarlettAccess(FAutomationTestBase& InTest)
+            : Test(InTest), LoadDeadline(FPlatformTime::Seconds() + 60.0)
+        {
+        }
+
+        bool Update() override
+        {
+            UWorld* World = FindActiveRanwarWorld();
+            if (!World)
+            {
+                if (FPlatformTime::Seconds() < LoadDeadline) { return false; }
+                Test.AddError(TEXT("RanwarV1 did not start for the Scarlett Heritage access check"));
+                return true;
+            }
+            const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarScarlettAccess), true);
+            FHitResult Hit;
+            const FVector Approach = GameMetresToUnreal(185.400, -409.715, 0.82);
+            const FVector Inside = GameMetresToUnreal(184.267, -409.422, 0.82);
+            const FVector Gate = GameMetresToUnreal(184.649, -409.521, 0.82);
+            const bool bHitGate = World->LineTraceSingleByChannel(Hit, Approach, Inside, ECC_Pawn, Query);
+            Test.TestTrue(TEXT("The photographed closed compound gate blocks the approach"),
+                bHitGate && FVector::Dist2D(Hit.ImpactPoint, Gate) < 12.0);
+
+            const FVector WallApproach = GameMetresToUnreal(187.072, -404.576, 0.68);
+            const FVector WallInside = GameMetresToUnreal(186.346, -404.388, 0.68);
+            Test.TestTrue(TEXT("The continuous street-facing compound wall blocks entry"),
+                World->LineTraceSingleByChannel(Hit, WallApproach, WallInside, ECC_Pawn, Query));
+
+            const FVector RoofStart = GameMetresToUnreal(178.763, -404.747, 15.0);
+            const FVector RoofEnd = GameMetresToUnreal(178.763, -404.747, 7.0);
+            Test.TestTrue(TEXT("The modern building body reaches the mapped roof datum"),
+                World->LineTraceSingleByChannel(Hit, RoofStart, RoofEnd, ECC_Pawn, Query)
+                && FMath::IsNearlyEqual(Hit.ImpactPoint.Z, 1220.0, 4.0));
+
+            const FVector MadheshwariAbove = GameMetresToUnreal(180.031, -451.980, 7.0);
+            const FVector MadheshwariBelow = GameMetresToUnreal(180.031, -451.980, 4.9);
+            Test.TestTrue(TEXT("The Madheshwari roof extends behind its street frontage"),
+                World->LineTraceSingleByChannel(Hit, MadheshwariAbove, MadheshwariBelow, ECC_Pawn, Query)
+                && FMath::IsNearlyEqual(Hit.ImpactPoint.Z, 538.0, 4.0));
+            return true;
+        }
+
+    private:
+        FAutomationTestBase& Test;
+        const double LoadDeadline;
+    };
+
+    class FCheckKgnPalaceGate final : public IAutomationLatentCommand
+    {
+    public:
+        explicit FCheckKgnPalaceGate(FAutomationTestBase& InTest)
+            : Test(InTest), LoadDeadline(FPlatformTime::Seconds() + 60.0)
+        {
+        }
+
+        bool Update() override
+        {
+            UWorld* World = FindActiveRanwarWorld();
+            if (!World)
+            {
+                if (FPlatformTime::Seconds() < LoadDeadline) { return false; }
+                Test.AddError(TEXT("RanwarV1 did not start for the KGN Palace driveway check"));
+                return true;
+            }
+
+            const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarKgnPalaceGate), true);
+            for (const double X : {344.28, 344.78, 345.31})
+            {
+                FHitResult Hit;
+                const FVector Approach = GameMetresToUnreal(X, -214.20, 0.85);
+                const FVector Inside = GameMetresToUnreal(X, -210.50, 0.85);
+                const FVector Gate = GameMetresToUnreal(X, -211.80, 0.85);
+                const bool bBlocked = World->LineTraceSingleByChannel(Hit, Approach, Inside, ECC_Pawn, Query);
+                Test.TestTrue(TEXT("The KGN Palace boundary blocks its private driveway at the gate"),
+                    bBlocked && FVector::Dist2D(Hit.ImpactPoint, Gate) < 18.0);
+            }
+            return true;
+        }
+
+    private:
+        FAutomationTestBase& Test;
+        const double LoadDeadline;
     };
 
     class FWalkAnniePassage final : public IAutomationLatentCommand
@@ -301,8 +331,8 @@ namespace
             ARanwarCharacter* Walker = Controller ? Cast<ARanwarCharacter>(Controller->GetPawn()) : nullptr;
             if (!Test.TestNotNull(TEXT("Annie Villa has an active walking player"), Walker)) { return true; }
 
-            const FVector Approach = GameMetresToUnreal(181.962, -441.962);
-            const FVector UnderCover = GameMetresToUnreal(184.660, -442.545, 0.38);
+            const FVector Approach = GameMetresToUnreal(178.27477, -449.05754);
+            const FVector UnderCover = GameMetresToUnreal(180.92391, -449.83285, 0.38);
             const UCapsuleComponent* Capsule = Walker->GetCapsuleComponent();
             const double HalfHeight = Capsule->GetScaledCapsuleHalfHeight();
             const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarAnniePassage), false, Walker);
@@ -333,7 +363,7 @@ namespace
                 if (!bReturning)
                 {
                     const FVector Center = Walker->GetActorLocation();
-                    const FVector Seal = GameMetresToUnreal(185.43, -442.710);
+                    const FVector Seal = GameMetresToUnreal(181.68007, -450.05274);
                     const FCollisionShape Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(), HalfHeight);
                     FHitResult EndWall;
                     Test.TestTrue(TEXT("The walking player reaches the covered landing at 0.38 m"),
@@ -836,15 +866,15 @@ namespace
                 { TEXT("UE_M38_aryan_villa_cover_and_grilles"), { 189.669, -407.470, 5.200 }, { 181.900, -413.400, 5.300 }, 55.0f, 850.0, 12 },
                 { TEXT("UE_M39_chapel_west_screened_gallery"), { 195.250, -395.250, 4.300 }, { 188.950, -396.350, 2.950 }, 95.0f, 850.0, 12 },
                 { TEXT("UE_M40_chapel_hipped_veranda"), { 185.900, -422.350, 5.650 }, { 180.080, -423.160, 3.350 }, 106.0f, 850.0, 12 },
-                { TEXT("UE_M41_annie_villa_arched_frontage"), { 177.950, -438.220, 2.780 }, { 183.370, -438.250, 3.140 }, 91.0f, 850.0, 12 },
+                { TEXT("UE_M41_annie_villa_arched_frontage"), { 175.458, -445.827, 2.780 }, { 179.463, -446.738, 3.100 }, 105.0f, 850.0, 12 },
                 // Chapel Road reference cameras, seated in the game lane for clear sightlines.
                 { TEXT("UE_M42_cordeliers_photo_angle"), { 190.719, -406.545, 1.800 }, { 186.968, -397.275, 4.667 }, 75.0f, 655.0, 2 },
                 { TEXT("UE_M43_chapel_veranda_photo_angle"), { 179.155, -435.407, 2.450 }, { 177.505, -425.545, 4.818 }, 75.0f, 665.0, 11 },
                 { TEXT("UE_M44_chapel_hip_roof_photo_angle"), { 185.550, -413.160, 2.450 }, { 178.183, -419.922, 5.507 }, 75.0f, 665.0, 11 },
-                { TEXT("UE_M45_annie_villa_photo_angle"), { 179.112, -428.317, 1.840 }, { 180.959, -434.026, 2.577 }, 27.6f, 660.0, 10, 0.75f, 2.2f },
-                { TEXT("UE_M46_annie_villa_stair_and_passage"), { 178.150, -439.000, 1.690 }, { 183.040, -439.050, 1.760 }, 81.0f, 660.0, 10 },
-                { TEXT("UE_M47_annie_villa_crucifix_detail"), { 180.100, -435.440, 1.360 }, { 183.480, -436.570, 0.880 }, 54.0f, 660.0, 10 },
-                { TEXT("UE_M48_annie_corpus_alignment"), { 182.210, -436.310, 0.960 }, { 183.403, -436.559, 0.845 }, 25.0f, 660.0, 10, 0.75f },
+                { TEXT("UE_M45_annie_villa_photo_angle"), { 175.862, -448.186, 1.840 }, { 179.440, -446.783, 2.600 }, 54.0f, 660.0, 10, 0.75f, 2.2f },
+                { TEXT("UE_M46_annie_villa_stair_and_passage"), { 176.449, -447.784, 1.690 }, { 179.256, -448.552, 1.620 }, 88.0f, 660.0, 10 },
+                { TEXT("UE_M47_annie_villa_crucifix_detail"), { 177.890, -445.882, 1.360 }, { 179.648, -445.536, 0.880 }, 54.0f, 660.0, 10 },
+                { TEXT("UE_M48_annie_corpus_alignment"), { 178.939, -445.501, 0.960 }, { 179.629, -445.531, 0.845 }, 35.0f, 660.0, 10, 0.75f },
                 { TEXT("UE_M49_hill_waroda_corner"), { 8.347, 2.685, 1.72 }, { 14.10, 7.20, 2.80 }, 82.0f, 705.0, 12 },
                 { TEXT("UE_M50_waroda_best_approach"), { 78.378, -170.297, 1.72 }, { 76.570, -166.959, 1.62 }, 80.0f, 705.0, 12 },
                 { TEXT("UE_M51_hill_reading_window"), { 6.159, -278.410, 1.70 }, { 1.764, -279.971, 1.39 }, 51.0f, 750.0, 12 },
@@ -895,6 +925,108 @@ namespace
                 { TEXT("UE_M96_nagrana_lane_entry"), { 68.282, -156.514, 1.48 }, { 69.477, -158.853, 1.22 }, 80.0f, 705.0f, 12 },
                 { TEXT("UE_M97_veronica_open_entrance"), { 120.593, -233.395, 1.50 }, { 122.027, -236.567, 1.23 }, 76.0f, 705.0f, 12 },
                 { TEXT("UE_M98_bazar_open_entrance"), { 143.853, -602.744, 1.50 }, { 140.487, -603.636, 1.23 }, 76.0f, 705.0f, 12 },
+                { TEXT("UE_M99_chapel_pharmacy_front_stair"), { 151.42, -468.25, 1.73 }, { 144.50, -469.18, 2.63 }, 82.0f, 705.0f, 12 },
+                { TEXT("UE_M100_chapel_waroda_tree_line"), { 156.12, -474.58, 1.73 }, { 148.90, -447.90, 3.75 }, 89.0f, 705.0f, 12 },
+                { TEXT("UE_M101_chapel_bazar_market_approach"), { 153.70, -473.85, 1.73 }, { 152.37, -502.0, 4.0 }, 87.0f, 705.0f, 12 },
+                { TEXT("UE_M102_chapel_junction_reverse"), { 155.02, -482.40, 1.73 }, { 155.02, -461.50, 2.6 }, 83.0f, 705.0f, 12 },
+                { TEXT("UE_M103_bazar_market_shopfronts"), { 149.28, -489.00, 1.76 }, { 153.93, -489.09, 3.50 }, 90.0f, 705.0f, 12 },
+                { TEXT("UE_M104_bazar_worksite_shades"), { 152.55, -487.00, 1.74 }, { 148.90, -485.70, 2.58 }, 89.0f, 705.0f, 12 },
+                { TEXT("UE_M105_bazar_junction_approach"), { 150.30, -488.55, 1.73 }, { 153.40, -473.60, 2.30 }, 92.0f, 705.0f, 12 },
+                { TEXT("UE_M106_bazar_market_reverse"), { 152.88, -484.32, 1.71 }, { 150.67, -499.86, 2.90 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M107_bazar_131_cream_shop_row"), { 146.68, -506.20, 1.71 }, { 149.95, -507.91, 3.36 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M108_bazar_131_shree_laxmi"), { 149.39, -500.12, 1.73 }, { 145.76, -499.43, 3.50 }, 93.0f, 705.0f, 12 },
+                { TEXT("UE_M109_bazar_131_toward_junction"), { 147.45, -507.60, 1.71 }, { 150.35, -488.50, 3.3 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M110_bazar_131_into_market"), { 149.38, -498.14, 1.71 }, { 146.55, -517.90, 3.10 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M111_bazar_laxmi_entrance"), { 149.39, -500.12, 1.73 }, { 145.66, -499.52, 1.45 }, 94.0f, 705.0f, 12 },
+                { TEXT("UE_M112_bazar_cream_row_doors"), { 146.68, -506.20, 1.71 }, { 149.92, -508.53, 1.40 }, 94.0f, 705.0f, 12 },
+                { TEXT("UE_M113_bazar_opening_shop_doors"), { 149.28, -489.00, 1.76 }, { 153.78, -489.27, 1.43 }, 90.0f, 705.0f, 12 },
+                { TEXT("UE_M114_bazar_variety_gate"), { 149.20, -492.95, 1.67 }, { 147.81, -493.24, 1.38 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M115_bazar_sanz_closures"), { 152.64, -482.70, 1.72 }, { 155.64, -482.48, 1.46 }, 86.0f, 705.0f, 12 },
+                { TEXT("UE_M116_hill_road_market_shelter"), { -7.35, -493.78, 1.78 }, { -13.72, -488.68, 1.72 }, 92.0f, 705.0f, 12 },
+                { TEXT("UE_M117_hill_road_convent_stalls"), { -9.47, -495.69, 1.76 }, { -17.39, -501.38, 1.60 }, 93.0f, 705.0f, 12 },
+                { TEXT("UE_M118_hill_road_balaji_corner"), { -7.95, -498.58, 1.78 }, { 3.86, -490.12, 4.17 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M119_hill_road_westbound_reference"), { -10.81, -502.27, 1.86 }, { -8.20, -479.10, 2.22 }, 94.0f, 705.0f, 12 },
+                { TEXT("UE_M120_hill_road_east_island"), { -6.02, -502.18, 1.80 }, { -5.50, -523.75, 1.43 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M121_cheap_jack_shop_row"), { -6.40, -458.65, 1.83 }, { 9.0, -461.0, 3.50 }, 88.0f, 705.0f, 12 },
+                { TEXT("UE_M122_hill_road_green_frontage"), { -7.65, -450.8, 1.81 }, { 12.0, -429.8, 3.12 }, 89.0f, 705.0f, 12 },
+                { TEXT("UE_M123_st_josephs_convent_gate_five"), { -3.1, -445.3, 1.83 }, { -13.0, -442.0, 2.35 }, 83.0f, 705.0f, 12 },
+                { TEXT("UE_M124_manuel_gonsalves_junction"), { 5.65, -432.8, 1.80 }, { 0.0, -415.0, 3.58 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M125_landmark_building_glass_frontage"), { 4.2, -416.5, 1.85 }, { -8.30, -400.3, 7.43 }, 85.0f, 705.0f, 12 },
+                { TEXT("UE_M126_manuel_gonsalves_road_from_hill_road"), { 2.54, -420.83, 1.80 }, { -24.0, -420.25, 3.83 }, 92.0f, 705.0f, 12 },
+                { TEXT("UE_M127_hill_road_bakery_and_corner_shops"), { 0.34, -514.18, 1.83 }, { 12.7, -514.1, 2.63 }, 86.0f, 705.0f, 12 },
+                { TEXT("UE_M128_hill_market_stop_across_the_crossing"), { 0.34, -514.18, 1.83 }, { -14.0, -493.0, 2.90 }, 92.0f, 705.0f, 12 },
+                { TEXT("UE_M129_st_peters_road_market_approach"), { 17.27, -503.77, 1.83 }, { 45.0, -493.9, 2.20 }, 88.0f, 705.0f, 12 },
+                { TEXT("UE_M130_st_peters_sports_court_gate"), { 26.80, -501.48, 1.83 }, { 31.20, -493.60, 2.10 }, 89.0f, 705.0f, 12 },
+                { TEXT("UE_M131_st_peters_clothing_and_fruit_stalls"), { 36.43, -498.76, 1.83 }, { 25.0, -510.0, 2.03 }, 88.0f, 705.0f, 12 },
+                { TEXT("UE_M132_st_peters_muthaji_and_twinkle"), { 36.43, -498.76, 1.83 }, { 38.0, -508.0, 3.08 }, 86.0f, 705.0f, 12 },
+                { TEXT("UE_M133_landmark_linked_hill_road_frontage"), { 6.95, -409.4, 1.83 }, { -11.9, -396.8, 7.34 }, 90.0f, 705.0f, 12 },
+                { TEXT("UE_M134_landmark_manuel_compound_return"), { 2.9, -420.2, 1.82 }, { -21.8, -408.0, 5.25 }, 93.0f, 705.0f, 12 },
+                { TEXT("UE_M135_st_peters_playground_and_shop_linkage"), { 19.4, -503.5, 1.81 }, { 43.2, -498.5, 2.75 }, 96.0f, 705.0f, 12 },
+                { TEXT("UE_M136_cell_city_hill_road_footpath"), { -5.2, -518.8, 2.02 }, { 5.0, -514.6, 2.46 }, 89.0f, 705.0f, 12 },
+                { TEXT("UE_M137_cell_city_st_peters_footpath"), { 9.1, -503.1, 1.85 }, { 6.55, -509.0, 2.45 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M138_st_peters_kg_footpath"), { 85.6, -485.4, 1.78 }, { 92.1, -488.7, 1.62 }, 88.0f, 705.0f, 12 },
+                { TEXT("UE_M139_st_peters_court_frontage"), { 97.0, -485.0, 1.86 }, { 83.5, -481.9, 1.46 }, 88.0f, 705.0f, 12 },
+                { TEXT("UE_M140_st_peters_market_frontage"), { 117.7, -482.3, 1.85 }, { 124.8, -474.7, 2.30 }, 94.0f, 705.0f, 12 },
+                { TEXT("UE_M141_st_peters_market_hoarding"), { 132.0, -477.8, 1.85 }, { 139.4, -482.6, 1.50 }, 95.0f, 705.0f, 12 },
+                { TEXT("UE_M142_st_peters_waroda_approach"), { 136.9, -478.1, 1.85 }, { 149.4, -477.2, 1.74 }, 87.0f, 705.0f, 12 },
+                { TEXT("UE_M143_jimmes_kitchen_wall_finish"), { 128.0, -479.15, 1.85 }, { 127.8, -472.70, 2.72 }, 85.0f, 705.0f, 12 },
+                { TEXT("UE_M144_st_peters_weathered_shop_walls"), { 138.1, -478.32, 1.85 }, { 138.0, -472.05, 2.95 }, 88.0f, 705.0f, 12 },
+                { TEXT("UE_M145_chapel_junction_shops"), { 159.0, -471.1, 1.69 }, { 163.6, -466.9, 2.1 }, 78.0f, 705.0f, 12 },
+                { TEXT("UE_M146_chapel_tony_stores"), { 163.1, -467.8, 1.68 }, { 159.9, -466.7, 2.06 }, 77.0f, 705.0f, 12 },
+                { TEXT("UE_M147_chapel_cross_and_yellow_gallery"), { 169.05, -459.24, 1.65 }, { 173.8, -457.58, 2.44 }, 84.0f, 705.0f, 12 },
+                { TEXT("UE_M148_chapel_pink_wall_and_eaves"), { 173.9, -454.2, 1.68 }, { 168.8, -455.9, 2.45 }, 82.0f, 705.0f, 12 },
+                { TEXT("UE_M149_chapel_passage_and_electronics"), { 174.90, -450.42, 1.66 }, { 177.70, -451.97, 1.98 }, 77.0f, 705.0f, 12 },
+                { TEXT("UE_M150_chapel_red_planter_house"), { 179.25, -444.1, 1.67 }, { 174.9, -443.9, 2.58 }, 82.0f, 705.0f, 12 },
+                { TEXT("UE_M151_chapel_tiled_arch"), { 176.158, -448.064, 1.68 }, { 179.433, -446.807, 2.45 }, 81.0f, 705.0f, 12 },
+                { TEXT("UE_M152_chapel_chana_and_site_n_sign"), { 177.0, -447.75, 1.68 }, { 179.24, -436.4, 2.04 }, 77.0f, 705.0f, 12 },
+                { TEXT("UE_M153_chapel_classic_and_ferns"), { 162.2, -467.9, 1.65 }, { 164.1, -470.75, 2.15 }, 86.0f, 705.0f, 12 },
+                { TEXT("UE_M154_chapel_chana_timber_and_stair"), { 180.57, -440.07, 1.78 }, { 177.39, -438.10, 1.97 }, 78.0f, 705.0f, 12 },
+                { TEXT("UE_M155_waroda_chemist_blue_tarp"), { 148.42, -476.30, 1.84 }, { 144.35, -471.98, 4.62 }, 62.0f, 705.0f, 12 },
+                { TEXT("UE_M156_chapel_tony_side_access"), { 162.16, -467.99, 1.72 }, { 158.84, -467.40, 1.60 }, 78.0f, 705.0f, 12 },
+                { TEXT("UE_M157_chapel_connected_shop_row"), { 157.90, -474.20, 1.77 }, { 167.15, -467.90, 2.25 }, 81.0f, 705.0f, 12 },
+                { TEXT("UE_M158_waroda_crossing_island"), { 151.76, -460.88, 1.72 }, { 156.60, -469.35, 1.57 }, 84.0f, 705.0f, 12 },
+                { TEXT("UE_M159_waroda_at_grade_verge"), { 153.45, -469.30, 1.70 }, { 150.45, -457.30, 1.53 }, 81.0f, 705.0f, 12 },
+                { TEXT("UE_M160_chapel_safe_classic_alley"), { 160.46, -472.94, 1.71 }, { 162.02, -474.22, 1.49 }, 73.0f, 705.0f, 12 },
+                { TEXT("UE_M161_chapel_residential_rears"), { 155.85, -441.70, 19.50 }, { 173.15, -446.10, 3.35 }, 72.0f, 705.0f, 12 },
+                { TEXT("UE_M162_chapel_shop_footprints"), { 177.30, -477.60, 17.60 }, { 164.50, -470.50, 2.65 }, 67.0f, 705.0f, 12 },
+                { TEXT("UE_M163_waroda_travel_band"), { 151.76, -460.88, 1.72 }, { 150.55, -442.20, 1.50 }, 76.0f, 705.0f, 12 },
+                { TEXT("UE_M164_scarlett_heritage_facade"), { 186.31, -409.41, 1.73 }, { 183.94, -405.55, 5.20 }, 88.0f, 705.0f, 12 },
+                { TEXT("UE_M165_scarlett_heritage_cross_and_wall"), { 189.37, -404.09, 1.71 }, { 186.75, -402.30, 2.13 }, 84.0f, 705.0f, 12 },
+                { TEXT("UE_M166_scarlett_heritage_upper_bays"), { 189.36, -407.25, 4.60 }, { 182.91, -406.08, 8.25 }, 77.0f, 705.0f, 12 },
+                { TEXT("UE_M167_scarlett_heritage_chapel_context"), { 186.88, -416.20, 1.73 }, { 183.94, -405.85, 3.46 }, 79.0f, 705.0f, 12 },
+                { TEXT("UE_M168_chapel_cafe_roof_gap"), { 189.93, -404.0, 1.75 }, { 184.70, -400.97, 6.03 }, 86.0f, 705.0f, 12 },
+                { TEXT("UE_M169_scarlett_compound_return"), { 188.00, -411.25, 1.70 }, { 184.41, -408.78, 1.68 }, 77.0f, 705.0f, 12 },
+                { TEXT("UE_M170_chapel_annie_frontage"), { 175.462, -445.276, 2.25 }, { 179.519, -446.546, 2.88 }, 106.0f, 705.0f, 12 },
+                { TEXT("UE_M171_chapel_roof_footprints"), { 171.429, -444.285, 16.0 }, { 180.843, -446.828, 2.65 }, 77.0f, 705.0f, 12 },
+                { TEXT("UE_M172_chapel_cafe_bend"), { 190.31, -402.33, 1.71 }, { 191.72, -394.56, 2.12 }, 80.0f, 705.0f, 12 },
+                { TEXT("UE_M173_chapel_former_annie_parcel"), { 178.04, -440.72, 1.72 }, { 182.94, -440.43, 3.03 }, 89.0f, 705.0f, 12 },
+                { TEXT("UE_M174_ranwar_square_cottage"), { 126.80, -147.26, 1.72 }, { 115.4, -142.9, 3.10 }, 87.0f, 705.0f, 12 },
+                { TEXT("UE_M175_kgn_palace_gate"), { 342.84, -218.33, 1.72 }, { 344.80, -211.80, 1.80 }, 75.0f, 705.0f, 12 },
+                { TEXT("UE_M176_shah_villa_frontage"), { 147.10, -372.10, 1.72 }, { 151.53, -371.30, 1.72 }, 68.0f, 705.0f, 12 },
+                { TEXT("UE_M177_holy_cross_fork_approach"), { 157.15, -474.85, 1.72 }, { 158.45, -469.14, 1.42 }, 82.0f, 705.0f, 12 },
+                { TEXT("UE_M178_holy_cross_tiled_footpath"), { 154.66, -465.64, 1.72 }, { 158.95, -468.85, 0.90 }, 86.0f, 705.0f, 12 },
+                { TEXT("UE_M179_holy_cross_island_plan"), { 157.58, -472.48, 6.80 }, { 158.72, -469.00, 0.39 }, 72.0f, 705.0f, 12 },
+                { TEXT("UE_M180_tony_shutter_beam_and_openings"), { 160.83, -469.31, 1.89 }, { 159.02, -467.44, 2.10 }, 91.0f, 705.0f, 12 },
+                { TEXT("UE_M181_tony_narrow_chapel_shutter"), { 161.56, -468.16, 1.77 }, { 159.87, -466.62, 1.90 }, 78.0f, 705.0f, 12 },
+                { TEXT("UE_M182_meena_balcony_side_return"), { 4.646, -201.869, 1.76 }, { -5.933, -199.426, 24.739 }, 43.0f, 705.0f, 12 },
+                { TEXT("UE_M183_chapel_tony_neighbor_corner"), { 163.25, -467.95, 1.72 }, { 160.58, -465.71, 2.05 }, 86.0f, 705.0f, 12 },
+                { TEXT("UE_M184_chapel_island_and_waroda_hut"), { 154.0, -470.9, 2.45 }, { 159.10, -466.4, 1.55 }, 71.0f, 705.0f, 12 },
+                { TEXT("UE_M185_chapel_island_alignment_plan"), { 156.3, -473.1, 11.8 }, { 159.05, -466.4, 0.45 }, 62.0f, 705.0f, 12 },
+                { TEXT("UE_M186_tony_chapel_side_door"), { 163.12, -468.72, 1.61 }, { 161.35, -467.49, 1.23 }, 72.0f, 705.0, 12 },
+                { TEXT("UE_M187_tony_counter"), { 159.44, -468.38, 1.95 }, { 160.70, -467.34, 0.99 }, 79.0f, 705.0, 12 },
+                { TEXT("UE_M188_tony_chapel_shutter"), { 164.01, -469.16, 1.67 }, { 161.50, -467.62, 1.34 }, 67.0f, 705.0, 12 },
+                { TEXT("UE_M189_chapel_classic_road_edge"), { 160.91, -470.35, 2.42 }, { 162.58, -471.97, 0.71 }, 86.0f, 705.0, 12 },
+                { TEXT("UE_M190_waroda_banyan"), { 152.45, -461.75, 1.94 }, { 146.00, -456.90, 5.42 }, 85.0f, 705.0, 12 },
+                { TEXT("UE_M191_waroda_juice_and_cleaners"), { 151.48, -456.50, 1.76 }, { 156.37, -452.81, 3.36 }, 89.0f, 705.0, 12 },
+                { TEXT("UE_M192_waroda_frontage_overview"), { 150.41, -461.21, 2.47 }, { 157.07, -456.53, 2.92 }, 92.0f, 705.0, 12 },
+                { TEXT("UE_M193_waroda_joined_shopfronts"), { 152.28, -465.3, 2.8 }, { 159.1, -460.8, 3.25 }, 95.0f, 705.0, 12 },
+                { TEXT("UE_M194_waroda_banyan_behind_juice"), { 150.3, -462.0, 5.85 }, { 160.1, -460.85, 4.65 }, 88.0f, 705.0, 12 },
+                { TEXT("UE_M195_waroda_cross_curved_footpath"), { 153.35, -472.6, 3.5 }, { 158.8, -467.25, 0.93 }, 91.0f, 705.0, 12 },
+                { TEXT("UE_M196_waroda_banyan_roof_coverage"), { 157.6, -471.2, 24.2 }, { 159.0, -466.5, 0.3 }, 66.0f, 705.0, 12 },
+                { TEXT("UE_M197_waroda_fronts_at_road_edge"), { 152.28, -465.3, 2.8 }, { 158.3, -460.8, 3.05 }, 95.0f, 705.0, 12 },
+                { TEXT("UE_M198_chapel_dentist_and_garden"), { 196.15, -382.56, 3.45 }, { 190.8, -385.8, 1.70 }, 100.0f, 705.0, 12 },
+                { TEXT("UE_M199_waroda_care_n_cure_corner"), { 155.10, -476.40, 2.20 }, { 146.0, -466.20, 2.35 }, 100.0f, 705.0, 12 },
+                { TEXT("UE_M200_waroda_care_n_cure_and_wall_line"), { 158.166, -475.212, 1.965 }, { 150.986, -468.251, 0.777 }, 77.47f, 705.0f, 12 },
             });
 
             TArray<FString> ShotTokens;
@@ -1094,13 +1226,35 @@ bool FRanwarJimmeAccessTest::RunTest(const FString& Parameters)
 }
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(
-    FRanwarTimberAccessTest,
-    "AamchiMumbai.Ranwar.TimberAccess",
+    FRanwarExteriorSolidsTest,
+    "AamchiMumbai.Ranwar.ExteriorSolids",
     EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
 
-bool FRanwarTimberAccessTest::RunTest(const FString& Parameters)
+bool FRanwarExteriorSolidsTest::RunTest(const FString& Parameters)
 {
-    ADD_LATENT_AUTOMATION_COMMAND(FCheckTimberAccess(*this));
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckExteriorSolids(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FRanwarScarlettAccessTest,
+    "AamchiMumbai.Ranwar.ScarlettHeritageAccess",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarScarlettAccessTest::RunTest(const FString& Parameters)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckScarlettAccess(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+    FRanwarKgnPalaceGateTest,
+    "AamchiMumbai.Ranwar.KgnPalaceGate",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarKgnPalaceGateTest::RunTest(const FString& Parameters)
+{
+    ADD_LATENT_AUTOMATION_COMMAND(FCheckKgnPalaceGate(*this));
     return true;
 }
 

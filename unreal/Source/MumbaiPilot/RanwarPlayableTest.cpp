@@ -17,6 +17,7 @@
 #include "Components/SpotLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Dom/JsonObject.h"
+#include "Engine/DamageEvents.h"
 #include "Engine/Engine.h"
 #include "Engine/Light.h"
 #include "Engine/SkeletalMesh.h"
@@ -32,6 +33,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "HAL/FileManager.h"
 #include "HAL/PlatformTime.h"
+#include "Input/Reply.h"
 #include "InputKeyEventArgs.h"
 #include "ImageUtils.h"
 #include "Kismet/GameplayStatics.h"
@@ -55,6 +57,7 @@
 #include "RanwarFareMeterDisplay.h"
 #include "RanwarMap.h"
 #include "RanwarParcelContact.h"
+#include "RanwarPlayerController.h"
 #include "RanwarRoute.h"
 #include "RanwarStrideAnimation.h"
 #include "RanwarTraffic.h"
@@ -6117,6 +6120,81 @@ bool FRanwarPlayableSmoke::RunTest(const FString&)
         return false;
     }
     ADD_LATENT_AUTOMATION_COMMAND(FCheckRanwarPlayable(*this));
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FRanwarNewGameSmoke, "AamchiMumbai.Ranwar.NewGame",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FRanwarNewGameSmoke::RunTest(const FString&)
+{
+    if (!IsFreshSmokeProfile())
+    {
+        AddError(TEXT("Run New Game with -UserDir pointing to a fresh absolute scratch directory."));
+        return false;
+    }
+
+    ADD_LATENT_AUTOMATION_COMMAND(FFunctionLatentCommand([this, Deadline = FPlatformTime::Seconds() + 120.0,
+        PreviousWorld = TWeakObjectPtr<UWorld>{}, bConfirmed = false,
+        ArrivalPosition = FVector::ZeroVector, ArrivalWaypoint = FVector::ZeroVector]() mutable
+    {
+        UWorld* World = GetRanwarGameWorld();
+        ARanwarPlayerController* Player = World ? Cast<ARanwarPlayerController>(World->GetFirstPlayerController()) : nullptr;
+        ARanwarCharacter* Walker = Player ? Cast<ARanwarCharacter>(Player->GetPawn()) : nullptr;
+        const ARanwarGameMode* Mode = World ? World->GetAuthGameMode<ARanwarGameMode>() : nullptr;
+        ARanwarRoute* Route = Mode ? Mode->GetRoute() : nullptr;
+        if (FPlatformTime::Seconds() >= Deadline)
+        {
+            AddError(bConfirmed ? TEXT("Start New Game did not load a fresh playable Ranwar session.")
+                : TEXT("The Ranwar map did not start with a player and route."));
+            return true;
+        }
+        if (!Player || !Walker || !Route)
+        {
+            return false;
+        }
+        if (!bConfirmed)
+        {
+            ArrivalPosition = Walker->GetActorLocation();
+            if (!TestTrue(TEXT("The old session advances beyond the arrival checkpoint"),
+                Route->GetWaypoint(ArrivalWaypoint)
+                && InteractNear(*World, *Route, *Walker, ArrivalWaypoint)
+                && Route->HasSavedProgress()))
+            {
+                return true;
+            }
+            Walker->TakeDamage(25.0f, FDamageEvent(), nullptr, nullptr);
+            if (!TestTrue(TEXT("Omkar starts the test away from the spawn and with reduced health"),
+                FVector::DistSquared2D(Walker->GetActorLocation(), ArrivalPosition) > FMath::Square(200.0)
+                && Walker->GetHealth() < 100.0f))
+            {
+                return true;
+            }
+            Player->bPausedByMenu = Player->SetPause(true);
+            if (!TestTrue(TEXT("The confirmation runs while gameplay is paused"), World->IsPaused()))
+            {
+                return true;
+            }
+            bConfirmed = true;
+            PreviousWorld = World;
+            Deadline = FPlatformTime::Seconds() + 120.0;
+            Player->ConfirmNewGame();
+            return false;
+        }
+        if (PreviousWorld.Get() == World || !Player->bStartedPlaying)
+        {
+            return false;
+        }
+
+        FVector Waypoint;
+        TestTrue(TEXT("New Game possesses a fresh Omkar at the original arrival spawn"),
+            FVector::DistSquared2D(Walker->GetActorLocation(), ArrivalPosition) < FMath::Square(100.0));
+        TestEqual(TEXT("New Game restores Omkar's health"), Walker->GetHealth(), 100.0f);
+        TestTrue(TEXT("The reset checkpoint loads the opening Anjali objective"),
+            !Route->HasSavedProgress() && Route->GetWaypoint(Waypoint) && Waypoint.Equals(ArrivalWaypoint, 1.0));
+        TestFalse(TEXT("New Game enters gameplay directly without a menu or pause"), Player->IsMenuOpen() || World->IsPaused());
+        return true;
+    }));
     return true;
 }
 

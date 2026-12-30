@@ -6,7 +6,7 @@ Steamworks assigns builds to private test branches and a separate public default
 
 1. **Iterate in Godot.** Open `prototype/project.godot` in Godot 4.7.2 and press **F5**. Check the actual gameplay camera and run the focused smoke command for the changed feature. Use `.\tools\make-dev.ps1 -CheckOnly` when an exported startup check is relevant. [Godot playtest and smoke commands](../prototype/README.md#local-smoke-checks)
 2. **Hand off the approved revision.** Record the source commit, asset IDs, source and exchange hashes, import settings and known exceptions. Regenerate only the affected exchange inputs under `builds/local/unreal-ranwar/` using the scripts documented for the street, Omkar, vehicles and arrival. The existing street importer uses generated FBX section meshes, collision, PNG textures and its JSON manifest. [Exchange commands](../unreal/ContentSource/RANWAR_STREET.md#build-the-exchange)
-3. **Integrate and validate in Unreal.** Recheck import scale and axes, pivots, material slots, bone hierarchy, rest pose, weights and clip playback. Reapply engine-local material or shader settings, collision, physics assets, retargeting and animation state. Port gameplay, UI and input changes in the Unreal implementation. After an exchange change, use `powershell -NoProfile -File .\unreal\Tools\make-dev.ps1 -RefreshMap -SmokeTest`. Run the rendered route in the packaged build and record results separately for each engine and target device. The Windows 10 and Android 12 performance and input gates still need their own native Unreal evidence. [Unreal import options](https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine) · [Phase progress](PHASE_PROGRESS.md)
+3. **Integrate and validate in Unreal.** Recheck import scale and axes, pivots, material slots, bone hierarchy, rest pose, weights and clip playback. Reapply engine-local material or shader settings, collision, physics assets, retargeting and animation state. Port gameplay, UI and input changes in the Unreal implementation. Review the affected level in the editor after importing the revised assets. Run the rendered route in the packaged build for Windows package acceptance and record results separately for each engine and target device. The Windows 10 and Android 12 performance and input gates still need their own native Unreal evidence. [Unreal import options](https://dev.epicgames.com/documentation/unreal-engine/interchange-import-reference-in-unreal-engine) · [Phase progress](PHASE_PROGRESS.md)
 
 | Asset | Canonical source and handoff |
 | --- | --- |
@@ -16,9 +16,17 @@ Steamworks assigns builds to private test branches and a separate public default
 
 Keep original project assets under the SutharLabs source-viewing and playtest license. Adopt third-party material only when the exact asset terms allow the intended commercial, cross-engine and distribution uses. Record attribution and modifications. Keep raw or editable files in approved source storage when their terms restrict public redistribution, and include only permitted content and notices in cooked packages. [Project license](../LICENSE) · [Third-party notices](THIRD_PARTY.md)
 
+## Unreal review without cooking
+
+1. Import the changed assets into the native Unreal project and save the affected level. For C++ changes, compile the `AamchiMumbaiUnrealEditor` target with the existing editor setup. [Editor setup](../unreal/README.md#first-unreal-editor-check)
+2. Open `unreal/AamchiMumbaiUnreal.uproject` and load `Content/Ranwar/RanwarV1` in the Content Browser. Compare the affected frontage, road surface or silhouette from the reference camera. Press **Play** to walk the route and test collision, entrances, stairs and gameplay at the affected site.
+3. For changes to the shared Ranwar GLB, run `check_game_area_clearance.py` on the exported candidate and the previous export. Compare road-corridor contacts and gate rays. Keep the camera captures and check results in `builds/local/verification/<job>/` and identify them as editor or geometry checks. [Clearance script](workflows/evidence/hill-road/greybox-map/layers/check_game_area_clearance.py)
+
+Use this route for reference, material, placement and gameplay reviews. Keep the editor open across iterations and refresh the affected assets between checks. Use the packaged workflow when the reviewer needs the standalone executable or when validating cooked assets, packaged startup, performance or platform behavior.
+
 ## Unreal Windows playtest
 
-Use Play In Editor for Unreal integration checks. For final validation in a standalone Unreal 5.8 Windows build, run this command from the repository root.
+For validation in a standalone Unreal 5.8 Windows build, run this command from the repository root.
 
 ```powershell
 powershell -NoProfile -File .\unreal\Tools\make-dev.ps1 -SmokeTest
@@ -29,7 +37,7 @@ Launch `builds/local/unreal-windows/Windows/AamchiMumbaiUnreal.exe` with its com
 - Use `-Plan -SmokeTest` to check the setup, cook mode and launch path before building.
 - Use `-RefreshMap` when an exchange change requires a new native level import. The script also regenerates missing required Ranwar assets. A regenerated map always receives a fresh cook.
 - Use `-IterativeCook` for a Development iteration that can reuse the cooked assets. The compatibility flag `-FullCook` explicitly selects the default fresh cook.
-- Use a job's verification folder for its captures, test reports and a copy of `BuildReceipt.json`. The legacy `-VerificationName` argument records a label in the receipt and uses the stable Development install.
+- Run Development and verification builds into `builds/local/unreal-windows/Windows`. Reuse the same install each time. Keep each job's captures, test reports and a copy of `BuildReceipt.json` under `builds/local/verification/<job>/`. `-VerificationName` labels the receipt. Existing calls that pass `-PreviewInstall` also use the shared install.
 
 The script validates both executables and the cooked PAK and IoStore files before promotion. `-SmokeTest` runs the staged Development game's playable, collision and vehicle-audio checks with an isolated save directory and includes The Hill Road Ledger via `-RanwarLedgerSmoke`. A failed build or selected test leaves the previous playable package available and restores the previous generated map when applicable. Close the existing playtest before refreshing. Development updates carry forward the installed game's `.sav` slots and `GameUserSettings.ini`. The published `Windows/BuildReceipt.json` records the build configuration, source revision, whether edits were present, executable hashes and smoke result.
 

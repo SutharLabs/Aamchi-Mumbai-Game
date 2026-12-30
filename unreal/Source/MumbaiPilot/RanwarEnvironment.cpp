@@ -1,5 +1,6 @@
 #include "RanwarEnvironment.h"
 #include "RanwarAstronomy.h"
+#include "RanwarRoadDust.h"
 
 #include "Components/DirectionalLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
@@ -57,6 +58,8 @@ ARanwarEnvironment::ARanwarEnvironment()
     DistantBuildings = CreateDefaultSubobject<UInstancedStaticMeshComponent>(TEXT("DistantBuildings"));
     DistantBuildings->SetupAttachment(RootComponent);
     PrepareBackdrop(*DistantBuildings);
+    RoadDust = CreateDefaultSubobject<URanwarRoadDustComponent>(TEXT("RoadDust"));
+    RoadDust->SetupAttachment(RootComponent);
     CoastalWater = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("CoastalWater"));
     CoastalWater->SetupAttachment(RootComponent);
     PrepareBackdrop(*CoastalWater);
@@ -639,13 +642,14 @@ void ARanwarEnvironment::ApplyEnvironment()
     }
     if (SurfaceWeather)
     {
+        // Use the same effective surface wetness for the road and airborne dust.
+        float Wetness = FMath::Max(Weather.RoadWetness, Weather.Monsoon * 0.98f);
+#if WITH_DEV_AUTOMATION_TESTS
+        Wetness = PreviewRoadWetness.Get(Wetness);
+#endif
+        RoadDust->SetConditions(Wetness, Day, Weather.Monsoon);
         if (UMaterialParameterCollectionInstance* Parameters = GetWorld()->GetParameterCollectionInstance(SurfaceWeather))
         {
-            // During Mumbai July Monsoon, keep Bandra asphalt authentically rain-slicked & glossy!
-            float Wetness = FMath::Max(Weather.RoadWetness, Weather.Monsoon * 0.98f);
-#if WITH_DEV_AUTOMATION_TESTS
-            Wetness = PreviewRoadWetness.Get(Wetness);
-#endif
             Parameters->SetScalarParameterValue(TEXT("RoadWetness"), Wetness);
             Parameters->SetScalarParameterValue(TEXT("NightWindows"), Lamps);
         }

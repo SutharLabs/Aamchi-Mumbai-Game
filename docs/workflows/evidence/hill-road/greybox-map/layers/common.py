@@ -92,7 +92,7 @@ def value_noise(np, size, rng, cells, octaves=4):
 # ------------------------------------------------------------------ materials
 _M = {}
 def pbr(name, color=(0.5, 0.5, 0.5), rough=0.8, metal=0.0, tex=None, normal=None, normal_strength=0.6,
-        bump_noise=0.0, emit=None, emit_strength=0.0, alpha=None):
+        bump_noise=0.0, emit=None, emit_strength=0.0, alpha=None, roughness_texture=None):
     """Principled material named mat_<name>. color is sRGB 0..1 (converted to linear). tex: image file in tex/
     multiplied by color. normal: GL normal map in tex/. bump_noise: Cycles-only micro relief scale (0 = off)."""
     key = "mat_" + name
@@ -105,13 +105,20 @@ def pbr(name, color=(0.5, 0.5, 0.5), rough=0.8, metal=0.0, tex=None, normal=None
     p.inputs["Base Color"].default_value = (*lin, 1); p.inputs["Roughness"].default_value = rough
     p.inputs["Metallic"].default_value = metal; m.diffuse_color = (*lin, 1)
     uv = None
-    if tex or normal:
+    if tex or normal or roughness_texture:
         uv = N.new("ShaderNodeUVMap"); uv.uv_map = "UVMap"; uv.location = (-900, 0)
     if tex:
         t = N.new("ShaderNodeTexImage"); t.image = image(tex); t.location = (-650, 200); L.new(uv.outputs[0], t.inputs["Vector"])
         mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY"; mx.location = (-350, 200)
         mx.inputs["Factor"].default_value = 1.0; mx.inputs[7].default_value = (*lin, 1)
         L.new(t.outputs["Color"], mx.inputs[6]); L.new(mx.outputs[2], p.inputs["Base Color"])
+    if roughness_texture:
+        texture = N.new("ShaderNodeTexImage")
+        texture.image = image(roughness_texture, non_color=True)
+        channels = N.new("ShaderNodeSeparateColor")
+        L.new(uv.outputs[0], texture.inputs["Vector"])
+        L.new(texture.outputs["Color"], channels.inputs["Color"])
+        L.new(channels.outputs["Green"], p.inputs["Roughness"])
     if normal:
         t = N.new("ShaderNodeTexImage"); t.image = image(normal, non_color=True); t.location = (-650, -250); L.new(uv.outputs[0], t.inputs["Vector"])
         nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = normal_strength; nm.location = (-350, -250)

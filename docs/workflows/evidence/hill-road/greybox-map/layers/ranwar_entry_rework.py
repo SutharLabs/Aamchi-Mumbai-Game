@@ -9,6 +9,8 @@ import numpy as np
 
 from L2_facades import Bucket, Frame, M, WEA, planar_uv
 from ranwar_entry_models import build_entry, build_movable_leaf, entry_buckets
+from ranwar_entry_rooms import ROOM_STYLES, build_room, fit_room
+from residential_window_interiors import RoomBays
 
 
 LEGACY = "mat_L2_door_timber"
@@ -27,6 +29,14 @@ STAIR = (("louvre", "green"), ("steel", "grey"), ("grille", "charcoal"),
 LOBBY = (("lobby", "charcoal"), ("lobby", "grey"), ("lobby", "blue"),
          ("lobby", "green"), ("lobby", "cream"), ("lobby", "walnut"))
 CIVIC = (("civic", "teak"), ("civic", "walnut"), ("civic", "oxblood"))
+BAZAR_STREET_DOORS = {
+    ("792086692", "main"): ("bandra_service", "bandra_red"),
+    ("792086691", "side"): ("salon_glass", "charcoal"),
+    ("1422164507", "main"): ("laxmi_timber", "laxmi_timber"),
+    ("792086713", "side"): ("bazar_stair_gate", "stair_brown"),
+    ("356425952", "main"): ("lobby", "charcoal"),
+    ("1422164506", "main"): ("variety_gate", "variety_iron"),
+}
 
 
 class EntranceRework:
@@ -64,6 +74,10 @@ class EntranceRework:
 
     def style_for(self, kind, center, anchor):
         owner = str(anchor["owner"]) if anchor else ""
+        if anchor:
+            fitted_style = BAZAR_STREET_DOORS.get((owner, anchor.get("entrance", "main")))
+            if fitted_style:
+                return fitted_style
         building = self.buildings.get(owner, {})
         type_code = building.get("type", "")
         profile = {
@@ -94,7 +108,7 @@ class EntranceRework:
         return True
 
     def fit_recesses(self, originals, scene, keep_out, clearance, outline, collection):
-        """Open a few supported street doors onto short, physically backed vestibules."""
+        """Fit enclosed walk-in rooms and retain the fitted, operable street doors."""
         import bmesh
         from shapely import LineString, Point, Polygon, STRtree
         from ranwar_mural_sites import reserved_point
@@ -139,11 +153,15 @@ class EntranceRework:
                     or keep_out.mask(np.asarray(samples)).any()):
                 continue
             seed = zlib.crc32(f"recess:{building['way']}".encode())
-            candidates[road].append((seed, pane, anchor, actor, frame, depth, road))
+            room = fit_room(center, tangent, pane.normal, footprint, seed)
+            if room is None:
+                continue
+            candidates[road].append((seed, pane, anchor, actor, frame, room, road, building["roof"]))
 
-        plaster = Bucket("entry_foyer_limewash", M("entry_foyer_limewash", (.56, .49, .38), .85, **WEA))
-        stone = Bucket("entry_foyer_stone", M("entry_foyer_stone", (.35, .31, .26), .79, **WEA))
-        backing = Bucket("entry_foyer_inner_door", M("entry_foyer_inner_door", (.18, .21, .17), .72, **WEA))
+        room_finishes = {key: bucket.mat for key, bucket in RoomBays().parts.items()}
+        room_finishes["entry_foyer_limewash"] = M("entry_foyer_limewash", (.56, .49, .38), .85, **WEA)
+        room_finishes["entry_foyer_stone"] = M("entry_foyer_stone", (.35, .31, .26), .79, **WEA)
+        room_surfaces = {}
         leaf_geometry = {}
         removals = defaultdict(set)
         edited = set()
@@ -155,7 +173,7 @@ class EntranceRework:
                 if record is None or len(edited) >= 14:
                     continue
                 active.append(queue)
-                seed, pane, anchor, actor, frame, depth, road = record
+                seed, pane, anchor, actor, frame, room, road, roof = record
                 if actor in edited:
                     continue
                 half = pane.width * .5
@@ -166,19 +184,19 @@ class EntranceRework:
                 if cut:
                     mesh.normal_update()
                     mesh.to_mesh(actor.data)
-                    planar_uv(actor, {0: 3.0, 1: 2.5 if building["roof"] == "gable" else 10.0})
+                    planar_uv(actor, {0: 3.0, 1: 2.5 if roof == "gable" else 10.0})
                 mesh.free()
                 if not cut:
                     continue
 
-                # Two wall returns and a shallow landing stop at a real, solid
-                # interior backing. Only the short entry recess is walkable.
-                frame.box(plaster, -half, half, low, high, -depth - .04, -depth, "F")
-                frame.box(plaster, -half - .04, -half + .009, low, high, -depth, .019, "R")
-                frame.box(plaster, half - .009, half + .04, low, high, -depth, .019, "L")
-                frame.box(plaster, -half, half, high, high + .045, -depth, .02, "B")
-                frame.box(stone, -half, half, low - .05, low, -depth, .026, "FT")
-                frame.quad(backing, -.36, .36, low + .014, high - .09, -depth + .004)
+                def add_room_box(material, left, right, bottom, top, far, near, faces, solid):
+                    surface = material, solid
+                    if surface not in room_surfaces:
+                        name = f"entry_room_{material}_{'solid' if solid else 'detail'}"
+                        room_surfaces[surface] = Bucket(name, room_finishes[material], uv=1.0)
+                    frame.box(room_surfaces[surface], left, right, bottom, top, far, near, faces)
+
+                build_room(room, half, low, high, add_room_box)
 
                 # The engines build the door on this hinge and swing it inward.
                 # Only the surrounding structure belongs in the static export.
@@ -186,8 +204,9 @@ class EntranceRework:
                 leaf_width = pane.width - .064
                 leaf_height = high - low - .035
                 hinge = frame.o - tangent * (half - .028) - outward * .039
-                style, palette = (("panel", "sage"), ("fanlight", "blue"), ("panel", "oxblood"),
-                                  ("panel", "teak"))[seed % 4]
+                fallback = (("panel", "sage"), ("fanlight", "blue"), ("panel", "oxblood"),
+                            ("panel", "teak"))[seed % 4]
+                style, palette = BAZAR_STREET_DOORS.get((anchor["owner"], "main"), fallback)
                 key = (round(leaf_width, 6), round(leaf_height, 6), style, palette)
                 if key not in leaf_geometry:
                     leaf_geometry[key] = build_movable_leaf(*key)
@@ -205,16 +224,17 @@ class EntranceRework:
                 self.entries.append({"x": anchor["x"], "z": anchor["z"], "heading_deg": anchor["heading_deg"],
                                      "owner": anchor["owner"], "entrance": "main", "kind": anchor["kind"],
                                      "style": "open_recess", "finish": palette,
-                                     "depth_m": depth, "street": road})
+                                     "depth_m": room.depth, "room_width_m": room.half_width * 2,
+                                     "room_style": ROOM_STYLES[room.style], "street": road})
             road_groups = active
 
         remove_panels(removals)
         results = []
-        for bucket in (plaster, stone, backing):
+        for (_, solid), bucket in room_surfaces.items():
             obj = bucket.build(collection)
             if obj is not None:
                 obj["bandra_section"] = "architecture"
-                obj["bandra_collision"] = bucket is not backing
+                obj["bandra_collision"] = solid
                 results.append(obj)
         return results
 

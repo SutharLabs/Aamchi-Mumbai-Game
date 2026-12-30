@@ -132,7 +132,8 @@ def pavement_material(assets, asset_tools, directory, collection, mask, basis, t
     return material
 
 
-def attach_pavement_finish(material, collection, mask, basis, *, textures=(), foundation=False):
+def attach_pavement_finish(material, collection, mask, basis, *, textures=(), foundation=False,
+                          world_asphalt_repeat_cm=None):
     editor = unreal.MaterialEditingLibrary
     name = material.get_name()
     base_property = unreal.MaterialProperty.MP_BASE_COLOR
@@ -214,6 +215,16 @@ def attach_pavement_finish(material, collection, mask, basis, *, textures=(), fo
             connect(color, dry_color, "B", "RGB")
             dry_normal = node(unreal.MaterialExpressionTextureSampleParameter2D, -800, 835, texture=textures[1],
                               parameter_name="NormalTexture", sampler_type=unreal.MaterialSamplerType.SAMPLERTYPE_NORMAL)
+            if world_asphalt_repeat_cm is not None:
+                # Game (x, z) maps to Unreal (−z, x) in centimetres.
+                road_uv = custom("Ranwar asphalt map-space coordinates",
+                                 f"return float2(SurfacePosition.y, -SurfacePosition.x) / {world_asphalt_repeat_cm:.6f};",
+                                 unreal.CustomMaterialOutputType.CMOT_FLOAT2, -1075, 625,
+                                 [("SurfacePosition", world, "")])
+                for sample in (color, dry_normal):
+                    sample.set_editor_property("sampler_source",
+                                               unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS)
+                    connect(road_uv, sample, "UVs")
     connect(dry_color, base_color, "A")
     connect(base_amount, base_color, "B")
 
@@ -230,6 +241,10 @@ def attach_pavement_finish(material, collection, mask, basis, *, textures=(), fo
             normal_code = ("float3 result = DryNormal;\n[branch] if (Wetness > 0.0) {\n" + PAVEMENT_NORMAL
                            + "result = finish;\n}\nreturn result;")
         description = FOUNDATION_NORMAL_MARKER if foundation else "Pavement bump softened by the rain film"
+        if world_asphalt_repeat_cm is not None:
+            # Work in the projection's shared tangent frame across all mesh batches.
+            normal_code = PAVEMENT_NORMAL + "return float3(-finish.y, finish.x, finish.z);"
+            material.set_editor_property("tangent_space_normal", False)
         normal = custom(description, normal_code, unreal.CustomMaterialOutputType.CMOT_FLOAT3, -250, 840,
                         [("DryNormal", dry_normal, "RGB"), ("NormalScale", normal_scale, ""), ("Wetness", wet, "")])
         outputs.append((normal, normal_property))

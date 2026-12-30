@@ -57,8 +57,12 @@ namespace
                     Doors.Add(*Door);
                     Ids.Add(Door->GetDoorIdentifier());
                 }
-                if (!Test.TestEqual(TEXT("Authored interactive Ranwar vestibules"), Doors.Num(), 14)
-                    || !Test.TestEqual(TEXT("Unique interactive door identifiers"), Ids.Num(), 14))
+                if (!Test.TestEqual(TEXT("Authored interactive Ranwar entrances"), Doors.Num(), 16)
+                    || !Test.TestEqual(TEXT("Unique interactive door identifiers"), Ids.Num(), 16)
+                    || !Test.TestTrue(TEXT("The Chapel porch gate is present"), Ids.Contains(TEXT("chapel_access_cross_gate")))
+                    || !Test.TestTrue(TEXT("The Chapel snack-counter door is present"), Ids.Contains(TEXT("chapel_access_chana_door")))
+                    || !Test.TestTrue(TEXT("The Tony Stores shutter is present"), Ids.Contains(TEXT("chapel_access_tony_side_door")))
+                    || !Test.TestFalse(TEXT("The Chapel grilled window has no door actor"), Ids.Contains(TEXT("ranwar_entry_913464144"))))
                 {
                     return true;
                 }
@@ -79,8 +83,11 @@ namespace
             }
 
             ARanwarVestibuleDoor& Door = *Doors[Index];
-            const FVector Point = Door.GetInteractionPoint();
-            const FVector Inward = Door.GetActorRightVector();
+            const bool bChapelEntrance = Door.GetDoorIdentifier().StartsWith(TEXT("chapel_access_"));
+            const bool bTonyShutter = Door.GetDoorIdentifier() == TEXT("chapel_access_tony_side_door");
+            // The shopkeeper passes the short counter return on the rear side of the shutter.
+            const FVector Point = Door.GetInteractionPoint() + Door.GetActorForwardVector() * (bTonyShutter ? 12.0 : 0.0);
+            const FVector Inward = Door.GetInwardDirection();
             const double Depth = FVector::DotProduct(Walker->GetActorLocation() - Point, Inward);
             const double Now = CurrentWorld->GetTimeSeconds();
             if (Stage != EStage::Place && Now > Deadline)
@@ -120,21 +127,32 @@ namespace
                 // A teleport crosses the normal periodic focus scan. Wait for
                 // the production HUD to select this door before pressing E.
                 if (!Door.CanInteractWith(*Walker)
-                    || !Walker->GetInteractionPrompt().ToString().Contains(TEXT("Open front door"))) { break; }
+                    || !Walker->GetInteractionPrompt().EqualTo(Door.GetPrompt())) { break; }
                 Tap(*Player, EKeys::E);
                 Advance(EStage::Opening, Now);
                 break;
             case EStage::Opening:
+            {
                 if (!Door.IsFullyOpen()) { break; }
                 if (ThresholdHitsDoor(*CurrentWorld, *Walker, Door))
                 {
                     Fail(Door, TEXT("blocked the walking threshold while fully open"));
                     break;
                 }
+                FHitResult InteriorHit;
+                const FVector Eye = Point + FVector(0, 0, 25.0);
+                const FCollisionQueryParams SightQuery(SCENE_QUERY_STAT(RanwarVestibuleInterior), false, Walker);
+                if (!bChapelEntrance && CurrentWorld->LineTraceSingleByChannel(InteriorHit, Eye + Inward * 55.0,
+                        Eye + Inward * 225.0, ECC_Pawn, SightQuery))
+                {
+                    Fail(Door, TEXT("blocked the eye-height sightline into the room"));
+                    break;
+                }
                 Advance(EStage::WalkIn, Now);
                 break;
+            }
             case EStage::WalkIn:
-                if (Depth < 52.0)
+                if (Depth < (bTonyShutter ? 78.0 : (bChapelEntrance ? 58.0 : 146.0)))
                 {
                     Walker->AddMovementInput(Inward, 0.8f);
                     break;
@@ -154,7 +172,7 @@ namespace
                 break;
             case EStage::CloseInput:
                 if (!Door.CanInteractWith(*Walker)
-                    || !Walker->GetInteractionPrompt().ToString().Contains(TEXT("Close front door"))) { break; }
+                    || !Walker->GetInteractionPrompt().EqualTo(Door.GetPrompt())) { break; }
                 Tap(*Player, EKeys::Gamepad_FaceButton_Right);
                 Advance(EStage::Closing, Now);
                 break;
@@ -189,7 +207,7 @@ namespace
             const ARanwarVestibuleDoor& Door)
         {
             const FVector Point = Door.GetInteractionPoint();
-            const FVector Delta = Door.GetActorRightVector() * 55.0;
+            const FVector Delta = Door.GetInwardDirection() * 55.0;
             FHitResult Hit;
             const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarVestibuleThreshold), false, &Walker);
             const FCollisionShape Radius = FCollisionShape::MakeSphere(Walker.GetCapsuleComponent()->GetScaledCapsuleRadius());

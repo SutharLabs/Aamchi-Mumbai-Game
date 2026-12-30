@@ -96,6 +96,7 @@ def _hip_roof(front, width, mesh):
                  (points[1].lerp(far, .037), far), (points[2].lerp(far, .037), far),
                  (points[3].lerp(middle, .037), middle), (points[4].lerp(near, .037), near)):
         _ridge_caps(mesh["cap"], a, b)
+    return slopes
 
 
 def _recess_trim(frame, mesh, left, right, bottom, head, *, door=False):
@@ -244,6 +245,8 @@ def _street_front(front, width, mesh):
 
 def build(collection):
     """Build the mapped shell, shaded timber veranda, and weathered hipped covering."""
+    from solid_architecture import roof_volume
+
     materials = {
         "lime": M("chapel_hip_weathered_lime", (.79, .77, .69), .91, **PLA),
         "aggregate": M("chapel_hip_weathered_aggregate", (.55, .52, .46), .92, **WEA),
@@ -269,7 +272,9 @@ def build(collection):
         frame.quad(mesh["lime"], 0, length, 0, EAVE_HEIGHT, 0)
         frame.quad(mesh["solid"], 0, length, 0, EAVE_HEIGHT, 0)
         frame.box(mesh["eave"], 0, length, DECK_HEIGHT - .13, DECK_HEIGHT + .03, -.03, .053)
-    _hip_roof(front, width, mesh)
+    slopes = _hip_roof(front, width, mesh)
+    roof_solid = roof_volume(collection, "V1_ChapelHipVeranda_RoofSolid", slopes, .105, materials["clay"])
+    tag_collision(roof_solid)
 
     made = []
     for key, bucket in mesh.items():
@@ -280,4 +285,6 @@ def build(collection):
             obj["bandra_section"] = "architecture"
         obj["chapel_hip_veranda_site"] = WAY_ID
         made.append(obj)
+    roof_solid["chapel_hip_veranda_site"] = WAY_ID
+    made.append(roof_solid)
     return made

@@ -14,6 +14,12 @@ All reusable Bandra street furniture, road dividers, heritage shrines, and archi
 
 The overnight batch described below remains as historical reference for early procedural blockout studies. The selected district, reference observation date and surveyed or documented source example remain prerequisites for location-specific final art; see [PROJECT_BRIEF.md](PROJECT_BRIEF.md) and [PROJECT_RECORD.md](PROJECT_RECORD.md).
 
+### Solid buildings, shops and walls
+
+Give each new exterior building, display-only shop and compound wall a closed structural body. Use the fitted outline to build the sides, base and roof. The shared `footprint_volume` and `roof_volume` constructors weld and validate the body, then export collision by default. Use `mark_closed_solid` for a bespoke closed body with the same checks. Keep glazing, signs, trim and foliage in separate meshes so those details can use simpler collision rules. [Solid architecture helpers](workflows/evidence/hill-road/greybox-map/layers/solid_architecture.py)
+
+Build playable rooms out of closed wall, floor and ceiling sections with explicit doorway and stair openings. Fit colliders to the visible surfaces and use the existing door and gate workflow for movable leaves. In the Windows build, test approaches from both sides of a wall, support from above a roof or landing, and walking clearance at the nearest road, path and intended entrance. Record the profile and report in the [district build notes](workflows/evidence/hill-road/greybox-map/layers/GAME_AREA_BUILD.md).
+
 ### Reference-led vehicles and articulated models
 
 Use the shared [reference-led 3D asset workflow](../../GameDevWorkflow/docs/workflows/REFERENCE_LED_3D_ASSETS.md) to select one documented variant, align common review cameras, validate the assembled parts and test the exported rig. Inspect the fixed and moving surfaces against each other at rest and through their intended travel. Record the exact model revision and export hash in the review.

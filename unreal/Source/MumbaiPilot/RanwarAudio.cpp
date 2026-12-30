@@ -20,6 +20,7 @@
 namespace
 {
     constexpr int32 RanwarSampleRate = 24000;
+    constexpr int32 EnfieldCycleSamples = 512;
     constexpr float TwoPi = 6.28318531f;
 
     struct FHornVoice
@@ -68,8 +69,8 @@ namespace
         { EDrive::Continuous,  TEXT("activa"), 1640,  7750,  0,   73,  1,    1,  2,    .39f, .28f, .04f, 1450, 2220, 3840, .82f }, // Activa 6G
         { EDrive::Geared,    TEXT("chetak"),   1090,  6300, 23,   73,  4,    1,  1,    .57f, .66f, .21f, 1360, 4210, 0, .74f }, // Classic Chetak
         { EDrive::Continuous,  TEXT("scooter"), 1720,  7050,  0,   60,  1,    1,  2,    .47f, .47f, .13f }, // Dabba delivery scooter
-        { EDrive::Geared,     TEXT("enfield"),  920,  6050, 26,   93,  5,    1,  2,    .99f, .30f, .19f, 925, 3540, 0, .73f }, // Bullet 350
-        { EDrive::Geared,     TEXT("enfield"), 1040,  6250, 28,   93,  5,    1,  2,    .81f, .39f, .06f, 925, 3540, 0, .81f }, // Classic 350
+        { EDrive::Geared,     TEXT("enfield"), 1000,  5650,  0,   93,  5,    1,  2,    .99f, .28f, .15f, 925, 2220, 3780, .95f }, // Bullet 350 UCE
+        { EDrive::Geared,     TEXT("enfield"), 1050,  5750,  0,   93,  5,    1,  2,    .81f, .37f, .06f, 925, 2220, 3780, .91f }, // Classic 350 UCE
         { EDrive::Geared,      TEXT("pulsar"), 1450,  9000, 27,   87,  5,    1,  2,    .38f, .64f, .08f, 1580, 7800, 0, .70f }, // Pulsar 135
         { EDrive::Geared,       TEXT("rx100"), 1350,  8050, 25,   84,  4,    1,  1,    .29f, .95f, .18f, 1600, 3640, 5890, .84f }, // Yamaha RX100
         { EDrive::Geared,       TEXT("bajaj"), 1320,  5550, 18,   53,  4,    1,  2,    .35f, .68f, .10f, 1220, 2780, 0, .78f }, // Bajaj RE
@@ -89,6 +90,37 @@ namespace
     {
         check(static_cast<int32>(Voice) < UE_ARRAY_COUNT(EngineVoices));
         return EngineVoices[static_cast<int32>(Voice)];
+    }
+
+    bool UsesEnfieldGearbox(EVoice Voice)
+    {
+        return Voice == EVoice::Bullet || Voice == EVoice::Classic;
+    }
+
+    // The UCE owners' manual lists primary, gearbox and sprocket reductions.
+    // Neither district movement controller simulates the clutch or a selectable gear.
+    constexpr float EnfieldGearRatios[] = { 3.06f, 2.01f, 1.52f, 1.21f, 1.0f };
+    constexpr float EnfieldPrimaryAndFinal = 2.15f * 2.533f;
+    constexpr float EnfieldRollingRadiusM = .315f;
+
+    float EnfieldOperatingRpm(const FEngineVoice& Voice, float Kph, float Load, int32& Gear)
+    {
+        const float ShaftRpm = Kph * (1000.0f * EnfieldPrimaryAndFinal / (60.0f * TwoPi * EnfieldRollingRadiusM));
+        const float UpshiftRpm = Load > .06f ? FMath::Lerp(3150.0f, 5000.0f, Load) : Voice.MaximumHzOrRpm;
+        const float DownshiftRpm = FMath::Lerp(1580.0f, 2900.0f, Load);
+        while (Gear < UE_ARRAY_COUNT(EnfieldGearRatios) - 1 && ShaftRpm * EnfieldGearRatios[Gear] > UpshiftRpm)
+        {
+            ++Gear;
+        }
+        while (Gear > 0 && ShaftRpm * EnfieldGearRatios[Gear] < DownshiftRpm)
+        {
+            --Gear;
+        }
+
+        const float CoupledRpm = ShaftRpm * EnfieldGearRatios[Gear];
+        const float ClutchEngagement = FMath::SmoothStep(1.0f, 11.0f, Kph);
+        const float FreeRpm = Voice.IdleHzOrRpm + 850.0f * Load;
+        return FMath::Clamp(FMath::Lerp(FreeRpm, CoupledRpm, ClutchEngagement), Voice.IdleHzOrRpm, Voice.MaximumHzOrRpm);
     }
 
     FHornVoice GetHornVoice(ERanwarVehicleKind Kind)
@@ -151,11 +183,18 @@ namespace
         return true;
     }
 
-    bool LoadEngineRecording(const TCHAR* Family, const TCHAR* State, TArray<int16>& Recording)
+    bool LoadEngineRecording(const TCHAR* Family, const TCHAR* State, TArray<int16>& Recording,
+        int32 ExpectedCycleSamples)
     {
         const FString FileName = FString::Printf(TEXT("%s-%s.wav"), Family, State);
-        if (!ReadRecording(FileName, RanwarSampleRate / 2, Recording))
+        if (!ReadRecording(FileName, ExpectedCycleSamples > 0 ? ExpectedCycleSamples : RanwarSampleRate / 2, Recording))
         {
+            return false;
+        }
+        if (ExpectedCycleSamples > 0 && Recording.Num() != ExpectedCycleSamples)
+        {
+            UE_LOG(LogTemp, Warning, TEXT("Unexpected Ranwar exhaust cycle size: %s"), *FileName);
+            Recording.Reset();
             return false;
         }
         UE_LOG(LogTemp, Verbose, TEXT("Loaded recorded Ranwar engine audio: %s"), *FileName);
@@ -175,6 +214,14 @@ namespace
             Cursor -= Length;
         }
         return Value / 32768.0f;
+    }
+
+    float ReadExhaustCycle(const TArray<int16>& Cycle, float Phase)
+    {
+        const float Position = Phase * Cycle.Num();
+        const int32 Index = static_cast<int32>(Position);
+        return FMath::Lerp(static_cast<float>(Cycle[Index]), static_cast<float>(Cycle[(Index + 1) % Cycle.Num()]),
+            Position - Index) / 32768.0f;
     }
 
     TArray<float> BuildPulseCycle(const FEngineVoice& Voice)
@@ -343,11 +390,12 @@ void URanwarEngineSoundWave::Initialize(ERanwarVehicleVoice Voice)
     const FEngineVoice& Profile = EngineVoice(Voice);
     if (Profile.Recording)
     {
-        LoadEngineRecording(Profile.Recording, TEXT("idle"), IdleRecording);
-        LoadEngineRecording(Profile.Recording, TEXT("loaded"), LoadedRecording);
+        const int32 CycleSamples = UsesEnfieldGearbox(Voice) ? EnfieldCycleSamples : 0;
+        LoadEngineRecording(Profile.Recording, TEXT("idle"), IdleRecording, CycleSamples);
+        LoadEngineRecording(Profile.Recording, TEXT("loaded"), LoadedRecording, CycleSamples);
         if (Profile.RecordedHighRpm > 0)
         {
-            LoadEngineRecording(Profile.Recording, TEXT("high"), HighRecording);
+            LoadEngineRecording(Profile.Recording, TEXT("high"), HighRecording, CycleSamples);
         }
     }
     if (Profile.Cylinders > 0)
@@ -374,11 +422,17 @@ void URanwarEngineSoundWave::SetOperatingPoint(float SpeedKph, float Throttle)
     {
     case EDrive::Geared:
     {
+        if (UsesEnfieldGearbox(VoiceId))
+        {
+            Revs = EnfieldOperatingRpm(Voice, Kph, Load, Gear);
+            break;
+        }
         // The gameplay drivelines don't expose a common gear signal. Track an audio gear
         // with hysteresis so that small speed changes around a shift don't chatter.
         const float GearSpread = 1.56f;
         float Limit = Voice.FirstGearKph * FMath::Pow(GearSpread, static_cast<float>(Gear));
-        while (Gear < Voice.Gears - 1 && Kph > Limit * (.80f + .17f * Load))
+        const float UpshiftFraction = Load > .06f ? .80f + .17f * Load : 1.0f;
+        while (Gear < Voice.Gears - 1 && Kph > Limit * UpshiftFraction)
         {
             ++Gear;
             Limit *= GearSpread;
@@ -389,7 +443,8 @@ void URanwarEngineSoundWave::SetOperatingPoint(float SpeedKph, float Throttle)
             Limit /= GearSpread;
         }
         const float OffClutch = 1.0f - FMath::SmoothStep(0.0f, Voice.FirstGearKph * .38f, Kph);
-        const float Demand = FMath::Clamp(Kph / Limit * .87f + Load * (.12f + .22f * OffClutch), 0.0f, 1.0f);
+        // Throttle affects tone and shift decisions. Once coupled, wheel speed sets the pitch in the selected gear.
+        const float Demand = FMath::Clamp(Kph / Limit + .29f * Load * OffClutch, 0.0f, 1.0f);
         Revs = FMath::Lerp(Voice.IdleHzOrRpm, Voice.MaximumHzOrRpm, Demand);
         break;
     }
@@ -407,6 +462,7 @@ void URanwarEngineSoundWave::SetOperatingPoint(float SpeedKph, float Throttle)
     RequestedSpeed.Store(Speed);
     RequestedLoad.Store(Load);
     RequestedRevs.Store(Revs);
+    RequestedGear.Store(Gear);
 }
 
 int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 NumSamples)
@@ -415,6 +471,16 @@ int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 
     const float Speed = RequestedSpeed.Load();
     const float Load = RequestedLoad.Load();
     const float Revs = RequestedRevs.Load();
+    const int32 NextGear = RequestedGear.Load();
+    const bool bEnfield = UsesEnfieldGearbox(VoiceId);
+    const bool bHasRecordings = HasDriveRecordings();
+    const bool bRecordedExhaust = bEnfield && bHasRecordings;
+    constexpr int32 ShiftLength = RanwarSampleRate / 9;
+    if (NextGear > RenderedGear && FadeInGain >= 1.0f && Load > .18f)
+    {
+        ShiftSamples = ShiftLength;
+    }
+    RenderedGear = NextGear;
     constexpr float Response = 0.00062f;
     const float RevsResponse = Voice.Drive == EDrive::Electric ? .0014f : .00030f + .00058f * Voice.Attack;
     constexpr float FadePerSample = 1.0f / (0.04f * RanwarSampleRate);
@@ -422,26 +488,55 @@ int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 
     for (int32 Index = 0; Index < NumSamples; ++Index)
     {
         FilteredSpeed += Response * (Speed - FilteredSpeed);
-        FilteredLoad += Response * (Load - FilteredLoad);
+        const float Shift = 1.0f - static_cast<float>(ShiftSamples) / ShiftLength;
+        const float ThrottleWithShift = Load * (.12f + .88f * FMath::SmoothStep(.13f, .87f, Shift));
+        FilteredLoad += Response * (ThrottleWithShift - FilteredLoad);
+        ShiftSamples = FMath::Max(0, ShiftSamples - 1);
         FilteredRevs += RevsResponse * (Revs - FilteredRevs);
         FadeInGain = FMath::Min(1.0f, FadeInGain + FadePerSample);
-        const float Noise = NextNoise(NoiseState);
-        RoadNoise += (.08f + .19f * FilteredSpeed) * (Noise - RoadNoise);
-        float Sound = RoadNoise * (.045f * FilteredSpeed + .035f * FMath::Square(FilteredSpeed));
+        float Noise = 0.0f;
+        float DriveTexture = 0.0f;
+        // The recorded Enfield cycles already supply the exhaust texture.
+        if (!bRecordedExhaust)
+        {
+            Noise = NextNoise(NoiseState);
+            RoadNoise += (.08f + .19f * FilteredSpeed) * (Noise - RoadNoise);
+            DriveTexture = RoadNoise;
+        }
+        float Sound = DriveTexture * (.045f * FilteredSpeed + .035f * FMath::Square(FilteredSpeed));
         if (Voice.Cylinders > 0)
         {
             const float CycleHz = FilteredRevs / (60.0f * Voice.CrankTurns);
-            PulseCursor = FMath::Frac(PulseCursor + CycleHz * (1.0f + .028f * Voice.Unevenness * RoadNoise) / RanwarSampleRate);
+            PulseCursor = FMath::Frac(PulseCursor + CycleHz * (1.0f + .028f * Voice.Unevenness * DriveTexture) / RanwarSampleRate);
             const float Pulse = ReadPulse(PulseCycle, PulseCursor);
             const float Edge = Pulse - ReadPulse(PulseCycle, FMath::Frac(1.0f + PulseCursor - .018f));
             const float Rev = FMath::Clamp((FilteredRevs - Voice.IdleHzOrRpm) / (Voice.MaximumHzOrRpm - Voice.IdleHzOrRpm), 0.0f, 1.0f);
             const float Combustion = Pulse * (.35f + .36f * FilteredLoad + .13f * Rev)
                 + Edge * Voice.Attack * (.09f + .29f * FilteredLoad)
-                + RoadNoise * Voice.Attack * FMath::Abs(Pulse) * (.12f + .26f * FilteredLoad);
+                + DriveTexture * Voice.Attack * FMath::Abs(Pulse) * (.12f + .26f * FilteredLoad);
             float Engine = Combustion;
-            if (HasDriveRecordings())
+            if (bHasRecordings)
             {
-                if (Voice.RecordedIdleRpm > 0)
+                if (bEnfield)
+                {
+                    // The recorded voicings each contain one firing cycle. A common crank phase
+                    // keeps their exhaust harmonics in step through crossfades and gear changes.
+                    const float Idle = ReadExhaustCycle(IdleRecording, PulseCursor);
+                    const float Loaded = ReadExhaustCycle(LoadedRecording, PulseCursor);
+                    const float LoadMix = FMath::SmoothStep(Voice.RecordedIdleRpm * 1.17f,
+                        Voice.RecordedLoadRpm, FilteredRevs);
+                    float Recording = FMath::Lerp(Idle, Loaded, LoadMix);
+                    if (!HighRecording.IsEmpty())
+                    {
+                        const float High = ReadExhaustCycle(HighRecording, PulseCursor);
+                        const float HighMix = FMath::SmoothStep(Voice.RecordedLoadRpm, Voice.RecordedHighRpm,
+                            FilteredRevs + 340.0f * FilteredLoad);
+                        Recording = FMath::Lerp(Recording, High, HighMix);
+                    }
+                    const float Level = .39f + .84f * FilteredLoad + .09f * Rev;
+                    Engine = FMath::Lerp(Combustion, Recording * Level, Voice.RecordingBlend);
+                }
+                else if (Voice.RecordedIdleRpm > 0)
                 {
                     // Match the recorded firing rate to the live operating RPM.
                     // Keep large pitch shifts quiet and let the engine-order model fill the ends.
@@ -462,7 +557,8 @@ int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 
                     {
                         float HighFit;
                         const float High = Recorded(HighRecording, HighCursor, Voice.RecordedHighRpm, HighFit);
-                        const float HighMix = FMath::SmoothStep(Voice.RecordedLoadRpm, Voice.RecordedHighRpm, FilteredRevs);
+                        const float HighMix = FMath::SmoothStep(Voice.RecordedLoadRpm,
+                            Voice.RecordedHighRpm, FilteredRevs);
                         Recording = FMath::Lerp(Recording, High, HighMix);
                         Fit = FMath::Lerp(Fit, HighFit, HighMix);
                     }
@@ -476,6 +572,13 @@ int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 
                     Engine += FMath::Lerp(Idle, Loaded,
                         FMath::SmoothStep(.10f, .82f, Rev * .55f + FilteredLoad * .7f)) * Voice.RecordingBlend;
                 }
+            }
+            if (bEnfield)
+            {
+                // The muffled pressure pulses remain when the throttle closes. The sharper
+                // exhaust edge returns under load instead of gaining treble with speed alone.
+                ExhaustPressure += (.17f + .37f * FilteredLoad) * (Engine - ExhaustPressure);
+                Engine = FMath::Lerp(ExhaustPressure, Engine, .18f + .64f * FilteredLoad);
             }
             Sound += Engine;
         }
@@ -493,7 +596,7 @@ int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 
                     + (.011f + .014f * Regen) * FMath::Sin(3.0f * MotorOrder)
                     + .013f * FilteredLoad * FMath::Sin(5.0f * MotorOrder);
                 Sound += Motors * Torque * Rolling;
-                if (HasDriveRecordings())
+                if (bHasRecordings)
                 {
                     const float Low = ReadLoop(IdleRecording, IdleCursor, .93f + .12f * FilteredSpeed);
                     const float High = ReadLoop(LoadedRecording, LoadedCursor, .86f + .20f * FilteredSpeed);
@@ -503,7 +606,7 @@ int32 URanwarEngineSoundWave::OnGeneratePCMAudio(TArray<uint8>& OutAudio, int32 
             }
             else
             {
-                const float Click = FMath::Exp(-65.0f * DrivePhase) * (.32f * Noise + .25f * RoadNoise);
+                const float Click = FMath::Exp(-65.0f * DrivePhase) * (.32f * Noise + .25f * DriveTexture);
                 Sound += Click * FMath::SmoothStep(.015f, .30f, FilteredSpeed) * (1.0f - .72f * FilteredLoad);
             }
         }

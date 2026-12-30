@@ -18,6 +18,8 @@ namespace
     constexpr double ReachCm = 145.0;
     constexpr double SwingRate = 150.0;
     constexpr double MaxSwingProbeDegrees = 3.0;
+    constexpr double ShutterSpeedCm = 160.0;
+    constexpr double LeafHalfThicknessCm = 2.1;
 
     DEFINE_LOG_CATEGORY_STATIC(LogRanwarVestibuleDoor, Log, All);
 
@@ -184,8 +186,12 @@ void ARanwarVestibuleDoor::RebuildDoor()
     bConfigured = false;
     bWantsOpen = false;
     CurrentYaw = 0.0;
+    ShutterLift = 0.0;
     SetActorTickEnabled(false);
     LeafPivot->SetRelativeRotation(FRotator::ZeroRotator);
+    LeafMesh->SetRelativeLocation(FVector::ZeroVector);
+    LeafMesh->SetRelativeScale3D(FVector::OneVector);
+    LeafMesh->SetVisibility(true);
     LeafCollider->SetCollisionEnabled(ECollisionEnabled::NoCollision);
     LeafMesh->ClearAllMeshSections();
     if (DoorDataJson.IsEmpty())
@@ -197,12 +203,23 @@ void ARanwarVestibuleDoor::RebuildDoor()
     double WidthM = 0.0;
     double HeightM = 0.0;
     const TArray<TSharedPtr<FJsonValue>>* Sections = nullptr;
-    if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(DoorDataJson), Data) || !Data.IsValid()
-        || !Data->TryGetStringField(TEXT("id"), DoorIdentifier) || DoorIdentifier.IsEmpty()
+    if (!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(DoorDataJson), Data) || !Data.IsValid())
+    {
+        UE_LOG(LogRanwarVestibuleDoor, Warning, TEXT("Invalid door data on %s."), *GetPathName());
+        return;
+    }
+    FString Kind;
+    Data->TryGetStringField(TEXT("kind"), Kind);
+    bGate = Kind == TEXT("gate");
+    bShutter = Kind == TEXT("shutter");
+    const bool bValidMotion = bShutter
+        || (Data->TryGetNumberField(TEXT("swing_degrees"), SwingDegrees)
+            && FMath::IsWithinInclusive(FMath::Abs(SwingDegrees), 60.0, 92.0));
+    if (!Data->TryGetStringField(TEXT("id"), DoorIdentifier) || DoorIdentifier.IsEmpty()
         || !Data->TryGetNumberField(TEXT("width_m"), WidthM) || !FMath::IsWithinInclusive(WidthM, 0.65, 1.20)
-        || !Data->TryGetNumberField(TEXT("height_m"), HeightM) || !FMath::IsWithinInclusive(HeightM, 1.80, 2.50)
-        || !Data->TryGetNumberField(TEXT("swing_degrees"), SwingDegrees)
-        || !FMath::IsWithinInclusive(SwingDegrees, 60.0, 92.0)
+        || !Data->TryGetNumberField(TEXT("height_m"), HeightM)
+        || !FMath::IsWithinInclusive(HeightM, bGate ? 0.70 : 1.80, 2.50)
+        || !bValidMotion
         || !Data->TryGetArrayField(TEXT("sections"), Sections) || Sections->IsEmpty())
     {
         UE_LOG(LogRanwarVestibuleDoor, Warning, TEXT("Invalid door geometry on %s."), *GetPathName());
@@ -239,8 +256,8 @@ void ARanwarVestibuleDoor::RebuildDoor()
     }
     LeafWidth = WidthM * 100.0;
     LeafHeight = HeightM * 100.0;
-    LeafCollider->SetBoxExtent({LeafWidth * 0.5, 2.1, LeafHeight * 0.5}, false);
-    LeafCollider->SetRelativeLocation({LeafWidth * 0.5, -0.9, LeafHeight * 0.5});
+    LeafCollider->SetBoxExtent({LeafWidth * 0.5, LeafHalfThicknessCm, LeafHeight * 0.5}, false);
+    LeafCollider->SetRelativeLocation({LeafWidth * 0.5, bShutter ? 0.0 : -0.9, LeafHeight * 0.5});
     LeafCollider->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
     bConfigured = true;
 }
@@ -248,6 +265,11 @@ void ARanwarVestibuleDoor::RebuildDoor()
 FVector ARanwarVestibuleDoor::GetInteractionPoint() const
 {
     return GetActorTransform().TransformPosition({LeafWidth * 0.5, 0.0, LeafHeight * 0.55});
+}
+
+FVector ARanwarVestibuleDoor::GetInwardDirection() const
+{
+    return GetActorRightVector() * (bShutter ? 1.0 : FMath::Sign(SwingDegrees));
 }
 
 bool ARanwarVestibuleDoor::CanInteractWith(const ARanwarCharacter& Character) const
@@ -293,18 +315,29 @@ bool ARanwarVestibuleDoor::TryToggle(ARanwarCharacter& Character)
 
 FText ARanwarVestibuleDoor::GetPrompt() const
 {
+    if (bShutter)
+    {
+        return bWantsOpen ? NSLOCTEXT("Ranwar", "CloseShopShutter", "Lower shutter (E / B)")
+            : NSLOCTEXT("Ranwar", "OpenShopShutter", "Raise shutter (E / B)");
+    }
+    if (bGate)
+    {
+        return bWantsOpen ? NSLOCTEXT("Ranwar", "CloseCompoundGate", "Close gate (E / B)")
+            : NSLOCTEXT("Ranwar", "OpenCompoundGate", "Open gate (E / B)");
+    }
     return bWantsOpen ? NSLOCTEXT("Ranwar", "CloseVestibuleDoor", "Close front door (E / B)")
         : NSLOCTEXT("Ranwar", "OpenVestibuleDoor", "Open front door (E / B)");
 }
 
 bool ARanwarVestibuleDoor::IsFullyOpen() const
 {
-    return bConfigured && FMath::IsNearlyEqual(CurrentYaw, SwingDegrees);
+    return bConfigured && (bShutter ? FMath::IsNearlyEqual(ShutterLift, LeafHeight)
+        : FMath::IsNearlyEqual(CurrentYaw, SwingDegrees));
 }
 
 bool ARanwarVestibuleDoor::IsFullyClosed() const
 {
-    return bConfigured && FMath::IsNearlyZero(CurrentYaw);
+    return bConfigured && FMath::IsNearlyZero(bShutter ? ShutterLift : CurrentYaw);
 }
 
 bool ARanwarVestibuleDoor::IsSwingClear(double Yaw) const
@@ -322,6 +355,11 @@ bool ARanwarVestibuleDoor::IsSwingClear(double Yaw) const
 void ARanwarVestibuleDoor::Tick(float DeltaSeconds)
 {
     Super::Tick(DeltaSeconds);
+    if (bShutter)
+    {
+        MoveShutter(DeltaSeconds);
+        return;
+    }
     const double TargetYaw = bWantsOpen ? SwingDegrees : 0.0;
     double RemainingTravel = SwingRate * FMath::Min(static_cast<double>(DeltaSeconds), 0.08);
     while (RemainingTravel > UE_SMALL_NUMBER && !FMath::IsNearlyEqual(CurrentYaw, TargetYaw))
@@ -340,6 +378,42 @@ void ARanwarVestibuleDoor::Tick(float DeltaSeconds)
         RemainingTravel -= FMath::Abs(Step);
     }
     if (FMath::IsNearlyEqual(CurrentYaw, TargetYaw))
+    {
+        SetActorTickEnabled(false);
+    }
+}
+
+void ARanwarVestibuleDoor::MoveShutter(float DeltaSeconds)
+{
+    const double Target = bWantsOpen ? LeafHeight : 0.0;
+    const double Step = ShutterSpeedCm * FMath::Min(static_cast<double>(DeltaSeconds), 0.08);
+    const double Next = ShutterLift + FMath::Clamp(Target - ShutterLift, -Step, Step);
+    const double Exposed = LeafHeight - Next;
+    const FVector Extent(LeafWidth * 0.5, LeafHalfThicknessCm, Exposed * 0.5);
+    const FVector Center(LeafWidth * 0.5, 0.0, Next + Extent.Z);
+    if (!bWantsOpen)
+    {
+        const FCollisionQueryParams Query(SCENE_QUERY_STAT(RanwarShopShutter), false, this);
+        const FCollisionObjectQueryParams Pawns(ECC_Pawn);
+        if (GetWorld()->OverlapAnyTestByObjectType(GetActorTransform().TransformPosition(Center),
+                GetActorQuat(), Pawns, FCollisionShape::MakeBox(Extent), Query))
+        {
+            bWantsOpen = true;
+            return;
+        }
+    }
+    ShutterLift = Next;
+    const bool bExposed = Exposed > UE_KINDA_SMALL_NUMBER;
+    if (bExposed)
+    {
+        LeafMesh->SetRelativeLocation(FVector(0.0, 0.0, Next));
+        LeafMesh->SetRelativeScale3D(FVector(1.0, 1.0, Exposed / LeafHeight));
+        LeafCollider->SetBoxExtent(Extent, false);
+        LeafCollider->SetRelativeLocation(Center);
+    }
+    LeafMesh->SetVisibility(bExposed);
+    LeafCollider->SetCollisionEnabled(bExposed ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
+    if (FMath::IsNearlyEqual(ShutterLift, Target))
     {
         SetActorTickEnabled(false);
     }

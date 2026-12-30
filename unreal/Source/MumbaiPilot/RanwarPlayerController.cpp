@@ -21,7 +21,6 @@
 #include "Misc/App.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Misc/CommandLine.h"
-#include "Misc/PackageName.h"
 #include "Misc/Parse.h"
 #include "RanwarGame.h"
 #include "RanwarMap.h"
@@ -32,6 +31,7 @@
 #include "Styling/CoreStyle.h"
 #include "Styling/SlateTypes.h"
 #include "TimerManager.h"
+#include "UObject/Package.h"
 #include "Widgets/Images/SImage.h"
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SEditableTextBox.h"
@@ -54,6 +54,7 @@
 
 namespace
 {
+    constexpr TCHAR FreshGameOption[] = TEXT("RanwarFreshGame");
     const FSlateColorBrush Backdrop(FLinearColor(0.009f, 0.022f, 0.042f, 0.80f));
     const FSlateColorBrush PanelBackground(FLinearColor(0.010f, 0.022f, 0.046f, 0.84f));
     const FLinearColor Ivory = FLinearColor::FromSRGBColor(FColor::FromHex(TEXT("F9F1E3")));
@@ -605,6 +606,11 @@ void ARanwarPlayerController::InitializeRanwarView()
         SetControlRotation(View);
         MapTraffic = Cast<ARanwarTraffic>(UGameplayStatics::GetActorOfClass(this, ARanwarTraffic::StaticClass()));
         LoadPreferences();
+        if (GetWorld()->URL.HasOption(FreshGameOption))
+        {
+            StartOrResume();
+            return;
+        }
     }
     if (!MenuWidget && !FApp::IsUnattended() && FApp::CanEverRender())
     {
@@ -791,6 +797,10 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
         bPausedByMenu = !UGameplayStatics::IsGamePaused(this) && SetPause(true);
         SetIgnoreMoveInput(true);
         SetIgnoreLookInput(true);
+        if (PlayerInput)
+        {
+            PlayerInput->FlushPressedKeys();
+        }
     }
     if (Page != CurrentPage)
     {
@@ -905,7 +915,7 @@ FReply ARanwarPlayerController::ShowMenu(EMenuPage Page)
             AddText(FText::Format(LOCTEXT("TitleProfile", "Profile  ·  {0}"),
                 FText::FromString(ProfileNames[ActiveProfile - 1])), 17, Muted);
         }
-        const bool bHasProgress = Route && Route->HasSavedProgress();
+        const bool bHasProgress = bCanResumeSession || (Route && Route->HasSavedProgress());
         if (bHasProgress)
         {
             AddButton(*Content, LOCTEXT("Continue", "Continue"),
@@ -1326,9 +1336,8 @@ FReply ARanwarPlayerController::PresentMenu(UGameViewportClient& Viewport, const
     Viewport.AddViewportWidgetContent(MenuWidget.ToSharedRef(), 50);
 
     bShowMouseCursor = true;
-    FInputModeGameAndUI InputMode;
+    FInputModeUIOnly InputMode;
     InputMode.SetWidgetToFocus(FirstFocus);
-    InputMode.SetHideCursorDuringCapture(false);
     InputMode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
     SetInputMode(InputMode);
     return FReply::Handled();
@@ -1337,6 +1346,8 @@ FReply ARanwarPlayerController::PresentMenu(UGameViewportClient& Viewport, const
 FReply ARanwarPlayerController::StartOrResume()
 {
     bStartedPlaying = true;
+    bHasEnteredGameplay = true;
+    bCanResumeSession = true;
     RemoveMenuWidget();
     if (bPausedByMenu)
     {
@@ -1353,28 +1364,32 @@ FReply ARanwarPlayerController::StartOrResume()
 FReply ARanwarPlayerController::StartNewGame()
 {
     const ARanwarRoute* Route = GetRoute();
-    return Route && Route->HasSavedProgress() ? ShowMenu(EMenuPage::ConfirmNewGame) : StartOrResume();
+    if (bCanResumeSession || (Route && Route->HasSavedProgress()))
+    {
+        return ShowMenu(EMenuPage::ConfirmNewGame);
+    }
+    return bHasEnteredGameplay ? ConfirmNewGame() : StartOrResume();
 }
 
 FReply ARanwarPlayerController::ConfirmNewGame()
 {
-    if (ARanwarRoute* Route = GetRoute(); Route && !Route->ResetProgress())
+    ARanwarRoute* Route = GetRoute();
+    if (!Route || !Route->ResetProgress())
     {
         MenuNotice = LOCTEXT("RestartFailed", "Starting over could not be saved. Your current progress is still available.");
         return FReply::Handled();
     }
-    return StartOrResume();
+
+    const FName Map(*UWorld::RemovePIEPrefix(GetWorld()->GetOutermost()->GetName()));
+    UGameplayStatics::OpenLevel(this, Map, true, FreshGameOption);
+    return FReply::Handled();
 }
 
 FReply ARanwarPlayerController::ReturnToMainMenu()
 {
-    if (const UWorld* World = GetWorld())
-    {
-        const FString MapPath = FPackageName::GetLongPackagePath(World->GetOutermost()->GetName())
-            / UGameplayStatics::GetCurrentLevelName(this, true);
-        UGameplayStatics::OpenLevel(this, FName(*MapPath));
-    }
-    return FReply::Handled();
+    bCanResumeSession |= bStartedPlaying;
+    bStartedPlaying = false;
+    return ShowMenu(EMenuPage::Main);
 }
 
 FReply ARanwarPlayerController::AbandonJob()
@@ -1419,6 +1434,10 @@ FReply ARanwarPlayerController::SelectProfile(int32 Index)
     if (!ProfileNames.IsValidIndex(Index))
     {
         return FReply::Unhandled();
+    }
+    if (ActiveProfile != Index + 1)
+    {
+        bCanResumeSession = false;
     }
     ActiveProfile = Index + 1;
     RanwarProfiles::Save(ProfileNames, ActiveProfile);

@@ -8,6 +8,8 @@ The title offers **Continue** with saved progress, **New Game**, **Profiles**, *
 
 ## Unreal Windows development build
 
+For a map, material or gameplay review, open this project, load `Content/Ranwar/RanwarV1` and press **Play** in the editor. [Review workflow](../docs/BUILD_WORKFLOW.md#unreal-review-without-cooking)
+
 Install the Windows edition of Unreal Engine 5.8 through Epic Games Launcher, with Visual Studio C++ Build Tools and the Windows SDK. Prepare the [Ranwar exchange](ContentSource/RANWAR_STREET.md#build-the-exchange), then run this command from the repository root.
 
 ```powershell
